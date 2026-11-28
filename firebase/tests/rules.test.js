@@ -666,6 +666,14 @@ describe('interest (updates list)', () => {
     await assertFails(add('v1', { uid: 'v2' }));
     await assertFails(add('v1', { uid: '' }));
   });
+  /* 2026-11: the account panel's "Yes, email me" (EDUCloud.joinUpdates) writes interest/{uid} as the signed-in Google
+     account itself, with empty org/place and page 'other'. Same rule, same shape; a second press is an update = denied. */
+  test('a signed-in Google account joins the list under its own uid (one-tap join), once', async () => {
+    const mine = { role: 'other', org: '', place: '', page: 'other', email: 'ta@example.com', name: 'Teacher tA' };
+    await assertSucceeds(add('tA', mine, teacher('tA')));
+    await assertFails(add('tA', mine, teacher('tA')));
+    await assertFails(getDoc(doc(teacher('tA'), 'interest/tA')));
+  });
   test('ATTACK: the document id must be your own uid (no random ids, no signing up someone else)', async () => {
     await assertFails(setDoc(doc(collection(student('v1'), 'interest')), rec('v1')));
     await assertFails(setDoc(doc(student('v1'), 'interest/v2'), rec('v1')));

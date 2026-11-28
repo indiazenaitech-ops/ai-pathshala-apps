@@ -366,3 +366,68 @@ kbd { background: var(--surface-2); border: 1px solid var(--border); border-bott
 .vid-yt:hover { color: var(--primary); text-decoration: underline; }
 .vid-note { font-size: .82rem; color: var(--muted); margin: 12px 0 0; }
 .vid-more { text-align: center; margin-top: 16px; }
+
+/* ---------- account button, "My tools" star, related tools, motion (2026-11) ---------- */
+.edu-fav { flex: none; color: var(--accent); font-size: 1.2rem; }
+.edu-fav[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); animation: edu-star .35s ease-out; }
+@keyframes edu-star { 0% { transform: scale(.7) rotate(-20deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: none; } }
+.edu-acct { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; min-width: 38px; padding: 0; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.edu-acct:hover { background: var(--surface-2); }
+/* apps: the button is a direct child of the header row and comes last (after the language, share and theme tools) */
+.edu-top-in > .edu-acct { order: 2; }
+.edu-acct svg { display: block; }
+.edu-acct-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.edu-acct-av { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--primary); color: var(--primary-ink); font-size: .85rem; font-weight: 800; line-height: 1; }
+/* site pages: a real "Sign in" button with its label; signed in = the first name next to the round initial */
+.edu-site .edu-acct { padding: 0 14px; border-color: var(--primary); background: var(--primary); color: var(--primary-ink); border-radius: 999px; }
+.edu-site .edu-acct:hover { background: var(--primary-hover); }
+.edu-site .edu-acct.is-in { padding: 0 12px 0 5px; background: var(--surface); color: var(--text); border-color: var(--border); }
+.edu-site .edu-acct.is-in:hover { background: var(--surface-2); }
+.edu-site .edu-acct .edu-acct-txt { position: static; width: auto; height: auto; overflow: hidden; clip: auto; max-width: 9rem; text-overflow: ellipsis; }
+.edu-site .edu-acct:not(.is-in) svg { display: none; }
+@media (max-width: 560px) {
+  .edu-acct { height: 36px; min-width: 36px; }
+  /* phones: the site header keeps one row, so the button is a round icon (the home page has a full "Sign in" bar below) */
+  .edu-site .edu-acct, .edu-site .edu-acct.is-in { padding: 0; width: 36px; border-radius: 50%; }
+  .edu-site .edu-acct:not(.is-in) svg { display: block; }
+  .edu-site .edu-acct .edu-acct-txt { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); overflow: hidden; }
+  .edu-site .edu-acct .edu-acct-av { background: transparent; color: inherit; font-size: 1rem; }
+  .edu-site .edu-acct.is-in { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+  .edu-site .edu-lang { max-width: 5.6rem; }
+  .edu-site .edu-tools { gap: 3px; }
+  .edu-site .edu-top-in { column-gap: 6px; }
+  /* phones: the app title sits on its own row; the star shares that row */
+  .edu-has-fav .edu-title { flex-basis: calc(100% - 90px); }
+  .edu-has-fav .edu-fav { order: 4; width: 36px; height: 36px; }
+  body:not(.edu-site) .edu-top-in > .edu-acct { order: 5; }
+}
+.edu-fullscreen-on .edu-related { display: none !important; }
+body:has(.present, .presenting) .edu-related { display: none !important; }
+
+.edu-related { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 4px 16px 26px; }
+.edu-wide-page .edu-related { max-width: 1500px; }
+.edu-related h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.edu-related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.edu-related li a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: .93rem; line-height: 1.3; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.edu-related li a:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: var(--shadow); }
+.edu-related .ic { flex: none; font-size: 1.35rem; line-height: 1; }
+.edu-related-all { display: inline-block; margin-top: 12px; font-weight: 700; text-decoration: none; }
+.edu-related-all:hover { text-decoration: underline; }
+:root[lang="ur"] .edu-related li a { line-height: 2; }
+@media (max-width: 560px) { .edu-related ul { grid-template-columns: 1fr 1fr; gap: 8px; } .edu-related li a { padding: 8px 9px; gap: 7px; font-size: .86rem; } .edu-related .ic { font-size: 1.15rem; } }
+@media print { .edu-related, .edu-acct, .edu-fav { display: none !important; } }
+
+/* Small, quick motion for the whole site. Everything here is switched off by "prefers-reduced-motion" (rule above). */
+.edu-modal-back { animation: edu-fade .16s ease-out; }
+.edu-modal { animation: edu-rise .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes edu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edu-rise { from { transform: translateY(14px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.btn-primary:active, .btn-accent:active, .chip:active, .edu-iconbtn:active, .edu-acct:active { transform: scale(.96); }
+.chip, .edu-iconbtn, .edu-acct { transition: background .12s, border-color .12s, transform .08s; }
+/* every page eases in when it opens (opacity only: nothing moves, nothing is ever hidden) */
+.edu-main { animation: edu-enter .3s ease-out; }
+@keyframes edu-enter { from { opacity: .35; } to { opacity: 1; } }
+/* with the star in the header the "get updates" pill is a little shorter, so the app title keeps its room */
+.edu-has-fav .edu-cta { max-width: 17rem; }

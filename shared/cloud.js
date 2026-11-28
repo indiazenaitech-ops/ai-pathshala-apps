@@ -38,7 +38,7 @@
   var API = ['ready', 'onTeacher', 'signInTeacher', 'signOut', 'deleteTeacherAccount', 'listQuizzes', 'getQuiz',
     'saveQuiz', 'deleteQuiz', 'createSession', 'hostWatch', 'startQuestion', 'revealQuestion', 'writeScores',
     'lockSession', 'kickPlayer', 'endSession', 'listSessions', 'sessionResults', 'deleteSession', 'joinSession',
-    'playerWatch', 'submitAnswer', 'leaveSession', 'purgeExpired', 'registerInterest', 'signupCount'];
+    'playerWatch', 'submitAnswer', 'leaveSession', 'purgeExpired', 'registerInterest', 'signupCount', 'joinUpdates'];
 
   function detectMode() {
     try {
@@ -1232,6 +1232,32 @@
       return p.catch(rethrow);
     }
 
+    /* The signed-in person (Google account) joins the same "Stay updated" list with one tap (shared/account.js):
+       interest/{their own uid} = the name and email of their account + what they chose, with consent. Same shape and
+       the same rules as registerInterest above: create only, so a second call changes nothing ({already: true}).
+       data = {consent: true, role?, lang?, prefLang?} → {id, counted} | {id, already: true}. */
+    function joinUpdates(data) {
+      if (!U.validateInterest) return Promise.reject(cloudError('not-configured', 'Reload the page (shared/cloud-mock.js is out of date).'));
+      return withTeacher(function (u) {
+        var d = data || {};
+        var rec = U.validateInterest({ name: u.displayName || '', email: u.email || '', role: d.role || 'other', org: '', place: '',
+          prefLang: d.prefLang || d.lang, topics: ['apps', 'videos'], consent: d.consent === true, lang: d.lang, page: 'other' });
+        rec.createdAt = ST();
+        rec.uid = u.uid;
+        var ref = S.db.collection('interest').doc(u.uid);
+        function alone() { return timeout(ref.set(rec)).then(function () { return { id: ref.id, counted: false }; }); }
+        /* create-only rules: "not allowed" for a valid record means this account is already on the list */
+        function already(e) { if (mapError(e).code === 'permission-denied') return { id: ref.id, already: true }; throw e; }
+        var b = S.db.batch();
+        b.set(ref, rec);
+        b.set(S.db.collection('stats').doc('signups'), { count: S.fb.firestore.FieldValue.increment(1) }, { merge: true });
+        return timeout(b.commit()).then(function () { forgetCount(); return { id: ref.id, counted: true }; }, function (e) {
+          if (mapError(e).code !== 'permission-denied') throw e;
+          return alone().catch(already);
+        });
+      });
+    }
+
     /* ------------------------------------------------------------ public sign-up count
        stats/signups {count} is public (firestore.rules: anyone may get it; it is only a number). It is read with ONE
        plain GET to the Firestore REST API: no SDK download, no sign-in, no cookies (credentials: 'omit'), and only
@@ -1284,7 +1310,7 @@
       revealQuestion: revealQuestion, writeScores: writeScores, lockSession: lockSession, kickPlayer: kickPlayer,
       endSession: endSession, listSessions: listSessions, sessionResults: sessionResults, deleteSession: deleteSession,
       joinSession: joinSession, playerWatch: playerWatch, submitAnswer: submitAnswer, leaveSession: leaveSession,
-      purgeExpired: purgeExpired, registerInterest: registerInterest, signupCount: signupCount
+      purgeExpired: purgeExpired, registerInterest: registerInterest, signupCount: signupCount, joinUpdates: joinUpdates
     };
 
     /* ------------------------------------------------------------ public object */

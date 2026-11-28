@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Land Area Converter &amp; Calculator: Free online tool | AI Pathshala</title>
+  <meta name="description" content="Free land area converter for India: bigha, biswa, katha, dhur, guntha, cent, decimal, ground, kanal, marla, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. Offline, private, 12 languages.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+      background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
+
+    .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+    .la-tabs button { font: inherit; font-weight: 700; font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; min-height: 50px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.2; }
+    .la-tabs button:hover { background: var(--surface-2); }
+    .la-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    .la-tabs .ic { font-size: 1.15rem; }
+
+    .la-panel > * + * { margin-top: 16px; }
+    .la-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    @media (min-width: 920px) { .la-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+    .la-two > * { min-width: 0; }
+    .card h2 { font-size: 1.15rem; }
+    .la-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    .la-row > .field { flex: 1 1 140px; min-width: 0; }
+    .la-row input, .la-row select, .field select, .field input { width: 100%; min-height: 44px; }
+    .la-lbl { font-weight: 600; font-size: .92rem; }
+    .la-note { margin: 0; font-size: .86rem; color: var(--muted); }
+    .la-note:empty { display: none; }
+    .la-err { margin: 0; color: var(--danger); font-weight: 600; }
+    .la-err:empty { display: none; }
+    .la-seg { display: flex; width: 100%; }
+    .la-seg button { flex: 1 1 0; min-height: 44px; line-height: 1.25; padding: 7px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+    .la-seg button small { font-weight: 500; font-size: .78rem; opacity: .85; }
+    input.la-in { font-size: 1.15rem; font-weight: 700; }
+    [dir="rtl"] input.la-in, [dir="rtl"] input.num { text-align: right; }
+
+    /* result */
+    .la-result { background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 30%, var(--border)); }
+    .la-from { font-weight: 700; color: var(--muted); }
+    .la-big { font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: 800; line-height: 1.15; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--primary); }
+    .la-big small { font-size: .5em; font-weight: 700; color: var(--muted); }
+    .la-also { font-weight: 600; overflow-wrap: anywhere; }
+    .la-words { margin: 8px 0 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface); border: 1px dashed var(--border); font-weight: 700; }
+    .la-words:empty { display: none; }
+    .la-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .la-tools .check { min-height: 40px; }
+    .la-tools .check input { width: 20px; height: 20px; }
+
+    /* big table: two columns, never wider than the screen */
+    .la-tbl { width: 100%; table-layout: fixed; }
+    .la-tbl th, .la-tbl td { padding: 8px 10px; }
+    .la-tbl thead th { position: static; }
+    .la-tbl col.c2 { width: 42%; }
+    .la-tbl tbody th { background: transparent; font-weight: 600; position: static; overflow-wrap: anywhere; }
+    .la-tbl tr.grp th { background: var(--surface-2); color: var(--muted); font-size: .82rem; font-weight: 800; text-transform: none; letter-spacing: .01em; }
+    .la-tbl .un { font-weight: 700; margin-inline-end: 6px; }
+    .la-tbl .fx { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .la-tbl td.v { text-align: end; font-weight: 700; font-size: 1.02rem; overflow-wrap: anywhere; vertical-align: middle; }
+    .la-tbl tr.from td.v, .la-tbl tr.from .un { color: var(--primary); }
+    .la-tbl tr.from { background: color-mix(in srgb, var(--primary-soft) 45%, transparent); }
+    .la-tbl tr:hover td { background: transparent; }
+    .la-tbl .badge { margin-inline-start: 2px; vertical-align: 1px; white-space: normal; }
+    @media (max-width: 560px) { .la-tbl th, .la-tbl td { padding: 7px 6px; } .la-tbl td.v { font-size: .95rem; } .la-tbl col.c2 { width: 40%; } }
+
+    .la-how { margin-top: 10px; font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; }
+    .la-size { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .la-size li { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; align-items: center; min-width: 0; }
+    .la-size .ic { font-size: 1.5rem; }
+    .la-size b { display: block; font-size: 1.05rem; }
+    .la-size span span { display: block; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+    .la-hist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .la-hist .chip { min-height: 40px; max-width: 100%; text-align: start; white-space: normal; }
+
+    /* plot */
+    .la-sides { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .la-sides .field input { font-weight: 700; }
+    .la-sides .wide { grid-column: 1 / -1; }
+    .la-tris { display: grid; gap: 10px; }
+    .la-tri { display: grid; gap: 8px; grid-template-columns: auto repeat(3, minmax(0, 1fr)) 40px; align-items: end; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .la-tri .n { font-weight: 800; align-self: center; padding-inline: 4px; }
+    .la-tri input { width: 100%; min-height: 42px; min-width: 0; }
+    .la-tri .del { width: 40px; height: 42px; padding: 0; color: var(--danger); }
+    .la-sr, .la-tri .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .la-canvas { width: 100%; height: 280px; display: block; border-radius: var(--radius-sm); background: var(--surface-2); touch-action: manipulation; }
+    .la-steps { margin: 6px 0 0; padding-inline-start: 22px; display: grid; gap: 4px; overflow-wrap: anywhere; }
+    .la-kv { display: grid; gap: 8px; margin: 10px 0 0; }
+    .la-kv > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .la-kv dt { color: var(--muted); font-weight: 600; }
+    .la-kv dd { margin: 0; font-weight: 800; text-align: end; min-width: 0; overflow-wrap: anywhere; }
+    .la-kv .big dd { font-size: 1.35rem; color: var(--primary); }
+
+    /* price */
+    .la-total { font-size: clamp(1.6rem, 6vw, 2.3rem); font-weight: 800; color: var(--primary); overflow-wrap: anywhere; line-height: 1.15; }
+    .la-inw { font-weight: 700; color: var(--muted); }
+    .la-cmp { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .la-cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .la-cmp fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin: 0; min-width: 0; display: grid; gap: 8px; }
+    .la-cmp legend { font-weight: 800; padding-inline: 4px; }
+    .la-win { font-weight: 800; color: var(--success); }
+
+    details.card summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+    details.card ul { margin: 10px 0 0; padding-inline-start: 22px; }
+    details.card li + li { margin-top: 6px; }
+    @media print {
+      .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
+    }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <link rel="canonical" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/land-area-converter/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/land-area-converter/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/land-area-converter/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/land-area-converter/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/land-area-converter/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/land-area-converter/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/land-area-converter/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/land-area-converter/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/land-area-converter/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/land-area-converter/","hi":"https://apnipathshala.ai/hi/apps/land-area-converter/","bn":"https://apnipathshala.ai/bn/apps/land-area-converter/","mr":"https://apnipathshala.ai/mr/apps/land-area-converter/","gu":"https://apnipathshala.ai/gu/apps/land-area-converter/","pa":"https://apnipathshala.ai/pa/apps/land-area-converter/","or":"https://apnipathshala.ai/or/apps/land-area-converter/","ta":"https://apnipathshala.ai/ta/apps/land-area-converter/","te":"https://apnipathshala.ai/te/apps/land-area-converter/","kn":"https://apnipathshala.ai/kn/apps/land-area-converter/","ml":"https://apnipathshala.ai/ml/apps/land-area-converter/","ur":"https://apnipathshala.ai/ur/apps/land-area-converter/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta property="og:title" content="Land Area Converter &amp; Calculator: Free online tool | AI Pathshala">
+  <meta property="og:description" content="Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Land Area Converter &amp; Calculator: Free online tool | AI Pathshala">
+  <meta name="twitter:description" content="Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Land Area Converter & Calculator","alternateName":"भूमि क्षेत्रफल कन्वर्टर और कैलकुलेटर","url":"https://apnipathshala.ai/apps/land-area-converter/","description":"Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Land Area Converter & Calculator","item":"https://apnipathshala.ai/apps/land-area-converter/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+    <p class="edu-intro" data-i18n="intro"></p>
+    <p class="la-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+
+    <nav class="la-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
+      <button type="button" role="tab" id="tab-convert" data-tab="convert" aria-controls="p-convert"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_convert"></span></button>
+      <button type="button" role="tab" id="tab-plot" data-tab="plot" aria-controls="p-plot"><span class="ic" aria-hidden="true">📐</span><span data-i18n="tab_plot"></span></button>
+      <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="p-price"><span class="ic" aria-hidden="true">₹</span><span data-i18n="tab_price"></span></button>
+    </nav>
+
+    <!-- 1. Convert -->
+    <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
+      <div class="la-two">
+        <div class="stack">
+          <section class="card stack">
+            <div class="field">
+              <label for="state" class="la-lbl" data-i18n="state_label"></label>
+              <select id="state"></select>
+            </div>
+            <div class="field">
+              <span class="la-lbl" id="variant-lbl"></span>
+              <div class="seg la-seg" id="variants" role="group" aria-labelledby="variant-lbl"></div>
+            </div>
+            <div class="field" id="custom-row" hidden>
+              <label for="custom-f" class="la-lbl" id="custom-lbl"></label>
+              <div class="la-row">
+                <div class="field"><input id="custom-f" class="la-in num" type="text" inputmode="decimal" autocomplete="off" data-i18n-placeholder="custom_ph"></div>
+                <div class="field"><label for="custom-u" class="la-sr" data-i18n="unit_label"></label><select id="custom-u"></select></div>
+              </div>
+              <p class="la-note" id="custom-hint"></p>
+            </div>
+            <div class="la-row">
+              <div class="field">
+                <label for="val" class="la-lbl" data-i18n="value_label"></label>
+                <input id="val" class="la-in num" type="text" inputmode="decimal" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="unit" class="la-lbl" data-i18n="unit_label"></label>
+                <select id="unit"></select>
+              </div>
+            </div>
+            <p class="la-err" id="err" role="alert"></p>
+          </section>
+          <section class="card la-result" aria-live="polite" id="conv-result">
+            <div class="la-from" id="headline-from"></div>
+            <div class="la-big" id="headline"></div>
+            <div class="la-also" id="headline-also"></div>
+            <p class="la-words" id="words"></p>
+            <div class="la-tools no-print">
+              <label class="check"><input type="checkbox" id="more"><span data-i18n="more_dec"></span></label>
+              <button type="button" class="btn btn-sm" id="copy-btn">📋 <span data-i18n="copy"></span></button>
+              <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
+            </div>
+          </section>
+          <section class="card">
+            <h2 data-i18n="size_title"></h2>
+            <ul class="la-size" id="size"></ul>
+            <p class="la-note" style="margin-top:8px" data-i18n="cmp_note"></p>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card">
+            <h2 data-i18n="table_title"></h2>
+            <table class="table la-tbl" id="conv-table"></table>
+            <p class="la-how" id="how"></p>
+          </section>
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note"></p>
+          <section class="card la-hist-card">
+            <div class="row spread">
+              <h2 class="mb0" data-i18n="history_title"></h2>
+              <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
+            </div>
+            <div class="la-hist" id="history"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Plot area -->
+    <section id="p-plot" role="tabpanel" aria-labelledby="tab-plot" class="la-panel" hidden>
+      <div class="la-two">
+        <div class="stack">
+          <section class="card stack">
+            <div class="field">
+              <span class="la-lbl" id="shape-lbl" data-i18n="shape_label"></span>
+              <div class="seg la-seg" id="shape" role="group" aria-labelledby="shape-lbl">
+                <button type="button" data-s="rect" data-i18n="sh_rect"></button>
+                <button type="button" data-s="tri" data-i18n="sh_tri"></button>
+                <button type="button" data-s="quad" data-i18n="sh_quad"></button>
+                <button type="button" data-s="many" data-i18n="sh_many"></button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="la-lbl" id="lenu-lbl" data-i18n="len_unit"></span>
+              <div class="seg la-seg" id="lenu" role="group" aria-labelledby="lenu-lbl">
+                <button type="button" data-l="ft" data-i18n="len_ft"></button>
+                <button type="button" data-l="m" data-i18n="len_m"></button>
+                <button type="button" data-l="yd" data-i18n="len_yd"></button>
+              </div>
+            </div>
+            <p class="la-note" id="shape-hint"></p>
+            <div id="plot-inputs"></div>
+            <p class="la-err" id="plot-err" role="alert"></p>
+          </section>
+          <section class="card">
+            <canvas id="plot-canvas" class="la-canvas" role="img" data-i18n-aria-label="canvas_label"></canvas>
+            <p class="la-note" style="margin-top:6px" id="draw-note"></p>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card la-result" aria-live="polite">
+            <dl class="la-kv" style="margin-top:0">
+              <div class="big"><dt data-i18n="area_res"></dt><dd id="plot-area"></dd></div>
+              <div><dt data-i18n="perim"></dt><dd id="plot-perim"></dd></div>
+            </dl>
+            <p class="la-note" style="margin-top:6px" id="perim-note"></p>
+            <p class="la-words" id="plot-words"></p>
+            <div class="la-tools no-print">
+              <button type="button" class="btn btn-sm btn-primary" id="plot-to-price" data-i18n="use_price"></button>
+              <button type="button" class="btn btn-sm" id="plot-to-conv" data-i18n="use_convert"></button>
+            </div>
+          </section>
+          <section class="card">
+            <h2 data-i18n="steps_title"></h2>
+            <ol class="la-steps" id="plot-steps"></ol>
+          </section>
+          <section class="card">
+            <h2 data-i18n="table_title"></h2>
+            <table class="table la-tbl" id="plot-table"></table>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Price -->
+    <section id="p-price" role="tabpanel" aria-labelledby="tab-price" class="la-panel" hidden>
+      <div class="la-two">
+        <div class="stack">
+          <section class="card stack">
+            <h2 class="mb0" data-i18n="pr_total_title"></h2>
+            <div class="la-row">
+              <div class="field"><label for="pr-area" class="la-lbl" data-i18n="pr_area"></label><input id="pr-area" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="pr-area-u" class="la-lbl" data-i18n="unit_label"></label><select id="pr-area-u"></select></div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" id="pr-from-conv" data-i18n="from_conv"></button>
+              <button type="button" class="btn btn-sm" id="pr-from-plot" data-i18n="from_plot"></button>
+            </div>
+            <div class="la-row">
+              <div class="field"><label for="pr-rate" class="la-lbl" data-i18n="pr_rate"></label><input id="pr-rate" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="pr-rate-u" class="la-lbl" data-i18n="pr_per"></label><select id="pr-rate-u"></select></div>
+            </div>
+            <p class="la-err" id="pr-err" role="alert"></p>
+          </section>
+          <section class="card la-result" aria-live="polite">
+            <div class="la-from" data-i18n="pr_total"></div>
+            <div class="la-total" id="pr-total"></div>
+            <div class="la-inw" id="pr-words"></div>
+            <p class="la-note" style="margin-top:6px" id="pr-calc"></p>
+          </section>
+          <section class="card stack">
+            <h2 class="mb0" data-i18n="cmp_title"></h2>
+            <div class="la-cmp">
+              <fieldset>
+                <legend data-i18n="plot_a"></legend>
+                <div class="la-row">
+                  <div class="field"><label for="ca-area" data-i18n="pr_area"></label><input id="ca-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                  <div class="field"><label for="ca-u" data-i18n="unit_label"></label><select id="ca-u"></select></div>
+                </div>
+                <div class="field"><label for="ca-price" data-i18n="pr_price"></label><input id="ca-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="plot_b"></legend>
+                <div class="la-row">
+                  <div class="field"><label for="cb-area" data-i18n="pr_area"></label><input id="cb-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                  <div class="field"><label for="cb-u" data-i18n="unit_label"></label><select id="cb-u"></select></div>
+                </div>
+                <div class="field"><label for="cb-price" data-i18n="pr_price"></label><input id="cb-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+              </fieldset>
+            </div>
+            <div id="cmp-out" aria-live="polite"></div>
+          </section>
+        </div>
+        <section class="card">
+          <h2 data-i18n="pr_rates_title"></h2>
+          <p class="la-note" id="pr-rates-for"></p>
+          <table class="table la-tbl" id="pr-rates"></table>
+        </section>
+      </div>
+    </section>
+
+    <details class="card no-print">
+      <summary data-i18n="howto_title"></summary>
+      <ul>
+        <li data-i18n="tip_buyer"></li><li data-i18n="tip_farmer"></li><li data-i18n="tip_custom"></li><li data-i18n="tip_plot"></li><li data-i18n="tip_class"></li><li data-i18n="tip_share"></li>
+      </ul>
+    </details>
+    <div class="row no-print">
+      <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
+      <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
+    </div>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../unit-converter/"><span class="ic" aria-hidden="true">📏</span><span>Unit Converter</span></a></li>
+      <li><a href="../number-systems/"><span class="ic" aria-hidden="true">🔢</span><span>Number System Converter</span></a></li>
+      <li><a href="../fraction-lab/"><span class="ic" aria-hidden="true">🍕</span><span>Fraction Lab</span></a></li>
+      <li><a href="../krutidev-unicode/"><span class="ic" aria-hidden="true">🔤</span><span>Kruti Dev - Unicode Converter</span></a></li>
+      <li><a href="../json-csv-converter/"><span class="ic" aria-hidden="true">🔄</span><span>JSON ↔ CSV Converter</span></a></li>
+      <li><a href="../mensuration-lab/"><span class="ic" aria-hidden="true">📐</span><span>Area &amp; Volume Lab</span></a></li>
+    </ul>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="data.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -27,6 +27,31 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
 - `apps/<slug>/`: one folder per app (see AGENTS.md). `guides/`: static how-to articles. `legal/`: privacy + terms.
 - Live Class Quiz (`apps/live-quiz`, `/teacher/`, `/join/`) is the only online feature (Firebase, rules in `firebase/`).
 
+## Added in November 2026 (interactive home, sign-in, AI course, search work)
+- **Home** (`index.html`, `shared/home.js`, `shared/home-fx.css`): animated hero with floating tool icons, quick-search
+  chips, "Surprise me", shelves (My tools · New · Popular), a welcome / sign-in bar, cards that rise in and lean to the
+  pointer with a save-star, a numbers strip and a back-to-search button. All motion is transform/opacity only and is
+  switched off by `prefers-reduced-motion`. The "New" shelf uses `added` dates in `catalog.js`
+  (`tools/build_catalog.js` reads them from git and keeps them in `tools/app_dates.json`).
+- **My tools** (`EDU.my` in `shared/edu.js`): saved + recently used tools, kept on the device only. Every app header
+  has a ☆ button; opening an app adds it to "recent".
+- **Optional sign-in for everyone** (`EDU.account` in `shared/edu.js` → `shared/account.js` + `account-strings.js`,
+  loaded only when the panel is opened): the same Google account as the Live Quiz teacher account. Signed in, a person
+  can join the email list with one button (`EDUCloud.joinUpdates` → `interest/{uid}`, allowed by the existing rules:
+  no rules change), host quizzes, sign out and delete the account. Adults only; every tool still works without it.
+  `login.html` explains it (people search "apni pathshala login"). Privacy policy section `#account` covers it.
+  On localhost everything runs in Demo mode (nothing goes online): `node tools/serve.js` then http://localhost:8765/.
+- **AI course** (`course.html`, `shared/course.js`, `course-strings.js`): a guided path through existing learn-AI apps
+  with progress and a printable certificate, all on the device. Change the modules in `window.EDU_COURSE`.
+- **Search engines** (`tools/seo.js`, `tools/seo-strings.json`): `inject_og.js` and `build_lang_pages.js` now write a
+  keyword title for every app page in every language (hand-written ones for the tools people search most; add more to
+  `seo-strings.json` → `titles` from Search Console queries) and a static "More free tools like this" block under each
+  app. A page keeps its static title while it is shown in the language named in `<meta name="edu-title-lang">`.
+- **After adding or changing apps**: `node tools/build_catalog.js` → `node tools/inject_og.js --write` →
+  `node tools/build_lang_pages.js` → `node tools/build_catalog.js` (sitemap again), then commit `apps/` and the 11
+  language folders too (`publish.sh` stages only freshly verified apps, so the injected titles and links need
+  `git add -u apps hi bn mr gu pa or ta te kn ml ur`).
+
 ## Checking your work
 ```bash
 cd tools && npm ci && cd ..                 # playwright-core
@@ -34,7 +59,7 @@ cd tools && npm ci && cd ..                 # playwright-core
 (cd tools && npx playwright-core install --with-deps chromium)
 node tools/verify.js <slug>                 # one app: 12 languages at 390 px, interaction test, file://, screenshots
 node tools/verify.js home                   # home page
-node tools/verify_pages.js about            # also: contact, schools, business
+node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 ```

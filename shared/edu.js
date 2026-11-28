@@ -57,6 +57,24 @@
     ur: { library: 'تمام ایپس', brand: 'AI پاٹھ شالہ', language: 'زبان', theme: 'لائٹ / ڈارک تھیم', print: 'پرنٹ کریں', reset: 'ری سیٹ', start: 'شروع کریں', stop: 'روکیں', pause: 'وقفہ', resume: 'دوبارہ شروع کریں', next: 'آگے', previous: 'پیچھے', save: 'محفوظ کریں', download: 'ڈاؤن لوڈ', upload: 'اپ لوڈ', copy: 'کاپی کریں', copied: 'کاپی ہو گیا!', clear: 'صاف کریں', add: 'شامل کریں', delete: 'حذف کریں', edit: 'ترمیم کریں', close: 'بند کریں', cancel: 'منسوخ کریں', done: 'ہو گیا', yes: 'ہاں', no: 'نہیں', help: 'استعمال کیسے کریں', score: 'اسکور', correct: 'درست!', wrong: 'تھوڑا سا چوک گئے', try_again: 'دوبارہ کوشش کریں', share: 'شیئر کریں', fullscreen: 'پوری اسکرین', import: 'امپورٹ', export: 'ایکسپورٹ', loading: 'لوڈ ہو رہا ہے…', settings: 'ترتیبات', search: 'تلاش کریں', example: 'مثال', result: 'نتیجہ', total: 'کل', footer_free: "سب کے لیے مفت · طلبہ کے لیے کوئی سائن اپ نہیں · کوئی اشتہار نہیں · آپ کا ڈیٹا آپ کے آلے پر ہی رہتا ہے (اختیاری لائیو کوئز کے سوا)", footer_channel: 'YouTube پر ہندی میں AI سیکھیں', saved_local: 'صرف اسی آلے پر محفوظ ہوتا ہے', needs_internet: 'پہلی بار کھولنے کے لیے انٹرنیٹ درکار ہے', needs_camera: 'کیمرا استعمال کرتی ہے', needs_mic: 'مائیکروفون استعمال کرتی ہے', no_voice: 'اس آلے پر اس زبان کی آواز موجود نہیں۔ Android پر Chrome آزمائیں یا ترتیبات میں آواز شامل کریں۔', confirm_reset: 'سب کچھ مٹا کر دوبارہ شروع کریں؟', offline_ready: 'آف لائن چلنے کے لیے تیار', shell_wa: "WhatsApp پر شیئر کریں", shell_wa_msg: "{title}: اسکول کے طلبہ کے لیے مفت ایپ۔ نہ سائن اپ، نہ اشتہار، 12 ہندوستانی زبانوں میں چلتی ہے۔ یہاں کھولیں: {url}", shell_schools: "اسکولوں اور پرنسپلوں کے لیے", shell_privacy: "رازداری", shell_business: "کاروبار اور ٹیموں کے لیے", shell_wa_tool: "{title}: AI پاٹھ شالہ کا مفت ٹول۔ نہ سائن اپ، نہ اشتہار، آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں، 12 ہندوستانی زبانوں میں۔ یہاں کھولیں: {url}", shell_cta: "ہر ہفتے نئی مفت ایپس: اپ ڈیٹس پائیں", shell_cta_hide: "یہ پیغام چھپائیں", nav_schools: "اسکول", nav_business: "کاروبار", nav_guides: "رہنما", nav_videos: "ویڈیوز", nav_about: "ہمارے بارے میں", nav_contact: "رابطہ", shell_terms: "شرائط", foot_tagline: "سب کے لیے مفت AI ٹولز اور AI کی تعلیم، 12 ہندوستانی زبانوں میں۔", foot_col_explore: "دیکھیں", foot_col_follow: "سیکھیں اور جڑے رہیں", foot_source: "سورس کوڈ (GitHub)", foot_zip: "تمام ایپس ڈاؤن لوڈ کریں (ZIP)", vid_title: "مفت ویڈیوز سے AI سیکھیں", vid_sub: "اصلی اسکرین پر قدم بہ قدم سبق، ہندی اور انگریزی میں۔ یہیں چلا کر دیکھیں۔", vid_all: "سب", vid_hi: "ہندی", vid_en: "انگریزی", vid_more: "تمام ویڈیوز دیکھیں", vid_yt: "YouTube پر دیکھیں", vid_min: "{n} منٹ", vid_play: "ویڈیو چلائیں: {title}", vid_note: "ویڈیو صرف تب YouTube (پرائیویسی موڈ) سے چلتی ہیں جب آپ پلے دبائیں۔" }
   };
 
+  /* More shell strings (2026-11): the account button, "My tools" (saved + recently used tools, kept on this device)
+     and the "more tools like this" links under every app. Merged into COMMON, so apps can use them too. */
+  var COMMON_MORE = {
+    en: { acct_signin: 'Sign in', acct_me: 'My account', my_tools: 'My tools', fav_add: 'Save to My tools', fav_on: 'Saved to My tools', fav_off: 'Removed from My tools', rel_title: 'More free tools like this', rel_all: 'See all free tools', nav_course: 'AI course', footer_free: 'Free for everyone · No sign-up needed · No ads · Your files stay on your device (only the optional Live Quiz and sign-in go online)' },
+    hi: { acct_signin: 'साइन इन', acct_me: 'मेरा अकाउंट', my_tools: 'मेरे टूल', fav_add: 'मेरे टूल में सेव करें', fav_on: 'मेरे टूल में सेव हो गया', fav_off: 'मेरे टूल से हटा दिया', rel_title: 'ऐसे और मुफ़्त टूल', rel_all: 'सभी मुफ़्त टूल देखें', nav_course: 'AI कोर्स', footer_free: 'सबके लिए मुफ़्त · साइन-अप ज़रूरी नहीं · कोई विज्ञापन नहीं · आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं (सिर्फ़ वैकल्पिक लाइव क्विज़ और साइन इन ऑनलाइन होते हैं)' },
+    bn: { acct_signin: 'সাইন ইন', acct_me: 'আমার অ্যাকাউন্ট', my_tools: 'আমার টুল', fav_add: 'আমার টুলে সেভ করুন', fav_on: 'আমার টুলে সেভ হয়েছে', fav_off: 'আমার টুল থেকে সরানো হয়েছে', rel_title: 'এরকম আরও ফ্রি টুল', rel_all: 'সব ফ্রি টুল দেখুন', nav_course: 'AI কোর্স', footer_free: 'সবার জন্য বিনামূল্যে · সাইন-আপ লাগে না · বিজ্ঞাপন নেই · আপনার ফাইল আপনার ডিভাইসেই থাকে (শুধু ঐচ্ছিক লাইভ কুইজ ও সাইন ইন অনলাইনে যায়)' },
+    mr: { acct_signin: 'साइन इन', acct_me: 'माझे अकाउंट', my_tools: 'माझी टूल्स', fav_add: 'माझ्या टूल्समध्ये सेव्ह करा', fav_on: 'माझ्या टूल्समध्ये सेव्ह झाले', fav_off: 'माझ्या टूल्समधून काढले', rel_title: 'अशी आणखी मोफत टूल्स', rel_all: 'सर्व मोफत टूल्स पाहा', nav_course: 'AI कोर्स', footer_free: 'सर्वांसाठी मोफत · साइन-अपची गरज नाही · जाहिराती नाहीत · तुमच्या फायली तुमच्याच डिव्हाइसवर राहतात (फक्त ऐच्छिक लाइव्ह क्विझ आणि साइन इन ऑनलाइन जातात)' },
+    gu: { acct_signin: 'સાઇન ઇન', acct_me: 'મારું એકાઉન્ટ', my_tools: 'મારાં ટૂલ્સ', fav_add: 'મારાં ટૂલ્સમાં સેવ કરો', fav_on: 'મારાં ટૂલ્સમાં સેવ થયું', fav_off: 'મારાં ટૂલ્સમાંથી કાઢી નાખ્યું', rel_title: 'આવાં વધુ મફત ટૂલ્સ', rel_all: 'બધાં મફત ટૂલ્સ જુઓ', nav_course: 'AI કોર્સ', footer_free: 'સૌના માટે મફત · સાઇન-અપની જરૂર નહીં · જાહેરાત નહીં · તમારી ફાઇલો તમારા ડિવાઇસ પર જ રહે છે (ફક્ત વૈકલ્પિક લાઇવ ક્વિઝ અને સાઇન ઇન ઓનલાઇન જાય છે)' },
+    pa: { acct_signin: 'ਸਾਈਨ ਇਨ', acct_me: 'ਮੇਰਾ ਖਾਤਾ', my_tools: 'ਮੇਰੇ ਟੂਲ', fav_add: 'ਮੇਰੇ ਟੂਲਾਂ ਵਿੱਚ ਸੇਵ ਕਰੋ', fav_on: 'ਮੇਰੇ ਟੂਲਾਂ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ', fav_off: 'ਮੇਰੇ ਟੂਲਾਂ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ', rel_title: 'ਅਜਿਹੇ ਹੋਰ ਮੁਫ਼ਤ ਟੂਲ', rel_all: 'ਸਾਰੇ ਮੁਫ਼ਤ ਟੂਲ ਦੇਖੋ', nav_course: 'AI ਕੋਰਸ', footer_free: 'ਸਭ ਲਈ ਮੁਫ਼ਤ · ਸਾਈਨ-ਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ · ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ · ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ (ਸਿਰਫ਼ ਚੋਣਵਾਂ ਲਾਈਵ ਕੁਇਜ਼ ਅਤੇ ਸਾਈਨ ਇਨ ਆਨਲਾਈਨ ਜਾਂਦੇ ਹਨ)' },
+    or: { acct_signin: 'ସାଇନ୍ ଇନ୍', acct_me: 'ମୋ ଆକାଉଣ୍ଟ', my_tools: 'ମୋ ଟୁଲ୍', fav_add: 'ମୋ ଟୁଲ୍‌ରେ ସେଭ୍ କରନ୍ତୁ', fav_on: 'ମୋ ଟୁଲ୍‌ରେ ସେଭ୍ ହେଲା', fav_off: 'ମୋ ଟୁଲ୍‌ରୁ ହଟାଗଲା', rel_title: 'ଏହିପରି ଅଧିକ ମାଗଣା ଟୁଲ୍', rel_all: 'ସବୁ ମାଗଣା ଟୁଲ୍ ଦେଖନ୍ତୁ', nav_course: 'AI କୋର୍ସ', footer_free: 'ସମସ୍ତଙ୍କ ପାଇଁ ମାଗଣା · ସାଇନ୍-ଅପ୍ ଦରକାର ନାହିଁ · ବିଜ୍ଞାପନ ନାହିଁ · ଆପଣଙ୍କ ଫାଇଲ୍ ଆପଣଙ୍କ ଡିଭାଇସରେ ହିଁ ରହେ (କେବଳ ଇଚ୍ଛାଧୀନ ଲାଇଭ୍ କୁଇଜ୍ ଓ ସାଇନ୍ ଇନ୍ ଅନଲାଇନ୍ ଯାଏ)' },
+    ta: { acct_signin: 'உள்நுழைக', acct_me: 'என் கணக்கு', my_tools: 'என் கருவிகள்', fav_add: 'என் கருவிகளில் சேமி', fav_on: 'என் கருவிகளில் சேமிக்கப்பட்டது', fav_off: 'என் கருவிகளிலிருந்து நீக்கப்பட்டது', rel_title: 'இதுபோன்ற மேலும் இலவச கருவிகள்', rel_all: 'அனைத்து இலவச கருவிகளையும் பார்', nav_course: 'AI பாடநெறி', footer_free: 'அனைவருக்கும் இலவசம் · பதிவு தேவையில்லை · விளம்பரங்கள் இல்லை · உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும் (விருப்ப நேரலை வினாடி வினாவும் உள்நுழைவும் மட்டுமே ஆன்லைனில்)' },
+    te: { acct_signin: 'సైన్ ఇన్', acct_me: 'నా ఖాతా', my_tools: 'నా టూల్స్', fav_add: 'నా టూల్స్‌లో సేవ్ చేయండి', fav_on: 'నా టూల్స్‌లో సేవ్ అయింది', fav_off: 'నా టూల్స్ నుండి తీసివేయబడింది', rel_title: 'ఇలాంటి మరిన్ని ఉచిత టూల్స్', rel_all: 'అన్ని ఉచిత టూల్స్ చూడండి', nav_course: 'AI కోర్సు', footer_free: 'అందరికీ ఉచితం · సైన్-అప్ అవసరం లేదు · ప్రకటనలు లేవు · మీ ఫైల్‌లు మీ పరికరంలోనే ఉంటాయి (ఐచ్ఛిక లైవ్ క్విజ్, సైన్ ఇన్ మాత్రమే ఆన్‌లైన్‌కు వెళ్తాయి)' },
+    kn: { acct_signin: 'ಸೈನ್ ಇನ್', acct_me: 'ನನ್ನ ಖಾತೆ', my_tools: 'ನನ್ನ ಟೂಲ್‌ಗಳು', fav_add: 'ನನ್ನ ಟೂಲ್‌ಗಳಲ್ಲಿ ಉಳಿಸಿ', fav_on: 'ನನ್ನ ಟೂಲ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ', fav_off: 'ನನ್ನ ಟೂಲ್‌ಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ', rel_title: 'ಇಂತಹ ಇನ್ನಷ್ಟು ಉಚಿತ ಟೂಲ್‌ಗಳು', rel_all: 'ಎಲ್ಲಾ ಉಚಿತ ಟೂಲ್‌ಗಳನ್ನು ನೋಡಿ', nav_course: 'AI ಕೋರ್ಸ್', footer_free: 'ಎಲ್ಲರಿಗೂ ಉಚಿತ · ಸೈನ್-ಅಪ್ ಬೇಕಿಲ್ಲ · ಜಾಹೀರಾತುಗಳಿಲ್ಲ · ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ (ಐಚ್ಛಿಕ ಲೈವ್ ಕ್ವಿಜ್ ಮತ್ತು ಸೈನ್ ಇನ್ ಮಾತ್ರ ಆನ್‌ಲೈನ್‌ಗೆ ಹೋಗುತ್ತವೆ)' },
+    ml: { acct_signin: 'സൈൻ ഇൻ', acct_me: 'എന്റെ അക്കൗണ്ട്', my_tools: 'എന്റെ ടൂളുകൾ', fav_add: 'എന്റെ ടൂളുകളിൽ സേവ് ചെയ്യുക', fav_on: 'എന്റെ ടൂളുകളിൽ സേവ് ചെയ്തു', fav_off: 'എന്റെ ടൂളുകളിൽ നിന്ന് നീക്കി', rel_title: 'ഇതുപോലുള്ള കൂടുതൽ സൗജന്യ ടൂളുകൾ', rel_all: 'എല്ലാ സൗജന്യ ടൂളുകളും കാണുക', nav_course: 'AI കോഴ്സ്', footer_free: 'എല്ലാവർക്കും സൗജന്യം · സൈൻ-അപ്പ് വേണ്ട · പരസ്യങ്ങളില്ല · നിങ്ങളുടെ ഫയലുകൾ നിങ്ങളുടെ ഉപകരണത്തിൽ മാത്രം (ഐച്ഛിക ലൈവ് ക്വിസും സൈൻ ഇന്നും മാത്രം ഓൺലൈനിൽ)' },
+    ur: { acct_signin: 'سائن ان', acct_me: 'میرا اکاؤنٹ', my_tools: 'میرے ٹولز', fav_add: 'میرے ٹولز میں محفوظ کریں', fav_on: 'میرے ٹولز میں محفوظ ہو گیا', fav_off: 'میرے ٹولز سے ہٹا دیا گیا', rel_title: 'ایسے مزید مفت ٹولز', rel_all: 'تمام مفت ٹولز دیکھیں', nav_course: 'AI کورس', footer_free: 'سب کے لیے مفت · سائن اپ ضروری نہیں · کوئی اشتہار نہیں · آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں (صرف اختیاری لائیو کوئز اور سائن اِن آن لائن جاتے ہیں)' }
+  };
+  Object.keys(COMMON_MORE).forEach(function (c) { if (COMMON[c]) Object.keys(COMMON_MORE[c]).forEach(function (k) { COMMON[c][k] = COMMON_MORE[c][k]; }); });
+
   /* ---------------- paths ---------------- */
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.src;
@@ -425,6 +443,107 @@
   /* Read a CSS variable (e.g. for canvas drawing): EDU.css('--primary') */
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
+  /* ---------------- My tools: saved + recently used tools (this device only) ----------------
+     EDU.my.favs() → [slug] · EDU.my.recent() → [slug], newest first · EDU.my.toggle(slug) → true when it is now saved ·
+     EDU.my.onChange(fn). Kept with EDU.store('my'); nothing is sent anywhere. Opening an app adds it to "recent". */
+  var my = (function () {
+    var st = store('my'), ls = [];
+    function list(k) { var a = st.get(k, []); return Array.isArray(a) ? a.filter(function (s) { return typeof s === 'string' && /^[a-z0-9-]{1,60}$/.test(s); }) : []; }
+    function fire() { ls.slice().forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+    return {
+      favs: function () { return list('fav'); },
+      recent: function () { return list('recent'); },
+      isFav: function (slug) { return list('fav').indexOf(slug) >= 0; },
+      toggle: function (slug) {
+        var a = list('fav'), i = a.indexOf(slug);
+        if (i >= 0) a.splice(i, 1); else a.unshift(slug);
+        st.set('fav', a.slice(0, 60)); fire();
+        return i < 0;
+      },
+      touch: function (slug) {
+        var a = list('recent').filter(function (s) { return s !== slug; });
+        a.unshift(slug); st.set('recent', a.slice(0, 12));
+      },
+      onChange: function (fn) { ls.push(fn); }
+    };
+  })();
+
+  /* ---------------- account (optional sign-in) ----------------
+     A "Sign in" button in the header of every online page. The panel itself (shared/account.js, its strings and the
+     cloud layer) loads only when someone opens it, so pages stay light and nothing goes online before that.
+     EDU.store('acct') keeps a small hint on this device ({n: first name}) so the header can greet a signed-in person
+     without loading anything. Never on file:// (a downloaded ZIP) and never on the student join page. */
+  var ACCT_SKIP = ['quiz-join'];
+  var PERSON_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.6 20c.7-3.6 3.6-5.6 7.4-5.6s6.700 2 7.4 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  function acctOnline() { return /^https?:$/.test(location.protocol) && ACCT_SKIP.indexOf(state.slug) < 0; }
+  function acctHint() { var h = store('acct').get('who', null); return h && typeof h.n === 'string' ? h : null; }
+  var acctListeners = [];
+  function setAcctHint(who) {
+    var st = store('acct');
+    if (who && typeof who.n === 'string') st.set('who', { n: who.n.slice(0, 40) }); else st.remove('who');
+    refreshAcct();
+    acctListeners.slice().forEach(function (fn) { try { fn(acctHint()); } catch (e) { console.error(e); } });
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = function () { res(); };
+      s.onerror = function () { s.remove(); rej(new Error('could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  var acctP = null;
+  function acctLoad() {
+    if (window.EDUAccount) return Promise.resolve(window.EDUAccount);
+    if (!acctP) {
+      var seq = [];
+      if (window.EDU_FIREBASE === undefined) seq.push('shared/firebase-config.js');
+      if (!window.EDUCloudMock) seq.push('shared/cloud-mock.js');
+      if (!window.EDUCloud) seq.push('shared/cloud.js');
+      if (!window.ACCOUNT_STRINGS) seq.push('shared/account-strings.js');
+      seq.push('shared/account.js');
+      acctP = seq.reduce(function (p, f) { return p.then(function () { return loadScript(ROOT + f); }); }, Promise.resolve())
+        .then(function () { return window.EDUAccount; }, function (e) { acctP = null; throw e; });
+    }
+    return acctP;
+  }
+  /* EDU.account.open({ updates: true }) opens the sign-in / account panel (updates: tick "email me new tools"). */
+  function openAccount(opts) {
+    if (!acctOnline()) return Promise.resolve(null);
+    return acctLoad().then(function (A) { return A.open(opts || {}); }, function () { toast(t('needs_internet')); return null; });
+  }
+  function refreshAcct() {
+    var b = shell.acctBtn; if (!b) return;
+    var h = acctHint(), first = h ? (Array.from(h.n.trim())[0] || '') : '';
+    b.textContent = '';
+    if (h) b.appendChild(el('span', { class: 'edu-acct-av', 'aria-hidden': 'true', text: first.toUpperCase() || '✓' }));
+    else b.insertAdjacentHTML('beforeend', PERSON_ICON);
+    b.appendChild(el('span', { class: 'edu-acct-txt', text: h ? (h.n.trim().split(/\s+/)[0] || t('acct_me')) : t('acct_signin') }));
+    b.classList.toggle('is-in', !!h);
+    b.setAttribute('aria-label', t(h ? 'acct_me' : 'acct_signin'));
+    b.title = t(h ? 'acct_me' : 'acct_signin');
+  }
+  function refreshFav() {
+    var b = shell.favBtn; if (!b) return;
+    var on = my.isFav(state.slug);
+    b.textContent = on ? '★' : '☆';
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', t(on ? 'fav_on' : 'fav_add'));
+    b.title = t(on ? 'fav_on' : 'fav_add');
+  }
+  /* "More free tools like this": static links that tools/inject_og.js and tools/build_lang_pages.js write under every
+     app (good for search engines and for people). The block is written in ONE language (data-lang), so it is hidden
+     when the page is shown in another one; opened from a downloaded folder, its links get index.html added. */
+  function refreshRelated() {
+    var rel = document.querySelector('.edu-related');
+    if (!rel) return;
+    rel.hidden = (rel.getAttribute('data-lang') || 'en') !== state.lang;
+    if (location.protocol === 'file:' && !rel.getAttribute('data-filed')) {
+      rel.setAttribute('data-filed', '1');
+      Array.prototype.forEach.call(rel.querySelectorAll('a[href$="/"]'), function (a) { a.setAttribute('href', a.getAttribute('href') + 'index.html'); });
+    }
+  }
+
   /* ---------------- shell ---------------- */
   var shell = {};
   function buildShell(opts) {
@@ -472,6 +591,7 @@
         item('apps', 'index.html', 'library'),
         item('schools', 'schools.html', 'nav_schools'),
         item('business', 'business.html', 'nav_business'),
+        item('course', 'course.html', 'nav_course'),
         item('guides', 'guides/index.html', 'nav_guides'),
         item('videos', 'videos.html', 'nav_videos'),
         item('about', 'about.html', 'nav_about'),
@@ -484,9 +604,15 @@
     var isApp = !!state.slug && !opts.nav && !opts.home && !state.sharePath;
     var srcBtn = isApp ? el('a', { class: 'edu-src no-print', id: 'edu-src', href: SITE.repo + '/tree/main/apps/' + state.slug, target: '_blank', rel: 'noopener' },
       el('span', { class: 'edu-src-ic', 'aria-hidden': 'true', text: '</> ' }), el('span', { 'data-i18n': 'foot_source', text: t('foot_source') })) : null;
-    var top = el('header', { class: 'edu-top' },
-      el('div', { class: 'edu-top-in' }, brand, back, title, nav,
-        el('div', { class: 'edu-tools' }, langSel, waBtn, themeBtn)));
+    /* Apps only: ☆ saves this tool to "My tools" on this device. Online pages: the account button (see above). */
+    var favBtn = isApp && ACCT_SKIP.indexOf(state.slug) < 0 ? el('button', { class: 'edu-iconbtn edu-fav no-print', id: 'edu-fav', type: 'button', onclick: function () {
+      var on = my.toggle(state.slug); refreshFav(); toast(t(on ? 'fav_on' : 'fav_off'));
+    } }) : null;
+    var acctBtn = acctOnline() ? el('button', { class: 'edu-acct no-print', id: 'edu-acct', type: 'button', onclick: function () { openAccount(); } }) : null;
+    var top = el('header', { class: 'edu-top' + (favBtn ? ' edu-has-fav' : '') },
+      /* site pages: the account button sits with the other header tools; apps: next to the star (on phones both share the title row) */
+      el('div', { class: 'edu-top-in' }, brand, back, title, favBtn, opts.nav ? null : acctBtn, nav,
+        el('div', { class: 'edu-tools' }, langSel, waBtn, themeBtn, opts.nav ? acctBtn : null)));
     document.body.insertBefore(top, document.body.firstChild);
 
     var schoolsLink = el('a', { href: ROOT + 'schools.html', id: 'edu-foot-schools' }, '🏫 ', el('span', { 'data-i18n': 'shell_schools', text: t('shell_schools') }));
@@ -518,7 +644,7 @@
     }
     document.body.appendChild(foot);
 
-    shell = { top: top, title: title, langSel: langSel, themeBtn: themeBtn, waBtn: waBtn, srcBtn: srcBtn, schoolsLink: schoolsLink, businessLink: businessLink, brand: brand, back: back, nav: nav, langLinks: langLinks, updateThemeIcon: updateThemeIcon };
+    shell = { top: top, title: title, langSel: langSel, themeBtn: themeBtn, waBtn: waBtn, srcBtn: srcBtn, schoolsLink: schoolsLink, businessLink: businessLink, brand: brand, back: back, nav: nav, langLinks: langLinks, updateThemeIcon: updateThemeIcon, favBtn: favBtn, acctBtn: acctBtn };
   }
 
   /* Public address of the current page (for sharing), also when opened from a downloaded ZIP (file://)
@@ -556,7 +682,7 @@
     if (shell.schoolsLink) shell.schoolsLink.href = ROOT + 'schools.html?lang=' + state.lang;
     if (shell.businessLink) shell.businessLink.href = ROOT + 'business.html?lang=' + state.lang;
     /* site pages that exist per language (tools/build_lang_pages.js): on the live site link to /<lang>/<page> */
-    var LOCALIZED = { 'index.html': '', 'schools.html': 'schools.html', 'business.html': 'business.html', 'about.html': 'about.html', 'contact.html': 'contact.html', 'videos.html': 'videos.html' };
+    var LOCALIZED = { 'index.html': '', 'schools.html': 'schools.html', 'business.html': 'business.html', 'about.html': 'about.html', 'contact.html': 'contact.html', 'videos.html': 'videos.html', 'course.html': 'course.html', 'login.html': 'login.html' };
     var live = state.lang !== 'en' && location.hostname === 'apnipathshala.ai';
     (shell.langLinks || []).forEach(function (p) {
       p[0].href = live && LOCALIZED.hasOwnProperty(p[1]) ? ROOT + state.lang + '/' + LOCALIZED[p[1]] : ROOT + p[1] + '?lang=' + state.lang;
@@ -564,7 +690,14 @@
     if (shell.nav) shell.nav.setAttribute('aria-label', t('brand'));
     refreshWa();
     ctaRefresh();
-    document.title = (titleText ? titleText + ' · ' : '') + t('brand');
+    refreshAcct();
+    refreshFav();
+    refreshRelated();
+    var relAll = document.querySelector('.edu-related-all');
+    if (relAll) relAll.href = homeHref;
+    /* A page whose static <title> was written for search engines in this language (<meta name="edu-title-lang">)
+       keeps it; in any other language the title is "<app title> · <brand>" as before. */
+    document.title = state.seoTitle && state.seoLang === state.lang ? state.seoTitle : (titleText ? titleText + ' · ' : '') + t('brand');
   }
 
   function registerSW() {
@@ -623,7 +756,8 @@
       if (cta.row.parentNode) cta.row.parentNode.removeChild(cta.row);
     } else {
       if (cta.el.parentNode !== cta.row) cta.row.appendChild(cta.el);
-      var foot = document.querySelector('.edu-foot');
+      /* right under the app: above the "more tools like this" links when the page has them, else above the footer */
+      var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot');
       if (foot && foot.parentNode && cta.row.nextSibling !== foot) foot.parentNode.insertBefore(cta.row, foot);
       else if (!foot && !cta.row.parentNode) document.body.appendChild(cta.row);
     }
@@ -694,6 +828,8 @@
     state.sharePath = opts.sharePath || '';
     state.titleKey = opts.title === undefined ? 'app_title' : opts.title;
     state.strings = opts.strings || window.APP_STRINGS || {};
+    var seoMeta = document.querySelector('meta[name="edu-title-lang"]');
+    if (seoMeta && seoMeta.getAttribute('content') === state.lang && document.title) { state.seoTitle = document.title; state.seoLang = state.lang; }
     applyLangAttrs();
     var main = document.getElementById('app') || document.querySelector('main');
     if (!main) { main = el('main', { id: 'app' }); document.body.appendChild(main); }
@@ -705,6 +841,16 @@
     if (opts.onLang) onLang(opts.onLang);
     registerSW();
     try { ctaInit(); } catch (e) { }
+    /* an app page was opened: remember it under "recently used" (My tools on the home page), on this device only */
+    try { if (state.slug && !opts.home && !opts.nav && /\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname)) my.touch(state.slug); } catch (e) { }
+    /* the Live Quiz host page signs in by itself (its own buttons): keep the header's account button in step with it */
+    try {
+      if (state.slug === 'live-quiz' && window.EDUCloud && typeof window.EDUCloud.onTeacher === 'function' && acctOnline()) {
+        window.EDUCloud.onTeacher(function (u) { setAcctHint(u ? { n: u.name || String(u.email || '').split('@')[0] } : null); });
+      }
+    } catch (e) { }
+    /* back from a full-page Google sign-in (popup was blocked): load the account code so the header shows the name */
+    try { if (acctOnline() && window.sessionStorage.getItem('edu.acct.pending')) acctLoad().then(function (A) { if (A && A.sync) A.sync(); }, function () { }); } catch (e) { }
     window.EDU_READY = true;
     return main;
   }
@@ -720,6 +866,8 @@
     copy: copy, share: share, pack: pack, unpack: unpack, csv: csv,
     fmt: fmt, randInt: randInt, shuffle: shuffle, pick: pick, clamp: clamp,
     getVoices: getVoices, voiceFor: voiceFor, speak: speak, stopSpeaking: stopSpeaking, recognizer: recognizer,
-    fullscreen: fullscreen, setTheme: setTheme, theme: effectiveTheme, onTheme: function (fn) { themeListeners.push(fn); }, css: cssVar
+    fullscreen: fullscreen, setTheme: setTheme, theme: effectiveTheme, onTheme: function (fn) { themeListeners.push(fn); }, css: cssVar,
+    my: my, loadScript: loadScript,
+    account: { open: openAccount, load: acctLoad, hint: acctHint, setHint: setAcctHint, online: acctOnline, onChange: function (fn) { acctListeners.push(fn); } }
   };
 })();

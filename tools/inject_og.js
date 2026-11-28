@@ -16,6 +16,7 @@
    `node tools/verify.js <slug> --quick` for the changed apps so the publish step sees a fresh PASS. */
 'use strict';
 const fs = require('fs'), path = require('path');
+const SEO = require('./seo');
 const ROOT = path.resolve(process.env.EDU_ROOT || path.join(__dirname, '..'));   /* EDU_ROOT: test on a copy */
 const SITE_URL = 'https://apnipathshala.ai/';
 const argv = process.argv.slice(2);
@@ -32,7 +33,7 @@ function block(m, html) {
   const url = `${SITE_URL}apps/${m.slug}/`;
   const en = (m.title && m.title.en) || m.slug, hi = (m.title && m.title.hi) || '';
   /* English previews and titles (owner, 7 Oct: shares in English must look English; one card per URL) */
-  const title = `${en}: free online tool | AI Pathshala`;
+  const title = SEO.title(m, 'en', 'AI Pathshala');
   const desc = clip([(m.desc && m.desc.en) || '', (m.desc && m.desc.hi) || ''].filter(Boolean).join(' · '), 280);
   const ogDesc = clip(((m.desc && m.desc.en) || '') + ' Free, no sign-up, no ads, 12 Indian languages.', 300);
   const img = fs.existsSync(path.join(ROOT, 'shared', 'img', 'og', m.slug + '.png')) ? `${SITE_URL}shared/img/og/${m.slug}.png` : `${SITE_URL}shared/img/og-everyone-en.png`;
@@ -55,6 +56,8 @@ function block(m, html) {
   const lines = [
     START,
     `<link rel="canonical" href="${url}">`,
+    /* the static <title> is written for search engines in English: shared/edu.js keeps it while the page is in English */
+    `<meta name="edu-title-lang" content="en">`,
     /* hreflang: this app in all 12 languages (pages made by tools/build_lang_pages.js) + the language picker's URL map */
     ...LANG12.map(l => `<link rel="alternate" hreflang="${l}" href="${langUrl(l)}">`),
     `<link rel="alternate" hreflang="x-default" href="${url}">`,
@@ -80,6 +83,14 @@ function block(m, html) {
   return lines.map(l => '  ' + l).join('\n') + '\n';
 }
 
+/* every app's meta.json (the "More free tools like this" links under each app choose from these) */
+const ALL = fs.readdirSync(path.join(ROOT, 'apps')).sort().filter(s => !s.startsWith('_')).map(s => {
+  try { return fs.existsSync(path.join(ROOT, 'apps', s, 'index.html')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', s, 'meta.json'), 'utf8')) : null; } catch (e) { return null; }
+}).filter(m => m && m.slug && m.title && m.title.en);
+/* tools/.publish_hold: apps still being built are never linked from other pages */
+const HOLD = (() => { try { return new Set(fs.readFileSync(path.join(__dirname, '.publish_hold'), 'utf8').split(/\r?\n/).map(l => l.replace(/#.*/, '').trim()).filter(Boolean)); } catch (e) { return new Set(); } })();
+const LINKABLE = ALL.filter(m => !HOLD.has(m.slug));
+
 let changed = 0, stale = 0, seen = 0;
 for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   if (slug.startsWith('_') || (ONLY.length && !ONLY.includes(slug))) continue;
@@ -91,7 +102,10 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   if (!/<\/head>/i.test(html)) { console.log(`${slug}: no </head>, skipped`); continue; }
   const b = block(m, html);
   /* function replacers: a '$' in a title or description must never be read as a replacement pattern */
-  const next = BLOCK_RE.test(html) ? html.replace(BLOCK_RE, () => b) : html.replace(/([ \t]*)<\/head>/i, (m0, ind) => b + ind + '</head>');
+  let next = BLOCK_RE.test(html) ? html.replace(BLOCK_RE, () => b) : html.replace(/([ \t]*)<\/head>/i, (m0, ind) => b + ind + '</head>');
+  /* the page title people see in search results, and the links to six tools of the same kind under the app */
+  next = next.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${attr(SEO.title(m, 'en', 'AI Pathshala'))}</title>`);
+  next = SEO.withRelated(next, SEO.relatedBlock(m, LINKABLE, 'en'));
   if (next === html) continue;
   stale++;
   if (WRITE) { const tmp = ip + '.tmp'; fs.writeFileSync(tmp, next); fs.renameSync(tmp, ip); changed++; console.log(`${slug}: OG block ${BLOCK_RE.test(html) ? 'refreshed' : 'added'}`); }

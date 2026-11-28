@@ -947,6 +947,22 @@
       });
     },
 
+    /* The signed-in person joins the "Stay updated" list with one tap (shared/account.js). Demo mode keeps it in this
+       browser only, under the demo account's id; a second call changes nothing. → {id, demo:true} | {id, already:true} */
+    joinUpdates: function (data) {
+      return run(function () {
+        var t = requireTeacher(), d = data || {}, key = P + 'interest/' + t.uid;
+        if (sGet(key)) return { id: t.uid, already: true, demo: true };
+        var rec = validateInterest({ name: t.name, email: t.email || 'demo@example.com', role: d.role || 'other', org: '', place: '',
+          prefLang: d.prefLang || d.lang, topics: ['apps', 'videos'], consent: d.consent === true, lang: d.lang, page: 'other' });
+        rec.createdAt = Date.now();
+        rec.uid = t.uid;
+        rec.demo = true;
+        sSet(key, rec);
+        return { id: t.uid, demo: true };
+      });
+    },
+
     /* How many sign-ups there are (the "Join 120+ teachers" line of the form). Demo mode: the sign-ups saved in
        this browser. Never rejects: a number, or null when it is not known. */
     signupCount: function () {

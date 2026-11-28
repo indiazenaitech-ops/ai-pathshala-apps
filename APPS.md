@@ -1,4 +1,4 @@
-# App list (174)
+# App list (179)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -26,6 +26,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧩 | [Token Explorer](https://apnipathshala.ai/apps/tokenizer-lab/) | learn-ai | 8-12 | See how AI models cut text into tokens, train a BPE tokenizer live, and find out why Indian languages often need more tokens. |
 | 😊 | [Train a Mood Detector](https://apnipathshala.ai/apps/sentiment-trainer/) | learn-ai | 7-12 | Teach a computer to spot happy, sad or angry sentences just by counting words, then try to fool it. |
 | 📋 | [Attendance Register](https://apnipathshala.ai/apps/attendance-register/) | teacher-tools | all | Take class attendance in seconds, see monthly % (75% alerts), export CSV and print the register. Data stays on your device. |
+| 🏫 | [Bonafide Certificate Maker](https://apnipathshala.ai/apps/bonafide-certificate-maker/) | teacher-tools | all | Bonafide, character, study, DOB, fee and other school certificates on your letterhead in 12 languages. Batch print. Stays on device. |
 | 🏅 | [Certificate Maker](https://apnipathshala.ai/apps/certificate-maker/) | teacher-tools | all | Print merit, participation and other certificates for a whole class at once. 5 designs, 12 languages, PNG too. |
 | 🔊 | [Classroom Noise Meter](https://apnipathshala.ai/apps/noise-meter/) | teacher-tools | all | Live noise meter for the class: big gauge, emoji face, bouncing balls and a quiet challenge with stars. Nothing is recorded. |
 | ⏳ | [Classroom Timer](https://apnipathshala.ai/apps/class-timer/) | teacher-tools | all | Countdown, stopwatch with laps, Pomodoro and work-mode signs, big enough for the projector. Works offline. |
@@ -87,6 +88,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📆 | [Exam Study Planner](https://apnipathshala.ai/apps/study-planner/) | study-skills | 6-12 | Turn your date sheet into a day-by-day revision plan: weighted chapters, Pomodoro breaks, 2 revision rounds, light days, progress. |
 | 📇 | [Flashcards](https://apnipathshala.ai/apps/flashcards/) | study-skills | all | Make flashcard decks and remember them with spaced repetition, a typing quiz and a match game. Share on WhatsApp, print. |
 | 🧠 | [Mind Map Maker](https://apnipathshala.ai/apps/mind-map/) | study-skills | 4-12 | Make colourful mind maps for notes, revision, essays and projects. Templates, outline view, PNG, print. Works offline. |
+| 📝 | [OMR Sheet Maker & Practice](https://apnipathshala.ai/apps/omr-sheet-maker/) | study-skills | 6-12 | Print an A4 OMR bubble sheet (5 to 300 questions, NEET/JEE/SSC presets), practise on screen with a timer, and score with negative marking. |
 | ⌨️ | [Typing Tutor](https://apnipathshala.ai/apps/typing-tutor/) | study-skills | 3-12 | Learn touch typing with colour-coded fingers, live speed and accuracy, stars for every lesson and practice in 12 Indian languages. |
 | 🙈 | [Face Blur for Safe Sharing](https://apnipathshala.ai/apps/face-blur/) | digital-safety | all | AI finds every face in a photo and hides it (blur, pixels, black box, emoji). Checks hidden GPS too. Nothing is uploaded. |
 | 🕵️ | [Fake News Detective](https://apnipathshala.ai/apps/fake-news-detective/) | digital-safety | 6-12 | Judge forwards, posts and videos as reliable, fake or verify-first, learn the red flags, check any message and find fact-check sources. |
@@ -101,6 +103,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔤 | [Kruti Dev - Unicode Converter](https://apnipathshala.ai/apps/krutidev-unicode/) | business | all | Convert Kruti Dev 010 typing to Unicode Hindi and back, for Hindi, Marathi and Sanskrit. Your text never leaves your device. |
 | 📊 | [Live Poll & Voting](https://apnipathshala.ai/apps/live-poll/) | business | all | Run a live poll on the big screen. People vote on phones with a code or QR, no account. Live bar chart, CSV. Free. |
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
+| 📃 | [Offer & Experience Letter Maker](https://apnipathshala.ai/apps/hr-letter-maker/) | business | all | Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF. |
 | 📑 | [PDF Merge, Split & Organise](https://apnipathshala.ai/apps/pdf-merge-split/) | business | all | Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or KYC watermarks. Files never leave your device. |
 | 📝 | [Quotation Maker](https://apnipathshala.ai/apps/quotation-maker/) | business | all | Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you. |
 | 🏠 | [Rent Receipt Maker (HRA)](https://apnipathshala.ai/apps/rent-receipt-maker/) | business | all | Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator. |
@@ -133,6 +136,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✉️ | [Application & Letter Writer](https://apnipathshala.ai/apps/application-letter-writer/) | everyday | all | Ready formats for leave, bank, TC, fee, complaint, job and resignation letters in 12 languages. Fill, copy, print. Stays on your device. |
 | ✂️ | [Audio Recorder & Trimmer](https://apnipathshala.ai/apps/audio-recorder-trimmer/) | everyday | all | Record your voice or open an audio file, cut the part you want, add fades and download WAV or a smaller file. Nothing is uploaded. |
 | 🏏 | [Cricket Scorer](https://apnipathshala.ai/apps/cricket-scorer/) | everyday | all | Score gully, school and office cricket ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Offline. |
+| 📄 | [Document Scanner: Photo to PDF](https://apnipathshala.ai/apps/document-scanner/) | everyday | all | Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded. |
 | 💡 | [Electricity Bill Calculator](https://apnipathshala.ai/apps/electricity-bill-calculator/) | everyday | all | Appliance energy audit in units, slab-wise bill estimate for 12 states, savings coach, meter and solar check, and a Class 10 science corner. |
 | 🧮 | [EMI, SIP & FD Calculator](https://apnipathshala.ai/apps/emi-savings-calculator/) | everyday | all | Loan EMI with schedule, prepayment, rate change, APR and flat-rate checks, plus SIP, FD, RD and PPF calculators. Private, works offline. |
 | 🪪 | [Form Photo & Signature Resizer](https://apnipathshala.ai/apps/form-photo-resizer/) | everyday | all | Resize photo, signature or thumb to the exact px, cm and KB for SSC, UPSC, IBPS, NEET or PAN forms. Nothing is uploaded. |
@@ -140,6 +144,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🩺 | [Health Calculators](https://apnipathshala.ai/apps/health-calculators/) | everyday | all | BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
 | 🍳 | [Kitchen Recipe Finder](https://apnipathshala.ai/apps/recipe-finder/) | everyday | all | Tap what you have at home and get Indian home recipes ranked by match, with missing items, substitutes and a shopping list. |
+| 🌾 | [Land Area Converter & Calculator](https://apnipathshala.ai/apps/land-area-converter/) | everyday | all | Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. |
 | 💍 | [Marriage Biodata Maker](https://apnipathshala.ai/apps/biodata-maker/) | everyday | all | Make a neat marriage biodata in any of 12 Indian languages: 8 designs, photo, horoscope. Print, PDF or WhatsApp image. Stays private. |
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |

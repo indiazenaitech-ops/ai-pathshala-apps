@@ -62,6 +62,22 @@ function writeIfChanged(file, content) {
 const day = ms => new Date(ms || Date.now()).toISOString().slice(0, 10);
 const xmlEsc = s => String(s).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 
+/* When each app first appeared: the home page shows the newest ones on its "New tools" shelf. The dates come from
+   git (the commit that added apps/<slug>/meta.json) and are kept in tools/app_dates.json, so a build without git
+   history (a downloaded ZIP, a shallow clone) still knows them; an app that git has not seen yet gets today's date. */
+const DATES_FILE = path.join(__dirname, 'app_dates.json');
+const DATES = (() => { try { return JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')); } catch (e) { return {}; } })();
+(() => {
+  try {
+    const out = cp.execSync('git log --diff-filter=A --name-only --format=@%as -- "apps/*/meta.json"', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).toString();
+    let d = null;
+    for (const line of out.split(/\r?\n/)) {
+      if (line[0] === '@') { d = line.slice(1); continue; }
+      const m = line.match(/^apps\/([^/]+)\/meta\.json$/);
+      if (m && d && (!DATES[m[1]] || d < DATES[m[1]])) DATES[m[1]] = d;   /* log is newest first: keep the oldest */
+    }
+  } catch (e) { }
+})();
 const apps = [], skipped = [], stage = [], held = [], lastmod = {};
 for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   if (slug.startsWith('_')) continue;
@@ -77,8 +93,10 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
     m = JSON.parse(fs.readFileSync(mp, 'utf8'));
   }
   lastmod[m.slug] = day(newestMtime(dir));
-  apps.push({ slug: m.slug, icon: m.icon, category: m.category, grades: m.grades, audience: m.audience, needs: m.needs || [], tags: m.tags || [], order: m.order, title: m.title, desc: m.desc });
+  if (!DATES[m.slug]) DATES[m.slug] = day();
+  apps.push({ slug: m.slug, icon: m.icon, category: m.category, grades: m.grades, audience: m.audience, needs: m.needs || [], tags: m.tags || [], order: m.order, added: DATES[m.slug], title: m.title, desc: m.desc });
 }
+writeIfChanged(DATES_FILE, JSON.stringify(Object.fromEntries(Object.keys(DATES).sort().map(k => [k, DATES[k]])), null, 1) + '\n');
 apps.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category) || a.title.en.localeCompare(b.title.en));
 
 /* printable flyer / press kit made by the social-kit step (optional) */
@@ -116,13 +134,14 @@ const newestApp = Object.values(lastmod).sort().pop() || day();
 const urls = [{ loc: SITE_URL, lastmod: [day(newestMtime(path.join(ROOT, 'index.html'))), newestApp].sort().pop(), pri: '1.0' }];
 if (fs.existsSync(path.join(ROOT, 'schools.html'))) urls.push({ loc: SITE_URL + 'schools.html', lastmod: day(Math.max(newestMtime(path.join(ROOT, 'schools.html')), newestMtime(path.join(ROOT, 'shared', 'schools-strings.js')))), pri: '0.9' });
 if (fs.existsSync(path.join(ROOT, 'business.html'))) urls.push({ loc: SITE_URL + 'business.html', lastmod: day(Math.max(newestMtime(path.join(ROOT, 'business.html')), newestMtime(path.join(ROOT, 'shared', 'business-strings.js')))), pri: '0.9' });
-for (const [pg, str] of [['about.html', 'about-strings.js'], ['contact.html', 'contact-strings.js'], ['videos.html', 'videos-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) urls.push({ loc: SITE_URL + pg, lastmod: day(Math.max(newestMtime(path.join(ROOT, pg)), newestMtime(path.join(ROOT, 'shared', str)))), pri: '0.6' });
+for (const [pg, str] of [['course.html', 'course-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) urls.push({ loc: SITE_URL + pg, lastmod: day(Math.max(newestMtime(path.join(ROOT, pg)), newestMtime(path.join(ROOT, 'shared', str)))), pri: '0.9' });
+for (const [pg, str] of [['about.html', 'about-strings.js'], ['contact.html', 'contact-strings.js'], ['videos.html', 'videos-strings.js'], ['login.html', 'login-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) urls.push({ loc: SITE_URL + pg, lastmod: day(Math.max(newestMtime(path.join(ROOT, pg)), newestMtime(path.join(ROOT, 'shared', str)))), pri: '0.6' });
 if (press && press.kit) urls.push({ loc: SITE_URL + press.kit, lastmod: day(newestMtime(pressDir)), pri: '0.5' });
 for (const a of apps) urls.push({ loc: `${SITE_URL}apps/${a.slug}/`, lastmod: lastmod[a.slug], pri: '0.8' });
 /* language pages made by tools/build_lang_pages.js: <lang>/ and <lang>/apps/<slug>/ (only those that exist) */
 for (const l of ['hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur']) {
   if (fs.existsSync(path.join(ROOT, l, 'index.html'))) urls.push({ loc: `${SITE_URL}${l}/`, lastmod: urls[0].lastmod, pri: '0.9' });
-  for (const pg of ['schools.html', 'business.html', 'about.html', 'contact.html', 'videos.html'])
+  for (const pg of ['schools.html', 'business.html', 'about.html', 'contact.html', 'videos.html', 'course.html', 'login.html'])
     if (fs.existsSync(path.join(ROOT, l, pg))) urls.push({ loc: `${SITE_URL}${l}/${pg}`, lastmod: day(newestMtime(path.join(ROOT, pg))), pri: '0.6' });
   for (const a of apps) if (fs.existsSync(path.join(ROOT, l, 'apps', a.slug, 'index.html'))) urls.push({ loc: `${SITE_URL}${l}/apps/${a.slug}/`, lastmod: lastmod[a.slug], pri: '0.7' });
 }

@@ -48,7 +48,8 @@ function ctaState() {
   const vis = !!c && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().height > 0;
   return {
     present: !!c, visible: vis, inHeader: !!c && !!c.closest('.edu-top'), inRow: !!c && !!c.closest('#edu-cta-row'),
-    rowBeforeFoot: !!document.getElementById('edu-cta-row') && document.getElementById('edu-cta-row').nextElementSibling === foot,
+    /* the footer comes next; only the "more tools like this" links (shared/edu.css .edu-related) may sit in between */
+    rowBeforeFoot: (() => { const row = document.getElementById('edu-cta-row'); if (!row || !foot) return false; for (let n = row.nextElementSibling; n && n !== foot; n = n.nextElementSibling) if (!n.classList.contains('edu-related') && n.getBoundingClientRect().height > 0) return false; return !!(row.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
     rowAfterMain: (() => {      /* only invisible things (scripts) between the app's <main> and the bar */
       const row = document.getElementById('edu-cta-row');
       if (!row || !main || main.parentNode !== row.parentNode) return false;

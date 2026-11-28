@@ -10,6 +10,7 @@
  * Run after tools/build_catalog.js (publish.sh does both). Generated files: never edit by hand. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const SEO = require('./seo');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://apnipathshala.ai/';
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
@@ -89,7 +90,7 @@ for (const a of apps) {
   const AS = appStrings(a.slug);
   for (const l of OTHER) {
     const name = (a.title && a.title[l]) || a.title.en, desc = (a.desc && a.desc[l]) || a.desc.en;
-    const title = `${name} · ${brandOf[l]}`;
+    const title = SEO.title(a, l, brandOf[l]);
     const img = SITE + 'shared/img/og-everyone-en.png';
     const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name, alternateName: a.title.en, url: L.url(l), description: desc, image: img,
       applicationCategory: WORK[a.category] || 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: l,
@@ -98,6 +99,7 @@ for (const a of apps) {
       { '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + l + '/' }, { '@type': 'ListItem', position: 2, name, item: L.url(l) }] };
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
+      `<meta name="edu-title-lang" content="${l}">`,
       `<link rel="canonical" href="${L.url(l)}">`, ...L.tags,
       `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(brandOf[l])}">`,
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
@@ -106,7 +108,9 @@ for (const a of apps) {
       `<script type="application/ld+json">${json(ld)}</script>`, `<script type="application/ld+json">${json(crumbs)}</script>`,
       `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(L.map)};</script>`
     ];
-    written += writeFile(`${l}/apps/${a.slug}/index.html`, prefill(localize(src, l, `../../../apps/${a.slug}/`, head, title), AS && AS[l])); pages++;
+    /* the English "more tools" links come out before the relative links are re-pointed; this language's go back in */
+    const page = prefill(localize(src.replace(SEO.BLOCK_RE, '').replace(/[ \t]*<meta name="edu-title-lang"[^>]*>\r?\n?/g, ''), l, `../../../apps/${a.slug}/`, head, title), AS && AS[l]);
+    written += writeFile(`${l}/apps/${a.slug}/index.html`, SEO.withRelated(page, SEO.relatedBlock(a, apps, l))); pages++;
   }
 }
 
@@ -135,7 +139,23 @@ for (const a of apps) {
 /* ---------- site pages: schools, business, about, contact, videos ---------- */
 const SITE_PAGES = [['schools.html', 'SCHOOLS_STRINGS', 'shared/schools-strings.js'], ['business.html', 'BUSINESS_STRINGS', 'shared/business-strings.js'],
   ['about.html', 'ABOUT_STRINGS', 'shared/about-strings.js'], ['contact.html', 'CONTACT_STRINGS', 'shared/contact-strings.js'],
-  ['videos.html', 'VIDEOS_STRINGS', 'shared/videos-strings.js']];
+  ['videos.html', 'VIDEOS_STRINGS', 'shared/videos-strings.js'], ['course.html', 'COURSE_STRINGS', 'shared/course-strings.js'],
+  ['login.html', 'LOGIN_STRINGS', 'shared/login-strings.js']];
+/* course.html: its static list of modules and activities (for search engines), in each language */
+const COURSE = (() => { try { return load('shared/course.js', 'EDU_COURSE'); } catch (e) { return null; } })();
+const bySlug = Object.fromEntries(apps.map(a => [a.slug, a]));
+function courseStatic(l, S, en) {
+  if (!COURSE) return '';
+  const tx = k => esc((S && S[k]) || en[k] || '');
+  return COURSE.map(m => {
+    const items = m.apps.filter(s => bySlug[s]).map(s => { const a = bySlug[s]; return `<li><a href="apps/${s}/">${esc(a.icon)} ${esc((a.title && a.title[l]) || a.title.en)}</a>: ${esc((a.desc && a.desc[l]) || a.desc.en)}</li>`; });
+    return items.length ? `<section class="card c-mod"><div class="c-mod-head"><div><h3>${tx('m' + m.id + '_t')}</h3><p>${tx('m' + m.id + '_d')}</p></div></div><ol class="c-lessons">${items.join('')}</ol></section>` : '';
+  }).filter(Boolean).join('\n      ');
+}
+const COURSE_RE = /(<!-- build:course-static[^>]*-->)[\s\S]*?(<!-- \/build:course-static -->)/;
+/* numbers in the page texts ({m} modules, {n} activities, {n} tools) are filled in the static copy too */
+const courseNums = COURSE ? { m: COURSE.filter(m => m.apps.some(s => bySlug[s])).length, n: COURSE.reduce((t, m) => t + m.apps.filter(s => bySlug[s]).length, 0) } : {};
+const fillNums = (s, file) => String(s).replace(/\{(m|n)\}/g, (x, k) => file === 'course.html' && courseNums[k] !== undefined ? courseNums[k] : (k === 'n' ? apps.length : x));
 const LANG_START = '<!-- lang-links:start (tools/build_lang_pages.js) -->', LANG_END = '<!-- lang-links:end -->';
 for (const [file, global, strFile] of SITE_PAGES) {
   if (!fs.existsSync(path.join(ROOT, file))) continue;
@@ -145,9 +165,11 @@ for (const [file, global, strFile] of SITE_PAGES) {
   const enBlock = [LANG_START, ...L.tags, `<script>window.EDU_LANG_URLS = ${json(L.map)};</script>`, LANG_END].map(x => '  ' + x).join('\n');
   const re = /[ \t]*<!-- lang-links:start[^>]*-->[\s\S]*?<!-- lang-links:end -->/;
   const enNext = re.test(src) ? src.replace(re, () => enBlock) : src.replace(/([ \t]*<link rel="canonical"[^>]*>)/, (m) => m + '\n' + enBlock);
-  written += writeFile(file, enNext); src = enNext;
+  let enOut = enNext;
+  if (file === 'course.html' && COURSE_RE.test(enOut)) enOut = enOut.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic('en', T.en, T.en) + '\n      ' + b);
+  written += writeFile(file, enOut); src = enOut;
   for (const l of OTHER) {
-    const S = T[l] || T.en, title = S.doc_title || T.en.doc_title, desc = S.doc_desc || T.en.doc_desc;
+    const S = T[l] || T.en, title = fillNums(S.doc_title || T.en.doc_title, file), desc = fillNums(S.doc_desc || T.en.doc_desc, file);
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
       `<link rel="canonical" href="${L.url(l)}">`, ...L.tags,
@@ -157,7 +179,8 @@ for (const [file, global, strFile] of SITE_PAGES) {
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,
       `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(L.map)};</script>`
     ];
-    const h = prefill(localize(src.replace(re, ''), l, '../', head, title), S);
+    let h = prefill(localize(src.replace(re, ''), l, '../', head, title), S);
+    if (file === 'course.html') h = h.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic(l, S, T.en) + '\n      ' + b);
     written += writeFile(`${l}/${file}`, h); pages++;
   }
 }

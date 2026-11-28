@@ -81,6 +81,9 @@
     count().then(function (n) {
       if (typeof n !== 'number') return;
       total = n; remember(n); render();
+      /* the home page shows the same number in its numbers strip (shared/home.js) */
+      window.EDU_VISITS = n;
+      try { document.dispatchEvent(new CustomEvent('edu:visits', { detail: n })); } catch (e) { }
       if (EDU.onLang) EDU.onLang(render);
     }, function () { });
   }

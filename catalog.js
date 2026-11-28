@@ -31,6 +31,7 @@ window.EDU_CATALOG = [
    "certificate",
    "projector"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "AI Basics Quiz",
    "hi": "AI बेसिक्स क्विज़",
@@ -92,6 +93,7 @@ window.EDU_CATALOG = [
    "ai literacy",
    "12 languages"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "AI Dictionary",
    "hi": "AI शब्दावली",
@@ -145,6 +147,7 @@ window.EDU_CATALOG = [
    "group work",
    "value education"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "AI Ethics Discussion Cards",
    "hi": "AI नैतिकता चर्चा कार्ड",
@@ -200,6 +203,7 @@ window.EDU_CATALOG = [
    "class vote",
    "worksheet"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "AI or Not? Sorting Game",
    "hi": "AI है या नहीं? छाँटने का खेल",
@@ -255,6 +259,7 @@ window.EDU_CATALOG = [
    "group project",
    "worksheet"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "AI Project Cycle Canvas",
    "hi": "AI प्रोजेक्ट साइकिल कैनवस",
@@ -306,6 +311,7 @@ window.EDU_CATALOG = [
    "help desk",
    "llm"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Build a Chatbot",
    "hi": "चैटबॉट बनाएँ",
@@ -358,6 +364,7 @@ window.EDU_CATALOG = [
    "AI",
    "grouping"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Clustering Lab (k-means)",
    "hi": "क्लस्टरिंग लैब (k-means)",
@@ -409,6 +416,7 @@ window.EDU_CATALOG = [
    "supervised learning",
    "cbse ai"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Decision Tree Lab",
    "hi": "डिसीज़न ट्री लैब",
@@ -462,6 +470,7 @@ window.EDU_CATALOG = [
    "feature map",
    "worksheet"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "How Computers See",
    "hi": "कंप्यूटर कैसे देखता है",
@@ -518,6 +527,7 @@ window.EDU_CATALOG = [
    "prediction",
    "reality"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Is My AI Good? (Evaluation)",
    "hi": "मेरा AI कितना अच्छा? (मूल्यांकन)",
@@ -570,6 +580,7 @@ window.EDU_CATALOG = [
    "scatter plot",
    "outlier"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Line of Best Fit",
    "hi": "सबसे अच्छी रेखा",
@@ -621,6 +632,7 @@ window.EDU_CATALOG = [
    "activation",
    "gradient descent"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Neural Network Playground",
    "hi": "न्यूरल नेटवर्क खेल-मैदान",
@@ -673,6 +685,7 @@ window.EDU_CATALOG = [
    "hallucination",
    "nlp"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Next-Word Predictor",
    "hi": "अगला शब्द भविष्यवक्ता",
@@ -724,6 +737,7 @@ window.EDU_CATALOG = [
    "templates",
    "ai safety"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Prompt Builder",
    "hi": "प्रॉम्प्ट बिल्डर",
@@ -777,6 +791,7 @@ window.EDU_CATALOG = [
    "AI",
    "machine learning"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Recommendation Lab",
    "hi": "रिकमेंडेशन लैब",
@@ -835,6 +850,7 @@ window.EDU_CATALOG = [
    "AI",
    "games"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Robot Learns by Reward",
    "hi": "इनाम से सीखता रोबोट",
@@ -888,6 +904,7 @@ window.EDU_CATALOG = [
    "sms",
    "class 10 ai"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Spam Classifier Lab",
    "hi": "स्पैम पहचानने वाला AI",
@@ -942,6 +959,7 @@ window.EDU_CATALOG = [
    "dictation test",
    "voice typing"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Talk & Listen (Speech AI)",
    "hi": "बोलो और सुनो (Speech AI)",
@@ -996,6 +1014,7 @@ window.EDU_CATALOG = [
    "bias",
    "transfer learning"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Teach the Computer (Image AI)",
    "hi": "कंप्यूटर को सिखाएँ (इमेज AI)",
@@ -1049,6 +1068,7 @@ window.EDU_CATALOG = [
    "indian languages",
    "nlp"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Token Explorer",
    "hi": "टोकन एक्सप्लोरर",
@@ -1100,6 +1120,7 @@ window.EDU_CATALOG = [
    "nlp",
    "classifier"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Train a Mood Detector",
    "hi": "मूड पहचानने वाला AI सिखाएँ",
@@ -1152,6 +1173,7 @@ window.EDU_CATALOG = [
    "offline",
    "hajri"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Attendance Register",
    "hi": "हाज़िरी रजिस्टर",
@@ -1182,6 +1204,80 @@ window.EDU_CATALOG = [
   }
  },
  {
+  "slug": "bonafide-certificate-maker",
+  "icon": "🏫",
+  "category": "teacher-tools",
+  "grades": "all",
+  "audience": [
+   "teacher"
+  ],
+  "needs": [],
+  "tags": [
+   "bonafide certificate",
+   "bonafide certificate format",
+   "bonafide certificate for bank account",
+   "bonafide certificate for scholarship",
+   "bonafide certificate for passport",
+   "character certificate",
+   "character certificate format",
+   "study certificate",
+   "conduct certificate",
+   "date of birth certificate school",
+   "fee certificate",
+   "fee paid certificate",
+   "fee structure certificate",
+   "medium of instruction certificate",
+   "attendance certificate",
+   "no objection certificate",
+   "noc for student",
+   "school certificate format",
+   "bonafide certificate in hindi",
+   "bonafide certificate in marathi",
+   "bonafide certificate in tamil",
+   "bonafide certificate in telugu",
+   "bonafide certificate in kannada",
+   "bonafide certificate in gujarati",
+   "bonafide certificate in bengali",
+   "letterhead",
+   "school office",
+   "principal",
+   "batch",
+   "csv",
+   "pdf",
+   "print",
+   "offline"
+  ],
+  "added": "2026-11-28",
+  "title": {
+   "en": "Bonafide Certificate Maker",
+   "hi": "बोनाफाइड प्रमाण-पत्र मेकर",
+   "bn": "বোনাফাইড শংসাপত্র মেকার",
+   "mr": "बोनाफाईड प्रमाणपत्र मेकर",
+   "gu": "બોનાફાઇડ પ્રમાણપત્ર મેકર",
+   "pa": "ਬੋਨਾਫਾਈਡ ਸਰਟੀਫਿਕੇਟ ਮੇਕਰ",
+   "or": "ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର ମେକର",
+   "ta": "உண்மைச் சான்றிதழ் உருவாக்கி",
+   "te": "బోనఫైడ్ సర్టిఫికెట్ మేకర్",
+   "kn": "ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರ ಮೇಕರ್",
+   "ml": "ബോണഫൈഡ് സർട്ടിഫിക്കറ്റ് മേക്കർ",
+   "ur": "بونافائیڈ سرٹیفکیٹ میکر"
+  },
+  "desc": {
+   "en": "Bonafide, character, study, DOB, fee and other school certificates on your letterhead in 12 languages. Batch print. Stays on device.",
+   "hi": "बोनाफाइड, चरित्र, अध्ययन, जन्म तिथि, फीस आदि स्कूल प्रमाण-पत्र अपने लेटरहेड पर, 12 भाषाओं में। एक साथ कई प्रिंट। डेटा डिवाइस पर रहता है।",
+   "bn": "বোনাফাইড, চরিত্র, অধ্যয়ন, জন্মতারিখ, ফি ইত্যাদি স্কুলের শংসাপত্র আপনার প্যাডে, 12টি ভাষায়। একসঙ্গে অনেক প্রিন্ট। তথ্য ডিভাইসেই থাকে।",
+   "mr": "बोनाफाईड, चारित्र्य, अभ्यास, जन्मतारीख, फी इत्यादी शाळेची प्रमाणपत्रे तुमच्या लेटरहेडवर, 12 भाषांत. एकत्र छपाई. माहिती डिव्हाइसवरच.",
+   "gu": "બોનાફાઇડ, ચારિત્ર્ય, અભ્યાસ, જન્મ તારીખ, ફી વગેરે શાળાનાં પ્રમાણપત્ર તમારા લેટરહેડ પર, 12 ભાષામાં. એક સાથે ઘણી પ્રિન્ટ. માહિતી ડિવાઇસ પર જ.",
+   "pa": "ਬੋਨਾਫਾਈਡ, ਚਰਿੱਤਰ, ਪੜ੍ਹਾਈ, ਜਨਮ ਮਿਤੀ, ਫ਼ੀਸ ਆਦਿ ਸਕੂਲ ਸਰਟੀਫਿਕੇਟ ਤੁਹਾਡੇ ਲੈਟਰਹੈੱਡ ਉੱਤੇ, 12 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ। ਇਕੱਠੇ ਪ੍ਰਿੰਟ। ਡੇਟਾ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ।",
+   "or": "ବୋନାଫାଇଡ୍, ଚରିତ୍ର, ଅଧ୍ୟୟନ, ଜନ୍ମ ତାରିଖ, ଫି ଆଦି ସ୍କୁଲ ପ୍ରମାଣପତ୍ର ଆପଣଙ୍କ ଲେଟରହେଡରେ, 12ଟି ଭାଷାରେ। ଏକାଠି ପ୍ରିଣ୍ଟ। ତଥ୍ୟ ଡିଭାଇସରେ ରହେ।",
+   "ta": "உண்மை, ஒழுக்கம், படிப்பு, பிறந்த தேதி, கட்டணம் போன்ற பள்ளிச் சான்றிதழ்கள் உங்கள் லெட்டர்ஹெட்டில், 12 மொழிகளில். மொத்தமாக அச்சிடலாம்.",
+   "te": "బోనఫైడ్, నడవడిక, స్టడీ, పుట్టిన తేదీ, ఫీజు వంటి పాఠశాల పత్రాలు మీ లెటర్‌హెడ్‌పై, 12 భాషల్లో. ఒకేసారి చాలా ప్రింట్. డేటా పరికరంలోనే.",
+   "kn": "ಬೋನಫೈಡ್, ಚಾರಿತ್ರ್ಯ, ವ್ಯಾಸಂಗ, ಜನ್ಮ ದಿನಾಂಕ, ಶುಲ್ಕ ಮುಂತಾದ ಶಾಲಾ ಪ್ರಮಾಣಪತ್ರಗಳು ನಿಮ್ಮ ಲೆಟರ್‌ಹೆಡ್‌ನಲ್ಲಿ, 12 ಭಾಷೆಗಳಲ್ಲಿ. ಒಟ್ಟಿಗೆ ಮುದ್ರಣ.",
+   "ml": "ബോണഫൈഡ്, സ്വഭാവം, പഠനം, ജനനത്തീയതി, ഫീസ് തുടങ്ങിയ സ്കൂൾ സർട്ടിഫിക്കറ്റുകൾ നിങ്ങളുടെ ലെറ്റർഹെഡിൽ, 12 ഭാഷകളിൽ. ഒരുമിച്ച് പ്രിന്റ്.",
+   "ur": "بونافائیڈ، کردار، تعلیم، تاریخِ پیدائش، فیس وغیرہ اسکول سرٹیفکیٹ آپ کے لیٹر ہیڈ پر، 12 زبانوں میں۔ ایک ساتھ پرنٹ۔ ڈیٹا ڈیوائس پر ہی۔"
+  }
+ },
+ {
   "slug": "certificate-maker",
   "icon": "🏅",
   "category": "teacher-tools",
@@ -1207,6 +1303,7 @@ window.EDU_CATALOG = [
    "bulk",
    "teacher"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Certificate Maker",
    "hi": "प्रमाण पत्र मेकर",
@@ -1263,6 +1360,7 @@ window.EDU_CATALOG = [
    "smartboard",
    "science"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Classroom Noise Meter",
    "hi": "कक्षा शोर मीटर",
@@ -1316,6 +1414,7 @@ window.EDU_CATALOG = [
    "laps",
    "study"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Classroom Timer",
    "hi": "कक्षा टाइमर",
@@ -1373,6 +1472,7 @@ window.EDU_CATALOG = [
    "notes",
    "pages"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Digital Whiteboard",
    "hi": "डिजिटल व्हाइटबोर्ड",
@@ -1436,6 +1536,7 @@ window.EDU_CATALOG = [
    "coaching class",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Fee Receipt Maker",
    "hi": "फीस रसीद मेकर",
@@ -1502,6 +1603,7 @@ window.EDU_CATALOG = [
    "urdu",
    "parents"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Handwriting Practice Sheets",
    "hi": "लिखावट अभ्यास शीट",
@@ -1563,6 +1665,7 @@ window.EDU_CATALOG = [
    "पहचान पत्र",
    "आईडी कार्ड"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "ID Card Maker",
    "hi": "ID कार्ड मेकर",
@@ -1617,6 +1720,7 @@ window.EDU_CATALOG = [
    "buzzer",
    "classroom game"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Join a Live Quiz",
    "hi": "लाइव क्विज़ में शामिल हों",
@@ -1676,6 +1780,7 @@ window.EDU_CATALOG = [
    "DIET",
    "class plan"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Lesson Plan Maker",
    "hi": "पाठ योजना मेकर",
@@ -1734,6 +1839,7 @@ window.EDU_CATALOG = [
    "class game",
    "quiz maker"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Live Class Quiz",
    "hi": "लाइव क्लास क्विज़",
@@ -1786,6 +1892,7 @@ window.EDU_CATALOG = [
    "csv",
    "attendance"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Marks & Report Cards",
    "hi": "अंक और रिपोर्ट कार्ड",
@@ -1837,6 +1944,7 @@ window.EDU_CATALOG = [
    "projector",
    "smartboard"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Name Picker & Groups",
    "hi": "नाम चुनें और ग्रुप बनाएँ",
@@ -1890,6 +1998,7 @@ window.EDU_CATALOG = [
    "treasure hunt",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "QR Code Maker",
    "hi": "QR कोड मेकर",
@@ -1950,6 +2059,7 @@ window.EDU_CATALOG = [
    "प्रश्न पत्र",
    "परीक्षा"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Question Paper Maker",
    "hi": "प्रश्न पत्र मेकर",
@@ -2004,6 +2114,7 @@ window.EDU_CATALOG = [
    "csv",
    "kahoot"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Quiz Maker & Player",
    "hi": "क्विज़ मेकर और प्लेयर",
@@ -2062,6 +2173,7 @@ window.EDU_CATALOG = [
    "copy",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Report Card Remarks",
    "hi": "रिपोर्ट कार्ड टिप्पणियाँ",
@@ -2114,6 +2226,7 @@ window.EDU_CATALOG = [
    "print",
    "offline"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Seating Chart Maker",
    "hi": "सीटिंग चार्ट मेकर",
@@ -2171,6 +2284,7 @@ window.EDU_CATALOG = [
    "csv",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Timetable Maker",
    "hi": "टाइम टेबल मेकर",
@@ -2229,6 +2343,7 @@ window.EDU_CATALOG = [
    "parents",
    "PDF"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Word Puzzle Maker",
    "hi": "शब्द पहेली मेकर",
@@ -2291,6 +2406,7 @@ window.EDU_CATALOG = [
    "class 9",
    "class 10"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Area & Volume Lab",
    "hi": "क्षेत्रफल और आयतन लैब",
@@ -2350,6 +2466,7 @@ window.EDU_CATALOG = [
    "teacher",
    "maths"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Equation Solver with Steps",
    "hi": "समीकरण हल, हर स्टेप के साथ",
@@ -2412,6 +2529,7 @@ window.EDU_CATALOG = [
    "smartboard",
    "ncert"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Fraction Lab",
    "hi": "भिन्न प्रयोगशाला",
@@ -2468,6 +2586,7 @@ window.EDU_CATALOG = [
    "geogebra",
    "calculator"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Graph Plotter",
    "hi": "ग्राफ़ प्लॉटर",
@@ -2533,6 +2652,7 @@ window.EDU_CATALOG = [
    "गणित",
    "वर्कशीट"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Maths Worksheet Generator",
    "hi": "गणित वर्कशीट जनरेटर",
@@ -2591,6 +2711,7 @@ window.EDU_CATALOG = [
    "worksheet",
    "smartboard"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Mental Maths Challenge",
    "hi": "मानसिक गणित चुनौती",
@@ -2647,6 +2768,7 @@ window.EDU_CATALOG = [
    "class 10",
    "simulation"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Probability Lab",
    "hi": "प्रायिकता प्रयोगशाला",
@@ -2721,6 +2843,7 @@ window.EDU_CATALOG = [
    "jee",
    "calculator online free"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Scientific Calculator",
    "hi": "साइंटिफ़िक कैलकुलेटर",
@@ -2784,6 +2907,7 @@ window.EDU_CATALOG = [
    "class 10",
    "class 11"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Statistics Calculator",
    "hi": "सांख्यिकी कैलकुलेटर",
@@ -2843,6 +2967,7 @@ window.EDU_CATALOG = [
    "ratio table",
    "calculator"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Trigonometry Lab",
    "hi": "त्रिकोणमिति लैब",
@@ -2928,6 +3053,7 @@ window.EDU_CATALOG = [
    "cbse",
    "ncert"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Unit Converter",
    "hi": "इकाई परिवर्तक",
@@ -2988,6 +3114,7 @@ window.EDU_CATALOG = [
    "competitive exams",
    "smartboard"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Vedic Maths",
    "hi": "वैदिक गणित",
@@ -3049,6 +3176,7 @@ window.EDU_CATALOG = [
    "अम्ल क्षार",
    "quiz"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Acids, Bases & pH Lab",
    "hi": "अम्ल, क्षार और pH लैब",
@@ -3103,6 +3231,7 @@ window.EDU_CATALOG = [
    "CBSE science",
    "worksheet"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Chemical Equation Balancer",
    "hi": "रासायनिक समीकरण संतुलन",
@@ -3163,6 +3292,7 @@ window.EDU_CATALOG = [
    "class 12",
    "ncert"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Lens & Mirror Ray Lab",
    "hi": "लेंस और दर्पण किरण लैब",
@@ -3223,6 +3353,7 @@ window.EDU_CATALOG = [
    "teacher",
    "simulation"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Motion Graphs Lab",
    "hi": "गति ग्राफ़ लैब",
@@ -3287,6 +3418,7 @@ window.EDU_CATALOG = [
    "simulator",
    "worksheet"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Ohm's Law & Circuits",
    "hi": "ओम का नियम और परिपथ",
@@ -3340,6 +3472,7 @@ window.EDU_CATALOG = [
    "class 9",
    "class 10"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Periodic Table Explorer",
    "hi": "आवर्त सारणी एक्सप्लोरर",
@@ -3391,6 +3524,7 @@ window.EDU_CATALOG = [
    "simulation",
    "kinematics"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Projectile Motion Lab",
    "hi": "प्रक्षेप्य गति लैब",
@@ -3450,6 +3584,7 @@ window.EDU_CATALOG = [
    "hearing range",
    "ultrasound"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Sound & Waves Lab",
    "hi": "ध्वनि और तरंग प्रयोगशाला",
@@ -3509,6 +3644,7 @@ window.EDU_CATALOG = [
    "teacher",
    "informatics practices"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Flowchart & Algorithm Lab",
    "hi": "फ़्लोचार्ट और एल्गोरिदम लैब",
@@ -3567,6 +3703,7 @@ window.EDU_CATALOG = [
    "digital electronics",
    "worksheet"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Logic Gates Lab",
    "hi": "लॉजिक गेट लैब",
@@ -3624,6 +3761,7 @@ window.EDU_CATALOG = [
    "algorithms",
    "computer science"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Maze Solver (Search)",
    "hi": "भूलभुलैया सॉल्वर (सर्च)",
@@ -3683,6 +3821,7 @@ window.EDU_CATALOG = [
    "cbse",
    "class 11"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Number System Converter",
    "hi": "संख्या पद्धति कनवर्टर",
@@ -3738,6 +3877,7 @@ window.EDU_CATALOG = [
    "class 11",
    "class 12"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Python Playground",
    "hi": "Python प्लेग्राउंड",
@@ -3792,6 +3932,7 @@ window.EDU_CATALOG = [
    "data structures",
    "CBSE"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Sorting Algorithms Visualizer",
    "hi": "सॉर्टिंग एल्गोरिदम विज़ुअलाइज़र",
@@ -3846,6 +3987,7 @@ window.EDU_CATALOG = [
    "class 11",
    "class 12"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "SQL Playground",
    "hi": "SQL अभ्यास",
@@ -3898,6 +4040,7 @@ window.EDU_CATALOG = [
    "geometry",
    "programming"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Turtle Coding",
    "hi": "कछुआ कोडिंग",
@@ -3955,6 +4098,7 @@ window.EDU_CATALOG = [
    "class 9",
    "class 11"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Web Page Maker",
    "hi": "वेब पेज मेकर",
@@ -4015,6 +4159,7 @@ window.EDU_CATALOG = [
    "urdu",
    "abc"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Alphabet Explorer",
    "hi": "अक्षर खोजी",
@@ -4072,6 +4217,7 @@ window.EDU_CATALOG = [
    "shop english",
    "pronunciation"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Daily English Words",
    "hi": "रोज़ के अंग्रेज़ी शब्द",
@@ -4139,6 +4285,7 @@ window.EDU_CATALOG = [
    "household",
    "new city"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Learn Indian Languages",
    "hi": "भारतीय भाषाएँ सीखें",
@@ -4195,6 +4342,7 @@ window.EDU_CATALOG = [
    "english",
    "fluency"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Read Aloud",
    "hi": "पढ़कर सुनाएँ",
@@ -4249,6 +4397,7 @@ window.EDU_CATALOG = [
    "class game",
    "phonics"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Spelling Bee",
    "hi": "स्पेलिंग बी",
@@ -4321,6 +4470,7 @@ window.EDU_CATALOG = [
    "offline",
    "typing"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Type in Indian Languages",
    "hi": "भारतीय भाषाओं में टाइप करें",
@@ -4387,6 +4537,7 @@ window.EDU_CATALOG = [
    "AI सर्च",
    "पढ़ाई"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "Ask Your Notes (AI Search)",
    "hi": "अपने नोट्स से पूछें (AI सर्च)",
@@ -4443,6 +4594,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Attendance Calculator",
    "hi": "अटेंडेंस कैलकुलेटर",
@@ -4504,6 +4656,7 @@ window.EDU_CATALOG = [
    "student",
    "teacher"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "CGPA & Percentage Calculator",
    "hi": "CGPA और प्रतिशत कैलकुलेटर",
@@ -4559,6 +4712,7 @@ window.EDU_CATALOG = [
    "english",
    "hindi"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Essay & Word Counter",
    "hi": "निबंध और शब्द गिनती",
@@ -4615,6 +4769,7 @@ window.EDU_CATALOG = [
    "csv",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Exam Study Planner",
    "hi": "परीक्षा स्टडी प्लानर",
@@ -4672,6 +4827,7 @@ window.EDU_CATALOG = [
    "quizlet",
    "anki"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Flashcards",
    "hi": "फ़्लैशकार्ड",
@@ -4724,6 +4880,7 @@ window.EDU_CATALOG = [
    "smartboard",
    "study skills"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Mind Map Maker",
    "hi": "माइंड मैप मेकर",
@@ -4754,6 +4911,70 @@ window.EDU_CATALOG = [
   }
  },
  {
+  "slug": "omr-sheet-maker",
+  "icon": "📝",
+  "category": "study-skills",
+  "grades": "6-12",
+  "audience": [
+   "student",
+   "teacher"
+  ],
+  "needs": [],
+  "tags": [
+   "omr sheet",
+   "omr sheet pdf",
+   "omr sheet 100 questions",
+   "omr sheet 200 questions",
+   "omr sheet 50 questions",
+   "neet omr sheet",
+   "jee omr",
+   "ssc omr",
+   "cuet omr",
+   "omr practice",
+   "omr answer sheet",
+   "bubble sheet",
+   "answer sheet",
+   "mock test",
+   "negative marking",
+   "answer key",
+   "score calculator",
+   "print",
+   "a4",
+   "offline",
+   "ओएमआर शीट",
+   "उत्तर पत्रक"
+  ],
+  "added": "2026-11-28",
+  "title": {
+   "en": "OMR Sheet Maker & Practice",
+   "hi": "OMR शीट मेकर और अभ्यास",
+   "bn": "OMR শিট মেকার ও অনুশীলন",
+   "mr": "OMR शीट मेकर आणि सराव",
+   "gu": "OMR શીટ મેકર અને અભ્યાસ",
+   "pa": "OMR ਸ਼ੀਟ ਮੇਕਰ ਅਤੇ ਅਭਿਆਸ",
+   "or": "OMR ସିଟ୍ ମେକର ଓ ଅଭ୍ୟାସ",
+   "ta": "OMR தாள் மேக்கர் & பயிற்சி",
+   "te": "OMR షీట్ మేకర్ & ప్రాక్టీస్",
+   "kn": "OMR ಶೀಟ್ ಮೇಕರ್ & ಅಭ್ಯಾಸ",
+   "ml": "OMR ഷീറ്റ് മേക്കർ & പരിശീലനം",
+   "ur": "OMR شیٹ میکر اور مشق"
+  },
+  "desc": {
+   "en": "Print an A4 OMR bubble sheet (5 to 300 questions, NEET/JEE/SSC presets), practise on screen with a timer, and score with negative marking.",
+   "hi": "A4 OMR बबल शीट (5 से 300 प्रश्न, NEET/JEE/SSC पैटर्न) छापें, टाइमर के साथ स्क्रीन पर अभ्यास करें और नेगेटिव मार्किंग से अंक जाँचें।",
+   "bn": "A4 OMR বাবল শিট (5 থেকে 300 প্রশ্ন, NEET/JEE/SSC ধাঁচ) ছাপুন, টাইমার দিয়ে স্ক্রিনে অনুশীলন করুন, নেগেটিভ মার্কিং সহ নম্বর দেখুন।",
+   "mr": "A4 OMR बबल शीट (5 ते 300 प्रश्न, NEET/JEE/SSC पॅटर्न) छापा, टायमरसह स्क्रीनवर सराव करा आणि निगेटिव्ह मार्किंगने गुण तपासा.",
+   "gu": "A4 OMR બબલ શીટ (5 થી 300 પ્રશ્નો, NEET/JEE/SSC પેટર્ન) છાપો, ટાઇમર સાથે સ્ક્રીન પર અભ્યાસ કરો અને નેગેટિવ માર્કિંગથી ગુણ તપાસો.",
+   "pa": "A4 OMR ਬਬਲ ਸ਼ੀਟ (5 ਤੋਂ 300 ਪ੍ਰਸ਼ਨ, NEET/JEE/SSC ਪੈਟਰਨ) ਛਾਪੋ, ਟਾਈਮਰ ਨਾਲ ਸਕਰੀਨ ਉੱਤੇ ਅਭਿਆਸ ਕਰੋ ਅਤੇ ਨੈਗੇਟਿਵ ਮਾਰਕਿੰਗ ਨਾਲ ਅੰਕ ਜਾਂਚੋ।",
+   "or": "A4 OMR ବବଲ୍ ସିଟ୍ (5 ରୁ 300 ପ୍ରଶ୍ନ, NEET/JEE/SSC ଢାଞ୍ଚା) ଛାପନ୍ତୁ, ଟାଇମର ସହ ସ୍କ୍ରିନରେ ଅଭ୍ୟାସ କରନ୍ତୁ ଓ ନେଗେଟିଭ୍ ମାର୍କିଂ ସହ ନମ୍ବର ଦେଖନ୍ତୁ।",
+   "ta": "A4 OMR விடைத்தாளை (5 முதல் 300 கேள்விகள், NEET/JEE/SSC முறைகள்) அச்சிடுங்கள், டைமருடன் திரையில் பயிற்சி செய்து, எதிர்மறை மதிப்பெண்ணுடன் சரிபாருங்கள்.",
+   "te": "A4 OMR బబుల్ షీట్ (5 నుండి 300 ప్రశ్నలు, NEET/JEE/SSC విధానాలు) ప్రింట్ చేయండి, టైమర్‌తో స్క్రీన్‌పై ప్రాక్టీస్ చేసి, నెగటివ్ మార్కింగ్‌తో మార్కులు చూడండి.",
+   "kn": "A4 OMR ಬಬಲ್ ಶೀಟ್ (5 ರಿಂದ 300 ಪ್ರಶ್ನೆ, NEET/JEE/SSC ಮಾದರಿ) ಮುದ್ರಿಸಿ, ಟೈಮರ್ ಜೊತೆ ಪರದೆಯಲ್ಲಿ ಅಭ್ಯಾಸ ಮಾಡಿ, ನೆಗೆಟಿವ್ ಮಾರ್ಕಿಂಗ್‌ನೊಂದಿಗೆ ಅಂಕ ನೋಡಿ.",
+   "ml": "A4 OMR ബബിൾ ഷീറ്റ് (5 മുതൽ 300 ചോദ്യം, NEET/JEE/SSC രീതികൾ) പ്രിന്റ് ചെയ്യാം, ടൈമറോടെ സ്ക്രീനിൽ പരിശീലിക്കാം, നെഗറ്റീവ് മാർക്കിങ്ങോടെ മാർക്ക് നോക്കാം.",
+   "ur": "A4 OMR ببل شیٹ (5 سے 300 سوال، NEET/JEE/SSC پیٹرن) چھاپیں، ٹائمر کے ساتھ اسکرین پر مشق کریں اور نیگیٹو مارکنگ سے نمبر دیکھیں۔"
+  }
+ },
+ {
   "slug": "typing-tutor",
   "icon": "⌨️",
   "category": "study-skills",
@@ -4777,6 +4998,7 @@ window.EDU_CATALOG = [
    "hindi",
    "computer lab"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Typing Tutor",
    "hi": "टाइपिंग ट्यूटर",
@@ -4845,6 +5067,7 @@ window.EDU_CATALOG = [
    "offline",
    "free"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "Face Blur for Safe Sharing",
    "hi": "चेहरा ब्लर: सुरक्षित शेयरिंग",
@@ -4905,6 +5128,7 @@ window.EDU_CATALOG = [
    "quiz",
    "game"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Fake News Detective",
    "hi": "फ़ेक न्यूज़ डिटेक्टिव",
@@ -4957,6 +5181,7 @@ window.EDU_CATALOG = [
    "quiz",
    "generator"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Password Strength Lab",
    "hi": "पासवर्ड ताक़त लैब",
@@ -5009,6 +5234,7 @@ window.EDU_CATALOG = [
    "cybercrime",
    "game"
   ],
+  "added": "2026-10-03",
   "title": {
    "en": "Spot the Scam",
    "hi": "धोखा पहचानो",
@@ -5071,6 +5297,7 @@ window.EDU_CATALOG = [
    "1930",
    "certificate"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Workplace Scam & Cyber Drill",
    "hi": "ऑफिस स्कैम व साइबर ड्रिल",
@@ -5129,6 +5356,7 @@ window.EDU_CATALOG = [
    "print",
    "offline"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Barcode & MRP Label Maker",
    "hi": "बारकोड और MRP लेबल मेकर",
@@ -5190,6 +5418,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Cash Counter",
    "hi": "कैश काउंटर",
@@ -5277,6 +5506,7 @@ window.EDU_CATALOG = [
    "creator",
    "agency"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "GST Calculator & GSTIN Checker",
    "hi": "GST कैलकुलेटर और GSTIN जाँच",
@@ -5344,6 +5574,7 @@ window.EDU_CATALOG = [
    "pdf",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "GST Invoice & Quotation Maker",
    "hi": "GST इनवॉइस और कोटेशन मेकर",
@@ -5410,6 +5641,7 @@ window.EDU_CATALOG = [
    "offline",
    "tesseract"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Image to Text (OCR)",
    "hi": "इमेज से टेक्स्ट (OCR)",
@@ -5472,6 +5704,7 @@ window.EDU_CATALOG = [
    "coaching",
    "creator"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Kruti Dev - Unicode Converter",
    "hi": "कृतिदेव - यूनिकोड कन्वर्टर",
@@ -5531,6 +5764,7 @@ window.EDU_CATALOG = [
    "workshop",
    "classroom"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Live Poll & Voting",
    "hi": "लाइव पोल और वोटिंग",
@@ -5592,6 +5826,7 @@ window.EDU_CATALOG = [
    "printable",
    "A4"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Notice & Circular Maker",
    "hi": "सूचना और परिपत्र मेकर",
@@ -5619,6 +5854,74 @@ window.EDU_CATALOG = [
    "kn": "ಶಾಲೆ, ಸೊಸೈಟಿ ಅಥವಾ ಕಚೇರಿಗಾಗಿ ಅಚ್ಚುಕಟ್ಟಾದ ಸೂಚನೆ ಅಥವಾ ಸುತ್ತೋಲೆ: 12 ಭಾಷೆಗಳಲ್ಲಿ ಸಿದ್ಧ ಮಾದರಿಗಳು, A4 ಮುದ್ರಣ, PDF, WhatsApp ಗಾಗಿ ಚಿತ್ರ.",
    "ml": "സ്കൂൾ, സൊസൈറ്റി അല്ലെങ്കിൽ ഓഫീസിനായി വൃത്തിയുള്ള അറിയിപ്പോ സർക്കുലറോ: 12 ഭാഷകളിൽ തയ്യാറായ മാതൃകകൾ, A4 പ്രിന്റ്, PDF, WhatsApp നുള്ള ചിത്രം.",
    "ur": "اسکول، سوسائٹی یا دفتر کے لیے صاف نوٹس یا سرکلر بنائیں: 12 زبانوں میں تیار نمونے، A4 پرنٹ، PDF اور WhatsApp کے لیے تصویر۔"
+  }
+ },
+ {
+  "slug": "hr-letter-maker",
+  "icon": "📃",
+  "category": "business",
+  "grades": "all",
+  "audience": [
+   "teacher"
+  ],
+  "needs": [],
+  "tags": [
+   "offer letter format",
+   "appointment letter format",
+   "experience letter",
+   "experience certificate format",
+   "relieving letter",
+   "salary certificate",
+   "internship certificate",
+   "internship offer letter",
+   "joining letter",
+   "employment verification letter",
+   "address proof letter from employer",
+   "NOC from employer",
+   "no objection certificate",
+   "increment letter",
+   "promotion letter",
+   "confirmation letter",
+   "HR letters",
+   "letterhead",
+   "pdf",
+   "print",
+   "hindi",
+   "offline",
+   "small business",
+   "shop",
+   "school",
+   "clinic",
+   "startup"
+  ],
+  "added": "2026-11-28",
+  "title": {
+   "en": "Offer & Experience Letter Maker",
+   "hi": "ऑफ़र और अनुभव पत्र मेकर",
+   "bn": "অফার ও অভিজ্ঞতা পত্র মেকার",
+   "mr": "ऑफर व अनुभव पत्र मेकर",
+   "gu": "ઑફર અને અનુભવ પત્ર મેકર",
+   "pa": "ਆਫ਼ਰ ਅਤੇ ਤਜਰਬਾ ਪੱਤਰ ਮੇਕਰ",
+   "or": "ଅଫର୍ ଓ ଅଭିଜ୍ଞତା ପତ୍ର ମେକର୍",
+   "ta": "வேலை வாய்ப்பு & அனுபவக் கடிதம்",
+   "te": "ఆఫర్ & అనుభవ లేఖ మేకర్",
+   "kn": "ಆಫರ್ ಮತ್ತು ಅನುಭವ ಪತ್ರ ಮೇಕರ್",
+   "ml": "ഓഫർ & എക്സ്പീരിയൻസ് ലെറ്റർ മേക്കർ",
+   "ur": "آفر اور تجربہ لیٹر میکر"
+  },
+  "desc": {
+   "en": "Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF.",
+   "hi": "अपने लेटरहेड पर ऑफ़र, नियुक्ति, अनुभव, कार्यमुक्ति, वेतन, NOC और इंटर्नशिप पत्र 12 भाषाओं में। प्रिंट या PDF।",
+   "bn": "নিজের লেটারহেডে অফার, নিয়োগ, অভিজ্ঞতা, রিলিভিং, বেতন, NOC ও ইন্টার্নশিপ চিঠি ১২টি ভাষায়। প্রিন্ট বা PDF।",
+   "mr": "आपल्या लेटरहेडवर ऑफर, नियुक्ती, अनुभव, कार्यमुक्ती, पगार, NOC व इंटर्नशिप पत्रे 12 भाषांत. प्रिंट किंवा PDF.",
+   "gu": "આપના લેટરહેડ પર ઑફર, નિમણૂક, અનુભવ, રિલીવિંગ, પગાર, NOC અને ઇન્ટર્નશિપ પત્રો 12 ભાષામાં. પ્રિન્ટ કે PDF.",
+   "pa": "ਆਪਣੇ ਲੈਟਰਹੈੱਡ ਉੱਤੇ ਆਫ਼ਰ, ਨਿਯੁਕਤੀ, ਤਜਰਬਾ, ਰਿਲੀਵਿੰਗ, ਤਨਖਾਹ, NOC ਅਤੇ ਇੰਟਰਨਸ਼ਿਪ ਪੱਤਰ 12 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ। ਪ੍ਰਿੰਟ ਜਾਂ PDF।",
+   "or": "ନିଜ ଲେଟରହେଡରେ ଅଫର୍, ନିଯୁକ୍ତି, ଅଭିଜ୍ଞତା, କାର୍ଯ୍ୟମୁକ୍ତି, ଦରମା, NOC ଓ ଇଣ୍ଟର୍ନସିପ୍ ପତ୍ର 12ଟି ଭାଷାରେ। ପ୍ରିଣ୍ଟ ବା PDF।",
+   "ta": "உங்கள் லெட்டர்ஹெட்டில் வேலை வாய்ப்பு, நியமனம், அனுபவம், விடுவிப்பு, சம்பளம், NOC, பயிற்சிப் பணிக் கடிதங்கள் 12 மொழிகளில்.",
+   "te": "మీ లెటర్‌హెడ్‌పై ఆఫర్, నియామకం, అనుభవం, రిలీవింగ్, జీతం, NOC, ఇంటర్న్‌షిప్ లేఖలు 12 భాషల్లో. ప్రింట్ లేదా PDF.",
+   "kn": "ನಿಮ್ಮ ಲೆಟರ್‌ಹೆಡ್‌ನಲ್ಲಿ ಆಫರ್, ನೇಮಕಾತಿ, ಅನುಭವ, ಬಿಡುಗಡೆ, ಸಂಬಳ, NOC ಮತ್ತು ಇಂಟರ್ನ್‌ಶಿಪ್ ಪತ್ರಗಳು 12 ಭಾಷೆಗಳಲ್ಲಿ.",
+   "ml": "നിങ്ങളുടെ ലെറ്റർഹെഡിൽ ഓഫർ, നിയമനം, പ്രവൃത്തിപരിചയം, റിലീവിംഗ്, ശമ്പളം, NOC, ഇന്റേൺഷിപ്പ് കത്തുകൾ 12 ഭാഷകളിൽ.",
+   "ur": "اپنے لیٹر ہیڈ پر آفر، تقرری، تجربہ، ریلیونگ، تنخواہ، NOC اور انٹرن شپ خطوط 12 زبانوں میں۔ پرنٹ یا PDF۔"
   }
  },
  {
@@ -5665,6 +5968,7 @@ window.EDU_CATALOG = [
    "offline",
    "ilovepdf alternative"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "PDF Merge, Split & Organise",
    "hi": "PDF जोड़ें, बाँटें और व्यवस्थित करें",
@@ -5723,6 +6027,7 @@ window.EDU_CATALOG = [
    "offline",
    "invoice"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Quotation Maker",
    "hi": "कोटेशन मेकर",
@@ -5785,6 +6090,7 @@ window.EDU_CATALOG = [
    "salaried",
    "offline"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Rent Receipt Maker (HRA)",
    "hi": "किराया रसीद मेकर (HRA)",
@@ -5845,6 +6151,7 @@ window.EDU_CATALOG = [
    "veg",
    "price list"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Restaurant Menu Card Maker",
    "hi": "रेस्टोरेंट मेन्यू कार्ड मेकर",
@@ -5905,6 +6212,7 @@ window.EDU_CATALOG = [
    "tax year 2026-27",
    "calculator"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Salary & Income Tax Calculator",
    "hi": "सैलरी और इनकम टैक्स कैलकुलेटर",
@@ -5963,6 +6271,7 @@ window.EDU_CATALOG = [
    "office",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Salary Slip Maker",
    "hi": "सैलरी स्लिप मेकर",
@@ -6036,6 +6345,7 @@ window.EDU_CATALOG = [
    "privacy",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Screen Recorder",
    "hi": "स्क्रीन रिकॉर्डर",
@@ -6105,6 +6415,7 @@ window.EDU_CATALOG = [
    "offline",
    "ilovepdf alternative"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Sign & Fill PDF",
    "hi": "PDF पर साइन करें और भरें",
@@ -6158,6 +6469,7 @@ window.EDU_CATALOG = [
    "csv",
    "backup"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Stock Register",
    "hi": "स्टॉक रजिस्टर",
@@ -6209,6 +6521,7 @@ window.EDU_CATALOG = [
    "ist to pst",
    "ist to gmt"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Time Zone Meeting Planner",
    "hi": "टाइम ज़ोन मीटिंग प्लानर",
@@ -6268,6 +6581,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Udhaar Khata (Credit Book)",
    "hi": "उधार खाता",
@@ -6327,6 +6641,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "UPI QR & Payment Standee",
    "hi": "UPI QR और पेमेंट स्टैंडी",
@@ -6388,6 +6703,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Visiting Card Maker",
    "hi": "विज़िटिंग कार्ड मेकर",
@@ -6457,6 +6773,7 @@ window.EDU_CATALOG = [
    "shop",
    "creator"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "AI Background Remover",
    "hi": "AI बैकग्राउंड रिमूवर",
@@ -6520,6 +6837,7 @@ window.EDU_CATALOG = [
    "logo",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Colour Palette Tool",
    "hi": "रंग पैलेट टूल",
@@ -6580,6 +6898,7 @@ window.EDU_CATALOG = [
    "privacy",
    "dpdp"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Excel to Contacts (VCF)",
    "hi": "Excel से कॉन्टैक्ट (VCF)",
@@ -6648,6 +6967,7 @@ window.EDU_CATALOG = [
    "design",
    "print"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Festival Greeting & Offer Poster",
    "hi": "त्योहार शुभकामना और ऑफ़र पोस्टर",
@@ -6711,6 +7031,7 @@ window.EDU_CATALOG = [
    "no upload",
    "private"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "GIF Maker",
    "hi": "GIF मेकर",
@@ -6783,6 +7104,7 @@ window.EDU_CATALOG = [
    "social media",
    "offline"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Image Compressor & Resizer",
    "hi": "इमेज कंप्रेसर और रीसाइज़र",
@@ -6846,6 +7168,7 @@ window.EDU_CATALOG = [
    "no upload",
    "private"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Logo Maker",
    "hi": "लोगो मेकर",
@@ -6902,6 +7225,7 @@ window.EDU_CATALOG = [
    "kyc copy watermark",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Photo Watermark",
    "hi": "फ़ोटो वॉटरमार्क",
@@ -6964,6 +7288,7 @@ window.EDU_CATALOG = [
    "offer",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Social Post Resizer",
    "hi": "सोशल पोस्ट रीसाइज़र",
@@ -7021,6 +7346,7 @@ window.EDU_CATALOG = [
    "मीम मेकर",
    "व्हाट्सएप स्टिकर"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Sticker & Meme Maker",
    "hi": "स्टिकर और मीम मेकर",
@@ -7078,6 +7404,7 @@ window.EDU_CATALOG = [
    "bulk utm",
    "csv"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "UTM Campaign Link Builder",
    "hi": "UTM कैंपेन लिंक बिल्डर",
@@ -7135,6 +7462,7 @@ window.EDU_CATALOG = [
    "festival offer",
    "whatsapp link generator"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "WhatsApp Business Link Kit",
    "hi": "WhatsApp बिज़नेस लिंक किट",
@@ -7187,6 +7515,7 @@ window.EDU_CATALOG = [
    "shorts",
    "clickbait"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "YouTube Thumbnail Maker",
    "hi": "YouTube थंबनेल मेकर",
@@ -7250,6 +7579,7 @@ window.EDU_CATALOG = [
    "family",
    "calculator"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Age & Date Calculator",
    "hi": "आयु और तारीख़ कैलकुलेटर",
@@ -7320,6 +7650,7 @@ window.EDU_CATALOG = [
    "offline",
    "private"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "AI Photo Enhancer",
    "hi": "AI फ़ोटो एन्हांसर",
@@ -7391,6 +7722,7 @@ window.EDU_CATALOG = [
    "chrome ai",
    "gemini nano"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "AI Text Summarizer",
    "hi": "AI टेक्स्ट सारांश",
@@ -7462,6 +7794,7 @@ window.EDU_CATALOG = [
    "pdf",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Application & Letter Writer",
    "hi": "आवेदन और पत्र लेखक",
@@ -7523,6 +7856,7 @@ window.EDU_CATALOG = [
    "आवाज़ रिकॉर्डर",
    "रिंगटोन"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Audio Recorder & Trimmer",
    "hi": "ऑडियो रिकॉर्डर और ट्रिमर",
@@ -7583,6 +7917,7 @@ window.EDU_CATALOG = [
    "cricket ka score",
    "whatsapp"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Cricket Scorer",
    "hi": "क्रिकेट स्कोरर",
@@ -7610,6 +7945,69 @@ window.EDU_CATALOG = [
    "kn": "ಗಲ್ಲಿ, ಶಾಲೆ, ಆಫೀಸ್ ಕ್ರಿಕೆಟ್ ಸ್ಕೋರ್ ಪ್ರತಿ ಎಸೆತಕ್ಕೂ: ಲೈವ್ ಸ್ಕೋರ್, ರನ್ ರೇಟ್, ಗುರಿ, ಪೂರ್ಣ ಸ್ಕೋರ್‌ಕಾರ್ಡ್, WhatsApp ಸಾರಾಂಶ. ಆಫ್‌ಲೈನ್.",
    "ml": "ഗല്ലി, സ്കൂൾ, ഓഫീസ് ക്രിക്കറ്റ് സ്കോർ ഓരോ പന്തിലും: ലൈവ് സ്കോർ, റൺ റേറ്റ്, ലക്ഷ്യം, മുഴുവൻ സ്കോർകാർഡ്, WhatsApp സംഗ്രഹം. ഓഫ്‌ലൈൻ.",
    "ur": "گلی، اسکول اور دفتر کی کرکٹ کا اسکور ہر گیند پر: لائیو اسکور، رن ریٹ، ہدف، پورا اسکور کارڈ اور WhatsApp خلاصہ۔ آف لائن۔"
+  }
+ },
+ {
+  "slug": "document-scanner",
+  "icon": "📄",
+  "category": "everyday",
+  "grades": "all",
+  "audience": [
+   "teacher",
+   "student"
+  ],
+  "needs": [],
+  "tags": [
+   "document scanner",
+   "photo to pdf",
+   "scan to pdf",
+   "camscanner alternative",
+   "scan documents",
+   "marksheet scan",
+   "aadhaar scan",
+   "certificate scan",
+   "notes to pdf",
+   "b&w scan",
+   "black and white scan",
+   "jpg to pdf",
+   "crop document",
+   "perspective correction",
+   "remove shadow",
+   "pdf under 200 kb",
+   "multiple pages pdf",
+   "no watermark",
+   "offline",
+   "no upload",
+   "private"
+  ],
+  "added": "2026-11-28",
+  "title": {
+   "en": "Document Scanner: Photo to PDF",
+   "hi": "डॉक्यूमेंट स्कैनर: फोटो से PDF",
+   "bn": "ডকুমেন্ট স্ক্যানার: ছবি থেকে PDF",
+   "mr": "डॉक्युमेंट स्कॅनर: फोटोपासून PDF",
+   "gu": "ડોક્યુમેન્ટ સ્કેનર: ફોટોમાંથી PDF",
+   "pa": "ਡਾਕੂਮੈਂਟ ਸਕੈਨਰ: ਫੋਟੋ ਤੋਂ PDF",
+   "or": "ଡକ୍ୟୁମେଣ୍ଟ ସ୍କାନର୍: ଫଟୋରୁ PDF",
+   "ta": "ஆவண ஸ்கேனர்: படத்திலிருந்து PDF",
+   "te": "డాక్యుమెంట్ స్కానర్: ఫోటో నుంచి PDF",
+   "kn": "ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನರ್: ಫೋಟೋದಿಂದ PDF",
+   "ml": "ഡോക്യുമെന്റ് സ്കാനർ: ഫോട്ടോയിൽ നിന്ന് PDF",
+   "ur": "دستاویز اسکینر: تصویر سے PDF"
+  },
+  "desc": {
+   "en": "Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded.",
+   "hi": "मार्कशीट, नोट्स और फ़ॉर्म की फोटो से साफ़ स्कैन PDF या JPG। टेढ़ापन और छाया ठीक, कोई वॉटरमार्क नहीं, कुछ अपलोड नहीं।",
+   "bn": "মার্কশিট, নোট আর ফর্মের ছবি থেকে পরিষ্কার স্ক্যান PDF বা JPG। বাঁকা ভাব আর ছায়া ঠিক হয়, ওয়াটারমার্ক নেই, কিছুই আপলোড হয় না।",
+   "mr": "मार्कशीट, नोट्स आणि फॉर्मच्या फोटोपासून स्वच्छ स्कॅन PDF किंवा JPG. तिरकेपणा आणि सावली दूर, वॉटरमार्क नाही, काहीही अपलोड नाही.",
+   "gu": "માર્કશીટ, નોટ્સ અને ફોર્મના ફોટામાંથી ચોખ્ખી સ્કેન PDF કે JPG. ત્રાંસ અને પડછાયો દૂર, વૉટરમાર્ક નહીં, કશું અપલોડ નહીં.",
+   "pa": "ਮਾਰਕਸ਼ੀਟ, ਨੋਟਸ ਅਤੇ ਫ਼ਾਰਮ ਦੀਆਂ ਫੋਟੋਆਂ ਤੋਂ ਸਾਫ਼ ਸਕੈਨ PDF ਜਾਂ JPG। ਟੇਢਾਪਣ ਅਤੇ ਛਾਂ ਠੀਕ, ਕੋਈ ਵਾਟਰਮਾਰਕ ਨਹੀਂ, ਕੁਝ ਅੱਪਲੋਡ ਨਹੀਂ।",
+   "or": "ମାର୍କସିଟ୍, ନୋଟ୍ସ ଓ ଫର୍ମର ଫଟୋରୁ ସଫା ସ୍କାନ୍ PDF ବା JPG। ବଙ୍କା ଓ ଛାଇ ଠିକ୍, ୱାଟରମାର୍କ ନାହିଁ, କିଛି ଅପଲୋଡ୍ ନାହିଁ।",
+   "ta": "மதிப்பெண் சான்றிதழ், குறிப்புகள், படிவங்களின் படங்களிலிருந்து சுத்தமான ஸ்கேன் PDF அல்லது JPG. சாய்வும் நிழலும் சரியாகும், வாட்டர்மார்க் இல்லை, பதிவேற்றம் இல்லை.",
+   "te": "మార్క్‌షీట్లు, నోట్స్, ఫారాల ఫోటోల నుంచి శుభ్రమైన స్కాన్ PDF లేదా JPG. వంకర, నీడ సరిచేస్తుంది, వాటర్‌మార్క్ లేదు, ఏదీ అప్‌లోడ్ కాదు.",
+   "kn": "ಮಾರ್ಕ್ಸ್ ಕಾರ್ಡ್, ನೋಟ್ಸ್, ಫಾರ್ಮ್‌ಗಳ ಫೋಟೋದಿಂದ ಸ್ವಚ್ಛ ಸ್ಕ್ಯಾನ್ PDF ಅಥವಾ JPG. ಓರೆ ಮತ್ತು ನೆರಳು ಸರಿ, ವಾಟರ್‌ಮಾರ್ಕ್ ಇಲ್ಲ, ಏನೂ ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ.",
+   "ml": "മാർക്ക് ലിസ്റ്റ്, നോട്ടുകൾ, ഫോമുകൾ എന്നിവയുടെ ഫോട്ടോയിൽ നിന്ന് വൃത്തിയുള്ള സ്കാൻ PDF അല്ലെങ്കിൽ JPG. ചരിവും നിഴലും മാറ്റും, വാട്ടർമാർക്ക് ഇല്ല, അപ്‌ലോഡ് ഇല്ല.",
+   "ur": "مارک شیٹ، نوٹس اور فارم کی تصویروں سے صاف اسکین PDF یا JPG۔ ٹیڑھاپن اور سایہ ٹھیک، کوئی واٹر مارک نہیں، کچھ اپ لوڈ نہیں۔"
   }
  },
  {
@@ -7644,6 +8042,7 @@ window.EDU_CATALOG = [
    "student",
    "teacher"
   ],
+  "added": "2026-10-20",
   "title": {
    "en": "Electricity Bill Calculator",
    "hi": "बिजली बिल कैलकुलेटर",
@@ -7720,6 +8119,7 @@ window.EDU_CATALOG = [
    "gst",
    "csv"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "EMI, SIP & FD Calculator",
    "hi": "EMI, SIP और FD कैलकुलेटर",
@@ -7789,6 +8189,7 @@ window.EDU_CATALOG = [
    "office",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Form Photo & Signature Resizer",
    "hi": "फ़ॉर्म फ़ोटो और सिग्नेचर रीसाइज़र",
@@ -7875,6 +8276,7 @@ window.EDU_CATALOG = [
    "platinum",
    "silver 925"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Gold & Silver Price Calculator",
    "hi": "सोना-चाँदी दाम कैलकुलेटर",
@@ -7943,6 +8345,7 @@ window.EDU_CATALOG = [
    "calculator",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Health Calculators",
    "hi": "सेहत कैलकुलेटर",
@@ -8005,6 +8408,7 @@ window.EDU_CATALOG = [
    "family",
    "canva"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Invitation Card Maker",
    "hi": "निमंत्रण कार्ड मेकर",
@@ -8068,6 +8472,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Kitchen Recipe Finder",
    "hi": "रेसिपी खोजें: रसोई में क्या है?",
@@ -8098,6 +8503,91 @@ window.EDU_CATALOG = [
   }
  },
  {
+  "slug": "land-area-converter",
+  "icon": "🌾",
+  "category": "everyday",
+  "grades": "all",
+  "audience": [
+   "teacher",
+   "student"
+  ],
+  "needs": [],
+  "tags": [
+   "land area converter",
+   "land area calculator",
+   "bigha to acre",
+   "bigha to square feet",
+   "bigha to sq ft",
+   "bigha to hectare",
+   "acre to bigha",
+   "guntha to square feet",
+   "guntha to acre",
+   "cent to square feet",
+   "cent to acre",
+   "katha to square feet",
+   "kattha",
+   "gaj to square feet",
+   "sq yard",
+   "marla",
+   "kanal",
+   "killa",
+   "biswa",
+   "biswansi",
+   "dhur",
+   "dismil",
+   "decimal",
+   "decimal to square feet",
+   "hectare",
+   "are",
+   "ground",
+   "ankanam",
+   "nali",
+   "vigha",
+   "lessa",
+   "chatak",
+   "plot area calculator",
+   "plot price calculator",
+   "land rate per sq ft",
+   "heron formula",
+   "jamin napna",
+   "zameen ka hisab",
+   "bigha kitna hota hai",
+   "khatauni",
+   "7/12",
+   "patta",
+   "jamabandi"
+  ],
+  "added": "2026-11-28",
+  "title": {
+   "en": "Land Area Converter & Calculator",
+   "hi": "भूमि क्षेत्रफल कन्वर्टर और कैलकुलेटर",
+   "bn": "জমির মাপ কনভার্টার ও ক্যালকুলেটর",
+   "mr": "जमीन क्षेत्रफळ कन्व्हर्टर व कॅल्क्युलेटर",
+   "gu": "જમીન ક્ષેત્રફળ કન્વર્ટર અને કેલ્ક્યુલેટર",
+   "pa": "ਜ਼ਮੀਨ ਰਕਬਾ ਕਨਵਰਟਰ ਤੇ ਕੈਲਕੁਲੇਟਰ",
+   "or": "ଜମି କ୍ଷେତ୍ରଫଳ କନଭର୍ଟର ଓ କାଲକୁଲେଟର",
+   "ta": "நில அளவு மாற்றி & கணக்கி",
+   "te": "భూమి విస్తీర్ణం కన్వర్టర్ & కాలిక్యులేటర్",
+   "kn": "ಭೂಮಿ ವಿಸ್ತೀರ್ಣ ಪರಿವರ್ತಕ & ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+   "ml": "ഭൂമി വിസ്തീർണം കൺവെർട്ടർ & കാൽക്കുലേറ്റർ",
+   "ur": "زمین رقبہ کنورٹر اور کیلکولیٹر"
+  },
+  "desc": {
+   "en": "Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit.",
+   "hi": "राज्य के हिसाब से बीघा, कट्ठा, गुंठा, सेंट, कनाल, एकड़, हेक्टेयर और वर्ग फुट, भुजाओं से प्लॉट का क्षेत्रफल और ज़मीन का दाम।",
+   "bn": "রাজ্য অনুযায়ী বিঘা, কাঠা, শতক, একর, হেক্টর আর বর্গফুট, বাহু থেকে প্লটের ক্ষেত্রফল আর জমির দাম।",
+   "mr": "राज्यानुसार गुंठा, एकर, हेक्टर, आर, बिघा आणि चौरस फूट, बाजूंवरून प्लॉटचे क्षेत्रफळ आणि जमिनीची किंमत.",
+   "gu": "રાજ્ય પ્રમાણે વીઘા, ગુંઠા, ચોરસ વાર, એકર, હેક્ટર અને ચોરસ ફૂટ, બાજુઓ પરથી પ્લોટનું ક્ષેત્રફળ અને જમીનની કિંમત.",
+   "pa": "ਰਾਜ ਮੁਤਾਬਕ ਕਿੱਲਾ, ਕਨਾਲ, ਮਰਲਾ, ਏਕੜ, ਹੈਕਟੇਅਰ ਅਤੇ ਵਰਗ ਫੁੱਟ, ਪਾਸਿਆਂ ਤੋਂ ਪਲਾਟ ਦਾ ਰਕਬਾ ਅਤੇ ਜ਼ਮੀਨ ਦੀ ਕੀਮਤ।",
+   "or": "ରାଜ୍ୟ ଅନୁସାରେ ଡିସମିଲ, ଏକର, ହେକ୍ଟର, ବିଘା ଓ ବର୍ଗଫୁଟ, ବାହୁରୁ ପ୍ଲଟ କ୍ଷେତ୍ରଫଳ ଓ ଜମି ଦାମ।",
+   "ta": "மாநில அளவுப்படி கிரவுண்ட், சென்ட், ஏக்கர், ஹெக்டேர், சதுர அடி; பக்கங்களிலிருந்து மனைப் பரப்பு, நில விலை.",
+   "te": "రాష్ట్రాల వారీగా ఎకరం, గుంట, సెంటు, అంకణం, గజం, హెక్టారు; భుజాల నుండి ప్లాట్ విస్తీర్ణం, భూమి ధర.",
+   "kn": "ರಾಜ್ಯವಾರು ಎಕರೆ, ಗುಂಟೆ, ಸೆಂಟ್, ಹೆಕ್ಟೇರ್, ಚದರ ಅಡಿ; ಬದಿಗಳಿಂದ ನಿವೇಶನ ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಜಮೀನಿನ ಬೆಲೆ.",
+   "ml": "സംസ്ഥാനമനുസരിച്ച് സെന്റ്, ആർ, ഹെക്ടർ, ഏക്കർ, ചതുരശ്ര അടി; വശങ്ങളിൽ നിന്ന് പ്ലോട്ട് വിസ്തീർണവും ഭൂമി വിലയും.",
+   "ur": "ریاست کے حساب سے بیگھہ، کٹھا، کنال، مرلہ، ایکڑ، ہیکٹر اور مربع فٹ، اطراف سے پلاٹ کا رقبہ اور زمین کی قیمت۔"
+  }
+ },
+ {
   "slug": "biodata-maker",
   "icon": "💍",
   "category": "everyday",
@@ -8125,6 +8615,7 @@ window.EDU_CATALOG = [
    "individual",
    "everyone"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Marriage Biodata Maker",
    "hi": "शादी का बायोडाटा मेकर",
@@ -8185,6 +8676,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Monthly Budget Planner",
    "hi": "महीने का बजट प्लानर",
@@ -8255,6 +8747,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Monthly Hisab: Milk, Maid, Paper",
    "hi": "महीने का हिसाब: दूध, कामवाली, अख़बार",
@@ -8317,6 +8810,7 @@ window.EDU_CATALOG = [
    "no upload",
    "private"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Passport Photo Sheet Maker",
    "hi": "पासपोर्ट फोटो शीट मेकर",
@@ -8386,6 +8880,7 @@ window.EDU_CATALOG = [
    "shop",
    "freelancer"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "PDF Compress & JPG to PDF",
    "hi": "PDF कंप्रेस और JPG से PDF",
@@ -8463,6 +8958,7 @@ window.EDU_CATALOG = [
    "ncert",
    "step by step"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Percentage & Marks Calculator",
    "hi": "प्रतिशत और अंक कैलकुलेटर",
@@ -8524,6 +9020,7 @@ window.EDU_CATALOG = [
    "no upload",
    "private"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Photo Collage Maker",
    "hi": "फोटो कोलाज मेकर",
@@ -8589,6 +9086,7 @@ window.EDU_CATALOG = [
    "calendar 2028",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Printable Calendar Maker",
    "hi": "प्रिंट करने वाला कैलेंडर मेकर",
@@ -8647,6 +9145,7 @@ window.EDU_CATALOG = [
    "privacy",
    "no upload"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "QR & Barcode Scanner",
    "hi": "QR और बारकोड स्कैनर",
@@ -8704,6 +9203,7 @@ window.EDU_CATALOG = [
    "professional",
    "interview"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Resume & CV Builder",
    "hi": "रिज़्यूमे और CV बनाएँ",
@@ -8772,6 +9272,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Shagun Register: Gift Book",
    "hi": "शगुन रजिस्टर: तोहफ़ों की कॉपी",
@@ -8846,6 +9347,7 @@ window.EDU_CATALOG = [
    "family",
    "offline"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Shopping Calculator",
    "hi": "शॉपिंग कैलकुलेटर",
@@ -8901,6 +9403,7 @@ window.EDU_CATALOG = [
    "dastakhat",
    "privacy"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Signature Maker",
    "hi": "सिग्नेचर मेकर",
@@ -8960,6 +9463,7 @@ window.EDU_CATALOG = [
    "offline",
    "privacy"
   ],
+  "added": "2026-10-04",
   "title": {
    "en": "Split Bill & Trip Expenses",
    "hi": "बिल बाँटें और ट्रिप का हिसाब",
@@ -9018,6 +9522,7 @@ window.EDU_CATALOG = [
    "harmonium",
    "guitar"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Sur & Taal Trainer",
    "hi": "सुर और ताल ट्रेनर",
@@ -9079,6 +9584,7 @@ window.EDU_CATALOG = [
    "office party game",
    "offline"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Tambola Tickets & Caller",
    "hi": "तंबोला टिकट और नंबर कॉलर",
@@ -9136,6 +9642,7 @@ window.EDU_CATALOG = [
    "likhai",
    "sulekh"
   ],
+  "added": "2026-11-14",
   "title": {
    "en": "Text to Handwriting",
    "hi": "टेक्स्ट से हैंडराइटिंग",
@@ -9204,6 +9711,7 @@ window.EDU_CATALOG = [
    "line hatao",
    "duplicate hatao"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Text Tools: Clean & Compare",
    "hi": "टेक्स्ट टूल्स: साफ़ करें और मिलाएँ",
@@ -9269,6 +9777,7 @@ window.EDU_CATALOG = [
    "बोलकर लिखें",
    "सबटाइटल"
   ],
+  "added": "2026-10-15",
   "title": {
    "en": "Voice Note to Text",
    "hi": "वॉइस नोट से टेक्स्ट",
@@ -9327,6 +9836,7 @@ window.EDU_CATALOG = [
    "shop",
    "student"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "A/B Test Calculator",
    "hi": "A/B टेस्ट कैलकुलेटर",
@@ -9394,6 +9904,7 @@ window.EDU_CATALOG = [
    "teacher",
    "survey"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Chart Maker",
    "hi": "चार्ट मेकर",
@@ -9456,6 +9967,7 @@ window.EDU_CATALOG = [
    "student",
    "data science"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Data Cleaning Lab",
    "hi": "डेटा सफ़ाई लैब",
@@ -9525,6 +10037,7 @@ window.EDU_CATALOG = [
    "teacher",
    "marks"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Data Explorer",
    "hi": "डेटा एक्सप्लोरर",
@@ -9586,6 +10099,7 @@ window.EDU_CATALOG = [
    "student",
    "data science"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Join & Merge Files",
    "hi": "फ़ाइलें जोड़ें और मिलाएँ",
@@ -9648,6 +10162,7 @@ window.EDU_CATALOG = [
    "student",
    "coding"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "JSON ↔ CSV Converter",
    "hi": "JSON ↔ CSV कन्वर्टर",
@@ -9713,6 +10228,7 @@ window.EDU_CATALOG = [
    "student",
    "teacher"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Pivot Table Maker",
    "hi": "पिवट टेबल मेकर",
@@ -9771,6 +10287,7 @@ window.EDU_CATALOG = [
    "teacher",
    "analyst"
   ],
+  "added": "2026-10-07",
   "title": {
    "en": "Statistics & Sampling Lab",
    "hi": "सांख्यिकी और सैंपलिंग लैब",
@@ -9832,6 +10349,7 @@ window.EDU_CATALOG = [
    "family games",
    "logic puzzles"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Brain Puzzles: 2048 & More",
    "hi": "दिमागी पहेलियाँ: 2048 और भी",
@@ -9888,6 +10406,7 @@ window.EDU_CATALOG = [
    "kairam",
    "carrom khel"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Carrom",
    "hi": "कैरम",
@@ -9957,6 +10476,7 @@ window.EDU_CATALOG = [
    "shatranj kaise khele",
    "chess khel"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Chess",
    "hi": "शतरंज",
@@ -10017,6 +10537,7 @@ window.EDU_CATALOG = [
    "play with computer",
    "offline game"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Indian Board Games",
    "hi": "भारतीय बोर्ड खेल",
@@ -10073,6 +10594,7 @@ window.EDU_CATALOG = [
    "ludo board game free",
    "probability dice"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Ludo",
    "hi": "लूडो",
@@ -10134,6 +10656,7 @@ window.EDU_CATALOG = [
    "jodi wala khel",
    "memory test"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Memory Card Game",
    "hi": "याददाश्त कार्ड खेल",
@@ -10195,6 +10718,7 @@ window.EDU_CATALOG = [
    "vocabulary game",
    "dumb charades in hindi"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Party Games: Dumb Charades",
    "hi": "पार्टी गेम्स: डंब शराड्स",
@@ -10261,6 +10785,7 @@ window.EDU_CATALOG = [
    "drawing for kids",
    "art"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Rangoli & Kolam Maker",
    "hi": "रंगोली और कोलम मेकर",
@@ -10319,6 +10844,7 @@ window.EDU_CATALOG = [
    "2 player",
    "play with computer"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Snakes & Ladders",
    "hi": "साँप-सीढ़ी",
@@ -10377,6 +10903,7 @@ window.EDU_CATALOG = [
    "paheli",
    "number game offline"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Sudoku",
    "hi": "सुडोकू",
@@ -10435,6 +10962,7 @@ window.EDU_CATALOG = [
    "family games",
    "kids games"
   ],
+  "added": "2026-10-18",
   "title": {
    "en": "Tic-Tac-Toe & More",
    "hi": "टिक-टैक-टो और भी खेल",
