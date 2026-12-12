@@ -1,0 +1,144 @@
+/* The "hubs": the landing pages under /free/<id>/ (and /<lang>/free/<id>/) that the home page navigates to instead of
+ * listing every tool. Three kinds, shown as three rows of tiles on the home page:
+ *   who   "Who are you?"  a hand-picked short list for one kind of visitor + links to the topics that suit them
+ *   task  "What do you want to do?"  tools from several categories that do one job (PDF, photos, calculators ...)
+ *   cat   one page per catalog category (every published app is in exactly one)
+ *   all   the complete list, grouped by category
+ * This file is the single place that says which tools a hub shows. Used by tools/build_hubs.js (the pages),
+ * tools/build_catalog.js (home tiles, sitemap, search index) and tools/seo.js (links from every app to its hubs).
+ * Names and blurbs: hub_<id> / hubb_<id> in shared/home-strings.js (categories reuse cat_<category>);
+ * page title, description and intro: tools/hub-strings.json. A slug that is not published is skipped, so a hub
+ * never links to a missing app. Adding a hub = one entry here + its strings in all 12 languages. */
+'use strict';
+const C = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5' };
+
+const HUBS = [
+  /* ---- who are you? ---- */
+  { id: 'for-students', kind: 'who', icon: '🎒', color: '--c3',
+    pick: ['flashcards', 'study-planner', 'typing-tutor', 'percentage-calculator', 'cgpa-percentage-calculator', 'scientific-calculator', 'equation-solver', 'graph-plotter', 'periodic-table', 'python-playground',
+      'ai-basics-quiz', 'prompt-builder', 'ask-your-notes', 'mind-map', 'text-to-handwriting', 'omr-sheet-maker', 'daily-english-words', 'resume-builder'],
+    more: ['learn-ai', 'maths-tools', 'science-labs', 'coding-practice', 'study-tools', 'language-learning', 'quiz-exam-tools', 'games'] },
+  { id: 'for-teachers', kind: 'who', icon: '🧑‍🏫', color: '--c2',
+    pick: ['quiz-maker', 'live-quiz', 'question-paper-maker', 'worksheet-generator', 'lesson-plan-maker', 'marks-report-card', 'report-card-remarks', 'attendance-register', 'timetable-maker', 'seating-chart-maker',
+      'certificate-maker', 'id-card-maker', 'class-timer', 'name-picker', 'whiteboard', 'omr-sheet-maker', 'handwriting-practice-sheets', 'notice-circular-maker'],
+    more: ['teacher-tools', 'quiz-exam-tools', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
+  { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
+    pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
+      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill'],
+    more: ['pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'business-tools', 'data-tools', 'online-safety'] },
+  { id: 'for-shops', kind: 'who', icon: '🏪', color: '--c7',
+    pick: ['gst-invoice-maker', 'gst-calculator', 'quotation-maker', 'upi-qr-standee', 'udhaar-khata', 'stock-register', 'barcode-label-maker', 'cash-counter', 'menu-card-maker', 'visiting-card-maker',
+      'whatsapp-business-kit', 'festival-poster-maker', 'salary-slip-maker', 'shopping-calculator', 'image-compressor', 'background-remover', 'qr-code-maker', 'logo-maker'],
+    more: ['business-tools', 'marketing-tools', 'calculators', 'poster-card-makers', 'document-makers', 'photo-tools'] },
+  { id: 'for-creators', kind: 'who', icon: '🎬', color: '--c5',
+    pick: ['thumbnail-maker', 'background-remover', 'image-compressor', 'social-post-resizer', 'festival-poster-maker', 'logo-maker', 'gif-maker', 'sticker-meme-maker', 'photo-watermark', 'colour-palette-tool',
+      'photo-collage-maker', 'photo-enhancer', 'screen-recorder', 'audio-recorder-trimmer', 'voice-to-text', 'utm-link-builder', 'whatsapp-business-kit', 'smart-summarizer'],
+    more: ['marketing-tools', 'photo-tools', 'poster-card-makers', 'voice-audio-tools'] },
+  { id: 'for-home', kind: 'who', icon: '🏠', color: '--c4',
+    pick: ['monthly-hisab', 'monthly-budget-planner', 'shagun-register', 'electricity-bill-calculator', 'gold-silver-calculator', 'emi-savings-calculator', 'age-date-calculator', 'health-calculators', 'recipe-finder', 'split-bill',
+      'invitation-card-maker', 'biodata-maker', 'printable-calendar-maker', 'land-area-converter', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'tambola-housie'],
+    more: ['everyday-tools', 'calculators', 'games', 'photo-tools', 'pdf-tools', 'online-safety'] },
+
+  /* ---- what do you want to do? ---- */
+  { id: 'pdf-tools', kind: 'task', icon: '📄', color: '--c5',
+    pick: ['pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'image-to-text', 'signature-maker'],
+    more: ['photo-tools', 'document-makers', 'for-office'] },
+  { id: 'photo-tools', kind: 'task', icon: '🖼️', color: '--c6',
+    pick: ['form-photo-resizer', 'image-compressor', 'background-remover', 'passport-photo-sheet', 'photo-enhancer', 'photo-collage-maker', 'photo-watermark', 'face-blur', 'social-post-resizer', 'gif-maker',
+      'sticker-meme-maker', 'signature-maker', 'document-scanner', 'image-to-text', 'colour-palette-tool'],
+    more: ['pdf-tools', 'poster-card-makers', 'for-creators'] },
+  { id: 'calculators', kind: 'task', icon: '🧮', color: '--c7',
+    pick: ['percentage-calculator', 'age-date-calculator', 'emi-savings-calculator', 'gst-calculator', 'salary-tax-calculator', 'cgpa-percentage-calculator', 'attendance-calculator', 'electricity-bill-calculator',
+      'gold-silver-calculator', 'health-calculators', 'land-area-converter', 'shopping-calculator', 'unit-converter', 'scientific-calculator', 'statistics-calculator', 'split-bill', 'cash-counter',
+      'monthly-budget-planner', 'ab-test-calculator'],
+    more: ['maths-tools', 'business-tools', 'for-home'] },
+  { id: 'typing-tools', kind: 'task', icon: '⌨️', color: '--c3',
+    pick: ['indian-typing', 'typing-tutor', 'krutidev-unicode', 'voice-to-text', 'text-to-handwriting', 'image-to-text', 'read-aloud', 'text-tools', 'word-counter', 'alphabet-explorer', 'handwriting-practice-sheets',
+      'indian-languages-phrasebook'],
+    more: ['language-learning', 'voice-audio-tools', 'document-makers'] },
+  { id: 'document-makers', kind: 'task', icon: '📝', color: '--c1',
+    pick: ['resume-builder', 'application-letter-writer', 'biodata-maker', 'hr-letter-maker', 'salary-slip-maker', 'rent-receipt-maker', 'fee-receipt-maker', 'notice-circular-maker', 'certificate-maker',
+      'bonafide-certificate-maker', 'gst-invoice-maker', 'quotation-maker', 'id-card-maker', 'visiting-card-maker', 'invitation-card-maker'],
+    more: ['pdf-tools', 'poster-card-makers', 'for-office'] },
+  { id: 'quiz-exam-tools', kind: 'task', icon: '✅', color: '--c2',
+    pick: ['quiz-maker', 'live-quiz', 'question-paper-maker', 'omr-sheet-maker', 'worksheet-generator', 'word-puzzle-maker', 'flashcards', 'study-planner', 'marks-report-card', 'cgpa-percentage-calculator',
+      'ai-basics-quiz', 'spelling-bee', 'math-practice', 'live-poll'],
+    more: ['teacher-tools', 'study-tools', 'for-teachers'] },
+  { id: 'poster-card-makers', kind: 'task', icon: '🎨', color: '--c8',
+    pick: ['festival-poster-maker', 'invitation-card-maker', 'visiting-card-maker', 'logo-maker', 'thumbnail-maker', 'menu-card-maker', 'certificate-maker', 'photo-collage-maker', 'sticker-meme-maker',
+      'social-post-resizer', 'upi-qr-standee', 'printable-calendar-maker', 'id-card-maker', 'qr-code-maker', 'rangoli-maker'],
+    more: ['photo-tools', 'marketing-tools', 'for-creators'] },
+  { id: 'voice-audio-tools', kind: 'task', icon: '🎙️', color: '--c4',
+    pick: ['voice-to-text', 'read-aloud', 'audio-recorder-trimmer', 'screen-recorder', 'speech-lab', 'sur-taal-trainer', 'noise-meter'],
+    more: ['typing-tools', 'language-learning', 'for-creators'] },
+
+  /* ---- one page per category (order = the order of the tiles on the home page) ---- */
+  { id: 'everyday-tools', kind: 'cat', cat: 'everyday', icon: '🧰', more: ['calculators', 'photo-tools', 'pdf-tools', 'for-home'] },
+  { id: 'business-tools', kind: 'cat', cat: 'business', icon: '💼', more: ['document-makers', 'calculators', 'marketing-tools', 'for-shops'] },
+  { id: 'marketing-tools', kind: 'cat', cat: 'marketing', icon: '📣', more: ['poster-card-makers', 'photo-tools', 'business-tools', 'for-creators'] },
+  { id: 'teacher-tools', kind: 'cat', cat: 'teacher-tools', icon: '🧑‍🏫', more: ['quiz-exam-tools', 'document-makers', 'study-tools', 'for-teachers'] },
+  { id: 'learn-ai', kind: 'cat', cat: 'learn-ai', icon: '🤖', more: ['coding-practice', 'data-tools', 'online-safety', 'for-students'] },
+  { id: 'maths-tools', kind: 'cat', cat: 'math', icon: '➗', more: ['calculators', 'science-labs', 'coding-practice', 'for-students'] },
+  { id: 'science-labs', kind: 'cat', cat: 'science', icon: '🔬', more: ['maths-tools', 'learn-ai', 'coding-practice', 'for-students'] },
+  { id: 'coding-practice', kind: 'cat', cat: 'coding', icon: '💻', more: ['learn-ai', 'data-tools', 'maths-tools', 'for-students'] },
+  { id: 'language-learning', kind: 'cat', cat: 'languages', icon: '🔤', more: ['typing-tools', 'voice-audio-tools', 'study-tools', 'for-students'] },
+  { id: 'study-tools', kind: 'cat', cat: 'study-skills', icon: '📚', more: ['quiz-exam-tools', 'language-learning', 'calculators', 'for-students'] },
+  { id: 'data-tools', kind: 'cat', cat: 'data', icon: '📊', more: ['business-tools', 'coding-practice', 'calculators', 'for-office'] },
+  { id: 'online-safety', kind: 'cat', cat: 'digital-safety', icon: '🛡️', more: ['learn-ai', 'everyday-tools', 'for-home', 'for-office'] },
+  { id: 'games', kind: 'cat', cat: 'games', icon: '🎮', more: ['quiz-exam-tools', 'maths-tools', 'for-home', 'for-students'] },
+
+  /* ---- everything ---- */
+  { id: 'all-tools', kind: 'all', icon: '🗂️', color: '--c1', more: [] }
+];
+HUBS.forEach(h => { if (h.kind === 'cat') h.color = C[h.cat] || '--c1'; });
+
+/* The free how-to guides (guides/<slug>/, one page per language) that go with a topic page: each page links to its
+   guides under the tools. A guide that does not exist is skipped. */
+const GUIDES = {
+ 'for-students': ['cbse-class-10-ai-project', 'convert-text-to-handwriting', 'resume-format-for-freshers'],
+ 'for-teachers': ['ai-tools-for-teachers', 'quiz-maker-for-teachers', 'question-paper-format-for-teachers', 'handwriting-practice-worksheets', 'student-id-card-maker'],
+ 'for-office': ['resume-format-for-freshers', 'leave-application-format', 'in-hand-salary-calculator', 'merge-pdf-without-upload', 'kruti-dev-to-unicode'],
+ 'for-shops': ['upi-qr-code-for-shop', 'gst-invoice-format'],
+ 'for-creators': ['remove-background-from-photo'],
+ 'for-home': ['marriage-biodata-format'],
+ 'pdf-tools': ['compress-pdf-to-100kb', 'merge-pdf-without-upload'],
+ 'photo-tools': ['compress-image-to-20kb-50kb', 'photo-signature-resize-for-exam-forms', 'remove-background-from-photo', 'blur-faces-in-photo'],
+ 'calculators': ['in-hand-salary-calculator'],
+ 'typing-tools': ['kruti-dev-to-unicode', 'hindi-voice-typing-speech-to-text', 'convert-text-to-handwriting'],
+ 'document-makers': ['leave-application-format', 'resume-format-for-freshers', 'marriage-biodata-format', 'fee-receipt-format', 'gst-invoice-format'],
+ 'quiz-exam-tools': ['quiz-maker-for-teachers', 'question-paper-format-for-teachers'],
+ 'voice-audio-tools': ['hindi-voice-typing-speech-to-text'],
+ 'everyday-tools': ['leave-application-format', 'marriage-biodata-format', 'compress-pdf-to-100kb', 'photo-signature-resize-for-exam-forms'],
+ 'business-tools': ['gst-invoice-format', 'upi-qr-code-for-shop', 'in-hand-salary-calculator'],
+ 'marketing-tools': ['remove-background-from-photo'],
+ 'teacher-tools': ['ai-tools-for-teachers', 'student-id-card-maker', 'handwriting-practice-worksheets', 'fee-receipt-format'],
+ 'learn-ai': ['cbse-class-10-ai-project'],
+ 'online-safety': ['blur-faces-in-photo']
+};
+HUBS.forEach(h => { h.guides = GUIDES[h.id] || []; });
+
+const BY_ID = Object.fromEntries(HUBS.map(h => [h.id, h]));
+const CAT_HUB = Object.fromEntries(HUBS.filter(h => h.kind === 'cat').map(h => [h.cat, h.id]));
+/* the order of the categories on the "all tools" page and in the category row */
+const CAT_ORDER = HUBS.filter(h => h.kind === 'cat').map(h => h.cat);
+
+/* the published apps of a hub, in display order */
+function appsOf(hub, apps) {
+  const by = Object.fromEntries(apps.map(a => [a.slug, a]));
+  if (hub.kind === 'cat') return apps.filter(a => a.category === hub.cat).sort((a, b) => (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en));
+  if (hub.kind === 'all') return apps.slice().sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category) || (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en));
+  return (hub.pick || []).map(s => by[s]).filter(Boolean);
+}
+/* the hubs an app page links back to: its category first, then the task pages it is on (not the audience pages) */
+function hubsOf(app) {
+  const out = [];
+  if (CAT_HUB[app.category]) out.push(BY_ID[CAT_HUB[app.category]]);
+  for (const h of HUBS) if (h.kind === 'task' && (h.pick || []).includes(app.slug)) out.push(h);
+  return out;
+}
+/* the string key of a hub's name: categories reuse the existing cat_<id> */
+const nameKey = h => h.kind === 'cat' ? 'cat_' + h.cat : 'hub_' + h.id;
+const blurbKey = h => 'hubb_' + h.id;
+const path = (id, lang) => (lang && lang !== 'en' ? lang + '/' : '') + 'free/' + id + '/';
+
+module.exports = { HUBS, BY_ID, CAT_HUB, CAT_ORDER, appsOf, hubsOf, nameKey, blurbKey, path };

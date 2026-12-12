@@ -3,7 +3,7 @@
    shared/account.js). Opened from a downloaded folder (file://) there is no sign-in: the page says so. */
 (function () {
   'use strict';
-  var N = (window.EDU_CATALOG || []).length;
+  var N = Number(window.EDU_TOOLS) || (window.EDU_CATALOG || []).length;
   EDU.init({ slug: 'login', title: 'page_title', nav: 'login', strings: window.LOGIN_STRINGS, waKey: 'wa_login', sharePath: 'login.html' });
   var $ = EDU.$, t = EDU.t;
   function setHref(sel, href) { var e = $(sel); if (e) e.href = href; }

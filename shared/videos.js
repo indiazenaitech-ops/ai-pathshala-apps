@@ -36,9 +36,29 @@
     media.appendChild(frame);
   }
 
+  /* Thumbnails come from YouTube's image server, so they are fetched only when a card is about to come on screen
+     (200 px away), not when the page opens: a visitor who never scrolls to the videos makes no request to another
+     site. The browser's own loading="lazy" starts much earlier (1,250 px or more), which on a short page means at once. */
+  var thumbIO = null;
+  function thumb(v) {
+    var src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+    if (!('IntersectionObserver' in window)) return el('img', { src: src, alt: '', loading: 'lazy', width: '480', height: '360' });
+    if (!thumbIO) thumbIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var img = e.target, s = img.getAttribute('data-src');
+        if (s) { img.src = s; img.removeAttribute('data-src'); }
+        thumbIO.unobserve(img);
+      });
+    }, { rootMargin: '200px 0px' });
+    var img = el('img', { 'data-src': src, alt: '', width: '480', height: '360' });
+    thumbIO.observe(img);
+    return img;
+  }
+
   function card(v) {
     var btn = el('button', { class: 'vid-play', type: 'button', 'aria-label': t('vid_play', { title: v.title }) },
-      el('img', { src: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg', alt: '', loading: 'lazy', width: '480', height: '360' }),
+      thumb(v),
       el('span', { class: 'vid-btn', 'aria-hidden': 'true', html: '<svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6c1.4-5.2 1.4-16.3 1.4-16.3s0-11.1-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>' }),
       v.min ? el('span', { class: 'vid-dur', text: t('vid_min', { n: v.min }) }) : null);
     var c = el('article', { class: 'card vid-card' },

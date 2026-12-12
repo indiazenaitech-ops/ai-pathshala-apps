@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+/* Rebuild everything that is generated, in the right order:
+ *   node tools/build_all.js            catalog -> topic pages -> share tags and related links -> language pages -> sitemap
+ *   node tools/build_all.js --check    the same, then the string-table check and the search-engine audit (exit 1 on errors)
+ * Run it after adding or changing an app, a hub (tools/hubs.js) or any string table, then commit apps/, free/, catalog/
+ * and the 11 language folders too. It does not publish anything: see tools/publish.sh for that. */
+'use strict';
+const cp = require('child_process'), path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const CHECK = process.argv.includes('--check');
+const steps = [
+  ['build_catalog.js'],                 /* catalog.js, catalog/<lang>.js, APPS.md, index.html blocks */
+  ['build_hubs.js'],                    /* free/<id>/ and <lang>/free/<id>/ */
+  ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
+  ['build_lang_pages.js'],              /* <lang>/ home, apps and site pages */
+  ['build_catalog.js']                  /* once more: the sitemap lists the pages made above */
+];
+if (CHECK) steps.push(['build_hubs.js', '--check'], ['seo_audit.js', '--strict']);
+for (const [file, ...args] of steps) {
+  const r = cp.spawnSync(process.execPath, [path.join(__dirname, file), ...args], { cwd: ROOT, encoding: 'utf8' });
+  const out = (r.stdout || '').trim().split(/\r?\n/);
+  /* inject_og prints one line per app: keep its summary only */
+  console.log(`[${file}${args.length ? ' ' + args.join(' ') : ''}] ` + (file === 'inject_og.js' ? out[out.length - 1] : out.join('\n  ')));
+  if (r.status !== 0) { console.error((r.stderr || '').trim()); process.exit(r.status || 1); }
+}

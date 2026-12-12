@@ -1,0 +1,67 @@
+/* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js).
+   The page is already complete as plain HTML in ONE language. This script only adds:
+   - the site header and footer (EDU.init), the WhatsApp share text;
+   - the language switch: every language has its own page, so choosing a language opens that page
+     (on the live site shared/edu.js does it; here the same happens on a test server and in a downloaded copy);
+   - "search in this list" on longer pages;
+   - index.html at the end of links when the site is opened from a downloaded folder (file://). */
+(function () {
+  'use strict';
+  var H = window.EDU_HUB || {}, pageLang = H.lang || 'en';
+  var FILE = location.protocol === 'file:';
+  var up = pageLang === 'en' ? '../../' : '../../../';
+  function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + 'free/' + H.id + '/' + (FILE ? 'index.html' : ''); }
+
+  var strings = {}; strings.en = H.s || {}; strings[pageLang] = H.s || {};
+  EDU.init({ slug: 'hub-' + H.id, title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + 'free/' + H.id + '/' });
+  var $ = EDU.$, $$ = EDU.$$;
+  /* the page's own <h1> is the heading: the shell's empty one goes */
+  var shellH1 = document.getElementById('edu-title');
+  if (shellH1 && !shellH1.textContent.trim()) shellH1.remove();
+
+  /* another language was asked for (saved choice, ?lang=, or the picker): open that language's page */
+  function follow(code) {
+    if (code === pageLang || !H.id) return false;
+    try { location.replace(pageIn(code) + (code === 'en' ? '?lang=en' : '')); } catch (e) { return false; }
+    return true;
+  }
+  if (follow(EDU.lang)) return;
+  EDU.onLang(function (code) { follow(code); });
+
+  var forced = false;
+  try { forced = pageLang === 'en' && new URLSearchParams(location.search).get('lang') === 'en'; } catch (e) { }
+  if (FILE || forced) $$('main a[href$="/"]').forEach(function (a) {
+    var h = a.getAttribute('href'); if (/^[a-z]+:/i.test(h)) return;
+    a.setAttribute('href', h + (FILE ? 'index.html' : '') + (forced ? '?lang=en' : ''));
+  });
+  /* on a test server or a downloaded copy the links to other languages are made local (the HTML has the public ones) */
+  if (location.hostname !== 'apnipathshala.ai') $$('.site-langs a[hreflang]').forEach(function (a) { a.setAttribute('href', pageIn(a.getAttribute('hreflang'))); });
+
+  /* ---- search in this list ---- */
+  var cards = $$('.hub-apps > li'), form = $('#hub-filter'), q = $('#hub-q'), nBox = $('#hub-n'), none = $('#hub-none');
+  if (form && q && cards.length >= 10) {
+    form.hidden = false;
+    var index = cards.map(function (li) { var a = li.firstElementChild; return (a.textContent + ' ' + (a.getAttribute('data-k') || '')).toLowerCase(); });
+    var run = function () {
+      var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+      cards.forEach(function (li, i) {
+        var ok = words.every(function (w) { return index[i].indexOf(w) >= 0; });
+        li.hidden = !ok; if (ok) shown++;
+      });
+      $$('.hub-group').forEach(function (g) { g.hidden = !g.querySelector('.hub-apps > li:not([hidden])'); });
+      if (none) none.hidden = shown > 0;
+      if (nBox) nBox.textContent = words.length ? EDU.t('tools_n', { n: EDU.fmt(shown) }) : '';
+    };
+    q.addEventListener('input', run);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape' && q.value) { q.value = ''; run(); } });
+    form.addEventListener('submit', function (e) { e.preventDefault(); q.blur(); });
+    /* "/" jumps to the box, as on the home page */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var a = document.activeElement, tag = a && a.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) return;
+      e.preventDefault(); q.focus();
+    });
+    try { var pq = new URLSearchParams(location.search).get('q'); if (pq) { q.value = pq; run(); } } catch (e) { }
+  }
+})();

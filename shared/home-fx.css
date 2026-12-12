@@ -38,7 +38,7 @@
 @keyframes orb-float { from { translate: 0 -7px; rotate: -4deg; } to { translate: 0 8px; rotate: 5deg; } }
 
 .lib-kicker { animation: fx-up .5s .05s both; }
-.lib-hero h1 { animation: fx-up .5s .1s both; }
+/* the heading itself does not fade in: it is the biggest text on the first screen, and it should be readable in the first frame */
 .lib-hero h1 b { display: inline-block; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lib-sub { animation: fx-up .5s .16s both; }
 .lib-search { animation: fx-up .5s .22s both; transition: border-color .15s, box-shadow .2s, transform .2s; }
@@ -52,6 +52,7 @@
 .lib-quick .q-label { color: var(--muted); font-size: .86rem; font-weight: 700; }
 .lib-quick .chip { padding: 5px 12px; font-size: .86rem; background: color-mix(in srgb, var(--surface) 80%, transparent); }
 .lib-quick .chip:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.lib-quick .chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 .lib-quick .chip[aria-pressed="true"]:hover { color: var(--primary-ink); }
 .q-dice { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)) !important; background: var(--accent-soft) !important; color: var(--text) !important; }
 .q-dice .die { display: inline-block; transition: transform .5s cubic-bezier(.2, .8, .2, 1.3); }
@@ -84,11 +85,13 @@
 .welcome .btn { flex: none; }
 .welcome .w-x { flex: none; width: 34px; height: 34px; border: 0; background: transparent; color: var(--muted); border-radius: 50%; cursor: pointer; font-size: 1rem; }
 .welcome .w-x:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--text); }
-@media (max-width: 600px) { .welcome { padding: 9px 8px 9px 12px; gap: 8px; } .welcome .w-txt { flex-basis: calc(100% - 80px); font-size: .9rem; } .welcome .btn { order: 3; } .welcome .w-x { margin-inline-start: auto; } }
+@media (max-width: 600px) { .welcome { flex-wrap: nowrap; margin-top: 10px; padding: 7px 6px 7px 12px; gap: 8px; } .welcome .w-ic { display: none; } .welcome .w-txt { flex: 1 1 auto; font-size: .84rem; line-height: 1.35; } .welcome .btn { min-height: 36px; padding-inline: 12px; } .welcome .w-x { width: 30px; height: 30px; } }
 
 /* ---------- shelves: My tools · New · Popular ---------- */
 .shelves { margin: 18px 0 2px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .shelf { min-width: 0; }
+#browse > .shelf { margin-top: 24px; }
+#browse > .shelf-top { margin-top: 16px; }
 .shelf h2 { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; margin: 0 0 8px; }
 .shelf h2 .sh-hint { font-weight: 500; font-size: .8rem; color: var(--muted); }
 .shelf-row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; -webkit-overflow-scrolling: touch; }

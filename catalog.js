@@ -4987,6 +4987,12 @@ window.EDU_CATALOG = [
   "tags": [
    "typing",
    "touch typing",
+   "typing practice",
+   "typing test",
+   "typing speed test",
+   "english typing test",
+   "hindi typing test",
+   "hindi typing practice",
    "keyboard",
    "wpm",
    "speed",

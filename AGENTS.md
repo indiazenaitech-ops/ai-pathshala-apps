@@ -125,9 +125,10 @@ Categories. School library: `learn-ai` (Learn AI), `teacher-tools`, `math`, `sci
 - `data`: Data & analytics (CSV, charts, pivots, statistics for work and study)
 - `games`: Games & fun (Indian board games, puzzles, brain games, party and family games, creative toys)
 
-The home page groups categories by audience (`?for=` link parameter): Schools & colleges = the 8 school categories + `data`;
-Work & business = `business`, `data`, `learn-ai`, `digital-safety`; Marketing & creators = `marketing`, `everyday`;
-Everyone = all (the only place `games` shows).
+The home page shows the categories as tiles; each category has its own topic page (`free/<id>/`, see `tools/hubs.js`),
+and a published app appears on its category's page by itself. Whether an app is also listed on a task page (PDF tools,
+calculators ...) or an audience page (students, teachers, shops ...) is decided in `tools/hubs.js`, which app builders
+do not edit: say in your report which of those pages your app belongs on.
 
 Apps in `games`:
 - `"grades": "all"`, `"audience": ["student", "teacher"]`. Family-friendly content only (children use the site).
@@ -138,8 +139,8 @@ Apps in `games`:
   no ads, works offline, in 12 Indian languages. Play here: {url}"` (all 12 languages) and pass
   `EDU.init({ ..., waKey: 'wa_game' })`.
 - Same quality bar: correct rules (state which regional variant you follow and offer the common house-rule toggles),
-  sound effects off by default or easy to mute, `prefers-reduced-motion` respected, game state saved in `EDU.store`. A new category id must be added in `tools/verify.js`, `tools/build_catalog.js`, `shared/home.js`
-and `cat_<id>` in `shared/home-strings.js`.
+  sound effects off by default or easy to mute, `prefers-reduced-motion` respected, game state saved in `EDU.store`. A new category id must be added in `tools/verify.js`, `tools/build_catalog.js`, `tools/hubs.js` (its topic page),
+`shared/home.js` and `cat_<id>` in `shared/home-strings.js`.
 
 Apps in `business`, `marketing` and `everyday`:
 - `"grades": "all"` (the home card then shows "For everyone" instead of a class) and `"audience": ["teacher"]` for

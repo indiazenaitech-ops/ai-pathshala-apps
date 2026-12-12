@@ -12,18 +12,20 @@
 
   /* Use-case cards. Apps of the listed categories (and business apps whose slug/tags match `tags`) come first, so
      new work tools appear here as soon as they are published; then the hand-picked slugs. Only live apps are shown.
-     more: link to the home page filtered for that audience + category (shown only when that category has apps). */
+     more: the topic page of that category (free/<id>/, see tools/hubs.js), shown only when the category has apps. */
   var MAX = 8;
   var USES = [
     { key: 'train', icon: '🎓', slugs: ['live-quiz', 'quiz-maker', 'flashcards', 'certificate-maker', 'prompt-builder', 'ai-basics-quiz'] },
-    { key: 'office', icon: '🗂️', cats: ['business'], slugs: ['class-timer', 'name-picker', 'whiteboard', 'mind-map', 'timetable-maker'], more: ['business', 'business'] },
-    { key: 'mkt', icon: '📣', cats: ['marketing'], slugs: ['prompt-builder', 'word-counter', 'qr-code-maker'], more: ['marketing', 'marketing'] },
-    { key: 'shop', icon: '🏪', cats: ['everyday'], tags: /invoice|gst|bill|shop|upi|price|stock|receipt|khata|udhaar|customer/i, slugs: ['qr-code-maker', 'unit-converter', 'certificate-maker'], more: ['marketing', 'everyday'] },
+    { key: 'office', icon: '🗂️', cats: ['business'], slugs: ['class-timer', 'name-picker', 'whiteboard', 'mind-map', 'timetable-maker'], more: ['business-tools', 'business'] },
+    { key: 'mkt', icon: '📣', cats: ['marketing'], slugs: ['prompt-builder', 'word-counter', 'qr-code-maker'], more: ['marketing-tools', 'marketing'] },
+    { key: 'shop', icon: '🏪', cats: ['everyday'], tags: /invoice|gst|bill|shop|upi|price|stock|receipt|khata|udhaar|customer/i, slugs: ['qr-code-maker', 'unit-converter', 'certificate-maker'], more: ['everyday-tools', 'everyday'] },
     { key: 'safe', icon: '🛡️', cats: ['digital-safety'], slugs: ['phishing-spotter', 'password-checker'] }
   ];
 
   function loc(obj) { return (obj && (obj[EDU.lang] || obj.en)) || ''; }
   function appHref(slug) { return 'apps/' + slug + '/index.html?lang=' + EDU.lang; }
+  /* topic pages have one address per language: free/<id>/ for English, <lang>/free/<id>/ otherwise (from /<lang>/business.html the relative one is right) */
+  function hubHref(id) { return (window.EDU_PAGE_LANG || EDU.lang === 'en' ? '' : EDU.lang + '/') + 'free/' + id + '/' + (location.protocol === 'file:' ? 'index.html' : ''); }
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }
   function count(cat) { return APPS.filter(function (a) { return a.category === cat; }).length; }
 
@@ -47,7 +49,7 @@
       slugs.forEach(function (s) {
         chips.appendChild(el('a', { class: 'chip app-chip', href: appHref(s) }, el('span', { 'aria-hidden': 'true', text: BY[s].icon }), ' ', loc(BY[s].title)));
       });
-      var more = u.more && count(u.more[1]) ? el('a', { class: 'more', href: 'index.html?for=' + u.more[0] + '&cat=' + u.more[1] + '&lang=' + EDU.lang },
+      var more = u.more && count(u.more[1]) ? el('a', { class: 'more', href: hubHref(u.more[0]) },
         el('span', { text: t('see_all') }), ' ', el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' })) : null;
       box.appendChild(el('section', { class: 'card use', id: 'use-' + u.key },
         el('h3', null, el('span', { class: 'use-ic', 'aria-hidden': 'true', text: u.icon }), el('span', { text: t('use_' + u.key + '_t') })),
@@ -83,7 +85,7 @@
     var n = EDU.fmt(APPS.length);
     $('#hero-lead').textContent = t('hero_lead', { n: n });
     $('#stat-tools').textContent = n;
-    $('#open-tools').href = 'index.html?for=business&lang=' + EDU.lang;
+    $('#open-tools').href = hubHref('business-tools');
     $('#wa-page').href = EDU.waLink(t('wa_business', { url: EDU.shareUrl() }));
     $('#wa-page-2').href = $('#wa-page').href;
     $('#custom-mail').href = mailto('custom_subject', 'custom_body');

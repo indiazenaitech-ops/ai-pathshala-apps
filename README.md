@@ -1,10 +1,12 @@
-# AI Pathshala Apps: free learning apps for schools
+# AI Pathshala: free web tools for everyone, in 12 Indian languages
 
 **Open the library:** https://apnipathshala.ai
+**Browse by topic:** https://apnipathshala.ai/free/all-tools/ (PDF tools, photo tools, calculators, document makers, AI labs, games ...)
 **For principals and teachers:** https://apnipathshala.ai/schools.html (one-day roll-out plan, CBSE AI 417/843, CS and IP chapter list, FAQ, email updates about new apps)
 
-These are free classroom web apps for schools and colleges. They teach AI, maths, science, coding,
-languages, study skills and digital safety. The library comes from the YouTube channel
+A free library of web tools for students, teachers, offices, shops, creators and families: PDF and photo tools,
+calculators, resume and letter makers, quizzes and classroom tools, and hands-on labs for AI, maths, science and coding.
+The library comes from the YouTube channel
 [AI की पाठशाला](https://www.youtube.com/@Apni_Pathshala_AI) ([subscribe](https://www.youtube.com/@Apni_Pathshala_AI?sub_confirmation=1)).
 
 - **Free forever.** No sign-up for students, no ads, no tracking, no fees. Teachers can optionally sign in with Google
@@ -38,7 +40,9 @@ node tools/verify.js <slug>        # static + 12-language + interaction + offlin
 node tools/verify.js home          # the library home page
 node tools/verify_pages.js schools # also: business, about, contact (same checks)
 node tools/tests/_signup.check.js  # the "Stay updated" form on home, schools and business (Demo mode, 12 languages)
-node tools/build_catalog.js        # regenerate catalog.js, APPS.md, sitemap.xml and the apps JSON-LD in index.html
+node tools/build_all.js            # regenerate everything: catalog, topic pages (free/), share tags, language pages, sitemap
+node tools/tests/_hubs.check.js    # the home page's navigation and the topic pages
+node tools/seo_audit.js            # what search engines see on every page (titles, links, hreflang, sitemap)
 ```
 
 ### Site settings, sharing and SEO
@@ -49,8 +53,12 @@ node tools/build_catalog.js        # regenerate catalog.js, APPS.md, sitemap.xml
   `https://apnipathshala.ai/...` address, also from a downloaded ZIP). Pages can pass `EDU.init({ waKey })` for their
   own message. The shell's own strings use the `shell_` prefix (`shell_wa`, `shell_wa_msg`, `shell_schools`); apps
   should not define keys with that prefix. The footer of every page links to `schools.html`.
-- **Search engines:** `robots.txt`, `sitemap.xml` (generated), canonical URLs, Open Graph/Twitter tags and JSON-LD
-  (Organization + WebSite + an ItemList of apps, generated between the `build:apps-jsonld` markers in `index.html`).
+- **Search engines:** `robots.txt`, `sitemap.xml` (generated), canonical URLs, hreflang for the 12 languages, Open
+  Graph/Twitter tags and JSON-LD (home: Organization + WebSite with its search + the list of topic pages; topic pages:
+  CollectionPage + ItemList + BreadcrumbList; apps: WebApplication + BreadcrumbList). The home page's blocks are
+  generated between the `build:home-...` markers in `index.html`; `node tools/seo_audit.js` checks all of it.
+- **Navigation:** the home page shows tiles, not a list. Which tools a topic page (`free/<id>/`) shows is set in
+  `tools/hubs.js`; the pages are written by `tools/build_hubs.js` in all 12 languages.
 - **Social images:** `node tools/make_og.js` renders `shared/img/og-home.png` and `og-schools.png` (1200x630, under
   300 KB for WhatsApp). `--apps` also renders `shared/img/og/<slug>.png` per app.
 - **Per-app share tags:** `node tools/inject_og.js` (dry run) / `--write` adds or refreshes a canonical + Open Graph

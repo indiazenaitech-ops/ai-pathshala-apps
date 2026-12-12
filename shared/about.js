@@ -1,8 +1,8 @@
-/* "About us" page (about.html). Strings: shared/about-strings.js (window.ABOUT_STRINGS). App count: catalog.js.
+/* "About us" page (about.html). Strings: shared/about-strings.js (window.ABOUT_STRINGS). App count: catalog/count.js (tools/build_catalog.js).
    Links come from EDU.SITE (shared/edu.js), the one config place. */
 (function () {
   'use strict';
-  var N = (window.EDU_CATALOG || []).length;
+  var N = Number(window.EDU_TOOLS) || (window.EDU_CATALOG || []).length;
   EDU.init({ slug: 'about', title: 'page_title', nav: 'about', strings: window.ABOUT_STRINGS, waKey: 'wa_about', sharePath: 'about.html' });
   var $ = EDU.$, t = EDU.t;
   var CONF = EDU.SITE || {};

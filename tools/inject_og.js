@@ -11,7 +11,8 @@
    Image: shared/img/og/<slug>.png when it exists (make it with `node tools/make_og.js --apps`), else the library
    image shared/img/og-home.png. The block sits between <!-- og:start ... --> and <!-- og:end --> right before
    </head>; running again replaces only that block. A <meta name="description"> that the app already has outside
-   the block is left alone (the block then skips its own description tag).
+   the block is left alone (the block then skips its own description tag), unless it is longer than a search result
+   shows (over 165 characters): then it is replaced by the app's one-line description from meta.json.
    NOTE: this edits apps/<slug>/index.html, which app builders own. Run it only when no app agent is editing, then run
    `node tools/verify.js <slug> --quick` for the changed apps so the publish step sees a fresh PASS. */
 'use strict';
@@ -29,12 +30,19 @@ const BLOCK_RE = /[ \t]*<!-- og:start[^>]*-->[\s\S]*?<!-- og:end -->\r?\n?/;
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 
+/* the English description of an app page: its one-line description (+ what the whole site promises, when it fits) */
+function descFor(m) {
+  const base = (m.desc && m.desc.en) || '', extra = ' Free, no sign-up, in 12 Indian languages.';
+  return SEO.clip(Array.from(base + extra).length <= 160 ? base + extra : base, 160);
+}
 function block(m, html) {
   const url = `${SITE_URL}apps/${m.slug}/`;
   const en = (m.title && m.title.en) || m.slug, hi = (m.title && m.title.hi) || '';
   /* English previews and titles (owner, 7 Oct: shares in English must look English; one card per URL) */
   const title = SEO.title(m, 'en', 'AI Pathshala');
-  const desc = clip([(m.desc && m.desc.en) || '', (m.desc && m.desc.hi) || ''].filter(Boolean).join(' · '), 280);
+  /* the English page's description is English only (the Hindi page, /hi/apps/<slug>/, has the Hindi one) and fits a
+     search result: about 160 characters */
+  const desc = descFor(m);
   const ogDesc = clip(((m.desc && m.desc.en) || '') + ' Free, no sign-up, no ads, 12 Indian languages.', 300);
   const img = fs.existsSync(path.join(ROOT, 'shared', 'img', 'og', m.slug + '.png')) ? `${SITE_URL}shared/img/og/${m.slug}.png` : `${SITE_URL}shared/img/og-everyone-en.png`;
   const WORK = { business: 'BusinessApplication', marketing: 'BusinessApplication', everyday: 'UtilitiesApplication', data: 'BusinessApplication', games: 'GameApplication' };
@@ -46,9 +54,7 @@ function block(m, html) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     publisher: { '@type': 'Organization', name: 'AI Pathshala', url: SITE_URL }
   };
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'AI Pathshala', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: en, item: url }] };
+  const crumbs = SEO.crumbs(m, 'en', 'AI Pathshala', url);
   const json = o => JSON.stringify(o).replace(/</g, '\u003c');
   const LANG12 = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
   const langUrl = l => `${SITE_URL}${l === 'en' ? '' : l + '/'}apps/${m.slug}/`;
@@ -90,10 +96,14 @@ const ALL = fs.readdirSync(path.join(ROOT, 'apps')).sort().filter(s => !s.starts
 /* tools/.publish_hold: apps still being built are never linked from other pages */
 const HOLD = (() => { try { return new Set(fs.readFileSync(path.join(__dirname, '.publish_hold'), 'utf8').split(/\r?\n/).map(l => l.replace(/#.*/, '').trim()).filter(Boolean)); } catch (e) { return new Set(); } })();
 const LINKABLE = ALL.filter(m => !HOLD.has(m.slug));
+/* an app on hold that was never published is still being built: its files are left alone */
+const cp = require('child_process');
+const published = slug => { try { cp.execSync(`git cat-file -e HEAD:apps/${slug}/meta.json`, { cwd: ROOT, stdio: 'ignore' }); return true; } catch (e) { return false; } };
 
 let changed = 0, stale = 0, seen = 0;
 for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   if (slug.startsWith('_') || (ONLY.length && !ONLY.includes(slug))) continue;
+  if (HOLD.has(slug) && !published(slug)) continue;
   const dir = path.join(ROOT, 'apps', slug), mp = path.join(dir, 'meta.json'), ip = path.join(dir, 'index.html');
   if (!fs.existsSync(mp) || !fs.existsSync(ip)) continue;
   let m; try { m = JSON.parse(fs.readFileSync(mp, 'utf8')); } catch (e) { console.log(`${slug}: bad meta.json, skipped`); continue; }
@@ -106,6 +116,9 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   /* the page title people see in search results, and the links to six tools of the same kind under the app */
   next = next.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${attr(SEO.title(m, 'en', 'AI Pathshala'))}</title>`);
   next = SEO.withRelated(next, SEO.relatedBlock(m, LINKABLE, 'en'));
+  /* a hand-written description that search results would cut off: use the one-line description instead */
+  const unesc = x => x.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  next = next.replace(/(<meta\s+name=["']description["']\s+content=")([^"]*)(")/i, (m0, a, old, c) => Array.from(unesc(old)).length > 165 ? a + attr(descFor(m)) + c : m0);
   if (next === html) continue;
   stale++;
   if (WRITE) { const tmp = ip + '.tmp'; fs.writeFileSync(tmp, next); fs.renameSync(tmp, ip); changed++; console.log(`${slug}: OG block ${BLOCK_RE.test(html) ? 'refreshed' : 'added'}`); }

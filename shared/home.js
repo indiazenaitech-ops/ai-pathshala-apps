@@ -1,75 +1,106 @@
-/* Library home (library-first layout, 2026-10-07; interactive version 2026-11): a search box with a category picker
-   at the top, then shelves (My tools · New · Popular) and the whole catalog (window.EDU_CATALOG from catalog.js) as one
-   grid of colour-coded cards. Audience tabs (Everyone · Schools & colleges · Work & business · Marketing & creators)
-   narrow the categories.
-   Link parameters: ?for=schools|business|marketing picks the audience, ?cat=<category id> a category, ?q= a search.
-   The chosen audience is remembered on this device with EDU.store('home'). "My tools" (saved + recently used) comes
-   from EDU.my and also lives only on this device. Motion: shared/home-fx.css (off with prefers-reduced-motion). */
+/* Library home (navigation-first layout, 2026-12). The page no longer lists every tool: its first screens are a search
+   box, "Who are you?", "What do you want to do?" and the categories, as tiles that open topic pages (/free/<id>/,
+   written by tools/build_hubs.js). Between them sit short rows: My tools · Popular · New. The tool cards only appear
+   as search results.
+   The tiles and rows are already in the HTML (tools/build_catalog.js writes them, in the page's language), so the page
+   works before this script and without it. This script re-labels them when the language changes, runs the search and
+   fills "My tools".
+   Data: catalog/<lang>.js (window.EDU_CAT: names, descriptions and search tags in ONE language) is fetched after the
+   page is drawn, or at once when someone searches. catalog.js (all 12 languages, about ten times bigger) is not loaded here.
+   Link parameters: ?q= a search (kept in the address bar). Old links: ?cat=<category> and ?for=<audience> open the
+   matching topic page. "My tools" (saved + recently used) comes from EDU.my and lives only on this device.
+   Motion: shared/home-fx.css (off with prefers-reduced-motion). */
 (function () {
   'use strict';
   var SITE = Object.assign({ zip: '' }, window.EDU_SITE || {});
-  /* Category ids: keep in sync with tools/verify.js, tools/build_catalog.js and cat_<id> in home-strings.js.
-     This order is the order of the category picker and of the "by category" sort. */
-  var CATS = ['learn-ai', 'data', 'everyday', 'games', 'business', 'marketing', 'teacher-tools', 'math', 'science', 'coding', 'languages', 'study-skills', 'digital-safety'];
+  var TOTAL = Number(window.EDU_TOOLS) || 0;
+  /* category -> topic page; keep in sync with tools/hubs.js (the build writes window.EDU_CAT_HUB from it) */
+  var CAT_HUB = window.EDU_CAT_HUB || {};
+  var FOR_HUB = { schools: 'for-teachers', business: 'business-tools', marketing: 'marketing-tools' };
   var SCHOOL_CATS = ['learn-ai', 'data', 'teacher-tools', 'math', 'science', 'coding', 'languages', 'study-skills', 'digital-safety'];
-  var CAT_ICON = { 'learn-ai': '🤖', data: '📊', everyday: '🧰', games: '🎮', business: '💼', marketing: '📣', 'teacher-tools': '🧑‍🏫', math: '➗', science: '🔬', coding: '💻', languages: '🔤', 'study-skills': '📚', 'digital-safety': '🛡️' };
   var CAT_COLOR = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5' };
-  /* Audiences: which categories each one shows. An audience with no published apps is hidden. */
-  var AUDS = [
-    { id: 'all', icon: '🌐', cats: CATS },
-    { id: 'schools', icon: '🏫', cats: SCHOOL_CATS },
-    { id: 'business', icon: '💼', cats: ['business', 'data', 'learn-ai', 'digital-safety'] },
-    { id: 'marketing', icon: '📣', cats: ['marketing', 'everyday'] }
-  ];
-  /* "Popular" shelf: the tools people look for most (search data, Nov 2026). Edit freely; unknown slugs are skipped. */
-  var POPULAR = ['pdf-compress-convert', 'application-letter-writer', 'resume-builder', 'image-compressor', 'krutidev-unicode', 'background-remover',
-    'quiz-maker', 'text-to-handwriting', 'gst-invoice-maker', 'form-photo-resizer', 'read-aloud', 'voice-to-text', 'image-to-text', 'salary-slip-maker'];
   /* Quick-search chips under the search box: [string key of the label, English term that the tags are searched for]. */
   var QUICK = [['pop_pdf', 'pdf'], ['pop_resume', 'resume'], ['pop_photo', 'photo'], ['pop_quiz', 'quiz'], ['pop_gst', 'gst'], ['pop_letter', 'letter'], ['pop_calc', 'calculator'], ['pop_typing', 'typing']];
   /* Floating icons around the hero on wide screens (colourful ones read best). */
   var ORBIT = ['background-remover', 'fraction-lab', 'quiz-maker', 'python-playground', 'colour-palette-tool', 'festival-poster-maker', 'neural-network-playground', 'cricket-scorer'];
 
-  var APPS = (window.EDU_CATALOG || []).filter(function (a) { return CATS.indexOf(a.category) >= 0; });
-  var COUNTS = {}, BY = {};
-  APPS.forEach(function (a) { COUNTS[a.category] = (COUNTS[a.category] || 0) + 1; BY[a.slug] = a; });
-
   EDU.init({ slug: 'home', title: null, home: true, nav: 'apps', strings: window.HOME_STRINGS, waKey: 'wa_home' });
-  var $ = EDU.$, el = EDU.el, t = EDU.t;
+  var $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t;
   var CONF = EDU.SITE || {};
   var store = EDU.store('home');
   var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var FILE = location.protocol === 'file:';
+  /* the language the HTML was written in: /<lang>/ pages are fixed to theirs, index.html is English */
+  var STATIC_LANG = window.EDU_PAGE_LANG || 'en';
   /* The home page has no app title, so the shell's header <h1> stays empty; the hero heading is the page's h1. */
   var shellH1 = document.getElementById('edu-title');
   if (shellH1 && !shellH1.textContent.trim()) shellH1.remove();
 
-  function audById(id) { for (var i = 0; i < AUDS.length; i++) if (AUDS[i].id === id) return AUDS[i]; return null; }
-  function audCount(au) { return APPS.filter(function (a) { return au.cats.indexOf(a.category) >= 0; }).length; }
-  function usable(id) { var au = audById(id); return !!au && (au.id === 'all' || audCount(au) > 0); }
+  /* ---------- links ----------
+     Tools and topic pages have one address per language: apps/<slug>/ and free/<id>/ for English, <lang>/apps/<slug>/
+     and <lang>/free/<id>/ otherwise (on a language home page, /<lang>/, the relative address already is that page).
+     A downloaded copy (file://) needs index.html at the end; a link that forced the language (?lang=) passes it on. */
+  var FORCED = (function () { try { return !window.EDU_PAGE_LANG && !!new URLSearchParams(location.search).get('lang'); } catch (e) { return false; } })();
+  function base() { return window.EDU_PAGE_LANG || EDU.lang === 'en' ? '' : EDU.lang + '/'; }
+  function tail() { return (FILE ? 'index.html' : '') + (FORCED && EDU.lang === 'en' ? '?lang=en' : ''); }
+  function appHref(slug) { return base() + 'apps/' + slug + '/' + tail(); }
+  function hubHref(id) { return base() + 'free/' + id + '/' + tail(); }
+  /* schools.html, business.html, course.html ... also exist per language (/<lang>/course.html) */
+  function pageHref(file) { return base() + file + (FORCED && EDU.lang === 'en' ? '?lang=en' : ''); }
 
-  var aud = 'all', cat = 'all', query = '';
+  var query = '';
   (function initialState() {
     var p = null;
-    try { p = new URLSearchParams(location.search); } catch (e) { }
-    var pFor = p && p.get('for'), pCat = p && p.get('cat'), pQ = p && p.get('q');
-    if (usable(pFor)) { aud = pFor; store.set('aud', aud); }
-    else { var saved = store.get('aud', 'all'); if (usable(saved)) aud = saved; }
-    if (pCat && COUNTS[pCat]) { cat = pCat; if (audById(aud).cats.indexOf(cat) < 0) aud = 'all'; }
+    try { p = new URLSearchParams(location.search); } catch (e) { return; }
+    var pQ = p.get('q'), old = CAT_HUB[p.get('cat')] || FOR_HUB[p.get('for')];
     if (pQ) { query = pQ.trim(); $('#q').value = query; }
+    else if (old) { try { location.replace(hubHref(old)); } catch (e) { } }
   })();
-  function audCats() { return audById(aud).cats; }
 
-  /* Keep ?for=, ?cat= and ?q= in the address bar (bookmarks, links); edu.js keeps ?lang= the same way. */
+  /* Keep ?q= in the address bar (bookmarks, links); edu.js keeps ?lang= the same way. */
   function syncUrl() {
     try {
       var u = new URL(location.href);
-      if (aud === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', aud);
-      if (cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
+      u.searchParams.delete('for'); u.searchParams.delete('cat');
       if (!query) u.searchParams.delete('q'); else u.searchParams.set('q', query);
       if (u.toString() !== location.href) history.replaceState(history.state, '', u.toString());
     } catch (e) { }
   }
 
-  function loc(obj) { return (obj && (obj[EDU.lang] || obj.en)) || ''; }
+  /* ---------- data: catalog/<lang>.js, one language at a time ---------- */
+  var APPS = [], BY = {}, POPULAR = [], dataLang = null, loadingLang = null, waiting = [];
+  function adopt(d) {
+    APPS = (d.apps || []).map(function (r) {
+      return { slug: r.s, icon: r.i, category: r.c, grades: r.g, needs: r.n || [], title: r.t, desc: r.d, en: r.e || r.t, tags: r.k || '', added: r.a, order: r.o };
+    });
+    BY = {}; APPS.forEach(function (a) { BY[a.slug] = a; });
+    POPULAR = d.pop || [];
+    dataLang = d.lang;
+    if (APPS.length) TOTAL = APPS.length;
+  }
+  function loadData(then) {
+    var want = EDU.lang;
+    if (dataLang === want) { if (then) then(); return; }
+    if (then) waiting.push(then);
+    if (loadingLang === want) return;
+    loadingLang = want;
+    var s = document.createElement('script');
+    s.src = EDU.ROOT + 'catalog/' + want + '.js';
+    s.async = true;
+    s.onload = function () {
+      loadingLang = null;
+      var d = window.EDU_CAT;
+      if (d && d.lang === want) adopt(d);
+      if (EDU.lang !== dataLang) { loadData(); return; }     /* the language changed while it was loading */
+      dataReady();
+      var w = waiting; waiting = []; w.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+    };
+    s.onerror = function () { loadingLang = null; waiting = []; if (query) { $('#count').textContent = t('needs_internet'); } };
+    document.head.appendChild(s);
+  }
+  function ready() { return dataLang === EDU.lang; }
+  function dataReady() { renderStatic(); renderShelves(); renderOrbit(); if (query) renderList(false); }
+
   function gradesLabel(a) {
     if (SCHOOL_CATS.indexOf(a.category) < 0) return t('grades_any');
     var g = a.grades;
@@ -84,33 +115,21 @@
     QUICK.forEach(function (p) { if (norm(t(p[0])) === q && out.indexOf(p[1]) < 0) out.push(p[1]); });
     return out;
   }
-  /* Search score: 0 = no match; title hits rank above description and tag hits. */
+  /* Search score: 0 = no match; title hits rank above tag hits and description hits. */
   function score(a, qs) {
-    if (!query) return 1;
-    var title = norm(loc(a.title) + ' ' + a.title.en), tags = null, rest = null, best = 0;
+    var title = norm(a.title + ' ' + a.en), tags = null, rest = null, best = 0;
     for (var i = 0; i < qs.length; i++) {
       var q = qs[i], s;
       if (title.indexOf(q) === 0) s = 4;
       else if (title.indexOf(q) >= 0) s = 3;
-      else if ((tags || (tags = norm((a.tags || []).join(' ') + ' ' + a.slug))).indexOf(q) >= 0) s = 2;
-      else s = (rest || (rest = norm(loc(a.desc) + ' ' + a.desc.en + ' ' + t('cat_' + a.category)))).indexOf(q) >= 0 ? 1 : 0;
+      else if ((tags || (tags = a.tags + ' ' + a.slug)).indexOf(q) >= 0) s = 2;
+      else s = (rest || (rest = norm(a.desc + ' ' + t('cat_' + a.category)))).indexOf(q) >= 0 ? 1 : 0;
       if (s > best) best = s;
     }
     return best;
   }
-  function inView(a) {
-    if (audCats().indexOf(a.category) < 0) return false;
-    return cat === 'all' || a.category === cat;
-  }
   function catVar(a) { return 'var(' + (CAT_COLOR[a.category] || '--c1') + ')'; }
 
-  /* AIxploria-style card: number + audience on top, centred icon and name, short description, one tag, one button. */
-  /* App links go to the app's page in the chosen language: apps/<slug>/ for English, <lang>/apps/<slug>/ otherwise
-     (on a language home page, /<lang>/, the relative apps/<slug>/ already is that page). index.html keeps the ZIP working. */
-  function appHref(slug) {
-    if (window.EDU_PAGE_LANG) return 'apps/' + slug + '/index.html';
-    return (EDU.lang === 'en' ? '' : EDU.lang + '/') + 'apps/' + slug + '/index.html' + (EDU.lang === 'en' ? '?lang=en' : '');
-  }
   /* the searched words, marked inside a title */
   function marked(text) {
     var q = norm(query), i = q ? norm(text).indexOf(q) : -1;
@@ -130,6 +149,7 @@
     });
     return b;
   }
+  /* A search result: number + audience on top, centred icon and name, short description, one tag, one button. */
   function card(a, i) {
     var needs = (a.needs || []).map(function (n) { return t('badge_' + n); }).join(' · ');
     var link = el('a', { class: 'app-card', href: appHref(a.slug), style: { '--cat': catVar(a) } },
@@ -138,72 +158,22 @@
         el('span', { class: 'app-aud', text: gradesLabel(a) })),
       el('div', { class: 'app-name' },
         el('span', { class: 'ic', 'aria-hidden': 'true', text: a.icon }),
-        el('h3', null, marked(loc(a.title)))),
-      el('p', { text: loc(a.desc) }),
+        el('h3', null, marked(a.title))),
+      el('p', { text: a.desc }),
       el('span', { class: 'cat-tag', text: '# ' + t('cat_' + a.category) + (needs ? ' · ' + needs : '') }),
       el('span', { class: 'app-open' }, el('span', { 'aria-hidden': 'true', text: '↗ ' }), t('open')));
     return el('div', { class: 'app-cell', style: { '--cat': catVar(a) } }, link, favButton(a.slug));
   }
-  /* small card for the shelves */
+  /* small card for the rows */
   function mini(a, isNew) {
-    return el('a', { class: 'mini', href: appHref(a.slug), style: { '--cat': catVar(a) } },
+    return el('a', { class: 'mini', href: appHref(a.slug), 'data-app': a.slug, style: { '--cat': catVar(a) } },
       el('span', { class: 'm-ic', 'aria-hidden': 'true', text: a.icon }),
-      el('span', { class: 'm-t', text: loc(a.title) }),
+      el('span', { class: 'm-t', text: a.title }),
       isNew ? el('span', { class: 'm-new', text: t('new_badge') }) : null);
   }
 
-  function rerender(animate) { syncUrl(); renderAud(); renderCats(); renderList(animate); }
-
-  function renderAud() {
-    var box = $('#aud'); if (!box) return;
-    box.innerHTML = '';
-    AUDS.forEach(function (au) {
-      var n = au.id === 'all' ? APPS.length : audCount(au);
-      if (au.id !== 'all' && !n) return;
-      var b = el('button', { class: 'aud-btn', type: 'button', id: 'aud-' + au.id, 'aria-pressed': String(aud === au.id) },
-        el('span', { class: 'aud-txt', text: t('aud_' + au.id) }),
-        el('span', { class: 'aud-n', text: EDU.fmt(n) }));
-      b.addEventListener('click', function () {
-        if (aud === au.id) return;
-        aud = au.id; cat = 'all';
-        store.set('aud', aud);
-        rerender(true);
-      });
-      box.appendChild(b);
-    });
-  }
-
-  /* Category chips under the tabs and the category picker inside the search box show the same choice. */
-  function renderCats() {
-    var box = $('#cats'), sel = $('#cat-sel');
-    box.innerHTML = ''; sel.innerHTML = '';
-    var cats = audCats().filter(function (c) { return COUNTS[c]; });
-    var total = cats.reduce(function (s, c) { return s + COUNTS[c]; }, 0);
-    function mk(id, icon, label, n) {
-      var b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(cat === id) },
-        label, el('span', { class: 'tiny', text: EDU.fmt(n) }));
-      b.addEventListener('click', function () { setCat(id); });
-      box.appendChild(b);
-      sel.appendChild(el('option', { value: id, text: (id === 'all' ? t('cat_all_opt') : label) + ' (' + EDU.fmt(n) + ')' }));
-    }
-    mk('all', '✨', t('all'), total);
-    cats.forEach(function (c) { mk(c, CAT_ICON[c] || '•', t('cat_' + c), COUNTS[c]); });
-    sel.value = cat;
-  }
-  function setCat(id) { cat = id; syncUrl(); renderCats(); renderList(true); }
-
-  /* "Everyone" with no filter mixes the categories (one app from each in turn), so the first screen
-     shows the whole range: AI, everyday tools, work, teaching, maths... A category or search lists in order. */
-  function mixed(list) {
-    var by = {}, order = [];
-    list.forEach(function (a) { if (!by[a.category]) { by[a.category] = []; order.push(a.category); } by[a.category].push(a); });
-    var out = [], i = 0, left = list.length;
-    while (left) { order.forEach(function (c) { if (by[c][i]) { out.push(by[c][i]); left--; } }); i++; }
-    return out;
-  }
-
-  /* Cards rise into place as they come on screen (first load, and when the audience or category changes; not while
-     typing in the search box, where it would flicker). */
+  /* ---------- search ---------- */
+  /* Cards rise into place as they come on screen (not while typing in the search box, where it would flicker). */
   var revealIO = null;
   function reveal(cells) {
     if (CALM || !('IntersectionObserver' in window)) return;
@@ -219,30 +189,42 @@
     }, { rootMargin: '0px 0px -6% 0px' });
     cells.forEach(function (c) { c.classList.add('rv'); revealIO.observe(c); });
   }
+  /* topic pages whose name fits the search, as chips above the results */
+  function hubHits(qs) {
+    var seen = {}, out = [], S = (window.HOME_STRINGS || {}).en || {};
+    $$('#browse .nav-tile[data-hub]').forEach(function (a) {
+      var id = a.getAttribute('data-hub'); if (seen[id]) return; seen[id] = 1;
+      var b = a.querySelector('.nt-tx b'), sp = a.querySelector('.nt-tx span'), ic = a.querySelector('.nt-ic');
+      var hay = norm((b ? b.textContent : '') + ' ' + (sp ? sp.textContent : '') + ' ' + (b ? S[b.getAttribute('data-i18n')] || '' : '') + ' ' + id.replace(/-/g, ' '));
+      if (qs.some(function (q) { return q.length >= 2 && hay.indexOf(q) >= 0; })) out.push({ id: id, name: b ? b.textContent : id, icon: ic ? ic.textContent : '' });
+    });
+    return out.slice(0, 4);
+  }
   function renderList(animate) {
-    var list = $('#list'); list.innerHTML = '';
-    var shown = APPS.filter(inView);
-    var global = false;
-    if (query) {
-      var qs = terms();
-      var scored = function (arr) { return arr.map(function (a) { return [score(a, qs), a]; }).filter(function (p) { return p[0] > 0; }); };
-      var hits = scored(shown);
-      /* A search that finds nothing for this audience or category looks in the whole library instead. */
-      if (!hits.length) { hits = scored(APPS); global = hits.length > 0; }
-      hits.sort(function (x, y) { return y[0] - x[0]; });
-      shown = hits.map(function (p) { return p[1]; });
-    } else if (cat === 'all') shown = mixed(shown);
-    var cells = shown.map(card);
+    var res = $('#results'), browse = $('#browse'), list = $('#list'), hubsBox = $('#res-hubs');
+    var on = !!query;
+    res.hidden = !on; browse.hidden = on;
+    QUICK.forEach(function (p) { var c = document.getElementById('quick-' + p[1]); if (c) c.setAttribute('aria-pressed', String(on && norm(t(p[0])) === norm(query))); });
+    list.innerHTML = ''; hubsBox.innerHTML = '';
+    if (!on) { $('#empty').hidden = true; $('#count').textContent = ''; return; }
+    var qs = terms();
+    var hubs = hubHits(qs);
+    if (hubs.length) {
+      hubsBox.appendChild(el('span', { class: 'r-label', text: t('topics_label') }));
+      hubs.forEach(function (h) { hubsBox.appendChild(el('a', { class: 'chip', href: hubHref(h.id) }, el('span', { 'aria-hidden': 'true', text: h.icon + ' ' }), h.name)); });
+    }
+    if (!ready()) { $('#empty').hidden = true; $('#count').textContent = t('loading'); loadData(); return; }
+    var hits = APPS.map(function (a) { return [score(a, qs), a]; }).filter(function (p) { return p[0] > 0; });
+    hits.sort(function (x, y) { return y[0] - x[0]; });
+    var cells = hits.map(function (p, i) { return card(p[1], i); });
     cells.forEach(function (c) { list.appendChild(c); });
     if (animate) reveal(cells);
-    $('#empty').hidden = shown.length > 0;
-    $('#count').textContent = shown.length ? t(global ? 'count_all' : 'count_shown', { n: EDU.fmt(shown.length) }) : '';
-    /* the shelves step aside while someone searches or looks at one category */
-    var sh = $('#shelves'); if (sh) sh.hidden = !!query || cat !== 'all';
-    QUICK.forEach(function (p) { var c = document.getElementById('quick-' + p[1]); if (c) c.setAttribute('aria-pressed', String(!!query && norm(t(p[0])) === norm(query))); });
+    $('#empty').hidden = hits.length > 0;
+    $('#count').textContent = hits.length ? t('count_shown', { n: EDU.fmt(hits.length) }) : '';
   }
+  function setQuery(q, animate) { query = q; $('#q').value = q; syncUrl(); renderList(animate); }
 
-  /* ---------- shelves ---------- */
+  /* ---------- rows: My tools · Popular · New ---------- */
   function newest() {
     var dated = APPS.filter(function (a) { return a.added; }).sort(function (a, b) { return a.added < b.added ? 1 : a.added > b.added ? -1 : 0; });
     if (!dated.length) return [];
@@ -258,11 +240,12 @@
     sec.hidden = !apps.length;
   }
   function renderShelves() {
+    if (!ready()) return;      /* until the data is here the rows written into the HTML stay as they are */
     var seen = {}, mine = [];
     EDU.my.favs().concat(EDU.my.recent()).forEach(function (s) { if (BY[s] && !seen[s]) { seen[s] = 1; mine.push(BY[s]); } });
     fillShelf('my', mine.slice(0, 14), false);
-    fillShelf('new', newest(), true);
     fillShelf('pop', POPULAR.map(function (s) { return BY[s]; }).filter(Boolean), false);
+    fillShelf('new', newest(), true);
   }
 
   /* ---------- hero extras ---------- */
@@ -272,28 +255,23 @@
     box.appendChild(el('span', { class: 'q-label', text: t('quick_label') }));
     QUICK.forEach(function (p) {
       var b = el('button', { class: 'chip', type: 'button', id: 'quick-' + p[1], 'aria-pressed': 'false', text: t(p[0]) });
-      b.addEventListener('click', function () {
-        var same = norm(query) === norm(t(p[0]));
-        query = same ? '' : t(p[0]);
-        $('#q').value = query;
-        syncUrl(); renderList(true);
-      });
+      b.addEventListener('click', function () { setQuery(norm(query) === norm(t(p[0])) ? '' : t(p[0]), true); });
       box.appendChild(b);
     });
     var dice = el('button', { class: 'chip q-dice', type: 'button', id: 'surprise' }, el('span', { class: 'die', 'aria-hidden': 'true', text: '🎲' }), t('surprise'));
-    dice.addEventListener('click', surprise);
+    dice.addEventListener('click', function () { loadData(surprise); });
     box.appendChild(dice);
   }
   function renderOrbit() {
-    var box = $('#orbit'); if (!box) return;
+    var box = $('#orbit'); if (!box || !ready()) return;
     box.innerHTML = '';
     ORBIT.map(function (s) { return BY[s]; }).filter(Boolean).forEach(function (a) {
-      box.appendChild(el('a', { class: 'orb', href: appHref(a.slug), tabindex: '-1', 'data-tip': loc(a.title), text: a.icon }));
+      box.appendChild(el('a', { class: 'orb', href: appHref(a.slug), tabindex: '-1', 'data-tip': a.title, text: a.icon }));
     });
   }
-  /* "Surprise me": a little slot machine that lands on one tool from the current audience */
+  /* "Surprise me": a little slot machine that lands on one tool */
   function surprise() {
-    var pool = APPS.filter(inView); if (!pool.length) pool = APPS;
+    var pool = APPS;
     if (!pool.length) return;
     var ic = el('div', { class: 'sp-ic', 'aria-hidden': 'true' });
     var name = el('h3'), desc = el('p');
@@ -304,7 +282,7 @@
     function land() {
       var a = EDU.pick(pool);
       ic.className = 'sp-ic landed'; ic.textContent = a.icon;
-      name.textContent = loc(a.title); desc.textContent = loc(a.desc);
+      name.textContent = a.title; desc.textContent = a.desc;
       open.href = appHref(a.slug); open.removeAttribute('aria-disabled'); again.disabled = false;
     }
     function spin() {
@@ -400,38 +378,51 @@
     h1.textContent = '';
     h1.appendChild(document.createTextNode(parts[0]));
     if (parts.length > 1) {
-      var b = el('b', { text: EDU.fmt(APPS.length) });
+      var b = el('b', { text: EDU.fmt(TOTAL) });
       h1.appendChild(b); h1.appendChild(document.createTextNode(parts[1]));
-      if (!counted) { counted = true; countUp(b, APPS.length, 800); }
+      if (!counted) { counted = true; countUp(b, TOTAL, 800); }
     }
+    /* the tiles and rows written into the HTML: point them at the pages of the language on screen */
+    $$('[data-hub]').forEach(function (a) { a.setAttribute('href', hubHref(a.getAttribute('data-hub'))); });
+    $$('#browse [data-app]').forEach(function (a) { a.setAttribute('href', appHref(a.getAttribute('data-app'))); });
+    var all = $('#all-link-txt'); if (all) all.textContent = t('all_tools_btn', { n: EDU.fmt(TOTAL) });
+    $$('#site-langs a[hreflang]').forEach(function (a) { if (a.getAttribute('hreflang') === EDU.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     setHref('#subscribe', CONF.subscribe || EDU.YOUTUBE);
-    setHref('#schools-link', EDU.ROOT + 'schools.html?lang=' + EDU.lang);
-    setHref('#biz-link', EDU.ROOT + 'business.html?lang=' + EDU.lang);
-    setHref('#course-link', EDU.ROOT + 'course.html?lang=' + EDU.lang);
-    setHref('#contact-link', EDU.ROOT + 'contact.html?lang=' + EDU.lang);
+    setHref('#schools-link', pageHref('schools.html'));
+    setHref('#biz-link', pageHref('business.html'));
+    setHref('#course-link', pageHref('course.html'));
+    setHref('#contact-link', pageHref('contact.html'));
+    setHref('#vid-more', pageHref('videos.html'));
+    setHref('#about-link', pageHref('about.html'));
+    setHref('#guides-link', EDU.ROOT + 'guides/' + (EDU.lang === 'en' ? '' : EDU.lang + '/') + (FILE ? 'index.html' : ''));
     var zip = $('#zip'), zipUrl = SITE.zip || CONF.zip;
     if (zip && zipUrl) { zip.hidden = false; zip.href = zipUrl; }
-    var st = $('#stat-tools'); if (st && st.getAttribute('data-done')) st.textContent = EDU.fmt(APPS.length);
+    var st = $('#stat-tools'); if (st && st.getAttribute('data-done')) st.textContent = EDU.fmt(TOTAL);
     var sv = $('#stat-visits'); if (sv && sv.getAttribute('data-n')) sv.textContent = EDU.fmt(Number(sv.getAttribute('data-n')));
-    document.title = t('doc_title');
-    setMeta('description', t('doc_desc'));
+    /* "175+" in the title: the count rounded down to a five, as the build writes it */
+    var round = { n: EDU.fmt(Math.floor(TOTAL / 5) * 5) };
+    document.title = t('doc_title', round);
+    setMeta('description', t('doc_desc', round));
   }
 
-  APPS.sort(function (a, b) { return CATS.indexOf(a.category) - CATS.indexOf(b.category) || (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en); });
   var typing = null, qEl = $('#q');
   qEl.addEventListener('input', function (e) {
     query = e.target.value.trim(); renderList(false);
     clearTimeout(typing); typing = setTimeout(syncUrl, 400);
   });
-  qEl.addEventListener('focus', typeStop);
+  qEl.addEventListener('focus', function () { typeStop(); loadData(); });
   qEl.addEventListener('blur', function () { setTimeout(typeStart, 1200); });
-  qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape' && qEl.value) { qEl.value = ''; query = ''; syncUrl(); renderList(false); } });
+  qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape' && qEl.value) setQuery('', false); });
   $('#lib-search').addEventListener('submit', function (e) {
     e.preventDefault(); qEl.blur();
-    var first = $('#list .app-card'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var first = $('#list .app-card'); if (first) first.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'center' });
   });
-  $('#cat-sel').addEventListener('change', function (e) { setCat(e.target.value); });
-  $('#share-lib').addEventListener('click', function () { EDU.share(EDU.shareUrl(), t('doc_title')); });
+  $('#clear-q').addEventListener('click', function () { setQuery('', false); qEl.focus(); });
+  $('#share-lib').addEventListener('click', function () { EDU.share(EDU.shareUrl(), t('doc_title', { n: EDU.fmt(Math.floor(TOTAL / 5) * 5) })); });
+  /* the language links at the bottom are real links (for search engines); a click switches the language like the picker */
+  $$('#site-langs a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); EDU.setLang(a.getAttribute('hreflang')); window.scrollTo(0, 0); });
+  });
   /* "/" jumps to the search box from anywhere on the page */
   document.addEventListener('keydown', function (e) {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -465,12 +456,13 @@
     list.addEventListener('pointerleave', function () { clear(cur); cur = null; });
   })();
 
-  /* sections further down fade up when they come into view; the numbers strip counts up */
+  /* sections further down fade up when they come into view; the numbers strip counts up.
+     Only blocks that start below the first screen: what is visible at once must not wait for an animation. */
   (function rise() {
-    var blocks = EDU.$$('.band, .stats, #updates');
+    var blocks = $$('.band, .stats, #updates, #tasks, #cats, #shelf-new');
     var stats = $('#stats');
     function numbers() {
-      var st = $('#stat-tools'); if (st && !st.getAttribute('data-done')) { st.setAttribute('data-done', '1'); countUp(st, APPS.length, 1100); }
+      var st = $('#stat-tools'); if (st && !st.getAttribute('data-done')) { st.setAttribute('data-done', '1'); countUp(st, TOTAL, 1100); }
       var sl = $('#stat-langs'); if (sl && !sl.getAttribute('data-done')) { sl.setAttribute('data-done', '1'); countUp(sl, 12, 700); }
     }
     if (CALM || !('IntersectionObserver' in window)) { numbers(); return; }
@@ -481,7 +473,12 @@
         if (e.target === stats) numbers();
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    blocks.forEach(function (b) { b.classList.add('fx-rise'); io.observe(b); });
+    var fold = window.innerHeight || 800;
+    blocks.forEach(function (b) {
+      var below = b.getBoundingClientRect().top > fold;
+      if (below) b.classList.add('fx-rise');
+      if (below || b === stats) io.observe(b);
+    });
   })();
   /* the visitor counter (shared/visits.js) also feeds the numbers strip */
   function showVisits(n) {
@@ -492,7 +489,7 @@
   if (typeof window.EDU_VISITS === 'number') showVisits(window.EDU_VISITS);
   document.addEventListener('edu:visits', function (e) { showVisits(e.detail); });
 
-  /* "back to search" button after scrolling into the list */
+  /* "back to search" button after scrolling down the page */
   (function toTop() {
     var b = $('#to-top'); if (!b) return;
     var shown = false;
@@ -501,12 +498,20 @@
     b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); setTimeout(function () { qEl.focus({ preventScroll: true }); }, CALM ? 0 : 450); });
   })();
 
-  function renderAll(first) { renderStatic(); renderQuick(); renderOrbit(); renderShelves(); renderAud(); renderCats(); renderList(first === true); renderWelcome(); typeStart(); }
-  EDU.onLang(function () { renderAll(false); });
+  function renderAll(first) { renderStatic(); renderQuick(); renderOrbit(); renderShelves(); renderList(first === true); renderWelcome(); typeStart(); }
+  EDU.onLang(function () { renderAll(false); loadData(); });
   EDU.my.onChange(renderShelves);
   /* coming back from a tool with the browser's Back button: show it under "My tools" straight away */
   window.addEventListener('pageshow', function (e) { if (e.persisted) renderShelves(); });
   welcomeInit();
   renderAll(true);
   syncUrl();
+  /* The search data: at once when it is needed now (a search in the link, a language other than the one the HTML was
+     written in, tools saved on this device), otherwise when the browser has a quiet moment after the page is shown. */
+  (function fetchData() {
+    var soon = !!query || EDU.lang !== STATIC_LANG || EDU.my.favs().length > 0 || EDU.my.recent().length > 0;
+    if (soon) { loadData(); return; }
+    var go = function () { if (window.requestIdleCallback) requestIdleCallback(function () { loadData(); }, { timeout: 2500 }); else setTimeout(loadData, 600); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  })();
 })();

@@ -10,7 +10,7 @@
  * Run after tools/build_catalog.js (publish.sh does both). Generated files: never edit by hand. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const SEO = require('./seo');
+const SEO = require('./seo'), B = require('./site_blocks');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://apnipathshala.ai/';
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
@@ -58,13 +58,14 @@ function localize(html, l, prefix, headLines, title) {
 }
 
 /* Static text for search engines: fill every empty element that carries data-i18n="key" with this language's string, so the
- * HTML of each language page differs from the English page before any script runs (Google was treating the language pages
+ * HTML of each language page differs from the English page before any script runs (text that is already there, such as
+ * the English words in index.html, is replaced) (Google was treating the language pages
  * as duplicates of the English ones: same body, text only filled in by JavaScript). shared/edu.js sets the same text again
  * on load, so visitors see no change. */
-function prefill(html, S) {
+function prefill(html, S, vars) {
   if (!S) return html;
-  return html.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)\s*(<\/\2>)/gi,
-    (m, open, tag, key, close) => (typeof S[key] === 'string' && S[key]) ? open + esc(S[key]) + close : m);
+  return html.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)[^<]*(<\/\2>)/gi,
+    (m, open, tag, key, close) => (typeof S[key] === 'string' && S[key]) ? open + esc(B.fill(S[key], vars)) + close : m);
 }
 const appStrings = slug => {
   try { const sb = { window: {} }; sb.self = sb.window; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'apps', slug, 'strings.js'), 'utf8'), sb, { timeout: 2000 }); return sb.window.APP_STRINGS || null; }
@@ -89,14 +90,13 @@ for (const a of apps) {
   const L = langLinks(`apps/${a.slug}/`);
   const AS = appStrings(a.slug);
   for (const l of OTHER) {
-    const name = (a.title && a.title[l]) || a.title.en, desc = (a.desc && a.desc[l]) || a.desc.en;
+    const name = (a.title && a.title[l]) || a.title.en, desc = SEO.clip((a.desc && a.desc[l]) || a.desc.en, 160);
     const title = SEO.title(a, l, brandOf[l]);
     const img = SITE + 'shared/img/og-everyone-en.png';
     const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name, alternateName: a.title.en, url: L.url(l), description: desc, image: img,
       applicationCategory: WORK[a.category] || 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: l,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'AI Pathshala', url: SITE } };
-    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + l + '/' }, { '@type': 'ListItem', position: 2, name, item: L.url(l) }] };
+    const crumbs = SEO.crumbs(a, l, brandOf[l], L.url(l));
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
       `<meta name="edu-title-lang" content="${l}">`,
@@ -119,7 +119,7 @@ for (const a of apps) {
   const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const L = langLinks('');
   for (const l of OTHER) {
-    const S = HOME[l] || HOME.en, title = S.doc_title || HOME.en.doc_title, desc = S.doc_desc || HOME.en.doc_desc;
+    const S = HOME[l] || HOME.en, n = B.roundCount(apps.length), title = B.hs(l, 'doc_title', { n }), desc = B.hs(l, 'doc_desc', { n });
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
       `<link rel="canonical" href="${L.url(l)}">`, ...L.tags,
@@ -127,12 +127,18 @@ for (const a of apps) {
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:image" content="${SITE}shared/img/og-everyone-en.png">`,
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,
+      `<script type="application/ld+json">${json(B.homeLd(apps, l))}</script>`,
       `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(L.map)};</script>`
     ];
-    let h = prefill(localize(src, l, '../', head, title), S);
-    /* the crawlable app grid: this language's names and descriptions, linking to this language's app pages */
-    const cards = apps.map(a => `<a class="app-card" href="apps/${a.slug}/"><div class="app-name"><span class="ic" aria-hidden="true">${esc(a.icon)}</span><h3>${esc((a.title && a.title[l]) || a.title.en)}</h3></div><p>${esc((a.desc && a.desc[l]) || a.desc.en)}</p></a>`).join('\n      ');
-    h = h.replace(/(<!-- build:apps-static[^>]*-->)[\s\S]*?(<!-- \/build:apps-static -->)/, (m, a, b) => a + '\n      ' + cards + '\n      ' + b);
+    let h = localize(src, l, '../', head, title);
+    /* links to the site pages that exist in this language stay inside /<lang>/ */
+    h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html")/g, '$1$2');
+    /* the navigation tiles and the "Popular" / "New" rows in this language (their links stay relative: /<lang>/free/...,
+       /<lang>/apps/...), then every other text that carries data-i18n, the heading and the numbers */
+    h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l) + '\n      ' + b);
+    h = h.replace(/(id="guides-link" href=")[^"]*(")/, (m, a, b) => a + '../guides/' + l + '/' + b);
+    h = prefill(h, B.homeTable(l), { n: apps.length });
+    h = h.replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(B.hs(l, 'lib_title', { n: apps.length })) + b);
     written += writeFile(`${l}/index.html`, h); pages++;
   }
 }
@@ -162,10 +168,22 @@ for (const [file, global, strFile] of SITE_PAGES) {
   const T = load(strFile, global), L = langLinks(file);
   let src = fs.readFileSync(path.join(ROOT, file), 'utf8');
   /* the English page: same hreflang links + picker map, in a block this script owns */
-  const enBlock = [LANG_START, ...L.tags, `<script>window.EDU_LANG_URLS = ${json(L.map)};</script>`, LANG_END].map(x => '  ' + x).join('\n');
+  /* structured data: what kind of page this is and where it sits (course.html has its own, hand-written, in English) */
+  const KIND = { 'about.html': 'AboutPage', 'contact.html': 'ContactPage' };
+  const pageLd = (l, title, desc) => json({ '@context': 'https://schema.org', '@graph': [
+    { '@type': KIND[file] || 'WebPage', '@id': L.url(l) + '#page', url: L.url(l), name: title, description: desc, inLanguage: l, isPartOf: { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'AI Pathshala' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + (l === 'en' ? '' : l + '/') }, { '@type': 'ListItem', position: 2, name: (T[l] && T[l].page_title) || T.en.page_title || title, item: L.url(l) }] }] });
+  const enTitle = fillNums(T.en.doc_title, file), enDesc = fillNums(T.en.doc_desc, file);
+  const ownLd = /<script type="application\/ld\+json">/.test(src.replace(/[ \t]*<!-- lang-links:start[^>]*-->[\s\S]*?<!-- lang-links:end -->/, ''));
+  const enBlock = [LANG_START, ...L.tags, `<script>window.EDU_LANG_URLS = ${json(L.map)};</script>`,
+    ...(ownLd ? [] : [`<script type="application/ld+json">${pageLd('en', enTitle, enDesc)}</script>`]), LANG_END].map(x => '  ' + x).join('\n');
   const re = /[ \t]*<!-- lang-links:start[^>]*-->[\s\S]*?<!-- lang-links:end -->/;
   const enNext = re.test(src) ? src.replace(re, () => enBlock) : src.replace(/([ \t]*<link rel="canonical"[^>]*>)/, (m) => m + '\n' + enBlock);
-  let enOut = enNext;
+  /* the English page's own title and description always match the string table (people edit the strings, not the HTML) */
+  let enOut = enNext.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(enTitle)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/i, (m, a, b) => a + esc(enDesc) + b)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/gi, (m, a, b) => a + esc(enTitle) + b)
+    .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")/gi, (m, a, b) => a + esc(enDesc) + b);
   if (file === 'course.html' && COURSE_RE.test(enOut)) enOut = enOut.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic('en', T.en, T.en) + '\n      ' + b);
   written += writeFile(file, enOut); src = enOut;
   for (const l of OTHER) {
@@ -177,9 +195,12 @@ for (const [file, global, strFile] of SITE_PAGES) {
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:image" content="${SITE}shared/img/og-everyone-en.png">`,
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,
+      `<script type="application/ld+json">${pageLd(l, title, desc)}</script>`,
       `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(L.map)};</script>`
     ];
     let h = prefill(localize(src.replace(re, ''), l, '../', head, title), S);
+    /* links to topic pages stay inside /<lang>/ (they exist in every language) */
+    h = h.replace(/(\shref=")\.\.\/(free\/)/g, '$1$2');
     if (file === 'course.html') h = h.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic(l, S, T.en) + '\n      ' + b);
     written += writeFile(`${l}/${file}`, h); pages++;
   }
