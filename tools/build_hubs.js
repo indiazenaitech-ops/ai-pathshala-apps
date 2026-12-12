@@ -56,9 +56,18 @@ const appCard = (a, l) => `<li><a class="hub-app" href="../../apps/${a.slug}/" d
   `<span class="ic" aria-hidden="true">${esc(a.icon)}</span><span class="tx"><b>${esc(loc(a.title, l))}</b><span>${esc(loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
 const list = (items, l) => `<ul class="hub-apps">\n        ${items.map(a => appCard(a, l)).join('\n        ')}\n      </ul>`;
 
+/* texts that are always true: the page's name, its tile line and the names of the tools it lists */
+function plainTexts(h, l, items) {
+  const name = B.hubName(h, l), blurb = B.hubBlurb(h, l), names = items.map(a => loc(a.title, l)).join(', ');
+  const cut = (s, n) => { const a = Array.from(s); return a.length > n ? a.slice(0, n - 1).join('').replace(/[,،]?\s*[^,،]*$/, '') + '…' : s; };
+  return { title: cut(`${name}: ${blurb}`, 60), desc: cut(`${blurb}: ${names}`, 160), intro: `${blurb}: ${names}.` };
+}
 function page(h, l) {
-  const S = STR[l], T = S.hubs[h.id], ui = S.ui;
+  const S = STR[l], ui = S.ui;
   const items = H.appsOf(h, apps), n = items.length;
+  /* written texts that promise tools which are not published yet are not used (see "needs" in tools/hubs.js) */
+  const promised = (h.needs || []).every(s => apps.some(a => a.slug === s));
+  const T = promised ? S.hubs[h.id] : plainTexts(h, l, items);
   const name = B.hubName(h, l), L = B.langLinks('free/' + h.id + '/');
   const url = L.url(l), up = l === 'en' ? '../../' : '../../../', homeUrl = SITE + (l === 'en' ? '' : l + '/');
   const title = T.title, desc = T.desc, img = SITE + 'shared/img/og-everyone-en.png';
@@ -194,6 +203,11 @@ for (const h of H.HUBS) for (const l of LANGS) { written += writeFile(H.path(h.i
 for (const l of LANGS) {
   const dir = path.join(ROOT, l === 'en' ? '' : l, 'free');
   if (!fs.existsSync(dir)) continue;
-  for (const f of fs.readdirSync(dir)) if (!H.BY_ID[f]) fs.rmSync(path.join(dir, f), { recursive: true, force: true });
+  for (const f of fs.readdirSync(dir)) {
+    if (H.BY_ID[f]) continue;
+    const idx = path.join(dir, f, 'index.html');
+    /* only a page this script wrote: anything else in free/ is left alone */
+    if (fs.existsSync(idx) && fs.readFileSync(idx, 'utf8').includes(GEN)) fs.rmSync(path.join(dir, f), { recursive: true, force: true });
+  }
 }
 console.log(`topic pages: ${pages} (${written} changed): ${H.HUBS.length} hubs x ${LANGS.length} languages`);

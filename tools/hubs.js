@@ -79,7 +79,9 @@ const HUBS = [
   { id: 'teacher-tools', kind: 'cat', cat: 'teacher-tools', icon: '🧑‍🏫', more: ['quiz-exam-tools', 'document-makers', 'study-tools', 'for-teachers'] },
   { id: 'learn-ai', kind: 'cat', cat: 'learn-ai', icon: '🤖', more: ['coding-practice', 'data-tools', 'online-safety', 'for-students'] },
   { id: 'maths-tools', kind: 'cat', cat: 'math', icon: '➗', more: ['calculators', 'science-labs', 'coding-practice', 'for-students'] },
-  { id: 'science-labs', kind: 'cat', cat: 'science', icon: '🔬', more: ['maths-tools', 'learn-ai', 'coding-practice', 'for-students'] },
+  /* needs: the written texts of this page (tools/hub-strings.json) mention these tools (biology: cells, heredity). Until every
+     one of them is published, tools/build_hubs.js uses plain texts made from the names of the tools the page does list. */
+  { id: 'science-labs', kind: 'cat', cat: 'science', icon: '🔬', more: ['maths-tools', 'learn-ai', 'coding-practice', 'for-students'], needs: ['cell-explorer', 'heredity-lab'] },
   { id: 'coding-practice', kind: 'cat', cat: 'coding', icon: '💻', more: ['learn-ai', 'data-tools', 'maths-tools', 'for-students'] },
   { id: 'language-learning', kind: 'cat', cat: 'languages', icon: '🔤', more: ['typing-tools', 'voice-audio-tools', 'study-tools', 'for-students'] },
   { id: 'study-tools', kind: 'cat', cat: 'study-skills', icon: '📚', more: ['quiz-exam-tools', 'language-learning', 'calculators', 'for-students'] },

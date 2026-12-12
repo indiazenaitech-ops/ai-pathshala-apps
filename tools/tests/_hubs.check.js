@@ -149,6 +149,13 @@ const exists = (base, href) => {
     check(page.url().slice(base.length).split('?')[0] === want, `old link ${rel} should open ${want}, opened ${page.url().slice(base.length)}`);
     await ctx.close();
   }
+  { /* a language chosen on another language's home page (test server, downloaded copy): the tiles follow it */
+    const { ctx, page } = await open('hi/');
+    await page.evaluate(() => EDU.setLang('ta')); await page.waitForTimeout(900);
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll('#browse .nav-tile, #browse .mini')].map(a => a.href));
+    check(hrefs.length > 30 && hrefs.every(u => /^ta\/(free|apps)\//.test(u.slice(base.length)) && exists(base, u)), 'home hi/ switched to Tamil: links do not open the Tamil pages: ' + hrefs.find(u => !/^ta\//.test(u.slice(base.length))));
+    await ctx.close();
+  }
   { /* desktop screenshots for a human to look at */
     for (const l of FULL) { const { ctx, page } = await open(`index.html?lang=${l}`, { width: 1280, height: 800 }); await page.waitForTimeout(900); await page.screenshot({ path: path.join(SHOTS, `home-${l}-desktop.png`), fullPage: true }); await ctx.close(); }
     const { ctx, page } = await open('free/for-teachers/?lang=en', { width: 1280, height: 800 }); await page.screenshot({ path: path.join(SHOTS, 'for-teachers-en-desktop.png'), fullPage: true }); await ctx.close();

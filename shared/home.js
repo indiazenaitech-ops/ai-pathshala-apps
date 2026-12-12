@@ -41,7 +41,11 @@
      and <lang>/free/<id>/ otherwise (on a language home page, /<lang>/, the relative address already is that page).
      A downloaded copy (file://) needs index.html at the end; a link that forced the language (?lang=) passes it on. */
   var FORCED = (function () { try { return !window.EDU_PAGE_LANG && !!new URLSearchParams(location.search).get('lang'); } catch (e) { return false; } })();
-  function base() { return window.EDU_PAGE_LANG || EDU.lang === 'en' ? '' : EDU.lang + '/'; }
+  function base() {
+    var page = window.EDU_PAGE_LANG, to = EDU.lang === 'en' ? '' : EDU.lang + '/';
+    /* on /<lang>/ the links are relative to that folder; another language chosen there (test server, downloaded copy) is one level up */
+    return page ? (EDU.lang === page ? '' : '../' + to) : to;
+  }
   function tail() { return (FILE ? 'index.html' : '') + (FORCED && EDU.lang === 'en' ? '?lang=en' : ''); }
   function appHref(slug) { return base() + 'apps/' + slug + '/' + tail(); }
   function hubHref(id) { return base() + 'free/' + id + '/' + tail(); }
