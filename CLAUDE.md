@@ -91,6 +91,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   address's words as the search. `tools/serve.js` serves it locally too. Home search: when no tool matches the whole
   phrase, it scores each word on its own (typos, old addresses).
 - **Footer**: a "Popular topics" column (home pages only: names from `home-strings.js`) and Sign in + Press kit links.
+- **3D icons on the topic tiles**: `shared/img/hub3d/<hub id>.webp` (Microsoft Fluent Emoji 3D, MIT, notice in that folder's LICENSE.txt). `tools/site_blocks.js` `tile()` uses one when the file exists, else the emoji; the builders pass the folder's path from each page.
 - The home `<title>` says "175+" while the heading says 179 on purpose: `roundCount` keeps the title from changing
   with every new app.
 

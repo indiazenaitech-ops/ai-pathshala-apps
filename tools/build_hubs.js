@@ -103,7 +103,7 @@ function page(h, l) {
   const moreTiles = related.length ? `<section class="hub-more" aria-labelledby="hub-more-h">
       <h2 class="hub-h" id="hub-more-h">${esc(h.kind === 'who' ? ui.topics_h : ui.more_h)}</h2>
       <div class="nav-tiles">
-        ${B.tiles(related, l, x => sibling(x.id), apps, false)}
+        ${B.tiles(related, l, x => sibling(x.id), apps, false, up + 'shared/img/hub3d/')}
       </div>
     </section>` : '';
   /* how-to guides for this topic (the complete list page links to the guides index) */

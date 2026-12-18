@@ -252,7 +252,7 @@ try {
     '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`, `<meta name="twitter:image" content="${img}">`
   ].join('\n  '), '  ');
   block('home-jsonld', `<script type="application/ld+json">${B.json(B.homeLd(apps, 'en'))}</script>`, '  ');
-  block('home-nav', B.homeNav(apps, 'en'), '      ');
+  block('home-nav', B.homeNav(apps, 'en', 'shared/img/hub3d/'), '      ');
   block('home-langs', `<p>${B.homeLangs()}</p>`, '      ');
   /* what shared/home.js needs before its search file arrives: how many tools there are and the ZIP / flyer links */
   block('home-data', `<script>window.EDU_TOOLS = ${apps.length}; window.EDU_CAT_HUB = ${B.json(HUB.CAT_HUB)}; window.EDU_SITE = ${B.json(press ? { zip, press } : { zip })};</script>`, '  ');

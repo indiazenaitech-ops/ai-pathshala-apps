@@ -135,7 +135,7 @@ for (const a of apps) {
     h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html")/g, '$1$2');
     /* the navigation tiles and the "Popular" / "New" rows in this language (their links stay relative: /<lang>/free/...,
        /<lang>/apps/...), then every other text that carries data-i18n, the heading and the numbers */
-    h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l) + '\n      ' + b);
+    h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l, '../shared/img/hub3d/') + '\n      ' + b);
     h = h.replace(/(id="guides-link" href=")[^"]*(")/, (m, a, b) => a + '../guides/' + l + '/' + b);
     h = prefill(h, B.homeTable(l), { n: apps.length });
     h = h.replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(B.hs(l, 'lib_title', { n: apps.length })) + b);

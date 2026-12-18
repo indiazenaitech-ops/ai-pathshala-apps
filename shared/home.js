@@ -200,7 +200,7 @@
       var id = a.getAttribute('data-hub'); if (seen[id]) return; seen[id] = 1;
       var b = a.querySelector('.nt-tx b'), sp = a.querySelector('.nt-tx span'), ic = a.querySelector('.nt-ic');
       var hay = norm((b ? b.textContent : '') + ' ' + (sp ? sp.textContent : '') + ' ' + (b ? S[b.getAttribute('data-i18n')] || '' : '') + ' ' + id.replace(/-/g, ' '));
-      if (qs.some(function (q) { return q.length >= 2 && hay.indexOf(q) >= 0; })) out.push({ id: id, name: b ? b.textContent : id, icon: ic ? ic.textContent : '' });
+      if (qs.some(function (q) { return q.length >= 2 && hay.indexOf(q) >= 0; })) out.push({ id: id, name: b ? b.textContent : id, icon: ic ? (ic.getAttribute('data-emoji') || ic.textContent) : '' });
     });
     return out.slice(0, 4);
   }

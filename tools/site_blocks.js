@@ -54,25 +54,28 @@ function langLinks(enPath) {
 
 /* One navigation tile. i18n = true on the home page (shared/home.js re-labels it when the language changes);
    count: a number shown in the corner, or null. */
-function tile(h, l, href, count, i18n) {
+/* the topic pages that have a 3D icon in shared/img/hub3d/<id>.webp */
+const ICON3D = new Set(fs.readdirSync(path.join(ROOT, 'shared', 'img', 'hub3d')).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)));
+function tile(h, l, href, count, i18n, img) {
   const name = hubName(h, l), blurb = hubBlurb(h, l);
   return `<a class="nav-tile" href="${esc(href)}" data-hub="${h.id}" style="--cat: var(${h.color})">` +
-    `<span class="nt-ic" aria-hidden="true">${h.icon}</span>` +
+    /* img = path to shared/img/hub3d/ from this page: a 3D icon (Microsoft Fluent Emoji 3D, MIT) instead of the emoji */
+    (img && ICON3D.has(h.id) ? `<span class="nt-ic nt-3d" aria-hidden="true" data-emoji="${h.icon}"><img src="${img}${h.id}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>` : `<span class="nt-ic" aria-hidden="true">${h.icon}</span>`) +
     `<span class="nt-tx"><b${i18n ? ` data-i18n="${H.nameKey(h)}"` : ''}>${esc(name)}</b><span${i18n ? ` data-i18n="${H.blurbKey(h)}"` : ''}>${esc(blurb)}</span></span>` +
     (count != null ? `<span class="nt-n" aria-hidden="true">${count}</span>` : '') + '</a>';
 }
-function tiles(list, l, hrefOf, apps, i18n) {
-  return list.map(h => tile(h, l, hrefOf(h), h.kind === 'who' ? null : H.appsOf(h, apps).length, i18n)).join('\n        ');
+function tiles(list, l, hrefOf, apps, i18n, img) {
+  return list.map(h => tile(h, l, hrefOf(h), h.kind === 'who' ? null : H.appsOf(h, apps).length, i18n, img)).join('\n        ');
 }
 
 /* ---------- home page blocks (English in index.html; tools/build_lang_pages.js makes the other 11) ---------- */
 /* hrefs are relative to the home page of that language: /free/<id>/ next to it */
-function homeNav(apps, l) {
+function homeNav(apps, l, img) {
   const href = h => 'free/' + h.id + '/';
   const sec = (id, key, kind, cls) => `<section class="nav-sec" id="${id}" aria-labelledby="${id}-h">
       <h2 id="${id}-h" data-i18n="${key}">${esc(hs(l, key))}</h2>
       <div class="nav-tiles ${cls}">
-        ${tiles(H.HUBS.filter(h => h.kind === kind), l, href, apps, true)}
+        ${tiles(H.HUBS.filter(h => h.kind === kind), l, href, apps, true, img)}
       </div>
     </section>`;
   const shelf = (id, icon, key) => `<section class="shelf" id="shelf-${id}" aria-labelledby="sh-${id}-h">
