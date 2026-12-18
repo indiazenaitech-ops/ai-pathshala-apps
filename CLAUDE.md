@@ -87,6 +87,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `<h1 id="edu-static-title">` (removed by `shared/edu.js` when it draws the header) and an "About <tool>" block
   (description + 3 short questions; strings in `tools/seo-strings.json` → `about`, built by `tools/seo.js`
   `aboutBlock`, inside the related-links markers). Age & Date Calculator: 69 → 644 words in the HTML.
+- **Site pages have a static h1 too** (about, business, schools, contact, course, login, videos in 12 languages: `page_title` from each string table, written by `tools/build_lang_pages.js`; press and the legal pages in English). go/ and join/ are noindex and have none.
 - **404.html**: our own page for any missing address (GitHub Pages serves it): language from the address, the
   address's words as the search. `tools/serve.js` serves it locally too. Home search: when no tool matches the whole
   phrase, it scores each word on its own (typos, old addresses).

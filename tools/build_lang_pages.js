@@ -185,6 +185,9 @@ for (const [file, global, strFile] of SITE_PAGES) {
     .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/gi, (m, a, b) => a + esc(enTitle) + b)
     .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")/gi, (m, a, b) => a + esc(enDesc) + b);
   if (file === 'course.html' && COURSE_RE.test(enOut)) enOut = enOut.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic('en', T.en, T.en) + '\n      ' + b);
+  /* a static h1 for search engines (shared/edu.js removes it when it draws the page) */
+  const h1Of = S => fillNums((S && (S.page_title || S.doc_title)) || T.en.page_title || T.en.doc_title, file);
+  enOut = SEO.withStaticTitle(enOut, h1Of(T.en));
   written += writeFile(file, enOut); src = enOut;
   for (const l of OTHER) {
     const S = T[l] || T.en, title = fillNums(S.doc_title || T.en.doc_title, file), desc = fillNums(S.doc_desc || T.en.doc_desc, file);
@@ -202,7 +205,16 @@ for (const [file, global, strFile] of SITE_PAGES) {
     /* links to topic pages stay inside /<lang>/ (they exist in every language) */
     h = h.replace(/(\shref=")\.\.\/(free\/)/g, '$1$2');
     if (file === 'course.html') h = h.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic(l, S, T.en) + '\n      ' + b);
+    h = SEO.withStaticTitle(h, h1Of(S));
     written += writeFile(`${l}/${file}`, h); pages++;
   }
 }
-console.log(`language pages: ${pages} (${written} changed) in ${OTHER.join(' ')}`);
+/* pages with one English address (their language is switched by script): a static English h1 for search engines */
+for (const [file, global, strFile, key] of [['press/index.html', 'PRESS_STRINGS', 'press/strings.js', 'press_title'],
+  ['legal/privacy.html', 'APP_STRINGS', 'legal/privacy-strings.js', 'privacy_title'], ['legal/terms.html', 'APP_STRINGS', 'legal/terms-strings.js', 'terms_title']]) {
+  if (!fs.existsSync(path.join(ROOT, file))) continue;
+  const name = (load(strFile, global).en || {})[key];
+  if (!name) continue;
+  const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  written += writeFile(file, SEO.withStaticTitle(src, name));
+}console.log(`language pages: ${pages} (${written} changed) in ${OTHER.join(' ')}`);
