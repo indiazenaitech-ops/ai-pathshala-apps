@@ -19,7 +19,9 @@ http.createServer((req, res) => {
       fp = path.join(fp, 'index.html');
     }
     fs.readFile(fp, (e, data) => {
-      if (e) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
+      if (e) {   /* like GitHub Pages: a missing page gets /404.html (with status 404) when it exists */
+        return fs.readFile(path.join(ROOT, '404.html'), (e2, page) => { res.writeHead(404, { 'Content-Type': e2 ? 'text/plain; charset=utf-8' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(e2 ? 'not found' : page); });
+      }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       res.end(data);
     });

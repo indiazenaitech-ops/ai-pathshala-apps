@@ -179,12 +179,13 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Chess</h1>
+    <p class="edu-intro" data-i18n="intro">Play chess with a friend on one device or against the computer (6 levels), solve mate puzzles and learn how every piece moves. Free, offline, no ads.</p>
 
     <div class="tabs ch-tabs no-print" role="tablist" id="tabs">
-      <button type="button" role="tab" id="tabbtn-play" aria-controls="tab-play" data-tab="play"><span aria-hidden="true">♟</span> <span data-i18n="tab_play"></span></button>
-      <button type="button" role="tab" id="tabbtn-puzzles" aria-controls="tab-puzzles" data-tab="puzzles"><span aria-hidden="true">🧩</span> <span data-i18n="tab_puzzles"></span></button>
-      <button type="button" role="tab" id="tabbtn-learn" aria-controls="tab-learn" data-tab="learn"><span aria-hidden="true">📘</span> <span data-i18n="tab_learn"></span></button>
+      <button type="button" role="tab" id="tabbtn-play" aria-controls="tab-play" data-tab="play"><span aria-hidden="true">♟</span> <span data-i18n="tab_play">Play</span></button>
+      <button type="button" role="tab" id="tabbtn-puzzles" aria-controls="tab-puzzles" data-tab="puzzles"><span aria-hidden="true">🧩</span> <span data-i18n="tab_puzzles">Puzzles</span></button>
+      <button type="button" role="tab" id="tabbtn-learn" aria-controls="tab-learn" data-tab="learn"><span aria-hidden="true">📘</span> <span data-i18n="tab_learn">Learn</span></button>
     </div>
 
     <!-- ===================================================== PLAY -->
@@ -196,67 +197,67 @@
           <div class="pbar" id="bar-bot"></div>
           <p class="callout status" id="status" aria-live="polite"></p>
           <div class="ctrl no-print">
-            <button type="button" class="btn" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo"></span></button>
-            <button type="button" class="btn" id="hint"><span aria-hidden="true">💡</span> <span data-i18n="hint"></span></button>
-            <button type="button" class="btn" id="flip"><span aria-hidden="true">⇅</span> <span data-i18n="flip"></span></button>
-            <button type="button" class="btn" id="draw"><span aria-hidden="true">½</span> <span data-i18n="offer_draw"></span></button>
-            <button type="button" class="btn" id="claim" hidden><span aria-hidden="true">½</span> <span data-i18n="claim_draw"></span></button>
-            <button type="button" class="btn btn-danger" id="resign"><span aria-hidden="true">🏳</span> <span data-i18n="resign"></span></button>
+            <button type="button" class="btn" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo">Take back</span></button>
+            <button type="button" class="btn" id="hint"><span aria-hidden="true">💡</span> <span data-i18n="hint">Hint</span></button>
+            <button type="button" class="btn" id="flip"><span aria-hidden="true">⇅</span> <span data-i18n="flip">Flip board</span></button>
+            <button type="button" class="btn" id="draw"><span aria-hidden="true">½</span> <span data-i18n="offer_draw">Offer draw</span></button>
+            <button type="button" class="btn" id="claim" hidden><span aria-hidden="true">½</span> <span data-i18n="claim_draw">Claim draw</span></button>
+            <button type="button" class="btn btn-danger" id="resign"><span aria-hidden="true">🏳</span> <span data-i18n="resign">Resign</span></button>
             <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           </div>
         </div>
 
         <aside class="side">
           <section class="card stack settings no-print" aria-labelledby="ng-h">
-            <h2 id="ng-h" class="mb0" data-i18n="new_game_h"></h2>
+            <h2 id="ng-h" class="mb0" data-i18n="new_game_h">New game</h2>
             <div>
-              <span class="lbl" id="mode-lbl" data-i18n="mode_label"></span>
+              <span class="lbl" id="mode-lbl" data-i18n="mode_label">Play against</span>
               <div class="seg full" role="group" aria-labelledby="mode-lbl">
-                <button type="button" id="mode-cpu" data-mode="cpu"><span aria-hidden="true">🤖</span> <span data-i18n="mode_cpu"></span></button>
-                <button type="button" id="mode-human" data-mode="human"><span aria-hidden="true">👥</span> <span data-i18n="mode_human"></span></button>
+                <button type="button" id="mode-cpu" data-mode="cpu"><span aria-hidden="true">🤖</span> <span data-i18n="mode_cpu">Computer</span></button>
+                <button type="button" id="mode-human" data-mode="human"><span aria-hidden="true">👥</span> <span data-i18n="mode_human">2 players</span></button>
               </div>
             </div>
             <div id="cpu-opts">
-              <span class="lbl" id="lv-lbl" data-i18n="level_label"></span>
+              <span class="lbl" id="lv-lbl" data-i18n="level_label">Computer level</span>
               <div class="lv-grid" role="group" aria-labelledby="lv-lbl" id="levels">
-                <button type="button" class="chip" data-lv="1" id="lv-1" data-i18n="lv1"></button>
-                <button type="button" class="chip" data-lv="2" id="lv-2" data-i18n="lv2"></button>
-                <button type="button" class="chip" data-lv="3" id="lv-3" data-i18n="lv3"></button>
-                <button type="button" class="chip" data-lv="4" id="lv-4" data-i18n="lv4"></button>
-                <button type="button" class="chip" data-lv="5" id="lv-5" data-i18n="lv5"></button>
-                <button type="button" class="chip" data-lv="6" id="lv-6" data-i18n="lv6"></button>
+                <button type="button" class="chip" data-lv="1" id="lv-1" data-i18n="lv1">Beginner</button>
+                <button type="button" class="chip" data-lv="2" id="lv-2" data-i18n="lv2">Easy</button>
+                <button type="button" class="chip" data-lv="3" id="lv-3" data-i18n="lv3">Casual</button>
+                <button type="button" class="chip" data-lv="4" id="lv-4" data-i18n="lv4">Medium</button>
+                <button type="button" class="chip" data-lv="5" id="lv-5" data-i18n="lv5">Hard</button>
+                <button type="button" class="chip" data-lv="6" id="lv-6" data-i18n="lv6">Strong</button>
               </div>
-              <p class="hint-txt" data-i18n="level_hint"></p>
-              <span class="lbl" id="col-lbl" data-i18n="color_label" style="margin-top:10px"></span>
+              <p class="hint-txt" data-i18n="level_hint">Beginner makes mistakes on purpose. Strong thinks for up to 3 seconds a move.</p>
+              <span class="lbl" id="col-lbl" data-i18n="color_label" style="margin-top:10px">Your pieces</span>
               <div class="seg full" role="group" aria-labelledby="col-lbl">
-                <button type="button" id="col-w" data-col="w" data-i18n="white"></button>
-                <button type="button" id="col-b" data-col="b" data-i18n="black"></button>
-                <button type="button" id="col-r" data-col="r" data-i18n="col_random"></button>
+                <button type="button" id="col-w" data-col="w" data-i18n="white">White</button>
+                <button type="button" id="col-b" data-col="b" data-i18n="black">Black</button>
+                <button type="button" id="col-r" data-col="r" data-i18n="col_random">Random</button>
               </div>
             </div>
             <div>
-              <span class="lbl" id="clk-lbl" data-i18n="clock_label"></span>
+              <span class="lbl" id="clk-lbl" data-i18n="clock_label">Clock</span>
               <div class="seg full" role="group" aria-labelledby="clk-lbl">
-                <button type="button" id="clk-none" data-clk="none" data-i18n="clk_none"></button>
+                <button type="button" id="clk-none" data-clk="none" data-i18n="clk_none">No clock</button>
                 <button type="button" id="clk-3" data-clk="3+2" dir="ltr">3 + 2</button>
                 <button type="button" id="clk-5" data-clk="5+0" dir="ltr">5 + 0</button>
                 <button type="button" id="clk-10" data-clk="10+5" dir="ltr">10 + 5</button>
               </div>
-              <p class="hint-txt" data-i18n="clock_hint"></p>
+              <p class="hint-txt" data-i18n="clock_hint">Minutes for each player + seconds added after every move.</p>
             </div>
-            <button type="button" class="btn btn-primary btn-lg w100" id="new-game"><span aria-hidden="true">▶</span> <span data-i18n="new_game"></span></button>
+            <button type="button" class="btn btn-primary btn-lg w100" id="new-game"><span aria-hidden="true">▶</span> <span data-i18n="new_game">Start new game</span></button>
             <div class="opts">
-              <label class="check" id="autoflip-row"><input type="checkbox" id="autoflip"> <span data-i18n="autoflip"></span></label>
-              <label class="check"><input type="checkbox" id="showdots"> <span data-i18n="showdots"></span></label>
-              <label class="check"><input type="checkbox" id="autodraw"> <span data-i18n="autodraw"></span></label>
-              <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound"></span></label>
+              <label class="check" id="autoflip-row"><input type="checkbox" id="autoflip"> <span data-i18n="autoflip">Turn the board for each player</span></label>
+              <label class="check"><input type="checkbox" id="showdots"> <span data-i18n="showdots">Show where a piece can move</span></label>
+              <label class="check"><input type="checkbox" id="autodraw"> <span data-i18n="autodraw">End drawn games automatically (threefold repetition, 50-move rule)</span></label>
+              <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Move sound</span></label>
             </div>
-            <p class="muted tiny mb0"><span aria-hidden="true">💾</span> <span data-i18n="saved_note"></span></p>
+            <p class="muted tiny mb0"><span aria-hidden="true">💾</span> <span data-i18n="saved_note">The game is saved on this device. Close the page and continue later.</span></p>
           </section>
 
           <section class="card stack" aria-labelledby="mv-h">
-            <h2 id="mv-h" class="mb0" data-i18n="moves_h"></h2>
-            <p class="muted small mb0" id="no-moves" data-i18n="no_moves"></p>
+            <h2 id="mv-h" class="mb0" data-i18n="moves_h">Moves</h2>
+            <p class="muted small mb0" id="no-moves" data-i18n="no_moves">No moves yet. White moves first.</p>
             <ol class="mlist no-i18n" id="mlist"></ol>
             <div class="nav-row no-print">
               <button type="button" class="btn btn-sm" id="nav-first" data-i18n-aria-label="nav_first" data-i18n-title="nav_first">⏮</button>
@@ -265,32 +266,32 @@
               <button type="button" class="btn btn-sm" id="nav-last" data-i18n-aria-label="nav_last" data-i18n-title="nav_last">⏭</button>
             </div>
             <div class="typed no-print">
-              <label class="vh" for="type-move" data-i18n="type_move_label"></label>
+              <label class="vh" for="type-move" data-i18n="type_move_label">Type a move</label>
               <input type="text" id="type-move" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="type_move_ph">
-              <button type="button" class="btn" id="type-btn" data-i18n="type_move_btn"></button>
+              <button type="button" class="btn" id="type-btn" data-i18n="type_move_btn">Play</button>
             </div>
           </section>
 
           <section class="card stack pgn-box no-print" aria-labelledby="pgn-h">
-            <h2 id="pgn-h" class="mb0" data-i18n="pgn_h"></h2>
+            <h2 id="pgn-h" class="mb0" data-i18n="pgn_h">Save, copy and load</h2>
             <div class="row">
-              <button type="button" class="btn btn-sm" id="copy-pgn"><span aria-hidden="true">📋</span> <span data-i18n="copy_pgn"></span></button>
-              <button type="button" class="btn btn-sm" id="dl-pgn"><span aria-hidden="true">⬇</span> <span data-i18n="download_pgn"></span></button>
-              <button type="button" class="btn btn-sm" id="copy-fen"><span aria-hidden="true">📋</span> <span data-i18n="copy_fen"></span></button>
+              <button type="button" class="btn btn-sm" id="copy-pgn"><span aria-hidden="true">📋</span> <span data-i18n="copy_pgn">Copy PGN</span></button>
+              <button type="button" class="btn btn-sm" id="dl-pgn"><span aria-hidden="true">⬇</span> <span data-i18n="download_pgn">Download PGN</span></button>
+              <button type="button" class="btn btn-sm" id="copy-fen"><span aria-hidden="true">📋</span> <span data-i18n="copy_fen">Copy FEN</span></button>
               <button type="button" class="btn btn-sm" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
             </div>
-            <label class="field" for="load-text"><span data-i18n="load_label"></span>
+            <label class="field" for="load-text"><span data-i18n="load_label">Paste a game (PGN) or a position (FEN)</span>
               <textarea id="load-text" class="no-i18n" spellcheck="false"></textarea>
             </label>
             <div class="row">
-              <button type="button" class="btn" id="load-btn"><span aria-hidden="true">📥</span> <span data-i18n="load_btn"></span></button>
-              <button type="button" class="btn btn-sm" id="load-file"><span aria-hidden="true">📂</span> <span data-i18n="load_file"></span></button>
+              <button type="button" class="btn" id="load-btn"><span aria-hidden="true">📥</span> <span data-i18n="load_btn">Load</span></button>
+              <button type="button" class="btn btn-sm" id="load-file"><span aria-hidden="true">📂</span> <span data-i18n="load_file">Open a PGN file</span></button>
             </div>
             <p class="muted small mb0" id="load-msg" aria-live="polite"></p>
           </section>
         </aside>
       </div>
-      <p class="muted small rules-note page-sec" data-i18n="rules_note"></p>
+      <p class="muted small rules-note page-sec" data-i18n="rules_note">Rules: FIDE Laws of Chess. Threefold repetition and the 50-move rule end the game at once (untick that option to claim them yourself; then fivefold repetition or 75 moves end it). If your time runs out you lose, unless your opponent has too few pieces to ever checkmate: then it is a draw. Moves are written in the usual English notation (K, Q, R, B, N).</p>
     </section>
 
     <!-- ===================================================== PUZZLES -->
@@ -304,22 +305,22 @@
           <div class="board-wrap" id="pz-board"></div>
           <p class="callout status" id="pz-msg" aria-live="polite"></p>
           <div class="ctrl no-print">
-            <button type="button" class="btn" id="pz-hint"><span aria-hidden="true">💡</span> <span data-i18n="hint"></span></button>
-            <button type="button" class="btn" id="pz-retry"><span aria-hidden="true">↺</span> <span data-i18n="pz_retry"></span></button>
-            <button type="button" class="btn" id="pz-show"><span aria-hidden="true">👁</span> <span data-i18n="pz_show"></span></button>
-            <button type="button" class="btn btn-primary" id="pz-next"><span data-i18n="pz_next"></span> <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn" id="pz-hint"><span aria-hidden="true">💡</span> <span data-i18n="hint">Hint</span></button>
+            <button type="button" class="btn" id="pz-retry"><span aria-hidden="true">↺</span> <span data-i18n="pz_retry">Try again</span></button>
+            <button type="button" class="btn" id="pz-show"><span aria-hidden="true">👁</span> <span data-i18n="pz_show">Show answer</span></button>
+            <button type="button" class="btn btn-primary" id="pz-next"><span data-i18n="pz_next">Next puzzle</span> <span aria-hidden="true">→</span></button>
           </div>
         </div>
         <aside class="side">
           <section class="card stack" aria-labelledby="pz-h">
-            <h2 id="pz-h" class="mb0" data-i18n="pz_h"></h2>
-            <p class="mb0 small" data-i18n="pz_intro"></p>
+            <h2 id="pz-h" class="mb0" data-i18n="pz_h">Mate puzzles</h2>
+            <p class="mb0 small" data-i18n="pz_intro">Find the checkmate. Mate in 1: one move. Mate in 2: you move, the computer defends as well as it can, then you give mate.</p>
             <p class="mb0" id="pz-count"></p>
             <div class="progress" aria-hidden="true"><span id="pz-bar" style="width:0%"></span></div>
-            <span class="lbl" data-i18n="pz_list"></span>
+            <span class="lbl" data-i18n="pz_list">All puzzles</span>
             <div class="pz-list" id="pz-list"></div>
-            <p class="hint-txt mb0" data-i18n="pz_legend"></p>
-            <button type="button" class="btn btn-sm btn-danger" id="pz-reset"><span aria-hidden="true">↺</span> <span data-i18n="pz_reset"></span></button>
+            <p class="hint-txt mb0" data-i18n="pz_legend">Solid border: mate in 1 · dashed border: mate in 2 · ✓ solved</p>
+            <button type="button" class="btn btn-sm btn-danger" id="pz-reset"><span aria-hidden="true">↺</span> <span data-i18n="pz_reset">Clear solved marks</span></button>
           </section>
         </aside>
       </div>
@@ -329,55 +330,55 @@
     <section id="tab-learn" role="tabpanel" aria-labelledby="tabbtn-learn" hidden>
       <div class="learn-grid">
         <div class="card stack mini">
-          <h2 class="mb0" data-i18n="learn_h"></h2>
-          <p class="mb0 small" data-i18n="learn_intro"></p>
+          <h2 class="mb0" data-i18n="learn_h">How the pieces move</h2>
+          <p class="mb0 small" data-i18n="learn_intro">Pick a piece. The dots show where it can go. Catch all the black pawns in as few moves as you can.</p>
           <div class="pc-pick" id="pc-pick" role="group" data-i18n-aria-label="learn_h"></div>
           <div class="board-wrap" id="learn-board"></div>
           <p class="callout status" id="learn-msg" aria-live="polite"></p>
-          <div class="row no-print"><button type="button" class="btn" id="learn-reset"><span aria-hidden="true">↺</span> <span data-i18n="lesson_reset"></span></button></div>
+          <div class="row no-print"><button type="button" class="btn" id="learn-reset"><span aria-hidden="true">↺</span> <span data-i18n="lesson_reset">Start again</span></button></div>
         </div>
         <div class="card stack">
           <h2 class="mb0" id="pc-name"></h2>
           <p class="mb0" id="pc-move"></p>
           <p class="mb0 muted" id="pc-val"></p>
           <hr class="divider">
-          <h3 class="mb0" data-i18n="end_h"></h3>
+          <h3 class="mb0" data-i18n="end_h">How a game ends</h3>
           <ul class="end-list">
-            <li data-i18n="end_check"></li>
-            <li data-i18n="end_mate"></li>
-            <li data-i18n="end_stale"></li>
-            <li data-i18n="end_draws"></li>
+            <li data-i18n="end_check">Check: the king is attacked. You must save it at once: move the king, block the attack, or capture the attacker.</li>
+            <li data-i18n="end_mate">Checkmate: the king is in check and there is no way out. That player loses.</li>
+            <li data-i18n="end_stale">Stalemate: the player to move is not in check but has no legal move. The game is a draw.</li>
+            <li data-i18n="end_draws">Other draws: the same position three times, 50 moves by each side with no capture and no pawn move, too few pieces to checkmate, or both players agree.</li>
           </ul>
           <div class="callout accent">
-            <h3 class="mb0" data-i18n="history_h"></h3>
-            <p class="small" data-i18n="history_p"></p>
-            <p class="small mb0" data-i18n="history_p2"></p>
+            <h3 class="mb0" data-i18n="history_h">From Chaturanga to chess</h3>
+            <p class="small" data-i18n="history_p">Chess grew out of Chaturanga, a game played in India about 1,500 years ago. Its name means “four parts”: the foot soldiers, horses, elephants and chariots of an old Indian army. The game travelled to Persia as Shatranj and later to Europe, where the queen and the bishop got their long moves around the year 1500.</p>
+            <p class="small mb0" data-i18n="history_p2">Today India is a great chess country: Viswanathan Anand became India’s first grandmaster in 1988 and later world champion, and D Gukesh won the World Championship in 2024.</p>
           </div>
         </div>
       </div>
 
-      <h2 class="page-sec" data-i18n="special_h"></h2>
+      <h2 class="page-sec" data-i18n="special_h">Special moves (try them on the boards)</h2>
       <div class="sp-grid">
         <div class="card stack sp-card" id="sp-castle">
-          <h3 data-i18n="sp_castle_t"></h3>
-          <p class="small mb0" data-i18n="sp_castle"></p>
+          <h3 data-i18n="sp_castle_t">Castling</h3>
+          <p class="small mb0" data-i18n="sp_castle">Once in a game, the king moves two squares towards a rook, and that rook jumps to the square on the other side of the king. Allowed only if the king and that rook have not moved yet, the squares between them are empty, and the king is not in check and does not pass through or land on an attacked square.</p>
           <div class="board-wrap" id="sp-castle-board"></div>
           <p class="callout status" id="sp-castle-msg" aria-live="polite"></p>
-          <button type="button" class="btn btn-sm no-print" id="sp-castle-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again"></span></button>
+          <button type="button" class="btn btn-sm no-print" id="sp-castle-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again">Again</span></button>
         </div>
         <div class="card stack sp-card" id="sp-ep">
-          <h3 data-i18n="sp_ep_t"></h3>
-          <p class="small mb0" data-i18n="sp_ep"></p>
+          <h3 data-i18n="sp_ep_t">En passant</h3>
+          <p class="small mb0" data-i18n="sp_ep">When a pawn moves two squares and lands right beside an enemy pawn, the enemy pawn may capture it as if it had moved only one square. This is allowed only on the very next move.</p>
           <div class="board-wrap" id="sp-ep-board"></div>
           <p class="callout status" id="sp-ep-msg" aria-live="polite"></p>
-          <button type="button" class="btn btn-sm no-print" id="sp-ep-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again"></span></button>
+          <button type="button" class="btn btn-sm no-print" id="sp-ep-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again">Again</span></button>
         </div>
         <div class="card stack sp-card" id="sp-promo">
-          <h3 data-i18n="sp_promo_t"></h3>
-          <p class="small mb0" data-i18n="sp_promo"></p>
+          <h3 data-i18n="sp_promo_t">Promotion</h3>
+          <p class="small mb0" data-i18n="sp_promo">A pawn that reaches the far end of the board becomes a queen, rook, bishop or knight: you choose. Most players choose a queen.</p>
           <div class="board-wrap" id="sp-promo-board"></div>
           <p class="callout status" id="sp-promo-msg" aria-live="polite"></p>
-          <button type="button" class="btn btn-sm no-print" id="sp-promo-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again"></span></button>
+          <button type="button" class="btn btn-sm no-print" id="sp-promo-again"><span aria-hidden="true">↺</span> <span data-i18n="sp_again">Again</span></button>
         </div>
       </div>
     </section>
@@ -385,16 +386,25 @@
     <details class="card help page-sec no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Pick “Computer” and “Beginner” to start: the computer makes mistakes on purpose, so you can win and learn. Move up a level when you win easily.</li>
+        <li data-i18n="tip2">Tap a piece, then tap a square with a dot. You can also drag pieces, or type a move like e4 or Nf3.</li>
+        <li data-i18n="tip3">“Take back” undoes your last move and “Hint” shows a good move with an arrow. Use ◀ ▶ to look back at any move of the game.</li>
+        <li data-i18n="tip4">Two players on one phone or a smartboard: choose “2 players” and tick “Turn the board for each player”. Use “Full screen” on a projector.</li>
+        <li data-i18n="tip5">Chess club activity: give everyone the same mate puzzle, and let the first one to find the answer explain why every defence fails.</li>
+        <li data-i18n="tip6">Copy the PGN to keep a game or send it on WhatsApp. Paste a PGN or FEN to set up any game or position.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Chess</h2>
+    <p>Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Chess free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

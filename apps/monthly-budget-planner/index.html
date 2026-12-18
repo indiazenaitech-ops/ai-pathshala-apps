@@ -78,84 +78,85 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro no-print" data-i18n="intro"></p>
-    <p class="callout small no-print" data-i18n="privacy"></p>
-    <p class="callout accent no-print" id="sampleNote" data-i18n="sample_note" hidden></p>
+<h1 class="edu-static-title" id="edu-static-title">Monthly Budget Planner</h1>
+    <p class="edu-intro no-print" data-i18n="intro">Plan your home budget for the month: write your income, set a plan for each expense, add daily spending and see what is left.</p>
+    <p class="callout small no-print" data-i18n="privacy">Everything you type stays only on this device; nothing is sent anywhere. This tool only adds up your own numbers. It does not give money advice.</p>
+    <p class="callout accent no-print" id="sampleNote" data-i18n="sample_note" hidden>This is a made-up sample month of an imaginary family, only to show how the tool works. It disappears as soon as you make your first change.</p>
 
     <section class="card no-print">
       <div class="mb-month">
         <button class="btn mb-x" id="btnPrev" data-act="prev" data-i18n-aria-label="prev_month" data-i18n-title="prev_month">‹</button>
         <h2 id="monthLabel" aria-live="polite"></h2>
         <button class="btn mb-x" id="btnNext" data-act="next" data-i18n-aria-label="next_month" data-i18n-title="next_month">›</button>
-        <button class="btn btn-sm" id="btnCopyLast" data-act="copy-last" data-i18n="copy_last"></button>
+        <button class="btn btn-sm" id="btnCopyLast" data-act="copy-last" data-i18n="copy_last">Copy last month's plan</button>
       </div>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_quick"></h3>
+      <h3 data-i18n="h_quick">Add today's expense</h3>
       <div class="mb-quick">
-        <label class="field"><span data-i18n="amount"></span><input type="text" inputmode="decimal" id="qAmt" autocomplete="off" maxlength="14"></label>
-        <label class="field"><span data-i18n="category"></span><select id="qCat"></select></label>
-        <label class="field"><span data-i18n="note"></span><input type="text" id="qNote" class="no-i18n" maxlength="80" autocomplete="off"></label>
-        <label class="field"><span data-i18n="date"></span><input type="date" id="qDate"></label>
-        <button class="btn btn-primary" id="btnAddExp" data-act="add-exp" data-i18n="add_expense"></button>
+        <label class="field"><span data-i18n="amount">Amount (₹)</span><input type="text" inputmode="decimal" id="qAmt" autocomplete="off" maxlength="14"></label>
+        <label class="field"><span data-i18n="category">Category</span><select id="qCat"></select></label>
+        <label class="field"><span data-i18n="note">Note</span><input type="text" id="qNote" class="no-i18n" maxlength="80" autocomplete="off"></label>
+        <label class="field"><span data-i18n="date">Date</span><input type="date" id="qDate"></label>
+        <button class="btn btn-primary" id="btnAddExp" data-act="add-exp" data-i18n="add_expense">Add expense</button>
       </div>
       <p class="small mb-neg" id="qMsg" role="alert"></p>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_summary"></h3>
+      <h3 data-i18n="h_summary">This month</h3>
       <div class="mb-sum" aria-live="polite">
-        <div><span class="small muted" data-i18n="s_income"></span><b id="sIncome"></b></div>
-        <div><span class="small muted" data-i18n="s_planned"></span><b id="sPlanned"></b></div>
-        <div><span class="small muted" data-i18n="s_spent"></span><b id="sSpent"></b></div>
-        <div><span class="small muted" data-i18n="s_left_plan"></span><b id="sLeftPlan"></b></div>
-        <div><span class="small muted" data-i18n="s_left_now"></span><b id="sLeftNow"></b></div>
+        <div><span class="small muted" data-i18n="s_income">Total income</span><b id="sIncome"></b></div>
+        <div><span class="small muted" data-i18n="s_planned">Total planned</span><b id="sPlanned"></b></div>
+        <div><span class="small muted" data-i18n="s_spent">Total spent</span><b id="sSpent"></b></div>
+        <div><span class="small muted" data-i18n="s_left_plan">Left after plan</span><b id="sLeftPlan"></b></div>
+        <div><span class="small muted" data-i18n="s_left_now">Left right now</span><b id="sLeftNow"></b></div>
       </div>
       <div class="stack">
-        <label class="field" style="max-width:260px"><span data-i18n="goal_label"></span><input type="text" inputmode="decimal" id="goal" data-f="goal" autocomplete="off" maxlength="14"></label>
+        <label class="field" style="max-width:260px"><span data-i18n="goal_label">Savings goal for the month (₹)</span><input type="text" inputmode="decimal" id="goal" data-f="goal" autocomplete="off" maxlength="14"></label>
         <div class="progress" id="goalBar" hidden><span style="width:0"></span></div>
         <p class="small" id="goalText"></p>
-        <p class="tiny muted" data-i18n="goal_hint"></p>
+        <p class="tiny muted" data-i18n="goal_hint">This counts the entries you add under the Savings category.</p>
       </div>
     </section>
 
     <div class="mb-cols no-print">
       <section class="card stack">
-        <h3 data-i18n="h_income"></h3>
+        <h3 data-i18n="h_income">Income</h3>
         <div id="incList"></div>
-        <button class="btn btn-sm" id="btnAddInc" data-act="add-inc" data-i18n="add_income"></button>
+        <button class="btn btn-sm" id="btnAddInc" data-act="add-inc" data-i18n="add_income">Add income</button>
       </section>
       <section class="card stack">
-        <h3 data-i18n="h_expenses"></h3>
+        <h3 data-i18n="h_expenses">Expenses</h3>
         <div id="catList"></div>
-        <button class="btn btn-sm" id="btnAddCat" data-act="add-cat" data-i18n="add_cat"></button>
+        <button class="btn btn-sm" id="btnAddCat" data-act="add-cat" data-i18n="add_cat">Add category</button>
       </section>
     </div>
 
     <section class="card stack no-print">
       <div class="row spread">
-        <h3 data-i18n="h_chart" style="margin:0"></h3>
+        <h3 data-i18n="h_chart" style="margin:0">Chart</h3>
         <div class="seg" role="group">
-          <button id="btnBars" data-act="chart-bars" data-i18n="chart_bars" aria-pressed="true"></button>
-          <button id="btnDonut" data-act="chart-donut" data-i18n="chart_donut" aria-pressed="false"></button>
+          <button id="btnBars" data-act="chart-bars" data-i18n="chart_bars" aria-pressed="true">Planned and spent</button>
+          <button id="btnDonut" data-act="chart-donut" data-i18n="chart_donut" aria-pressed="false">Where the money went</button>
         </div>
       </div>
       <div id="chartWrap"><canvas id="chart" role="img" data-i18n-aria-label="h_chart"></canvas></div>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_entries"></h3>
+      <h3 data-i18n="h_entries">Expense entries</h3>
       <div id="txList" class="mb-list"></div>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_data"></h3>
+      <h3 data-i18n="h_data">Print and files</h3>
       <div class="row">
-        <button class="btn btn-primary" id="btnPrint" data-act="print" data-i18n="print_summary"></button>
-        <button class="btn" id="btnCsv" data-act="csv" data-i18n="export_csv"></button>
-        <button class="btn" id="btnBackup" data-act="backup" data-i18n="backup"></button>
-        <button class="btn" id="btnRestore" data-act="restore" data-i18n="restore"></button>
+        <button class="btn btn-primary" id="btnPrint" data-act="print" data-i18n="print_summary">Print monthly summary</button>
+        <button class="btn" id="btnCsv" data-act="csv" data-i18n="export_csv">Export CSV</button>
+        <button class="btn" id="btnBackup" data-act="backup" data-i18n="backup">Save backup file</button>
+        <button class="btn" id="btnRestore" data-act="restore" data-i18n="restore">Restore from backup</button>
         <button class="btn btn-danger" id="btnReset" data-act="reset" data-i18n="reset"></button>
       </div>
       <p class="tiny muted" data-i18n="saved_local"></p>
@@ -164,16 +165,25 @@
     <details class="card no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
+        <li data-i18n="tip1">At the start of the month, write your income and a planned amount for each category. You can rename a category or add a new one.</li>
+        <li data-i18n="tip2">Every day, add what you spent in the box at the top. The tool compares planned and spent for you.</li>
+        <li data-i18n="tip3">Next month, press “Copy last month's plan” and change only what is different.</li>
+        <li data-i18n="tip4">Save a backup file now and then. If the browser's data is cleared, the budget on this device is lost.</li>
       </ul>
     </details>
 
     <section id="printSum" class="print-only"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Monthly Budget Planner</h2>
+    <p>Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Monthly Budget Planner free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

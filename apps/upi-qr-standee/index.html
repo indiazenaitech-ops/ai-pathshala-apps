@@ -236,92 +236,93 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success small upi-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">UPI QR &amp; Payment Standee</h1>
+    <p class="edu-intro" data-i18n="intro">Make a printable "Scan &amp; Pay" UPI QR for your shop, tuition class, stall or freelance work. Counter mode shows a QR with the bill amount on your phone.</p>
+    <p class="callout success small upi-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your UPI ID, phone number and logo never leave this device. Many QR websites can store them.</span></p>
 
     <div class="upi-layout">
       <section class="card stack" id="detailsCard" aria-labelledby="hDetails">
-        <h2 id="hDetails" data-i18n="h_details"></h2>
+        <h2 id="hDetails" data-i18n="h_details">Your UPI details</h2>
 
         <div>
-          <div class="lbl" id="savedLbl" data-i18n="saved_ids"></div>
+          <div class="lbl" id="savedLbl" data-i18n="saved_ids">Saved UPI IDs</div>
           <div class="saved-row" id="savedRow" role="group" aria-labelledby="savedLbl"></div>
         </div>
 
         <div class="field">
-          <label for="vpa" data-i18n="f_vpa"></label>
+          <label for="vpa" data-i18n="f_vpa">UPI ID (VPA)</label>
           <input id="vpa" type="text" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" aria-describedby="vpaHint">
-          <span class="hint" id="vpaHint" data-i18n="f_vpa_hint"></span>
+          <span class="hint" id="vpaHint" data-i18n="f_vpa_hint">Looks like name@bank. Find it in your UPI app profile. You can also paste a upi:// link.</span>
         </div>
         <div class="msgs" id="vpaMsgs" aria-live="polite">
           <div class="callout danger small" id="vpaErr" hidden></div>
-          <div class="callout small" id="sampleNote" data-i18n="sample_note" hidden></div>
+          <div class="callout small" id="sampleNote" data-i18n="sample_note" hidden>This is a sample UPI ID. Type your own before you print or share.</div>
         </div>
 
         <div class="two">
           <div class="field">
-            <label for="pn" data-i18n="f_pn"></label>
+            <label for="pn" data-i18n="f_pn">Payee name</label>
             <input id="pn" type="text" dir="auto" autocomplete="off" spellcheck="false" maxlength="99">
-            <span class="hint" data-i18n="f_pn_hint"></span>
+            <span class="hint" data-i18n="f_pn_hint">The name on your bank account, in English letters.</span>
           </div>
           <div class="field">
-            <label for="shop" data-i18n="f_shop"></label>
+            <label for="shop" data-i18n="f_shop">Name on the standee</label>
             <input id="shop" type="text" dir="auto" autocomplete="off" maxlength="60">
-            <span class="hint" data-i18n="f_shop_hint"></span>
+            <span class="hint" data-i18n="f_shop_hint">Shop, class or business name, in any language.</span>
           </div>
         </div>
         <div class="msgs" aria-live="polite"><div class="callout warning small" id="pnWarn" hidden></div></div>
 
         <div class="two">
           <div class="field">
-            <label for="amt"><span data-i18n="f_amt"></span> <span class="opt">· <span data-i18n="optional"></span></span></label>
+            <label for="amt"><span data-i18n="f_amt">Fixed amount (₹)</span> <span class="opt">· <span data-i18n="optional">optional</span></span></label>
             <input id="amt" type="text" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="14" placeholder="250">
-            <span class="hint" data-i18n="f_amt_hint"></span>
+            <span class="hint" data-i18n="f_amt_hint">Leave it empty so customers type the amount. Use it for fixed fees.</span>
           </div>
           <div class="field">
-            <label for="note"><span data-i18n="f_note"></span> <span class="opt">· <span data-i18n="optional"></span></span></label>
+            <label for="note"><span data-i18n="f_note">Payment note</span> <span class="opt">· <span data-i18n="optional">optional</span></span></label>
             <input id="note" type="text" dir="auto" autocomplete="off" maxlength="120">
-            <span class="hint"><span data-i18n="f_note_hint"></span> <span class="count badge" id="noteCount"></span></span>
+            <span class="hint"><span data-i18n="f_note_hint">Shown in the payer's app. Up to 50 characters.</span> <span class="count badge" id="noteCount"></span></span>
           </div>
         </div>
         <div class="msgs" id="amtMsgs" aria-live="polite">
           <div class="callout danger small" id="amtErr" hidden></div>
-          <div class="callout warning small" id="amtWarn" data-i18n="warn_amt_big" hidden></div>
-          <div class="callout small" id="noteCut" data-i18n="note_cut" hidden></div>
+          <div class="callout warning small" id="amtWarn" data-i18n="warn_amt_big" hidden>Many UPI apps allow at most ₹1,00,000 in one payment.</div>
+          <div class="callout small" id="noteCut" data-i18n="note_cut" hidden>The note was cut to 50 characters.</div>
         </div>
 
         <div class="field">
-          <div class="lbl"><span data-i18n="f_logo"></span> <span class="opt">· <span data-i18n="optional"></span></span></div>
+          <div class="lbl"><span data-i18n="f_logo">Logo</span> <span class="opt">· <span data-i18n="optional">optional</span></span></div>
           <div class="logo-row">
             <img class="logo-prev" id="logoPrev" alt="" hidden>
-            <button type="button" class="btn" id="btnLogo"><span aria-hidden="true">🖼</span> <span data-i18n="btn_logo"></span></button>
-            <button type="button" class="btn btn-danger btn-sm" id="btnLogoDel" data-i18n="btn_logo_remove" hidden></button>
+            <button type="button" class="btn" id="btnLogo"><span aria-hidden="true">🖼</span> <span data-i18n="btn_logo">Add logo</span></button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnLogoDel" data-i18n="btn_logo_remove" hidden>Remove logo</button>
           </div>
         </div>
 
         <div class="two">
           <div class="field">
-            <label for="slang" data-i18n="f_slang"></label>
+            <label for="slang" data-i18n="f_slang">Language on the standee</label>
             <select id="slang"></select>
           </div>
           <div class="field">
-            <div class="lbl" id="colorLbl" data-i18n="f_color"></div>
+            <div class="lbl" id="colorLbl" data-i18n="f_color">Colour</div>
             <div class="swatches" id="swatches" role="group" aria-labelledby="colorLbl"></div>
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="addEn"> <span data-i18n="f_add_en"></span></label>
+        <label class="check"><input type="checkbox" id="addEn"> <span data-i18n="f_add_en">Also print the English line</span></label>
 
         <div class="row">
-          <button type="button" class="btn btn-primary" id="btnSave"><span aria-hidden="true">💾</span> <span data-i18n="btn_save_id"></span></button>
+          <button type="button" class="btn btn-primary" id="btnSave"><span aria-hidden="true">💾</span> <span data-i18n="btn_save_id">Save this UPI ID</span></button>
         </div>
       </section>
 
       <section class="card stack" id="designCard" aria-labelledby="hDesign">
         <div class="head-row">
-          <h2 id="hDesign" data-i18n="h_design"></h2>
-          <button type="button" class="btn btn-accent" id="btnCounter"><span aria-hidden="true">🧾</span> <span data-i18n="btn_counter"></span></button>
+          <h2 id="hDesign" data-i18n="h_design">Design</h2>
+          <button type="button" class="btn btn-accent" id="btnCounter"><span aria-hidden="true">🧾</span> <span data-i18n="btn_counter">Counter mode</span></button>
         </div>
-        <p class="small muted mb0" data-i18n="counter_hint"></p>
+        <p class="small muted mb0" data-i18n="counter_hint">Type the bill amount and turn your phone to the customer.</p>
         <div class="designs" id="designs" role="group" aria-labelledby="hDesign"></div>
         <div class="subopts">
           <div class="seg" id="segPaper" role="group" data-i18n-aria-label="paper">
@@ -331,7 +332,7 @@
             <button type="button" id="stk-6" data-v="6"></button><button type="button" id="stk-12" data-v="12"></button>
           </div>
           <div class="seg" id="segImg" role="group" data-i18n-aria-label="d_image">
-            <button type="button" id="img-status" data-v="status" data-i18n="img_status"></button><button type="button" id="img-square" data-v="square" data-i18n="img_square"></button>
+            <button type="button" id="img-status" data-v="status" data-i18n="img_status">WhatsApp status (9:16)</button><button type="button" id="img-square" data-v="square" data-i18n="img_square">Square (DP / post)</button>
           </div>
         </div>
         <div class="pv-wrap" id="pvWrap" role="region" data-i18n-aria-label="h_preview">
@@ -339,40 +340,40 @@
           <canvas id="imgCanvas" class="no-i18n" width="1080" height="1920" role="img" hidden></canvas>
         </div>
         <p class="small muted mb0" id="sizeInfo" aria-live="polite"></p>
-        <div class="callout warning small" id="sizeWarn" data-i18n="size_small" hidden></div>
+        <div class="callout warning small" id="sizeWarn" data-i18n="size_small" hidden>The QR will print smaller than 2.5 cm, and some phones may not scan it. Choose fewer stickers or bigger paper.</div>
         <div class="pv-actions">
           <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
-          <button type="button" class="btn btn-primary" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png"></span></button>
-          <button type="button" class="btn wide" id="btnCopy"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_link"></span></button>
+          <button type="button" class="btn btn-primary" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">Download PNG</span></button>
+          <button type="button" class="btn wide" id="btnCopy"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_link">Copy UPI link</span></button>
         </div>
         <details class="inside">
-          <summary data-i18n="payload_title"></summary>
+          <summary data-i18n="payload_title">Inside the QR</summary>
           <pre id="payload" class="no-i18n" dir="ltr"></pre>
-          <p class="small muted mb0" data-i18n="payload_hint"></p>
+          <p class="small muted mb0" data-i18n="payload_hint">Every UPI app reads this link. It holds only what you typed above.</p>
         </details>
       </section>
     </div>
 
     <section class="card safety" aria-labelledby="hSafety">
-      <h2 id="hSafety"><span aria-hidden="true">🛡</span> <span data-i18n="h_safety"></span></h2>
+      <h2 id="hSafety"><span aria-hidden="true">🛡</span> <span data-i18n="h_safety">Stay safe with UPI</span></h2>
       <ul class="safe-list">
-        <li><span class="ic" aria-hidden="true">🧪</span><span data-i18n="safe_1"></span></li>
-        <li><span class="ic" aria-hidden="true">🚫</span><span data-i18n="safe_2"></span></li>
-        <li><span class="ic" aria-hidden="true">👀</span><span data-i18n="safe_3"></span></li>
-        <li><span class="ic" aria-hidden="true">✅</span><span data-i18n="safe_4"></span></li>
-        <li><span class="ic" aria-hidden="true">🏦</span><span data-i18n="safe_5"></span></li>
-        <li><span class="ic" aria-hidden="true">🔒</span><span data-i18n="safe_6"></span></li>
+        <li><span class="ic" aria-hidden="true">🧪</span><span data-i18n="safe_1">Before printing, pay ₹1 from another phone. Check that the right name appears and the money reaches you.</span></li>
+        <li><span class="ic" aria-hidden="true">🚫</span><span data-i18n="safe_2">You never scan a QR code or enter your UPI PIN to receive money. Anyone who asks you to do this is trying to cheat you.</span></li>
+        <li><span class="ic" aria-hidden="true">👀</span><span data-i18n="safe_3">Look at your counter QR every day. Fraudsters stick their own QR over a shop's QR. Keep the standee laminated and where you can see it.</span></li>
+        <li><span class="ic" aria-hidden="true">✅</span><span data-i18n="safe_4">Confirm each payment only in your own UPI app, sound box or bank SMS, never on the customer's screen or a screenshot.</span></li>
+        <li><span class="ic" aria-hidden="true">🏦</span><span data-i18n="safe_5">If you get many payments a day, ask your bank about a merchant (business) QR and compare its features and charges.</span></li>
+        <li><span class="ic" aria-hidden="true">🔒</span><span data-i18n="safe_6">Your UPI ID and phone number stay on this device. Many free QR websites can save what you type.</span></li>
       </ul>
     </section>
 
     <details class="card help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
+        <li data-i18n="tip_1">Type your UPI ID from your UPI app profile and the name on your bank account. Save it to switch between shops or family accounts.</li>
+        <li data-i18n="tip_2">Pick a design: an A5 or A4 counter standee, a table tent that you fold in the middle, or a sheet of 6 or 12 stickers for bags, bills and parcels.</li>
+        <li data-i18n="tip_3">Use Counter mode on the shop phone: type the bill amount and turn the screen to the customer. The amount is already filled in for them.</li>
+        <li data-i18n="tip_4">Tuition teachers and freelancers: add a fixed fee and a note like "July fee", then send the PNG on WhatsApp.</li>
+        <li data-i18n="tip_5">Print on thick paper or get it laminated. Keep the QR at least 2.5 cm wide with a white border so every phone can scan it.</li>
       </ul>
     </details>
 
@@ -382,6 +383,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About UPI QR &amp; Payment Standee</h2>
+    <p>Make a printable Scan &amp; Pay UPI QR standee, table tent or stickers for your shop, plus a counter mode with the bill amount.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is UPI QR &amp; Payment Standee free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>
@@ -399,20 +409,20 @@
 
   <div class="cm" id="counter" role="dialog" aria-modal="true" aria-labelledby="cmLbl" hidden>
     <div class="cm-bar">
-      <label id="cmLbl" for="cmAmt" data-i18n="cm_amount"></label>
+      <label id="cmLbl" for="cmAmt" data-i18n="cm_amount">Bill amount (₹)</label>
       <div class="cm-in"><span aria-hidden="true">₹</span><input id="cmAmt" type="text" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="14"></div>
-      <button type="button" class="btn" id="cmNew" data-i18n="cm_new"></button>
+      <button type="button" class="btn" id="cmNew" data-i18n="cm_new">New bill</button>
       <button type="button" class="btn" id="cmClose"><span aria-hidden="true">✕</span> <span data-i18n="close"></span></button>
     </div>
     <div class="cm-body">
       <div class="cm-shop no-i18n" id="cmShop" dir="auto"></div>
       <div class="cm-qr is-off" id="cmQr" role="img"></div>
       <div class="cm-amount no-i18n" id="cmAmount" aria-live="polite"></div>
-      <div class="cm-scan" data-i18n="st_scan"></div>
+      <div class="cm-scan" data-i18n="st_scan">Scan and pay with any UPI app</div>
       <div class="cm-payee no-i18n" id="cmPayee"></div>
       <p class="cm-msg" id="cmMsg" aria-live="polite"></p>
     </div>
-    <p class="cm-paid" data-i18n="cm_paid"></p>
+    <p class="cm-paid" data-i18n="cm_paid">Shopkeeper: check that the money has reached your own UPI app or bank SMS.</p>
   </div>
 
   <script src="../../shared/edu.js"></script>

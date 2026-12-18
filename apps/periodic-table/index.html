@@ -256,43 +256,44 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Periodic Table Explorer</h1>
+    <p class="edu-intro" data-i18n="intro">Explore all 118 elements: tap any element to see its electron configuration, valency and Bohr model, then test yourself with quick quizzes.</p>
 
     <details class="card no-print" id="howto">
-      <summary><strong data-i18n="how_title"></strong></summary>
+      <summary><strong data-i18n="how_title">How to use · Ideas for the classroom</strong></summary>
       <ul id="tips"></ul>
     </details>
 
     <div class="tabs no-print" role="tablist" id="tabs" style="margin-top:16px">
-      <button type="button" role="tab" id="tab-table" data-tab="table" aria-controls="p-table" data-i18n="tab_table"></button>
-      <button type="button" role="tab" id="tab-quiz" data-tab="quiz" aria-controls="p-quiz" data-i18n="tab_quiz"></button>
-      <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse" data-i18n="tab_cbse"></button>
+      <button type="button" role="tab" id="tab-table" data-tab="table" aria-controls="p-table" data-i18n="tab_table">Periodic table</button>
+      <button type="button" role="tab" id="tab-quiz" data-tab="quiz" aria-controls="p-quiz" data-i18n="tab_quiz">Quiz</button>
+      <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse" data-i18n="tab_cbse">Class 9–10 corner</button>
     </div>
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
       <div class="card pt-card" id="pt-card">
-        <h2 class="pt-print-title" data-i18n="app_title"></h2>
+        <h2 class="pt-print-title" data-i18n="app_title">Periodic Table Explorer</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
-            <label for="pt-search" data-i18n="search_label"></label>
+            <label for="pt-search" data-i18n="search_label">Find an element</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
           <div class="field">
-            <span id="lbl-colour" data-i18n="colour_by"></span>
+            <span id="lbl-colour" data-i18n="colour_by">Colour by</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
-              <button type="button" data-v="family" data-i18n="by_family"></button>
-              <button type="button" data-v="block" data-i18n="by_block"></button>
-              <button type="button" data-v="state" data-i18n="by_state"></button>
+              <button type="button" data-v="family" data-i18n="by_family">Family</button>
+              <button type="button" data-v="block" data-i18n="by_block">Block</button>
+              <button type="button" data-v="state" data-i18n="by_state">State</button>
             </div>
           </div>
           <div class="field">
-            <label for="pt-hl" data-i18n="highlight"></label>
+            <label for="pt-hl" data-i18n="highlight">Highlight</label>
             <select id="pt-hl"></select>
           </div>
           <div class="row pt-actions">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
-            <button type="button" class="btn" id="pt-print" data-i18n="print_table"></button>
+            <button type="button" class="btn" id="pt-print" data-i18n="print_table">Print table</button>
           </div>
         </div>
         <p class="small muted" id="pt-status" aria-live="polite"></p>
@@ -301,9 +302,9 @@
             <div class="pt-grid" id="pt-grid" dir="ltr" role="group" data-i18n-aria-label="pt_aria"></div>
           </div>
         </div>
-        <p class="tiny muted" data-i18n="axis_hint" style="margin:6px 0 0"></p>
+        <p class="tiny muted" data-i18n="axis_hint" style="margin:6px 0 0">Columns are groups (1–18). Rows are periods (1–7).</p>
         <div class="pt-legend" id="pt-legend"></div>
-        <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0"></p>
+        <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">Tap a colour to highlight that set. Tap it again to show all.</p>
       </div>
       <div class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
@@ -313,16 +314,16 @@
       <div class="card stack">
         <div class="q-bar">
           <div class="field">
-            <span id="lbl-qmode" data-i18n="quiz_mode"></span>
+            <span id="lbl-qmode" data-i18n="quiz_mode">Question type</span>
             <div class="seg" role="group" aria-labelledby="lbl-qmode" id="q-mode">
-              <button type="button" id="qm-sym2name" data-v="sym2name" data-i18n="q_sym2name"></button>
-              <button type="button" id="qm-name2sym" data-v="name2sym" data-i18n="q_name2sym"></button>
-              <button type="button" id="qm-num2sym" data-v="num2sym" data-i18n="q_num2sym"></button>
-              <button type="button" id="qm-valency" data-v="valency" data-i18n="q_valency"></button>
+              <button type="button" id="qm-sym2name" data-v="sym2name" data-i18n="q_sym2name">Symbol → name</button>
+              <button type="button" id="qm-name2sym" data-v="name2sym" data-i18n="q_name2sym">Name → symbol</button>
+              <button type="button" id="qm-num2sym" data-v="num2sym" data-i18n="q_num2sym">Number → symbol</button>
+              <button type="button" id="qm-valency" data-v="valency" data-i18n="q_valency">Valency (first 20)</button>
             </div>
           </div>
           <div class="field">
-            <label for="q-range" data-i18n="quiz_range"></label>
+            <label for="q-range" data-i18n="quiz_range">Elements</label>
             <select id="q-range"></select>
           </div>
         </div>
@@ -342,10 +343,10 @@
           <div class="big-number" id="q-end-score"></div>
           <p id="q-end-msg" class="q-end-msg"></p>
           <p id="q-end-best" class="muted"></p>
-          <button type="button" class="btn btn-primary btn-lg" id="q-again" data-i18n="play_again"></button>
+          <button type="button" class="btn btn-primary btn-lg" id="q-again" data-i18n="play_again">Play again</button>
         </div>
         <div class="row spread">
-          <span class="tiny muted" data-i18n="quiz_keys"></span>
+          <span class="tiny muted" data-i18n="quiz_keys">Keyboard: press 1–5 to answer and Enter for the next question.</span>
           <button type="button" class="btn btn-danger btn-sm" id="reset" data-i18n="reset"></button>
         </div>
       </div>
@@ -355,32 +356,32 @@
     <section id="p-cbse" role="tabpanel" aria-labelledby="tab-cbse" hidden>
       <div class="card">
         <div class="row spread">
-          <h2 class="mb0" data-i18n="cbse_first20"></h2>
-          <button type="button" class="btn btn-primary" id="ws-print" data-i18n="print_ws"></button>
+          <h2 class="mb0" data-i18n="cbse_first20">First 20 elements: shells and valency</h2>
+          <button type="button" class="btn btn-primary" id="ws-print" data-i18n="print_ws">Print worksheet</button>
         </div>
-        <p class="small muted" data-i18n="first20_hint"></p>
+        <p class="small muted" data-i18n="first20_hint">Tap a name to open that element in the table.</p>
         <div class="scroll-x"><table class="table" id="first20"></table></div>
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
           <div class="card">
-            <h3 data-i18n="how_valency_title"></h3>
-            <p data-i18n="how_valency"></p>
-            <p class="callout mb0" data-i18n="valency_eg"></p>
+            <h3 data-i18n="how_valency_title">How to find valency</h3>
+            <p data-i18n="how_valency">Count the electrons in the outermost shell. If there are 1, 2, 3 or 4, the valency is the same number. If there are 5, 6 or 7, the valency is 8 minus that number. A full shell (2 for helium, 8 for the others) means valency 0.</p>
+            <p class="callout mb0" data-i18n="valency_eg">Example: chlorine is 2, 8, 7. It has 7 outer electrons, so its valency is 8 − 7 = 1. Sodium (2, 8, 1) also has valency 1, so common salt is NaCl.</p>
           </div>
           <div class="card">
-            <h3 data-i18n="triads_title"></h3>
-            <p class="small" data-i18n="triads_desc"></p>
+            <h3 data-i18n="triads_title">Döbereiner’s triads</h3>
+            <p class="small" data-i18n="triads_desc">In each set of three similar elements, the mass of the middle one is close to the average of the other two.</p>
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
         <div class="card">
-          <h3 data-i18n="trends_title"></h3>
+          <h3 data-i18n="trends_title">Trends to remember</h3>
           <ul id="trends"></ul>
         </div>
       </div>
       <div class="card cbse-gap">
-        <h2 data-i18n="mend_title"></h2>
+        <h2 data-i18n="mend_title">Mendeleev’s table and the modern periodic table</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>
     </section>
@@ -389,6 +390,15 @@
     <section id="ws" class="print-only"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Periodic Table Explorer</h2>
+    <p>All 118 elements with shells, valency and Bohr models, colour filters, quizzes and a Class 9–10 corner.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Periodic Table Explorer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

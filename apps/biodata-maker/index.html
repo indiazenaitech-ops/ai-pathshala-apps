@@ -329,86 +329,87 @@
 </head>
 <body>
   <main id="app" class="v-edit">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success bd-privacy"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Marriage Biodata Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a neat marriage biodata in any of 12 Indian languages, with photo and optional horoscope. Print it, save it as a PDF or send it as a WhatsApp image.</p>
+    <p class="callout success bd-privacy"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">Your files never leave this device. Family details, photo and phone numbers are saved only in this browser.</span></p>
 
     <details class="card help no-print" id="help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Tips</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Fill in the details. The biodata updates as you type, and empty lines are left out.</li>
+        <li data-i18n="help_2">Press the eye button next to a line to hide it from the biodata without deleting it.</li>
+        <li data-i18n="help_3">Pick the language of the labels: for example Marathi labels for the family and an English copy for relatives abroad. Your own words never change.</li>
+        <li data-i18n="help_4">Print → “Save as PDF” gives a one-page A4 PDF. “WhatsApp image” saves a photo (PNG) that you can send directly.</li>
+        <li data-i18n="help_5">Make a separate profile for each family member. Use “Backup file” to keep a copy or move everything to another phone.</li>
+        <li data-i18n="help_6">For marriage bureaus and pandits: keep one profile per client and use the black &amp; white design to save printer ink.</li>
       </ul>
     </details>
 
     <div class="card bd-bar">
       <div class="field">
-        <label for="profileSel" data-i18n="profile"></label>
+        <label for="profileSel" data-i18n="profile">Profile</label>
         <select id="profileSel" class="no-i18n"></select>
       </div>
       <div class="row">
-        <button class="btn" type="button" id="btnNew">＋ <span data-i18n="new_profile"></span></button>
-        <button class="btn" type="button" id="btnDup" data-i18n="duplicate"></button>
-        <button class="btn btn-danger" type="button" id="btnDel" data-i18n="delete_profile"></button>
+        <button class="btn" type="button" id="btnNew">＋ <span data-i18n="new_profile">New profile</span></button>
+        <button class="btn" type="button" id="btnDup" data-i18n="duplicate">Duplicate</button>
+        <button class="btn btn-danger" type="button" id="btnDel" data-i18n="delete_profile">Delete profile</button>
       </div>
       <div class="row">
-        <button class="btn btn-ghost" type="button" id="btnBlank" data-i18n="start_blank"></button>
-        <button class="btn btn-ghost" type="button" id="btnSample" data-i18n="load_sample"></button>
+        <button class="btn btn-ghost" type="button" id="btnBlank" data-i18n="start_blank">Start blank</button>
+        <button class="btn btn-ghost" type="button" id="btnSample" data-i18n="load_sample">Show example</button>
       </div>
     </div>
-    <p id="sampleNote" class="callout accent small" data-i18n="sample_note" hidden></p>
+    <p id="sampleNote" class="callout accent small" data-i18n="sample_note" hidden>This is an example. Change anything you like, or press “Start blank”.</p>
 
     <div class="seg bd-tabs" role="group">
-      <button type="button" id="tabEdit" aria-pressed="true">✏️ <span data-i18n="tab_edit"></span></button>
-      <button type="button" id="tabPreview" aria-pressed="false">👁 <span data-i18n="tab_preview"></span></button>
+      <button type="button" id="tabEdit" aria-pressed="true">✏️ <span data-i18n="tab_edit">Fill details</span></button>
+      <button type="button" id="tabPreview" aria-pressed="false">👁 <span data-i18n="tab_preview">Preview &amp; download</span></button>
     </div>
 
     <div class="bd-layout">
       <section class="bd-form" id="formCol">
         <div class="card" id="cardDesign">
-          <h2 data-i18n="sec_design"></h2>
-          <p class="sub-h mt0" id="tplLbl" data-i18n="template"></p>
+          <h2 data-i18n="sec_design">Design</h2>
+          <p class="sub-h mt0" id="tplLbl" data-i18n="template">Template</p>
           <div class="tpls" id="tpls" role="group" aria-labelledby="tplLbl"></div>
-          <p class="sub-h" id="symLbl" data-i18n="symbol"></p>
+          <p class="sub-h" id="symLbl" data-i18n="symbol">Symbol at the top</p>
           <div class="syms" id="syms" role="group" aria-labelledby="symLbl"></div>
           <div class="field" id="symTextWrap" style="margin-top:10px" hidden>
-            <label for="symText" data-i18n="symbol_text"></label>
+            <label for="symText" data-i18n="symbol_text">Text at the top</label>
             <input type="text" id="symText" class="no-i18n" maxlength="80" autocomplete="off">
           </div>
           <div class="two">
             <div class="field">
-              <label for="heading" data-i18n="heading"></label>
+              <label for="heading" data-i18n="heading">Heading</label>
               <input type="text" id="heading" class="no-i18n" maxlength="60" autocomplete="off">
             </div>
             <div class="field">
-              <label for="labelLang" data-i18n="label_lang"></label>
+              <label for="labelLang" data-i18n="label_lang">Language of the labels</label>
               <select id="labelLang"></select>
             </div>
           </div>
-          <label class="check" style="margin-top:8px"><input type="checkbox" id="bilingual"> <span data-i18n="bilingual"></span></label>
-          <p class="hint" data-i18n="label_hint"></p>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="bilingual"> <span data-i18n="bilingual">Also show the labels in English</span></label>
+          <p class="hint" data-i18n="label_hint">Only the labels change. What you type stays exactly as you typed it.</p>
         </div>
 
         <div class="card" id="cardPhoto">
-          <div class="sec-h"><h2 data-i18n="sec_photo"></h2></div>
+          <div class="sec-h"><h2 data-i18n="sec_photo">Photo</h2></div>
           <div class="photo-row">
             <img id="photoThumb" class="photo-thumb" alt="" hidden>
             <div class="photo-tools">
               <div class="row">
                 <button class="btn btn-primary" type="button" id="btnPhoto"></button>
-                <button class="btn" type="button" id="btnCrop" data-i18n="crop_photo"></button>
-                <button class="btn btn-danger" type="button" id="btnPhotoDel" data-i18n="remove_photo"></button>
+                <button class="btn" type="button" id="btnCrop" data-i18n="crop_photo">Crop</button>
+                <button class="btn btn-danger" type="button" id="btnPhotoDel" data-i18n="remove_photo">Remove photo</button>
               </div>
-              <p class="hint mt0" id="noPhoto" data-i18n="no_photo"></p>
+              <p class="hint mt0" id="noPhoto" data-i18n="no_photo">No photo yet. A biodata without a photo also looks fine.</p>
               <div>
-                <p class="sub-h mt0" id="shapeLbl" data-i18n="photo_shape"></p>
+                <p class="sub-h mt0" id="shapeLbl" data-i18n="photo_shape">Photo shape</p>
                 <div class="seg sm" id="shapeSeg" role="group" aria-labelledby="shapeLbl">
-                  <button type="button" data-shape="rect" data-i18n="shape_rect"></button>
-                  <button type="button" data-shape="round" data-i18n="shape_round"></button>
-                  <button type="button" data-shape="oval" data-i18n="shape_oval"></button>
+                  <button type="button" data-shape="rect" data-i18n="shape_rect">Rectangle</button>
+                  <button type="button" data-shape="round" data-i18n="shape_round">Rounded</button>
+                  <button type="button" data-shape="oval" data-i18n="shape_oval">Oval</button>
                 </div>
               </div>
             </div>
@@ -417,15 +418,15 @@
 
         <div id="secCards"></div>
 
-        <button class="btn btn-primary btn-lg w100 bd-gopv" type="button" id="goPreview" style="margin-top:14px">👁 <span data-i18n="see_preview"></span></button>
+        <button class="btn btn-primary btn-lg w100 bd-gopv" type="button" id="goPreview" style="margin-top:14px">👁 <span data-i18n="see_preview">See the preview</span></button>
 
         <div class="card" id="cardBackup" style="margin-top:14px">
-          <h2 data-i18n="backup_title"></h2>
-          <p class="hint mt0" style="margin-bottom:10px" data-i18n="privacy"></p>
+          <h2 data-i18n="backup_title">Backup and privacy</h2>
+          <p class="hint mt0" style="margin-bottom:10px" data-i18n="privacy">Your files never leave this device. Family details, photo and phone numbers are saved only in this browser.</p>
           <div class="bk-actions">
-            <button class="btn" type="button" id="btnBackup">⬇ <span data-i18n="backup"></span></button>
-            <button class="btn" type="button" id="btnRestore">⬆ <span data-i18n="restore"></span></button>
-            <button class="btn btn-danger" type="button" id="btnClearAll">🗑 <span data-i18n="clear_all"></span></button>
+            <button class="btn" type="button" id="btnBackup">⬇ <span data-i18n="backup">Backup file</span></button>
+            <button class="btn" type="button" id="btnRestore">⬆ <span data-i18n="restore">Restore backup</span></button>
+            <button class="btn btn-danger" type="button" id="btnClearAll">🗑 <span data-i18n="clear_all">Clear all</span></button>
           </div>
         </div>
       </section>
@@ -433,16 +434,16 @@
       <section class="bd-preview" id="previewCol">
         <div class="card pv-card" id="pvCard">
           <div class="sec-h mb0">
-            <h2 data-i18n="preview_title"></h2>
+            <h2 data-i18n="preview_title">Preview</h2>
             <span class="badge fit" id="fitStatus" aria-live="polite"></span>
             <button class="btn btn-sm btn-ghost" type="button" id="btnFs">⛶ <span data-i18n="fullscreen"></span></button>
           </div>
           <div class="pv-stage" id="pvStage"><div class="pv-scale" id="pvScale"></div></div>
           <div class="pv-actions">
-            <button class="btn btn-primary" type="button" id="btnPrint">🖨 <span data-i18n="print_pdf"></span></button>
-            <button class="btn btn-accent" type="button" id="btnPng">📱 <span data-i18n="png"></span></button>
+            <button class="btn btn-primary" type="button" id="btnPrint">🖨 <span data-i18n="print_pdf">Print / Save PDF</span></button>
+            <button class="btn btn-accent" type="button" id="btnPng">📱 <span data-i18n="png">WhatsApp image (PNG)</span></button>
           </div>
-          <p class="hint" data-i18n="print_tip"></p>
+          <p class="hint" data-i18n="print_tip">In the print window, choose “Save as PDF” to get a PDF file.</p>
         </div>
       </section>
     </div>
@@ -451,6 +452,15 @@
     <datalist id="dlNak"></datalist>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Marriage Biodata Maker</h2>
+    <p>Make a neat marriage biodata in any of 12 Indian languages: 8 designs, photo, horoscope. Print, PDF or WhatsApp image. Stays private.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Marriage Biodata Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -224,13 +224,14 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Scientific Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">A free scientific calculator for Class 9–12 and college: trigonometry, logs, powers, roots, nCr, fractions and history, plus an equation solver with steps.</p>
 
     <div class="sc-top">
       <div class="tabs sc-tabs" role="tablist" data-i18n-aria-label="tabs_label">
-        <button type="button" role="tab" id="tab-calc" aria-controls="pane-calc" aria-selected="true" data-i18n="tab_calc"></button>
-        <button type="button" role="tab" id="tab-eq" aria-controls="pane-eq" aria-selected="false" data-i18n="tab_eq"></button>
-        <button type="button" role="tab" id="tab-stats" aria-controls="pane-stats" aria-selected="false" data-i18n="tab_stats"></button>
+        <button type="button" role="tab" id="tab-calc" aria-controls="pane-calc" aria-selected="true" data-i18n="tab_calc">Calculator</button>
+        <button type="button" role="tab" id="tab-eq" aria-controls="pane-eq" aria-selected="false" data-i18n="tab_eq">Equation solver</button>
+        <button type="button" role="tab" id="tab-stats" aria-controls="pane-stats" aria-selected="false" data-i18n="tab_stats">Statistics</button>
       </div>
       <button type="button" class="btn btn-ghost sc-fs" id="fs-btn" data-i18n-title="fs_t" data-i18n-aria-label="fs_t">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
@@ -253,7 +254,7 @@
                 <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5v-.3A1.7 1.7 0 0 0 13.8 3.5H5.2A1.7 1.7 0 0 0 3.5 5.2v8.6a1.7 1.7 0 0 0 1.7 1.7h.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
               </button>
             </div>
-            <label class="edu-sr" for="expr" data-i18n="expr_label"></label>
+            <label class="edu-sr" for="expr" data-i18n="expr_label">Type a calculation</label>
             <input id="expr" class="sc-expr no-i18n" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="400" data-i18n-placeholder="expr_ph">
             <div class="sc-out sc-ltr">
               <div class="sc-preview no-i18n" id="preview" aria-hidden="true"></div>
@@ -265,11 +266,11 @@
           <div class="sc-keys sc-memk no-i18n" id="keys-mem" role="group" data-i18n-aria-label="keys_mem"></div>
           <div class="sc-keys sc-num no-i18n" id="keys-num" role="group" data-i18n-aria-label="keys_num"></div>
           <div class="sc-foot">
-            <label><span data-i18n="group_label"></span>
+            <label><span data-i18n="group_label">Digit grouping</span>
               <select id="group-sel">
-                <option value="in" data-i18n="grp_in"></option>
-                <option value="intl" data-i18n="grp_intl"></option>
-                <option value="off" data-i18n="grp_off"></option>
+                <option value="in" data-i18n="grp_in">Indian 12,34,567</option>
+                <option value="intl" data-i18n="grp_intl">International 1,234,567</option>
+                <option value="off" data-i18n="grp_off">No commas</option>
               </select>
             </label>
             <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -278,11 +279,11 @@
 
         <section class="card sc-hist" aria-labelledby="hist-h">
           <div class="sc-hhead">
-            <h2 id="hist-h" data-i18n="hist_h"></h2>
-            <button type="button" class="btn btn-sm" id="hist-clear" data-i18n="hist_clear"></button>
+            <h2 id="hist-h" data-i18n="hist_h">History</h2>
+            <button type="button" class="btn btn-sm" id="hist-clear" data-i18n="hist_clear">Clear history</button>
           </div>
           <div id="hist-empty">
-            <p class="sc-empty" data-i18n="hist_empty"></p>
+            <p class="sc-empty" data-i18n="hist_empty">Your answers will appear here. Tap one of these to try:</p>
             <div class="sc-tries" id="tries"></div>
           </div>
           <ol class="sc-hlist" id="hist-list"></ol>
@@ -294,29 +295,29 @@
     <section id="pane-eq" role="tabpanel" aria-labelledby="tab-eq" hidden>
       <div class="sc-eq-grid">
         <section class="card sc-eq" aria-labelledby="eq-h">
-          <h2 id="eq-h" data-i18n="eq_h"></h2>
+          <h2 id="eq-h" data-i18n="eq_h">Solve an equation</h2>
           <div class="seg" role="group" data-i18n-aria-label="eq_type">
-            <button type="button" id="eqt-quad" aria-pressed="true" data-i18n="eqt_quad"></button>
-            <button type="button" id="eqt-lin2" aria-pressed="false" data-i18n="eqt_lin2"></button>
-            <button type="button" id="eqt-lin3" aria-pressed="false" data-i18n="eqt_lin3"></button>
+            <button type="button" id="eqt-quad" aria-pressed="true" data-i18n="eqt_quad">Quadratic</button>
+            <button type="button" id="eqt-lin2" aria-pressed="false" data-i18n="eqt_lin2">2 unknowns</button>
+            <button type="button" id="eqt-lin3" aria-pressed="false" data-i18n="eqt_lin3">3 unknowns</button>
           </div>
           <p class="small muted" id="eq-form-hint"></p>
           <div class="sc-eqrows no-i18n" id="eq-rows"></div>
           <p class="sc-eqerr" id="eq-err" role="alert"></p>
           <div class="sc-eqprev sc-math no-i18n" id="eq-prev"></div>
-          <p class="tiny muted" style="margin-top:8px" data-i18n="eq_input_hint"></p>
-          <h3 class="sc-ex-h" data-i18n="examples_h"></h3>
+          <p class="tiny muted" style="margin-top:8px" data-i18n="eq_input_hint">Each box takes a number or a calculation, such as −3, 1/2 or √5. An empty box counts as 0.</p>
+          <h3 class="sc-ex-h" data-i18n="examples_h">Examples</h3>
           <div class="chips" id="eq-examples"></div>
         </section>
         <section class="card sc-eq" aria-labelledby="sol-h">
           <div class="sc-hhead">
-            <h2 id="sol-h" data-i18n="sol_h"></h2>
+            <h2 id="sol-h" data-i18n="sol_h">Solution</h2>
             <button type="button" class="btn btn-sm no-print" id="eq-print" data-i18n="print"></button>
           </div>
           <div id="eq-out" aria-live="polite">
             <div class="sc-answer" id="eq-answer"></div>
             <p class="sc-verdict" id="eq-verdict"></p>
-            <h3 class="sc-steps-h" data-i18n="steps_h"></h3>
+            <h3 class="sc-steps-h" data-i18n="steps_h">Steps</h3>
             <ol class="sc-steps" id="eq-steps"></ol>
           </div>
         </section>
@@ -327,21 +328,21 @@
     <section id="pane-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
       <div class="sc-st-grid">
         <section class="card sc-st" aria-labelledby="st-h">
-          <h2 id="st-h" data-i18n="st_h" style="margin-bottom:10px"></h2>
-          <label class="field"><span data-i18n="st_label"></span>
+          <h2 id="st-h" data-i18n="st_h" style="margin-bottom:10px">Quick statistics</h2>
+          <label class="field"><span data-i18n="st_label">Numbers (separate with commas, spaces or new lines)</span>
             <textarea id="st-in" class="no-i18n" spellcheck="false" rows="5"></textarea>
           </label>
           <p class="sc-stbad" id="st-bad"></p>
           <div class="row">
-            <button type="button" class="btn" id="st-example" data-i18n="st_example"></button>
+            <button type="button" class="btn" id="st-example" data-i18n="st_example">Example marks</button>
             <button type="button" class="btn" id="st-clear" data-i18n="clear"></button>
           </div>
-          <p class="small muted" style="margin-top:10px" data-i18n="st_note"></p>
+          <p class="small muted" style="margin-top:10px" data-i18n="st_note">Population SD (σ) divides by n, as in NCERT Class 11. Sample SD (s) divides by n − 1.</p>
         </section>
         <section class="card sc-st" aria-labelledby="st-res-h">
           <div class="sc-hhead">
-            <h2 id="st-res-h" data-i18n="st_res_h"></h2>
-            <button type="button" class="btn btn-sm no-print" id="st-copy" data-i18n="st_copy"></button>
+            <h2 id="st-res-h" data-i18n="st_res_h">Results</h2>
+            <button type="button" class="btn btn-sm no-print" id="st-copy" data-i18n="st_copy">Copy results</button>
           </div>
           <div aria-live="polite" id="st-out">
             <div class="scroll-x"><table class="table" id="st-table"><tbody id="st-body"></tbody></table></div>
@@ -354,17 +355,26 @@
     <details class="card">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Type on a keyboard or tap the keys. Press Enter or = for the answer. Missing closing brackets are added for you.</li>
+        <li data-i18n="tip2">Check DEG / RAD / GRAD before trigonometry: sin(30) is 0.5 only in degrees. Press SHIFT for sin⁻¹, HYP for sinh.</li>
+        <li data-i18n="tip3">You can skip the × sign: 2π, 3(4+5) and 2sin(30) all work. Use 10C3 for nCr, log(2, 8) for log base 2 of 8, and ×10ⁿ for numbers like 6.02 × 10²³.</li>
+        <li data-i18n="tip4">Tap a/b to see the answer as a fraction or mixed number, and °′″ to change decimal degrees into degrees, minutes and seconds.</li>
+        <li data-i18n="tip5">Tap a calculation in History to use it again, or tap its answer to put it into the line. History stays on this device.</li>
+        <li data-i18n="tip6">Classroom activity: put the Equation solver on the smartboard, let groups solve a quadratic by hand, then compare each step (D, nature of roots, roots).</li>
       </ul>
       <p class="tiny muted mb0" style="margin-top:10px" data-i18n="saved_local"></p>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Scientific Calculator</h2>
+    <p>Scientific calculator with sin cos tan, log, powers, nCr, fractions and history, plus a quadratic and linear equation solver with steps.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Scientific Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

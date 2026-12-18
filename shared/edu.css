@@ -154,8 +154,9 @@ code, kbd, pre, .mono { font-family: var(--mono); }
 }
 @media (max-width: 560px) { .edu-site .edu-brand .edu-brand-txt { display: inline; font-size: .9rem; } }
 @media (max-width: 380px) { .edu-site .edu-brand .edu-brand-txt { display: none; } }
-.edu-foot-site { margin-top: 24px; }
-.edu-foot-site .edu-foot-in { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 24px 32px; align-items: start; padding: 32px 16px 28px; }
+.edu-foot-site { margin-top: 24px; position: relative; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--primary) 5%, transparent)); }
+.edu-foot-site::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent); opacity: .55; }
+.edu-foot-site .edu-foot-in { display: grid; grid-template-columns: minmax(200px, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 24px 32px; align-items: start; padding: 32px 16px 28px; }
 .edu-foot-col h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text); margin: 0 0 10px; }
 :root:not([lang="en"]) .edu-foot-col h2 { text-transform: none; letter-spacing: 0; font-size: .9rem; }
 .edu-foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -421,6 +422,19 @@ body:has(.present, .presenting) .edu-related { display: none !important; }
 :root[lang="ur"] .edu-related li a { line-height: 2; }
 @media (max-width: 560px) { .edu-related ul { grid-template-columns: 1fr 1fr; gap: 8px; } .edu-related li a { padding: 8px 9px; gap: 7px; font-size: .86rem; } .edu-related .ic { font-size: 1.15rem; } }
 @media print { .edu-related, .edu-acct, .edu-fav { display: none !important; } }
+/* "About <tool>" under every app and the static <h1> before scripts run (tools/seo.js, December 2026) */
+.edu-static-title { font-size: 1.3rem; margin: 6px 0 10px; }
+.edu-fullscreen-on .edu-about { display: none !important; }
+body:has(.present, .presenting) .edu-about { display: none !important; }
+.edu-about { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 14px 16px 6px; color: var(--muted, var(--text)); font-size: .93rem; line-height: 1.55; }
+.edu-wide-page .edu-about { max-width: 1500px; }
+.edu-about h2 { font-size: 1.05rem; margin: 0 0 6px; color: var(--text); }
+.edu-about > p { margin: 0 0 10px; }
+.edu-about-faq { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.edu-about-faq h3 { font-size: .95rem; margin: 0 0 2px; color: var(--text); }
+.edu-about-faq p { margin: 0; }
+:root[lang="ur"] .edu-about, :root[lang="ur"] .edu-about h2, :root[lang="ur"] .edu-about-faq h3 { line-height: 2.1; }
+@media print { .edu-about { display: none !important; } }
 
 /* Small, quick motion for the whole site. Everything here is switched off by "prefers-reduced-motion" (rule above). */
 .edu-modal-back { animation: edu-fade .16s ease-out; }

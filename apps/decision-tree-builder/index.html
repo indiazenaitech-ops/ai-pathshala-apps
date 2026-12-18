@@ -238,10 +238,11 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Decision Tree Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Learn how AI sorts things by asking questions. Build your own decision tree, test it on new examples it has never seen, and compare it with the tree the computer grows using Gini impurity.</p>
 
     <div class="topbar">
-      <span class="lbl" id="ds-lbl" data-i18n="ds_label"></span>
+      <span class="lbl" id="ds-lbl" data-i18n="ds_label">Data:</span>
       <div class="seg ds-seg" role="group" aria-labelledby="ds-lbl">
         <button type="button" id="ds-animals" aria-pressed="true"><span aria-hidden="true">🐾 </span><span class="ds-name"></span></button>
         <button type="button" id="ds-cricket" aria-pressed="false"><span aria-hidden="true">🏏 </span><span class="ds-name"></span></button>
@@ -249,9 +250,9 @@
     </div>
 
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-build" aria-controls="pane-build" data-i18n="tab_build"></button>
-      <button type="button" role="tab" id="tab-data" aria-controls="pane-data" data-i18n="tab_data"></button>
-      <button type="button" role="tab" id="tab-learn" aria-controls="pane-learn" data-i18n="tab_learn"></button>
+      <button type="button" role="tab" id="tab-build" aria-controls="pane-build" data-i18n="tab_build">🌳 Build &amp; test</button>
+      <button type="button" role="tab" id="tab-data" aria-controls="pane-data" data-i18n="tab_data">📋 Data</button>
+      <button type="button" role="tab" id="tab-learn" aria-controls="pane-learn" data-i18n="tab_learn">💡 How it works</button>
     </div>
 
     <!-- ================= BUILD & TEST ================= -->
@@ -261,29 +262,29 @@
           <div class="b-head">
             <h2 class="target" id="target"></h2>
             <div class="seg mode-seg" role="group" id="mode-seg">
-              <button type="button" id="mode-mine" data-i18n="mode_mine"></button>
-              <button type="button" id="mode-auto" data-i18n="mode_auto"></button>
+              <button type="button" id="mode-mine" data-i18n="mode_mine">✋ My tree</button>
+              <button type="button" id="mode-auto" data-i18n="mode_auto">🤖 Computer’s tree</button>
             </div>
           </div>
           <div class="toolbar">
             <span class="ctl mine-only">
-              <button type="button" class="btn btn-sm" id="undo" data-i18n="undo"></button>
-              <button type="button" class="btn btn-sm btn-danger" id="clear-tree" data-i18n="clear_tree"></button>
-              <label class="check small"><input type="checkbox" id="hints"> <span data-i18n="hints"></span></label>
+              <button type="button" class="btn btn-sm" id="undo" data-i18n="undo">↶ Undo</button>
+              <button type="button" class="btn btn-sm btn-danger" id="clear-tree" data-i18n="clear_tree">Clear my tree</button>
+              <label class="check small"><input type="checkbox" id="hints"> <span data-i18n="hints">Show Gini hints</span></label>
             </span>
             <span class="ctl auto-only">
-              <span id="depth-lbl" data-i18n="max_depth"></span>
+              <span id="depth-lbl" data-i18n="max_depth">Max depth:</span>
               <span class="seg depth-seg" role="group" aria-labelledby="depth-lbl" id="depth-seg"></span>
             </span>
             <span class="ctl auto-only">
-              <button type="button" class="btn btn-sm" id="step-start" data-i18n="step_start"></button>
-              <button type="button" class="btn btn-sm btn-primary" id="step-next" data-i18n="step_next"></button>
-              <button type="button" class="btn btn-sm" id="step-all" data-i18n="step_all"></button>
+              <button type="button" class="btn btn-sm" id="step-start" data-i18n="step_start">Grow step by step</button>
+              <button type="button" class="btn btn-sm btn-primary" id="step-next" data-i18n="step_next">Next step</button>
+              <button type="button" class="btn btn-sm" id="step-all" data-i18n="step_all">Show whole tree</button>
               <span class="small muted" id="step-label" aria-live="polite"></span>
             </span>
             <span class="push">
               <button type="button" class="btn btn-sm" id="fs" data-i18n="fullscreen"></button>
-              <button type="button" class="btn btn-sm" id="print-tree" data-i18n="print_tree"></button>
+              <button type="button" class="btn btn-sm" id="print-tree" data-i18n="print_tree">🖨 Print tree</button>
             </span>
           </div>
           <p class="walk" id="walk" aria-live="polite"></p>
@@ -299,10 +300,10 @@
       <div class="grid-2 below">
         <section class="card" id="testcard">
           <h2 class="h-sm" id="test-h"></h2>
-          <p class="muted small" data-i18n="test_p"></p>
+          <p class="muted small" data-i18n="test_p">These examples were kept aside. The tree never saw them while it was being built, just like a surprise test!</p>
           <div class="row">
-            <button type="button" class="btn btn-accent" id="run-test" data-i18n="run_test"></button>
-            <button type="button" class="btn" id="skip-test" data-i18n="skip" hidden></button>
+            <button type="button" class="btn btn-accent" id="run-test" data-i18n="run_test">▶ Run test</button>
+            <button type="button" class="btn" id="skip-test" data-i18n="skip" hidden>Skip animation</button>
           </div>
           <div class="scroll-x" style="margin-top:10px">
             <table class="table ttable" id="test-table"></table>
@@ -310,7 +311,7 @@
           <p class="mb0" id="test-summary" aria-live="polite" style="margin-top:10px"></p>
         </section>
         <section class="card" id="compare">
-          <h2 class="h-sm" data-i18n="cmp_h"></h2>
+          <h2 class="h-sm" data-i18n="cmp_h">My tree vs the computer’s tree</h2>
           <div class="scroll-x"><table class="table cmp" id="cmp-table"></table></div>
           <p class="mb0" id="cmp-note" style="margin-top:10px"></p>
         </section>
@@ -322,14 +323,14 @@
       <div class="card stack">
         <div class="row spread no-print">
           <div class="seg" role="group" id="view-seg">
-            <button type="button" id="view-table" data-i18n="view_table"></button>
-            <button type="button" id="view-cards" data-i18n="view_cards"></button>
+            <button type="button" id="view-table" data-i18n="view_table">Table</button>
+            <button type="button" id="view-cards" data-i18n="view_cards">Cards</button>
           </div>
-          <button type="button" class="btn" id="print-sheet" data-i18n="print_sheet"></button>
+          <button type="button" class="btn" id="print-sheet" data-i18n="print_sheet">🖨 Print worksheet</button>
         </div>
         <div class="print-only">
           <h2 id="sheet-title"></h2>
-          <p data-i18n="sheet_name"></p>
+          <p data-i18n="sheet_name">Name: ____________________   Class: ________   Date: __________</p>
           <p class="mb0"><b id="sheet-target"></b></p>
         </div>
         <div class="legend" id="legend"></div>
@@ -339,7 +340,7 @@
         <h3 class="h-sm" id="testdata-h"></h3>
         <div id="test-view"></div>
         <div class="print-only">
-          <h3 class="h-sm" data-i18n="sheet_draw"></h3>
+          <h3 class="h-sm" data-i18n="sheet_draw">Draw your decision tree here. Write one question at the top, then branch out.</h3>
           <div class="sheet-box"></div>
         </div>
       </div>
@@ -349,24 +350,24 @@
     <section id="pane-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
       <div class="grid-2">
         <div class="card stack">
-          <h2 class="h-sm" data-i18n="what_h"></h2>
+          <h2 class="h-sm" data-i18n="what_h">What is a decision tree?</h2>
           <p data-i18n-html="what_p"></p>
           <p class="mb0" data-i18n-html="what_p2"></p>
         </div>
         <div class="card stack">
-          <h2 class="h-sm" data-i18n="gini_h"></h2>
+          <h2 class="h-sm" data-i18n="gini_h">Gini impurity: how mixed is a group?</h2>
           <p data-i18n-html="gini_p"></p>
-          <p class="mb0 small"><b data-i18n="gini_ex"></b></p>
+          <p class="mb0 small"><b data-i18n="gini_ex">Worked example: the starting group of this data</b></p>
           <code class="formula" id="gini-ex" dir="ltr"></code>
           <p class="small mb0" data-i18n-html="split_p"></p>
         </div>
         <div class="card stack">
-          <h2 class="h-sm" data-i18n="basket_h"></h2>
+          <h2 class="h-sm" data-i18n="basket_h">Try it: Gini of a fruit basket</h2>
           <div class="row">
-            <span class="stepper"><span data-i18n="apples"></span>
+            <span class="stepper"><span data-i18n="apples">🍎 Apples</span>
               <button type="button" class="btn btn-sm" id="apple-minus" data-i18n-aria-label="minus_one">−</button><b id="apple-n"></b>
               <button type="button" class="btn btn-sm" id="apple-plus" data-i18n-aria-label="plus_one">+</button></span>
-            <span class="stepper"><span data-i18n="mangoes"></span>
+            <span class="stepper"><span data-i18n="mangoes">🥭 Mangoes</span>
               <button type="button" class="btn btn-sm" id="mango-minus" data-i18n-aria-label="minus_one">−</button><b id="mango-n"></b>
               <button type="button" class="btn btn-sm" id="mango-plus" data-i18n-aria-label="plus_one">+</button></span>
           </div>
@@ -375,43 +376,52 @@
           <p class="mb0" id="basket-res" aria-live="polite"></p>
         </div>
         <div class="card stack">
-          <h2 class="h-sm" data-i18n="greedy_h"></h2>
-          <p class="mb0" data-i18n="greedy_p"></p>
+          <h2 class="h-sm" data-i18n="greedy_h">The computer is greedy</h2>
+          <p class="mb0" data-i18n="greedy_p">At every step the computer picks the question that looks best right now. It does not plan ahead, so it does not always find the smallest tree. With the animals data, try starting with “Feeds milk to its babies?”. Can you build a perfect tree with fewer questions than the computer?</p>
         </div>
       </div>
       <div class="card stack below">
-        <h2 class="h-sm" data-i18n="overfit_h"></h2>
+        <h2 class="h-sm" data-i18n="overfit_h">Too many questions: overfitting</h2>
         <p data-i18n-html="overfit_p"></p>
         <h3 class="h-sm" id="chart-h"></h3>
-        <div class="row small"><span class="key"><i style="background:var(--c1)"></i><span data-i18n="chart_train"></span></span><span class="key"><i style="background:var(--c2)"></i><span data-i18n="chart_test"></span></span></div>
+        <div class="row small"><span class="key"><i style="background:var(--c1)"></i><span data-i18n="chart_train">Training accuracy</span></span><span class="key"><i style="background:var(--c2)"></i><span data-i18n="chart_test">Test accuracy</span></span></div>
         <div id="chart"></div>
         <p class="callout mb0" id="chart-note"></p>
       </div>
       <div class="card stack below">
-        <h2 class="h-sm" data-i18n="real_h"></h2>
+        <h2 class="h-sm" data-i18n="real_h">Where real AI uses decision trees</h2>
         <ul class="uses">
-          <li data-i18n="real1"></li>
-          <li data-i18n="real2"></li>
-          <li data-i18n="real3"></li>
-          <li data-i18n="real4"></li>
-          <li data-i18n="real5"></li>
+          <li data-i18n="real1">🏦 Banks: to judge if a loan is risky, from income, past repayments and more.</li>
+          <li data-i18n="real2">🏥 Hospitals: to help doctors decide which patients need urgent care first.</li>
+          <li data-i18n="real3">🌾 Farming: to suggest the right crop for a field from soil and rainfall data.</li>
+          <li data-i18n="real4">🛒 Online shopping and payment apps: to spot fake orders and fraud.</li>
+          <li data-i18n="real5">🌲 Random forests: hundreds of trees vote together. This is one of the most used AI methods for data in tables. In Python, the scikit-learn library can grow a tree in one line.</li>
         </ul>
       </div>
     </section>
 
     <details class="card help no-print">
-      <summary data-i18n="help_h"></summary>
+      <summary data-i18n="help_h">How to use / Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Start with “My tree”. Tap the top box, pick a question, and keep splitting the groups that are still mixed until every leaf is pure.</li>
+        <li data-i18n="tip2">Stuck? Turn on “Show Gini hints” to see which question makes the purest groups.</li>
+        <li data-i18n="tip3">Press “Run test” to send new examples down your tree. Then switch to the computer’s tree, test it too, and compare.</li>
+        <li data-i18n="tip4">Classroom activity: print the worksheet and let groups of students draw their trees on paper. Test every tree with the new examples. Which group wins? Is the smallest tree also the best?</li>
+        <li data-i18n="tip5">On the cricket data, set max depth to 2 and then to “No limit”. Why does the test score fall? (Hint: look at Day 15.)</li>
+        <li data-i18n="tip6">Discuss: the computer asked about legs first, not milk. Is that wrong? What does the sea snake teach us about data that is missing?</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Decision Tree Lab</h2>
+    <p>Build a decision tree by hand, test it on new animals or weather days, and compare it with the computer's Gini tree.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Decision Tree Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

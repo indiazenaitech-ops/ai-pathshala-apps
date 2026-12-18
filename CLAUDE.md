@@ -81,6 +81,19 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `node tools/perf_home.js` times the home page as a slow phone. `node tools/tests/_hubs.check.js` opens the topic
   pages and the home page in a browser (12 languages, 390 px, search, language switch, file://).
 
+- **18 December: real text in every app page.** Most apps fill their text in with script, so a search engine that
+  does not run scripts saw about 70 words. Now `tools/inject_og.js` writes each app's English strings into the
+  English page (the 11 language pages already got theirs from `build_lang_pages.js`), every app page has a static
+  `<h1 id="edu-static-title">` (removed by `shared/edu.js` when it draws the header) and an "About <tool>" block
+  (description + 3 short questions; strings in `tools/seo-strings.json` → `about`, built by `tools/seo.js`
+  `aboutBlock`, inside the related-links markers). Age & Date Calculator: 69 → 644 words in the HTML.
+- **404.html**: our own page for any missing address (GitHub Pages serves it): language from the address, the
+  address's words as the search. `tools/serve.js` serves it locally too. Home search: when no tool matches the whole
+  phrase, it scores each word on its own (typos, old addresses).
+- **Footer**: a "Popular topics" column (home pages only: names from `home-strings.js`) and Sign in + Press kit links.
+- The home `<title>` says "175+" while the heading says 179 on purpose: `roundCount` keeps the title from changing
+  with every new app.
+
 ## Checking your work
 ```bash
 cd tools && npm ci && cd ..                 # playwright-core

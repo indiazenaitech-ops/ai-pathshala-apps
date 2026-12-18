@@ -149,34 +149,35 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro no-print" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Sudoku</h1>
+    <p class="edu-intro no-print" data-i18n="intro">Play Sudoku in 9×9, 6×6 or 4×4 with real difficulty levels, a daily puzzle, notes and hints that explain every step. Print puzzles for elders and students. No ads, works offline.</p>
     <details class="card no-print help">
-      <summary><strong data-i18n="how_h"></strong></summary>
+      <summary><strong data-i18n="how_h">How to play · tips · classroom idea</strong></summary>
       <ul class="tips">
-        <li data-i18n="tip_rules"></li><li data-i18n="tip_singles"></li><li data-i18n="tip_notes"></li>
-        <li data-i18n="tip_pairs"></li><li data-i18n="tip_class"></li><li data-i18n="tip_print"></li>
+        <li data-i18n="tip_rules">Rules: fill every empty cell so that each row, each column and each box has every number exactly once (1–9 on a 9×9 board, 1–6 on 6×6, 1–4 on 4×4). Numbers in bold are given and cannot change.</li><li data-i18n="tip_singles">Start easy: pick one number and look for a box where it fits in only one cell. Or find a cell whose row, column and box already hold every number but one.</li><li data-i18n="tip_notes">Notes: switch on ✎ Notes to write small pencil marks for the numbers that could go in a cell. When you place a number, the same small number is removed from its row, column and box for you.</li>
+        <li data-i18n="tip_pairs">Medium and harder: if two cells in a row can only hold the same two numbers, those numbers cannot go anywhere else in that row. Press 💡 Hint: it fills one cell and explains why in simple words.</li><li data-i18n="tip_class">Classroom idea: a 5-minute logic warm-up. Show a 4×4 or 6×6 puzzle on the smartboard, ask students to explain each number they fill with "because…", then compare times on a printed Easy 9×9 sheet.</li><li data-i18n="tip_print">Printing: choose size, level and 1, 2 or 4 puzzles per A4 page. Tick large print for grandparents, and the answer key to get the answers on a separate page.</li>
       </ul>
-      <p class="small muted mb0" style="margin-top:10px" data-i18n="kb_tip"></p>
+      <p class="small muted mb0" style="margin-top:10px" data-i18n="kb_tip">Keyboard: arrow keys move, 1–9 fill, 0 or Delete erases, N notes, Z undo, Y redo, H hint, P pause.</p>
     </details>
 
     <section class="card no-print" style="margin-top:14px" aria-labelledby="new-h">
-      <h2 id="new-h" class="edu-sr" data-i18n="new_h"></h2>
+      <h2 id="new-h" class="edu-sr" data-i18n="new_h">New puzzle</h2>
       <div class="ctl">
         <div class="field">
-          <span class="flabel" id="lbl-size" data-i18n="size_label"></span>
+          <span class="flabel" id="lbl-size" data-i18n="size_label">Size</span>
           <div class="seg" id="seg-size" role="group" aria-labelledby="lbl-size">
             <button type="button" data-n="9">9×9</button><button type="button" data-n="6">6×6</button><button type="button" data-n="4">4×4</button>
           </div>
         </div>
         <div class="field">
-          <span class="flabel" id="lbl-level" data-i18n="level_label"></span>
+          <span class="flabel" id="lbl-level" data-i18n="level_label">Level</span>
           <div class="seg" id="seg-level" role="group" aria-labelledby="lbl-level">
-            <button type="button" data-lv="easy" data-i18n="lv_easy"></button><button type="button" data-lv="medium" data-i18n="lv_medium"></button><button type="button" data-lv="hard" data-i18n="lv_hard"></button><button type="button" data-lv="expert" data-i18n="lv_expert"></button>
+            <button type="button" data-lv="easy" data-i18n="lv_easy">Easy</button><button type="button" data-lv="medium" data-i18n="lv_medium">Medium</button><button type="button" data-lv="hard" data-i18n="lv_hard">Hard</button><button type="button" data-lv="expert" data-i18n="lv_expert">Expert</button>
           </div>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-primary" id="btn-new"><span aria-hidden="true">↻</span> <span data-i18n="btn_new"></span></button>
-          <button type="button" class="btn btn-accent" id="btn-daily"><span aria-hidden="true">📅</span> <span data-i18n="btn_daily"></span></button>
+          <button type="button" class="btn btn-primary" id="btn-new"><span aria-hidden="true">↻</span> <span data-i18n="btn_new">New puzzle</span></button>
+          <button type="button" class="btn btn-accent" id="btn-daily"><span aria-hidden="true">📅</span> <span data-i18n="btn_daily">Daily puzzle</span></button>
         </div>
       </div>
       <p class="small muted lv-desc" id="lv-desc"></p>
@@ -184,7 +185,7 @@
 
     <div class="play no-print">
       <section aria-labelledby="board-h">
-        <h2 id="board-h" class="edu-sr" data-i18n="board_aria"></h2>
+        <h2 id="board-h" class="edu-sr" data-i18n="board_aria">Sudoku board</h2>
         <div class="bar">
           <span class="badge primary" id="badge"></span>
           <span class="badge" id="kidbadge" hidden></span>
@@ -201,22 +202,22 @@
       </section>
 
       <section class="side" aria-labelledby="side-h">
-        <h2 id="side-h" class="edu-sr" data-i18n="controls_h"></h2>
+        <h2 id="side-h" class="edu-sr" data-i18n="controls_h">Number pad and tools</h2>
         <div id="controls">
           <div class="pad" id="pad" dir="ltr"></div>
           <div class="acts" style="margin-top:10px">
-            <button type="button" class="btn act" id="btn-notes" aria-pressed="false"><span class="ic" aria-hidden="true">✎</span><span data-i18n="notes"></span></button>
-            <button type="button" class="btn act" id="btn-undo"><span class="ic" aria-hidden="true">↶</span><span data-i18n="undo"></span></button>
-            <button type="button" class="btn act" id="btn-redo"><span class="ic" aria-hidden="true">↷</span><span data-i18n="redo"></span></button>
-            <button type="button" class="btn act" id="btn-hint"><span class="ic" aria-hidden="true">💡</span><span data-i18n="hint"></span></button>
+            <button type="button" class="btn act" id="btn-notes" aria-pressed="false"><span class="ic" aria-hidden="true">✎</span><span data-i18n="notes">Notes</span></button>
+            <button type="button" class="btn act" id="btn-undo"><span class="ic" aria-hidden="true">↶</span><span data-i18n="undo">Undo</span></button>
+            <button type="button" class="btn act" id="btn-redo"><span class="ic" aria-hidden="true">↷</span><span data-i18n="redo">Redo</span></button>
+            <button type="button" class="btn act" id="btn-hint"><span class="ic" aria-hidden="true">💡</span><span data-i18n="hint">Hint</span></button>
           </div>
           <div class="more" style="margin-top:10px">
-            <button type="button" class="btn btn-sm" id="btn-check" data-i18n="check"></button>
-            <button type="button" class="btn btn-sm" id="btn-fill" data-i18n="fill_notes"></button>
-            <button type="button" class="btn btn-sm" id="btn-reveal" data-i18n="reveal_cell"></button>
-            <button type="button" class="btn btn-sm btn-danger" id="btn-solve" data-i18n="reveal_all"></button>
+            <button type="button" class="btn btn-sm" id="btn-check" data-i18n="check">Check</button>
+            <button type="button" class="btn btn-sm" id="btn-fill" data-i18n="fill_notes">Fill all notes</button>
+            <button type="button" class="btn btn-sm" id="btn-reveal" data-i18n="reveal_cell">Reveal cell</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-solve" data-i18n="reveal_all">Show solution</button>
           </div>
-          <label class="check" style="margin-top:10px"><input type="checkbox" id="opt-mistakes"> <span data-i18n="show_mistakes"></span></label>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="opt-mistakes"> <span data-i18n="show_mistakes">Show mistakes in red</span></label>
         </div>
         <div class="callout done" id="done" hidden tabindex="-1">
           <h2 id="done-title"></h2>
@@ -224,8 +225,8 @@
           <p id="done-line" class="mb0"></p>
           <p id="done-extra" class="small mb0"></p>
           <div class="row" style="margin-top:10px">
-            <button type="button" class="btn btn-primary" id="btn-again" data-i18n="btn_again"></button>
-            <button type="button" class="btn" id="btn-print-this" data-i18n="print_this"></button>
+            <button type="button" class="btn btn-primary" id="btn-again" data-i18n="btn_again">Play another</button>
+            <button type="button" class="btn" id="btn-print-this" data-i18n="print_this">Print this puzzle</button>
           </div>
         </div>
         <div class="callout hintbox" id="hintbox" aria-live="polite"></div>
@@ -235,28 +236,28 @@
 
     <div class="grid-2 lower no-print">
       <section class="card" aria-labelledby="stats-h">
-        <h2 id="stats-h" data-i18n="stats_h"></h2>
+        <h2 id="stats-h" data-i18n="stats_h">Your games</h2>
         <p class="small" id="streak"></p>
         <div class="scroll-x"><table class="table stats" id="stats"></table></div>
         <div class="row spread" style="margin-top:12px">
           <span class="tiny muted" data-i18n="saved_local"></span>
-          <button type="button" class="btn btn-danger btn-sm" id="btn-reset" data-i18n="reset_stats"></button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset" data-i18n="reset_stats">Reset stats</button>
         </div>
       </section>
       <section class="card stack" aria-labelledby="print-h">
-        <h2 id="print-h" data-i18n="print_h"></h2>
-        <p class="small muted mb0" data-i18n="print_intro"></p>
+        <h2 id="print-h" data-i18n="print_h">Print puzzles</h2>
+        <p class="small muted mb0" data-i18n="print_intro">Fresh puzzles on A4 paper, great for elders, students and newspaper puzzle fans.</p>
         <div class="opts2">
-          <div class="field"><label for="pr-size" data-i18n="size_label"></label>
+          <div class="field"><label for="pr-size" data-i18n="size_label">Size</label>
             <select id="pr-size"><option value="9">9×9</option><option value="6">6×6</option><option value="4">4×4</option></select></div>
-          <div class="field"><label for="pr-level" data-i18n="level_label"></label><select id="pr-level"></select></div>
-          <div class="field"><label for="pr-per" data-i18n="print_per"></label>
+          <div class="field"><label for="pr-level" data-i18n="level_label">Level</label><select id="pr-level"></select></div>
+          <div class="field"><label for="pr-per" data-i18n="print_per">Puzzles per page</label>
             <select id="pr-per"><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></div>
-          <div class="field"><label for="pr-pages" data-i18n="print_pages"></label>
+          <div class="field"><label for="pr-pages" data-i18n="print_pages">Pages</label>
             <select id="pr-pages"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
         </div>
-        <label class="check"><input type="checkbox" id="pr-big"> <span data-i18n="print_big"></span></label>
-        <label class="check"><input type="checkbox" id="pr-key"> <span data-i18n="print_key"></span></label>
+        <label class="check"><input type="checkbox" id="pr-big"> <span data-i18n="print_big">Large print (for elders)</span></label>
+        <label class="check"><input type="checkbox" id="pr-key"> <span data-i18n="print_key">Answer key on a separate page</span></label>
         <div class="row">
           <button type="button" class="btn btn-primary" id="btn-print"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
           <span class="small muted" id="pr-status" aria-live="polite"></span>
@@ -267,6 +268,15 @@
     <div id="print-area" class="print-only" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Sudoku</h2>
+    <p>Ad-free Sudoku in 9×9, 6×6 and 4×4: real difficulty levels, a daily puzzle, notes, hints that explain each step and printable puzzles.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Sudoku free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

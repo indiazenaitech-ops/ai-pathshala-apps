@@ -207,30 +207,31 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Web Page Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Learn HTML, CSS and JavaScript by building real web pages. Type code on one side and watch your page change on the other.</p>
 
     <section class="card hp-top no-print" aria-labelledby="hpTplLbl">
       <div class="hp-top-row">
         <div class="field">
-          <label id="hpTplLbl" for="hpTpl" data-i18n="tpl_label"></label>
+          <label id="hpTplLbl" for="hpTpl" data-i18n="tpl_label">Start from a template</label>
           <select id="hpTpl"></select>
         </div>
         <div class="field">
-          <label for="hpName" data-i18n="project_name"></label>
+          <label for="hpName" data-i18n="project_name">Project name</label>
           <input id="hpName" type="text" maxlength="60" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div class="hp-actions">
-        <button type="button" class="btn btn-primary" id="hpSave" data-i18n-title="save_title"><span class="hp-ico" aria-hidden="true">💾</span> <span data-i18n="save_project"></span></button>
-        <button type="button" class="btn" id="hpProjects"><span class="hp-ico" aria-hidden="true">📁</span> <span data-i18n="my_projects"></span> <span class="badge" id="hpProjCount">0</span></button>
-        <button type="button" class="btn" id="hpOpen"><span class="hp-ico" aria-hidden="true">📂</span> <span data-i18n="open_html"></span></button>
-        <button type="button" class="btn" id="hpDownload"><span class="hp-ico" aria-hidden="true">⬇</span> <span data-i18n="download_html"></span></button>
-        <button type="button" class="btn" id="hpShare"><span class="hp-ico" aria-hidden="true">🔗</span> <span data-i18n="share_link"></span></button>
-        <button type="button" class="btn" id="hpPrint"><span class="hp-ico" aria-hidden="true">🖨</span> <span data-i18n="print_code"></span></button>
-        <button type="button" class="btn btn-danger" id="hpReset"><span class="hp-ico" aria-hidden="true">↺</span> <span data-i18n="reset_work"></span></button>
+        <button type="button" class="btn btn-primary" id="hpSave" data-i18n-title="save_title"><span class="hp-ico" aria-hidden="true">💾</span> <span data-i18n="save_project">Save project</span></button>
+        <button type="button" class="btn" id="hpProjects"><span class="hp-ico" aria-hidden="true">📁</span> <span data-i18n="my_projects">My projects</span> <span class="badge" id="hpProjCount">0</span></button>
+        <button type="button" class="btn" id="hpOpen"><span class="hp-ico" aria-hidden="true">📂</span> <span data-i18n="open_html">Open .html file</span></button>
+        <button type="button" class="btn" id="hpDownload"><span class="hp-ico" aria-hidden="true">⬇</span> <span data-i18n="download_html">Download .html</span></button>
+        <button type="button" class="btn" id="hpShare"><span class="hp-ico" aria-hidden="true">🔗</span> <span data-i18n="share_link">Copy share link</span></button>
+        <button type="button" class="btn" id="hpPrint"><span class="hp-ico" aria-hidden="true">🖨</span> <span data-i18n="print_code">Print code</span></button>
+        <button type="button" class="btn btn-danger" id="hpReset"><span class="hp-ico" aria-hidden="true">↺</span> <span data-i18n="reset_work">Start over</span></button>
       </div>
       <div class="callout accent hp-tips small" id="hpTips" hidden>
-        <strong><span aria-hidden="true">🎯</span> <span data-i18n="try_this"></span></strong>
+        <strong><span aria-hidden="true">🎯</span> <span data-i18n="try_this">Try this:</span></strong>
         <ul id="hpTipList"></ul>
       </div>
     </section>
@@ -240,18 +241,18 @@
         <button type="button" role="tab" id="hpTab-html" data-view="html" aria-controls="hpCode" aria-selected="true">HTML <small class="no-i18n">index.html</small> <span class="hp-dot" id="hpDot-html" hidden></span></button>
         <button type="button" role="tab" id="hpTab-css" data-view="css" aria-controls="hpCode" aria-selected="false" tabindex="-1">CSS <small class="no-i18n">style.css</small></button>
         <button type="button" role="tab" id="hpTab-js" data-view="js" aria-controls="hpCode" aria-selected="false" tabindex="-1">JS <small class="no-i18n">script.js</small> <span class="hp-dot" id="hpDot-js" hidden></span></button>
-        <button type="button" role="tab" id="hpTab-preview" data-view="preview" aria-controls="hpOut" aria-selected="false" tabindex="-1" class="hp-narrow-only"><span aria-hidden="true">👁</span> <span data-i18n="tab_preview"></span> <span class="hp-dot" id="hpDot-preview" hidden></span></button>
+        <button type="button" role="tab" id="hpTab-preview" data-view="preview" aria-controls="hpOut" aria-selected="false" tabindex="-1" class="hp-narrow-only"><span aria-hidden="true">👁</span> <span data-i18n="tab_preview">Preview</span> <span class="hp-dot" id="hpDot-preview" hidden></span></button>
       </div>
 
       <section class="card hp-code" id="hpCode" role="tabpanel">
         <div class="hp-head">
-          <p class="muted small hp-hint" data-i18n="files_hint"></p>
+          <p class="muted small hp-hint" data-i18n="files_hint">Your page = index.html + style.css + script.js. The CSS and JS tabs are joined to the page automatically.</p>
           <div class="hp-tools no-print">
             <button type="button" class="btn btn-sm" dir="ltr" id="hpFsDown" data-i18n-title="font_smaller" data-i18n-aria-label="font_smaller">A−</button>
             <button type="button" class="btn btn-sm" dir="ltr" id="hpFsUp" data-i18n-title="font_bigger" data-i18n-aria-label="font_bigger">A+</button>
-            <label class="check"><input type="checkbox" id="hpWrap"> <span data-i18n="wrap_lines"></span></label>
-            <label class="check"><input type="checkbox" id="hpClose"> <span data-i18n="auto_close"></span></label>
-            <button type="button" class="btn btn-sm btn-primary hp-narrow-only" id="hpRun2"><span aria-hidden="true">▶</span> <span data-i18n="run"></span></button>
+            <label class="check"><input type="checkbox" id="hpWrap"> <span data-i18n="wrap_lines">Wrap long lines</span></label>
+            <label class="check"><input type="checkbox" id="hpClose"> <span data-i18n="auto_close">Auto-close tags</span></label>
+            <button type="button" class="btn btn-sm btn-primary hp-narrow-only" id="hpRun2"><span aria-hidden="true">▶</span> <span data-i18n="run">Run</span></button>
           </div>
         </div>
         <div class="hp-editor no-i18n" id="hpEd-html">
@@ -287,15 +288,15 @@
           <span class="hp-pos" id="hpPos" aria-live="off"></span>
           <span id="hpSaved"></span>
         </div>
-        <p class="tiny muted hp-hint" data-i18n="esc_hint"></p>
+        <p class="tiny muted hp-hint" data-i18n="esc_hint">Tab adds 2 spaces. To leave the editor with the keyboard, press Esc and then Tab.</p>
       </section>
 
       <section class="card hp-out" id="hpOut" role="tabpanel" aria-labelledby="hpOutH">
         <div class="hp-head">
-          <h2 id="hpOutH"><span aria-hidden="true">👁</span> <span data-i18n="preview_h"></span></h2>
+          <h2 id="hpOutH"><span aria-hidden="true">👁</span> <span data-i18n="preview_h">Preview</span></h2>
           <div class="hp-tools no-print">
-            <button type="button" class="btn btn-primary hp-run" id="hpRun" data-i18n-title="run_title"><span aria-hidden="true">▶</span> <span data-i18n="run"></span></button>
-            <label class="check"><input type="checkbox" id="hpAuto"> <span data-i18n="auto_update"></span></label>
+            <button type="button" class="btn btn-primary hp-run" id="hpRun" data-i18n-title="run_title"><span aria-hidden="true">▶</span> <span data-i18n="run">Run</span></button>
+            <label class="check"><input type="checkbox" id="hpAuto"> <span data-i18n="auto_update">Update while I type</span></label>
             <div class="seg" role="group">
               <button type="button" id="hpW100" aria-pressed="true" data-i18n-title="width_full" data-i18n-aria-label="width_full">💻</button>
               <button type="button" id="hpW360" aria-pressed="false" data-i18n-title="width_phone" data-i18n-aria-label="width_phone">📱</button>
@@ -308,7 +309,7 @@
         </div>
         <div class="hp-console" id="hpConsole">
           <div class="hp-con-head">
-            <h3 data-i18n="console"></h3>
+            <h3 data-i18n="console">Console</h3>
             <span class="hp-con-badge err" id="hpErrCount" hidden></span>
             <span class="hp-con-badge warn" id="hpWarnCount" hidden></span>
             <button type="button" class="btn btn-sm btn-ghost" id="hpConClear" data-i18n="clear"></button>
@@ -323,8 +324,8 @@
     </div>
 
     <details class="card hp-cheat" id="hpCheat">
-      <summary><span aria-hidden="true">📘</span> <span data-i18n="cheat_title"></span></summary>
-      <p class="muted small" data-i18n="cheat_intro"></p>
+      <summary><span aria-hidden="true">📘</span> <span data-i18n="cheat_title">Cheat sheet: tags, styles and commands</span></summary>
+      <p class="muted small" data-i18n="cheat_intro">The most useful HTML tags, CSS styles and JavaScript commands. Press Insert to add one to your code.</p>
       <div class="hp-cheat-tools">
         <div class="seg" role="group" id="hpCheatSeg" data-i18n-aria-label="files_label">
           <button type="button" data-g="html" aria-pressed="true">HTML</button>
@@ -332,27 +333,36 @@
           <button type="button" data-g="js" aria-pressed="false">JS</button>
         </div>
         <input type="search" id="hpCheatQ" data-i18n-placeholder="cheat_search" data-i18n-aria-label="cheat_search">
-        <button type="button" class="btn btn-sm" id="hpPrintCheat"><span aria-hidden="true">🖨</span> <span data-i18n="print_cheat"></span></button>
+        <button type="button" class="btn btn-sm" id="hpPrintCheat"><span aria-hidden="true">🖨</span> <span data-i18n="print_cheat">Print cheat sheet</span></button>
       </div>
       <div id="hpCheatList"></div>
-      <p class="muted" id="hpCheatNone" data-i18n="no_match" hidden></p>
+      <p class="muted" id="hpCheatNone" data-i18n="no_match" hidden>Nothing matches.</p>
     </details>
 
     <details class="card hp-help no-print">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Pick a template, then change the words, colours and sizes. The preview changes as you type.</li>
+        <li data-i18n="help_2">HTML builds the page, CSS makes it look good and JavaScript makes it do things. Each one has its own tab.</li>
+        <li data-i18n="help_3">Use console.log() in JavaScript to see values in the Console. Errors and tag mistakes show the line number: click it to jump there.</li>
+        <li data-i18n="help_4">Save project keeps copies on this device. Download .html gives one file that opens in any browser, even without internet.</li>
+        <li data-i18n="help_5">Classroom activity: each student makes a page about their town with a heading, a list of 3 places to visit and a table of festivals. Then pairs swap pages and suggest one improvement each.</li>
+        <li data-i18n="help_6">On a smartboard, use A+ and the full-screen preview. On a phone, switch between HTML, CSS, JS and Preview with the tabs.</li>
       </ul>
     </details>
 
     <section class="hp-print-area" id="hpPrintArea" aria-hidden="true"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Web Page Maker</h2>
+    <p>Learn HTML, CSS and JavaScript with a live preview, console, ready templates and a tag cheat sheet. Works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Web Page Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

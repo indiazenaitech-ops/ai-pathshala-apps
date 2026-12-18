@@ -160,9 +160,10 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" id="intro" data-i18n="intro"></p>
-    <div class="callout warning lp-banner" id="demoBanner" hidden><span aria-hidden="true">🧪 </span><span data-i18n="demo_banner"></span></div>
-    <div class="callout danger lp-banner" id="offlineBanner" role="status" hidden><span data-i18n="offline_banner"></span></div>
+<h1 class="edu-static-title" id="edu-static-title">Live Poll &amp; Voting</h1>
+    <p class="edu-intro" id="intro" data-i18n="intro">Run a live poll on the big screen. Participants vote on their phones with a 6-digit code or a QR code, no account needed, and the results grow live as a bar chart. For team meetings, training feedback, town halls and classrooms.</p>
+    <div class="callout warning lp-banner" id="demoBanner" hidden><span aria-hidden="true">🧪 </span><span data-i18n="demo_banner">Demo mode: this works on this one device only. To try it, open a participant tab from the poll screen. For real phones, open this app on apnipathshala.ai and sign in with Google.</span></div>
+    <div class="callout danger lp-banner" id="offlineBanner" role="status" hidden><span data-i18n="offline_banner">No internet. Live polls need a connection.</span></div>
 
     <section id="v-loading" class="card center muted" aria-busy="true"><span data-i18n="loading"></span></section>
 
@@ -171,21 +172,21 @@
       <div class="land">
         <div class="card signin">
           <div class="signin-icon" aria-hidden="true">📊</div>
-          <h2 data-i18n="host_title"></h2>
-          <p class="muted" data-i18n="host_text"></p>
+          <h2 data-i18n="host_title">Host a poll</h2>
+          <p class="muted" data-i18n="host_text">Sign in with Google to run polls online. Your polls are saved with your account. Participants never sign in.</p>
           <button class="btn btn-lg signin-btn" id="signIn" type="button"></button>
-          <div><button class="btn" id="runSampleNow" type="button" data-i18n="run_sample_now"></button></div>
-          <p class="callout warning" id="inappHint" hidden data-i18n="inapp_hint"></p>
+          <div><button class="btn" id="runSampleNow" type="button" data-i18n="run_sample_now">Run the sample poll now</button></div>
+          <p class="callout warning" id="inappHint" hidden data-i18n="inapp_hint">Google sign-in does not work inside apps like WhatsApp. Open this page in Chrome.</p>
           <div class="callout danger" id="signinErr" role="alert" hidden></div>
-          <p class="small muted"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy"></a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms"></a></p>
+          <p class="small muted"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy">Privacy policy</a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms">Terms of use</a></p>
         </div>
         <form class="card stack" id="joinForm" novalidate>
-          <h2 data-i18n="join_title"></h2>
-          <p class="muted mb0" data-i18n="join_text"></p>
-          <label class="field"><span data-i18n="code_label"></span>
+          <h2 data-i18n="join_title">Have a code? Join a poll</h2>
+          <p class="muted mb0" data-i18n="join_text">Type the 6-digit code shown on the host screen.</p>
+          <label class="field"><span data-i18n="code_label">Poll code</span>
             <input id="joinCode" class="code-in" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr" placeholder="123456"></label>
-          <p class="callout danger" id="joinCodeErr" role="alert" hidden data-i18n="err_bad_code"></p>
-          <button class="btn btn-primary" type="submit" data-i18n="join_go"></button>
+          <p class="callout danger" id="joinCodeErr" role="alert" hidden data-i18n="err_bad_code">Please type the 6-digit code.</p>
+          <button class="btn btn-primary" type="submit" data-i18n="join_go">Join</button>
         </form>
       </div>
     </section>
@@ -194,27 +195,27 @@
     <section id="v-dash" hidden>
       <div class="dash-top">
         <h2 id="hello"></h2>
-        <button class="btn btn-primary" id="newPoll" type="button"><span aria-hidden="true">+</span> <span data-i18n="new_poll"></span></button>
+        <button class="btn btn-primary" id="newPoll" type="button"><span aria-hidden="true">+</span> <span data-i18n="new_poll">New poll</span></button>
       </div>
       <div class="dash-grid">
         <section class="card stack">
-          <h2 data-i18n="my_polls"></h2>
+          <h2 data-i18n="my_polls">My polls</h2>
           <div id="pollList" aria-live="polite"></div>
         </section>
         <section class="card stack" id="accountCard">
-          <h3 data-i18n="account"></h3>
+          <h3 data-i18n="account">Your account</h3>
           <p class="mb0"><b id="accName"></b></p>
           <p class="small muted mb0" id="dataNote"></p>
           <div class="row">
-            <button class="btn" id="signOut" type="button" data-i18n="sign_out"></button>
-            <button class="btn btn-danger" id="deleteAccount" type="button" data-i18n="delete_account"></button>
+            <button class="btn" id="signOut" type="button" data-i18n="sign_out">Sign out</button>
+            <button class="btn btn-danger" id="deleteAccount" type="button" data-i18n="delete_account">Delete my account and data</button>
           </div>
-          <p class="small mb0"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy"></a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms"></a></p>
+          <p class="small mb0"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy">Privacy policy</a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms">Terms of use</a></p>
         </section>
       </div>
       <section class="card stack">
-        <h2 data-i18n="past_sessions"></h2>
-        <p class="small muted mb0" data-i18n="keep_note"></p>
+        <h2 data-i18n="past_sessions">Past live polls</h2>
+        <p class="small muted mb0" data-i18n="keep_note">Results are deleted after 30 days. Download the CSV to keep them.</p>
         <div id="sessList" aria-live="polite"></div>
       </section>
     </section>
@@ -230,15 +231,15 @@
           <span class="grow"></span>
           <button class="btn btn-sm" id="hideBtn" type="button" aria-pressed="false"></button>
           <button class="btn btn-sm" id="fsBtn" type="button"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
-          <button class="btn btn-sm" id="hBack" type="button" data-i18n="back_dash"></button>
+          <button class="btn btn-sm" id="hBack" type="button" data-i18n="back_dash">Back to my polls</button>
         </div>
         <div class="callout danger" id="hMsg" role="alert" hidden></div>
         <div class="hstage" id="hStage" aria-live="polite"></div>
         <div class="hctrl">
-          <span class="small muted" id="hKeys" data-i18n="keys_hint"></span>
+          <span class="small muted" id="hKeys" data-i18n="keys_hint">Keys: Space or → next · ← previous · H hide/show results · F fullscreen</span>
           <span class="grow"></span>
-          <button class="btn" id="prevBtn" type="button" data-i18n="prev_q" hidden></button>
-          <button class="btn btn-danger" id="endBtn" type="button" data-i18n="end_poll" hidden></button>
+          <button class="btn" id="prevBtn" type="button" data-i18n="prev_q" hidden>Previous question</button>
+          <button class="btn btn-danger" id="endBtn" type="button" data-i18n="end_poll" hidden>End poll</button>
           <button class="btn btn-primary btn-lg" id="nextBtn" type="button"></button>
         </div>
       </div>
@@ -250,19 +251,28 @@
     <section id="v-part" class="pp" hidden></section>
 
     <details class="card" id="howto">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Sign in with Google (free), make a poll with up to 6 options per question, or run the sample poll right away.</li>
+        <li data-i18n="help_2">Show the poll on the projector or share your screen in a video call. Participants scan the QR code or type the code: no app, no sign-up.</li>
+        <li data-i18n="help_3">Team meetings: a quick "How was your week?" rating, or vote on the next step before you discuss it.</li>
+        <li data-i18n="help_4">Training and workshops: ask the same question before and after the session and compare the two charts.</li>
+        <li data-i18n="help_5">Town halls and large groups: hide the live results while voting so nobody follows the crowd, then show them.</li>
+        <li data-i18n="help_6">Classrooms: a show of hands without the shyness. Every student votes once and the chart is ready for discussion.</li>
       </ul>
     </details>
-    <p class="small muted privacy-line" id="privacyLine"><span aria-hidden="true">🔒 </span><span data-i18n="privacy_line"></span></p>
+    <p class="small muted privacy-line" id="privacyLine"><span aria-hidden="true">🔒 </span><span data-i18n="privacy_line">Participants need no account, email or phone number. Only a nickname and the votes are kept, and they are deleted after 30 days.</span></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Live Poll &amp; Voting</h2>
+    <p>Run a live poll on the big screen. People vote on phones with a code or QR, no account. Live bar chart, CSV. Free.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Live Poll &amp; Voting free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

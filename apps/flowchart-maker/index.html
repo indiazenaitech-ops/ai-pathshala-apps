@@ -192,27 +192,28 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Flowchart &amp; Algorithm Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Build a program from blocks and watch it become a flowchart, pseudocode and Python at the same time. Then run it step by step and fill a dry-run table, the way CBSE Class 11 (Chapter 4) teaches problem solving.</p>
 
-    <div id="print-head"><h2 id="print-title" class="no-i18n"></h2><p class="small muted" data-i18n="pr_by"></p></div>
+    <div id="print-head"><h2 id="print-title" class="no-i18n"></h2><p class="small muted" data-i18n="pr_by">Made with AI Pathshala · apnipathshala.ai</p></div>
 
     <section class="card toolbar no-print stack" id="toolbar">
       <div class="row">
         <div class="field">
-          <label for="ex-select" data-i18n="ex_label"></label>
+          <label for="ex-select" data-i18n="ex_label">Example program</label>
           <select id="ex-select"></select>
         </div>
         <div class="field">
-          <label for="prog-name" data-i18n="prog_name"></label>
+          <label for="prog-name" data-i18n="prog_name">Program name</label>
           <input id="prog-name" type="text" class="no-i18n" maxlength="60" data-i18n-placeholder="prog_name_ph">
         </div>
       </div>
       <div class="row">
-        <button type="button" class="btn" id="btn-new">✨ <span data-i18n="btn_new"></span></button>
-        <button type="button" class="btn" id="btn-save">💾 <span data-i18n="btn_save"></span></button>
-        <button type="button" class="btn" id="btn-load">📂 <span data-i18n="btn_load"></span></button>
-        <button type="button" class="btn" id="btn-share">🔗 <span data-i18n="btn_share"></span></button>
-        <button type="button" class="btn" id="btn-png">🖼️ <span data-i18n="btn_png"></span></button>
+        <button type="button" class="btn" id="btn-new">✨ <span data-i18n="btn_new">New</span></button>
+        <button type="button" class="btn" id="btn-save">💾 <span data-i18n="btn_save">Save JSON</span></button>
+        <button type="button" class="btn" id="btn-load">📂 <span data-i18n="btn_load">Open JSON</span></button>
+        <button type="button" class="btn" id="btn-share">🔗 <span data-i18n="btn_share">Share link</span></button>
+        <button type="button" class="btn" id="btn-png">🖼️ <span data-i18n="btn_png">Download PNG</span></button>
         <button type="button" class="btn" id="btn-print">🖨️ <span data-i18n="print"></span></button>
         <button type="button" class="btn btn-danger" id="btn-reset">↺ <span data-i18n="reset"></span></button>
       </div>
@@ -221,8 +222,8 @@
     <div class="fc-grid">
       <!-- ===== block editor ===== -->
       <section class="card fc-editor stack no-print" id="editor-card" aria-labelledby="ed-title">
-        <h2 class="h-sec" id="ed-title" data-i18n="ed_title"></h2>
-        <p class="muted small mb0" data-i18n="ed_hint"></p>
+        <h2 class="h-sec" id="ed-title" data-i18n="ed_title">Program blocks</h2>
+        <p class="muted small mb0" data-i18n="ed_hint">Start and End are added for you. Tap a block to edit it, or + to add one.</p>
         <div id="blocks" class="blk-list"></div>
       </section>
 
@@ -230,9 +231,9 @@
       <div class="fc-view-area">
       <section class="card fc-view" id="view-card">
         <div class="tabs no-print" role="tablist" id="tabs">
-          <button type="button" role="tab" id="tab-flow" data-panel="panel-flow" aria-controls="panel-flow" aria-selected="true">🔀 <span data-i18n="tab_flow"></span></button>
-          <button type="button" role="tab" id="tab-pseudo" data-panel="panel-pseudo" aria-controls="panel-pseudo" aria-selected="false">📝 <span data-i18n="tab_pseudo"></span></button>
-          <button type="button" role="tab" id="tab-python" data-panel="panel-python" aria-controls="panel-python" aria-selected="false">🐍 <span data-i18n="tab_python"></span></button>
+          <button type="button" role="tab" id="tab-flow" data-panel="panel-flow" aria-controls="panel-flow" aria-selected="true">🔀 <span data-i18n="tab_flow">Flowchart</span></button>
+          <button type="button" role="tab" id="tab-pseudo" data-panel="panel-pseudo" aria-controls="panel-pseudo" aria-selected="false">📝 <span data-i18n="tab_pseudo">Pseudocode</span></button>
+          <button type="button" role="tab" id="tab-python" data-panel="panel-python" aria-controls="panel-python" aria-selected="false">🐍 <span data-i18n="tab_python">Python</span></button>
         </div>
         <section id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
           <div class="fc-tools">
@@ -240,22 +241,22 @@
               <button type="button" class="btn btn-sm icon-btn" id="zoom-out" data-i18n-aria-label="zoom_out" data-i18n-title="zoom_out">−</button>
               <span class="small mono ltr" id="zoom-pct" aria-live="polite">100%</span>
               <button type="button" class="btn btn-sm icon-btn" id="zoom-in" data-i18n-aria-label="zoom_in" data-i18n-title="zoom_in">+</button>
-              <button type="button" class="btn btn-sm" id="zoom-fit" data-i18n="zoom_fit"></button>
+              <button type="button" class="btn btn-sm" id="zoom-fit" data-i18n="zoom_fit">Fit</button>
             </div>
             <button type="button" class="btn btn-sm" id="fs">⛶ <span data-i18n="fullscreen"></span></button>
           </div>
           <div class="fc-wrap" id="fc-wrap"></div>
-          <p class="muted small" id="fc-hint" data-i18n="fc_hint" style="margin:8px 0 0"></p>
+          <p class="muted small" id="fc-hint" data-i18n="fc_hint" style="margin:8px 0 0">Tap a symbol to edit it. The highlighted symbol is the step being run.</p>
           <div class="legend" id="legend"></div>
         </section>
         <section id="panel-pseudo" role="tabpanel" aria-labelledby="tab-pseudo" hidden>
-          <h3 class="print-h" data-i18n="pr_pseudo"></h3>
-          <div class="code-tools"><button type="button" class="btn btn-sm" id="copy-pseudo">📋 <span data-i18n="copy_code"></span></button></div>
+          <h3 class="print-h" data-i18n="pr_pseudo">Pseudocode</h3>
+          <div class="code-tools"><button type="button" class="btn btn-sm" id="copy-pseudo">📋 <span data-i18n="copy_code">Copy code</span></button></div>
           <div class="code no-i18n" id="pseudo" dir="ltr" aria-live="off"></div>
         </section>
         <section id="panel-python" role="tabpanel" aria-labelledby="tab-python" hidden>
-          <h3 class="print-h" data-i18n="pr_python"></h3>
-          <div class="code-tools"><button type="button" class="btn btn-sm" id="copy-python">📋 <span data-i18n="copy_code"></span></button></div>
+          <h3 class="print-h" data-i18n="pr_python">Python</h3>
+          <div class="code-tools"><button type="button" class="btn btn-sm" id="copy-python">📋 <span data-i18n="copy_code">Copy code</span></button></div>
           <div class="code no-i18n" id="python" dir="ltr" aria-live="off"></div>
         </section>
       </section>
@@ -263,19 +264,19 @@
 
       <!-- ===== run / dry run ===== -->
       <section class="card fc-run stack no-print" id="run-card" aria-labelledby="run-title">
-        <h2 class="h-sec" id="run-title" data-i18n="run_title"></h2>
+        <h2 class="h-sec" id="run-title" data-i18n="run_title">Run (dry run)</h2>
         <div class="row run-btns">
-          <button type="button" class="btn btn-primary" id="btn-run">▶ <span data-i18n="btn_run"></span></button>
-          <button type="button" class="btn" id="btn-step">⏭ <span data-i18n="btn_step"></span></button>
-          <button type="button" class="btn" id="btn-pause">⏸ <span data-i18n="btn_pause"></span></button>
-          <button type="button" class="btn btn-ghost" id="btn-restart">↺ <span data-i18n="btn_restart"></span></button>
+          <button type="button" class="btn btn-primary" id="btn-run">▶ <span data-i18n="btn_run">Run</span></button>
+          <button type="button" class="btn" id="btn-step">⏭ <span data-i18n="btn_step">Step</span></button>
+          <button type="button" class="btn" id="btn-pause">⏸ <span data-i18n="btn_pause">Pause</span></button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">↺ <span data-i18n="btn_restart">Restart</span></button>
           <div class="field" style="margin-inline-start:auto">
-            <label for="speed" class="small" data-i18n="speed"></label>
+            <label for="speed" class="small" data-i18n="speed">Speed</label>
             <select id="speed">
-              <option value="slow" data-i18n="sp_slow"></option>
-              <option value="normal" data-i18n="sp_normal"></option>
-              <option value="fast" data-i18n="sp_fast"></option>
-              <option value="instant" data-i18n="sp_instant"></option>
+              <option value="slow" data-i18n="sp_slow">Slow</option>
+              <option value="normal" data-i18n="sp_normal">Normal</option>
+              <option value="fast" data-i18n="sp_fast">Fast</option>
+              <option value="instant" data-i18n="sp_instant">Instant</option>
             </select>
           </div>
         </div>
@@ -284,23 +285,23 @@
         <div class="callout accent in-panel" id="in-panel" hidden>
           <label for="in-val" id="in-label" class="no-i18n"></label>
           <input type="text" id="in-val" class="no-i18n" dir="ltr" autocomplete="off" inputmode="text">
-          <button type="button" class="btn btn-primary" id="in-ok" data-i18n="in_ok"></button>
+          <button type="button" class="btn btn-primary" id="in-ok" data-i18n="in_ok">OK</button>
         </div>
         <div class="field">
-          <label for="inputs-pre" data-i18n="inputs_label"></label>
+          <label for="inputs-pre" data-i18n="inputs_label">Input values, one per line (used in order)</label>
           <textarea id="inputs-pre" class="no-i18n" rows="2" spellcheck="false"></textarea>
-          <span class="hint" data-i18n="inputs_hint"></span>
+          <span class="hint" data-i18n="inputs_hint">When this list runs out, the program asks you.</span>
         </div>
         <div class="grid-2">
           <div>
-            <h3 class="h-sec" data-i18n="console_title"></h3>
+            <h3 class="h-sec" data-i18n="console_title">Output</h3>
             <div class="console no-i18n" id="console" role="log" aria-live="polite" aria-atomic="false"></div>
           </div>
           <div>
-            <h3 class="h-sec" data-i18n="vars_title"></h3>
+            <h3 class="h-sec" data-i18n="vars_title">Variables</h3>
             <div class="vars-wrap scroll-x">
               <table class="table" id="vars">
-                <thead><tr><th data-i18n="var_name"></th><th data-i18n="var_value"></th></tr></thead>
+                <thead><tr><th data-i18n="var_name">Name</th><th data-i18n="var_value">Value</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -310,8 +311,8 @@
 
       <section class="card fc-dry stack empty" id="dry-card" aria-labelledby="dry-title">
         <div class="dry-head">
-          <h2 class="h-sec mb0" id="dry-title" data-i18n="dr_title"></h2>
-          <button type="button" class="btn btn-sm" id="btn-csv">📊 <span data-i18n="dr_csv"></span></button>
+          <h2 class="h-sec mb0" id="dry-title" data-i18n="dr_title">Dry-run table</h2>
+          <button type="button" class="btn btn-sm" id="btn-csv">📊 <span data-i18n="dr_csv">Download CSV</span></button>
         </div>
         <p class="muted small mb0" id="dry-note"></p>
         <div class="dry-wrap scroll-x">
@@ -321,33 +322,42 @@
     </div>
 
     <details class="card" id="words" style="margin-top:16px">
-      <summary><strong data-i18n="wk_title"></strong></summary>
+      <summary><strong data-i18n="wk_title">Words to know</strong></summary>
       <dl class="wk">
-        <div><dt data-i18n="wk_algorithm"></dt><dd data-i18n="wk_algorithm_d"></dd></div>
-        <div><dt data-i18n="wk_flowchart"></dt><dd data-i18n="wk_flowchart_d"></dd></div>
-        <div><dt data-i18n="wk_pseudocode"></dt><dd data-i18n="wk_pseudocode_d"></dd></div>
-        <div><dt data-i18n="wk_variable"></dt><dd data-i18n="wk_variable_d"></dd></div>
-        <div><dt data-i18n="wk_condition"></dt><dd data-i18n="wk_condition_d"></dd></div>
-        <div><dt data-i18n="wk_loop"></dt><dd data-i18n="wk_loop_d"></dd></div>
-        <div><dt data-i18n="wk_dryrun"></dt><dd data-i18n="wk_dryrun_d"></dd></div>
-        <div><dt data-i18n="wk_decomp"></dt><dd data-i18n="wk_decomp_d"></dd></div>
+        <div><dt data-i18n="wk_algorithm">Algorithm</dt><dd data-i18n="wk_algorithm_d">A clear list of steps that solves a problem, like a recipe.</dd></div>
+        <div><dt data-i18n="wk_flowchart">Flowchart</dt><dd data-i18n="wk_flowchart_d">A picture of the algorithm. Each shape is one step, and arrows show the order.</dd></div>
+        <div><dt data-i18n="wk_pseudocode">Pseudocode</dt><dd data-i18n="wk_pseudocode_d">The algorithm written in simple English-like lines, before writing real code.</dd></div>
+        <div><dt data-i18n="wk_variable">Variable</dt><dd data-i18n="wk_variable_d">A named box that stores a value, like total or marks. The value can change.</dd></div>
+        <div><dt data-i18n="wk_condition">Condition</dt><dd data-i18n="wk_condition_d">A question that is either true or false, like a &gt; b. It chooses the path.</dd></div>
+        <div><dt data-i18n="wk_loop">Loop</dt><dd data-i18n="wk_loop_d">Repeating some steps again and again: while a condition holds, or for each value of a counter.</dd></div>
+        <div><dt data-i18n="wk_dryrun">Dry run</dt><dd data-i18n="wk_dryrun_d">Running the algorithm by hand, one step at a time, and writing the variables in a table.</dd></div>
+        <div><dt data-i18n="wk_decomp">Decomposition</dt><dd data-i18n="wk_decomp_d">Breaking a big problem into smaller parts that are easier to solve.</dd></div>
       </dl>
     </details>
 
     <details class="card" id="howto" style="margin-top:16px">
-      <summary><strong data-i18n="howto_title"></strong></summary>
+      <summary><strong data-i18n="howto_title">How to use / Ideas for the classroom</strong></summary>
       <ul>
-        <li data-i18n="how1"></li>
-        <li data-i18n="how2"></li>
-        <li data-i18n="how3"></li>
-        <li data-i18n="how4"></li>
-        <li data-i18n="how5"></li>
-        <li data-i18n="how6"></li>
+        <li data-i18n="how1">Pick an example, press Run, and watch the symbol light up while the variables and output change.</li>
+        <li data-i18n="how2">Press Step instead of Run to go one symbol at a time. Ask the class to predict the next value before you press.</li>
+        <li data-i18n="how3">Build your own program: add Input, Process, Decision and Loop blocks. The flowchart, pseudocode and Python update by themselves.</li>
+        <li data-i18n="how4">Class activity: give each group a problem (bus fare, electricity bill, pass or fail). Groups draw the flowchart on paper first, then build it here and compare the dry-run tables.</li>
+        <li data-i18n="how5">Print the flowchart with the pseudocode for notebooks, or download the PNG for a presentation. Save JSON to continue later.</li>
+        <li data-i18n="how6">Try to break it: make a loop that never ends, or divide by zero, and read the message the program gives.</li>
       </ul>
     </details>
     <p class="muted tiny no-print" style="margin-top:12px">🔒 <span data-i18n="saved_local"></span></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Flowchart &amp; Algorithm Lab</h2>
+    <p>Build a program from blocks and see it as a flowchart, pseudocode and Python at once. Run it step by step with a dry-run table.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Flowchart &amp; Algorithm Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

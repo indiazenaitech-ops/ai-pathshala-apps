@@ -94,16 +94,17 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Text to Handwriting</h1>
+    <p class="edu-intro" data-i18n="intro">Type or paste your text and see it written by hand on a notebook page. Download the page as a picture or print it.</p>
 
     <details class="card help no-print" id="help">
-      <summary data-i18n="how_title"></summary>
+      <summary data-i18n="how_title">How to use</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
+        <li data-i18n="tip_1">Type or paste your text in the box. The page changes as you type.</li>
+        <li data-i18n="tip_2">Pick the paper, ink colour, writing size and line spacing you like.</li>
+        <li data-i18n="tip_3">"Natural look" makes the letters move a little, like real writing. Press the dice button for a new pattern.</li>
+        <li data-i18n="tip_4">Long text goes on more pages. Download each page as a PNG picture, or print all pages and choose "Save as PDF".</li>
+        <li data-i18n="tip_5">Ideas: a neat copy of your own notes, a greeting or poem that looks hand-written, a poster for the classroom wall, or a page to copy from for handwriting practice.</li>
       </ul>
     </details>
 
@@ -111,59 +112,59 @@
       <section class="th-form">
         <div class="card">
           <div class="field">
-            <label for="txt" data-i18n="lbl_text"></label>
+            <label for="txt" data-i18n="lbl_text">Your text</label>
             <textarea id="txt" class="no-i18n" rows="8" maxlength="20000" spellcheck="false" dir="auto" data-i18n-placeholder="ph_text"></textarea>
           </div>
           <div class="two" style="margin-top:14px">
             <div class="field">
-              <label for="heading" data-i18n="lbl_heading"></label>
+              <label for="heading" data-i18n="lbl_heading">Heading (first page)</label>
               <input type="text" id="heading" class="no-i18n" maxlength="60" autocomplete="off" dir="auto">
             </div>
             <div class="field">
-              <label for="date" data-i18n="lbl_date"></label>
+              <label for="date" data-i18n="lbl_date">Date</label>
               <input type="text" id="date" class="no-i18n" maxlength="24" autocomplete="off" dir="auto">
             </div>
           </div>
-          <p class="hint" data-i18n="hint_head"></p>
+          <p class="hint" data-i18n="hint_head">Leave these empty if you do not want a heading or a date.</p>
         </div>
 
         <div class="card">
-          <h2 data-i18n="sec_look"></h2>
+          <h2 data-i18n="sec_look">Paper and pen</h2>
           <fieldset>
-            <legend data-i18n="lbl_paper"></legend>
+            <legend data-i18n="lbl_paper">Paper</legend>
             <div class="seg" id="paper">
-              <button type="button" data-v="ruled" data-i18n="paper_ruled"></button>
-              <button type="button" data-v="margin" data-i18n="paper_margin"></button>
-              <button type="button" data-v="plain" data-i18n="paper_plain"></button>
+              <button type="button" data-v="ruled" data-i18n="paper_ruled">Ruled</button>
+              <button type="button" data-v="margin" data-i18n="paper_margin">Ruled + margin</button>
+              <button type="button" data-v="plain" data-i18n="paper_plain">Plain</button>
             </div>
           </fieldset>
           <fieldset>
-            <legend data-i18n="lbl_ink"></legend>
+            <legend data-i18n="lbl_ink">Ink colour</legend>
             <div class="seg" id="ink">
-              <button type="button" data-v="blue"><span class="ink-dot" style="background:#1d3fc4"></span><span data-i18n="ink_blue"></span></button>
-              <button type="button" data-v="black"><span class="ink-dot" style="background:#1b1b1f"></span><span data-i18n="ink_black"></span></button>
-              <button type="button" data-v="darkblue"><span class="ink-dot" style="background:#0f1f66"></span><span data-i18n="ink_darkblue"></span></button>
+              <button type="button" data-v="blue"><span class="ink-dot" style="background:#1d3fc4"></span><span data-i18n="ink_blue">Blue</span></button>
+              <button type="button" data-v="black"><span class="ink-dot" style="background:#1b1b1f"></span><span data-i18n="ink_black">Black</span></button>
+              <button type="button" data-v="darkblue"><span class="ink-dot" style="background:#0f1f66"></span><span data-i18n="ink_darkblue">Dark blue</span></button>
             </div>
           </fieldset>
           <div class="field">
-            <label for="size" data-i18n="lbl_size"></label>
+            <label for="size" data-i18n="lbl_size">Writing size</label>
             <div class="range-row"><input type="range" id="size" min="26" max="72" step="2"><output id="size-out" for="size"></output></div>
           </div>
           <div class="field">
-            <label for="spacing" data-i18n="lbl_spacing"></label>
+            <label for="spacing" data-i18n="lbl_spacing">Line spacing</label>
             <div class="range-row"><input type="range" id="spacing" min="12" max="26" step="1"><output id="spacing-out" for="spacing"></output></div>
           </div>
           <fieldset>
-            <legend data-i18n="lbl_vary"></legend>
+            <legend data-i18n="lbl_vary">Natural look</legend>
             <div class="row">
               <div class="seg" id="vary">
-                <button type="button" data-v="0" data-i18n="vary_off"></button>
-                <button type="button" data-v="1" data-i18n="vary_light"></button>
-                <button type="button" data-v="2" data-i18n="vary_more"></button>
+                <button type="button" data-v="0" data-i18n="vary_off">Off</button>
+                <button type="button" data-v="1" data-i18n="vary_light">A little</button>
+                <button type="button" data-v="2" data-i18n="vary_more">More</button>
               </div>
-              <button type="button" class="btn" id="shuffle"><span aria-hidden="true">🎲</span> <span data-i18n="btn_shuffle"></span></button>
+              <button type="button" class="btn" id="shuffle"><span aria-hidden="true">🎲</span> <span data-i18n="btn_shuffle">New pattern</span></button>
             </div>
-            <p class="hint" data-i18n="hint_vary"></p>
+            <p class="hint" data-i18n="hint_vary">Small changes in height, tilt and gaps make it look hand-written. The pattern stays the same until you change it.</p>
           </fieldset>
         </div>
       </section>
@@ -171,7 +172,7 @@
       <section class="th-preview">
         <div class="card">
           <div class="head-row">
-            <h2 data-i18n="sec_preview"></h2>
+            <h2 data-i18n="sec_preview">Your page</h2>
             <div class="pager">
               <button type="button" class="btn" id="prev" data-i18n-aria-label="previous"><span aria-hidden="true" class="no-i18n">‹</span></button>
               <span id="page-label" aria-live="polite"></span>
@@ -183,15 +184,15 @@
           </div>
           <p class="callout warning small" id="long-warn" hidden></p>
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="dl"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png"></span></button>
+            <button type="button" class="btn btn-primary" id="dl"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">Download this page</span></button>
             <button type="button" class="btn" id="dl-all"><span aria-hidden="true">🗂</span> <span id="dl-all-label"></span></button>
-            <button type="button" class="btn" id="print"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print"></span></button>
+            <button type="button" class="btn" id="print"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">Print / Save as PDF</span></button>
             <button type="button" class="btn btn-danger" id="reset" data-i18n="reset"></button>
           </div>
           <div class="th-notes">
             <p class="callout small" id="font-note"></p>
-            <p class="callout accent small" data-i18n="note_honest"></p>
-            <p class="muted tiny" data-i18n="note_private"></p>
+            <p class="callout accent small" data-i18n="note_honest">For practice notes and creative use. At school, submit work that you have written yourself.</p>
+            <p class="muted tiny" data-i18n="note_private">Your text stays on this device. Nothing is uploaded.</p>
           </div>
         </div>
       </section>
@@ -200,6 +201,15 @@
     <div id="print-pages" class="print-only" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Text to Handwriting</h2>
+    <p>Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Text to Handwriting free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

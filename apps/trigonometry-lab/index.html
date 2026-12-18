@@ -191,13 +191,14 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Trigonometry Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Drag a point around the unit circle, learn the exact values table, solve heights-and-distances sums step by step and drill the standard angles. Classes 9–12, works offline.</p>
 
     <div class="tabs" role="tablist" id="tabs">
-      <button type="button" role="tab" id="tab-circle" data-panel="panel-circle" aria-controls="panel-circle" aria-selected="true">⭕ <span data-i18n="tab_circle"></span></button>
-      <button type="button" role="tab" id="tab-table" data-panel="panel-table" aria-controls="panel-table" aria-selected="false">📋 <span data-i18n="tab_table"></span></button>
-      <button type="button" role="tab" id="tab-hd" data-panel="panel-hd" aria-controls="panel-hd" aria-selected="false">🗼 <span data-i18n="tab_hd"></span></button>
-      <button type="button" role="tab" id="tab-practice" data-panel="panel-practice" aria-controls="panel-practice" aria-selected="false">🧠 <span data-i18n="tab_practice"></span></button>
+      <button type="button" role="tab" id="tab-circle" data-panel="panel-circle" aria-controls="panel-circle" aria-selected="true">⭕ <span data-i18n="tab_circle">Unit circle</span></button>
+      <button type="button" role="tab" id="tab-table" data-panel="panel-table" aria-controls="panel-table" aria-selected="false">📋 <span data-i18n="tab_table">Table &amp; calculator</span></button>
+      <button type="button" role="tab" id="tab-hd" data-panel="panel-hd" aria-controls="panel-hd" aria-selected="false">🗼 <span data-i18n="tab_hd">Heights &amp; distances</span></button>
+      <button type="button" role="tab" id="tab-practice" data-panel="panel-practice" aria-controls="panel-practice" aria-selected="false">🧠 <span data-i18n="tab_practice">Practice</span></button>
     </div>
 
     <!-- ===================== UNIT CIRCLE ===================== -->
@@ -205,13 +206,13 @@
       <div class="uc-top" id="uc-top">
         <div class="card uc-stagecard">
           <div class="stage uc-stage"><canvas id="cv" dir="ltr" role="img" tabindex="0" data-i18n-aria-label="cv_aria"></canvas></div>
-          <p class="muted small uc-hint" data-i18n="uc_hint"></p>
+          <p class="muted small uc-hint" data-i18n="uc_hint">Drag the orange point, or use the arrow keys (Shift = 15° steps).</p>
         </div>
 
         <div class="card stack uc-ctrl">
-          <h2 data-i18n="uc_title"></h2>
+          <h2 data-i18n="uc_title">Angle θ</h2>
           <div class="uc-angle">
-            <label for="uc-deg" class="lbl" data-i18n="angle_label"></label>
+            <label for="uc-deg" class="lbl" data-i18n="angle_label">Angle in degrees</label>
             <div class="row nowrap">
               <input id="uc-deg" type="number" step="any" inputmode="decimal" class="no-i18n ltr fx" autocomplete="off">
               <span class="unit" aria-hidden="true">°</span>
@@ -220,40 +221,40 @@
           </div>
           <div class="uc-nav">
             <button type="button" class="btn" id="uc-prev" data-i18n-aria-label="prev_std" data-i18n-title="prev_std"><span aria-hidden="true">◀</span></button>
-            <button type="button" class="btn" id="uc-snap" aria-pressed="true">🧲 <span data-i18n="snap"></span></button>
+            <button type="button" class="btn" id="uc-snap" aria-pressed="true">🧲 <span data-i18n="snap">Snap to standard angles</span></button>
             <button type="button" class="btn" id="uc-next" data-i18n-aria-label="next_std" data-i18n-title="next_std"><span aria-hidden="true">▶</span></button>
           </div>
-          <label class="check"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan"></span></label>
-          <label class="check"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values"></span></label>
+          <label class="check"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan">Show the tangent line (tan θ)</span></label>
+          <label class="check"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values">Show values on the drawing</span></label>
           <div class="row">
-            <button type="button" class="btn" id="uc-fs">⛶ <span data-i18n="fullscreen"></span></button>
+            <button type="button" class="btn" id="uc-fs">⛶ <span data-i18n="fullscreen">Projector (full screen)</span></button>
           </div>
           <p class="callout warning small mb0" id="uc-reduced" hidden></p>
           <ul class="legend">
-            <li><span class="sw rad" aria-hidden="true"></span><span data-i18n="leg_rad"></span></li>
-            <li><span class="sw sin" aria-hidden="true"></span><span data-i18n="leg_sin"></span></li>
-            <li><span class="sw cos" aria-hidden="true"></span><span data-i18n="leg_cos"></span></li>
-            <li><span class="sw tan" aria-hidden="true"></span><span data-i18n="leg_tan"></span></li>
+            <li><span class="sw rad" aria-hidden="true"></span><span data-i18n="leg_rad">Radius OP = 1 (hypotenuse)</span></li>
+            <li><span class="sw sin" aria-hidden="true"></span><span data-i18n="leg_sin">sin θ = height of P (y)</span></li>
+            <li><span class="sw cos" aria-hidden="true"></span><span data-i18n="leg_cos">cos θ = distance along x</span></li>
+            <li><span class="sw tan" aria-hidden="true"></span><span data-i18n="leg_tan">tan θ = length on the tangent line at (1, 0)</span></li>
           </ul>
         </div>
 
         <div class="card stack uc-readout" id="uc-readout" aria-live="polite">
-          <h2 data-i18n="readout_title"></h2>
+          <h2 data-i18n="readout_title">Readout</h2>
           <div class="uc-theta no-i18n ltr fx" id="uc-theta"></div>
           <dl class="uc-facts">
-            <div><dt data-i18n="quadrant"></dt><dd id="uc-quad"></dd></div>
-            <div><dt data-i18n="ref_angle"></dt><dd id="uc-ref" class="ltr fx"></dd></div>
+            <div><dt data-i18n="quadrant">Quadrant</dt><dd id="uc-quad"></dd></div>
+            <div><dt data-i18n="ref_angle">Reference angle</dt><dd id="uc-ref" class="ltr fx"></dd></div>
           </dl>
           <div>
-            <span class="lbl" data-i18n="astc_title"></span>
+            <span class="lbl" data-i18n="astc_title">Sign rule: All – Sin – Tan – Cos</span>
             <div class="astc" id="uc-astc">
-              <span data-q="1" data-i18n="astc_1"></span><span data-q="2" data-i18n="astc_2"></span>
-              <span data-q="3" data-i18n="astc_3"></span><span data-q="4" data-i18n="astc_4"></span>
+              <span data-q="1" data-i18n="astc_1">I: All positive</span><span data-q="2" data-i18n="astc_2">II: only Sin (and cosec) +</span>
+              <span data-q="3" data-i18n="astc_3">III: only Tan (and cot) +</span><span data-q="4" data-i18n="astc_4">IV: only Cos (and sec) +</span>
             </div>
           </div>
           <div class="scroll-x">
             <table class="table six" id="uc-six">
-              <thead><tr><th data-i18n="col_ratio"></th><th data-i18n="col_exact"></th><th data-i18n="col_decimal"></th><th data-i18n="col_sign"></th></tr></thead>
+              <thead><tr><th data-i18n="col_ratio">Ratio</th><th data-i18n="col_exact">Exact</th><th data-i18n="col_decimal">Decimal</th><th data-i18n="col_sign">Sign</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -261,12 +262,12 @@
       </div>
 
       <details class="card" id="inside" style="margin-top:16px">
-        <summary><strong data-i18n="inside_title"></strong></summary>
+        <summary><strong data-i18n="inside_title">What is happening inside</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
-          <li data-i18n="inside_1"></li>
-          <li data-i18n="inside_2"></li>
-          <li data-i18n="inside_3"></li>
-          <li data-i18n="inside_4"></li>
+          <li data-i18n="inside_1">P is a point on a circle of radius 1. Its x-coordinate is cos θ and its y-coordinate is sin θ: a right triangle with hypotenuse 1.</li>
+          <li data-i18n="inside_2">tan θ = sin θ / cos θ. Extend the radius till it meets the vertical line at (1, 0): the piece it cuts off has length tan θ. At 90° and 270° cos θ = 0, so tan θ is not defined.</li>
+          <li data-i18n="inside_3">cosec, sec and cot are simply 1 ÷ sin, 1 ÷ cos and 1 ÷ tan.</li>
+          <li data-i18n="inside_4">The reference angle is the acute angle between OP and the x-axis. The ratios of θ have the same size as those of the reference angle; only the sign changes by quadrant (All-Sin-Tan-Cos).</li>
         </ol>
       </details>
     </section>
@@ -276,62 +277,62 @@
       <div class="tbl-grid">
         <div class="stack">
           <div class="card stack">
-            <h2 data-i18n="table_title"></h2>
+            <h2 data-i18n="table_title">Exact values of standard angles</h2>
             <div class="scroll-x"><table class="table std-table no-i18n" id="std-table"></table></div>
-            <p class="small muted mb0" data-i18n="table_note"></p>
+            <p class="small muted mb0" data-i18n="table_note">Tap a column heading to see that angle on the unit circle.</p>
           </div>
           <div class="card stack">
-            <h3 data-i18n="trick_title"></h3>
-            <p class="mb0" data-i18n="trick_text"></p>
+            <h3 data-i18n="trick_title">Memory trick: √0/2 to √4/2</h3>
+            <p class="mb0" data-i18n="trick_text">For sin write √0/2, √1/2, √2/2, √3/2, √4/2 under 0°, 30°, 45°, 60°, 90°: that is 0, 1/2, 1/√2, √3/2, 1. cos is the same row read backwards, and tan = sin ÷ cos.</p>
           </div>
           <div class="card stack">
-            <h3 data-i18n="comp_title"></h3>
-            <p class="mb0" data-i18n="comp_text"></p>
+            <h3 data-i18n="comp_title">Complementary angles</h3>
+            <p class="mb0" data-i18n="comp_text">sin (90° − θ) = cos θ, tan (90° − θ) = cot θ, sec (90° − θ) = cosec θ. That is why the sin column read upwards is the cos column.</p>
             <div class="comp-f no-i18n ltr fx" id="comp-list"></div>
           </div>
         </div>
         <div class="stack">
           <div class="card stack">
-            <h2 data-i18n="calc_title"></h2>
-            <label for="calc-in" class="lbl" data-i18n="calc_label"></label>
+            <h2 data-i18n="calc_title">Ratio calculator</h2>
+            <label for="calc-in" class="lbl" data-i18n="calc_label">Angle</label>
             <div class="row">
               <input id="calc-in" type="text" class="no-i18n ltr fx grow" data-i18n-placeholder="calc_ph" autocomplete="off" spellcheck="false" style="min-width:9rem">
               <div class="seg" role="group" id="calc-unit" data-i18n-aria-label="calc_unit">
-                <button type="button" id="calc-deg" data-v="deg" aria-pressed="true" data-i18n="unit_deg"></button>
-                <button type="button" id="calc-rad" data-v="rad" aria-pressed="false" data-i18n="unit_rad"></button>
+                <button type="button" id="calc-deg" data-v="deg" aria-pressed="true" data-i18n="unit_deg">degrees</button>
+                <button type="button" id="calc-rad" data-v="rad" aria-pressed="false" data-i18n="unit_rad">radians</button>
               </div>
             </div>
             <div class="chips no-i18n" id="calc-examples"></div>
             <div id="calc-out" class="stack" aria-live="polite"></div>
           </div>
           <div class="card stack">
-            <h2 data-i18n="inv_title"></h2>
+            <h2 data-i18n="inv_title">Inverse functions (principal value)</h2>
             <div class="row">
               <div class="field">
-                <label for="inv-fn" data-i18n="inv_fn"></label>
+                <label for="inv-fn" data-i18n="inv_fn">Function</label>
                 <select id="inv-fn" class="no-i18n ltr fx">
                   <option value="sin">sin⁻¹</option><option value="cos">cos⁻¹</option><option value="tan">tan⁻¹</option>
                   <option value="cosec">cosec⁻¹</option><option value="sec">sec⁻¹</option><option value="cot">cot⁻¹</option>
                 </select>
               </div>
               <div class="field grow">
-                <label for="inv-val" data-i18n="inv_val"></label>
+                <label for="inv-val" data-i18n="inv_val">Value</label>
                 <input id="inv-val" type="text" class="no-i18n ltr fx" data-i18n-placeholder="inv_ph" autocomplete="off" spellcheck="false">
               </div>
             </div>
             <div class="chips no-i18n" id="inv-examples"></div>
             <div id="inv-out" aria-live="polite"></div>
-            <p class="small muted mb0" data-i18n="inv_note"></p>
+            <p class="small muted mb0" data-i18n="inv_note">Principal values: sin⁻¹, tan⁻¹, cosec⁻¹ give −90° to 90°; cos⁻¹, sec⁻¹ give 0° to 180°; cot⁻¹ gives 0° to 180° (NCERT Class 12).</p>
           </div>
           <div class="card stack">
-            <h2 data-i18n="conv_title"></h2>
+            <h2 data-i18n="conv_title">Degrees ↔ radians</h2>
             <div class="conv-row">
-              <div class="field"><label for="conv-deg" data-i18n="conv_deg"></label><input id="conv-deg" type="number" step="any" inputmode="decimal" class="no-i18n ltr fx" autocomplete="off"></div>
+              <div class="field"><label for="conv-deg" data-i18n="conv_deg">Degrees</label><input id="conv-deg" type="number" step="any" inputmode="decimal" class="no-i18n ltr fx" autocomplete="off"></div>
               <span class="conv-arrow" aria-hidden="true">⇄</span>
-              <div class="field"><label for="conv-rad" data-i18n="conv_rad"></label><input id="conv-rad" type="text" inputmode="decimal" class="no-i18n ltr fx" data-i18n-placeholder="conv_rad_ph" autocomplete="off" spellcheck="false"></div>
+              <div class="field"><label for="conv-rad" data-i18n="conv_rad">Radians</label><input id="conv-rad" type="text" inputmode="decimal" class="no-i18n ltr fx" data-i18n-placeholder="conv_rad_ph" autocomplete="off" spellcheck="false"></div>
             </div>
             <p class="conv-note no-i18n ltr fx mb0" id="conv-note" aria-live="polite"></p>
-            <p class="small muted mb0" data-i18n="conv_formula"></p>
+            <p class="small muted mb0" data-i18n="conv_formula">π radians = 180°, so 1 radian ≈ 57.3° and 1° = π/180 radians.</p>
           </div>
         </div>
       </div>
@@ -341,19 +342,19 @@
     <section id="panel-hd" role="tabpanel" aria-labelledby="tab-hd" hidden>
       <div class="hd-grid">
         <div class="card stack hd-form">
-          <h2 data-i18n="hd_title"></h2>
+          <h2 data-i18n="hd_title">Heights and distances</h2>
           <div class="field">
-            <label for="hd-case" data-i18n="hd_case"></label>
+            <label for="hd-case" data-i18n="hd_case">Type of sum</label>
             <select id="hd-case">
-              <option value="a" data-i18n="case_a"></option>
-              <option value="b" data-i18n="case_b"></option>
-              <option value="c" data-i18n="case_c"></option>
-              <option value="d" data-i18n="case_d"></option>
-              <option value="e" data-i18n="case_e"></option>
+              <option value="a" data-i18n="case_a">(a) Angle of elevation from a known distance → height</option>
+              <option value="b" data-i18n="case_b">(b) Angle of depression from a known height → distance</option>
+              <option value="c" data-i18n="case_c">(c) Two angles of elevation from two points → height</option>
+              <option value="d" data-i18n="case_d">(d) Tower with a flagstaff on top (two angles)</option>
+              <option value="e" data-i18n="case_e">(e) Ladder against a wall</option>
             </select>
           </div>
           <div class="hd-inputs" id="hd-inputs"></div>
-          <p class="small muted mb0" data-i18n="hd_exact_note"></p>
+          <p class="small muted mb0" data-i18n="hd_exact_note">With a standard angle (30°, 45°, 60°) the answer is also shown exactly, with surds, the way NCERT writes it.</p>
         </div>
         <div class="stack hd-out">
           <div class="card"><svg id="hd-svg" class="hd-svg" viewBox="0 0 420 250" role="img" data-i18n-aria-label="hd_svg_aria"></svg></div>
@@ -361,8 +362,8 @@
         </div>
       </div>
       <section class="card stack" id="problems" style="margin-top:16px">
-        <h2 data-i18n="problems_title"></h2>
-        <p class="muted small" data-i18n="problems_hint"></p>
+        <h2 data-i18n="problems_title">Word problems (NCERT style)</h2>
+        <p class="muted small" data-i18n="problems_hint">Try each one on paper first, then open the answer or load it into the solver to see the steps.</p>
         <div class="grid" id="problem-list"></div>
       </section>
     </section>
@@ -372,19 +373,19 @@
       <div class="pr-grid">
         <div class="card stack" id="iq"></div>
         <div class="card stack">
-          <h2 data-i18n="dr_title"></h2>
-          <p class="muted mb0" data-i18n="dr_intro"></p>
+          <h2 data-i18n="dr_title">Timed drill: standard values</h2>
+          <p class="muted mb0" data-i18n="dr_intro">10 quick questions on sin, cos, tan, cosec, sec and cot of the standard angles. Answer fast, the clock is running!</p>
           <div class="row">
-            <span class="lbl" id="lbl-level" data-i18n="dr_level"></span>
+            <span class="lbl" id="lbl-level" data-i18n="dr_level">Level</span>
             <div class="seg" role="group" aria-labelledby="lbl-level" id="dr-level">
-              <button type="button" id="dr-l1" data-v="1" data-i18n="dr_lvl1"></button>
-              <button type="button" id="dr-l2" data-v="2" data-i18n="dr_lvl2"></button>
+              <button type="button" id="dr-l1" data-v="1" data-i18n="dr_lvl1">0°–90° (Class 10)</button>
+              <button type="button" id="dr-l2" data-v="2" data-i18n="dr_lvl2">0°–360° (Class 11)</button>
             </div>
           </div>
           <div id="dr-box" class="stack"></div>
           <p class="muted small mb0" id="dr-best"></p>
           <div class="row no-print">
-            <button type="button" class="btn" id="ws-print">🖨 <span data-i18n="ws_print"></span></button>
+            <button type="button" class="btn" id="ws-print">🖨 <span data-i18n="ws_print">Print worksheet (12 questions + answer key)</span></button>
           </div>
         </div>
       </div>
@@ -393,22 +394,22 @@
     <div id="worksheet" aria-hidden="true"></div>
 
     <details class="card" id="howto" style="margin-top:16px">
-      <summary><strong data-i18n="howto_title"></strong></summary>
+      <summary><strong data-i18n="howto_title">How to use / Ideas for class</strong></summary>
       <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
-        <li data-i18n="how1"></li><li data-i18n="how2"></li><li data-i18n="how3"></li>
-        <li data-i18n="how4"></li><li data-i18n="how5"></li><li data-i18n="how6"></li>
+        <li data-i18n="how1">Unit circle: drag the point slowly from 0° to 360° and watch sin θ go 0 → 1 → 0 → −1 → 0. Turn on Snap to stop exactly at the standard angles.</li><li data-i18n="how2">Projector: use full screen and ask the class to call out the quadrant and the sign of each ratio before you reveal them.</li><li data-i18n="how3">Table: cover the table and recite the √0/2 … √4/2 trick, then check. Tap a heading to see that angle drawn.</li>
+        <li data-i18n="how4">Calculator: type 150, 210 or -45 and see how the reference angle gives the value and the quadrant gives the sign. Try pi/6 or 2pi/3 for radians.</li><li data-i18n="how5">Heights and distances: load a word problem, change one number and predict the answer before looking. Copy the steps the way they are written in the exam.</li><li data-i18n="how6">Class activity: measure the angle of elevation of your school building with a protractor and a straw, pace out the distance, and let the solver find the height.</li>
       </ol>
     </details>
     <details class="card" id="words" style="margin-top:16px">
-      <summary><strong data-i18n="words_title"></strong></summary>
+      <summary><strong data-i18n="words_title">Words to know</strong></summary>
       <dl class="stack" style="margin:12px 0 0">
-        <div><dt data-i18n="w1_t"></dt><dd data-i18n="w1_d"></dd></div>
-        <div><dt data-i18n="w2_t"></dt><dd data-i18n="w2_d"></dd></div>
-        <div><dt data-i18n="w3_t"></dt><dd data-i18n="w3_d"></dd></div>
-        <div><dt data-i18n="w4_t"></dt><dd data-i18n="w4_d"></dd></div>
-        <div><dt data-i18n="w5_t"></dt><dd data-i18n="w5_d"></dd></div>
-        <div><dt data-i18n="w6_t"></dt><dd data-i18n="w6_d"></dd></div>
-        <div><dt data-i18n="w7_t"></dt><dd data-i18n="w7_d"></dd></div>
+        <div><dt data-i18n="w1_t">Unit circle</dt><dd data-i18n="w1_d">A circle of radius 1 with its centre at the origin. Every point on it is (cos θ, sin θ).</dd></div>
+        <div><dt data-i18n="w2_t">Radian</dt><dd data-i18n="w2_d">The angle made at the centre by an arc as long as the radius. π radians = 180°.</dd></div>
+        <div><dt data-i18n="w3_t">Reference angle</dt><dd data-i18n="w3_d">The acute angle between the radius and the x-axis; it gives the size of the ratios, the quadrant gives the sign.</dd></div>
+        <div><dt data-i18n="w4_t">Angle of elevation</dt><dd data-i18n="w4_d">The angle above the horizontal when you look up at something.</dd></div>
+        <div><dt data-i18n="w5_t">Angle of depression</dt><dd data-i18n="w5_d">The angle below the horizontal when you look down at something.</dd></div>
+        <div><dt data-i18n="w6_t">Identity</dt><dd data-i18n="w6_d">An equation that is true for every angle, such as sin²θ + cos²θ = 1.</dd></div>
+        <div><dt data-i18n="w7_t">Principal value</dt><dd data-i18n="w7_d">The one agreed answer of an inverse function, for example sin⁻¹(1/2) = 30° and not 150°.</dd></div>
       </dl>
     </details>
     <div class="row no-print" style="margin-top:16px">
@@ -417,6 +418,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Trigonometry Lab</h2>
+    <p>Drag a point on the unit circle, learn the exact table, solve heights-and-distances sums with steps, and drill standard values.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Trigonometry Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -226,10 +226,11 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Classroom Noise Meter</h1>
+    <p class="edu-intro" data-i18n="intro">A live noise meter for your class. Children see how loud they are and learn to control their voices: green is great, red is too loud.</p>
 
     <div class="print-only nm-print-head">
-      <h2 data-i18n="report_title"></h2>
+      <h2 data-i18n="report_title">Classroom noise report</h2>
       <p id="nm-print-meta"></p>
     </div>
 
@@ -239,8 +240,8 @@
         <div class="nm-stage-top">
           <span class="nm-status" role="status"><span class="nm-dot" aria-hidden="true"></span><span id="nm-status-txt"></span></span>
           <div class="seg" id="nm-view" role="group" data-i18n-aria-label="view_label">
-            <button type="button" data-view="meter" aria-pressed="true"><span aria-hidden="true">🎯</span> <span data-i18n="view_meter"></span></button>
-            <button type="button" data-view="balls" aria-pressed="false"><span aria-hidden="true">⚽</span> <span data-i18n="view_balls"></span></button>
+            <button type="button" data-view="meter" aria-pressed="true"><span aria-hidden="true">🎯</span> <span data-i18n="view_meter">Meter</span></button>
+            <button type="button" data-view="balls" aria-pressed="false"><span aria-hidden="true">⚽</span> <span data-i18n="view_balls">Bouncing balls</span></button>
           </div>
           <button type="button" class="btn btn-sm" id="nm-fs"><span aria-hidden="true">⛶</span> <span id="nm-fs-txt"></span></button>
         </div>
@@ -267,16 +268,16 @@
               <text class="nm-scale" x="216" y="142" text-anchor="middle">100</text>
             </svg>
             <div class="nm-num" id="nm-level">0</div>
-            <div class="nm-unit" data-i18n="level_label"></div>
+            <div class="nm-unit" data-i18n="level_label">Noise level (0–100)</div>
           </div>
           <div class="nm-balls-view" id="nm-balls-view" hidden>
             <canvas id="nm-balls" aria-hidden="true"></canvas>
-            <div class="nm-balls-foot"><span data-i18n="balls_hint"></span><b id="nm-level2">0</b></div>
+            <div class="nm-balls-foot"><span data-i18n="balls_hint">Keep the balls below the red line!</span><b id="nm-level2">0</b></div>
           </div>
         </div>
 
         <div class="nm-strip">
-          <div class="nm-pill" id="nm-counter"><span aria-hidden="true">🔔</span> <span data-i18n="times_loud"></span> <b id="nm-count">0</b></div>
+          <div class="nm-pill" id="nm-counter"><span aria-hidden="true">🔔</span> <span data-i18n="times_loud">Times too loud</span> <b id="nm-count">0</b></div>
           <div class="nm-pill nm-chstrip" id="nm-chstrip" data-sec="0" hidden>
             <div class="nm-stars" id="nm-stars" aria-hidden="true"></div>
             <div class="nm-chline"><span id="nm-stars-txt"></span><span id="nm-ch-next"></span></div>
@@ -290,41 +291,41 @@
           <button type="button" class="btn btn-lg btn-primary nm-mic" id="nm-mic"><span id="nm-mic-ico" aria-hidden="true">🎤</span> <span id="nm-mic-txt"></span></button>
         </div>
         <div class="callout warning nm-msg" id="nm-msg" role="alert" hidden></div>
-        <p class="nm-hint muted small" id="nm-perm" data-i18n="perm_hint"></p>
-        <p class="nm-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+        <p class="nm-hint muted small" id="nm-perm" data-i18n="perm_hint">Your browser will ask to use the microphone. Click "Allow".</p>
+        <p class="nm-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Nothing is recorded, saved or sent. The app only measures how loud the room is, live, on this device.</span></p>
       </section>
 
       <!-- teacher settings -->
       <section class="card stack nm-settings" id="nm-settings">
-        <h2>⚙️ <span data-i18n="set_title"></span></h2>
+        <h2>⚙️ <span data-i18n="set_title">Settings</span></h2>
         <div class="field">
-          <label id="nm-act-lbl"><span data-i18n="activity"></span><span class="nm-val" id="nm-act-val"></span></label>
+          <label id="nm-act-lbl"><span data-i18n="activity">Activity</span><span class="nm-val" id="nm-act-val"></span></label>
           <div class="nm-presets" id="nm-presets" role="group" aria-labelledby="nm-act-lbl"></div>
         </div>
         <div class="field">
-          <label for="nm-threshold"><span data-i18n="threshold"></span><b class="nm-val" id="nm-threshold-val"></b></label>
+          <label for="nm-threshold"><span data-i18n="threshold">Too-loud line</span><b class="nm-val" id="nm-threshold-val"></b></label>
           <input type="range" id="nm-threshold" min="20" max="95" step="5">
-          <span class="hint" data-i18n="threshold_hint"></span>
+          <span class="hint" data-i18n="threshold_hint">Above this number the meter turns red.</span>
         </div>
         <div class="field">
-          <label for="nm-sens"><span data-i18n="sens"></span><b class="nm-val" id="nm-sens-val"></b></label>
+          <label for="nm-sens"><span data-i18n="sens">Microphone sensitivity</span><b class="nm-val" id="nm-sens-val"></b></label>
           <input type="range" id="nm-sens" min="1" max="20" step="1">
-          <span class="hint" data-i18n="sens_hint"></span>
+          <span class="hint" data-i18n="sens_hint">Higher = reacts to softer sounds. Turn it up in a big room or when the device is far away.</span>
         </div>
         <div class="panel stack">
-          <button type="button" class="btn" id="nm-calib"><span aria-hidden="true">🎚️</span> <span data-i18n="calib"></span></button>
+          <button type="button" class="btn" id="nm-calib"><span aria-hidden="true">🎚️</span> <span data-i18n="calib">Set quiet level</span></button>
           <p class="small muted mb0" id="nm-calib-msg" aria-live="polite"></p>
         </div>
         <div class="field">
-          <label for="nm-delay"><span data-i18n="delay"></span><b class="nm-val" id="nm-delay-val"></b></label>
+          <label for="nm-delay"><span data-i18n="delay">Warn when too loud for</span><b class="nm-val" id="nm-delay-val"></b></label>
           <input type="range" id="nm-delay" min="1" max="10" step="1">
         </div>
         <div class="nm-checks">
-          <label class="check"><input type="checkbox" id="nm-sound"> <span data-i18n="opt_sound"></span></label>
-          <label class="check"><input type="checkbox" id="nm-flash"> <span data-i18n="opt_flash"></span></label>
+          <label class="check"><input type="checkbox" id="nm-sound"> <span data-i18n="opt_sound">Play a soft chime</span></label>
+          <label class="check"><input type="checkbox" id="nm-flash"> <span data-i18n="opt_flash">Flash the screen</span></label>
         </div>
         <div class="field" id="nm-device-field" hidden>
-          <label for="nm-device" data-i18n="mic_pick"></label>
+          <label for="nm-device" data-i18n="mic_pick">Microphone</label>
           <select id="nm-device" class="no-i18n"></select>
         </div>
       </section>
@@ -333,10 +334,10 @@
     <div class="grid-2 nm-lower">
       <!-- quiet challenge -->
       <section class="card stack nm-challenge" id="nm-challenge">
-        <h2>⭐ <span data-i18n="ch_title"></span></h2>
-        <p class="small muted mb0" data-i18n="ch_desc"></p>
+        <h2>⭐ <span data-i18n="ch_title">Quiet challenge</span></h2>
+        <p class="small muted mb0" data-i18n="ch_desc">Every full minute below the too-loud line earns a star ⭐. If it gets too loud, that minute starts again.</p>
         <div class="nm-chrow">
-          <label for="nm-goal" data-i18n="ch_goal"></label>
+          <label for="nm-goal" data-i18n="ch_goal">Goal</label>
           <select id="nm-goal"></select>
           <button type="button" class="btn btn-accent" id="nm-ch-btn"></button>
         </div>
@@ -344,42 +345,42 @@
         <p class="print-only mb0" id="nm-ch-print"></p>
         <div class="panel nm-jar">
           <div>
-            <div class="small muted" data-i18n="jar"></div>
+            <div class="small muted" data-i18n="jar">Class star jar</div>
             <div class="nm-jar-num"><span aria-hidden="true">⭐</span> <span id="nm-jar">0</span></div>
           </div>
-          <button type="button" class="btn btn-sm btn-danger" id="nm-jar-empty" data-i18n="jar_empty"></button>
+          <button type="button" class="btn btn-sm btn-danger" id="nm-jar-empty" data-i18n="jar_empty">Empty the jar</button>
         </div>
       </section>
 
       <!-- this session -->
       <section class="card stack nm-session" id="nm-session">
         <div>
-          <h2 class="mb0">📊 <span data-i18n="sess_title"></span></h2>
+          <h2 class="mb0">📊 <span data-i18n="sess_title">This session</span></h2>
           <div class="muted small" id="nm-s-when"></div>
         </div>
         <div class="nm-stats">
-          <div class="nm-tile"><b id="nm-s-time">0:00</b><span data-i18n="s_time"></span></div>
-          <div class="nm-tile"><b id="nm-s-alerts">0</b><span data-i18n="times_loud"></span></div>
-          <div class="nm-tile"><b id="nm-s-avg">–</b><span data-i18n="s_avg"></span></div>
-          <div class="nm-tile"><b id="nm-s-peak">–</b><span data-i18n="s_peak"></span></div>
-          <div class="nm-tile"><b id="nm-s-stars">0</b><span data-i18n="s_stars"></span></div>
+          <div class="nm-tile"><b id="nm-s-time">0:00</b><span data-i18n="s_time">Listening time</span></div>
+          <div class="nm-tile"><b id="nm-s-alerts">0</b><span data-i18n="times_loud">Times too loud</span></div>
+          <div class="nm-tile"><b id="nm-s-avg">–</b><span data-i18n="s_avg">Average level</span></div>
+          <div class="nm-tile"><b id="nm-s-peak">–</b><span data-i18n="s_peak">Loudest</span></div>
+          <div class="nm-tile"><b id="nm-s-stars">0</b><span data-i18n="s_stars">Stars earned</span></div>
         </div>
         <div class="nm-zonebar" id="nm-zonebar" aria-hidden="true"><span class="g" id="nm-zb-g"></span><span class="y" id="nm-zb-y"></span><span class="r" id="nm-zb-r"></span></div>
         <div class="nm-legend" id="nm-legend"></div>
-        <h3 class="nm-sub" data-i18n="chart_title"></h3>
+        <h3 class="nm-sub" data-i18n="chart_title">Last 2 minutes</h3>
         <div>
           <div class="nm-chart-wrap"><canvas id="nm-chart" aria-hidden="true"></canvas></div>
-          <div class="nm-axis tiny muted"><span data-i18n="chart_ago"></span><span data-i18n="chart_now"></span></div>
+          <div class="nm-axis tiny muted"><span data-i18n="chart_ago">2 min ago</span><span data-i18n="chart_now">now</span></div>
         </div>
         <div class="row no-print">
-          <button type="button" class="btn" id="nm-print"><span aria-hidden="true">🖨️</span> <span data-i18n="print_report"></span></button>
-          <button type="button" class="btn btn-danger" id="nm-new"><span aria-hidden="true">↺</span> <span data-i18n="new_session"></span></button>
+          <button type="button" class="btn" id="nm-print"><span aria-hidden="true">🖨️</span> <span data-i18n="print_report">Print report</span></button>
+          <button type="button" class="btn btn-danger" id="nm-new"><span aria-hidden="true">↺</span> <span data-i18n="new_session">New session</span></button>
         </div>
       </section>
     </div>
 
     <details class="card nm-help">
-      <summary><b data-i18n="how_title"></b></summary>
+      <summary><b data-i18n="how_title">How to use · Ideas for the classroom</b></summary>
       <ul>
         <li data-i18n-html="tip1"></li>
         <li data-i18n-html="tip2"></li>
@@ -391,26 +392,35 @@
     </details>
 
     <details class="card nm-help">
-      <summary><b data-i18n="about_title"></b></summary>
-      <p data-i18n="about_p1"></p>
-      <p class="callout warning" data-i18n="about_p2"></p>
-      <h3 class="nm-sub" data-i18n="db_title"></h3>
+      <summary><b data-i18n="about_title">What does the number mean? (Sound and decibels)</b></summary>
+      <p data-i18n="about_p1">Sound reaches the microphone as tiny waves of air pressure. Many times a second the app measures how big these waves are (their average size, called RMS) and turns it into a number from 0 to 100.</p>
+      <p class="callout warning" data-i18n="about_p2">This number is not real decibels (dB). Every microphone is different, so the scale is only relative: use it to compare "louder" and "quieter" in the same room with the same device.</p>
+      <h3 class="nm-sub" data-i18n="db_title">Real sound levels (NCERT Class 8 Science)</h3>
       <div class="scroll-x">
         <table class="table nm-db">
-          <thead><tr><th data-i18n="db_src"></th><th data-i18n="db_level"></th></tr></thead>
+          <thead><tr><th data-i18n="db_src">Sound source</th><th data-i18n="db_level">Loudness</th></tr></thead>
           <tbody>
-            <tr><td data-i18n="db_breath"></td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:10"></span><span>10 dB</span></div></td></tr>
-            <tr><td data-i18n="db_whisper"></td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:30"></span><span>30 dB</span></div></td></tr>
-            <tr><td data-i18n="db_talk"></td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:60"></span><span>60 dB</span></div></td></tr>
-            <tr><td data-i18n="db_traffic"></td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:70"></span><span>70 dB</span></div></td></tr>
-            <tr><td data-i18n="db_factory"></td><td><div class="nm-dbcell"><span class="nm-dbbar hot" style="--w:80"></span><span>80 dB</span></div></td></tr>
+            <tr><td data-i18n="db_breath">Normal breathing</td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:10"></span><span>10 dB</span></div></td></tr>
+            <tr><td data-i18n="db_whisper">Soft whisper (at 5 m)</td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:30"></span><span>30 dB</span></div></td></tr>
+            <tr><td data-i18n="db_talk">Normal conversation</td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:60"></span><span>60 dB</span></div></td></tr>
+            <tr><td data-i18n="db_traffic">Busy traffic</td><td><div class="nm-dbcell"><span class="nm-dbbar" style="--w:70"></span><span>70 dB</span></div></td></tr>
+            <tr><td data-i18n="db_factory">Average factory</td><td><div class="nm-dbcell"><span class="nm-dbbar hot" style="--w:80"></span><span>80 dB</span></div></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small" data-i18n="db_note"></p>
+      <p class="small" data-i18n="db_note">Noise above 80 dB is physically painful, and long exposure can damage hearing. For learning, the WHO suggests that background noise in a classroom should stay around 35 dB.</p>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Classroom Noise Meter</h2>
+    <p>Live noise meter for the class: big gauge, emoji face, bouncing balls and a quiet challenge with stars. Nothing is recorded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Classroom Noise Meter free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

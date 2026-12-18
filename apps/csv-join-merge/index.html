@@ -110,71 +110,72 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Join &amp; Merge Files</h1>
+    <p class="edu-intro" data-i18n="intro">Join two CSV files on a matching column (like VLOOKUP), or stack many monthly files into one. See what matched, what did not, and download the result.</p>
     <div class="tabs" id="mode-tabs" role="tablist">
-      <button type="button" role="tab" data-mode="join" data-i18n="mode_join"></button>
-      <button type="button" role="tab" data-mode="stack" data-i18n="mode_stack"></button>
+      <button type="button" role="tab" data-mode="join" data-i18n="mode_join">Join two files</button>
+      <button type="button" role="tab" data-mode="stack" data-i18n="mode_stack">Stack many files</button>
     </div>
 
     <!-- ============ JOIN ============ -->
     <div id="join-panel">
       <section class="card" aria-labelledby="h-files">
-        <h2 class="cj-h" id="h-files" data-i18n="h_files"></h2>
+        <h2 class="cj-h" id="h-files" data-i18n="h_files">1. Your two files</h2>
         <div class="cj-samples">
-          <span class="small muted" data-i18n="try_sample"></span>
+          <span class="small muted" data-i18n="try_sample">Try a sample:</span>
           <div class="seg" id="sample-seg" role="group">
-            <button type="button" data-s="students" data-i18n="sample_students"></button>
-            <button type="button" data-s="orders" data-i18n="sample_orders"></button>
+            <button type="button" data-s="students" data-i18n="sample_students">Students + marks</button>
+            <button type="button" data-s="orders" data-i18n="sample_orders">Orders + customers</button>
           </div>
           <button class="btn btn-sm btn-danger" id="reset" type="button" data-i18n="reset"></button>
         </div>
         <div class="cj-files">
           <div class="cj-file fa" id="file-a">
-            <h3 data-i18n="file_a"></h3>
+            <h3 data-i18n="file_a">File A (left)</h3>
             <div class="cj-fname no-i18n"></div>
             <div class="cj-finfo small muted"></div>
             <div class="cj-fcols no-i18n"></div>
-            <div class="row"><button class="btn btn-sm btn-primary cj-open" type="button" data-i18n="open_csv"></button></div>
-            <details><summary data-i18n="paste_data"></summary>
+            <div class="row"><button class="btn btn-sm btn-primary cj-open" type="button" data-i18n="open_csv">Open CSV</button></div>
+            <details><summary data-i18n="paste_data">Paste data</summary>
               <textarea class="no-i18n" data-i18n-placeholder="paste_ph" data-i18n-aria-label="paste_data"></textarea>
-              <button class="btn btn-sm cj-use" type="button" data-i18n="use_paste"></button></details>
+              <button class="btn btn-sm cj-use" type="button" data-i18n="use_paste">Use pasted data</button></details>
           </div>
           <div class="cj-file fb" id="file-b">
-            <h3 data-i18n="file_b"></h3>
+            <h3 data-i18n="file_b">File B (right)</h3>
             <div class="cj-fname no-i18n"></div>
             <div class="cj-finfo small muted"></div>
             <div class="cj-fcols no-i18n"></div>
-            <div class="row"><button class="btn btn-sm btn-primary cj-open" type="button" data-i18n="open_csv"></button></div>
-            <details><summary data-i18n="paste_data"></summary>
+            <div class="row"><button class="btn btn-sm btn-primary cj-open" type="button" data-i18n="open_csv">Open CSV</button></div>
+            <details><summary data-i18n="paste_data">Paste data</summary>
               <textarea class="no-i18n" data-i18n-placeholder="paste_ph" data-i18n-aria-label="paste_data"></textarea>
-              <button class="btn btn-sm cj-use" type="button" data-i18n="use_paste"></button></details>
+              <button class="btn btn-sm cj-use" type="button" data-i18n="use_paste">Use pasted data</button></details>
           </div>
         </div>
-        <p class="small muted" data-i18n="drop_hint"></p>
+        <p class="small muted" data-i18n="drop_hint">You can also drop CSV files here. From Excel: File → Save as → CSV. Your files never leave this device.</p>
       </section>
 
       <section class="card cj-sec" aria-labelledby="h-match">
-        <h2 class="cj-h" id="h-match" data-i18n="h_match"></h2>
+        <h2 class="cj-h" id="h-match" data-i18n="h_match">2. How to match rows</h2>
         <div class="cj-match">
           <div>
             <div class="cj-keys">
-              <label class="field"><span data-i18n="key_a"></span><select id="key-a"></select></label>
-              <label class="field"><span data-i18n="key_b"></span><select id="key-b"></select></label>
+              <label class="field"><span data-i18n="key_a">Key column in A</span><select id="key-a"></select></label>
+              <label class="field"><span data-i18n="key_b">Key column in B</span><select id="key-b"></select></label>
             </div>
             <div class="cj-opts">
-              <label class="check"><input type="checkbox" id="opt-trim"> <span data-i18n="opt_trim"></span></label>
-              <label class="check"><input type="checkbox" id="opt-icase"> <span data-i18n="opt_icase"></span></label>
-              <label class="check"><input type="checkbox" id="opt-num"> <span data-i18n="opt_num"></span></label>
-              <div><button class="btn btn-sm" id="swap" type="button" data-i18n="swap"></button></div>
+              <label class="check"><input type="checkbox" id="opt-trim"> <span data-i18n="opt_trim">Ignore extra spaces</span></label>
+              <label class="check"><input type="checkbox" id="opt-icase"> <span data-i18n="opt_icase">Ignore capital letters</span></label>
+              <label class="check"><input type="checkbox" id="opt-num"> <span data-i18n="opt_num">Treat "007" and "7" as the same</span></label>
+              <div><button class="btn btn-sm" id="swap" type="button" data-i18n="swap">Swap A and B</button></div>
             </div>
           </div>
           <div>
-            <span class="small muted" data-i18n="join_type"></span>
+            <span class="small muted" data-i18n="join_type">Join type</span>
             <div class="seg" id="type-seg" role="group" style="margin-top:5px">
-              <button type="button" data-type="inner" data-i18n="type_inner"></button>
-              <button type="button" data-type="left" data-i18n="type_left"></button>
-              <button type="button" data-type="right" data-i18n="type_right"></button>
-              <button type="button" data-type="full" data-i18n="type_full"></button>
+              <button type="button" data-type="inner" data-i18n="type_inner">Inner</button>
+              <button type="button" data-type="left" data-i18n="type_left">Left</button>
+              <button type="button" data-type="right" data-i18n="type_right">Right</button>
+              <button type="button" data-type="full" data-i18n="type_full">Full outer</button>
             </div>
             <div class="cj-vennbox">
               <svg id="venn" class="cj-venn" viewBox="0 0 200 120" role="img" data-i18n-aria-label="venn_label" aria-label="Venn">
@@ -196,37 +197,37 @@
       </section>
 
       <section class="card cj-sec" aria-labelledby="h-result">
-        <h2 class="cj-h" id="h-result" data-i18n="h_result"></h2>
+        <h2 class="cj-h" id="h-result" data-i18n="h_result">3. Result</h2>
         <div class="cj-stats" aria-live="polite">
-          <div class="cj-stat"><span class="lbl" data-i18n="st_matched"></span><span class="val" id="st-matched"></span></div>
+          <div class="cj-stat"><span class="lbl" data-i18n="st_matched">Rows of A with a match</span><span class="val" id="st-matched"></span></div>
           <div class="cj-stat"><span class="lbl no-i18n" id="lbl-onlya"></span><span class="val" id="st-onlya"></span></div>
           <div class="cj-stat"><span class="lbl no-i18n" id="lbl-onlyb"></span><span class="val" id="st-onlyb"></span></div>
-          <div class="cj-stat main"><span class="lbl" data-i18n="st_rows"></span><span class="val" id="st-rows"></span></div>
+          <div class="cj-stat main"><span class="lbl" data-i18n="st_rows">Rows in result</span><span class="val" id="st-rows"></span></div>
         </div>
         <div id="warnings"></div>
-        <span class="small muted" data-i18n="out_cols"></span>
+        <span class="small muted" data-i18n="out_cols">Columns in the result (tap to hide or show):</span>
         <div class="cj-cols no-i18n" id="out-cols"></div>
         <div class="cj-gridwrap no-i18n"><table class="table cj-grid" id="out-grid"></table></div>
-        <p id="out-empty" class="muted" hidden data-i18n="no_rows"></p>
+        <p id="out-empty" class="muted" hidden data-i18n="no_rows">No rows in the result.</p>
         <div class="cj-pager" id="out-pager"><button class="btn btn-sm pg-prev" type="button" data-i18n="previous"></button><span class="pg-info small"></span><button class="btn btn-sm pg-next" type="button" data-i18n="next"></button></div>
-        <div class="cj-foot"><span class="small muted" data-i18n="legend_nm"></span><button class="btn btn-primary" id="dl-out" type="button" data-i18n="download_csv"></button></div>
+        <div class="cj-foot"><span class="small muted" data-i18n="legend_nm">Striped cells: no matching row in the other file.</span><button class="btn btn-primary" id="dl-out" type="button" data-i18n="download_csv">Download CSV</button></div>
       </section>
 
       <section class="card cj-sec" aria-labelledby="h-um">
-        <h2 class="cj-h" id="h-um" data-i18n="h_unmatched"></h2>
-        <p class="small muted" data-i18n="um_note"></p>
+        <h2 class="cj-h" id="h-um" data-i18n="h_unmatched">4. Rows that did not match</h2>
+        <p class="small muted" data-i18n="um_note">Check these before you trust the result. A spelling mistake or an extra 0 in a key is the most common reason.</p>
         <div class="tabs no-i18n" id="um-tabs" role="tablist">
           <button type="button" role="tab" data-side="a"></button>
           <button type="button" role="tab" data-side="b"></button>
         </div>
         <div class="cj-gridwrap no-i18n"><table class="table cj-grid" id="um-grid"></table></div>
-        <p id="um-empty" class="muted" hidden data-i18n="um_none"></p>
+        <p id="um-empty" class="muted" hidden data-i18n="um_none">Every row found a match.</p>
         <div class="cj-pager" id="um-pager"><button class="btn btn-sm pg-prev" type="button" data-i18n="previous"></button><span class="pg-info small"></span><button class="btn btn-sm pg-next" type="button" data-i18n="next"></button></div>
-        <div class="cj-foot"><span></span><button class="btn" id="dl-um" type="button" data-i18n="download_um"></button></div>
+        <div class="cj-foot"><span></span><button class="btn" id="dl-um" type="button" data-i18n="download_um">Download these rows</button></div>
       </section>
 
       <section class="card cj-sec cj-lookup">
-        <h2 class="cj-h" data-i18n="h_lookup"></h2>
+        <h2 class="cj-h" data-i18n="h_lookup">This is VLOOKUP / XLOOKUP</h2>
         <p data-i18n-html="lookup_1"></p>
         <p data-i18n-html="lookup_2"></p>
       </section>
@@ -235,44 +236,44 @@
     <!-- ============ STACK ============ -->
     <div id="stack-panel" hidden>
       <section class="card" aria-labelledby="h-stack">
-        <h2 class="cj-h" id="h-stack" data-i18n="h_stack"></h2>
-        <p class="small muted" data-i18n="stack_note"></p>
+        <h2 class="cj-h" id="h-stack" data-i18n="h_stack">1. Files to stack (one below the other)</h2>
+        <p class="small muted" data-i18n="stack_note">For files with the same kind of columns, like sales for January, February and March. Columns are matched by name, even if they are in a different order.</p>
         <div id="st-drop">
           <ol id="st-files"></ol>
-          <p id="st-empty" class="muted" hidden data-i18n="st_empty"></p>
+          <p id="st-empty" class="muted" hidden data-i18n="st_empty">No files yet. Add CSV files or load the sample.</p>
           <div class="row">
-            <button class="btn btn-primary" id="st-add" type="button" data-i18n="st_add"></button>
-            <button class="btn" id="st-sample" type="button" data-i18n="st_sample"></button>
-            <button class="btn btn-danger" id="st-clear" type="button" data-i18n="st_clear"></button>
+            <button class="btn btn-primary" id="st-add" type="button" data-i18n="st_add">Add CSV files</button>
+            <button class="btn" id="st-sample" type="button" data-i18n="st_sample">Sample: 3 months of sales</button>
+            <button class="btn btn-danger" id="st-clear" type="button" data-i18n="st_clear">Remove all</button>
           </div>
-          <p class="small muted" style="margin-bottom:0" data-i18n="drop_hint"></p>
+          <p class="small muted" style="margin-bottom:0" data-i18n="drop_hint">You can also drop CSV files here. From Excel: File → Save as → CSV. Your files never leave this device.</p>
         </div>
         <div class="cj-opts">
-          <label class="check"><input type="checkbox" id="st-loose"> <span data-i18n="st_loose"></span></label>
-          <label class="check"><input type="checkbox" id="st-source"> <span data-i18n="st_source"></span></label>
+          <label class="check"><input type="checkbox" id="st-loose"> <span data-i18n="st_loose">Match column names ignoring capitals and extra spaces</span></label>
+          <label class="check"><input type="checkbox" id="st-source"> <span data-i18n="st_source">Add a "Source file" column</span></label>
         </div>
       </section>
       <section class="card cj-sec">
-        <h2 class="cj-h" data-i18n="h_stacked"></h2>
+        <h2 class="cj-h" data-i18n="h_stacked">2. Stacked result</h2>
         <p id="st-total" class="no-i18n" aria-live="polite" style="font-weight:600"></p>
         <div class="cj-gridwrap no-i18n"><table class="table cj-grid" id="st-grid"></table></div>
         <div class="cj-pager" id="st-pager"><button class="btn btn-sm pg-prev" type="button" data-i18n="previous"></button><span class="pg-info small"></span><button class="btn btn-sm pg-next" type="button" data-i18n="next"></button></div>
-        <div class="cj-foot"><span class="small muted" data-i18n="legend_blank"></span><button class="btn btn-primary" id="st-dl" type="button" data-i18n="download_csv"></button></div>
+        <div class="cj-foot"><span class="small muted" data-i18n="legend_blank">Striped cells are empty (often because that file did not have the column).</span><button class="btn btn-primary" id="st-dl" type="button" data-i18n="download_csv">Download CSV</button></div>
       </section>
     </div>
 
     <details class="card cj-sec">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Start with the "Students + marks" sample and switch between Inner, Left, Right and Full outer. Watch the row count and the Venn diagram change.</li>
+        <li data-i18n="tip2">Office: join this month's orders with your customer list to add each customer's city and phone, then download one file for delivery.</li>
+        <li data-i18n="tip3">Class activity: print both sample files. Students join them by hand on paper, then check with the app. Why does the inner join have 9 rows when only 7 students matched?</li>
+        <li data-i18n="tip4">Keys must be written the same way in both files. Clean them first (spaces, capitals, "007" vs "7") with the options here or the Data Cleaning Lab app.</li>
+        <li data-i18n="tip5">Stack mode: put 12 monthly sales files together into one yearly file, with a "Source file" column that shows where each row came from.</li>
       </ul>
     </details>
     <details class="card cj-sec">
-      <summary data-i18n="words_title"></summary>
+      <summary data-i18n="words_title">Words to know: what is happening inside</summary>
       <ul>
         <li data-i18n-html="w_key"></li>
         <li data-i18n-html="w_inner"></li>
@@ -283,6 +284,15 @@
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Join &amp; Merge Files</h2>
+    <p>Join two CSV files on a key column (inner, left, right, full outer), like VLOOKUP, or stack monthly files into one.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Join &amp; Merge Files free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

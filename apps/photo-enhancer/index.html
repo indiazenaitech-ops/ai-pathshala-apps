@@ -111,22 +111,23 @@
 </head>
 <body>
   <main id="app" data-state="empty">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">AI Photo Enhancer</h1>
+    <p class="edu-intro" data-i18n="intro">Make small, blurry or old photos bigger and clearer with AI, right in your browser. Your photo is not uploaded.</p>
 
     <div class="callout success pe-privacy" role="note">
       <span class="pe-ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title"></strong> <span data-i18n="privacy_body"></span></p>
+      <p><strong data-i18n="privacy_title">Your photo stays with you.</strong> <span data-i18n="privacy_body">It never leaves this phone or computer. Only the AI model is downloaded from the internet once; after that it works offline too.</span></p>
     </div>
 
     <section class="card pe-drop" id="drop" tabindex="0" role="button" aria-labelledby="dropTitle">
       <div class="pe-drop-ico" aria-hidden="true">🖼️</div>
       <div class="pe-drop-txt">
-        <strong id="dropTitle" data-i18n="drop_title"></strong>
-        <span class="small muted" data-i18n="drop_hint"></span>
+        <strong id="dropTitle" data-i18n="drop_title">Add a photo</strong>
+        <span class="small muted" data-i18n="drop_hint">Tap to choose a photo, drag it here, or paste it (Ctrl+V). JPG, PNG or WebP.</span>
       </div>
       <div class="pe-drop-btns">
-        <button class="btn btn-primary btn-lg" id="pickBtn" type="button"><span aria-hidden="true">＋</span> <span data-i18n="pick_photo"></span></button>
-        <button class="btn" id="sampleBtn" type="button" data-i18n="try_sample"></button>
+        <button class="btn btn-primary btn-lg" id="pickBtn" type="button"><span aria-hidden="true">＋</span> <span data-i18n="pick_photo">Choose photo</span></button>
+        <button class="btn" id="sampleBtn" type="button" data-i18n="try_sample">Try a sample photo</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" hidden>
     </section>
@@ -137,16 +138,16 @@
       <section class="pe-col" aria-labelledby="hView">
         <div class="card" id="viewer" hidden>
           <div class="pe-vhead">
-            <h2 id="hView" data-i18n="h_view"></h2>
-            <label class="check small"><input type="checkbox" id="zoom1"> <span data-i18n="zoom_100"></span></label>
+            <h2 id="hView" data-i18n="h_view">Before and after</h2>
+            <label class="check small"><input type="checkbox" id="zoom1"> <span data-i18n="zoom_100">Actual size (100%)</span></label>
           </div>
           <div class="pe-cmpbox" id="cmpBox">
             <div class="pe-cmp" id="cmp" dir="ltr">
               <canvas id="cvAfter" width="10" height="10"></canvas>
               <canvas id="cvBefore" width="10" height="10"></canvas>
               <div class="pe-line" id="cmpLine"></div>
-              <span class="pe-tag b" data-i18n="before"></span>
-              <span class="pe-tag a" data-i18n="after"></span>
+              <span class="pe-tag b" data-i18n="before">Before</span>
+              <span class="pe-tag a" data-i18n="after">After</span>
             </div>
           </div>
           <input type="range" id="cmpRange" min="0" max="100" value="50" data-i18n-aria-label="compare_aria" aria-label="compare">
@@ -159,34 +160,34 @@
         </div>
         <div class="card pe-empty" id="empty">
           <div class="pe-big" aria-hidden="true">✨</div>
-          <p class="mb0" data-i18n="empty"></p>
+          <p class="mb0" data-i18n="empty">Add a photo or try the sample to begin.</p>
         </div>
-        <p class="callout warning pe-note mb0" data-i18n="honest"></p>
+        <p class="callout warning pe-note mb0" data-i18n="honest">AI makes a smart guess about the missing details. It cannot bring back faces, numbers or writing exactly as they were, so always check the result.</p>
       </section>
 
       <!-- ============ controls ============ -->
       <section class="card stack" id="controls" aria-label="settings" data-i18n-aria-label="settings">
         <div class="pe-sec">
-          <h2><span class="pe-num" aria-hidden="true">1</span> <span data-i18n="h_ai"></span></h2>
+          <h2><span class="pe-num" aria-hidden="true">1</span> <span data-i18n="h_ai">AI upscale</span></h2>
           <div class="field">
-            <span data-i18n="scale_label"></span>
+            <span data-i18n="scale_label">Make it bigger</span>
             <div class="seg pe-seg no-i18n" role="group" id="scaleSeg" aria-label="scale" data-i18n-aria-label="scale_label">
               <button type="button" id="scale-2" data-scale="2" dir="ltr">2×</button>
               <button type="button" id="scale-4" data-scale="4" dir="ltr">4×</button>
             </div>
           </div>
           <div class="field">
-            <span data-i18n="model_label"></span>
+            <span data-i18n="model_label">AI model</span>
             <div class="seg pe-seg" role="group" id="modelSeg" aria-label="model" data-i18n-aria-label="model_label">
-              <button type="button" id="model-best" data-model="best" data-i18n="m_best"></button>
-              <button type="button" id="model-quick" data-model="quick" data-i18n="m_quick"></button>
+              <button type="button" id="model-best" data-model="best" data-i18n="m_best">Best for photos</button>
+              <button type="button" id="model-quick" data-model="quick" data-i18n="m_quick">Quick</button>
             </div>
             <span class="hint" id="modelHint"></span>
           </div>
           <label class="pe-check small" id="gpuRow" hidden><input type="checkbox" id="gpu"> <span id="gpuLabel"></span></label>
           <p class="callout pe-note mb0" id="aiNote"></p>
           <div class="pe-actions">
-            <button class="btn btn-primary btn-lg" id="enhanceBtn" type="button" disabled><span aria-hidden="true">✨</span> <span data-i18n="enhance_btn"></span></button>
+            <button class="btn btn-primary btn-lg" id="enhanceBtn" type="button" disabled><span aria-hidden="true">✨</span> <span data-i18n="enhance_btn">Enhance with AI</span></button>
           </div>
           <div class="pe-status" id="statusBox" hidden>
             <div class="progress" id="barWrap" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="bar" style="width:0%"></span></div>
@@ -200,35 +201,35 @@
         </div>
 
         <div class="pe-sec">
-          <h2><span class="pe-num" aria-hidden="true">2</span> <span data-i18n="h_fix"></span></h2>
-          <label class="pe-check"><input type="checkbox" id="fixAuto"> <span data-i18n="fix_auto"></span></label>
-          <label class="pe-check"><input type="checkbox" id="fixOld"> <span data-i18n="fix_old"></span></label>
+          <h2><span class="pe-num" aria-hidden="true">2</span> <span data-i18n="h_fix">Quick fixes (no download)</span></h2>
+          <label class="pe-check"><input type="checkbox" id="fixAuto"> <span data-i18n="fix_auto">Auto fix: brightness, colours, noise and sharpness</span></label>
+          <label class="pe-check"><input type="checkbox" id="fixOld"> <span data-i18n="fix_old">Old photo: bring back faded colours and contrast</span></label>
           <div class="field">
-            <span data-i18n="color_label"></span>
+            <span data-i18n="color_label">Colour</span>
             <div class="seg pe-seg" role="group" id="colorSeg" aria-label="colour" data-i18n-aria-label="color_label">
-              <button type="button" id="color-keep" data-color="keep" data-i18n="c_keep"></button>
-              <button type="button" id="color-sepia" data-color="sepia" data-i18n="c_sepia"></button>
-              <button type="button" id="color-bw" data-color="bw" data-i18n="c_bw"></button>
+              <button type="button" id="color-keep" data-color="keep" data-i18n="c_keep">Colour</button>
+              <button type="button" id="color-sepia" data-color="sepia" data-i18n="c_sepia">Sepia</button>
+              <button type="button" id="color-bw" data-color="bw" data-i18n="c_bw">Black &amp; white</button>
             </div>
           </div>
         </div>
 
         <div class="pe-sec">
-          <h2><span class="pe-num" aria-hidden="true">3</span> <span data-i18n="h_save"></span></h2>
+          <h2><span class="pe-num" aria-hidden="true">3</span> <span data-i18n="h_save">Save</span></h2>
           <div class="field">
-            <span data-i18n="save_size_label"></span>
+            <span data-i18n="save_size_label">Size</span>
             <div class="seg pe-seg" role="group" id="sizeSeg" aria-label="size" data-i18n-aria-label="save_size_label">
               <button type="button" id="size-enh" data-size="enh"></button>
               <button type="button" id="size-orig" data-size="orig"></button>
             </div>
           </div>
           <div class="field">
-            <span data-i18n="fmt_label"></span>
+            <span data-i18n="fmt_label">Format</span>
             <div class="seg pe-seg no-i18n" role="group" id="fmtSeg" aria-label="format" data-i18n-aria-label="fmt_label">
               <button type="button" id="fmt-jpg" data-fmt="jpg">JPG</button>
               <button type="button" id="fmt-png" data-fmt="png">PNG</button>
             </div>
-            <span class="hint" data-i18n="fmt_hint"></span>
+            <span class="hint" data-i18n="fmt_hint">JPG = smaller file, good for WhatsApp. PNG = best quality, bigger file.</span>
           </div>
           <div class="pe-actions">
             <button class="btn btn-accent" id="dlBtn" type="button" disabled><span aria-hidden="true">⬇</span> <span data-i18n="download"></span></button>
@@ -236,34 +237,43 @@
         </div>
 
         <div class="pe-sec row spread">
-          <span class="tiny muted" data-i18n="settings_saved"></span>
-          <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_settings"></button>
+          <span class="tiny muted" data-i18n="settings_saved">Settings are saved on this device.</span>
+          <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_settings">Reset settings</button>
         </div>
       </section>
     </div>
 
     <details class="card pe-help no-print" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / ideas</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Add a photo (or try the sample), choose 2× or 4×, and press "Enhance with AI". Drag the line on the photo to compare before and after.</li>
+        <li data-i18n="tip2">Shops and sellers: make a small product photo bigger and cleaner before posting it on WhatsApp Business, Instagram, Meesho or Amazon.</li>
+        <li data-i18n="tip3">Old family photos: take a straight, bright photo of the print, then use "Old photo" and, if you like, Sepia or Black &amp; white.</li>
+        <li data-i18n="tip4">Big photos do not need AI, only "Auto fix". Save at "Original size" to keep the same size but get a cleaner picture.</li>
+        <li data-i18n="tip5">Class activity: compare a normal zoom with the AI result at 100%. Find places where the AI invented details that were not in the photo, and talk about why an AI picture is not proof.</li>
       </ul>
     </details>
     <details class="card pe-help no-print">
-      <summary data-i18n="inside_title"></summary>
+      <summary data-i18n="inside_title">What is happening inside</summary>
       <ul>
-        <li data-i18n="inside1"></li>
-        <li data-i18n="inside2"></li>
-        <li data-i18n="inside3"></li>
+        <li data-i18n="inside1">A photo is a grid of tiny coloured dots called pixels. To make it bigger, new pixels must be made between the old ones. A normal resize just mixes nearby colours, so the photo looks soft.</li>
+        <li data-i18n="inside2">The AI model (Swin2SR) has learned from lakhs of pairs of small and big photos what sharp edges and textures usually look like. It studies small windows of 8 × 8 pixels and draws the most likely details.</li>
+        <li data-i18n="inside3">To use less memory, the photo is cut into small overlapping tiles. Each tile is enlarged, and the overlaps are blended smoothly so you do not see any joins.</li>
         <li id="inside4"></li>
-        <li data-i18n="inside5"></li>
+        <li data-i18n="inside5">Quick fixes use simple maths, not AI: they stretch dark and bright tones, balance the colours, smooth out noise and sharpen edges.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About AI Photo Enhancer</h2>
+    <p>Make small, blurry or old photos 2× or 4× bigger and clearer with AI, plus one-tap auto fix. Your photo is not uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is AI Photo Enhancer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

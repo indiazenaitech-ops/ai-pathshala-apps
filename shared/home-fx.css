@@ -142,7 +142,7 @@ mark.hit { background: color-mix(in srgb, var(--accent) 26%, transparent); color
 
 /* sections lower on the page fade up as they come into view */
 .fx-rise { opacity: 0; transform: translateY(22px); }
-.fx-rise.in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.fx-rise.in { opacity: 1; transform: none; transition: opacity .4s ease-out, transform .5s cubic-bezier(.2, .8, .2, 1); }
 
 /* ---------- back to search ---------- */
 .to-top { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 0;
@@ -152,3 +152,25 @@ mark.hit { background: color-mix(in srgb, var(--accent) 26%, transparent); color
 .to-top:hover { background: var(--primary-hover); }
 @media (max-width: 600px) { .to-top { inset-inline-end: 12px; bottom: 12px; padding: 0 14px; } .to-top .tt-txt { display: none; } }
 @media print { .to-top, .welcome, .hero-fx, .lib-quick, .app-fav { display: none !important; } .app-cell.rv, .fx-rise { opacity: 1 !important; transform: none !important; } }
+
+/* ---------- December 2026: a more finished first screen ----------
+   Bolder heading, a faint dotted grid behind the hero, a gradient ring on the search box, a stronger sign-up bar
+   and a glowing "See all tools" button. Transform/opacity/background only; reduced motion switches the motion off. */
+.lib-hero h1#home-title { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+.hero-fx::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 20%, transparent 75%); opacity: .9; }
+.lib-search { position: relative; border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box,
+  linear-gradient(120deg, color-mix(in srgb, var(--primary) 55%, var(--border)), var(--border) 40%, var(--border) 60%, color-mix(in srgb, var(--accent) 55%, var(--border))) border-box;
+  box-shadow: 0 12px 34px -14px color-mix(in srgb, var(--primary) 35%, transparent); }
+.lib-search:focus-within { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, var(--primary), var(--accent)) border-box; }
+.welcome { position: relative; border: 1px solid transparent !important; background: linear-gradient(color-mix(in srgb, var(--surface) 92%, var(--primary)), color-mix(in srgb, var(--surface) 92%, var(--primary))) padding-box,
+  linear-gradient(100deg, var(--primary), var(--accent)) border-box !important; box-shadow: 0 10px 28px -16px color-mix(in srgb, var(--primary) 45%, transparent); }
+.welcome .btn-primary, .nav-all .btn-primary { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 65%, var(--accent))); border-color: transparent;
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--primary) 70%, transparent); transition: transform .15s, box-shadow .2s; }
+.welcome .btn-primary:hover, .nav-all .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--primary) 80%, transparent); }
+.nav-all .btn-primary { padding: 12px 26px; font-size: 1.02rem; border-radius: 999px; }
+.nav-all .btn-primary .arrow { display: inline-block; transition: transform .2s; }
+.nav-all .btn-primary:hover .arrow { transform: translateX(4px); }
+[dir="rtl"] .nav-all .btn-primary:hover .arrow { transform: translateX(-4px) scaleX(-1); }
+@media (max-width: 600px) { .lib-hero h1#home-title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); } .hero-fx::after { background-size: 18px 18px; } }
+:root[lang="ur"] .lib-hero h1#home-title { letter-spacing: 0; line-height: 1.9; }

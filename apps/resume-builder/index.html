@@ -246,88 +246,89 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success rb-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Resume &amp; CV Builder</h1>
+    <p class="edu-intro" data-i18n="intro">Make a job-ready resume or CV with a live A4 preview and 5 templates (ATS-safe, fresher, modern, Govt/PSU), then save it as a PDF for free.</p>
+    <p class="callout success rb-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your resume never leaves this device. Phone, email, address and date of birth are saved only in this browser. No sign-up, and the PDF is free.</span></p>
 
     <details class="card rb-help no-print" id="help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Tips for a strong resume</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Keep one resume for each kind of job in "My resumes". Everything saves by itself on this device.</li>
+        <li data-i18n="help_2">For job portals and company career sites, use an ATS template: plain text that hiring software can read.</li>
+        <li data-i18n="help_3">Start each point with an action verb and add a number: "Cut report time by 40%" is stronger than "Responsible for reports".</li>
+        <li data-i18n="help_4">Freshers: keep it to one page. Watch the page-fit meter and trim whatever spills over.</li>
+        <li data-i18n="help_5">To get a PDF, press "Save as PDF / Print", choose "Save as PDF", set Margins to Default and turn on Background graphics.</li>
+        <li data-i18n="help_6">At work: HR teams, placement cells and NGOs can share this link so every candidate sends a clean resume in the same format.</li>
       </ul>
     </details>
 
     <section class="card rb-bar no-print" aria-labelledby="resumeSelLbl">
       <label class="field">
-        <span id="resumeSelLbl" data-i18n="my_resumes"></span>
+        <span id="resumeSelLbl" data-i18n="my_resumes">My resumes</span>
         <select id="resumeSel" class="no-i18n"></select>
       </label>
       <div class="row">
-        <button class="btn" id="newResume" type="button"><span aria-hidden="true">＋</span> <span data-i18n="new_resume"></span></button>
-        <button class="btn" id="dupResume" type="button" data-i18n="duplicate"></button>
-        <button class="btn btn-danger" id="delResume" type="button" data-i18n="delete_resume"></button>
+        <button class="btn" id="newResume" type="button"><span aria-hidden="true">＋</span> <span data-i18n="new_resume">New</span></button>
+        <button class="btn" id="dupResume" type="button" data-i18n="duplicate">Duplicate</button>
+        <button class="btn btn-danger" id="delResume" type="button" data-i18n="delete_resume">Delete</button>
       </div>
     </section>
 
     <div class="seg rb-viewseg no-print" role="group" id="viewSeg">
-      <button type="button" id="viewEdit" aria-pressed="true"><span aria-hidden="true">✏️</span> <span data-i18n="view_edit"></span></button>
-      <button type="button" id="viewPreview" aria-pressed="false"><span aria-hidden="true">👁</span> <span data-i18n="view_preview"></span></button>
+      <button type="button" id="viewEdit" aria-pressed="true"><span aria-hidden="true">✏️</span> <span data-i18n="view_edit">Edit</span></button>
+      <button type="button" id="viewPreview" aria-pressed="false"><span aria-hidden="true">👁</span> <span data-i18n="view_preview">Preview</span></button>
     </div>
 
     <div class="rb-layout" id="layout" data-view="edit">
       <div class="rb-form stack no-print" id="formCol">
         <div class="callout accent stack" id="sampleNote" hidden>
-          <p class="mb0" data-i18n="sample_note"></p>
-          <div class="row"><button class="btn btn-sm" id="startBlank" type="button" data-i18n="start_blank"></button></div>
+          <p class="mb0" data-i18n="sample_note">This is an example resume. Change it to your own details, or start with a blank one.</p>
+          <div class="row"><button class="btn btn-sm" id="startBlank" type="button" data-i18n="start_blank">Start blank</button></div>
         </div>
 
         <section class="card stack" id="designCard">
           <label class="field">
-            <span data-i18n="resume_label"></span>
+            <span data-i18n="resume_label">Resume name (only you see this)</span>
             <input type="text" id="resumeName" dir="auto" maxlength="80" autocomplete="off" data-i18n-placeholder="untitled">
           </label>
           <div class="field">
-            <span id="tplLbl" data-i18n="template"></span>
+            <span id="tplLbl" data-i18n="template">Template</span>
             <div class="rb-tpls" id="tplList" role="radiogroup" aria-labelledby="tplLbl"></div>
           </div>
           <label class="field">
-            <span data-i18n="heading_lang"></span>
+            <span data-i18n="heading_lang">Language of headings</span>
             <select id="headLang" class="no-i18n"></select>
-            <span class="hint" data-i18n="heading_lang_hint"></span>
+            <span class="hint" data-i18n="heading_lang_hint">Only the headings change. What you type is never translated.</span>
           </label>
           <fieldset class="rb-opts">
-            <legend data-i18n="extras"></legend>
-            <label class="check"><input type="checkbox" id="optPhoto"> <span data-i18n="opt_photo"></span></label>
-            <label class="check"><input type="checkbox" id="optPersonal"> <span data-i18n="opt_personal"></span></label>
-            <label class="check"><input type="checkbox" id="optJob"> <span data-i18n="opt_job"></span></label>
-            <label class="check"><input type="checkbox" id="optDecl"> <span data-i18n="opt_decl"></span></label>
+            <legend data-i18n="extras">Add to resume</legend>
+            <label class="check"><input type="checkbox" id="optPhoto"> <span data-i18n="opt_photo">Photo</span></label>
+            <label class="check"><input type="checkbox" id="optPersonal"> <span data-i18n="opt_personal">Personal details</span></label>
+            <label class="check"><input type="checkbox" id="optJob"> <span data-i18n="opt_job">Notice period &amp; CTC</span></label>
+            <label class="check"><input type="checkbox" id="optDecl"> <span data-i18n="opt_decl">Declaration</span></label>
           </fieldset>
-          <p class="small muted mb0" id="atsPhotoNote" data-i18n="ats_photo_note" hidden></p>
+          <p class="small muted mb0" id="atsPhotoNote" data-i18n="ats_photo_note" hidden>ATS templates leave out the photo, because many job portals cannot read it.</p>
         </section>
 
-        <p class="small muted mb0" data-i18n="order_hint"></p>
+        <p class="small muted mb0" data-i18n="order_hint">Use the arrows, or drag ⠿, to change the order of sections on the resume.</p>
         <div id="sections" class="stack"></div>
 
         <details class="card" id="verbsCard">
-          <summary class="rb-help"><b data-i18n="verbs_title"></b></summary>
-          <p class="small muted" style="margin:8px 0 0" data-i18n="verbs_hint"></p>
+          <summary class="rb-help"><b data-i18n="verbs_title">Action verbs</b></summary>
+          <p class="small muted" style="margin:8px 0 0" data-i18n="verbs_hint">Tap a verb to add it to the last box you typed in.</p>
           <div class="rb-verbs no-i18n" id="verbList"></div>
         </details>
 
         <section class="card stack" id="filesCard">
-          <h2 class="mb0" data-i18n="files_title"></h2>
-          <p class="small muted mb0" data-i18n="files_hint"></p>
+          <h2 class="mb0" data-i18n="files_title">Backup &amp; move</h2>
+          <p class="small muted mb0" data-i18n="files_hint">Export a JSON file to keep a backup or to continue on another device. Import adds it as a new resume.</p>
           <div class="row">
-            <button class="btn" id="exportJson" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="export_json"></span></button>
-            <button class="btn" id="importJson" type="button"><span aria-hidden="true">📂</span> <span data-i18n="import_json"></span></button>
-            <button class="btn" id="loadExample" type="button" data-i18n="load_example"></button>
+            <button class="btn" id="exportJson" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="export_json">Export JSON</span></button>
+            <button class="btn" id="importJson" type="button"><span aria-hidden="true">📂</span> <span data-i18n="import_json">Import JSON</span></button>
+            <button class="btn" id="loadExample" type="button" data-i18n="load_example">Load example</button>
           </div>
           <div class="row">
-            <button class="btn btn-danger" id="clearPersonal" type="button"><span aria-hidden="true">🧹</span> <span data-i18n="clear_personal"></span></button>
+            <button class="btn btn-danger" id="clearPersonal" type="button"><span aria-hidden="true">🧹</span> <span data-i18n="clear_personal">Clear personal details</span></button>
             <button class="btn btn-ghost" id="resetAll" type="button" data-i18n="reset"></button>
           </div>
           <p class="tiny muted mb0" data-i18n="saved_local"></p>
@@ -338,13 +339,13 @@
         <section class="card rb-fit no-print" aria-live="polite">
           <div class="row spread">
             <span id="fitText" class="small"></span>
-            <button class="btn btn-primary" id="printBtn" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="pdf_btn"></span></button>
+            <button class="btn btn-primary" id="printBtn" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="pdf_btn">Save as PDF / Print</span></button>
           </div>
           <div class="progress" aria-hidden="true"><span id="fitBar"></span></div>
-          <p class="tiny muted mb0" data-i18n="print_tip"></p>
+          <p class="tiny muted mb0" data-i18n="print_tip">In the print window choose "Save as PDF". Set Margins to Default and turn on "Background graphics".</p>
         </section>
         <div class="rb-stage" id="stage" role="region" data-i18n-aria-label="preview_aria">
-          <p class="muted" id="emptyMsg" data-i18n="empty_preview" hidden></p>
+          <p class="muted" id="emptyMsg" data-i18n="empty_preview" hidden>Fill in the form to see your resume here.</p>
           <div class="rb-scalewrap" id="scaleWrap" dir="ltr">
             <div class="rb-scale" id="scaleBox">
               <article class="rb-page no-i18n" id="page"></article>
@@ -355,6 +356,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Resume &amp; CV Builder</h2>
+    <p>Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Resume &amp; CV Builder free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

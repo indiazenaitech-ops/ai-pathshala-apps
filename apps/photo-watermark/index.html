@@ -95,47 +95,48 @@
 </head>
 <body>
   <main id="app" data-busy="1" data-count="0" data-sample="1" data-done="0">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Photo Watermark</h1>
+    <p class="edu-intro" data-i18n="intro">Put your name or logo on one photo or many photos at once, so that others cannot pass them off as their own.</p>
     <div class="callout success pw-priv">
-      <strong data-i18n="priv_title"></strong>
-      <p data-i18n="priv_text"></p>
+      <strong data-i18n="priv_title">Your photos stay on this device</strong>
+      <p data-i18n="priv_text">Nothing is uploaded. The work happens inside your browser, even without internet.</p>
     </div>
 
     <div class="pw-layout">
       <div class="pw-col">
         <section class="card stack" id="photosCard" aria-labelledby="hPhotos">
-          <h2 class="pw-h"><span class="num" aria-hidden="true">1</span> <span id="hPhotos" data-i18n="h_photos"></span></h2>
+          <h2 class="pw-h"><span class="num" aria-hidden="true">1</span> <span id="hPhotos" data-i18n="h_photos">Photos</span></h2>
           <div class="row">
-            <button type="button" class="btn btn-primary" id="pick"><span aria-hidden="true">🖼️</span> <span data-i18n="pick_photos"></span></button>
-            <button type="button" class="btn" id="clearPhotos" data-i18n="clear_photos" hidden></button>
+            <button type="button" class="btn btn-primary" id="pick"><span aria-hidden="true">🖼️</span> <span data-i18n="pick_photos">Choose photos</span></button>
+            <button type="button" class="btn" id="clearPhotos" data-i18n="clear_photos" hidden>Remove all photos</button>
             <input type="file" id="fileIn" class="pw-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
           </div>
           <p class="small mb0" id="countLine" aria-live="polite"></p>
           <p class="small mb0" id="pickMsg" aria-live="polite" style="color:var(--danger)" hidden></p>
-          <p class="tiny muted mb0" data-i18n="drop_hint"></p>
+          <p class="tiny muted mb0" data-i18n="drop_hint">You can choose many photos together, up to 100 at a time.</p>
         </section>
 
         <section class="card stack" id="markCard" aria-labelledby="hMark">
-          <h2 class="pw-h"><span class="num" aria-hidden="true">2</span> <span id="hMark" data-i18n="h_mark"></span></h2>
+          <h2 class="pw-h"><span class="num" aria-hidden="true">2</span> <span id="hMark" data-i18n="h_mark">Watermark</span></h2>
           <div class="seg pw-seg" id="typeSeg" role="group" aria-labelledby="hMark">
-            <button type="button" id="type-text" data-type="text" data-i18n="type_text"></button>
-            <button type="button" id="type-logo" data-type="logo" data-i18n="type_logo"></button>
+            <button type="button" id="type-text" data-type="text" data-i18n="type_text">Text</button>
+            <button type="button" id="type-logo" data-type="logo" data-i18n="type_logo">Logo</button>
           </div>
-          <label class="field" for="wmText" id="textField"><span data-i18n="text_label"></span>
+          <label class="field" for="wmText" id="textField"><span data-i18n="text_label">Watermark text (any language)</span>
             <input type="text" id="wmText" class="no-i18n" maxlength="80" autocomplete="off" dir="auto">
           </label>
           <div id="logoField" class="stack" hidden>
             <div class="pw-logorow">
               <canvas id="logoPrev" width="56" height="56" aria-hidden="true"></canvas>
-              <button type="button" class="btn" id="pickLogo" data-i18n="logo_pick"></button>
+              <button type="button" class="btn" id="pickLogo" data-i18n="logo_pick">Choose logo</button>
               <input type="file" id="logoIn" class="pw-file" accept="image/*" tabindex="-1" aria-hidden="true">
             </div>
             <p class="small mb0" id="logoMsg" aria-live="polite"></p>
-            <p class="tiny muted mb0" data-i18n="logo_hint"></p>
+            <p class="tiny muted mb0" data-i18n="logo_hint">A PNG logo with a transparent background looks best.</p>
           </div>
 
           <div class="field">
-            <span data-i18n="pos_label"></span>
+            <span data-i18n="pos_label">Position</span>
             <div class="pw-posrow">
               <div class="pw-pos" id="posGrid" role="group" data-i18n-aria-label="pos_label" aria-label="Position">
                 <button type="button" data-pos="tl" data-i18n-aria-label="pos_tl" aria-label="tl"></button>
@@ -148,27 +149,27 @@
                 <button type="button" data-pos="bc" data-i18n-aria-label="pos_bc" aria-label="bc"></button>
                 <button type="button" data-pos="br" data-i18n-aria-label="pos_br" aria-label="br"></button>
               </div>
-              <button type="button" class="btn" id="posTile" data-pos="tile"><span aria-hidden="true">▦</span> <span data-i18n="pos_tile"></span></button>
+              <button type="button" class="btn" id="posTile" data-pos="tile"><span aria-hidden="true">▦</span> <span data-i18n="pos_tile">Repeat across the photo</span></button>
             </div>
           </div>
 
-          <label class="field" for="size"><span data-i18n="size_label"></span>
+          <label class="field" for="size"><span data-i18n="size_label">Size</span>
             <span class="pw-rangerow"><input type="range" id="size" min="5" max="90" step="1" value="30"><output id="sizeOut" for="size" class="no-i18n"></output></span>
           </label>
-          <label class="field" for="opacity"><span data-i18n="op_label"></span>
+          <label class="field" for="opacity"><span data-i18n="op_label">How clearly it shows</span>
             <span class="pw-rangerow"><input type="range" id="opacity" min="5" max="100" step="1" value="60"><output id="opacityOut" for="opacity" class="no-i18n"></output></span>
           </label>
           <div class="field" id="colorField">
-            <span data-i18n="color_label"></span>
+            <span data-i18n="color_label">Text colour</span>
             <div class="pw-chips" id="colorChips" role="group" data-i18n-aria-label="color_label" aria-label="Colour">
-              <button type="button" class="chip" data-color="#ffffff"><i style="background:#ffffff"></i><span data-i18n="col_white"></span></button>
-              <button type="button" class="chip" data-color="#000000"><i style="background:#000000"></i><span data-i18n="col_black"></span></button>
-              <button type="button" class="chip" data-color="#ffd400"><i style="background:#ffd400"></i><span data-i18n="col_yellow"></span></button>
-              <button type="button" class="chip" data-color="#e11d2e"><i style="background:#e11d2e"></i><span data-i18n="col_red"></span></button>
-              <label class="chip" for="colorPick" id="colorOther"><input type="color" id="colorPick" value="#1d4ed8"><span data-i18n="col_other"></span></label>
+              <button type="button" class="chip" data-color="#ffffff"><i style="background:#ffffff"></i><span data-i18n="col_white">White</span></button>
+              <button type="button" class="chip" data-color="#000000"><i style="background:#000000"></i><span data-i18n="col_black">Black</span></button>
+              <button type="button" class="chip" data-color="#ffd400"><i style="background:#ffd400"></i><span data-i18n="col_yellow">Yellow</span></button>
+              <button type="button" class="chip" data-color="#e11d2e"><i style="background:#e11d2e"></i><span data-i18n="col_red">Red</span></button>
+              <label class="chip" for="colorPick" id="colorOther"><input type="color" id="colorPick" value="#1d4ed8"><span data-i18n="col_other">Other</span></label>
             </div>
           </div>
-          <label class="field" for="margin"><span data-i18n="margin_label"></span>
+          <label class="field" for="margin"><span data-i18n="margin_label">Gap from the edge</span>
             <span class="pw-rangerow"><input type="range" id="margin" min="0" max="15" step="1" value="3"><output id="marginOut" for="margin" class="no-i18n"></output></span>
           </label>
         </section>
@@ -176,7 +177,7 @@
 
       <div class="pw-col">
         <section class="card stack" id="prevCard" aria-labelledby="hPrev">
-          <h2 class="pw-h"><span class="num" aria-hidden="true">3</span> <span id="hPrev" data-i18n="h_preview"></span></h2>
+          <h2 class="pw-h"><span class="num" aria-hidden="true">3</span> <span id="hPrev" data-i18n="h_preview">Preview</span></h2>
           <div class="pw-stage"><canvas id="prev" width="16" height="10" role="img" data-i18n-aria-label="h_preview" aria-label="Preview"></canvas></div>
           <p class="small mb0" id="prevMsg" aria-live="polite" style="color:var(--danger)" hidden></p>
           <div class="pw-nav">
@@ -187,7 +188,7 @@
         </section>
 
         <section class="card stack" id="saveCard" aria-labelledby="hSave">
-          <h2 class="pw-h"><span class="num" aria-hidden="true">4</span> <span id="hSave" data-i18n="h_save"></span></h2>
+          <h2 class="pw-h"><span class="num" aria-hidden="true">4</span> <span id="hSave" data-i18n="h_save">Save photos</span></h2>
           <button type="button" class="btn btn-primary btn-lg pw-big" id="process"></button>
           <div id="progBox" hidden>
             <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar"><span id="progFill" style="width:0%"></span></div>
@@ -197,12 +198,12 @@
             </div>
           </div>
           <p class="small mb0" id="doneLine" aria-live="polite"></p>
-          <button type="button" class="btn pw-big" id="dlAll" hidden><span aria-hidden="true">⬇</span> <span data-i18n="dl_all"></span></button>
-          <p class="tiny muted mb0" id="dlAllHint" data-i18n="dl_all_hint" hidden></p>
+          <button type="button" class="btn pw-big" id="dlAll" hidden><span aria-hidden="true">⬇</span> <span data-i18n="dl_all">Download all</span></button>
+          <p class="tiny muted mb0" id="dlAllHint" data-i18n="dl_all_hint" hidden>The photos download one after another. If the browser asks, allow it to download many files.</p>
           <ul class="pw-results" id="results"></ul>
-          <p class="tiny muted mb0" data-i18n="exif_note"></p>
+          <p class="tiny muted mb0" data-i18n="exif_note">Photos are saved as new JPG files at their original size. Your original photos are not changed. Location (GPS) and camera details are removed from the saved copies.</p>
           <div class="row spread">
-            <span class="tiny muted" data-i18n="settings_saved"></span>
+            <span class="tiny muted" data-i18n="settings_saved">Only your watermark settings are saved on this device, never the photos.</span>
             <button type="button" class="btn btn-sm btn-danger" id="resetAll" data-i18n="reset"></button>
           </div>
         </section>
@@ -212,15 +213,24 @@
     <details class="card pw-help" style="margin-top:16px">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Shops and creators: put your shop name or phone number in a corner before posting product photos on WhatsApp or Instagram.</li>
+        <li data-i18n="tip2">Photographers: use "Repeat across the photo" with a light setting on sample photos sent to customers.</li>
+        <li data-i18n="tip3">Choose white text for dark photos and black text for bright photos. Look at a few photos with the arrow buttons before saving.</li>
+        <li data-i18n="tip4">For a copy of an ID or marksheet, repeat a line such as "Only for bank KYC" across the page so that the copy cannot be used elsewhere.</li>
+        <li data-i18n="tip5">A watermark in a corner can be cut off. For important photos, keep it nearer the centre or repeat it across the photo.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Photo Watermark</h2>
+    <p>Add your name or logo to one or many photos at once: corner, centre or repeated. Saves JPGs at original size and removes GPS details.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Photo Watermark free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

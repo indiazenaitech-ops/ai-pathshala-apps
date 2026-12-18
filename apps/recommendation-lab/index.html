@@ -135,28 +135,29 @@
 </head>
 <body>
   <main id="app" class="rl">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout small"><span data-i18n="fiction_note"></span> 🔒 <span data-i18n="privacy_line"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Recommendation Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Why does a video app recommend what it recommends? Rate a few videos, compare three recommender systems side by side with the maths shown, and watch a filter bubble form.</p>
+    <p class="callout small"><span data-i18n="fiction_note">The 30 videos and 40 users are made up for this lab. Only the maths is real.</span> 🔒 <span data-i18n="privacy_line">Everything runs on this device. Your stars are saved only in this browser and never sent anywhere.</span></p>
 
     <!-- 1. rate -->
     <section class="card" id="rateCard">
-      <h2 data-i18n="step1"></h2>
-      <p class="hint" data-i18n="step1_hint"></p>
+      <h2 data-i18n="step1">1. Rate some videos</h2>
+      <p class="hint" data-i18n="step1_hint">Tap the stars: 1 = boring, 5 = loved it. Tap the same star again to remove a rating. Rate at least 3 videos; 10 or more gives better results.</p>
       <div class="bar">
-        <div class="field"><span data-i18n="rater_label"></span>
+        <div class="field"><span data-i18n="rater_label">Who is rating?</span>
           <div class="seg" id="raterSeg">
-            <button type="button" data-rater="you" data-i18n="rater_you"></button>
-            <button type="button" data-rater="friend" data-i18n="rater_friend"></button>
+            <button type="button" data-rater="you" data-i18n="rater_you">You</button>
+            <button type="button" data-rater="friend" data-i18n="rater_friend">A friend</button>
           </div>
         </div>
-        <label class="field"><span data-i18n="filter_label"></span><select id="filterSel"></select></label>
-        <label class="check"><input type="checkbox" id="onlyRated"> <span data-i18n="only_rated"></span></label>
+        <label class="field"><span data-i18n="filter_label">Show</span><select id="filterSel"></select></label>
+        <label class="check"><input type="checkbox" id="onlyRated"> <span data-i18n="only_rated">Rated only</span></label>
         <div class="push">
-          <button class="btn btn-sm" id="exampleBtn" type="button" data-i18n="example_btn"></button>
-          <button class="btn btn-sm" id="clearBtn" type="button" data-i18n="clear_btn"></button>
+          <button class="btn btn-sm" id="exampleBtn" type="button" data-i18n="example_btn">Example ratings</button>
+          <button class="btn btn-sm" id="clearBtn" type="button" data-i18n="clear_btn">Clear these ratings</button>
         </div>
       </div>
-      <p class="small muted" id="friendHint" data-i18n="friend_hint"></p>
+      <p class="small muted" id="friendHint" data-i18n="friend_hint">Switch to “A friend” and tap stars for them. The friend joins the 40 users, so they can appear in “People like you”.</p>
       <p class="rated-line" id="ratedLine" aria-live="polite"></p>
       <ul class="vlist" id="vlist"></ul>
     </section>
@@ -164,96 +165,105 @@
     <!-- 2. compare -->
     <section class="card" id="cmpCard">
       <div class="row spread">
-        <h2 data-i18n="step2"></h2>
+        <h2 data-i18n="step2">2. Compare three recommenders</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
       </div>
-      <p class="hint" data-i18n="step2_hint"></p>
+      <p class="hint" data-i18n="step2_hint">Each list shows the 5 best videos the rater has not rated yet. Tap “Why?” to see the calculation behind a suggestion.</p>
       <h3 id="forWho" style="margin-bottom:10px"></h3>
       <div class="cmp" aria-live="polite">
         <div class="col pop" id="colPop">
-          <h3>📈 <span data-i18n="rec_pop"></span></h3><p class="sub" data-i18n="rec_pop_sub"></p>
+          <h3>📈 <span data-i18n="rec_pop">Popular</span></h3><p class="sub" data-i18n="rec_pop_sub">What most of the 40 users liked</p>
           <ol class="recs" id="recPop"></ol>
         </div>
         <div class="col cb" id="colCb">
-          <h3>🏷️ <span data-i18n="rec_content"></span></h3><p class="sub" data-i18n="rec_content_sub"></p>
+          <h3>🏷️ <span data-i18n="rec_content">Similar videos</span></h3><p class="sub" data-i18n="rec_content_sub">Tags like the videos you liked (content-based)</p>
           <div id="cbNeed" class="callout warning need" hidden></div>
           <ol class="recs" id="recCb"></ol>
           <div class="extra">
-            <h4 data-i18n="profile_title"></h4>
+            <h4 data-i18n="profile_title">Taste profile</h4>
             <div class="profile" id="profile"></div>
-            <p class="small muted" data-i18n="profile_hint"></p>
+            <p class="small muted" data-i18n="profile_hint">For every rated video, each of its tags gets (stars − 3): 5★ adds +2, 4★ adds +1, 3★ adds nothing, 1★ subtracts 2. Length = square root of the sum of squares.</p>
           </div>
         </div>
         <div class="col cf" id="colCf">
-          <h3>👥 <span data-i18n="rec_cf"></span></h3><p class="sub" data-i18n="rec_cf_sub"></p>
+          <h3>👥 <span data-i18n="rec_cf">People like you</span></h3><p class="sub" data-i18n="rec_cf_sub">What users with similar ratings liked (collaborative filtering)</p>
           <div id="cfNeed" class="callout warning need" hidden></div>
           <ol class="recs" id="recCf"></ol>
           <div class="extra">
-            <h4 data-i18n="neighbours_title"></h4>
-            <p class="small muted" data-i18n="neighbours_hint"></p>
+            <h4 data-i18n="neighbours_title">Users most like you</h4>
+            <p class="small muted" data-i18n="neighbours_hint">Similarity compares the videos you both rated (at least 2): agreeing on likes and dislikes raises it; 1.00 = perfect agreement.</p>
             <ul class="nlist" id="neighbours"></ul>
           </div>
         </div>
       </div>
-      <p class="tie-hint" id="tieHint" data-i18n="tie_hint" hidden></p>
+      <p class="tie-hint" id="tieHint" data-i18n="tie_hint" hidden>“=” marks a tie: the same score as the video above, shown in catalogue order.</p>
     </section>
 
     <!-- 3. filter bubble -->
     <section class="card" id="bubCard">
-      <h2 data-i18n="step3"></h2>
-      <p class="hint" data-i18n="step3_hint"></p>
+      <h2 data-i18n="step3">3. The filter bubble: autoplay simulator</h2>
+      <p class="hint" data-i18n="step3_hint">Pretend you are a brand-new user. This feed knows only what you watch here. Keep tapping one topic and watch the variety meter fall.</p>
       <div class="bub">
         <div>
           <div class="now" id="now"></div>
-          <h3 style="margin-top:12px" data-i18n="up_next"></h3>
+          <h3 style="margin-top:12px" data-i18n="up_next">Up next</h3>
           <ul class="next" id="next"></ul>
-          <label class="check" style="margin-top:10px"><input type="checkbox" id="exploreChk"> <span data-i18n="explore"></span></label>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="exploreChk"> <span data-i18n="explore">Explore mode: mix in two other topics</span></label>
         </div>
         <div>
-          <h3 data-i18n="variety"></h3>
+          <h3 data-i18n="variety">Variety in “Up next”</h3>
           <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="5" id="meter"><span id="meterFill"></span></div>
           <div><span class="meter-num" id="varietyNum"></span> <span id="varietyTxt"></span></div>
           <p class="feed-msg callout" id="feedMsg" aria-live="polite"></p>
-          <h3 data-i18n="history"></h3>
+          <h3 data-i18n="history">Watch history</h3>
           <p class="small muted" id="histCount"></p>
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
-          <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history"></button></p>
-          <p class="small muted" data-i18n="feed_how"></p>
+          <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">Start again as a new user</button></p>
+          <p class="small muted" data-i18n="feed_how">How this feed works: every video you watch adds +3 to each of its tags in a watch profile. “Up next” = the 5 videos with the highest cosine similarity to that profile (popularity breaks ties). Videos you already watched can come back, just like on a real app.</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
     <section class="card">
-      <h2 data-i18n="learn_title"></h2>
+      <h2 data-i18n="learn_title">What is happening inside?</h2>
       <div class="learn">
-        <div><h3 data-i18n="l1_t"></h3><p data-i18n="l1"></p></div>
-        <div><h3 data-i18n="l2_t"></h3><p data-i18n="l2"></p></div>
-        <div><h3 data-i18n="l3_t"></h3><p data-i18n="l3"></p></div>
-        <div><h3 data-i18n="l4_t"></h3><p data-i18n="l4"></p></div>
-        <div><h3 data-i18n="l5_t"></h3><p data-i18n="l5"></p></div>
-        <div><h3 data-i18n="l6_t"></h3><p data-i18n="l6"></p></div>
+        <div><h3 data-i18n="l1_t">Popular</h3><p data-i18n="l1">The simplest recommender: count how many people liked each video and show the top ones. Everyone gets the same list. Good for brand-new users, useless for your special interests.</p></div>
+        <div><h3 data-i18n="l2_t">Content-based (Similar videos)</h3><p data-i18n="l2">Every video is a list of tags. Your taste profile adds up the tags of videos you liked and subtracts the ones you disliked. Cosine similarity measures the angle between your profile and a video: 100% = same direction, 0% = nothing in common.</p></div>
+        <div><h3 data-i18n="l3_t">Collaborative filtering (People like you)</h3><p data-i18n="l3">“People who rated like you also liked…”. The app finds users whose ratings agree with yours and predicts your stars from theirs. It needs no tags at all, only lots of ratings, which is one reason real platforms collect so much of your behaviour.</p></div>
+        <div><h3 data-i18n="l4_t">The filter bubble</h3><p data-i18n="l4">Every click teaches the system, and the system shows you more of the same. Soon you see one topic only. Platforms add “explore” items to break the loop, but they also optimise for watch time, which keeps you inside.</p></div>
+        <div><h3 data-i18n="l5_t">Bias</h3><p data-i18n="l5">Popular lists favour what is already popular. Collaborative filtering favours the majority taste and can hide videos from smaller languages or regions. The data a system learns from decides whom it serves well.</p></div>
+        <div><h3 data-i18n="l6_t">Privacy</h3><p data-i18n="l6">To recommend, a platform stores what you watch, for how long, what you skip, when and where. This lab stores your stars only in this browser. Ask: who else can see your real watch history?</p></div>
       </div>
     </section>
 
     <section class="card disc">
-      <h2 data-i18n="disc_title"></h2>
+      <h2 data-i18n="disc_title">Discussion questions: bias and privacy</h2>
       <ol>
-        <li data-i18n="q1"></li><li data-i18n="q2"></li><li data-i18n="q3"></li><li data-i18n="q4"></li><li data-i18n="q5"></li>
+        <li data-i18n="q1">The Popular list shows the same videos to everyone. Who never gets seen? What happens to a new creator or to a small language?</li><li data-i18n="q2">“People like you” learned from 40 users. If 30 of them love cricket, what does a music lover see? How is that a bias?</li><li data-i18n="q3">A real platform also stores how long you watched, what you skipped, your location and the time of day. Which of these would you share, and with whom?</li><li data-i18n="q4">Who decides what “good” means for a recommender: happier users, or more hours watched? How would the two feeds differ?</li><li data-i18n="q5">After the filter bubble demo: how could a platform help you discover new things? Should the law require it to?</li>
       </ol>
     </section>
 
     <details class="card">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Start with the example ratings, then change a few stars and watch all three lists move.</li><li data-i18n="tip2">Give 5 stars to 3 videos of one topic: “Similar videos” follows the tags, “People like you” follows other users, and “Popular” does not care about you at all.</li><li data-i18n="tip3">Tap “Why?” on any suggestion and read the calculation aloud. Students can check the cosine on paper.</li>
+        <li data-i18n="tip4">Add a friend’s ratings and compare: with the same 3 favourites, do both of you get the same list? Where do they differ, and why?</li><li data-i18n="tip5">Classroom activity: split the class into a “Popular”, a “Similar videos” and a “People like you” team. Each team predicts the top video for a volunteer’s ratings before the app shows it, then explains who gets served well and who gets left out by their method.</li><li data-i18n="tip6">Projector: use Full screen on the comparison and let students call out their star ratings.</li>
       </ul>
     </details>
-    <p class="no-print" style="margin-top:16px"><button class="btn btn-danger" id="resetAll" type="button" data-i18n="reset_all"></button></p>
+    <p class="no-print" style="margin-top:16px"><button class="btn btn-danger" id="resetAll" type="button" data-i18n="reset_all">Reset everything</button></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Recommendation Lab</h2>
+    <p>Why does YouTube recommend this? Rate videos, compare 3 recommenders with the maths shown, and watch a filter bubble form.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Recommendation Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

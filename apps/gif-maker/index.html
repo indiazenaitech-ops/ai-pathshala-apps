@@ -97,48 +97,49 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="gm-privacy"><span class="badge success" style="white-space:normal" data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">GIF Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a moving GIF from 2 to 50 photos or from a short video clip. Set the order and speed, add a caption, and download it. Everything happens on your device.</p>
+    <p class="gm-privacy"><span class="badge success" style="white-space:normal" data-i18n="privacy">Your photos and videos are never uploaded. They stay on this device.</span></p>
 
     <div class="gm-split">
       <section class="card stack" id="srcCard">
         <div class="seg full" id="modeSeg" role="group" data-i18n-aria-label="mode_label">
-          <button type="button" data-mode="photos"><span aria-hidden="true">🖼️</span> <span data-i18n="tab_photos"></span></button>
-          <button type="button" data-mode="video"><span aria-hidden="true">🎬</span> <span data-i18n="tab_video"></span></button>
+          <button type="button" data-mode="photos"><span aria-hidden="true">🖼️</span> <span data-i18n="tab_photos">From photos</span></button>
+          <button type="button" data-mode="video"><span aria-hidden="true">🎬</span> <span data-i18n="tab_video">From a video</span></button>
         </div>
 
         <div id="photosPane" class="stack">
           <div class="row">
-            <label class="btn btn-primary" for="photoFile"><span aria-hidden="true">📷</span> <span data-i18n="btn_add_photos"></span></label>
+            <label class="btn btn-primary" for="photoFile"><span aria-hidden="true">📷</span> <span data-i18n="btn_add_photos">Add photos</span></label>
             <input type="file" id="photoFile" class="file-hide" accept="image/*" multiple>
-            <button type="button" class="btn btn-ghost" id="clearPhotos" data-i18n="btn_clear_photos"></button>
+            <button type="button" class="btn btn-ghost" id="clearPhotos" data-i18n="btn_clear_photos">Remove all photos</button>
             <span class="muted small" id="photoCount" aria-live="polite"></span>
           </div>
-          <div class="callout accent small" id="sampleNote" data-i18n="sample_note"></div>
+          <div class="callout accent small" id="sampleNote" data-i18n="sample_note">These are sample pictures, so you can try it right away. Add your own photos to replace them.</div>
           <p class="muted small" id="loadMsg" aria-live="polite" hidden></p>
           <ol class="ph-list" id="phList"></ol>
           <div class="grp">
             <div class="row" style="align-items:flex-end">
-              <label class="field" style="flex:1 1 180px"><span data-i18n="f_all_time"></span><input type="number" id="allTime" min="0.1" max="10" step="0.1" inputmode="decimal"></label>
-              <button type="button" class="btn" id="applyAll" data-i18n="btn_apply_all"></button>
+              <label class="field" style="flex:1 1 180px"><span data-i18n="f_all_time">Seconds for each photo</span><input type="number" id="allTime" min="0.1" max="10" step="0.1" inputmode="decimal"></label>
+              <button type="button" class="btn" id="applyAll" data-i18n="btn_apply_all">Use for all photos</button>
             </div>
           </div>
           <div class="grp">
-            <div class="lbl" id="shapeLbl" data-i18n="f_shape"></div>
+            <div class="lbl" id="shapeLbl" data-i18n="f_shape">Shape</div>
             <div class="seg wrap" id="shapeSeg" role="group" aria-labelledby="shapeLbl">
-              <button type="button" data-shape="first" data-i18n="shape_first"></button>
-              <button type="button" data-shape="square" data-i18n="shape_square"></button>
-              <button type="button" data-shape="portrait" data-i18n="shape_portrait"></button>
-              <button type="button" data-shape="story" data-i18n="shape_story"></button>
-              <button type="button" data-shape="wide" data-i18n="shape_wide"></button>
+              <button type="button" data-shape="first" data-i18n="shape_first">Like first photo</button>
+              <button type="button" data-shape="square" data-i18n="shape_square">Square</button>
+              <button type="button" data-shape="portrait" data-i18n="shape_portrait">Tall 4:5</button>
+              <button type="button" data-shape="story" data-i18n="shape_story">Story 9:16</button>
+              <button type="button" data-shape="wide" data-i18n="shape_wide">Wide 16:9</button>
             </div>
-            <div class="lbl" id="fitLbl" data-i18n="f_fit"></div>
+            <div class="lbl" id="fitLbl" data-i18n="f_fit">Fit the photo</div>
             <div class="seg full" id="fitSeg" role="group" aria-labelledby="fitLbl">
-              <button type="button" data-fit="contain" data-i18n="fit_contain"></button>
-              <button type="button" data-fit="cover" data-i18n="fit_cover"></button>
+              <button type="button" data-fit="contain" data-i18n="fit_contain">Show whole photo</button>
+              <button type="button" data-fit="cover" data-i18n="fit_cover">Fill the frame</button>
             </div>
             <div id="bgWrap">
-              <div class="lbl" data-i18n="f_bg"></div>
+              <div class="lbl" data-i18n="f_bg">Colour around the photo</div>
               <div class="sw-row" id="swatches" style="margin-top:6px"></div>
             </div>
           </div>
@@ -146,29 +147,29 @@
 
         <div id="videoPane" class="stack" hidden>
           <div class="row">
-            <label class="btn btn-primary" for="videoFile"><span aria-hidden="true">🎬</span> <span data-i18n="btn_pick_video"></span></label>
+            <label class="btn btn-primary" for="videoFile"><span aria-hidden="true">🎬</span> <span data-i18n="btn_pick_video">Choose a video</span></label>
             <input type="file" id="videoFile" class="file-hide" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv,.3gp">
           </div>
           <p class="small" id="videoMsg" aria-live="polite"></p>
           <video id="vid" controls muted playsinline preload="auto" hidden></video>
           <div id="clipBox" class="stack" hidden>
             <div class="tm-grid">
-              <label class="field"><span data-i18n="f_start"></span><input type="number" id="startIn" min="0" step="0.1" inputmode="decimal"></label>
-              <label class="field"><span data-i18n="f_end"></span><input type="number" id="endIn" min="0" step="0.1" inputmode="decimal"></label>
-              <button type="button" class="btn btn-sm" id="setStart" data-i18n="btn_set_start"></button>
-              <button type="button" class="btn btn-sm" id="setEnd" data-i18n="btn_set_end"></button>
+              <label class="field"><span data-i18n="f_start">Start (seconds)</span><input type="number" id="startIn" min="0" step="0.1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="f_end">End (seconds)</span><input type="number" id="endIn" min="0" step="0.1" inputmode="decimal"></label>
+              <button type="button" class="btn btn-sm" id="setStart" data-i18n="btn_set_start">Start from here</button>
+              <button type="button" class="btn btn-sm" id="setEnd" data-i18n="btn_set_end">End here</button>
             </div>
             <p class="small" id="clipInfo" aria-live="polite" style="margin:0"></p>
             <div class="grp">
               <label class="field"><span id="fpsLbl"></span>
                 <span class="range-row"><input type="range" id="fps" min="5" max="15" step="1"></span>
               </label>
-              <p class="muted tiny" data-i18n="fps_hint" style="margin:0"></p>
-              <div class="lbl" id="speedLbl" data-i18n="f_speed"></div>
+              <p class="muted tiny" data-i18n="fps_hint" style="margin:0">More frames look smoother but make a bigger file.</p>
+              <div class="lbl" id="speedLbl" data-i18n="f_speed">Speed</div>
               <div class="seg full" id="speedSeg" role="group" aria-labelledby="speedLbl">
-                <button type="button" data-speed="0.5" data-i18n="speed_slow"></button>
-                <button type="button" data-speed="1" data-i18n="speed_normal"></button>
-                <button type="button" data-speed="2" data-i18n="speed_fast"></button>
+                <button type="button" data-speed="0.5" data-i18n="speed_slow">Slow</button>
+                <button type="button" data-speed="1" data-i18n="speed_normal">Normal</button>
+                <button type="button" data-speed="2" data-i18n="speed_fast">Fast</button>
               </div>
             </div>
           </div>
@@ -176,42 +177,42 @@
       </section>
 
       <section class="card stack" id="setCard">
-        <h2 data-i18n="sec_settings"></h2>
+        <h2 data-i18n="sec_settings">GIF settings</h2>
         <div class="grp">
-          <div class="lbl" id="widthLbl" data-i18n="f_width"></div>
+          <div class="lbl" id="widthLbl" data-i18n="f_width">Width in pixels</div>
           <div class="seg full" id="widthSeg" role="group" aria-labelledby="widthLbl"></div>
           <p class="muted small" id="sizePx" style="margin:0"></p>
         </div>
         <div class="grp">
-          <div class="lbl" id="loopLbl" data-i18n="f_loop"></div>
+          <div class="lbl" id="loopLbl" data-i18n="f_loop">How often it plays</div>
           <div class="seg full" id="loopSeg" role="group" aria-labelledby="loopLbl">
-            <button type="button" data-loop="forever" data-i18n="loop_forever"></button>
-            <button type="button" data-loop="times" data-i18n="loop_times"></button>
+            <button type="button" data-loop="forever" data-i18n="loop_forever">Forever</button>
+            <button type="button" data-loop="times" data-i18n="loop_times">A few times</button>
           </div>
-          <label class="times-wrap" id="timesWrap" hidden><span data-i18n="f_times"></span><input type="number" id="times" min="1" max="20" step="1" inputmode="numeric"></label>
+          <label class="times-wrap" id="timesWrap" hidden><span data-i18n="f_times">How many times</span><input type="number" id="times" min="1" max="20" step="1" inputmode="numeric"></label>
         </div>
         <div class="grp">
-          <div class="lbl" id="colLbl" data-i18n="f_colours"></div>
+          <div class="lbl" id="colLbl" data-i18n="f_colours">Number of colours</div>
           <div class="seg full" id="colSeg" role="group" aria-labelledby="colLbl">
             <button type="button" data-col="256">256</button>
             <button type="button" data-col="128">128</button>
             <button type="button" data-col="64">64</button>
             <button type="button" data-col="32">32</button>
           </div>
-          <p class="muted tiny" data-i18n="colours_hint" style="margin:0"></p>
-          <label class="check"><input type="checkbox" id="dither"> <span data-i18n="f_dither"></span></label>
-          <p class="muted tiny" data-i18n="dither_hint" style="margin:0"></p>
+          <p class="muted tiny" data-i18n="colours_hint" style="margin:0">Fewer colours make a smaller file.</p>
+          <label class="check"><input type="checkbox" id="dither"> <span data-i18n="f_dither">Smooth colours (dithering)</span></label>
+          <p class="muted tiny" data-i18n="dither_hint" style="margin:0">Photos look smoother; the file gets a little bigger.</p>
         </div>
         <div class="grp">
-          <label class="field"><span data-i18n="f_caption"></span><input type="text" id="caption" maxlength="60" class="no-i18n" data-i18n-placeholder="caption_ph" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_caption">Caption (optional)</span><input type="text" id="caption" maxlength="60" class="no-i18n" data-i18n-placeholder="caption_ph" autocomplete="off"></label>
           <div class="seg full" id="posSeg" role="group" data-i18n-aria-label="f_caption_pos">
-            <button type="button" data-pos="top" data-i18n="pos_top"></button>
-            <button type="button" data-pos="bottom" data-i18n="pos_bottom"></button>
+            <button type="button" data-pos="top" data-i18n="pos_top">Top</button>
+            <button type="button" data-pos="bottom" data-i18n="pos_bottom">Bottom</button>
           </div>
         </div>
         <div class="grp stack">
           <p class="small" id="frameInfo" style="margin:0"></p>
-          <button type="button" class="btn btn-primary" id="makeBtn"><span aria-hidden="true">✨</span> <span data-i18n="btn_make"></span></button>
+          <button type="button" class="btn btn-primary" id="makeBtn"><span aria-hidden="true">✨</span> <span data-i18n="btn_make">Make GIF</span></button>
           <p class="callout warning small" id="makeHint" hidden></p>
           <div class="busy" id="busy" hidden>
             <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="prog" data-i18n-aria-label="btn_make"><span id="progBar" style="width:0%"></span></div>
@@ -224,14 +225,14 @@
     </div>
 
     <section class="card stack" id="resultCard" hidden>
-      <h2 data-i18n="sec_result"></h2>
+      <h2 data-i18n="sec_result">Your GIF</h2>
       <div class="res-stage"><img id="resImg" data-i18n-alt="res_alt" alt=""></div>
       <p id="resInfo" aria-live="polite"></p>
       <p class="muted small" id="resLoop" style="margin:0"></p>
-      <p class="callout warning small" id="resBig" data-i18n="res_big" hidden></p>
-      <div class="row"><button type="button" class="btn btn-primary" id="dlGif"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_dl_gif"></span></button></div>
+      <p class="callout warning small" id="resBig" data-i18n="res_big" hidden>This is a big file. For a smaller one, choose a smaller width, fewer colours or fewer frames per second.</p>
+      <div class="row"><button type="button" class="btn btn-primary" id="dlGif"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_dl_gif">Download GIF</span></button></div>
       <div class="panel stack" id="vidOut">
-        <strong data-i18n="sec_video_out"></strong>
+        <strong data-i18n="sec_video_out">Also save as a video</strong>
         <p class="small" id="vidOutNote" style="margin:0"></p>
         <div class="seg" id="vfmtSeg" role="group" data-i18n-aria-label="f_vfmt" hidden>
           <button type="button" data-vfmt="mp4">MP4</button>
@@ -248,12 +249,21 @@
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help"></strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">From photos: add 2 to 50 pictures, put them in order with the arrows, and set how many seconds each one shows.</li><li data-i18n="tip2">From a video: play it to the moment you want and tap “Start from here”, then play on and tap “End here”. A GIF can be up to 15 seconds.</li><li data-i18n="tip3">For a small file that shares fast: width 320 or 480, 64 or 128 colours and 8 to 10 frames per second are enough for most GIFs.</li><li data-i18n="tip4">Ideas: a festival greeting, a before-and-after, a product from all sides, the steps of a recipe or a science experiment, a short funny moment.</li><li data-i18n="tip5">A GIF has no sound. If you need sound or a long clip, share the video itself.</li><li data-i18n="tip6">Nothing is uploaded: the GIF is made inside your browser, so once this page has opened it works even without internet.</li>
       </ul>
     </details>
     <div class="rec-holder" aria-hidden="true"><canvas id="recCv" width="2" height="2"></canvas></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About GIF Maker</h2>
+    <p>Turn 2 to 50 photos or a short video clip into a moving GIF, with caption, speed and loop. Made on your device; nothing is uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is GIF Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

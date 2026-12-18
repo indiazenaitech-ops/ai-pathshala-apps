@@ -161,124 +161,125 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">UTM Campaign Link Builder</h1>
+    <p class="edu-intro" data-i18n="intro">Add UTM tags to any link, so Google Analytics (GA4) shows which WhatsApp status, Instagram post, ad or poster brought each visitor to your website.</p>
+    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">Your links and campaign names stay on this device. No link shortener and no tracking by this tool: UTM tags are read only by your own website analytics.</span></p>
 
     <nav class="ub-tabs" role="tablist" id="tabs">
-      <button type="button" role="tab" id="tab-single" data-tab="single" aria-controls="p-single"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tab_single"></span></button>
-      <button type="button" role="tab" id="tab-bulk" data-tab="bulk" aria-controls="p-bulk"><span class="ic" aria-hidden="true">🗂️</span><span data-i18n="tab_bulk"></span></button>
-      <button type="button" role="tab" id="tab-history" data-tab="history" aria-controls="p-history"><span class="ic" aria-hidden="true">🕘</span><span data-i18n="tab_history"></span></button>
+      <button type="button" role="tab" id="tab-single" data-tab="single" aria-controls="p-single"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tab_single">One link</span></button>
+      <button type="button" role="tab" id="tab-bulk" data-tab="bulk" aria-controls="p-bulk"><span class="ic" aria-hidden="true">🗂️</span><span data-i18n="tab_bulk">Many links</span></button>
+      <button type="button" role="tab" id="tab-history" data-tab="history" aria-controls="p-history"><span class="ic" aria-hidden="true">🕘</span><span data-i18n="tab_history">History</span></button>
     </nav>
 
     <!-- ================= ONE LINK ================= -->
     <section id="p-single" role="tabpanel" aria-labelledby="tab-single" class="ub-split" hidden>
       <div class="stack">
         <div class="card stack">
-          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">1</span><label for="url" data-i18n="h_url"></label></h2>
-          <p class="small muted mb0" data-i18n="url_label"></p>
+          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">1</span><label for="url" data-i18n="h_url">Your page link</label></h2>
+          <p class="small muted mb0" data-i18n="url_label">Link to your website, product page or Google Business Profile.</p>
           <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" class="no-i18n ltr" placeholder="https://yourshop.in/diwali-offer">
           <div id="urlStatus" aria-live="polite"></div>
         </div>
 
         <div class="card stack">
-          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">2</span><span data-i18n="h_channel"></span></h2>
-          <p class="small muted mb0" data-i18n="channel_hint"></p>
+          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">2</span><span data-i18n="h_channel">Where will you share it?</span></h2>
+          <p class="small muted mb0" data-i18n="channel_hint">Tap a channel: source and medium are filled the way GA4 understands them. You can still edit them.</p>
           <div class="chips" id="chips" role="group"></div>
           <p class="callout small chnote" id="chNote" hidden></p>
         </div>
 
         <div class="card stack">
-          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">3</span><span data-i18n="h_tags"></span></h2>
+          <h2 class="ub-h mb0"><span class="step" aria-hidden="true">3</span><span data-i18n="h_tags">Campaign tags</span></h2>
           <div class="tag-grid">
             <label class="field">
-              <span class="flab"><span data-i18n="f_source"></span><code class="no-i18n">utm_source</code><span class="badge primary" data-i18n="badge_req"></span></span>
+              <span class="flab"><span data-i18n="f_source">Source</span><code class="no-i18n">utm_source</code><span class="badge primary" data-i18n="badge_req">required</span></span>
               <input id="f-source" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-              <span class="hint" data-i18n="hint_source"></span>
+              <span class="hint" data-i18n="hint_source">Where the click comes from: whatsapp, instagram, newsletter, poster.</span>
               <span class="fnote" id="n-source" aria-live="polite"></span>
             </label>
             <label class="field">
-              <span class="flab"><span data-i18n="f_medium"></span><code class="no-i18n">utm_medium</code><span class="badge" data-i18n="badge_rec"></span></span>
+              <span class="flab"><span data-i18n="f_medium">Medium</span><code class="no-i18n">utm_medium</code><span class="badge" data-i18n="badge_rec">recommended</span></span>
               <input id="f-medium" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-              <span class="hint" data-i18n="hint_medium"></span>
+              <span class="hint" data-i18n="hint_medium">Kind of channel. GA4 groups reports by this: social, email, cpc (paid ads), video, sms.</span>
               <span class="fnote" id="n-medium" aria-live="polite"></span>
             </label>
             <label class="field">
-              <span class="flab"><span data-i18n="f_campaign"></span><code class="no-i18n">utm_campaign</code><span class="badge" data-i18n="badge_rec"></span></span>
+              <span class="flab"><span data-i18n="f_campaign">Campaign</span><code class="no-i18n">utm_campaign</code><span class="badge" data-i18n="badge_rec">recommended</span></span>
               <input id="f-campaign" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-              <span class="hint" data-i18n="hint_campaign"></span>
+              <span class="hint" data-i18n="hint_campaign">Name of this promotion: diwali-sale-2026, new-batch-admissions.</span>
               <span class="fnote" id="n-campaign" aria-live="polite"></span>
             </label>
             <label class="field">
-              <span class="flab"><span data-i18n="f_content"></span><code class="no-i18n">utm_content</code></span>
+              <span class="flab"><span data-i18n="f_content">Content</span><code class="no-i18n">utm_content</code></span>
               <input id="f-content" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-              <span class="hint" data-i18n="hint_content"></span>
+              <span class="hint" data-i18n="hint_content">Which version: story, reel, poster-counter, button-top. Great for A/B tests.</span>
               <span class="fnote" id="n-content" aria-live="polite"></span>
             </label>
             <label class="field">
-              <span class="flab"><span data-i18n="f_term"></span><code class="no-i18n">utm_term</code></span>
+              <span class="flab"><span data-i18n="f_term">Term</span><code class="no-i18n">utm_term</code></span>
               <input id="f-term" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-              <span class="hint" data-i18n="hint_term"></span>
+              <span class="hint" data-i18n="hint_term">Paid search keyword or audience, for example silk-sarees-online.</span>
               <span class="fnote" id="n-term" aria-live="polite"></span>
             </label>
             <label class="field">
-              <span class="flab"><span data-i18n="f_id"></span><code class="no-i18n">utm_id</code></span>
+              <span class="flab"><span data-i18n="f_id">Campaign ID</span><code class="no-i18n">utm_id</code></span>
               <input id="f-id" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" class="no-i18n">
-              <span class="hint" data-i18n="hint_id"></span>
+              <span class="hint" data-i18n="hint_id">Optional ID used when importing ad cost data into GA4, for example dw26.</span>
               <span class="fnote" id="n-id" aria-live="polite"></span>
             </label>
           </div>
 
           <div class="opts">
-            <label class="check"><input type="checkbox" id="cleanOn"> <span data-i18n="clean_on"></span></label>
+            <label class="check"><input type="checkbox" id="cleanOn"> <span data-i18n="clean_on">Auto-clean: lowercase, no spaces</span></label>
             <div class="row" style="gap:8px">
-              <span class="small muted" id="sepLabel" data-i18n="sep_label"></span>
+              <span class="small muted" id="sepLabel" data-i18n="sep_label">Join words with</span>
               <div class="seg" role="group" id="sep" aria-labelledby="sepLabel">
-                <button type="button" data-v="-" data-i18n="sep_hyphen"></button>
-                <button type="button" data-v="_" data-i18n="sep_under"></button>
+                <button type="button" data-v="-" data-i18n="sep_hyphen">hyphen: diwali-sale</button>
+                <button type="button" data-v="_" data-i18n="sep_under">underscore: diwali_sale</button>
               </div>
             </div>
           </div>
 
           <details class="sub" id="nameBox">
-            <summary data-i18n="name_title"></summary>
+            <summary data-i18n="name_title">Campaign name helper</summary>
             <div class="stack">
-              <p class="small muted mb0" data-i18n="name_hint"></p>
-              <label class="field"><span data-i18n="name_tpl"></span>
+              <p class="small muted mb0" data-i18n="name_hint">One pattern for the whole team makes names sort nicely in reports: year and month first, then product, then offer.</p>
+              <label class="field"><span data-i18n="name_tpl">Name pattern</span>
                 <input id="nameTpl" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" class="no-i18n">
               </label>
-              <div class="ins-bar" id="tokBar"><span class="small muted" data-i18n="name_insert"></span></div>
+              <div class="ins-bar" id="tokBar"><span class="small muted" data-i18n="name_insert">Insert:</span></div>
               <div class="name-grid">
-                <label class="field"><span data-i18n="name_product"></span><input id="nameProduct" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_product"></label>
-                <label class="field"><span data-i18n="name_offer"></span><input id="nameOffer" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_offer"></label>
-                <label class="field"><span data-i18n="name_place"></span><input id="namePlace" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_place"></label>
+                <label class="field"><span data-i18n="name_product">Product or service</span><input id="nameProduct" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_product"></label>
+                <label class="field"><span data-i18n="name_offer">Offer or theme</span><input id="nameOffer" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_offer"></label>
+                <label class="field"><span data-i18n="name_place">City or branch</span><input id="namePlace" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="ph_place"></label>
               </div>
               <div class="name-out">
-                <span class="small muted" data-i18n="name_preview"></span><bdi class="no-i18n" id="nameOut" dir="ltr"></bdi>
-                <button type="button" class="btn btn-sm btn-primary" id="nameUse" data-i18n="name_use"></button>
+                <span class="small muted" data-i18n="name_preview">Name:</span><bdi class="no-i18n" id="nameOut" dir="ltr"></bdi>
+                <button type="button" class="btn btn-sm btn-primary" id="nameUse" data-i18n="name_use">Use this name</button>
               </div>
             </div>
           </details>
 
           <details class="sub" id="advBox">
-            <summary data-i18n="adv_title"></summary>
+            <summary data-i18n="adv_title">More GA4 tags (optional)</summary>
             <div class="stack">
               <div class="tag-grid">
                 <label class="field">
-                  <span class="flab"><span data-i18n="f_platform"></span><code class="no-i18n">utm_source_platform</code></span>
+                  <span class="flab"><span data-i18n="f_platform">Source platform</span><code class="no-i18n">utm_source_platform</code></span>
                   <input id="f-source-platform" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-                  <span class="hint" data-i18n="hint_platform"></span>
+                  <span class="hint" data-i18n="hint_platform">Tool that sends the traffic: google-ads, meta, dv360.</span>
                   <span class="fnote" id="n-source_platform" aria-live="polite"></span>
                 </label>
                 <label class="field">
-                  <span class="flab"><span data-i18n="f_format"></span><code class="no-i18n">utm_creative_format</code></span>
+                  <span class="flab"><span data-i18n="f_format">Creative format</span><code class="no-i18n">utm_creative_format</code></span>
                   <input id="f-creative-format" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-                  <span class="hint" data-i18n="hint_format"></span>
+                  <span class="hint" data-i18n="hint_format">Kind of creative: video, carousel, display, story.</span>
                   <span class="fnote" id="n-creative_format" aria-live="polite"></span>
                 </label>
                 <label class="field">
-                  <span class="flab"><span data-i18n="f_tactic"></span><code class="no-i18n">utm_marketing_tactic</code></span>
+                  <span class="flab"><span data-i18n="f_tactic">Marketing tactic</span><code class="no-i18n">utm_marketing_tactic</code></span>
                   <input id="f-marketing-tactic" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" class="no-i18n">
-                  <span class="hint" data-i18n="hint_tactic"></span>
+                  <span class="hint" data-i18n="hint_tactic">Targeting: remarketing, prospecting, retention.</span>
                   <span class="fnote" id="n-marketing_tactic" aria-live="polite"></span>
                 </label>
               </div>
@@ -290,38 +291,38 @@
       <div class="stack side">
         <div class="card stack">
           <div class="res-top">
-            <h2 class="ub-h mb0"><label for="linkOut" data-i18n="h_result"></label></h2>
+            <h2 class="ub-h mb0"><label for="linkOut" data-i18n="h_result">Your tagged link</label></h2>
             <span class="badge" id="lenBadge" hidden></span>
           </div>
           <input id="linkOut" type="text" readonly class="no-i18n ltr" dir="ltr">
           <div id="resStatus" aria-live="polite"></div>
           <div class="actions">
-            <button class="btn btn-primary" id="copyLink" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_link"></span></button>
-            <button class="btn" id="copyParams" type="button" data-i18n="copy_params"></button>
-            <a class="btn" id="openLink" target="_blank" rel="noopener" data-i18n="open_link"></a>
-            <button class="btn btn-accent" id="saveHist" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_hist"></span></button>
+            <button class="btn btn-primary" id="copyLink" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_link">Copy link</span></button>
+            <button class="btn" id="copyParams" type="button" data-i18n="copy_params">Copy parameters only</button>
+            <a class="btn" id="openLink" target="_blank" rel="noopener" data-i18n="open_link">Open link</a>
+            <button class="btn btn-accent" id="saveHist" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_hist">Save to history</span></button>
           </div>
-          <p class="tiny muted mb0" data-i18n="params_hint"></p>
+          <p class="tiny muted mb0" data-i18n="params_hint">“Parameters only” copies just the part after the ?, for the URL parameters box in Meta Ads Manager or Google Ads.</p>
         </div>
 
         <div class="card stack">
-          <h2 class="ub-h mb0" data-i18n="anat_title"></h2>
+          <h2 class="ub-h mb0" data-i18n="anat_title">What is inside this link</h2>
           <div class="anat no-i18n ltr" id="anat" aria-hidden="true"></div>
           <div class="legend">
-            <span class="l-utm"><i aria-hidden="true"></i><span data-i18n="anat_utm"></span></span>
-            <span class="l-keep"><i aria-hidden="true"></i><span data-i18n="anat_keep"></span></span>
-            <span class="l-frag"><i aria-hidden="true"></i><span data-i18n="anat_frag"></span></span>
+            <span class="l-utm"><i aria-hidden="true"></i><span data-i18n="anat_utm">UTM tags</span></span>
+            <span class="l-keep"><i aria-hidden="true"></i><span data-i18n="anat_keep">already in the link, kept</span></span>
+            <span class="l-frag"><i aria-hidden="true"></i><span data-i18n="anat_frag">after #, kept at the end</span></span>
           </div>
         </div>
 
         <details class="card sub" id="qrBox">
-          <summary data-i18n="qr_title"></summary>
+          <summary data-i18n="qr_title">QR code for posters and standees</summary>
           <div class="stack">
             <div class="qr-wrap">
               <canvas id="qr" width="1" height="1" data-ok="0"></canvas>
               <div class="qr-side stack">
-                <p class="small muted mb0" id="qrMsg" data-i18n="qr_hint"></p>
-                <button class="btn" id="qrDl" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="qr_dl"></span></button>
+                <p class="small muted mb0" id="qrMsg" data-i18n="qr_hint">Scan it once with your phone before printing.</p>
+                <button class="btn" id="qrDl" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="qr_dl">Download QR (PNG)</span></button>
               </div>
             </div>
           </div>
@@ -332,27 +333,27 @@
     <!-- ================= MANY LINKS ================= -->
     <section id="p-bulk" role="tabpanel" aria-labelledby="tab-bulk" class="stack" hidden>
       <div class="seg" role="group" id="bulkMode">
-        <button type="button" data-v="matrix" data-i18n="bulk_matrix"></button>
-        <button type="button" data-v="csv" data-i18n="bulk_csv"></button>
+        <button type="button" data-v="matrix" data-i18n="bulk_matrix">One link, many channels</button>
+        <button type="button" data-v="csv" data-i18n="bulk_csv">From a list (CSV)</button>
       </div>
 
       <div class="card stack" id="matrixCard">
-        <p class="small muted mb0" data-i18n="matrix_hint"></p>
+        <p class="small muted mb0" data-i18n="matrix_hint">Uses the page link, campaign name and other tags from the “One link” tab. Choose channels: each gets its own source, medium and content.</p>
         <p class="status info ltr no-i18n" id="matrixBase" dir="ltr" hidden></p>
         <div class="row">
-          <button class="btn btn-sm" id="pickAll" type="button" data-i18n="pick_all"></button>
-          <button class="btn btn-sm btn-ghost" id="pickNone" type="button" data-i18n="pick_none"></button>
+          <button class="btn btn-sm" id="pickAll" type="button" data-i18n="pick_all">Select all</button>
+          <button class="btn btn-sm btn-ghost" id="pickNone" type="button" data-i18n="pick_none">Select none</button>
         </div>
         <div class="chips" id="pickChips" role="group"></div>
       </div>
 
       <div class="card stack" id="csvCard" hidden>
-        <h2 class="ub-h mb0"><label for="csvIn" data-i18n="csv_label"></label></h2>
-        <p class="small muted mb0" data-i18n="csv_hint"></p>
+        <h2 class="ub-h mb0"><label for="csvIn" data-i18n="csv_label">Paste your list</label></h2>
+        <p class="small muted mb0" data-i18n="csv_hint">Columns: link, source, medium, campaign, term, content, note. A heading row helps; the order does not matter. Copy from Excel or Google Sheets, or import a CSV file.</p>
         <textarea id="csvIn" rows="7" dir="ltr" spellcheck="false" wrap="off" data-i18n-placeholder="csv_ph"></textarea>
         <div class="row">
-          <button class="btn" id="importCsv" type="button"><span aria-hidden="true">📂</span> <span data-i18n="import_csv"></span></button>
-          <button class="btn btn-ghost" id="loadExample" type="button" data-i18n="load_example"></button>
+          <button class="btn" id="importCsv" type="button"><span aria-hidden="true">📂</span> <span data-i18n="import_csv">Import CSV</span></button>
+          <button class="btn btn-ghost" id="loadExample" type="button" data-i18n="load_example">Load example</button>
           <button class="btn btn-ghost" id="clearCsv" type="button" data-i18n="clear"></button>
         </div>
       </div>
@@ -361,9 +362,9 @@
         <div class="bulk-head">
           <span class="badge primary" id="bulkCount"></span>
           <div class="row">
-            <button class="btn" id="copyAll" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_all"></span></button>
-            <button class="btn" id="dlCsv" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_csv"></span></button>
-            <button class="btn btn-accent" id="saveAll" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_all"></span></button>
+            <button class="btn" id="copyAll" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_all">Copy all links</span></button>
+            <button class="btn" id="dlCsv" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_csv">Download CSV</span></button>
+            <button class="btn btn-accent" id="saveAll" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_all">Save all to history</span></button>
           </div>
         </div>
         <p class="status warn" id="bulkMsg" hidden></p>
@@ -377,32 +378,32 @@
       <div class="card stack">
         <div class="bulk-head">
           <div>
-            <h2 class="ub-h mb0" data-i18n="tab_history"></h2>
-            <p class="small muted mb0" data-i18n="hist_hint"></p>
+            <h2 class="ub-h mb0" data-i18n="tab_history">History</h2>
+            <p class="small muted mb0" data-i18n="hist_hint">Every link you save is kept here on this device, with a note. Download the sheet to share your team’s naming rules.</p>
           </div>
           <span class="badge primary" id="histCount"></span>
         </div>
         <div class="row">
-          <button class="btn btn-primary" id="dlSheet" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_sheet"></span></button>
-          <button class="btn" id="copyHist" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_all"></span></button>
-          <button class="btn btn-ghost btn-danger" id="clearHist" type="button" data-i18n="clear_hist"></button>
+          <button class="btn btn-primary" id="dlSheet" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_sheet">Download naming sheet (CSV)</span></button>
+          <button class="btn" id="copyHist" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_all">Copy all links</span></button>
+          <button class="btn btn-ghost btn-danger" id="clearHist" type="button" data-i18n="clear_hist">Clear history</button>
         </div>
         <div class="hrows" id="hrows" role="list"></div>
-        <p class="empty" id="histEmpty" data-i18n="hist_empty" hidden></p>
+        <p class="empty" id="histEmpty" data-i18n="hist_empty" hidden>No saved links yet. Make a link and press “Save to history”.</p>
       </div>
     </section>
 
     <details class="card no-print" id="helpBox" style="margin-top:16px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use / ideas</strong></summary>
       <ul class="help-list" style="margin-top:10px">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Paste your page link, tap the channel (WhatsApp status, Instagram reel, poster…), type a campaign name, copy. Done.</li>
+        <li data-i18n="tip2">Agree on names with your team: all lowercase, the same words every time. “Facebook”, “facebook” and “FB” become three sources in GA4.</li>
+        <li data-i18n="tip3">Use content to compare: the same offer as a WhatsApp status and as a group message, or two posters at two spots.</li>
+        <li data-i18n="tip4">In GA4 open Reports → Acquisition → Traffic acquisition and add “Session campaign” as a second dimension to see your names.</li>
+        <li data-i18n="tip5">For a poster or standee, download the QR code here. For a nicer poster, use the Festival Poster Maker app with this link.</li>
+        <li data-i18n="tip6">Coaching class, salon or shop? Make one link per WhatsApp group and one per poster, then compare which brought admissions or walk-ins.</li>
       </ul>
-      <p class="callout small" style="margin-top:10px"><strong data-i18n="inside_title"></strong><br><span data-i18n="inside_text"></span></p>
+      <p class="callout small" style="margin-top:10px"><strong data-i18n="inside_title">What is happening inside</strong><br><span data-i18n="inside_text">A UTM tag is just text after a ? in the link, like utm_source=whatsapp. Your website receives it and the analytics script stores it with the visit. The tag knows nothing about the person; it only names the place where the link was shared.</span></p>
       <div class="row spread" style="margin-top:10px">
         <span class="small muted" data-i18n="saved_local"></span>
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
@@ -410,6 +411,15 @@
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About UTM Campaign Link Builder</h2>
+    <p>Tag links for GA4: see which WhatsApp status, Instagram post, ad or poster brought each visitor. Bulk links, CSV, QR, history.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is UTM Campaign Link Builder free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

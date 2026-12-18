@@ -219,6 +219,12 @@
     }
     if (!ready()) { $('#empty').hidden = true; $('#count').textContent = t('loading'); loadData(); return; }
     var hits = APPS.map(function (a) { return [score(a, qs), a]; }).filter(function (p) { return p[0] > 0; });
+    /* December 2026: nothing matches the whole phrase (a typing mistake, or the words of an old address from the
+       404 page, e.g. "gst bil maker")? Then score each word on its own and add up: tools that match more words come first. */
+    if (!hits.length) {
+      var ws = norm(query).split(/[\s,.\-_/]+/).filter(function (w) { return w.length >= 2; });
+      if (ws.length > 1) hits = APPS.map(function (a) { var s = 0; ws.forEach(function (w) { s += score(a, [w]); }); return [s, a]; }).filter(function (p) { return p[0] > 0; });
+    }
     hits.sort(function (x, y) { return y[0] - x[0]; });
     var cells = hits.map(function (p, i) { return card(p[1], i); });
     cells.forEach(function (c) { list.appendChild(c); });
@@ -476,7 +482,9 @@
         e.target.classList.add('in'); io.unobserve(e.target);
         if (e.target === stats) numbers();
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    /* December 2026: start the rise just BEFORE a block scrolls in (was 8% after), so a quick scroll never shows
+       a half-faded block on screen */
+    }, { rootMargin: '0px 0px 12% 0px' });
     var fold = window.innerHeight || 800;
     blocks.forEach(function (b) {
       var below = b.getBoundingClientRect().top > fold;

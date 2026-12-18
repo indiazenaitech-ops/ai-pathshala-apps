@@ -169,39 +169,40 @@
 </head>
 <body>
   <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Vedic Maths</h1>
     <div class="vm-topline">
-      <p class="edu-intro" data-i18n="intro"></p>
-      <span class="vm-privacy" aria-hidden="false">🔒 <span data-i18n="privacy"></span></span>
+      <p class="edu-intro" data-i18n="intro">Learn 10 mental-maths tricks step by step: multiply fast, square in your head, find cube roots and check answers in seconds. Then practise and race the clock.</p>
+      <span class="vm-privacy" aria-hidden="false">🔒 <span data-i18n="privacy">Your progress stays on this device</span></span>
     </div>
 
     <div class="vm-layout">
       <aside class="card vm-side">
-        <h2 data-i18n="pick_trick"></h2>
+        <h2 data-i18n="pick_trick">Pick a trick</h2>
         <div id="picker" role="group"></div>
       </aside>
 
       <section class="card vm-main">
         <div class="vm-head">
           <h2 id="trick-name" class="no-i18n"></h2>
-          <button class="btn btn-sm btn-ghost no-print" id="present" aria-pressed="false" data-i18n="present"></button>
+          <button class="btn btn-sm btn-ghost no-print" id="present" aria-pressed="false" data-i18n="present">Projector mode</button>
         </div>
         <p class="vm-tag no-i18n" id="trick-tag"></p>
 
         <div class="vm-controls no-print">
-          <span class="vm-lbl" data-i18n="level"></span>
+          <span class="vm-lbl" data-i18n="level">Level</span>
           <div class="seg" id="levels" role="group">
-            <button type="button" data-level="1" data-i18n="level_1"></button>
-            <button type="button" data-level="2" data-i18n="level_2"></button>
-            <button type="button" data-level="3" data-i18n="level_3"></button>
+            <button type="button" data-level="1" data-i18n="level_1">Easy</button>
+            <button type="button" data-level="2" data-i18n="level_2">Medium</button>
+            <button type="button" data-level="3" data-i18n="level_3">Hard</button>
           </div>
         </div>
 
         <div class="tabs vm-tabs no-print" id="tabs" role="tablist">
-          <button type="button" role="tab" data-tab="learn" aria-selected="true" data-i18n="tab_learn"></button>
-          <button type="button" role="tab" data-tab="try" aria-selected="false" data-i18n="tab_try"></button>
-          <button type="button" role="tab" data-tab="drill" aria-selected="false" data-i18n="tab_drill"></button>
-          <button type="button" role="tab" data-tab="worksheet" aria-selected="false" data-i18n="tab_worksheet"></button>
-          <button type="button" role="tab" data-tab="progress" aria-selected="false" data-i18n="tab_progress"></button>
+          <button type="button" role="tab" data-tab="learn" aria-selected="true" data-i18n="tab_learn">Learn</button>
+          <button type="button" role="tab" data-tab="try" aria-selected="false" data-i18n="tab_try">Try yourself</button>
+          <button type="button" role="tab" data-tab="drill" aria-selected="false" data-i18n="tab_drill">Timed drill</button>
+          <button type="button" role="tab" data-tab="worksheet" aria-selected="false" data-i18n="tab_worksheet">Worksheet</button>
+          <button type="button" role="tab" data-tab="progress" aria-selected="false" data-i18n="tab_progress">Progress</button>
         </div>
 
         <!-- LEARN -->
@@ -212,62 +213,62 @@
             <div class="vm-ex-ans vm-math no-i18n" id="ex-ans"></div>
           </div>
           <div class="vm-ex-ctl no-print">
-            <button class="btn btn-primary" id="new-ex" data-i18n="new_example"></button>
-            <button class="btn" id="replay" data-i18n="replay"></button>
-            <button class="btn btn-ghost" id="show-all" data-i18n="show_all"></button>
+            <button class="btn btn-primary" id="new-ex" data-i18n="new_example">New example</button>
+            <button class="btn" id="replay" data-i18n="replay">Replay</button>
+            <button class="btn btn-ghost" id="show-all" data-i18n="show_all">Show all steps</button>
             <label class="field" style="flex-direction: row; align-items: center; gap: 8px;">
-              <span data-i18n="speed"></span>
+              <span data-i18n="speed">Speed</span>
               <select id="speed">
-                <option value="slow" data-i18n="speed_slow"></option>
-                <option value="normal" selected data-i18n="speed_normal"></option>
-                <option value="fast" data-i18n="speed_fast"></option>
+                <option value="slow" data-i18n="speed_slow">Slow</option>
+                <option value="normal" selected data-i18n="speed_normal">Normal</option>
+                <option value="fast" data-i18n="speed_fast">Fast</option>
               </select>
             </label>
           </div>
           <div class="vm-own no-print">
-            <h3 data-i18n="own_heading"></h3>
+            <h3 data-i18n="own_heading">Try with your own numbers</h3>
             <div class="vm-own-row">
               <div class="vm-own-row" id="own-fields" style="flex: 1 1 auto;"></div>
-              <button class="btn btn-accent" id="own-go" data-i18n="own_go"></button>
+              <button class="btn btn-accent" id="own-go" data-i18n="own_go">Show steps</button>
             </div>
             <p class="vm-msg" id="own-msg" aria-live="polite"></p>
           </div>
           <div class="vm-how">
-            <div class="callout"><h3 data-i18n="how_heading"></h3><ul id="trick-how" class="no-i18n"></ul></div>
-            <div class="callout accent"><h3 data-i18n="why_heading"></h3><p id="trick-why" class="no-i18n" style="margin:0"></p></div>
+            <div class="callout"><h3 data-i18n="how_heading">How to do it</h3><ul id="trick-how" class="no-i18n"></ul></div>
+            <div class="callout accent"><h3 data-i18n="why_heading">Why it works</h3><p id="trick-why" class="no-i18n" style="margin:0"></p></div>
           </div>
         </div>
 
         <!-- TRY -->
         <div class="vm-tab" id="tab-try" hidden>
-          <p class="muted" data-i18n="try_intro"></p>
+          <p class="muted" data-i18n="try_intro">Solve in your head using the trick, type the answer and check. The steps appear after you answer.</p>
           <div class="vm-stage">
             <p class="vm-q vm-math no-i18n" id="try-q"></p>
             <div class="vm-ans-row">
               <label class="field"><span id="try-a-label"></span><input id="try-a" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="-?[0-9]*"></label>
-              <label class="field" id="try-r-wrap" hidden><span data-i18n="remainder"></span><input id="try-r" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></label>
-              <button class="btn btn-primary" id="try-check" data-i18n="check"></button>
-              <button class="btn" id="try-next" data-i18n="next_q"></button>
+              <label class="field" id="try-r-wrap" hidden><span data-i18n="remainder">Remainder</span><input id="try-r" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></label>
+              <button class="btn btn-primary" id="try-check" data-i18n="check">Check</button>
+              <button class="btn" id="try-next" data-i18n="next_q">Next question</button>
             </div>
             <p class="vm-fb" id="try-fb" aria-live="polite"></p>
             <ol class="vm-steps" id="try-steps" hidden></ol>
           </div>
-          <p class="tiny muted" data-i18n="try_hint" id="try-hint"></p>
+          <p class="tiny muted" data-i18n="try_hint" id="try-hint">Tip: press Enter to check, and Enter again for the next question.</p>
         </div>
 
         <!-- DRILL -->
         <div class="vm-tab" id="tab-drill" hidden>
           <div id="drill-setup">
-            <p class="muted" data-i18n="drill_intro"></p>
+            <p class="muted" data-i18n="drill_intro">Answer a set of questions as fast as you can. A perfect 5-question drill sets your best time for this trick.</p>
             <div class="vm-controls">
-              <span class="vm-lbl" data-i18n="questions_n"></span>
+              <span class="vm-lbl" data-i18n="questions_n">Questions</span>
               <div class="seg" id="drill-n" role="group">
                 <button type="button" data-n="5" class="vm-math">5</button>
                 <button type="button" data-n="10" class="vm-math">10</button>
               </div>
             </div>
             <p class="muted small" id="drill-best"></p>
-            <button class="btn btn-primary btn-lg" id="drill-start" data-i18n="drill_start"></button>
+            <button class="btn btn-primary btn-lg" id="drill-start" data-i18n="drill_start">Start drill</button>
           </div>
           <div id="drill-play" hidden>
             <div class="vm-drill-top">
@@ -279,8 +280,8 @@
               <p class="vm-q vm-math no-i18n" id="drill-q"></p>
               <div class="vm-ans-row">
                 <label class="field"><span id="drill-a-label"></span><input id="drill-a" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="-?[0-9]*"></label>
-                <label class="field" id="drill-r-wrap" hidden><span data-i18n="remainder"></span><input id="drill-r" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></label>
-                <button class="btn btn-primary" id="drill-ok" data-i18n="check"></button>
+                <label class="field" id="drill-r-wrap" hidden><span data-i18n="remainder">Remainder</span><input id="drill-r" class="vm-math" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*"></label>
+                <button class="btn btn-primary" id="drill-ok" data-i18n="check">Check</button>
                 <button class="btn btn-ghost" id="drill-quit" data-i18n="stop"></button>
               </div>
               <p class="vm-fb warn" id="drill-fb" aria-live="polite"></p>
@@ -291,38 +292,38 @@
             <p class="muted" id="drill-msg"></p>
             <div class="scroll-x">
               <table class="table vm-drill-table">
-                <thead><tr><th data-i18n="col_question"></th><th data-i18n="col_yours"></th><th data-i18n="col_answer"></th><th data-i18n="col_ok"></th></tr></thead>
+                <thead><tr><th data-i18n="col_question">Question</th><th data-i18n="col_yours">Your answer</th><th data-i18n="col_answer">Correct answer</th><th data-i18n="col_ok">Result</th></tr></thead>
                 <tbody id="drill-review"></tbody>
               </table>
             </div>
             <div class="row" style="margin-top:12px">
-              <button class="btn btn-primary" id="drill-again" data-i18n="drill_again"></button>
-              <button class="btn" id="drill-back" data-i18n="drill_back"></button>
+              <button class="btn btn-primary" id="drill-again" data-i18n="drill_again">Drill again</button>
+              <button class="btn" id="drill-back" data-i18n="drill_back">Back</button>
             </div>
           </div>
         </div>
 
         <!-- WORKSHEET -->
         <div class="vm-tab" id="tab-worksheet" hidden>
-          <p class="muted vm-ws-intro" data-i18n="ws_intro"></p>
+          <p class="muted vm-ws-intro" data-i18n="ws_intro">Print 20 problems for homework or a class test. The answer key prints on a separate page.</p>
           <div class="vm-controls vm-ws-ctl">
-            <label class="field vm-ws-pick"><span data-i18n="ws_choose"></span><select id="ws-trick" class="no-i18n"></select></label>
-            <button class="btn" id="ws-new" data-i18n="ws_new"></button>
-            <button class="btn btn-primary" id="ws-print" data-i18n="ws_print"></button>
+            <label class="field vm-ws-pick"><span data-i18n="ws_choose">Trick</span><select id="ws-trick" class="no-i18n"></select></label>
+            <button class="btn" id="ws-new" data-i18n="ws_new">New problems</button>
+            <button class="btn btn-primary" id="ws-print" data-i18n="ws_print">Print worksheet</button>
           </div>
           <div class="vm-ws-sheet">
             <div class="vm-ws-head">
-              <h3><span data-i18n="app_title"></span> · <span id="ws-title" class="no-i18n"></span></h3>
-              <span class="small"><span data-i18n="level"></span>: <span id="ws-level"></span></span>
+              <h3><span data-i18n="app_title">Vedic Maths</span> · <span id="ws-title" class="no-i18n"></span></h3>
+              <span class="small"><span data-i18n="level">Level</span>: <span id="ws-level"></span></span>
             </div>
             <div class="vm-ws-meta small">
-              <span><span data-i18n="ws_name"></span>: <span class="vm-ws-line"></span></span>
-              <span><span data-i18n="ws_date"></span>: <span class="vm-ws-line"></span></span>
+              <span><span data-i18n="ws_name">Name</span>: <span class="vm-ws-line"></span></span>
+              <span><span data-i18n="ws_date">Date</span>: <span class="vm-ws-line"></span></span>
             </div>
             <ol class="vm-ws-list" id="ws-list"></ol>
-            <p class="tiny muted" id="ws-legend" data-i18n="ws_legend" hidden></p>
+            <p class="tiny muted" id="ws-legend" data-i18n="ws_legend" hidden>∛ = cube root · ⊕ = digit sum (add the digits until one digit is left) · "= … ?" means: check whether the given product is right (✓ or ✗) · "q r" = quotient and remainder.</p>
             <details class="vm-ws-keywrap">
-              <summary data-i18n="ws_key"></summary>
+              <summary data-i18n="ws_key">Answer key</summary>
               <ol class="vm-ws-key" id="ws-key"></ol>
             </details>
           </div>
@@ -330,32 +331,41 @@
 
         <!-- PROGRESS -->
         <div class="vm-tab" id="tab-progress" hidden>
-          <p class="muted" data-i18n="prog_intro"></p>
-          <p class="muted" id="prog-none" data-i18n="prog_none"></p>
+          <p class="muted" data-i18n="prog_intro">How many questions you have tried for each trick, your accuracy, and your best drill time.</p>
+          <p class="muted" id="prog-none" data-i18n="prog_none">Nothing yet. Answer a question in "Try yourself" or run a drill.</p>
           <div class="scroll-x" id="prog-table" hidden>
             <table class="table">
-              <thead><tr><th data-i18n="col_trick"></th><th data-i18n="col_score"></th><th data-i18n="col_accuracy"></th><th data-i18n="col_best"></th></tr></thead>
+              <thead><tr><th data-i18n="col_trick">Trick</th><th data-i18n="col_score">Correct / tried</th><th data-i18n="col_accuracy">Accuracy</th><th data-i18n="col_best">Best time</th></tr></thead>
               <tbody id="prog-body"></tbody>
             </table>
           </div>
-          <button class="btn btn-danger btn-sm" id="prog-reset" style="margin-top:12px" data-i18n="prog_reset"></button>
+          <button class="btn btn-danger btn-sm" id="prog-reset" style="margin-top:12px" data-i18n="prog_reset">Reset progress</button>
         </div>
       </section>
     </div>
 
     <details class="card vm-help no-print">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Pick a trick on the left. The example plays step by step; press "Show all steps" to see it at once, or type your own numbers.</li>
+        <li data-i18n="help_2">Each trick has a Level: Easy for Class 5–6, Medium for Class 7–8, Hard for Class 9–10 and competitive exams.</li>
+        <li data-i18n="help_3">Teachers: switch on Projector mode, play an example on the smartboard, then let students call out the next step before it appears.</li>
+        <li data-i18n="help_4">Classroom activity: "Beat the calculator" – one student uses a calculator, the rest use the trick. Who finishes 5 questions of 97 × 96 first?</li>
+        <li data-i18n="help_5">Print a worksheet of 20 problems for homework; the answer key is on the second page. Mixed worksheets test which trick to pick.</li>
+        <li data-i18n="help_6">Always check a long multiplication with the digit-sum trick before you write the final answer in an exam.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Vedic Maths</h2>
+    <p>10 mental-maths tricks with animated steps: multiply by 11, Nikhilam, squares, cube roots. Then timed drills and printable worksheets.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Vedic Maths free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

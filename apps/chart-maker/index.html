@@ -99,58 +99,59 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="cm-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Chart Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Type or paste your numbers and get a clean bar, line, pie, donut, scatter or histogram chart. Download it as PNG or SVG.</p>
+    <p class="cm-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Your data stays on this device. Nothing is uploaded.</span></p>
 
     <details class="card cm-help no-print">
-      <summary data-i18n="howto"></summary>
+      <summary data-i18n="howto">How to use / ideas</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Type in the table: the first column is the name of each bar (category), the other columns are numbers (series). ₹1,20,000 and 12.5% are understood.</li>
+        <li data-i18n="tip_2">Or paste rows from Excel / Google Sheets, or open a CSV file. Pick a chart type at the top and the chart updates at once.</li>
+        <li data-i18n="tip_3">Add a title and axis names, turn on data labels, sort the bars, and choose a colour-blind-safe palette so everyone can read it.</li>
+        <li data-i18n="tip_4">Office idea: paste monthly sales, choose bar or line, format as ₹ or lakh/crore and download a 1200×675 PNG for slides or a 1080×1080 one for WhatsApp and Instagram.</li>
+        <li data-i18n="tip_5">Class idea: survey the class (favourite fruit, how you come to school), type the counts, and compare a pie and a bar chart. Which is easier to read? Why?</li>
+        <li data-i18n="tip_6">Not sure which chart? Use "Which chart should I use?". Watch the yellow hints: they warn about pies with too many slices and axes that do not start at 0.</li>
       </ul>
-      <h3 data-i18n="words_title"></h3>
+      <h3 data-i18n="words_title">Words to know</h3>
       <dl class="cm-words">
-        <div><dt data-i18n="w_category"></dt><dd data-i18n="w_category_d"></dd></div>
-        <div><dt data-i18n="w_series"></dt><dd data-i18n="w_series_d"></dd></div>
-        <div><dt data-i18n="w_axis"></dt><dd data-i18n="w_axis_d"></dd></div>
-        <div><dt data-i18n="w_legend"></dt><dd data-i18n="w_legend_d"></dd></div>
-        <div><dt data-i18n="w_hist"></dt><dd data-i18n="w_hist_d"></dd></div>
-        <div><dt data-i18n="w_trunc"></dt><dd data-i18n="w_trunc_d"></dd></div>
+        <div><dt data-i18n="w_category">Category</dt><dd data-i18n="w_category_d">The name of each group you compare: a month, a fruit, a state. It goes along the bottom of a bar chart.</dd></div>
+        <div><dt data-i18n="w_series">Series</dt><dd data-i18n="w_series_d">One column of numbers. Two series (2025 and 2026) give two bars per month, in two colours.</dd></div>
+        <div><dt data-i18n="w_axis">Axis</dt><dd data-i18n="w_axis_d">The ruler line of a chart. The value axis shows how big each bar is.</dd></div>
+        <div><dt data-i18n="w_legend">Legend</dt><dd data-i18n="w_legend_d">The small key that tells which colour is which series.</dd></div>
+        <div><dt data-i18n="w_hist">Histogram</dt><dd data-i18n="w_hist_d">Bars that count how many values fall in each range (40–50, 50–60 …). It shows the spread of the data.</dd></div>
+        <div><dt data-i18n="w_trunc">Truncated axis</dt><dd data-i18n="w_trunc_d">A value axis that does not start at 0. Small differences then look huge, which can mislead.</dd></div>
       </dl>
     </details>
 
     <div class="cm-layout">
       <div class="cm-main">
         <section class="card stack" aria-labelledby="h-chart">
-          <h2 id="h-chart" class="sr-only" data-i18n="chart_title"></h2>
+          <h2 id="h-chart" class="sr-only" data-i18n="chart_title">Chart</h2>
           <div class="cm-types" id="types" role="group" data-i18n-aria-label="chart_type"></div>
           <div class="cm-stage" id="stage" role="img" aria-live="polite"></div>
           <div class="cm-warn" id="warn" aria-live="polite"></div>
           <div class="row cm-export">
             <div class="seg" id="size" role="group" data-i18n-aria-label="size_label">
-              <button type="button" data-size="wide" data-i18n="size_wide"></button>
-              <button type="button" data-size="square" data-i18n="size_square"></button>
+              <button type="button" data-size="wide" data-i18n="size_wide">Wide 1200×675</button>
+              <button type="button" data-size="square" data-i18n="size_square">Square 1080×1080</button>
             </div>
-            <button type="button" class="btn btn-primary" id="png" data-i18n="dl_png"></button>
-            <button type="button" class="btn" id="svg" data-i18n="dl_svg"></button>
+            <button type="button" class="btn btn-primary" id="png" data-i18n="dl_png">Download PNG</button>
+            <button type="button" class="btn" id="svg" data-i18n="dl_svg">Download SVG</button>
           </div>
         </section>
         <section class="card stack cm-helper" aria-labelledby="h-helper">
-          <h2 id="h-helper" class="mb0" data-i18n="helper_title"></h2>
+          <h2 id="h-helper" class="mb0" data-i18n="helper_title">Which chart should I use?</h2>
           <div class="row">
-            <label class="sr-only" for="goal" data-i18n="helper_title"></label>
+            <label class="sr-only" for="goal" data-i18n="helper_title">Which chart should I use?</label>
             <select id="goal">
-              <option value="compare" data-i18n="goal_compare"></option>
-              <option value="time" data-i18n="goal_time"></option>
-              <option value="part" data-i18n="goal_part"></option>
-              <option value="relation" data-i18n="goal_relation"></option>
-              <option value="spread" data-i18n="goal_spread"></option>
+              <option value="compare" data-i18n="goal_compare">Compare amounts</option>
+              <option value="time" data-i18n="goal_time">Show change over time</option>
+              <option value="part" data-i18n="goal_part">Show parts of a whole</option>
+              <option value="relation" data-i18n="goal_relation">See if two things are related</option>
+              <option value="spread" data-i18n="goal_spread">See how values are spread</option>
             </select>
-            <button type="button" class="btn" id="goal-use" data-i18n="helper_use"></button>
+            <button type="button" class="btn" id="goal-use" data-i18n="helper_use">Use this chart</button>
           </div>
           <p class="callout mb0" id="goal-tip"></p>
         </section>
@@ -159,54 +160,54 @@
       <div class="cm-side">
         <section class="card stack cm-drop" id="data-card" aria-labelledby="h-data">
           <div class="row spread">
-            <h2 id="h-data" class="mb0" data-i18n="data_title"></h2>
+            <h2 id="h-data" class="mb0" data-i18n="data_title">Your data</h2>
             <button type="button" class="btn btn-sm btn-danger" id="reset" data-i18n="reset"></button>
           </div>
           <div class="row cm-samples">
-            <span class="muted small" data-i18n="samples"></span>
-            <button type="button" class="chip" data-sample="sales" data-i18n="sample_sales"></button>
-            <button type="button" class="chip" data-sample="fruit" data-i18n="sample_fruit"></button>
-            <button type="button" class="chip" data-sample="hw" data-i18n="sample_hw"></button>
-            <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks"></button>
+            <span class="muted small" data-i18n="samples">Samples:</span>
+            <button type="button" class="chip" data-sample="sales" data-i18n="sample_sales">Monthly sales</button>
+            <button type="button" class="chip" data-sample="fruit" data-i18n="sample_fruit">Favourite fruit</button>
+            <button type="button" class="chip" data-sample="hw" data-i18n="sample_hw">Height and weight</button>
+            <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks">Test marks</button>
           </div>
-          <p class="muted small mb0" data-i18n="grid_hint"></p>
+          <p class="muted small mb0" data-i18n="grid_hint">First column: names (categories). Other columns: numbers. Press Enter to go to the next row.</p>
           <div class="cm-gridwrap"><table class="cm-grid" id="grid"></table></div>
           <div class="row">
-            <button type="button" class="btn btn-sm" id="add-row" data-i18n="add_row"></button>
-            <button type="button" class="btn btn-sm" id="add-col" data-i18n="add_col"></button>
-            <button type="button" class="btn btn-sm" id="clear-grid" data-i18n="clear_grid"></button>
+            <button type="button" class="btn btn-sm" id="add-row" data-i18n="add_row">+ Row</button>
+            <button type="button" class="btn btn-sm" id="add-col" data-i18n="add_col">+ Column</button>
+            <button type="button" class="btn btn-sm" id="clear-grid" data-i18n="clear_grid">Clear table</button>
           </div>
           <details>
-            <summary class="small" style="cursor:pointer;font-weight:700" data-i18n="paste_title"></summary>
+            <summary class="small" style="cursor:pointer;font-weight:700" data-i18n="paste_title">Paste from Excel / Sheets or open CSV</summary>
             <div class="stack" style="margin-top:8px">
-              <label for="paste" class="small" data-i18n="paste_label"></label>
+              <label for="paste" class="small" data-i18n="paste_label">Paste rows here (the first row has the column names)</label>
               <textarea id="paste" class="no-i18n" rows="5" spellcheck="false" data-i18n-placeholder="paste_ph"></textarea>
               <div class="row">
-                <button type="button" class="btn btn-sm btn-primary" id="paste-use" data-i18n="paste_use"></button>
-                <button type="button" class="btn btn-sm" id="open" data-i18n="open_csv"></button>
+                <button type="button" class="btn btn-sm btn-primary" id="paste-use" data-i18n="paste_use">Use pasted data</button>
+                <button type="button" class="btn btn-sm" id="open" data-i18n="open_csv">Open CSV file</button>
               </div>
-              <p class="muted tiny mb0" data-i18n="excel_hint"></p>
+              <p class="muted tiny mb0" data-i18n="excel_hint">Excel file? Choose File → Save as → CSV first. The first text column becomes the names; number columns become series.</p>
             </div>
           </details>
         </section>
 
         <section class="card stack" aria-labelledby="h-opts">
-          <h2 id="h-opts" class="mb0" data-i18n="opts_title"></h2>
+          <h2 id="h-opts" class="mb0" data-i18n="opts_title">Labels and style</h2>
           <div class="cm-opts">
-            <div class="field wide"><label for="o-title" data-i18n="o_title"></label><input id="o-title" type="text" class="no-i18n" autocomplete="off"></div>
-            <div class="field"><label for="o-x" data-i18n="o_x"></label><input id="o-x" type="text" class="no-i18n" autocomplete="off"></div>
-            <div class="field"><label for="o-y" data-i18n="o_y"></label><input id="o-y" type="text" class="no-i18n" autocomplete="off"></div>
-            <div class="field"><label for="o-sort" data-i18n="o_sort"></label>
-              <select id="o-sort"><option value="none" data-i18n="sort_none"></option><option value="desc" data-i18n="sort_desc"></option><option value="asc" data-i18n="sort_asc"></option><option value="az" data-i18n="sort_az"></option></select></div>
-            <div class="field"><label for="o-fmt" data-i18n="o_fmt"></label>
-              <select id="o-fmt"><option value="plain" data-i18n="fmt_plain"></option><option value="inr" data-i18n="fmt_inr"></option><option value="pct" data-i18n="fmt_pct"></option><option value="lakh" data-i18n="fmt_lakh"></option></select></div>
-            <div class="field"><label for="o-pal" data-i18n="o_pal"></label>
-              <select id="o-pal"><option value="default" data-i18n="pal_default"></option><option value="cb" data-i18n="pal_cb"></option><option value="warm" data-i18n="pal_warm"></option><option value="cool" data-i18n="pal_cool"></option><option value="mono" data-i18n="pal_mono"></option></select></div>
-            <div class="field"><label for="o-bins" data-i18n="o_bins"></label><input id="o-bins" type="number" min="0" max="50" step="1" inputmode="numeric" data-i18n-placeholder="bins_auto"></div>
+            <div class="field wide"><label for="o-title" data-i18n="o_title">Chart title</label><input id="o-title" type="text" class="no-i18n" autocomplete="off"></div>
+            <div class="field"><label for="o-x" data-i18n="o_x">Bottom axis name</label><input id="o-x" type="text" class="no-i18n" autocomplete="off"></div>
+            <div class="field"><label for="o-y" data-i18n="o_y">Side axis name</label><input id="o-y" type="text" class="no-i18n" autocomplete="off"></div>
+            <div class="field"><label for="o-sort" data-i18n="o_sort">Sort</label>
+              <select id="o-sort"><option value="none" data-i18n="sort_none">As typed</option><option value="desc" data-i18n="sort_desc">Largest first</option><option value="asc" data-i18n="sort_asc">Smallest first</option><option value="az" data-i18n="sort_az">A to Z</option></select></div>
+            <div class="field"><label for="o-fmt" data-i18n="o_fmt">Number format</label>
+              <select id="o-fmt"><option value="plain" data-i18n="fmt_plain">Plain (1,234)</option><option value="inr" data-i18n="fmt_inr">Rupees (₹)</option><option value="pct" data-i18n="fmt_pct">Percent (%)</option><option value="lakh" data-i18n="fmt_lakh">Lakh / crore</option></select></div>
+            <div class="field"><label for="o-pal" data-i18n="o_pal">Colours</label>
+              <select id="o-pal"><option value="default" data-i18n="pal_default">Default</option><option value="cb" data-i18n="pal_cb">Colour-blind safe</option><option value="warm" data-i18n="pal_warm">Warm</option><option value="cool" data-i18n="pal_cool">Cool</option><option value="mono" data-i18n="pal_mono">One colour</option></select></div>
+            <div class="field"><label for="o-bins" data-i18n="o_bins">Histogram bars</label><input id="o-bins" type="number" min="0" max="50" step="1" inputmode="numeric" data-i18n-placeholder="bins_auto"></div>
             <div class="cm-checks wide">
-              <label class="check"><input type="checkbox" id="o-legend"><span data-i18n="o_legend"></span></label>
-              <label class="check"><input type="checkbox" id="o-labels"><span data-i18n="o_labels"></span></label>
-              <label class="check"><input type="checkbox" id="o-zero"><span data-i18n="o_zero"></span></label>
+              <label class="check"><input type="checkbox" id="o-legend"><span data-i18n="o_legend">Show legend</span></label>
+              <label class="check"><input type="checkbox" id="o-labels"><span data-i18n="o_labels">Show data labels</span></label>
+              <label class="check"><input type="checkbox" id="o-zero"><span data-i18n="o_zero">Start value axis at 0</span></label>
             </div>
           </div>
         </section>
@@ -214,6 +215,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Chart Maker</h2>
+    <p>Type or paste data and make bar, line, pie, donut, scatter or histogram charts. Download PNG or SVG.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Chart Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

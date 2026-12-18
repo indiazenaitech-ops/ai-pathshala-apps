@@ -151,25 +151,26 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="kd-priv"><span class="badge success" data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Kruti Dev - Unicode Converter</h1>
+    <p class="edu-intro" data-i18n="intro">Convert old Kruti Dev 010 typing into Unicode Hindi (Mangal, Nirmala, Noto) and back. Works for Hindi, Marathi and Sanskrit, live as you type or paste.</p>
+    <p class="kd-priv"><span class="badge success" data-i18n="privacy">🔒 Your text and files never leave this device. Safe for legal and government drafts.</span></p>
 
     <section class="card kd-bar no-print" aria-labelledby="dirLabel">
-      <span id="dirLabel" class="sr-label" data-i18n="dir_label" hidden></span>
+      <span id="dirLabel" class="sr-label" data-i18n="dir_label" hidden>Direction</span>
       <div class="kd-dirwrap">
         <div class="seg kd-dir" role="group" aria-labelledby="dirLabel">
-          <button type="button" id="dirK2U" data-i18n="dir_k2u" aria-pressed="true"></button>
-          <button type="button" id="dirU2K" data-i18n="dir_u2k" aria-pressed="false"></button>
+          <button type="button" id="dirK2U" data-i18n="dir_k2u" aria-pressed="true">Kruti Dev → Unicode</button>
+          <button type="button" id="dirU2K" data-i18n="dir_u2k" aria-pressed="false">Unicode → Kruti Dev</button>
         </div>
-        <button type="button" class="btn kd-swap" id="swap" data-i18n-title="swap_title"><span aria-hidden="true">⇄</span> <span data-i18n="swap"></span></button>
+        <button type="button" class="btn kd-swap" id="swap" data-i18n-title="swap_title"><span aria-hidden="true">⇄</span> <span data-i18n="swap">Swap</span></button>
       </div>
       <div class="kd-opts" role="group" aria-labelledby="optsTitle">
-        <span id="optsTitle" data-i18n="opts_title" hidden></span>
-        <label class="check" id="keepOptWrap"><input type="checkbox" id="optKeep"> <span data-i18n="opt_keep"></span></label>
-        <label class="check" id="sanskritWrap"><input type="checkbox" id="optSanskrit"> <span data-i18n="opt_sanskrit"></span></label>
-        <label class="check" id="fontWrap"><input type="checkbox" id="optFont"> <span data-i18n="opt_font"></span></label>
+        <span id="optsTitle" data-i18n="opts_title" hidden>Options</span>
+        <label class="check" id="keepOptWrap"><input type="checkbox" id="optKeep"> <span data-i18n="opt_keep">Keep English words, numbers, emails and links as they are</span></label>
+        <label class="check" id="sanskritWrap"><input type="checkbox" id="optSanskrit"> <span data-i18n="opt_sanskrit">Sanskrit text: % at the end of a word is always visarga, never a colon</span></label>
+        <label class="check" id="fontWrap"><input type="checkbox" id="optFont"> <span data-i18n="opt_font">Show Kruti Dev text in the Kruti Dev 010 font</span></label>
         <label class="field kd-keep" id="keepWrap" hidden>
-          <span data-i18n="opt_keep_words"></span>
+          <span data-i18n="opt_keep_words">Also keep these words as they are (separate with commas)</span>
           <input type="text" id="keepWords" class="no-i18n" data-i18n-placeholder="ph_keep_words" autocomplete="off" spellcheck="false">
         </label>
         <p class="kd-fontnote tiny muted" id="fontNote"></p>
@@ -180,88 +181,88 @@
       <section class="card kd-pane" aria-labelledby="inTitle">
         <div class="kd-head"><h2 id="inTitle"></h2><span class="kd-stats" id="inStats" aria-live="off"></span></div>
         <div class="kd-tools no-print">
-          <button type="button" class="btn" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="open_txt"></span></button>
-          <button type="button" class="btn" id="pasteBtn"><span aria-hidden="true">📋</span> <span data-i18n="paste"></span></button>
-          <button type="button" class="btn" id="sampleBtn"><span aria-hidden="true">📄</span> <span data-i18n="sample"></span></button>
+          <button type="button" class="btn" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="open_txt">Open .txt</span></button>
+          <button type="button" class="btn" id="pasteBtn"><span aria-hidden="true">📋</span> <span data-i18n="paste">Paste</span></button>
+          <button type="button" class="btn" id="sampleBtn"><span aria-hidden="true">📄</span> <span data-i18n="sample">Sample</span></button>
           <button type="button" class="btn btn-danger" id="clearBtn" data-i18n="clear"></button>
         </div>
         <textarea id="input" class="kd-box no-i18n" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="inTitle"></textarea>
-        <p class="tiny muted kd-hint" data-i18n="drop_hint"></p>
+        <p class="tiny muted kd-hint" data-i18n="drop_hint">Tip: you can also drop a .txt file on this box.</p>
       </section>
 
       <section class="card kd-pane" aria-labelledby="outTitle">
         <div class="kd-head"><h2 id="outTitle"></h2><span class="kd-stats" id="outStats"></span></div>
         <div class="kd-tools no-print">
-          <button type="button" class="btn btn-primary" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_result"></span></button>
-          <button type="button" class="btn" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="dl_txt"></span></button>
-          <button type="button" class="btn" id="dlAnsiBtn" data-i18n-title="dl_ansi_title"><span aria-hidden="true">⬇</span> <span data-i18n="dl_ansi"></span></button>
+          <button type="button" class="btn btn-primary" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_result">Copy result</span></button>
+          <button type="button" class="btn" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="dl_txt">Download .txt</span></button>
+          <button type="button" class="btn" id="dlAnsiBtn" data-i18n-title="dl_ansi_title"><span aria-hidden="true">⬇</span> <span data-i18n="dl_ansi">ANSI file</span></button>
           <button type="button" class="btn" id="printBtn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
         </div>
         <div class="seg kd-view no-print" role="group" aria-labelledby="viewLabel">
-          <span id="viewLabel" data-i18n="view_label" hidden></span>
-          <button type="button" id="viewText" data-i18n="view_result" aria-pressed="true"></button>
-          <button type="button" id="viewLines" data-i18n="view_lines" aria-pressed="false"></button>
+          <span id="viewLabel" data-i18n="view_label" hidden>View</span>
+          <button type="button" id="viewText" data-i18n="view_result" aria-pressed="true">Result</button>
+          <button type="button" id="viewLines" data-i18n="view_lines" aria-pressed="false">Line by line</button>
         </div>
         <div id="output" class="kd-box kd-out no-i18n" dir="ltr" tabindex="0" role="region" aria-labelledby="outTitle"></div>
         <div id="linesView" class="kd-lines" hidden></div>
-        <p class="kd-empty" id="outEmpty" data-i18n="empty_out" hidden></p>
+        <p class="kd-empty" id="outEmpty" data-i18n="empty_out" hidden>The result appears here as soon as you type or paste.</p>
       </section>
     </div>
 
     <section class="card kd-check" id="checkCard">
       <p class="kd-status" id="status" aria-live="polite"><span class="ic" aria-hidden="true">✓</span><span id="statusText"></span></p>
-      <p class="small muted mb0" id="bigNote" data-i18n="big_note" hidden></p>
+      <p class="small muted mb0" id="bigNote" data-i18n="big_note" hidden>Long document: red marks are switched off to keep things fast. Copy and download still give the full result.</p>
       <div id="unkBox" hidden>
-        <h3 class="mb0" data-i18n="check_title"></h3>
+        <h3 class="mb0" data-i18n="check_title">Check these characters</h3>
         <p class="small muted" id="unkHint"></p>
         <div class="kd-chips" id="unkChips"></div>
       </div>
       <div id="apxBox" hidden>
-        <p class="small muted mb0" data-i18n="hint_approx"></p>
+        <p class="small muted mb0" data-i18n="hint_approx">No exact Kruti Dev key, so the closest shape was used. Please check:</p>
         <div class="kd-chips" id="apxChips" style="margin-top:8px"></div>
       </div>
-      <div class="kd-legend"><span><span class="sw u" aria-hidden="true"></span><span data-i18n="legend_unk"></span></span><span><span class="sw k" aria-hidden="true"></span><span data-i18n="legend_kept"></span></span></div>
+      <div class="kd-legend"><span><span class="sw u" aria-hidden="true"></span><span data-i18n="legend_unk">Red: not converted</span></span><span><span class="sw k" aria-hidden="true"></span><span data-i18n="legend_kept">Underlined: kept as it is</span></span></div>
     </section>
 
     <section class="card callout kd-word" id="wordHelp" style="margin-top:16px">
-      <h3 class="mt0" data-i18n="word_title"></h3>
+      <h3 class="mt0" data-i18n="word_title">Using the result in Word, PageMaker or CorelDRAW</h3>
       <ol>
-        <li data-i18n="word_1"></li>
-        <li data-i18n="word_2"></li>
-        <li data-i18n="word_3"></li>
-        <li data-i18n="word_4"></li>
+        <li data-i18n="word_1">Copy the result (or download the .txt file) and paste it into your document.</li>
+        <li data-i18n="word_2">Select the pasted text and set the font to Kruti Dev 010.</li>
+        <li data-i18n="word_3">Keep English words in an English font such as Arial or Times New Roman.</li>
+        <li data-i18n="word_4">The Kruti Dev font is not included here because it is commercial software. Most office and DTP computers already have it.</li>
       </ol>
     </section>
 
-    <p class="small muted kd-shortcuts no-print" data-i18n="shortcuts"></p>
+    <p class="small muted kd-shortcuts no-print" data-i18n="shortcuts">Keyboard: Ctrl + Enter copies the result. Ctrl + Shift + Enter swaps the direction.</p>
 
     <details class="card" id="cheat">
-      <summary data-i18n="cheat_title"></summary>
+      <summary data-i18n="cheat_title">Kruti Dev key cheat-sheet</summary>
       <div class="kd-cheat-top">
-        <p class="muted small mb0" data-i18n="cheat_intro" style="flex:1 1 320px"></p>
-        <label class="field"><span data-i18n="cheat_filter"></span><input type="search" id="cheatFilter" class="no-i18n" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <p class="muted small mb0" data-i18n="cheat_intro" style="flex:1 1 320px">Which key gives which letter in Kruti Dev 010. Kruti Dev 011, 016, 055 and DevLys 010 use the same keys.</p>
+        <label class="field"><span data-i18n="cheat_filter">Find a letter or key</span><input type="search" id="cheatFilter" class="no-i18n" dir="auto" autocomplete="off" spellcheck="false"></label>
       </div>
       <div id="cheatBody"></div>
-      <p class="muted" id="cheatNone" data-i18n="cheat_none" hidden></p>
+      <p class="muted" id="cheatNone" data-i18n="cheat_none" hidden>Nothing found.</p>
     </details>
 
     <details class="card">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas for work</summary>
       <ul class="kd-tips">
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Paste text from an old Kruti Dev file. The Unicode result appears at once and works in email, WhatsApp, websites, Google Docs and search.</li>
+        <li data-i18n="tip_2">Choose Unicode → Kruti Dev when an office, court or printing press still asks for Kruti Dev 010.</li>
+        <li data-i18n="tip_3">Red marks show characters that need a manual check. Always check names, numbers and dates before you send.</li>
+        <li data-i18n="tip_4">For letters that mix Hindi with English names, emails, file numbers or links, turn on "Keep English words…".</li>
+        <li data-i18n="tip_5">Very long files work too: open the .txt file and download the result. Nothing is uploaded.</li>
+        <li data-i18n="tip_6">Ideas for work: make old orders and office notes searchable, put notices on a website in Unicode, and send ready Kruti Dev text to the press.</li>
       </ul>
     </details>
 
     <details class="card">
-      <summary data-i18n="inside_title"></summary>
-      <p data-i18n="inside_1"></p>
-      <p data-i18n="inside_2"></p>
-      <p class="mb0" data-i18n="inside_3"></p>
+      <summary data-i18n="inside_title">How the conversion works</summary>
+      <p data-i18n="inside_1">Kruti Dev is not real Hindi text. Each key only draws a Hindi shape, so the computer stores English letters, and a phone without the font shows nonsense.</p>
+      <p data-i18n="inside_2">Unicode stores the real letters, so every phone, website and search engine understands them.</p>
+      <p class="mb0" data-i18n="inside_3">The converter first replaces the longest key groups (joined letters), then single keys. Then it moves the short i sign after the whole letter cluster and the upper r sign before it. The reverse direction does the opposite.</p>
     </details>
 
     <div class="row no-print" style="margin-top:16px; justify-content:space-between">
@@ -272,6 +273,15 @@
     <div id="printArea"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Kruti Dev - Unicode Converter</h2>
+    <p>Convert Kruti Dev 010 typing to Unicode Hindi and back, for Hindi, Marathi and Sanskrit. Your text never leaves your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Kruti Dev - Unicode Converter free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -276,12 +276,13 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Ohm's Law &amp; Circuits</h1>
+    <p class="edu-intro" data-i18n="intro">Build series and parallel circuits, watch the current flow and learn Ohm's law (V = IR) with live meters, a V–I graph and practice problems.</p>
 
     <div class="tabs cl-tabs" role="tablist">
-      <button type="button" role="tab" id="tab-lab" data-tab="lab" aria-controls="pane-lab" data-i18n="tab_lab"></button>
-      <button type="button" role="tab" id="tab-exp" data-tab="exp" aria-controls="pane-exp" data-i18n="tab_exp"></button>
-      <button type="button" role="tab" id="tab-prac" data-tab="prac" aria-controls="pane-prac" data-i18n="tab_prac"></button>
+      <button type="button" role="tab" id="tab-lab" data-tab="lab" aria-controls="pane-lab" data-i18n="tab_lab">Circuit lab</button>
+      <button type="button" role="tab" id="tab-exp" data-tab="exp" aria-controls="pane-exp" data-i18n="tab_exp">V–I experiment</button>
+      <button type="button" role="tab" id="tab-prac" data-tab="prac" aria-controls="pane-prac" data-i18n="tab_prac">Practice</button>
     </div>
 
     <!-- ===================== circuit lab ===================== -->
@@ -289,29 +290,29 @@
       <div class="cl-lab">
         <div class="card cl-diag" id="diag-card">
           <div class="row spread cl-head">
-            <h2 class="mb0" data-i18n="diagram"></h2>
+            <h2 class="mb0" data-i18n="diagram">Circuit diagram</h2>
             <button type="button" class="btn btn-sm" id="btn-fs" data-i18n="fullscreen"></button>
           </div>
           <div class="cl-stats" aria-live="polite">
-            <div class="cl-stat" id="st-req"><span class="k" data-i18n="req"></span><span class="v" id="out-req"></span></div>
-            <div class="cl-stat" id="st-i"><span class="k" data-i18n="itotal"></span><span class="v" id="out-i"></span></div>
-            <div class="cl-stat" id="st-p"><span class="k" data-i18n="ptotal"></span><span class="v" id="out-p"></span></div>
+            <div class="cl-stat" id="st-req"><span class="k" data-i18n="req">Equivalent resistance</span><span class="v" id="out-req"></span></div>
+            <div class="cl-stat" id="st-i"><span class="k" data-i18n="itotal">Total current</span><span class="v" id="out-i"></span></div>
+            <div class="cl-stat" id="st-p"><span class="k" data-i18n="ptotal">Total power</span><span class="v" id="out-p"></span></div>
           </div>
           <div class="cl-svgwrap"><svg id="cv-lab" class="cv" viewBox="0 0 640 400" role="group"></svg></div>
-          <div class="callout warning" id="warn-open" hidden data-i18n="warn_open"></div>
-          <div class="callout danger" id="warn-short" role="alert" hidden data-i18n="warn_short"></div>
+          <div class="callout warning" id="warn-open" hidden data-i18n="warn_open">The switch is open, so the circuit is broken. No current flows: the ammeter reads 0 and the bulbs stay off.</div>
+          <div class="callout danger" id="warn-short" role="alert" hidden data-i18n="warn_short">Short circuit! A plain wire joins the two ends of the load, so the resistance becomes almost 0 Ω. By I = V / R the current becomes huge: wires heat up and the cell drains fast. At home, a fuse or MCB cuts the supply to prevent fire.</div>
           <div class="callout warning" id="warn-low" hidden></div>
           <p class="callout accent small cl-note" id="bright-note" hidden></p>
           <p class="tiny muted cl-note cl-dots-line"><span class="cl-dotkey" id="dot-key"></span><span id="dots-note"></span></p>
         </div>
 
         <div class="card cl-ctrl" id="ctrl-card">
-          <h2 data-i18n="ctrl_title"></h2>
-          <span class="lbl-t" id="type-lbl" data-i18n="circuit_type"></span>
+          <h2 data-i18n="ctrl_title">Build the circuit</h2>
+          <span class="lbl-t" id="type-lbl" data-i18n="circuit_type">Circuit type</span>
           <div class="cl-presets" role="group" aria-labelledby="type-lbl" id="presets"></div>
 
           <div class="cl-sl">
-            <label class="lbl-t" for="v-range" data-i18n="battery_v"></label>
+            <label class="lbl-t" for="v-range" data-i18n="battery_v">Battery voltage (V)</label>
             <div class="cl-sl-row">
               <input type="range" id="v-range" min="1.5" max="12" step="0.5">
               <input type="number" class="cl-num" id="v-num" min="1.5" max="12" step="0.5" inputmode="decimal" data-i18n-aria-label="battery_v">
@@ -320,11 +321,11 @@
           </div>
 
           <div class="cl-sl">
-            <span class="lbl-t" data-i18n="switch_lbl"></span>
+            <span class="lbl-t" data-i18n="switch_lbl">Switch (key)</span>
             <button type="button" class="btn" id="btn-switch" aria-pressed="true"><span class="sw-ico" aria-hidden="true"></span><span id="sw-text"></span></button>
           </div>
 
-          <h3 class="cl-sub" data-i18n="resistances"></h3>
+          <h3 class="cl-sub" data-i18n="resistances">Resistances (Ω)</h3>
           <div id="r-rows">
             <div class="cl-rrow" id="r-row-1">
               <label class="cl-rname" for="r1-range">R₁</label>
@@ -348,29 +349,29 @@
 
           <div class="cl-opts">
             <div>
-              <span class="lbl-t" id="as-lbl" data-i18n="show_as"></span>
+              <span class="lbl-t" id="as-lbl" data-i18n="show_as">Show as</span>
               <div class="seg" role="group" aria-labelledby="as-lbl">
-                <button type="button" id="as-res" data-i18n="as_resistors"></button><button type="button" id="as-bulb" data-i18n="as_bulbs"></button>
+                <button type="button" id="as-res" data-i18n="as_resistors">Resistors</button><button type="button" id="as-bulb" data-i18n="as_bulbs">Bulbs</button>
               </div>
             </div>
             <div>
-              <span class="lbl-t" id="flow-lbl" data-i18n="dots_show"></span>
+              <span class="lbl-t" id="flow-lbl" data-i18n="dots_show">Moving dots show</span>
               <div class="seg" role="group" aria-labelledby="flow-lbl">
-                <button type="button" id="flow-conv" data-i18n="flow_conv"></button><button type="button" id="flow-elec" data-i18n="flow_elec"></button>
+                <button type="button" id="flow-conv" data-i18n="flow_conv">Current (+ → −)</button><button type="button" id="flow-elec" data-i18n="flow_elec">Electrons (− → +)</button>
               </div>
             </div>
-            <label class="field" for="vm-sel"><span class="lbl-t mb0" data-i18n="vm_across"></span>
+            <label class="field" for="vm-sel"><span class="lbl-t mb0" data-i18n="vm_across">Connect the voltmeter across</span>
               <select id="vm-sel"></select></label>
           </div>
 
           <div class="cl-btns">
             <button type="button" class="btn btn-danger" id="btn-short" aria-pressed="false"></button>
-            <button type="button" class="btn" id="btn-reset" data-i18n="reset_circuit"></button>
+            <button type="button" class="btn" id="btn-reset" data-i18n="reset_circuit">Reset circuit</button>
           </div>
         </div>
 
         <div class="card cl-calc" id="calc-card">
-          <h2 data-i18n="calc_title"></h2>
+          <h2 data-i18n="calc_title">Step-by-step calculation</h2>
           <div class="cl-steps" id="calc-steps"></div>
           <div class="scroll-x" style="margin-top:14px"><table class="table cl-table" id="calc-table"></table></div>
           <div class="callout success cl-check" id="calc-check" hidden></div>
@@ -379,29 +380,29 @@
 
       <div class="grid-2 cl-ref">
         <div class="card" id="legend-card">
-          <h2 data-i18n="legend_title"></h2>
+          <h2 data-i18n="legend_title">Circuit symbols</h2>
           <div class="cl-syms">
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H27M37 16H62"/><path d="M27 4V28"/><path class="thick" d="M37 10V22"/></svg><span data-i18n="sym_cell"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H15M22 16H36M43 16H62"/><path d="M15 4V28M36 4V28"/><path class="thick" d="M22 10V22M43 10V22"/></svg><span data-i18n="sym_battery"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 20H18M46 20H62"/><path d="M20 20L42 6"/><circle class="bg" cx="20" cy="20" r="3.5"/><circle class="bg" cx="44" cy="20" r="3.5"/></svg><span data-i18n="sym_switch_open"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 20H62"/><circle class="bg" cx="20" cy="20" r="3.5"/><circle class="bg" cx="44" cy="20" r="3.5"/></svg><span data-i18n="sym_switch_closed"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H14L17 8L23 24L29 8L35 24L41 8L47 24L50 16H62"/></svg><span data-i18n="sym_resistor"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H19M45 16H62"/><circle cx="32" cy="16" r="13"/><path d="M23 7L41 25M23 25L41 7"/></svg><span data-i18n="sym_bulb"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H18M46 16H62"/><circle cx="32" cy="16" r="14"/><text x="32" y="22" text-anchor="middle">A</text></svg><span data-i18n="sym_ammeter"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H18M46 16H62"/><circle cx="32" cy="16" r="14"/><text x="32" y="22" text-anchor="middle">V</text></svg><span data-i18n="sym_voltmeter"></span></div>
-            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H62M32 2V30"/><circle class="f" cx="32" cy="16" r="5"/></svg><span data-i18n="sym_joint"></span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H27M37 16H62"/><path d="M27 4V28"/><path class="thick" d="M37 10V22"/></svg><span data-i18n="sym_cell">Cell (long line = +)</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H15M22 16H36M43 16H62"/><path d="M15 4V28M36 4V28"/><path class="thick" d="M22 10V22M43 10V22"/></svg><span data-i18n="sym_battery">Battery (cells joined)</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 20H18M46 20H62"/><path d="M20 20L42 6"/><circle class="bg" cx="20" cy="20" r="3.5"/><circle class="bg" cx="44" cy="20" r="3.5"/></svg><span data-i18n="sym_switch_open">Switch / key open</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 20H62"/><circle class="bg" cx="20" cy="20" r="3.5"/><circle class="bg" cx="44" cy="20" r="3.5"/></svg><span data-i18n="sym_switch_closed">Switch / key closed</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H14L17 8L23 24L29 8L35 24L41 8L47 24L50 16H62"/></svg><span data-i18n="sym_resistor">Resistor</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H19M45 16H62"/><circle cx="32" cy="16" r="13"/><path d="M23 7L41 25M23 25L41 7"/></svg><span data-i18n="sym_bulb">Electric bulb</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H18M46 16H62"/><circle cx="32" cy="16" r="14"/><text x="32" y="22" text-anchor="middle">A</text></svg><span data-i18n="sym_ammeter">Ammeter (joined in series)</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H18M46 16H62"/><circle cx="32" cy="16" r="14"/><text x="32" y="22" text-anchor="middle">V</text></svg><span data-i18n="sym_voltmeter">Voltmeter (joined in parallel)</span></div>
+            <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H62M32 2V30"/><circle class="f" cx="32" cy="16" r="5"/></svg><span data-i18n="sym_joint">Joint of wires</span></div>
           </div>
         </div>
         <div class="card" id="formula-card">
-          <h2 data-i18n="formula_title"></h2>
+          <h2 data-i18n="formula_title">Formula sheet</h2>
           <dl class="cl-forms">
-            <div><dt data-i18n="f_ohm"></dt><dd class="math no-i18n">V = I × R &nbsp;·&nbsp; I = V / R &nbsp;·&nbsp; R = V / I</dd></div>
-            <div><dt data-i18n="f_series"></dt><dd class="math no-i18n">R = R₁ + R₂ + R₃</dd></div>
-            <div><dt data-i18n="f_parallel"></dt><dd class="math no-i18n">1/R = 1/R₁ + 1/R₂ + 1/R₃</dd></div>
-            <div><dt data-i18n="f_power"></dt><dd class="math no-i18n">P = V × I = I² × R = V² / R</dd></div>
-            <div><dt data-i18n="f_heat"></dt><dd class="math no-i18n">H = I² × R × t</dd></div>
-            <div><dt data-i18n="f_energy"></dt><dd class="math no-i18n">E = P × t &nbsp;·&nbsp; 1 kWh = 3.6 × 10⁶ J</dd></div>
-            <div><dt data-i18n="f_units"></dt><dd data-i18n="units_line"></dd></div>
+            <div><dt data-i18n="f_ohm">Ohm's law</dt><dd class="math no-i18n">V = I × R &nbsp;·&nbsp; I = V / R &nbsp;·&nbsp; R = V / I</dd></div>
+            <div><dt data-i18n="f_series">Resistors in series</dt><dd class="math no-i18n">R = R₁ + R₂ + R₃</dd></div>
+            <div><dt data-i18n="f_parallel">Resistors in parallel</dt><dd class="math no-i18n">1/R = 1/R₁ + 1/R₂ + 1/R₃</dd></div>
+            <div><dt data-i18n="f_power">Electric power</dt><dd class="math no-i18n">P = V × I = I² × R = V² / R</dd></div>
+            <div><dt data-i18n="f_heat">Heat produced (Joule's law)</dt><dd class="math no-i18n">H = I² × R × t</dd></div>
+            <div><dt data-i18n="f_energy">Electrical energy</dt><dd class="math no-i18n">E = P × t &nbsp;·&nbsp; 1 kWh = 3.6 × 10⁶ J</dd></div>
+            <div><dt data-i18n="f_units">SI units</dt><dd data-i18n="units_line">V in volt (V) · I in ampere (A) · R in ohm (Ω) · P in watt (W)</dd></div>
           </dl>
         </div>
       </div>
@@ -411,17 +412,17 @@
     <section id="pane-exp" class="cl-pane" role="tabpanel" aria-labelledby="tab-exp" hidden>
       <div class="cl-exp">
         <div class="card" id="exp-card">
-          <h2 data-i18n="exp_title"></h2>
-          <p class="muted small" data-i18n="exp_how"></p>
+          <h2 data-i18n="exp_title">Activity: how does current change with voltage?</h2>
+          <p class="muted small" data-i18n="exp_how">Use 1 cell and note the voltmeter (V) and ammeter (I) readings. Repeat with 2, 3 and 4 cells. Then plot V against I and find the slope.</p>
           <div class="cl-svgwrap"><svg id="cv-exp" class="cv" viewBox="0 0 640 400" role="group"></svg></div>
           <div class="cl-meters" aria-live="polite">
-            <div class="cl-mbox"><span class="k" data-i18n="voltmeter"></span><span class="v ltr" id="exp-v"></span></div>
-            <div class="cl-mbox am"><span class="k" data-i18n="ammeter"></span><span class="v ltr" id="exp-i"></span></div>
+            <div class="cl-mbox"><span class="k" data-i18n="voltmeter">Voltmeter</span><span class="v ltr" id="exp-v"></span></div>
+            <div class="cl-mbox am"><span class="k" data-i18n="ammeter">Ammeter</span><span class="v ltr" id="exp-i"></span></div>
           </div>
           <div class="cl-exp-ctrl">
-            <span class="lbl-t" id="exp-r-lbl" data-i18n="exp_resistor"></span>
+            <span class="lbl-t" id="exp-r-lbl" data-i18n="exp_resistor">Wire or resistor being tested</span>
             <div class="seg" role="group" aria-labelledby="exp-r-lbl">
-              <button type="button" id="exp-known" data-i18n="exp_known"></button><button type="button" id="exp-mystery" data-i18n="exp_mystery"></button>
+              <button type="button" id="exp-known" data-i18n="exp_known">Known resistor</button><button type="button" id="exp-mystery" data-i18n="exp_mystery">Mystery wire</button>
             </div>
             <div class="cl-rrow" id="exp-r-row" style="margin-top:10px">
               <label class="cl-rname" for="exp-r-range">R</label>
@@ -430,34 +431,34 @@
               <span class="cl-unit">Ω</span>
             </div>
             <div class="row" id="exp-myst-row" style="margin-top:10px">
-              <button type="button" class="btn btn-sm" id="exp-new" data-i18n="exp_new_mystery"></button>
-              <button type="button" class="btn btn-sm" id="exp-reveal" data-i18n="exp_reveal"></button>
+              <button type="button" class="btn btn-sm" id="exp-new" data-i18n="exp_new_mystery">New mystery wire</button>
+              <button type="button" class="btn btn-sm" id="exp-reveal" data-i18n="exp_reveal">Reveal R</button>
             </div>
             <p class="small muted" id="exp-lock" style="margin:8px 0 0"></p>
             <div class="cl-sl">
-              <label class="lbl-t" for="exp-cells" data-i18n="exp_cells"></label>
+              <label class="lbl-t" for="exp-cells" data-i18n="exp_cells">Number of cells (1.5 V each)</label>
               <div class="cl-sl-row" style="grid-template-columns:minmax(0,1fr) auto">
                 <input type="range" id="exp-cells" min="1" max="8" step="1">
                 <span class="cl-cellsv ltr numf" id="exp-cells-v"></span>
               </div>
             </div>
-            <label class="check" style="margin-top:12px"><input type="checkbox" id="exp-noise"> <span data-i18n="exp_noise"></span></label>
+            <label class="check" style="margin-top:12px"><input type="checkbox" id="exp-noise"> <span data-i18n="exp_noise">Add small meter errors, like a real lab</span></label>
             <div class="cl-btns">
-              <button type="button" class="btn btn-primary" id="exp-record" data-i18n="exp_record"></button>
-              <button type="button" class="btn" id="exp-quick" data-i18n="exp_quick"></button>
+              <button type="button" class="btn btn-primary" id="exp-record" data-i18n="exp_record">Record this reading</button>
+              <button type="button" class="btn" id="exp-quick" data-i18n="exp_quick">Take 4 readings (1 to 4 cells)</button>
             </div>
           </div>
         </div>
 
         <div class="card" id="exp-res-card">
-          <h2 data-i18n="exp_table"></h2>
+          <h2 data-i18n="exp_table">Observation table</h2>
           <div class="scroll-x"><table class="table cl-table" id="exp-table"></table></div>
           <div class="cl-tbl-tools">
             <button type="button" class="btn btn-sm" id="exp-csv" data-i18n="download"></button>
             <button type="button" class="btn btn-sm" id="exp-print" data-i18n="print"></button>
-            <button type="button" class="btn btn-sm btn-danger" id="exp-clear" data-i18n="clear_table"></button>
+            <button type="button" class="btn btn-sm btn-danger" id="exp-clear" data-i18n="clear_table">Clear table</button>
           </div>
-          <h3 class="cl-sub" data-i18n="graph_title"></h3>
+          <h3 class="cl-sub" data-i18n="graph_title">V–I graph</h3>
           <svg id="exp-graph" class="graph" viewBox="0 0 560 380" role="img"></svg>
           <div class="cl-result" id="exp-result" aria-live="polite"></div>
         </div>
@@ -469,41 +470,41 @@
       <div class="cl-prac">
         <div class="card" id="prac-card">
           <div class="row spread">
-            <h2 class="mb0" data-i18n="prac_title"></h2>
+            <h2 class="mb0" data-i18n="prac_title">Practice problems</h2>
             <div class="cl-score" aria-live="polite">
               <span class="badge success" id="score"></span>
               <span class="badge accent" id="streak"></span>
             </div>
           </div>
           <div class="cl-topics" role="group" data-i18n-aria-label="topic">
-            <button type="button" class="chip" id="topic-all" data-topic="all" data-i18n="topic_all"></button>
-            <button type="button" class="chip" id="topic-ohm" data-topic="ohm" data-i18n="topic_ohm"></button>
-            <button type="button" class="chip" id="topic-combo" data-topic="combo" data-i18n="topic_combo"></button>
-            <button type="button" class="chip" id="topic-power" data-topic="power" data-i18n="topic_power"></button>
+            <button type="button" class="chip" id="topic-all" data-topic="all" data-i18n="topic_all">All</button>
+            <button type="button" class="chip" id="topic-ohm" data-topic="ohm" data-i18n="topic_ohm">Ohm's law</button>
+            <button type="button" class="chip" id="topic-combo" data-topic="combo" data-i18n="topic_combo">Series &amp; parallel</button>
+            <button type="button" class="chip" id="topic-power" data-topic="power" data-i18n="topic_power">Power &amp; energy</button>
           </div>
           <p class="cl-q" id="q-text"></p>
           <p class="small muted mb0" id="q-unit-hint"></p>
           <div class="cl-ans">
-            <label class="field" for="q-ans"><span data-i18n="your_answer"></span>
+            <label class="field" for="q-ans"><span data-i18n="your_answer">Your answer</span>
               <span class="inwrap"><input type="text" id="q-ans" inputmode="decimal" autocomplete="off"><span class="u" id="q-unit"></span></span></label>
-            <button type="button" class="btn btn-primary" id="q-check" data-i18n="check_btn"></button>
-            <button type="button" class="btn btn-accent" id="q-new" data-i18n="new_problem"></button>
+            <button type="button" class="btn btn-primary" id="q-check" data-i18n="check_btn">Check</button>
+            <button type="button" class="btn btn-accent" id="q-new" data-i18n="new_problem">New problem</button>
           </div>
           <div class="callout" id="q-feedback" aria-live="polite"></div>
           <div class="cl-step" id="q-solution" hidden></div>
           <div class="row" style="margin-top:12px">
-            <button type="button" class="btn btn-sm" id="q-lab" data-i18n="try_lab" hidden></button>
-            <button type="button" class="btn btn-sm btn-danger" id="score-reset" data-i18n="reset_score"></button>
+            <button type="button" class="btn btn-sm" id="q-lab" data-i18n="try_lab" hidden>Build this circuit in the lab</button>
+            <button type="button" class="btn btn-sm btn-danger" id="score-reset" data-i18n="reset_score">Reset score</button>
           </div>
         </div>
 
         <div class="card" id="ws-card">
-          <h2 data-i18n="ws_title"></h2>
-          <p class="muted small" data-i18n="ws_note"></p>
+          <h2 data-i18n="ws_title">Printable worksheet</h2>
+          <p class="muted small" data-i18n="ws_note">Makes 10 new problems from the chosen topic, with an answer key.</p>
           <div class="row ws-tools">
-            <button type="button" class="btn btn-primary" id="ws-make" data-i18n="ws_make"></button>
-            <button type="button" class="btn" id="ws-print" data-i18n="ws_print" disabled></button>
-            <label class="check"><input type="checkbox" id="ws-ans"> <span data-i18n="ws_answers"></span></label>
+            <button type="button" class="btn btn-primary" id="ws-make" data-i18n="ws_make">Make worksheet</button>
+            <button type="button" class="btn" id="ws-print" data-i18n="ws_print" disabled>Print worksheet</button>
+            <label class="check"><input type="checkbox" id="ws-ans"> <span data-i18n="ws_answers">Print the answer key too</span></label>
           </div>
           <div id="ws-out"></div>
         </div>
@@ -511,18 +512,27 @@
     </section>
 
     <details class="card cl-help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Choose a circuit type, then drag the sliders. The meters, the step-by-step working and the speed of the moving dots change at once.</li>
+        <li data-i18n="tip2">Switch “Show as” to Bulbs and compare: bulbs in series glow dimmer than the same bulbs in parallel. That is why the wiring in our homes is in parallel.</li>
+        <li data-i18n="tip3">Tap the switch in the diagram to open or close it. Move the voltmeter across different parts: a voltmeter is always joined in parallel, an ammeter always in series.</li>
+        <li data-i18n="tip4">Classroom activity (NCERT Class 10): in the V–I experiment, take readings with 1, 2, 3 and 4 cells, plot the graph and find R from its slope. Give each group a mystery wire and see whose answer is closest.</li>
+        <li data-i18n="tip5">Press “Short-circuit the load” to discuss why a short circuit is dangerous and how fuses and MCBs keep our homes safe.</li>
+        <li data-i18n="tip6">The dots only show the direction and compare the currents. Real electrons drift very slowly (less than a millimetre per second). On a smartboard, use the full-screen button.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Ohm's Law &amp; Circuits</h2>
+    <p>Circuit simulator with live meters, glowing bulbs, series and parallel maths, a V–I graph experiment and practice for Class 10.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Ohm's Law &amp; Circuits free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

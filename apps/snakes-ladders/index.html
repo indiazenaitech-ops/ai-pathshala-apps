@@ -262,7 +262,8 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Snakes &amp; Ladders</h1>
+    <p class="edu-intro" data-i18n="intro">Play Saanp-Seedhi with 2 to 4 players or the computer, on a classic board, the Moksha Patam values board or a fair random board.</p>
 
     <!-- ===================== GAME ===================== -->
     <section class="card game" id="gameCard" data-state="idle" aria-labelledby="bannerName">
@@ -276,11 +277,11 @@
           <button type="button" class="btn btn-sm" id="soundBtn" aria-pressed="false">
             <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
             <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
-            <span class="lbl-txt" data-i18n="sound"></span>
+            <span class="lbl-txt" data-i18n="sound">Sound</span>
           </button>
           <button type="button" class="btn btn-sm" id="printBtn" data-i18n-title="print_board" data-i18n-aria-label="print_board">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
-            <span class="lbl-txt" data-i18n="print_board"></span>
+            <span class="lbl-txt" data-i18n="print_board">Print board</span>
           </button>
           <button type="button" class="btn btn-sm" id="fsBtn" data-i18n-title="fullscreen" data-i18n-aria-label="fullscreen">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
@@ -300,8 +301,8 @@
               <p id="winSub"></p>
               <ol class="win-list" id="winList"></ol>
               <div class="row">
-                <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again"></span></button>
-                <button type="button" class="btn" id="toSetupBtn" data-i18n="change_setup"></button>
+                <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">Play again</span></button>
+                <button type="button" class="btn" id="toSetupBtn" data-i18n="change_setup">Change players or board</button>
               </div>
             </div>
           </div>
@@ -328,14 +329,14 @@
           <ul class="plist" id="players"></ul>
           <p class="muted tiny rule-line" id="ruleLine"></p>
           <div class="hist">
-            <h2 data-i18n="history_title"></h2>
+            <h2 data-i18n="history_title">Moves</h2>
             <ol id="history"></ol>
           </div>
         </div>
       </div>
 
       <div class="legend" id="legend" hidden>
-        <h2 data-i18n="values_title"></h2>
+        <h2 data-i18n="values_title">Moksha Patam: what the ladders and snakes mean</h2>
         <ul class="legend-grid" id="legendList"></ul>
       </div>
     </section>
@@ -343,16 +344,16 @@
     <div class="below">
       <!-- ===================== SET-UP ===================== -->
       <section class="card setup" id="setupCard">
-        <h2 data-i18n="setup_title"></h2>
-        <span class="lbl" id="boardLbl" data-i18n="board_label"></span>
+        <h2 data-i18n="setup_title">New game</h2>
+        <span class="lbl" id="boardLbl" data-i18n="board_label">Board</span>
         <div class="boards" role="group" aria-labelledby="boardLbl" id="boardOpts">
-          <button type="button" class="bopt" data-board="classic" aria-pressed="true"><b><span aria-hidden="true">🎲 </span><span data-i18n="board_classic"></span></b><span id="hintClassic"></span></button>
-          <button type="button" class="bopt" data-board="moksha" aria-pressed="false"><b><span aria-hidden="true">🪷 </span><span data-i18n="board_moksha"></span></b><span data-i18n="board_moksha_hint"></span></button>
-          <button type="button" class="bopt" data-board="random" aria-pressed="false"><b><span aria-hidden="true">🔀 </span><span data-i18n="board_random"></span></b><span data-i18n="board_random_hint"></span></button>
+          <button type="button" class="bopt" data-board="classic" aria-pressed="true"><b><span aria-hidden="true">🎲 </span><span data-i18n="board_classic">Classic</span></b><span id="hintClassic"></span></button>
+          <button type="button" class="bopt" data-board="moksha" aria-pressed="false"><b><span aria-hidden="true">🪷 </span><span data-i18n="board_moksha">Moksha Patam</span></b><span data-i18n="board_moksha_hint">Values board: ladders are virtues, snakes are bad habits</span></button>
+          <button type="button" class="bopt" data-board="random" aria-pressed="false"><b><span aria-hidden="true">🔀 </span><span data-i18n="board_random">Random fair board</span></b><span data-i18n="board_random_hint">A new board each game, made with fair rules</span></button>
         </div>
 
         <div style="margin-top:14px">
-          <span class="lbl" id="countLbl" data-i18n="players_label"></span>
+          <span class="lbl" id="countLbl" data-i18n="players_label">Number of players</span>
           <div class="seg" role="group" aria-labelledby="countLbl" id="countSeg">
             <button type="button" data-n="2" aria-pressed="true">2</button>
             <button type="button" data-n="3" aria-pressed="false">3</button>
@@ -362,47 +363,56 @@
         <div id="playerRows" style="margin-top:12px"></div>
 
         <fieldset class="rules">
-          <legend data-i18n="rules_label"></legend>
-          <p class="small muted mb0" data-i18n="rules_note"></p>
-          <label class="check"><input type="checkbox" id="ruleExact"> <span><span data-i18n="rule_exact"></span><small data-i18n="rule_exact_hint"></small></span></label>
-          <label class="check sub" id="bounceWrap"><input type="checkbox" id="ruleBounce"> <span><span data-i18n="rule_bounce"></span><small data-i18n="rule_bounce_hint"></small></span></label>
-          <label class="check"><input type="checkbox" id="ruleSix"> <span data-i18n="rule_six"></span></label>
-          <label class="check sub" id="threeWrap"><input type="checkbox" id="ruleThree"> <span><span data-i18n="rule_three"></span><small data-i18n="rule_three_hint"></small></span></label>
-          <label class="check"><input type="checkbox" id="ruleStart6"> <span><span data-i18n="rule_start6"></span><small data-i18n="rule_start6_hint"></small></span></label>
+          <legend data-i18n="rules_label">House rules</legend>
+          <p class="small muted mb0" data-i18n="rules_note">We follow the common Indian rules: one dice, tokens start off the board, ladders take you up, snakes take you down, first to 100 wins.</p>
+          <label class="check"><input type="checkbox" id="ruleExact"> <span><span data-i18n="rule_exact">Need the exact number to reach 100</span><small data-i18n="rule_exact_hint">If the roll goes past 100, the token stays where it is.</small></span></label>
+          <label class="check sub" id="bounceWrap"><input type="checkbox" id="ruleBounce"> <span><span data-i18n="rule_bounce">Bounce back instead</span><small data-i18n="rule_bounce_hint">Walk to 100 and back by the extra squares (98 + 5 = 97).</small></span></label>
+          <label class="check"><input type="checkbox" id="ruleSix"> <span data-i18n="rule_six">A 6 gives another roll</span></label>
+          <label class="check sub" id="threeWrap"><input type="checkbox" id="ruleThree"> <span><span data-i18n="rule_three">Three 6s in a row cancel the turn</span><small data-i18n="rule_three_hint">The token goes back to where the turn began.</small></span></label>
+          <label class="check"><input type="checkbox" id="ruleStart6"> <span><span data-i18n="rule_start6">Start only with a 6</span><small data-i18n="rule_start6_hint">A token comes on to square 1 only when you roll a 6.</small></span></label>
         </fieldset>
 
-        <p class="callout warning small" id="dirtyNote" hidden data-i18n="setup_dirty"></p>
+        <p class="callout warning small" id="dirtyNote" hidden data-i18n="setup_dirty">Your changes will be used in the next game. Press "Start new game".</p>
         <div class="row start-row">
-          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game"></span></button>
-          <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset_all"></button>
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game">Start new game</span></button>
+          <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset_all">Reset everything</button>
         </div>
-        <p class="tiny muted mb0" style="margin-top:10px"><span aria-hidden="true">🔒 </span><span data-i18n="saved_note"></span></p>
+        <p class="tiny muted mb0" style="margin-top:10px"><span aria-hidden="true">🔒 </span><span data-i18n="saved_note">The game saves itself on this device, so you can close it and continue later.</span></p>
       </section>
 
       <div class="side-col">
         <!-- ===================== DID YOU KNOW ===================== -->
         <section class="card dyk" id="dyk">
-          <h2><span aria-hidden="true">🪷 </span><span data-i18n="dyk_title"></span></h2>
-          <p data-i18n="dyk_1"></p>
-          <p data-i18n="dyk_2"></p>
-          <p data-i18n="dyk_3"></p>
+          <h2><span aria-hidden="true">🪷 </span><span data-i18n="dyk_title">Did you know? Saanp-Seedhi began in India</span></h2>
+          <p data-i18n="dyk_1">Snakes &amp; Ladders comes from old Indian board games called Moksha Patam and Gyan Chaupar ("the game of knowledge"). In popular accounts it is believed to have been made by the 13th-century saint Gyandev to teach children right from wrong.</p>
+          <p data-i18n="dyk_2">On the old boards, ladders stood for virtues such as faith, generosity and knowledge, and snakes for vices such as anger, lying and theft. The last square meant moksha (freedom). The old boards usually had more snakes than ladders: the good path takes effort!</p>
+          <p data-i18n="dyk_3">Families coming back from India took the game to England in the 1890s, where it was sold as "Snakes and Ladders". In India it still has many names: Saanp-Seedhi, Parama Padam, Paramapada Sopanam and more.</p>
         </section>
 
         <details class="card help">
           <summary><strong data-i18n="help"></strong></summary>
           <ul>
-            <li data-i18n="help_1"></li>
-            <li data-i18n="help_2"></li>
-            <li data-i18n="help_3"></li>
-            <li data-i18n="help_4"></li>
-            <li data-i18n="help_5"></li>
-            <li data-i18n="help_6"></li>
+            <li data-i18n="help_1">Choose a board, the number of players (2 to 4) and who plays each token: a person or the computer. Then press "Start new game".</li>
+            <li data-i18n="help_2">Roll with the big dice, the Space key or a tap on the board. The token walks one square at a time, climbs up ladders and slides down snakes.</li>
+            <li data-i18n="help_3">Family tip: play on one phone and pass it around, youngest first. The game saves itself, so you can stop for dinner and carry on later.</li>
+            <li data-i18n="help_4">For small children: count the squares aloud as the token walks. It is easy counting practice up to 100.</li>
+            <li data-i18n="help_5">Classroom idea: put the Moksha Patam board on the projector (Full screen). When someone lands on a ladder or a snake, ask the class: when did you show this virtue? How can we avoid this habit?</li>
+            <li data-i18n="help_6">Every token has its own colour and shape, so colour-blind players can follow too. Print the board to play on paper with a real dice.</li>
           </ul>
         </details>
       </div>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Snakes &amp; Ladders</h2>
+    <p>Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Snakes &amp; Ladders free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

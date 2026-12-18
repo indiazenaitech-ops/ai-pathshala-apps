@@ -145,13 +145,14 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="la-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Land Area Converter &amp; Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">Convert bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with the values used in your state, find the area of a plot from its sides, and work out the land price.</p>
+    <p class="la-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Works offline. Nothing you type leaves this device.</span></p>
 
     <nav class="la-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
-      <button type="button" role="tab" id="tab-convert" data-tab="convert" aria-controls="p-convert"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_convert"></span></button>
-      <button type="button" role="tab" id="tab-plot" data-tab="plot" aria-controls="p-plot"><span class="ic" aria-hidden="true">📐</span><span data-i18n="tab_plot"></span></button>
-      <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="p-price"><span class="ic" aria-hidden="true">₹</span><span data-i18n="tab_price"></span></button>
+      <button type="button" role="tab" id="tab-convert" data-tab="convert" aria-controls="p-convert"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_convert">Convert</span></button>
+      <button type="button" role="tab" id="tab-plot" data-tab="plot" aria-controls="p-plot"><span class="ic" aria-hidden="true">📐</span><span data-i18n="tab_plot">Plot area</span></button>
+      <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="p-price"><span class="ic" aria-hidden="true">₹</span><span data-i18n="tab_price">Price</span></button>
     </nav>
 
     <!-- 1. Convert -->
@@ -160,7 +161,7 @@
         <div class="stack">
           <section class="card stack">
             <div class="field">
-              <label for="state" class="la-lbl" data-i18n="state_label"></label>
+              <label for="state" class="la-lbl" data-i18n="state_label">Your state / UT</label>
               <select id="state"></select>
             </div>
             <div class="field">
@@ -171,17 +172,17 @@
               <label for="custom-f" class="la-lbl" id="custom-lbl"></label>
               <div class="la-row">
                 <div class="field"><input id="custom-f" class="la-in num" type="text" inputmode="decimal" autocomplete="off" data-i18n-placeholder="custom_ph"></div>
-                <div class="field"><label for="custom-u" class="la-sr" data-i18n="unit_label"></label><select id="custom-u"></select></div>
+                <div class="field"><label for="custom-u" class="la-sr" data-i18n="unit_label">Unit</label><select id="custom-u"></select></div>
               </div>
               <p class="la-note" id="custom-hint"></p>
             </div>
             <div class="la-row">
               <div class="field">
-                <label for="val" class="la-lbl" data-i18n="value_label"></label>
+                <label for="val" class="la-lbl" data-i18n="value_label">Area</label>
                 <input id="val" class="la-in num" type="text" inputmode="decimal" autocomplete="off">
               </div>
               <div class="field">
-                <label for="unit" class="la-lbl" data-i18n="unit_label"></label>
+                <label for="unit" class="la-lbl" data-i18n="unit_label">Unit</label>
                 <select id="unit"></select>
               </div>
             </div>
@@ -193,27 +194,27 @@
             <div class="la-also" id="headline-also"></div>
             <p class="la-words" id="words"></p>
             <div class="la-tools no-print">
-              <label class="check"><input type="checkbox" id="more"><span data-i18n="more_dec"></span></label>
+              <label class="check"><input type="checkbox" id="more"><span data-i18n="more_dec">More decimals</span></label>
               <button type="button" class="btn btn-sm" id="copy-btn">📋 <span data-i18n="copy"></span></button>
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
           <section class="card">
-            <h2 data-i18n="size_title"></h2>
+            <h2 data-i18n="size_title">How big is that?</h2>
             <ul class="la-size" id="size"></ul>
-            <p class="la-note" style="margin-top:8px" data-i18n="cmp_note"></p>
+            <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">Sizes used: cricket pitch 22 yards × 10 ft (660 sq ft), badminton court 13.4 m × 6.1 m, 2BHK flat about 900 sq ft, kabaddi court 13 m × 10 m, football field 105 m × 68 m.</p>
           </section>
         </div>
         <div class="stack">
           <section class="card">
-            <h2 data-i18n="table_title"></h2>
+            <h2 data-i18n="table_title">Same area in every unit</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note"></p>
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">Please note: traditional units like bigha, katha and nali change from state to state, and even from district to district. For a sale deed or registry, go by your land record (khatauni, 7/12, patta, RTC, jamabandi) and ask the local revenue office (tehsil or patwari).</p>
           <section class="card la-hist-card">
             <div class="row spread">
-              <h2 class="mb0" data-i18n="history_title"></h2>
+              <h2 class="mb0" data-i18n="history_title">Recent</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
             </div>
             <div class="la-hist" id="history"></div>
@@ -228,20 +229,20 @@
         <div class="stack">
           <section class="card stack">
             <div class="field">
-              <span class="la-lbl" id="shape-lbl" data-i18n="shape_label"></span>
+              <span class="la-lbl" id="shape-lbl" data-i18n="shape_label">Shape of the plot</span>
               <div class="seg la-seg" id="shape" role="group" aria-labelledby="shape-lbl">
-                <button type="button" data-s="rect" data-i18n="sh_rect"></button>
-                <button type="button" data-s="tri" data-i18n="sh_tri"></button>
-                <button type="button" data-s="quad" data-i18n="sh_quad"></button>
-                <button type="button" data-s="many" data-i18n="sh_many"></button>
+                <button type="button" data-s="rect" data-i18n="sh_rect">Rectangle</button>
+                <button type="button" data-s="tri" data-i18n="sh_tri">Triangle</button>
+                <button type="button" data-s="quad" data-i18n="sh_quad">Four sides</button>
+                <button type="button" data-s="many" data-i18n="sh_many">Many sides</button>
               </div>
             </div>
             <div class="field">
-              <span class="la-lbl" id="lenu-lbl" data-i18n="len_unit"></span>
+              <span class="la-lbl" id="lenu-lbl" data-i18n="len_unit">Measure sides in</span>
               <div class="seg la-seg" id="lenu" role="group" aria-labelledby="lenu-lbl">
-                <button type="button" data-l="ft" data-i18n="len_ft"></button>
-                <button type="button" data-l="m" data-i18n="len_m"></button>
-                <button type="button" data-l="yd" data-i18n="len_yd"></button>
+                <button type="button" data-l="ft" data-i18n="len_ft">Feet</button>
+                <button type="button" data-l="m" data-i18n="len_m">Metre</button>
+                <button type="button" data-l="yd" data-i18n="len_yd">Gaj (yard)</button>
               </div>
             </div>
             <p class="la-note" id="shape-hint"></p>
@@ -256,22 +257,22 @@
         <div class="stack">
           <section class="card la-result" aria-live="polite">
             <dl class="la-kv" style="margin-top:0">
-              <div class="big"><dt data-i18n="area_res"></dt><dd id="plot-area"></dd></div>
-              <div><dt data-i18n="perim"></dt><dd id="plot-perim"></dd></div>
+              <div class="big"><dt data-i18n="area_res">Area</dt><dd id="plot-area"></dd></div>
+              <div><dt data-i18n="perim">Boundary (perimeter)</dt><dd id="plot-perim"></dd></div>
             </dl>
             <p class="la-note" style="margin-top:6px" id="perim-note"></p>
             <p class="la-words" id="plot-words"></p>
             <div class="la-tools no-print">
-              <button type="button" class="btn btn-sm btn-primary" id="plot-to-price" data-i18n="use_price"></button>
-              <button type="button" class="btn btn-sm" id="plot-to-conv" data-i18n="use_convert"></button>
+              <button type="button" class="btn btn-sm btn-primary" id="plot-to-price" data-i18n="use_price">Find the price</button>
+              <button type="button" class="btn btn-sm" id="plot-to-conv" data-i18n="use_convert">Show in Convert</button>
             </div>
           </section>
           <section class="card">
-            <h2 data-i18n="steps_title"></h2>
+            <h2 data-i18n="steps_title">Steps</h2>
             <ol class="la-steps" id="plot-steps"></ol>
           </section>
           <section class="card">
-            <h2 data-i18n="table_title"></h2>
+            <h2 data-i18n="table_title">Same area in every unit</h2>
             <table class="table la-tbl" id="plot-table"></table>
           </section>
         </div>
@@ -283,52 +284,52 @@
       <div class="la-two">
         <div class="stack">
           <section class="card stack">
-            <h2 class="mb0" data-i18n="pr_total_title"></h2>
+            <h2 class="mb0" data-i18n="pr_total_title">Price of a plot</h2>
             <div class="la-row">
-              <div class="field"><label for="pr-area" class="la-lbl" data-i18n="pr_area"></label><input id="pr-area" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
-              <div class="field"><label for="pr-area-u" class="la-lbl" data-i18n="unit_label"></label><select id="pr-area-u"></select></div>
+              <div class="field"><label for="pr-area" class="la-lbl" data-i18n="pr_area">Area</label><input id="pr-area" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="pr-area-u" class="la-lbl" data-i18n="unit_label">Unit</label><select id="pr-area-u"></select></div>
             </div>
             <div class="row">
-              <button type="button" class="btn btn-sm" id="pr-from-conv" data-i18n="from_conv"></button>
-              <button type="button" class="btn btn-sm" id="pr-from-plot" data-i18n="from_plot"></button>
+              <button type="button" class="btn btn-sm" id="pr-from-conv" data-i18n="from_conv">Use area from Convert</button>
+              <button type="button" class="btn btn-sm" id="pr-from-plot" data-i18n="from_plot">Use plot area</button>
             </div>
             <div class="la-row">
-              <div class="field"><label for="pr-rate" class="la-lbl" data-i18n="pr_rate"></label><input id="pr-rate" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
-              <div class="field"><label for="pr-rate-u" class="la-lbl" data-i18n="pr_per"></label><select id="pr-rate-u"></select></div>
+              <div class="field"><label for="pr-rate" class="la-lbl" data-i18n="pr_rate">Rate in ₹</label><input id="pr-rate" class="la-in num" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="pr-rate-u" class="la-lbl" data-i18n="pr_per">per</label><select id="pr-rate-u"></select></div>
             </div>
             <p class="la-err" id="pr-err" role="alert"></p>
           </section>
           <section class="card la-result" aria-live="polite">
-            <div class="la-from" data-i18n="pr_total"></div>
+            <div class="la-from" data-i18n="pr_total">Total price</div>
             <div class="la-total" id="pr-total"></div>
             <div class="la-inw" id="pr-words"></div>
             <p class="la-note" style="margin-top:6px" id="pr-calc"></p>
           </section>
           <section class="card stack">
-            <h2 class="mb0" data-i18n="cmp_title"></h2>
+            <h2 class="mb0" data-i18n="cmp_title">Compare two plots</h2>
             <div class="la-cmp">
               <fieldset>
-                <legend data-i18n="plot_a"></legend>
+                <legend data-i18n="plot_a">Plot A</legend>
                 <div class="la-row">
-                  <div class="field"><label for="ca-area" data-i18n="pr_area"></label><input id="ca-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
-                  <div class="field"><label for="ca-u" data-i18n="unit_label"></label><select id="ca-u"></select></div>
+                  <div class="field"><label for="ca-area" data-i18n="pr_area">Area</label><input id="ca-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                  <div class="field"><label for="ca-u" data-i18n="unit_label">Unit</label><select id="ca-u"></select></div>
                 </div>
-                <div class="field"><label for="ca-price" data-i18n="pr_price"></label><input id="ca-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                <div class="field"><label for="ca-price" data-i18n="pr_price">Total price (₹)</label><input id="ca-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
               </fieldset>
               <fieldset>
-                <legend data-i18n="plot_b"></legend>
+                <legend data-i18n="plot_b">Plot B</legend>
                 <div class="la-row">
-                  <div class="field"><label for="cb-area" data-i18n="pr_area"></label><input id="cb-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
-                  <div class="field"><label for="cb-u" data-i18n="unit_label"></label><select id="cb-u"></select></div>
+                  <div class="field"><label for="cb-area" data-i18n="pr_area">Area</label><input id="cb-area" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                  <div class="field"><label for="cb-u" data-i18n="unit_label">Unit</label><select id="cb-u"></select></div>
                 </div>
-                <div class="field"><label for="cb-price" data-i18n="pr_price"></label><input id="cb-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+                <div class="field"><label for="cb-price" data-i18n="pr_price">Total price (₹)</label><input id="cb-price" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
               </fieldset>
             </div>
             <div id="cmp-out" aria-live="polite"></div>
           </section>
         </div>
         <section class="card">
-          <h2 data-i18n="pr_rates_title"></h2>
+          <h2 data-i18n="pr_rates_title">Same rate in other units</h2>
           <p class="la-note" id="pr-rates-for"></p>
           <table class="table la-tbl" id="pr-rates"></table>
         </section>
@@ -336,9 +337,9 @@
     </section>
 
     <details class="card no-print">
-      <summary data-i18n="howto_title"></summary>
+      <summary data-i18n="howto_title">How to use · ideas</summary>
       <ul>
-        <li data-i18n="tip_buyer"></li><li data-i18n="tip_farmer"></li><li data-i18n="tip_custom"></li><li data-i18n="tip_plot"></li><li data-i18n="tip_class"></li><li data-i18n="tip_share"></li>
+        <li data-i18n="tip_buyer">Buying a plot: type the size from the papers, pick your state and see it in sq ft, gaj and acre. In Price, type the rate to see the total in lakh and crore, and compare two plots by their rate per sq ft.</li><li data-i18n="tip_farmer">Farmers: keep the bigha, katha or guntha you use and see the same land in acre and hectare (government schemes and records often use hectare).</li><li data-i18n="tip_custom">If your village uses a different bigha (or katha, nali …), choose "My own value" and type how many sq ft it is. The app remembers it.</li><li data-i18n="tip_plot">Plot with uneven sides? Choose "Four sides" and measure all 4 sides and one diagonal with a tape. The app splits it into two triangles and adds them up.</li><li data-i18n="tip_class">Class activity: in groups, measure your school playground or classroom with a measuring tape. Find its area, compare it with a cricket pitch, and work out how many such playgrounds make one acre.</li><li data-i18n="tip_share">Copy a result or share it on WhatsApp. The link opens the same conversion on the other phone.</li>
       </ul>
     </details>
     <div class="row no-print">
@@ -347,6 +348,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Land Area Converter &amp; Calculator</h2>
+    <p>Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Land Area Converter &amp; Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

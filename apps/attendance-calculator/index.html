@@ -115,18 +115,19 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Attendance Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">Check your own attendance percentage, see how many classes you must attend to reach the required level, and how many you can still miss.</p>
     <p class="muted small privacy">🔒 <span data-i18n="saved_local"></span></p>
 
     <div class="callout ex-note no-print" id="exNote" hidden>
-      <p data-i18n="ex_note"></p>
-      <button class="btn btn-sm" id="btnClearEx" data-i18n="ex_clear"></button>
+      <p data-i18n="ex_note">These are example numbers. Type your own over them.</p>
+      <button class="btn btn-sm" id="btnClearEx" data-i18n="ex_clear">Clear the example</button>
     </div>
 
     <section class="card">
       <div class="target">
         <label class="field">
-          <span class="lbl" data-i18n="target_label"></span>
+          <span class="lbl" data-i18n="target_label">Required attendance</span>
           <span class="target-in"><input id="target" type="text" inputmode="decimal" maxlength="5" dir="ltr" autocomplete="off"><b>%</b></span>
         </label>
         <div class="seg no-print" id="targetSeg" role="group" data-i18n-aria-label="target_label">
@@ -137,23 +138,23 @@
           <button type="button" data-t="85">85%</button>
         </div>
       </div>
-      <p class="muted small" style="margin:8px 0 0" data-i18n="target_hint"></p>
+      <p class="muted small" style="margin:8px 0 0" data-i18n="target_hint">Many schools and colleges ask for 75%. Change it if your rule is different.</p>
       <p class="callout danger msg small" id="targetErr" role="alert" style="margin:8px 0 0"></p>
     </section>
 
     <section class="card gap">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabOverall" data-tab="overall" aria-controls="pOverall" data-i18n="tab_overall"></button>
-        <button type="button" role="tab" id="tabSubjects" data-tab="subjects" aria-controls="pSubjects" data-i18n="tab_subjects"></button>
-        <button type="button" role="tab" id="tabPlanner" data-tab="planner" aria-controls="pPlanner" data-i18n="tab_planner"></button>
+        <button type="button" role="tab" id="tabOverall" data-tab="overall" aria-controls="pOverall" data-i18n="tab_overall">Overall</button>
+        <button type="button" role="tab" id="tabSubjects" data-tab="subjects" aria-controls="pSubjects" data-i18n="tab_subjects">Subject-wise</button>
+        <button type="button" role="tab" id="tabPlanner" data-tab="planner" aria-controls="pPlanner" data-i18n="tab_planner">Term planner</button>
       </div>
 
       <!-- overall -->
       <div id="pOverall" role="tabpanel" aria-labelledby="tabOverall">
         <div class="two">
-          <label class="field"><span class="lbl" data-i18n="held_label"></span>
+          <label class="field"><span class="lbl" data-i18n="held_label">Classes held so far</span>
             <input id="held" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="40"></label>
-          <label class="field"><span class="lbl" data-i18n="att_label"></span>
+          <label class="field"><span class="lbl" data-i18n="att_label">Classes you attended</span>
             <input id="att" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="30"></label>
         </div>
         <div class="res" id="ovRes" aria-live="polite">
@@ -163,7 +164,7 @@
             <div class="res-top"><span class="res-pct" id="ovPct"></span><span class="badge" id="ovBadge"></span></div>
             <div class="bar" aria-hidden="true"><div class="bar-fill" id="ovFill"></div><div class="bar-mark" id="ovMark"><span id="ovMarkT"></span></div></div>
             <p class="res-msg" id="ovMsg"></p>
-            <p class="work-h" data-i18n="work_title"></p>
+            <p class="work-h" data-i18n="work_title">How this is worked out</p>
             <ul class="work" id="ovWork"></ul>
           </div>
         </div>
@@ -175,12 +176,12 @@
         <div class="sub-list" id="subList"></div>
         <p class="muted msg" id="subEmpty"></p>
         <div class="row no-print">
-          <button class="btn btn-primary" id="btnAddSub" type="button">＋ <span data-i18n="add_subject"></span></button>
-          <button class="btn" id="btnSample" type="button" data-i18n="load_sample"></button>
-          <button class="btn btn-danger" id="btnClearSubs" type="button" data-i18n="clear_all"></button>
+          <button class="btn btn-primary" id="btnAddSub" type="button">＋ <span data-i18n="add_subject">Add subject</span></button>
+          <button class="btn" id="btnSample" type="button" data-i18n="load_sample">Fill an example</button>
+          <button class="btn btn-danger" id="btnClearSubs" type="button" data-i18n="clear_all">Remove all</button>
         </div>
         <div class="panel tot" id="subTotal" aria-live="polite" hidden>
-          <h3 data-i18n="sub_total"></h3>
+          <h3 data-i18n="sub_total">All subjects together</h3>
           <div class="res-top"><span class="res-pct" id="totPct"></span><span class="badge" id="totBadge"></span><span class="muted num" id="totCount"></span></div>
           <p class="res-msg" id="totMsg"></p>
           <p class="muted small" id="totNote" style="margin:6px 0 0"></p>
@@ -190,11 +191,11 @@
       <!-- planner -->
       <div id="pPlanner" role="tabpanel" aria-labelledby="tabPlanner" hidden>
         <div class="three">
-          <label class="field"><span class="lbl" data-i18n="held_label"></span>
+          <label class="field"><span class="lbl" data-i18n="held_label">Classes held so far</span>
             <input id="pHeld" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="40"></label>
-          <label class="field"><span class="lbl" data-i18n="att_label"></span>
+          <label class="field"><span class="lbl" data-i18n="att_label">Classes you attended</span>
             <input id="pAtt" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="30"></label>
-          <label class="field"><span class="lbl" data-i18n="plan_left"></span>
+          <label class="field"><span class="lbl" data-i18n="plan_left">Classes still left this term</span>
             <input id="left" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="30"></label>
         </div>
         <div class="res" id="plRes" aria-live="polite">
@@ -207,7 +208,7 @@
               <div class="tile"><div class="tile-l" id="plLimitL"></div><div class="tile-v" id="plLimit"></div></div>
               <div class="tile"><div class="tile-l" id="plWorstL"></div><div class="tile-v" id="plWorst"></div></div>
             </div>
-            <p class="work-h" data-i18n="work_title"></p>
+            <p class="work-h" data-i18n="work_title">How this is worked out</p>
             <ul class="work" id="plWork"></ul>
           </div>
         </div>
@@ -222,15 +223,24 @@
     <details class="card gap no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Count classes, not days: if a subject has 2 periods in a day, that is 2 classes.</li>
+        <li data-i18n="tip2">“Attend the next 16” means 16 classes one after another, with no absence in between.</li>
+        <li data-i18n="tip3">Use “Subject-wise” if your college checks the percentage in every subject, not only overall.</li>
+        <li data-i18n="tip4">Percentages are rounded down, so 74.99% is never shown as 75%. Rules for medical leave differ, so ask your teacher.</li>
+        <li data-i18n="tip5">Class activity: everyone works out one example by hand first, then checks it with the app and explains the formula.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Attendance Calculator</h2>
+    <p>Your attendance %, classes you must attend to reach 75%, classes you can still miss, subject-wise tracking and a term planner.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Attendance Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

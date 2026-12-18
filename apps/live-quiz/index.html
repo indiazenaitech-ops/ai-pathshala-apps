@@ -216,9 +216,10 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" id="intro" data-i18n="intro"></p>
-    <div class="callout warning lq-banner" id="demoBanner" hidden><span aria-hidden="true">🧪 </span><span data-i18n="demo_banner"></span></div>
-    <div class="callout danger lq-banner" id="offlineBanner" role="status" hidden><span data-i18n="offline_banner"></span></div>
+<h1 class="edu-static-title" id="edu-static-title">Live Class Quiz</h1>
+    <p class="edu-intro" id="intro" data-i18n="intro">Host a live quiz on the projector. Sign in with Google to run it online. Students join on their phones with a code and a nickname (no sign-up), answer each question and see who is on top.</p>
+    <div class="callout warning lq-banner" id="demoBanner" hidden><span aria-hidden="true">🧪 </span><span data-i18n="demo_banner">Demo mode: this works on this one device only. To try it, open the student page in another tab. To play on students' phones, open apnipathshala.ai/teacher and sign in with Google.</span></div>
+    <div class="callout danger lq-banner" id="offlineBanner" role="status" hidden><span data-i18n="offline_banner">No internet connection. Answers from students may not arrive.</span></div>
 
     <section id="v-loading" class="card center muted" aria-busy="true"><span data-i18n="loading"></span></section>
 
@@ -226,12 +227,12 @@
     <section id="v-signin" hidden>
       <div class="card signin">
         <div class="signin-icon" aria-hidden="true">📡</div>
-        <h2 data-i18n="signin_title"></h2>
-        <p class="muted" data-i18n="signin_text"></p>
+        <h2 data-i18n="signin_title">Sign in with Google — free for teachers</h2>
+        <p class="muted" data-i18n="signin_text">Your quizzes are saved online, so you can use them on any computer. Students never sign in: they join with a code and a nickname.</p>
         <button class="btn btn-lg signin-btn" id="signIn" type="button"></button>
-        <p class="callout warning" id="inappHint" hidden data-i18n="inapp_hint"></p>
+        <p class="callout warning" id="inappHint" hidden data-i18n="inapp_hint">Google sign-in does not work inside apps like WhatsApp. Open this page in Chrome.</p>
         <div class="callout danger" id="signinErr" role="alert" hidden></div>
-        <p class="small muted legal-links"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy"></a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms"></a></p>
+        <p class="small muted legal-links"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy">Privacy policy</a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms">Terms of use</a></p>
       </div>
     </section>
 
@@ -240,39 +241,39 @@
       <div class="dash-top">
         <div class="who"><span class="avatar" id="avatar" aria-hidden="true"></span><h2 id="hello"></h2></div>
         <div class="dash-acts">
-          <button class="btn btn-primary" id="newQuiz" type="button"><span aria-hidden="true">+</span><span data-i18n="new_quiz"></span></button>
-          <button class="btn" id="importQm" type="button"><span aria-hidden="true">❓</span><span data-i18n="import_qm"></span></button>
-          <button class="btn" id="importFile" type="button"><span aria-hidden="true">📄</span><span data-i18n="import_file"></span></button>
+          <button class="btn btn-primary" id="newQuiz" type="button"><span aria-hidden="true">+</span><span data-i18n="new_quiz">New quiz</span></button>
+          <button class="btn" id="importQm" type="button"><span aria-hidden="true">❓</span><span data-i18n="import_qm">Import from Quiz Maker on this device</span></button>
+          <button class="btn" id="importFile" type="button"><span aria-hidden="true">📄</span><span data-i18n="import_file">Import JSON / CSV</span></button>
         </div>
       </div>
-      <p class="tiny muted import-hint" data-i18n="import_hint"></p>
+      <p class="tiny muted import-hint" data-i18n="import_hint">CSV columns: question, option 1 to option 6, correct (1–6 or A–F), explanation.</p>
       <div class="dash-grid">
         <section class="card stack" id="quizCard">
-          <h2 data-i18n="my_quizzes"></h2>
+          <h2 data-i18n="my_quizzes">My quizzes</h2>
           <div id="quizList" aria-live="polite"></div>
         </section>
         <div>
           <section class="card stack dash-card" id="settingsCard">
-            <h3 data-i18n="settings_title"></h3>
-            <div class="field"><span data-i18n="time_per_q"></span><div class="seg" id="timeSeg" role="group"></div></div>
-            <label class="check"><input type="checkbox" id="shufQ"><span data-i18n="shuffle_q"></span></label>
-            <label class="check"><input type="checkbox" id="shufO"><span data-i18n="shuffle_o"></span></label>
+            <h3 data-i18n="settings_title">Settings for live quizzes</h3>
+            <div class="field"><span data-i18n="time_per_q">Time for each question</span><div class="seg" id="timeSeg" role="group"></div></div>
+            <label class="check"><input type="checkbox" id="shufQ"><span data-i18n="shuffle_q">Shuffle the questions</span></label>
+            <label class="check"><input type="checkbox" id="shufO"><span data-i18n="shuffle_o">Shuffle the answer options</span></label>
           </section>
           <section class="card stack dash-card" id="accountCard">
-            <h3 data-i18n="account"></h3>
+            <h3 data-i18n="account">Your account</h3>
             <div class="acc-row"><span class="avatar" id="avatar2" aria-hidden="true"></span><div><b id="accName"></b><div class="small muted no-i18n" id="accEmail"></div></div></div>
             <p class="small muted mb0" id="dataNote"></p>
             <div class="row">
-              <button class="btn" id="signOut" type="button" data-i18n="sign_out"></button>
-              <button class="btn btn-danger" id="deleteAccount" type="button" data-i18n="delete_account"></button>
+              <button class="btn" id="signOut" type="button" data-i18n="sign_out">Sign out</button>
+              <button class="btn btn-danger" id="deleteAccount" type="button" data-i18n="delete_account">Delete my account and data</button>
             </div>
-            <p class="small mb0 legal-links"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy"></a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms"></a></p>
+            <p class="small mb0 legal-links"><a class="lnk-privacy" href="../../legal/privacy.html" data-i18n="privacy">Privacy policy</a> · <a class="lnk-terms" href="../../legal/terms.html" data-i18n="terms">Terms of use</a></p>
           </section>
         </div>
       </div>
       <section class="card stack" id="sessCard">
-        <h2 data-i18n="past_sessions"></h2>
-        <p class="small muted mb0" data-i18n="keep_note"></p>
+        <h2 data-i18n="past_sessions">Past sessions</h2>
+        <p class="small muted mb0" data-i18n="keep_note">Results are deleted after 30 days. Download the CSV to keep them.</p>
         <div id="sessList" aria-live="polite"></div>
       </section>
     </section>
@@ -288,15 +289,15 @@
           <span class="badge primary hcode" id="hCode"></span>
           <span class="grow"></span>
           <button class="btn btn-sm" id="fsBtn" type="button"><span aria-hidden="true">⛶</span><span data-i18n="fullscreen"></span></button>
-          <button class="btn btn-sm" id="hBack" type="button" data-i18n="back_dash"></button>
+          <button class="btn btn-sm" id="hBack" type="button" data-i18n="back_dash">Back to my quizzes</button>
         </div>
         <div class="callout danger" id="hMsg" role="alert" hidden></div>
         <div class="hstage" id="hStage" aria-live="polite"></div>
         <div class="hctrl">
-          <span class="small muted" id="hKeys" data-i18n="keys_hint"></span>
+          <span class="small muted" id="hKeys" data-i18n="keys_hint">Keyboard: Space or → for next</span>
           <span class="grow"></span>
-          <button class="btn btn-danger" id="endBtn" type="button" data-i18n="end_quiz" hidden></button>
-          <button class="btn" id="skipBtn" type="button" data-i18n="skip_q" hidden></button>
+          <button class="btn btn-danger" id="endBtn" type="button" data-i18n="end_quiz" hidden>End quiz</button>
+          <button class="btn" id="skipBtn" type="button" data-i18n="skip_q" hidden>Skip question</button>
           <button class="btn btn-primary btn-lg" id="nextBtn" type="button"></button>
         </div>
       </div>
@@ -306,18 +307,22 @@
     <section id="v-results" hidden></section>
 
     <details class="card" id="howto">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Sign in and press "Host live" on the sample quiz to see how it works in 10 seconds.</li>
+        <li data-i18n="help_2">Show the screen on the projector. Students open apnipathshala.ai/join on a phone and type the code and a nickname.</li>
+        <li data-i18n="help_3">Ask students to use a nickname, not their full name. Remove anyone with ✕, and press Lock when everyone is in.</li>
+        <li data-i18n="help_4">A correct answer gets 500 to 1000 points: the faster, the more. A wrong answer gets 0.</li>
+        <li data-i18n="help_5">Classroom idea: at the end of a chapter, let groups of 3 share one phone and discuss before they answer.</li>
+        <li data-i18n="help_6">Make quizzes in Quiz Maker and import them here, or type a new one. Export the results as CSV for your records.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Live Class Quiz</h2>
+    <p>Host a live quiz on the projector. Students join on phones with a code and a nickname. Leaderboard, results CSV, free.</p>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -95,34 +95,35 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout warning hc-note" id="disclaimer" role="note" data-i18n="disclaimer"></p>
+<h1 class="edu-static-title" id="edu-static-title">Health Calculators</h1>
+    <p class="edu-intro" data-i18n="intro">Check everyday health numbers: BMI, healthy weight for your height, daily calories, a rough daily water guide and waist-to-height ratio. Results change as you type. Nothing leaves your device.</p>
+    <p class="callout warning hc-note" id="disclaimer" role="note" data-i18n="disclaimer">General information only, not medical advice. These numbers are for adults. Children, pregnant women, athletes and people with a health condition should ask a doctor.</p>
 
     <section class="card hc-form" aria-labelledby="detH">
-      <h2 id="detH" data-i18n="details"></h2>
+      <h2 id="detH" data-i18n="details">Your height and weight</h2>
       <div class="seg hc-seg" role="group" data-i18n-aria-label="h_unit">
-        <button type="button" id="u-cm" data-unit="cm" data-i18n="h_cm_opt"></button>
-        <button type="button" id="u-ft" data-unit="ft" data-i18n="h_ft_opt"></button>
+        <button type="button" id="u-cm" data-unit="cm" data-i18n="h_cm_opt">Centimetres</button>
+        <button type="button" id="u-ft" data-unit="ft" data-i18n="h_ft_opt">Feet and inches</button>
       </div>
       <div class="hc-fields">
-        <div class="field" id="f-hcm"><label for="h-cm" data-i18n="lbl_h_cm"></label><input type="text" id="h-cm" data-k="hcm" inputmode="decimal" autocomplete="off" maxlength="12"></div>
-        <div class="field" id="f-hft" hidden><label for="h-ft" data-i18n="lbl_ft"></label><input type="text" id="h-ft" data-k="hft" inputmode="numeric" autocomplete="off" maxlength="12"></div>
-        <div class="field" id="f-hin" hidden><label for="h-in" data-i18n="lbl_in"></label><input type="text" id="h-in" data-k="hin" inputmode="decimal" autocomplete="off" maxlength="12"></div>
-        <div class="field"><label for="w-kg" data-i18n="lbl_w"></label><input type="text" id="w-kg" data-k="w" inputmode="decimal" autocomplete="off" maxlength="12"></div>
+        <div class="field" id="f-hcm"><label for="h-cm" data-i18n="lbl_h_cm">Height (cm)</label><input type="text" id="h-cm" data-k="hcm" inputmode="decimal" autocomplete="off" maxlength="12"></div>
+        <div class="field" id="f-hft" hidden><label for="h-ft" data-i18n="lbl_ft">Feet</label><input type="text" id="h-ft" data-k="hft" inputmode="numeric" autocomplete="off" maxlength="12"></div>
+        <div class="field" id="f-hin" hidden><label for="h-in" data-i18n="lbl_in">Inches</label><input type="text" id="h-in" data-k="hin" inputmode="decimal" autocomplete="off" maxlength="12"></div>
+        <div class="field"><label for="w-kg" data-i18n="lbl_w">Weight (kg)</label><input type="text" id="w-kg" data-k="w" inputmode="decimal" autocomplete="off" maxlength="12"></div>
       </div>
     </section>
 
     <div class="hc-tabs" role="tablist" data-i18n-aria-label="tabs_label">
-      <button type="button" role="tab" id="tab-bmi" data-tab="bmi" aria-controls="p-bmi"><span class="ic" aria-hidden="true">⚖️</span><span data-i18n="tab_bmi"></span></button>
-      <button type="button" role="tab" id="tab-ideal" data-tab="ideal" aria-controls="p-ideal"><span class="ic" aria-hidden="true">🎯</span><span data-i18n="tab_ideal"></span></button>
-      <button type="button" role="tab" id="tab-cal" data-tab="cal" aria-controls="p-cal"><span class="ic" aria-hidden="true">🍽️</span><span data-i18n="tab_cal"></span></button>
-      <button type="button" role="tab" id="tab-water" data-tab="water" aria-controls="p-water"><span class="ic" aria-hidden="true">💧</span><span data-i18n="tab_water"></span></button>
-      <button type="button" role="tab" id="tab-waist" data-tab="waist" aria-controls="p-waist"><span class="ic" aria-hidden="true">📏</span><span data-i18n="tab_waist"></span></button>
+      <button type="button" role="tab" id="tab-bmi" data-tab="bmi" aria-controls="p-bmi"><span class="ic" aria-hidden="true">⚖️</span><span data-i18n="tab_bmi">BMI</span></button>
+      <button type="button" role="tab" id="tab-ideal" data-tab="ideal" aria-controls="p-ideal"><span class="ic" aria-hidden="true">🎯</span><span data-i18n="tab_ideal">Ideal weight</span></button>
+      <button type="button" role="tab" id="tab-cal" data-tab="cal" aria-controls="p-cal"><span class="ic" aria-hidden="true">🍽️</span><span data-i18n="tab_cal">Calories</span></button>
+      <button type="button" role="tab" id="tab-water" data-tab="water" aria-controls="p-water"><span class="ic" aria-hidden="true">💧</span><span data-i18n="tab_water">Water</span></button>
+      <button type="button" role="tab" id="tab-waist" data-tab="waist" aria-controls="p-waist"><span class="ic" aria-hidden="true">📏</span><span data-i18n="tab_waist">Waist</span></button>
     </div>
 
     <!-- BMI -->
     <section class="card hc-panel" id="p-bmi" role="tabpanel" aria-labelledby="tab-bmi">
-      <h2 data-i18n="bmi_h"></h2>
+      <h2 data-i18n="bmi_h">Your BMI (body mass index)</h2>
       <p class="callout danger hc-err" id="err-bmi" role="alert" hidden></p>
       <div id="res-bmi" class="stack" aria-live="polite">
         <div class="hc-out" id="out-bmi"></div>
@@ -136,17 +137,17 @@
       </div>
       <div class="scroll-x">
         <table class="table hc-table" id="bmi-table">
-          <thead><tr><th data-i18n="th_cat"></th><th data-i18n="th_who"></th><th data-i18n="th_asian"></th></tr></thead>
+          <thead><tr><th data-i18n="th_cat">Category</th><th data-i18n="th_who">WHO</th><th data-i18n="th_asian">Asian adults</th></tr></thead>
           <tbody id="bmi-rows"></tbody>
         </table>
       </div>
-      <p class="callout" id="asian-note" data-i18n="asian_note"></p>
-      <p class="hc-small" data-i18n="bmi_limit"></p>
+      <p class="callout" id="asian-note" data-i18n="asian_note">For Asian adults, including Indians, lower cut-offs are commonly used: a BMI of 23 or more is counted as overweight, and 25 or more as obese. This is because health risks can start at a lower BMI.</p>
+      <p class="hc-small" data-i18n="bmi_limit">BMI does not measure body fat directly. It can be misleading for people with a lot of muscle, for older people and during pregnancy.</p>
     </section>
 
     <!-- ideal weight -->
     <section class="card hc-panel" id="p-ideal" role="tabpanel" aria-labelledby="tab-ideal" hidden>
-      <h2 data-i18n="ideal_h"></h2>
+      <h2 data-i18n="ideal_h">Healthy weight for your height</h2>
       <p class="callout danger hc-err" id="err-ideal" role="alert" hidden></p>
       <div id="res-ideal" class="stack" aria-live="polite">
         <div class="hc-out" id="out-ideal"></div>
@@ -154,27 +155,27 @@
         <p class="callout" id="ideal-asian"></p>
         <p class="hc-sub" id="ideal-now"></p>
       </div>
-      <p class="hc-small" data-i18n="bmi_limit"></p>
+      <p class="hc-small" data-i18n="bmi_limit">BMI does not measure body fat directly. It can be misleading for people with a lot of muscle, for older people and during pregnancy.</p>
     </section>
 
     <!-- calories -->
     <section class="card hc-panel" id="p-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
-      <h2 data-i18n="cal_h"></h2>
+      <h2 data-i18n="cal_h">Calories your body uses in a day</h2>
       <div class="hc-fields">
-        <div class="field"><label for="age" data-i18n="lbl_age"></label><input type="text" id="age" data-k="age" inputmode="numeric" autocomplete="off" maxlength="12"></div>
-        <div class="field"><span id="sexL" class="hc-lbl" style="font-weight:600;font-size:.92rem;color:var(--text)" data-i18n="lbl_sex"></span>
+        <div class="field"><label for="age" data-i18n="lbl_age">Age (years)</label><input type="text" id="age" data-k="age" inputmode="numeric" autocomplete="off" maxlength="12"></div>
+        <div class="field"><span id="sexL" class="hc-lbl" style="font-weight:600;font-size:.92rem;color:var(--text)" data-i18n="lbl_sex">Sex</span>
           <div class="seg hc-seg" role="group" aria-labelledby="sexL">
-            <button type="button" id="sex-m" data-sex="m" data-i18n="sex_m"></button>
-            <button type="button" id="sex-f" data-sex="f" data-i18n="sex_f"></button>
+            <button type="button" id="sex-m" data-sex="m" data-i18n="sex_m">Man</button>
+            <button type="button" id="sex-f" data-sex="f" data-i18n="sex_f">Woman</button>
           </div>
         </div>
-        <div class="field hc-wide"><label for="act" data-i18n="lbl_act"></label>
+        <div class="field hc-wide"><label for="act" data-i18n="lbl_act">How active are you?</label>
           <select id="act" data-k="act">
-            <option value="1" data-i18n="act_1"></option>
-            <option value="2" data-i18n="act_2"></option>
-            <option value="3" data-i18n="act_3"></option>
-            <option value="4" data-i18n="act_4"></option>
-            <option value="5" data-i18n="act_5"></option>
+            <option value="1" data-i18n="act_1">Mostly sitting, little or no exercise</option>
+            <option value="2" data-i18n="act_2">Lightly active: exercise 1 to 3 days a week</option>
+            <option value="3" data-i18n="act_3">Moderately active: exercise 3 to 5 days a week</option>
+            <option value="4" data-i18n="act_4">Very active: hard exercise 6 to 7 days a week</option>
+            <option value="5" data-i18n="act_5">Extra active: heavy physical work or training twice a day</option>
           </select>
         </div>
       </div>
@@ -184,29 +185,29 @@
         <p class="hc-sub" id="out-bmr"></p>
         <p class="hc-exp" id="cal-exp"></p>
       </div>
-      <p class="hc-small" data-i18n="cal_note"></p>
+      <p class="hc-small" data-i18n="cal_note">Formula: Mifflin-St Jeor BMR multiplied by your activity level. This is an estimate. Real needs can be 10% higher or lower.</p>
     </section>
 
     <!-- water -->
     <section class="card hc-panel" id="p-water" role="tabpanel" aria-labelledby="tab-water" hidden>
-      <h2 data-i18n="water_h"></h2>
-      <label class="check hc-check"><input type="checkbox" id="hot"><span data-i18n="lbl_hot"></span></label>
+      <h2 data-i18n="water_h">Water for a day (a rough guide)</h2>
+      <label class="check hc-check"><input type="checkbox" id="hot"><span data-i18n="lbl_hot">Hot day, heavy work or exercise (adds about half a litre)</span></label>
       <p class="callout danger hc-err" id="err-water" role="alert" hidden></p>
       <div id="res-water" class="stack" aria-live="polite">
         <div class="hc-out" id="out-water"></div>
         <p class="hc-sub" id="water-glasses"></p>
       </div>
-      <p class="hc-exp" data-i18n="water_exp"></p>
-      <p class="callout warning" data-i18n="water_warn"></p>
+      <p class="hc-exp" data-i18n="water_exp">This is only a rough guide: 30 to 35 ml for every kg of body weight. It counts all drinks (water, milk, chaas, tea) and the water in food. You need more in hot weather and when you sweat a lot. The simplest check: drink when thirsty and keep your urine pale yellow.</p>
+      <p class="callout warning" data-i18n="water_warn">People with kidney, heart or liver problems must follow the fluid limit given by their doctor.</p>
     </section>
 
     <!-- waist to height -->
     <section class="card hc-panel" id="p-waist" role="tabpanel" aria-labelledby="tab-waist" hidden>
-      <h2 data-i18n="whtr_h"></h2>
+      <h2 data-i18n="whtr_h">Waist-to-height ratio</h2>
       <div class="hc-fields">
         <div class="field"><label for="waist" id="waistL"></label><input type="text" id="waist" inputmode="decimal" autocomplete="off" maxlength="12"></div>
       </div>
-      <p class="hc-small" data-i18n="waist_how"></p>
+      <p class="hc-small" data-i18n="waist_how">Measure around your bare waist at the level of the navel, after breathing out normally. Keep the tape flat, not tight.</p>
       <p class="callout danger hc-err" id="err-waist" role="alert" hidden></p>
       <div id="res-waist" class="stack" aria-live="polite">
         <div class="hc-out" id="out-whtr"></div>
@@ -219,11 +220,11 @@
     <details class="card" id="helpBox" style="margin-top:16px">
       <summary data-i18n="help"></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Enter your height and weight once at the top. All five tabs use the same numbers.</li>
+        <li data-i18n="tip2">Measure your height without shoes. Weigh yourself in the morning in light clothes.</li>
+        <li data-i18n="tip3">Look at BMI and waist together. They tell you more than either number alone.</li>
+        <li data-i18n="tip4">The calorie and water numbers are estimates. Use them as a starting point, not as a strict rule.</li>
+        <li data-i18n="tip5">Activity idea: in a class or family, everyone measures their own height and waist with a tape and checks the rule "waist less than half the height" in private. Never compare weights or tease anyone.</li>
       </ul>
       <div class="row spread" style="margin-top:12px">
         <span class="small muted" data-i18n="saved_local"></span>
@@ -232,6 +233,15 @@
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Health Calculators</h2>
+    <p>BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Health Calculators free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

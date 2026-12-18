@@ -126,31 +126,32 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Cash Counter</h1>
+    <p class="edu-intro" data-i18n="intro">Count cash by notes and coins: see the total in figures and words, check if it is short or excess, and work out the change to return.</p>
     <p class="muted small privacy">🔒 <span data-i18n="saved_local"></span></p>
 
     <section class="card">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabCount" data-tab="count" aria-controls="pCount" data-i18n="tab_count"></button>
-        <button type="button" role="tab" id="tabChange" data-tab="change" aria-controls="pChange" data-i18n="tab_change"></button>
-        <button type="button" role="tab" id="tabHistory" data-tab="history" aria-controls="pHistory" data-i18n="tab_history"></button>
+        <button type="button" role="tab" id="tabCount" data-tab="count" aria-controls="pCount" data-i18n="tab_count">Count cash</button>
+        <button type="button" role="tab" id="tabChange" data-tab="change" aria-controls="pChange" data-i18n="tab_change">Change to return</button>
+        <button type="button" role="tab" id="tabHistory" data-tab="history" aria-controls="pHistory" data-i18n="tab_history">History</button>
       </div>
 
       <!-- count -->
       <div id="pCount" role="tabpanel" aria-labelledby="tabCount">
         <div class="callout empty-help" id="emptyHelp">
-          <p data-i18n="empty_help"></p>
-          <button class="btn btn-accent" id="btnSample" type="button" data-i18n="try_sample"></button>
+          <p data-i18n="empty_help">Type how many notes and coins you have of each kind, or tap + and −. The total adds up by itself.</p>
+          <button class="btn btn-accent" id="btnSample" type="button" data-i18n="try_sample">Try an example</button>
         </div>
         <div id="denList"></div>
         <details class="add-den" id="addDen">
-          <summary>＋ <span data-i18n="add_denom_h" style="margin-inline-start:6px"></span></summary>
-          <p class="muted small" style="margin:0" data-i18n="add_denom_hint"></p>
+          <summary>＋ <span data-i18n="add_denom_h" style="margin-inline-start:6px">Add another denomination</span></summary>
+          <p class="muted small" style="margin:0" data-i18n="add_denom_hint">For example the ₹2000 note, or any other note or coin you have.</p>
           <div class="add-row">
-            <label class="field"><span data-i18n="denom_value"></span>
+            <label class="field"><span data-i18n="denom_value">Value in ₹</span>
               <input id="newVal" type="text" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="off" placeholder="2000"></label>
-            <label class="field"><span data-i18n="kind_label"></span>
-              <select id="newKind"><option value="n" data-i18n="kind_note"></option><option value="c" data-i18n="kind_coin"></option></select></label>
+            <label class="field"><span data-i18n="kind_label">Type</span>
+              <select id="newKind"><option value="n" data-i18n="kind_note">Note</option><option value="c" data-i18n="kind_coin">Coin</option></select></label>
             <button class="btn btn-primary" id="btnAddDen" type="button" data-i18n="add"></button>
           </div>
           <p class="callout danger msg small" id="denErr" role="alert" style="margin:8px 0 0"></p>
@@ -162,44 +163,44 @@
             <div class="tile"><div class="tile-l" id="nCoins"></div><div class="tile-v num" id="amtCoins"></div></div>
           </div>
           <div class="grand">
-            <div class="grand-l" data-i18n="grand_total"></div>
+            <div class="grand-l" data-i18n="grand_total">Grand total</div>
             <div class="grand-v"><span class="num" id="grand"></span></div>
             <p class="grand-w" id="grandWords"></p>
           </div>
         </div>
 
         <div class="gap">
-          <label class="field"><span class="lbl" data-i18n="expected_label"></span>
+          <label class="field"><span class="lbl" data-i18n="expected_label">Expected amount (optional)</span>
             <input id="expected" type="text" inputmode="decimal" maxlength="14" dir="ltr" autocomplete="off" placeholder="0">
-            <span class="hint" data-i18n="expected_hint"></span></label>
+            <span class="hint" data-i18n="expected_hint">The amount your bill book, register or software says should be there.</span></label>
           <p class="callout danger msg small" id="expErr" role="alert" style="margin:8px 0 0"></p>
           <p class="callout diff msg" id="diff" aria-live="polite"></p>
         </div>
 
-        <h2 class="gap" style="margin-top:24px" data-i18n="slip_h"></h2>
+        <h2 class="gap" style="margin-top:24px" data-i18n="slip_h">Slip details</h2>
         <div class="two stack-sm">
-          <label class="field"><span class="lbl" data-i18n="date_label"></span>
+          <label class="field"><span class="lbl" data-i18n="date_label">Date</span>
             <input id="date" type="date"></label>
-          <label class="field"><span class="lbl" data-i18n="by_label"></span>
+          <label class="field"><span class="lbl" data-i18n="by_label">Counted by</span>
             <input id="by" type="text" maxlength="60" autocomplete="off" class="no-i18n" data-i18n-placeholder="ph_by"></label>
         </div>
-        <label class="field" style="margin-top:12px"><span class="lbl" data-i18n="note_label"></span>
+        <label class="field" style="margin-top:12px"><span class="lbl" data-i18n="note_label">Note</span>
           <input id="note" type="text" maxlength="120" autocomplete="off" class="no-i18n" data-i18n-placeholder="ph_note"></label>
 
         <div class="row gap actions">
-          <button class="btn btn-primary" id="btnSave" type="button">💾 <span data-i18n="btn_save"></span></button>
-          <button class="btn" id="btnPrint" type="button">🖨️ <span data-i18n="btn_print"></span></button>
-          <button class="btn" id="btnShare" type="button">📤 <span data-i18n="btn_share"></span></button>
-          <button class="btn btn-danger" id="btnClear" type="button" data-i18n="btn_clear"></button>
+          <button class="btn btn-primary" id="btnSave" type="button">💾 <span data-i18n="btn_save">Save to history</span></button>
+          <button class="btn" id="btnPrint" type="button">🖨️ <span data-i18n="btn_print">Print slip</span></button>
+          <button class="btn" id="btnShare" type="button">📤 <span data-i18n="btn_share">Share</span></button>
+          <button class="btn btn-danger" id="btnClear" type="button" data-i18n="btn_clear">Clear counts</button>
         </div>
       </div>
 
       <!-- change -->
       <div id="pChange" role="tabpanel" aria-labelledby="tabChange" hidden>
         <div class="two">
-          <label class="field"><span class="lbl" data-i18n="due_label"></span>
+          <label class="field"><span class="lbl" data-i18n="due_label">Amount to be paid</span>
             <input id="due" type="text" inputmode="decimal" maxlength="14" dir="ltr" autocomplete="off" placeholder="0"></label>
-          <label class="field"><span class="lbl" data-i18n="given_label"></span>
+          <label class="field"><span class="lbl" data-i18n="given_label">Amount received</span>
             <input id="given" type="text" inputmode="decimal" maxlength="14" dir="ltr" autocomplete="off" placeholder="0"></label>
         </div>
         <div class="chips" id="givenChips" role="group" data-i18n-aria-label="given_label"></div>
@@ -208,10 +209,10 @@
           <p class="muted msg" id="chEmpty"></p>
           <p class="callout msg" id="chInfo"></p>
           <div id="chBody" hidden>
-            <div class="lbl" data-i18n="change_label"></div>
+            <div class="lbl" data-i18n="change_label">Change to return</div>
             <div class="ch-big"><span class="num" id="chAmt"></span></div>
             <p class="muted" style="margin:2px 0 0;overflow-wrap:anywhere"><span class="num" id="chWork"></span></p>
-            <h2 class="gap" id="chBreakH" style="margin-top:22px;line-height:1.6" data-i18n="ch_breakup"></h2>
+            <h2 class="gap" id="chBreakH" style="margin-top:22px;line-height:1.6" data-i18n="ch_breakup">Give it like this</h2>
             <ul class="ch-list" id="chList"></ul>
             <p class="muted small" id="chPieces" style="margin:8px 0 0"></p>
             <p class="callout warning msg small" id="chPaise" style="margin:8px 0 0"></p>
@@ -224,8 +225,8 @@
         <p class="muted msg" id="histEmpty"></p>
         <div class="hist" id="histList"></div>
         <div class="row gap" id="histActions">
-          <button class="btn btn-primary" id="btnCsv" type="button">⬇️ <span data-i18n="hist_csv"></span></button>
-          <button class="btn btn-danger" id="btnHistClear" type="button" data-i18n="hist_clear"></button>
+          <button class="btn btn-primary" id="btnCsv" type="button">⬇️ <span data-i18n="hist_csv">Download CSV</span></button>
+          <button class="btn btn-danger" id="btnHistClear" type="button" data-i18n="hist_clear">Delete all</button>
         </div>
         <p class="muted small" id="histKeep" style="margin:10px 0 0"></p>
       </div>
@@ -234,17 +235,26 @@
     <details class="card gap">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Sort the notes into bundles first, then type the count of each bundle. Press Enter to jump to the next box.</li>
+        <li data-i18n="tip2">Type the expected amount from your register to see at once whether the cash is short or excess.</li>
+        <li data-i18n="tip3">Print the slip or share it on WhatsApp, and keep it with the day’s cash.</li>
+        <li data-i18n="tip4">At a busy counter use “Change to return”: type the bill amount and what the customer gave.</li>
+        <li data-i18n="tip5">For a school fee counter or an event stall, save one count per shift and download the CSV at the end.</li>
       </ul>
     </details>
 
     <div id="slip" class="print-only"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Cash Counter</h2>
+    <p>Count notes and coins by denomination: total in figures and words, short or excess, change to return, and a printable cash slip.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Cash Counter free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

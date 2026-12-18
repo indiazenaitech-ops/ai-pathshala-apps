@@ -111,57 +111,58 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="pv-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Pivot Table Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Summarise any CSV the way Excel pivot tables do: totals, counts and averages by region, month or product, with filters, % of total, top N and a chart.</p>
+    <p class="pv-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Your data stays on this device. Nothing is uploaded.</span></p>
 
     <details class="card pv-help no-print">
-      <summary data-i18n="howto"></summary>
+      <summary data-i18n="howto">How to use / ideas</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Open a CSV, paste rows from Excel or Google Sheets, or start with a sample.</li>
+        <li data-i18n="tip_2">Choose Rows (what to group by), optionally Columns (a second grouping), and Values (the number to add up) with a summary: sum, count, average, min, max or count distinct.</li>
+        <li data-i18n="tip_3">Dates can be grouped by month, quarter or year. Use filters to keep only some regions or products, "% of total" to see shares, and Top N to keep the biggest rows.</li>
+        <li data-i18n="tip_4">Office idea: open your sales register, put Region in rows and Month in columns, sum Amount, then copy the table into Excel or WhatsApp it to your team as a CSV.</li>
+        <li data-i18n="tip_5">Class idea: load the class marks sample, put Gender in rows and Passed in columns with the average of Maths. Then check one cell by hand with a calculator.</li>
+        <li data-i18n="tip_6">Blank cells show as "(blank)". Words in a number column are skipped and counted, so you always know what was left out.</li>
       </ul>
-      <h3 data-i18n="words_title"></h3>
+      <h3 data-i18n="words_title">Words to know</h3>
       <dl class="pv-words">
-        <div><dt data-i18n="w_pivot"></dt><dd data-i18n="w_pivot_d"></dd></div>
-        <div><dt data-i18n="w_field"></dt><dd data-i18n="w_field_d"></dd></div>
-        <div><dt data-i18n="w_agg"></dt><dd data-i18n="w_agg_d"></dd></div>
-        <div><dt data-i18n="w_grand"></dt><dd data-i18n="w_grand_d"></dd></div>
-        <div><dt data-i18n="w_distinct"></dt><dd data-i18n="w_distinct_d"></dd></div>
-        <div><dt data-i18n="w_blank"></dt><dd data-i18n="w_blank_d"></dd></div>
+        <div><dt data-i18n="w_pivot">Pivot table</dt><dd data-i18n="w_pivot_d">A summary table: it groups rows that share a value (like the same region) and adds up, counts or averages a number for each group.</dd></div>
+        <div><dt data-i18n="w_field">Field</dt><dd data-i18n="w_field_d">Another name for a column of your data. You drag (here: choose) fields into rows, columns and values.</dd></div>
+        <div><dt data-i18n="w_agg">Summary (aggregation)</dt><dd data-i18n="w_agg_d">How many numbers become one: sum adds them, count counts rows, average divides the sum by the count.</dd></div>
+        <div><dt data-i18n="w_grand">Grand total</dt><dd data-i18n="w_grand_d">The total of all rows and columns together. It must equal the sum of the row totals.</dd></div>
+        <div><dt data-i18n="w_distinct">Count distinct</dt><dd data-i18n="w_distinct_d">How many different values there are, for example how many different customers bought something.</dd></div>
+        <div><dt data-i18n="w_blank">(blank)</dt><dd data-i18n="w_blank_d">Rows where the grouping field is empty. They are kept, so totals still add up.</dd></div>
       </dl>
     </details>
 
     <details class="card pv-what no-print" id="what">
-      <summary class="pv-help" style="cursor:pointer;font-weight:700" data-i18n="what_title"></summary>
-      <p class="mb0" style="margin-top:10px" data-i18n="what_text"></p>
+      <summary class="pv-help" style="cursor:pointer;font-weight:700" data-i18n="what_title">What is a pivot table? (a small example done by hand)</summary>
+      <p class="mb0" style="margin-top:10px" data-i18n="what_text">Six sales slips are on the left. To find the total for each region, put the slips of the same region together and add them. That is exactly what a pivot table does, for 6 rows or 50,000.</p>
       <div class="pv-ex" id="what-ex"></div>
-      <p class="muted small mb0" data-i18n="what_after"></p>
+      <p class="muted small mb0" data-i18n="what_after">In this app: Rows = Region, Values = Amount, Summary = Sum.</p>
     </details>
 
     <section class="card stack no-print" aria-labelledby="h-load">
-      <h2 id="h-load" class="sr-only" data-i18n="load_title"></h2>
+      <h2 id="h-load" class="sr-only" data-i18n="load_title">Open data</h2>
       <div class="pv-drop" id="drop">
-        <p data-i18n="drop_here"></p>
+        <p data-i18n="drop_here">Drop a CSV file here, or</p>
         <div class="row">
-          <button type="button" class="btn btn-primary" id="open" data-i18n="open_csv"></button>
-          <button type="button" class="btn" id="paste-btn" aria-expanded="false" aria-controls="paste-box" data-i18n="paste_data"></button>
+          <button type="button" class="btn btn-primary" id="open" data-i18n="open_csv">Open CSV file</button>
+          <button type="button" class="btn" id="paste-btn" aria-expanded="false" aria-controls="paste-box" data-i18n="paste_data">Paste data</button>
         </div>
-        <p class="muted small mb0" data-i18n="excel_hint"></p>
+        <p class="muted small mb0" data-i18n="excel_hint">Excel or Sheets file? Choose File → Save as (or Download) → CSV. Your file stays on this device.</p>
       </div>
       <div id="paste-box" class="stack" hidden>
-        <label for="paste" data-i18n="paste_label"></label>
+        <label for="paste" data-i18n="paste_label">Paste rows from Excel, Google Sheets or a CSV file (first row = column names)</label>
         <textarea id="paste" class="no-i18n" rows="6" spellcheck="false" data-i18n-placeholder="paste_ph"></textarea>
-        <div class="row"><button type="button" class="btn btn-primary" id="paste-use" data-i18n="paste_use"></button></div>
+        <div class="row"><button type="button" class="btn btn-primary" id="paste-use" data-i18n="paste_use">Use this data</button></div>
       </div>
       <div class="row pv-samples">
-        <span class="muted small" data-i18n="samples"></span>
-        <button type="button" class="chip" data-sample="sales" data-i18n="sample_sales"></button>
-        <button type="button" class="chip" data-sample="shop" data-i18n="sample_shop"></button>
-        <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks"></button>
+        <span class="muted small" data-i18n="samples">Samples:</span>
+        <button type="button" class="chip" data-sample="sales" data-i18n="sample_sales">Shop sales by region (a year)</button>
+        <button type="button" class="chip" data-sample="shop" data-i18n="sample_shop">Grocery bills (September)</button>
+        <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks">Class marks</button>
       </div>
       <div class="row spread">
         <p class="pv-dsline" id="dsline" aria-live="polite"></p>
@@ -172,34 +173,34 @@
 
     <div class="pv-layout" id="work">
       <section class="card stack" aria-labelledby="h-build">
-        <h2 id="h-build" class="mb0" data-i18n="build_title"></h2>
+        <h2 id="h-build" class="mb0" data-i18n="build_title">Build your pivot</h2>
         <div class="pv-fields">
           <div class="pv-pair">
-            <div class="field"><label for="f-rows"><span class="pv-role" aria-hidden="true">↕</span><span data-i18n="f_rows"></span></label><select id="f-rows" class="no-i18n"></select></div>
-            <div class="field" id="g-rows-wrap" hidden><label for="g-rows" data-i18n="f_group"></label><select id="g-rows"></select></div>
+            <div class="field"><label for="f-rows"><span class="pv-role" aria-hidden="true">↕</span><span data-i18n="f_rows">Rows</span></label><select id="f-rows" class="no-i18n"></select></div>
+            <div class="field" id="g-rows-wrap" hidden><label for="g-rows" data-i18n="f_group">Group dates by</label><select id="g-rows"></select></div>
           </div>
           <div class="pv-pair">
-            <div class="field"><label for="f-cols"><span class="pv-role" aria-hidden="true">↔</span><span data-i18n="f_cols"></span></label><select id="f-cols" class="no-i18n"></select></div>
-            <div class="field" id="g-cols-wrap" hidden><label for="g-cols" data-i18n="f_group"></label><select id="g-cols"></select></div>
+            <div class="field"><label for="f-cols"><span class="pv-role" aria-hidden="true">↔</span><span data-i18n="f_cols">Columns (optional)</span></label><select id="f-cols" class="no-i18n"></select></div>
+            <div class="field" id="g-cols-wrap" hidden><label for="g-cols" data-i18n="f_group">Group dates by</label><select id="g-cols"></select></div>
           </div>
           <div class="pv-pair">
-            <div class="field"><label for="f-val"><span class="pv-role" aria-hidden="true">Σ</span><span data-i18n="f_val"></span></label><select id="f-val" class="no-i18n"></select></div>
-            <div class="field"><label for="f-agg" data-i18n="f_agg"></label><select id="f-agg"></select></div>
+            <div class="field"><label for="f-val"><span class="pv-role" aria-hidden="true">Σ</span><span data-i18n="f_val">Values</span></label><select id="f-val" class="no-i18n"></select></div>
+            <div class="field"><label for="f-agg" data-i18n="f_agg">Summary</label><select id="f-agg"></select></div>
           </div>
           <div class="pv-pair">
-            <div class="field"><label for="f-show" data-i18n="f_show"></label><select id="f-show"></select></div>
-            <div class="field"><label for="f-sort" data-i18n="f_sort"></label><select id="f-sort"></select></div>
+            <div class="field"><label for="f-show" data-i18n="f_show">Show as</label><select id="f-show"></select></div>
+            <div class="field"><label for="f-sort" data-i18n="f_sort">Sort rows</label><select id="f-sort"></select></div>
           </div>
           <div class="pv-pair">
-            <div class="field"><label for="f-top" data-i18n="f_top"></label><select id="f-top"></select></div>
-            <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="f-lakh"><span data-i18n="f_lakh"></span></label></div>
+            <div class="field"><label for="f-top" data-i18n="f_top">Show</label><select id="f-top"></select></div>
+            <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="f-lakh"><span data-i18n="f_lakh">Show lakh / crore</span></label></div>
           </div>
           <div class="panel stack">
-            <strong data-i18n="filters_title"></strong>
+            <strong data-i18n="filters_title">Filters</strong>
             <div class="row" style="gap:8px">
-              <label class="sr-only" for="f-filter" data-i18n="filter_add"></label>
+              <label class="sr-only" for="f-filter" data-i18n="filter_add">Filter a field</label>
               <select id="f-filter" class="no-i18n" style="flex:1 1 140px;min-width:0"></select>
-              <button type="button" class="btn btn-sm" id="filter-add" data-i18n="filter_add"></button>
+              <button type="button" class="btn btn-sm" id="filter-add" data-i18n="filter_add">Filter a field</button>
             </div>
             <div class="row pv-chips" id="fchips"></div>
           </div>
@@ -211,21 +212,30 @@
           <div class="pv-out-head">
             <h2 id="h-out"></h2>
             <div class="row" style="gap:8px">
-              <button type="button" class="btn btn-sm" id="copy" data-i18n="copy_excel"></button>
-              <button type="button" class="btn btn-sm" id="export" data-i18n="export_csv"></button>
+              <button type="button" class="btn btn-sm" id="copy" data-i18n="copy_excel">Copy for Excel / Sheets</button>
+              <button type="button" class="btn btn-sm" id="export" data-i18n="export_csv">Download CSV</button>
             </div>
           </div>
           <div class="pv-notes small muted" id="notes" aria-live="polite"></div>
           <div class="pv-tablewrap"><table class="table pv-table" id="ptable"></table></div>
         </section>
         <section class="card stack pv-chart" aria-labelledby="h-chart">
-          <h2 id="h-chart" class="mb0" data-i18n="chart_title"></h2>
+          <h2 id="h-chart" class="mb0" data-i18n="chart_title">Bar chart of the pivot</h2>
           <div id="chart"></div>
         </section>
       </div>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Pivot Table Maker</h2>
+    <p>Summarise a CSV like Excel pivot tables: totals by region or month, counts, averages, % of total, filters, top N and a chart.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Pivot Table Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

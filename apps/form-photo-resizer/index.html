@@ -136,98 +136,99 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Form Photo &amp; Signature Resizer</h1>
+    <p class="edu-intro" data-i18n="intro">Make your photo, signature, thumb impression or declaration match the exact pixels, cm and KB that exam, job and government forms ask for.</p>
 
     <div class="callout success fpr-privacy" role="note">
       <span class="ic" aria-hidden="true">🔒</span>
-      <div><strong data-i18n="privacy_head"></strong><p data-i18n="privacy_body"></p></div>
+      <div><strong data-i18n="privacy_head">Your photo and signature never leave this device.</strong><p data-i18n="privacy_body">All the work happens inside your browser and nothing is uploaded. Many online resizers send your photo to their servers; this tool works even with the internet off.</p></div>
     </div>
 
     <div class="fpr-layout">
       <div class="fpr-col">
         <!-- 1 + 2: what and which form -->
         <section class="card stack" id="setupCard">
-          <h2 class="fpr-step"><span class="num">1</span><span data-i18n="step_type"></span></h2>
+          <h2 class="fpr-step"><span class="num">1</span><span data-i18n="step_type">What are you uploading?</span></h2>
           <div class="fpr-types" role="group" id="types" data-i18n-aria-label="step_type">
-            <button type="button" id="type-photo" data-type="photo"><span class="ic" aria-hidden="true">🧑</span><span data-i18n="type_photo"></span></button>
-            <button type="button" id="type-sign" data-type="sign"><span class="ic" aria-hidden="true">✍️</span><span data-i18n="type_sign"></span></button>
-            <button type="button" id="type-thumb" data-type="thumb"><span class="ic" aria-hidden="true">👍</span><span data-i18n="type_thumb"></span></button>
-            <button type="button" id="type-decl" data-type="decl"><span class="ic" aria-hidden="true">📝</span><span data-i18n="type_decl"></span></button>
+            <button type="button" id="type-photo" data-type="photo"><span class="ic" aria-hidden="true">🧑</span><span data-i18n="type_photo">Photo</span></button>
+            <button type="button" id="type-sign" data-type="sign"><span class="ic" aria-hidden="true">✍️</span><span data-i18n="type_sign">Signature</span></button>
+            <button type="button" id="type-thumb" data-type="thumb"><span class="ic" aria-hidden="true">👍</span><span data-i18n="type_thumb">Thumb impression</span></button>
+            <button type="button" id="type-decl" data-type="decl"><span class="ic" aria-hidden="true">📝</span><span data-i18n="type_decl">Declaration</span></button>
           </div>
 
           <label class="field">
-            <span class="fpr-step mb0" style="font-size:1.02rem;color:var(--text);font-weight:700"><span class="num">2</span><span data-i18n="step_form"></span></span>
+            <span class="fpr-step mb0" style="font-size:1.02rem;color:var(--text);font-weight:700"><span class="num">2</span><span data-i18n="step_form">Which form?</span></span>
             <select id="preset" class="no-i18n"></select>
           </label>
 
           <div class="panel stack" id="specBox" aria-live="polite">
             <div class="row spread">
-              <strong data-i18n="req_title"></strong>
-              <span class="badge accent" id="editedBadge" data-i18n="edited_badge" hidden></span>
+              <strong data-i18n="req_title">What the form asks for</strong>
+              <span class="badge accent" id="editedBadge" data-i18n="edited_badge" hidden>Edited</span>
             </div>
             <div class="fpr-spec" id="specChips"></div>
             <p class="fpr-note mb0" id="specNote" hidden></p>
             <p class="tiny muted mb0" id="specChecked"></p>
             <div class="row">
-              <button class="btn btn-sm" type="button" id="editToggle" aria-expanded="false" aria-controls="editBox"><span aria-hidden="true">⚙️</span> <span data-i18n="edit_spec"></span></button>
-              <button class="btn btn-sm btn-ghost" type="button" id="restore" data-i18n="restore" hidden></button>
+              <button class="btn btn-sm" type="button" id="editToggle" aria-expanded="false" aria-controls="editBox"><span aria-hidden="true">⚙️</span> <span data-i18n="edit_spec">Change size and KB</span></button>
+              <button class="btn btn-sm btn-ghost" type="button" id="restore" data-i18n="restore" hidden>Use official values</button>
             </div>
           </div>
 
           <div class="fpr-edit" id="editBox" hidden>
             <div class="field full">
-              <span data-i18n="units"></span>
+              <span data-i18n="units">Size in</span>
               <div class="seg" role="group" id="unitSeg" data-i18n-aria-label="units">
-                <button type="button" data-unit="px" id="unit-px" data-i18n="unit_px"></button>
-                <button type="button" data-unit="cm" id="unit-cm" data-i18n="unit_cm"></button>
+                <button type="button" data-unit="px" id="unit-px" data-i18n="unit_px">pixels</button>
+                <button type="button" data-unit="cm" id="unit-cm" data-i18n="unit_cm">cm</button>
               </div>
             </div>
             <div class="fpr-wh full">
-              <label class="field"><span data-i18n="width"></span><input type="number" id="inW" min="1" step="1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="width">Width</span><input type="number" id="inW" min="1" step="1" inputmode="decimal"></label>
               <button class="btn fpr-lock" type="button" id="lockBtn" aria-pressed="true" data-i18n-aria-label="lock_ratio" data-i18n-title="lock_ratio">🔗</button>
-              <label class="field"><span data-i18n="height"></span><input type="number" id="inH" min="1" step="1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="height">Height</span><input type="number" id="inH" min="1" step="1" inputmode="decimal"></label>
             </div>
-            <label class="field"><span data-i18n="dpi_label"></span>
+            <label class="field"><span data-i18n="dpi_label">DPI (dots per inch)</span>
               <select id="inDpi" class="no-i18n">
                 <option value="72">72</option><option value="96">96</option><option value="100">100</option><option value="150">150</option>
                 <option value="200">200</option><option value="240">240</option><option value="300">300</option><option value="600">600</option>
               </select>
             </label>
-            <label class="field"><span data-i18n="format"></span>
+            <label class="field"><span data-i18n="format">File type</span>
               <select id="inFmt" class="no-i18n"><option value="jpg">JPG</option><option value="png">PNG</option></select>
             </label>
-            <label class="field"><span data-i18n="min_kb"></span><input type="number" id="inMin" min="0" step="any" inputmode="decimal"></label>
-            <label class="field"><span data-i18n="max_kb"></span><input type="number" id="inMax" min="0" step="any" inputmode="decimal"></label>
-            <label class="check full"><input type="checkbox" id="inFlex"> <span data-i18n="allow_smaller"></span></label>
+            <label class="field"><span data-i18n="min_kb">Minimum size (KB)</span><input type="number" id="inMin" min="0" step="any" inputmode="decimal"></label>
+            <label class="field"><span data-i18n="max_kb">Maximum size (KB)</span><input type="number" id="inMax" min="0" step="any" inputmode="decimal"></label>
+            <label class="check full"><input type="checkbox" id="inFlex"> <span data-i18n="allow_smaller">If the file is too big, allow fewer pixels</span></label>
             <p class="callout danger small mb0 full" id="specErr" role="alert" hidden></p>
           </div>
         </section>
 
         <!-- 5: result -->
         <section class="card stack" id="resultCard">
-          <h2 class="fpr-step"><span class="num">5</span><span data-i18n="step_result"></span></h2>
-          <div class="fpr-empty" id="resultEmpty" data-i18n="result_empty"></div>
+          <h2 class="fpr-step"><span class="num">5</span><span data-i18n="step_result">Check and download</span></h2>
+          <div class="fpr-empty" id="resultEmpty" data-i18n="result_empty">Add a picture to see the ready file here.</div>
           <div id="result" class="stack" hidden>
             <div class="fpr-result-img"><img id="outImg" alt="" data-i18n-alt="result_alt"></div>
             <div aria-live="polite" id="resultLive">
               <table class="fpr-stats">
                 <tbody>
-                  <tr><th scope="row" data-i18n="r_pixels"></th><td id="rPx"></td></tr>
-                  <tr><th scope="row" data-i18n="r_print"></th><td id="rPrint"></td></tr>
-                  <tr><th scope="row" data-i18n="r_file"></th><td id="rFile"></td></tr>
-                  <tr id="rQualRow"><th scope="row" data-i18n="r_quality"></th><td id="rQual"></td></tr>
+                  <tr><th scope="row" data-i18n="r_pixels">Pixels</th><td id="rPx"></td></tr>
+                  <tr><th scope="row" data-i18n="r_print">Print size</th><td id="rPrint"></td></tr>
+                  <tr><th scope="row" data-i18n="r_file">File size</th><td id="rFile"></td></tr>
+                  <tr id="rQualRow"><th scope="row" data-i18n="r_quality">JPEG quality</th><td id="rQual"></td></tr>
                 </tbody>
               </table>
               <p class="callout small mb0" id="status" style="margin-top:10px"></p>
             </div>
             <button class="btn btn-primary btn-lg" type="button" id="download"><span id="downloadTxt"></span></button>
-            <p class="tiny muted mb0" data-i18n="kb_note"></p>
+            <p class="tiny muted mb0" data-i18n="kb_note">KB = 1024 bytes and kB = 1000 bytes. Portals count both ways, so the file is kept inside the limit either way.</p>
             <details>
-              <summary data-i18n="print_title"></summary>
+              <summary data-i18n="print_title">Print photo copies</summary>
               <div class="stack" style="margin-top:10px">
                 <p class="small muted mb0" id="printNote"></p>
                 <div class="row">
-                  <label class="field" style="flex:1 1 140px"><span data-i18n="copies"></span>
+                  <label class="field" style="flex:1 1 140px"><span data-i18n="copies">Copies</span>
                     <select id="copies" class="no-i18n"><option>1</option><option>2</option><option>4</option><option>6</option><option selected>8</option><option>12</option><option>16</option><option>24</option></select>
                   </label>
                   <button class="btn" type="button" id="printBtn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
@@ -242,18 +243,18 @@
         <!-- 3: picture + crop -->
         <section class="card stack" id="editCard">
           <div class="row spread">
-            <h2 class="fpr-step mb0"><span class="num">3</span><span data-i18n="step_add"></span></h2>
-            <button class="btn btn-sm" type="button" id="changePic" hidden><span aria-hidden="true">🔄</span> <span data-i18n="change_pic"></span></button>
+            <h2 class="fpr-step mb0"><span class="num">3</span><span data-i18n="step_add">Add your picture</span></h2>
+            <button class="btn btn-sm" type="button" id="changePic" hidden><span aria-hidden="true">🔄</span> <span data-i18n="change_pic">Change picture</span></button>
           </div>
           <div class="fpr-drop" id="drop">
             <div class="big" aria-hidden="true">🖼️</div>
-            <p class="mb0" style="font-weight:700" data-i18n="drop_hint"></p>
-            <p class="small muted mb0" data-i18n="formats_hint"></p>
+            <p class="mb0" style="font-weight:700" data-i18n="drop_hint">Drop a picture here, paste it, or choose one</p>
+            <p class="small muted mb0" data-i18n="formats_hint">JPG, PNG or WebP from your phone, scanner or WhatsApp. Ctrl+V pastes a screenshot.</p>
             <div class="row">
-              <button class="btn btn-primary" type="button" id="pickBtn"><span aria-hidden="true">📁</span> <span data-i18n="choose_file"></span></button>
-              <button class="btn" type="button" id="camBtn"><span aria-hidden="true">📷</span> <span data-i18n="take_photo"></span></button>
-              <button class="btn" type="button" id="pasteBtn"><span aria-hidden="true">📋</span> <span data-i18n="paste"></span></button>
-              <button class="btn btn-ghost" type="button" id="sample"><span aria-hidden="true">✨</span> <span data-i18n="try_sample"></span></button>
+              <button class="btn btn-primary" type="button" id="pickBtn"><span aria-hidden="true">📁</span> <span data-i18n="choose_file">Choose picture</span></button>
+              <button class="btn" type="button" id="camBtn"><span aria-hidden="true">📷</span> <span data-i18n="take_photo">Camera</span></button>
+              <button class="btn" type="button" id="pasteBtn"><span aria-hidden="true">📋</span> <span data-i18n="paste">Paste</span></button>
+              <button class="btn btn-ghost" type="button" id="sample"><span aria-hidden="true">✨</span> <span data-i18n="try_sample">Try a sample</span></button>
             </div>
           </div>
           <input type="file" id="fileIn" accept="image/*" hidden>
@@ -270,7 +271,7 @@
               <button class="edu-iconbtn" type="button" id="rotL" data-i18n-aria-label="rotate_left" data-i18n-title="rotate_left">⟲</button>
               <button class="edu-iconbtn" type="button" id="rotR" data-i18n-aria-label="rotate_right" data-i18n-title="rotate_right">⟳</button>
               <div class="fpr-slider">
-                <label for="straighten" data-i18n="straighten"></label>
+                <label for="straighten" data-i18n="straighten">Straighten</label>
                 <input type="range" id="straighten" min="-15" max="15" step="0.5" value="0">
                 <output id="straightenOut" for="straighten" dir="ltr">0°</output>
               </div>
@@ -278,79 +279,79 @@
             <div class="fpr-tools">
               <button class="edu-iconbtn" type="button" id="zoomOut" data-i18n-aria-label="zoom_out" data-i18n-title="zoom_out">−</button>
               <div class="fpr-slider">
-                <label for="zoom" data-i18n="zoom"></label>
+                <label for="zoom" data-i18n="zoom">Zoom</label>
                 <input type="range" id="zoom" min="0" max="1000" step="1" value="300">
               </div>
               <button class="edu-iconbtn" type="button" id="zoomIn" data-i18n-aria-label="zoom_in" data-i18n-title="zoom_in">+</button>
-              <button class="btn btn-sm" type="button" id="fillBtn" data-i18n="fill"></button>
-              <button class="btn btn-sm" type="button" id="fitBtn" data-i18n="fit"></button>
-              <button class="btn btn-sm btn-accent" type="button" id="autoCrop" hidden><span aria-hidden="true">✂️</span> <span data-i18n="autocrop"></span></button>
+              <button class="btn btn-sm" type="button" id="fillBtn" data-i18n="fill">Fill frame</button>
+              <button class="btn btn-sm" type="button" id="fitBtn" data-i18n="fit">Whole picture</button>
+              <button class="btn btn-sm btn-accent" type="button" id="autoCrop" hidden><span aria-hidden="true">✂️</span> <span data-i18n="autocrop">Auto-crop to ink</span></button>
             </div>
           </div>
         </section>
 
         <!-- 4: adjust -->
         <section class="card stack" id="adjustCard">
-          <h2 class="fpr-step"><span class="num">4</span><span data-i18n="step_adjust"></span></h2>
+          <h2 class="fpr-step"><span class="num">4</span><span data-i18n="step_adjust">Make it clear</span></h2>
           <div class="grid-2">
             <div class="fpr-range">
-              <div class="top"><label for="bright" data-i18n="brightness"></label><output id="brightOut" for="bright" dir="ltr">0</output></div>
+              <div class="top"><label for="bright" data-i18n="brightness">Brightness</label><output id="brightOut" for="bright" dir="ltr">0</output></div>
               <input type="range" id="bright" min="-50" max="50" step="1" value="0">
             </div>
             <div class="fpr-range">
-              <div class="top"><label for="contrast" data-i18n="contrast"></label><output id="contrastOut" for="contrast" dir="ltr">0</output></div>
+              <div class="top"><label for="contrast" data-i18n="contrast">Contrast</label><output id="contrastOut" for="contrast" dir="ltr">0</output></div>
               <input type="range" id="contrast" min="-50" max="50" step="1" value="0">
             </div>
           </div>
 
           <div id="photoTools" class="stack">
             <div class="fpr-range">
-              <div class="top"><label for="whiten" data-i18n="whiten_bg"></label><output id="whitenOut" for="whiten" dir="ltr">0</output></div>
+              <div class="top"><label for="whiten" data-i18n="whiten_bg">Whiten background</label><output id="whitenOut" for="whiten" dir="ltr">0</output></div>
               <input type="range" id="whiten" min="0" max="100" step="1" value="0">
-              <p class="fpr-help" data-i18n="whiten_help"></p>
+              <p class="fpr-help" data-i18n="whiten_help">Turns a plain light wall behind you into clean white. Works best with a plain wall; it does not change your face.</p>
             </div>
-            <label class="check"><input type="checkbox" id="faceGuide" checked> <span data-i18n="face_guide"></span></label>
+            <label class="check"><input type="checkbox" id="faceGuide" checked> <span data-i18n="face_guide">Show face guide</span></label>
             <div class="panel stack">
-              <label class="check"><input type="checkbox" id="stripOn"> <span data-i18n="strip_on"></span></label>
-              <p class="fpr-help" data-i18n="strip_help"></p>
+              <label class="check"><input type="checkbox" id="stripOn"> <span data-i18n="strip_on">Print name and date below the photo</span></label>
+              <p class="fpr-help" data-i18n="strip_help">Some forms want your name and the date the photo was taken (DD-⁠MM-⁠YYYY) at the bottom of the photo.</p>
               <div class="grid-2" id="stripFields">
-                <label class="field"><span data-i18n="strip_name"></span><input type="text" id="stripName" maxlength="40" dir="auto" autocomplete="name" data-i18n-placeholder="strip_name_ph"></label>
-                <label class="field"><span data-i18n="strip_date"></span><input type="date" id="stripDate"></label>
+                <label class="field"><span data-i18n="strip_name">Name</span><input type="text" id="stripName" maxlength="40" dir="auto" autocomplete="name" data-i18n-placeholder="strip_name_ph"></label>
+                <label class="field"><span data-i18n="strip_date">Photo date</span><input type="date" id="stripDate"></label>
               </div>
             </div>
           </div>
 
           <div id="paperTools" class="stack" hidden>
-            <label class="check"><input type="checkbox" id="shadow" checked> <span data-i18n="remove_shadow"></span></label>
-            <label class="check"><input type="checkbox" id="clean" checked> <span data-i18n="clean_ink"></span></label>
+            <label class="check"><input type="checkbox" id="shadow" checked> <span data-i18n="remove_shadow">Remove shadow and paper colour</span></label>
+            <label class="check"><input type="checkbox" id="clean" checked> <span data-i18n="clean_ink">Clean ink on pure white</span></label>
             <div class="fpr-range" id="thickWrap">
-              <div class="top"><label for="thick" data-i18n="ink_thick"></label><output id="thickOut" for="thick" dir="ltr">50</output></div>
+              <div class="top"><label for="thick" data-i18n="ink_thick">Ink darkness</label><output id="thickOut" for="thick" dir="ltr">50</output></div>
               <input type="range" id="thick" min="0" max="100" step="1" value="50">
             </div>
             <div class="field" id="inkWrap">
-              <span data-i18n="ink_colour"></span>
+              <span data-i18n="ink_colour">Ink colour</span>
               <div class="seg" role="group" id="inkSeg" data-i18n-aria-label="ink_colour">
-                <button type="button" data-ink="auto" id="ink-auto" data-i18n="ink_auto"></button>
-                <button type="button" data-ink="black" id="ink-black" data-i18n="ink_black"></button>
-                <button type="button" data-ink="blue" id="ink-blue" data-i18n="ink_blue"></button>
+                <button type="button" data-ink="auto" id="ink-auto" data-i18n="ink_auto">Auto</button>
+                <button type="button" data-ink="black" id="ink-black" data-i18n="ink_black">Black</button>
+                <button type="button" data-ink="blue" id="ink-blue" data-i18n="ink_blue">Blue</button>
               </div>
             </div>
-            <label class="check" id="transWrap"><input type="checkbox" id="transparent"> <span data-i18n="transparent"></span></label>
-            <p class="fpr-help" id="transHelp" data-i18n="transparent_help"></p>
+            <label class="check" id="transWrap"><input type="checkbox" id="transparent"> <span data-i18n="transparent">Transparent background (PNG)</span></label>
+            <p class="fpr-help" id="transHelp" data-i18n="transparent_help">Only if the form accepts PNG. Most forms want JPG on white.</p>
           </div>
         </section>
       </div>
     </div>
 
     <details class="card no-print" id="helpBox" style="margin-top:16px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use, and tips for a photo that gets accepted</strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Choose what you are uploading and your exam or form. The size, KB and DPI are filled in. Always compare them with your official notification; use “Change size and KB” if they differ.</li>
+        <li data-i18n="tip2">Photo: face the camera in daylight in front of a plain white or light wall. No cap or dark glasses. Then fit your head between the two ovals.</li>
+        <li data-i18n="tip3">Signature: sign with a black pen on plain white paper, photograph it from straight above without your shadow, then tap “Auto-crop to ink”.</li>
+        <li data-i18n="tip4">The file is made at the best quality the KB limit allows. If the picture is too small for the minimum KB, a harmless note is added inside the file.</li>
+        <li data-i18n="tip5">Keyboard: arrow keys move the picture, + and − zoom, R rotates, Ctrl+V pastes and Ctrl+S downloads.</li>
+        <li data-i18n="tip6">At a cyber café or office: nothing is uploaded or saved, so the next person cannot see your photo. Print passport-size copies at true size from step 5.</li>
       </ul>
       <div class="row spread" style="margin-top:10px">
         <span class="small muted" data-i18n="saved_local"></span>
@@ -361,6 +362,15 @@
     <div id="printArea" class="print-only"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Form Photo &amp; Signature Resizer</h2>
+    <p>Resize photo, signature or thumb to the exact px, cm and KB for SSC, UPSC, IBPS, NEET or PAN forms. Nothing is uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Form Photo &amp; Signature Resizer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

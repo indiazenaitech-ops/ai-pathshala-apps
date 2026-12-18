@@ -78,14 +78,15 @@
 </head>
 <body>
   <main id="app" data-state="idle">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Audio Recorder &amp; Trimmer</h1>
+    <p class="edu-intro" data-i18n="intro">Record your voice or open an audio file, cut out the part you want, and download it. Everything happens on your device: nothing is uploaded.</p>
 
     <section class="card stack ar-card" id="srcCard">
-      <h2 data-i18n="src_title"></h2>
+      <h2 data-i18n="src_title">Step 1: Get a sound</h2>
       <div class="ar-btns" id="srcBtns">
-        <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record"></span></button>
-        <button type="button" class="btn" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="btn_open"></span></button>
-        <button type="button" class="btn" id="sampleBtn"><span aria-hidden="true">🎵</span> <span data-i18n="btn_sample"></span></button>
+        <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">Record with microphone</span></button>
+        <button type="button" class="btn" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="btn_open">Open an audio file</span></button>
+        <button type="button" class="btn" id="sampleBtn"><span aria-hidden="true">🎵</span> <span data-i18n="btn_sample">Try a sample sound</span></button>
       </div>
       <input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.oga,.opus,.aac,.flac,.webm,.amr" hidden>
       <div class="ar-rec stack" id="recPanel" hidden>
@@ -94,80 +95,89 @@
           <span class="ar-time" id="recTime">0:00</span>
         </div>
         <div>
-          <div class="small muted" data-i18n="level"></div>
+          <div class="small muted" data-i18n="level">Microphone level</div>
           <div class="ar-level" id="levelBar" role="img" data-i18n-aria-label="level"><span id="levelFill"></span></div>
         </div>
         <div class="ar-btns">
           <button type="button" class="btn" id="pauseBtn"></button>
-          <button type="button" class="btn btn-danger" id="stopBtn"><span aria-hidden="true">⏹</span> <span data-i18n="btn_stop_rec"></span></button>
+          <button type="button" class="btn btn-danger" id="stopBtn"><span aria-hidden="true">⏹</span> <span data-i18n="btn_stop_rec">Stop and edit</span></button>
         </div>
       </div>
       <div class="callout" id="msg" role="alert" hidden></div>
-      <p class="muted small" id="permHint" data-i18n="perm_hint" style="margin-bottom:0"></p>
+      <p class="muted small" id="permHint" data-i18n="perm_hint" style="margin-bottom:0">When you press Record, your browser asks to use the microphone. Press Allow. The recording stays on this device.</p>
       <p class="muted small" id="limitNote" style="margin:0"></p>
-      <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+      <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your sound never leaves this device.</span></p>
     </section>
 
     <section class="card stack ar-card" id="edCard" hidden>
-      <h2 data-i18n="ed_title"></h2>
-      <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0"></p>
+      <h2 data-i18n="ed_title">Step 2: Choose the part</h2>
+      <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">Drag the two handles on the picture of the sound, or move the sliders, to mark where your part starts and ends.</p>
       <div class="ar-wavewrap">
         <canvas class="ar-wave" id="wave" role="img" data-i18n-aria-label="wave_label"></canvas>
         <div class="ar-sliders">
-          <div class="ar-sl"><label for="selA" data-i18n="sel_start"></label><input type="range" id="selA" min="0" max="1" step="0.01" value="0"><span class="ar-num" id="numA">0:00.0</span></div>
-          <div class="ar-sl"><label for="selB" data-i18n="sel_end"></label><input type="range" id="selB" min="0" max="1" step="0.01" value="1"><span class="ar-num" id="numB">0:00.0</span></div>
+          <div class="ar-sl"><label for="selA" data-i18n="sel_start">Start</label><input type="range" id="selA" min="0" max="1" step="0.01" value="0"><span class="ar-num" id="numA">0:00.0</span></div>
+          <div class="ar-sl"><label for="selB" data-i18n="sel_end">End</label><input type="range" id="selB" min="0" max="1" step="0.01" value="1"><span class="ar-num" id="numB">0:00.0</span></div>
         </div>
       </div>
       <p class="ar-info" id="selInfo" aria-live="polite"></p>
       <div class="ar-btns ar-small">
         <button type="button" class="btn btn-primary" id="playBtn"></button>
-        <button type="button" class="btn" id="trimBtn"><span aria-hidden="true">✂️</span> <span data-i18n="btn_trim"></span></button>
-        <button type="button" class="btn" id="cutBtn"><span aria-hidden="true">🗑️</span> <span data-i18n="btn_cut"></span></button>
-        <button type="button" class="btn btn-ghost" id="allBtn" data-i18n="btn_all"></button>
-        <button type="button" class="btn btn-ghost" id="undoBtn" disabled><span aria-hidden="true">↩</span> <span data-i18n="btn_undo"></span></button>
+        <button type="button" class="btn" id="trimBtn"><span aria-hidden="true">✂️</span> <span data-i18n="btn_trim">Keep only the selection</span></button>
+        <button type="button" class="btn" id="cutBtn"><span aria-hidden="true">🗑️</span> <span data-i18n="btn_cut">Remove the selection</span></button>
+        <button type="button" class="btn btn-ghost" id="allBtn" data-i18n="btn_all">Select all</button>
+        <button type="button" class="btn btn-ghost" id="undoBtn" disabled><span aria-hidden="true">↩</span> <span data-i18n="btn_undo">Undo</span></button>
       </div>
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
     <section class="card stack ar-card" id="fxCard" hidden>
-      <h2 data-i18n="fx_title"></h2>
+      <h2 data-i18n="fx_title">Step 3: Finishing touches (optional)</h2>
       <div class="ar-fx">
-        <div class="field"><label for="fadeIn" data-i18n="fade_in"></label><select id="fadeIn"></select></div>
-        <div class="field"><label for="fadeOut" data-i18n="fade_out"></label><select id="fadeOut"></select></div>
-        <div class="field"><label for="vol"><span data-i18n="volume"></span> <b class="ar-num" id="volNum">100%</b></label><input type="range" id="vol" min="25" max="400" step="5" value="100"></div>
+        <div class="field"><label for="fadeIn" data-i18n="fade_in">Fade in (start softly)</label><select id="fadeIn"></select></div>
+        <div class="field"><label for="fadeOut" data-i18n="fade_out">Fade out (end softly)</label><select id="fadeOut"></select></div>
+        <div class="field"><label for="vol"><span data-i18n="volume">Volume</span> <b class="ar-num" id="volNum">100%</b></label><input type="range" id="vol" min="25" max="400" step="5" value="100"></div>
       </div>
       <p class="muted small" id="volNote" aria-live="polite" style="margin-bottom:0"></p>
-      <p class="muted small" data-i18n="fx_note" style="margin:0"></p>
+      <p class="muted small" data-i18n="fx_note" style="margin:0">Fades and volume are used when you play and when you download. The download contains the selected part.</p>
     </section>
 
     <section class="card stack ar-card" id="dlCard" hidden>
-      <h2 data-i18n="dl_title"></h2>
+      <h2 data-i18n="dl_title">Step 4: Download</h2>
       <div class="field">
-        <label for="fileName" data-i18n="file_name"></label>
+        <label for="fileName" data-i18n="file_name">File name</label>
         <div class="ar-name"><input type="text" id="fileName" class="no-i18n" maxlength="60" autocomplete="off" spellcheck="false"></div>
       </div>
       <div class="ar-btns">
-        <button type="button" class="btn btn-accent" id="wavBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_wav"></span></button>
+        <button type="button" class="btn btn-accent" id="wavBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_wav">Download WAV</span></button>
         <button type="button" class="btn" id="smallBtn"><span aria-hidden="true">⬇️</span> <span id="smallTxt"></span></button>
         <button type="button" class="btn btn-danger" id="cancelBtn" data-i18n="cancel" hidden></button>
       </div>
-      <p class="muted small" data-i18n="wav_note" style="margin-bottom:0"></p>
+      <p class="muted small" data-i18n="wav_note" style="margin-bottom:0">WAV plays everywhere, but the file is big.</p>
       <p class="muted small" id="smallNote" style="margin:0"></p>
       <div class="callout success" id="dlMsg" role="status" hidden></div>
-      <div><button type="button" class="btn btn-ghost" id="newBtn"><span aria-hidden="true">↺</span> <span data-i18n="btn_new"></span></button></div>
+      <div><button type="button" class="btn btn-ghost" id="newBtn"><span aria-hidden="true">↺</span> <span data-i18n="btn_new">Start again with a new sound</span></button></div>
     </section>
 
     <details class="card ar-help">
-      <summary><b data-i18n="how_title"></b></summary>
+      <summary><b data-i18n="how_title">How to use and ideas</b></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
+        <li data-i18n="tip1">Press "Record with microphone", speak, then press "Stop and edit". Or open an audio file from your phone or computer.</li>
+        <li data-i18n="tip2">Drag the handles to mark the part you want, press "Play selection" to check, then download.</li>
+        <li data-i18n="tip3">To take out a mistake in the middle, select it and press "Remove the selection". Undo brings it back.</li>
+        <li data-i18n="tip4">Ideas: a voice note for your class or team, a short clip for a presentation, a ringtone from your own recording, or reading practice that you can listen to again.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Audio Recorder &amp; Trimmer</h2>
+    <p>Record your voice or open an audio file, cut the part you want, add fades and download WAV or a smaller file. Nothing is uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Audio Recorder &amp; Trimmer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

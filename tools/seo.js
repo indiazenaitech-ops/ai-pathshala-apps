@@ -73,6 +73,7 @@ function relatedBlock(app, apps, lang) {
   const hubs = HUBS.hubsOf(app).map(h => `<a href="../../free/${h.id}/"><span aria-hidden="true">${h.icon}</span> ${esc(B.hubName(h, lang))}</a>`);
   return [
     '  ' + START,
+    aboutBlock(app, lang),
     `  <nav class="edu-related no-print" data-lang="${lang}" aria-labelledby="edu-rel-h">`,
     `    <h2 id="edu-rel-h" data-i18n="rel_title">${esc(C.rel_title)}</h2>`,
     '    <ul>', ...items, '    </ul>',
@@ -82,6 +83,36 @@ function relatedBlock(app, apps, lang) {
     '  ' + END
   ].filter(x => x !== null).join('\n') + '\n';
 }
+/* "About <tool>": the tool's one-line description and three short questions and answers, written into the HTML in the
+ * page's language (December 2026). Most app pages fill their text in with JavaScript, so without this a search engine
+ * that does not run scripts saw about 70 words. The answers are true for every tool except the Live Class Quiz, which
+ * needs a sign-in to host: it gets the description only. Strings: tools/seo-strings.json -> about. */
+const ABOUT_SHORT = new Set(['live-quiz', 'quiz-join']);
+function aboutBlock(app, lang) {
+  const A = DATA.about && (DATA.about[lang] || DATA.about.en);
+  if (!A) return null;
+  const name = (app.title && app.title[lang]) || app.title.en;
+  const desc = (app.desc && (app.desc[lang] || app.desc.en)) || '';
+  const f = s => esc(String(s).replace(/\{name\}/g, name));
+  const qa = ABOUT_SHORT.has(app.slug) ? [] : [1, 2, 3].map(i => `      <div><h3>${f(A['q' + i])}</h3><p>${f(A['a' + i])}</p></div>`);
+  return [
+    `  <section class="edu-about no-print" data-lang="${lang}" aria-labelledby="edu-about-h">`,
+    `    <h2 id="edu-about-h">${f(A.h)}</h2>`,
+    desc ? `    <p>${esc(desc)}</p>` : null,
+    qa.length ? '    <div class="edu-about-faq">\n' + qa.join('\n') + '\n    </div>' : null,
+    '  </section>'
+  ].filter(x => x !== null).join('\n');
+}
+/* A static <h1> with the tool's name at the top of <main>, for search engines and for the moment before scripts run.
+ * shared/edu.js removes it when it draws the header (whose <h1> carries the same name). Pages whose own HTML already
+ * has an <h1> are left alone. */
+const H1_RE = /[ \t]*<h1 class="edu-static-title"[^>]*>[^<]*<\/h1>\r?\n?/g;
+function withStaticTitle(html, name) {
+  const clean = html.replace(H1_RE, '');
+  /* an <h1> that is empty in the HTML (filled in by script, or for printing only) does not count */
+  if (/<h1(?:\s[^>]*)?>\s*[^<\s]/i.test(clean) || !/<main\b[^>]*>/i.test(clean)) return clean;
+  return clean.replace(/(<main\b[^>]*>[ \t]*\r?\n?)/i, (m) => m + `<h1 class="edu-static-title" id="edu-static-title">${esc(name)}</h1>\n`);
+}
 /* put the block right after </main> (replacing an older one) */
 function withRelated(html, block) {
   const clean = html.replace(BLOCK_RE, '');
@@ -89,4 +120,4 @@ function withRelated(html, block) {
   return clean.replace(/(<\/main>[ \t]*\r?\n?)/i, (m) => m + block);
 }
 
-module.exports = { title, related, relatedBlock, withRelated, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };
+module.exports = { title, related, relatedBlock, withRelated, withStaticTitle, aboutBlock, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };

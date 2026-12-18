@@ -154,21 +154,22 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="muted small st-privacy" id="st-privacy" data-i18n="privacy"></p>
+<h1 class="edu-static-title" id="edu-static-title">Sur &amp; Taal Trainer</h1>
+    <p class="edu-intro" data-i18n="intro">Sing in tune and keep the beat: a tanpura drone, a live swar meter for your voice, sargam alankars with a score, a tabla-style taal metronome and an instrument tuner. Every sound is made on your device.</p>
+    <p class="muted small st-privacy" id="st-privacy" data-i18n="privacy">🔒 Your voice is analysed on this device and never recorded or sent anywhere.</p>
 
     <!-- Quick strip: one tap for tanpura or taal -->
     <section class="card st-quick" aria-labelledby="st-quick-h">
-      <h2 class="mb0 small muted" id="st-quick-h" data-i18n="quick_title" style="margin-bottom:8px"></h2>
+      <h2 class="mb0 small muted" id="st-quick-h" data-i18n="quick_title" style="margin-bottom:8px">One tap to start riyaz</h2>
       <div class="row">
         <label class="field">
-          <span data-i18n="sa_label"></span>
+          <span data-i18n="sa_label">Your Sa (base note)</span>
           <select id="st-sa" class="no-i18n"></select>
         </label>
-        <button class="btn btn-primary btn-lg st-bigbtn" id="st-drone" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-drone-txt" data-i18n="drone_play"></span></button>
-        <button class="btn btn-accent btn-lg st-bigbtn" id="st-taal" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-taal-txt" data-i18n="taal_play"></span></button>
+        <button class="btn btn-primary btn-lg st-bigbtn" id="st-drone" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-drone-txt" data-i18n="drone_play">Play tanpura</span></button>
+        <button class="btn btn-accent btn-lg st-bigbtn" id="st-taal" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-taal-txt" data-i18n="taal_play">Play taal</span></button>
         <label class="field st-vol">
-          <span data-i18n="volume"></span>
+          <span data-i18n="volume">Volume</span>
           <input type="range" id="st-vol" min="0" max="100" step="1" value="70">
         </label>
         <span class="st-beatpill badge" id="st-beatpill" hidden aria-live="off"><span class="st-dot"></span><span id="st-beatpill-txt"></span></span>
@@ -176,10 +177,10 @@
     </section>
 
     <div class="tabs st-tabs" role="tablist" id="st-tabs">
-      <button role="tab" id="st-tab-sur" aria-selected="true" aria-controls="st-pane-sur" data-tab="sur" data-i18n="tab_sur"></button>
-      <button role="tab" id="st-tab-sargam" aria-selected="false" aria-controls="st-pane-sargam" data-tab="sargam" tabindex="-1" data-i18n="tab_sargam"></button>
-      <button role="tab" id="st-tab-taal" aria-selected="false" aria-controls="st-pane-taal" data-tab="taal" tabindex="-1" data-i18n="tab_taal"></button>
-      <button role="tab" id="st-tab-tuner" aria-selected="false" aria-controls="st-pane-tuner" data-tab="tuner" tabindex="-1" data-i18n="tab_tuner"></button>
+      <button role="tab" id="st-tab-sur" aria-selected="true" aria-controls="st-pane-sur" data-tab="sur" data-i18n="tab_sur">Sur meter</button>
+      <button role="tab" id="st-tab-sargam" aria-selected="false" aria-controls="st-pane-sargam" data-tab="sargam" tabindex="-1" data-i18n="tab_sargam">Sargam riyaz</button>
+      <button role="tab" id="st-tab-taal" aria-selected="false" aria-controls="st-pane-taal" data-tab="taal" tabindex="-1" data-i18n="tab_taal">Taal</button>
+      <button role="tab" id="st-tab-tuner" aria-selected="false" aria-controls="st-pane-tuner" data-tab="tuner" tabindex="-1" data-i18n="tab_tuner">Tuner</button>
     </div>
 
     <!-- ============ SUR METER ============ -->
@@ -187,38 +188,38 @@
       <div class="card st-stage" id="st-stage" data-zone="">
         <div class="st-swar no-i18n" id="st-swar" aria-live="polite" data-empty="1"></div>
         <div class="st-swar-tags" id="st-swar-tags"></div>
-        <svg class="st-meter" id="st-meter" viewBox="0 0 520 110" role="img" aria-labelledby="st-meter-title"><title id="st-meter-title" data-i18n="cents_meter"></title></svg>
+        <svg class="st-meter" id="st-meter" viewBox="0 0 520 110" role="img" aria-labelledby="st-meter-title"><title id="st-meter-title" data-i18n="cents_meter">Cents meter: flat on the left, sharp on the right</title></svg>
         <div class="st-judge" id="st-judge" data-zone="" aria-live="polite"></div>
         <div class="st-sub muted small">
-          <span><span data-i18n="western_note"></span>: <b class="no-i18n" id="st-note">—</b></span>
+          <span><span data-i18n="western_note">Western note</span>: <b class="no-i18n" id="st-note">—</b></span>
           <span><b class="no-i18n" id="st-hz">—</b></span>
-          <span><span data-i18n="cents_label"></span>: <b class="no-i18n" id="st-cents">—</b></span>
+          <span><span data-i18n="cents_label">Cents</span>: <b class="no-i18n" id="st-cents">—</b></span>
         </div>
       </div>
       <div class="stack">
         <div class="card st-mic-wrap">
-          <button class="btn btn-primary btn-lg st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start"></span></button>
-          <p class="muted small mb0" id="st-perm-hint" data-i18n="perm_hint"></p>
-          <p class="muted small mb0" data-i18n="sing_hint"></p>
+          <button class="btn btn-primary btn-lg st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start">Start listening</span></button>
+          <p class="muted small mb0" id="st-perm-hint" data-i18n="perm_hint">Your browser will ask to use the microphone. Choose "Allow".</p>
+          <p class="muted small mb0" data-i18n="sing_hint">Sing or hum one note. The meter shows which swar you are on and whether you are flat or sharp.</p>
           <div class="callout danger small st-msg" id="st-msg" role="alert"></div>
-          <div class="callout warning small st-tip" id="st-tip-head" data-i18n="headphone_tip"></div>
-          <p class="muted small mb0" data-i18n="privacy"></p>
+          <div class="callout warning small st-tip" id="st-tip-head" data-i18n="headphone_tip">Tip: wear headphones while the tanpura or taal plays, so the microphone hears only your voice.</div>
+          <p class="muted small mb0" data-i18n="privacy">🔒 Your voice is analysed on this device and never recorded or sent anywhere.</p>
         </div>
         <div class="card stack">
           <div class="field">
-            <span data-i18n="noise_label"></span>
+            <span data-i18n="noise_label">Room</span>
             <div class="seg" id="st-noise" role="group">
-              <button type="button" data-v="quiet" aria-pressed="false" data-i18n="noise_quiet"></button>
-              <button type="button" data-v="normal" aria-pressed="true" data-i18n="noise_normal"></button>
-              <button type="button" data-v="noisy" aria-pressed="false" data-i18n="noise_noisy"></button>
+              <button type="button" data-v="quiet" aria-pressed="false" data-i18n="noise_quiet">Quiet room</button>
+              <button type="button" data-v="normal" aria-pressed="true" data-i18n="noise_normal">Normal</button>
+              <button type="button" data-v="noisy" aria-pressed="false" data-i18n="noise_noisy">Noisy room</button>
             </div>
-            <span class="hint muted small" data-i18n="noise_hint"></span>
+            <span class="hint muted small" data-i18n="noise_hint">In a noisy room the app shows a swar only when it is very sure.</span>
           </div>
           <div class="field">
-            <span data-i18n="drone_type"></span>
+            <span data-i18n="drone_type">Tanpura strings</span>
             <div class="seg" id="st-dtype" role="group">
-              <button type="button" data-v="pa" aria-pressed="true" data-i18n="drone_pa"></button>
-              <button type="button" data-v="ma" aria-pressed="false" data-i18n="drone_ma"></button>
+              <button type="button" data-v="pa" aria-pressed="true" data-i18n="drone_pa">Pa Sa Sa Sa</button>
+              <button type="button" data-v="ma" aria-pressed="false" data-i18n="drone_ma">Ma Sa Sa Sa</button>
             </div>
           </div>
         </div>
@@ -228,48 +229,48 @@
     <!-- ============ SARGAM RIYAZ ============ -->
     <section class="st-pane st-two" id="st-pane-sargam" role="tabpanel" aria-labelledby="st-tab-sargam" hidden>
       <div class="card stack">
-        <h2 class="mb0" data-i18n="alk_title"></h2>
-        <p class="muted small mb0" data-i18n="alk_desc"></p>
+        <h2 class="mb0" data-i18n="alk_title">Alankar practice</h2>
+        <p class="muted small mb0" data-i18n="alk_desc">Listen to the alankar, then sing it back along with the moving swar. You get a score for every note.</p>
         <div class="row">
           <label class="field grow">
-            <span data-i18n="alk_pick"></span>
+            <span data-i18n="alk_pick">Alankar</span>
             <select id="st-alk"></select>
           </label>
           <div class="field">
-            <span data-i18n="alk_speed"></span>
+            <span data-i18n="alk_speed">Speed</span>
             <div class="seg" id="st-speed" role="group">
-              <button type="button" data-v="slow" aria-pressed="false" data-i18n="speed_slow"></button>
-              <button type="button" data-v="medium" aria-pressed="true" data-i18n="speed_medium"></button>
-              <button type="button" data-v="fast" aria-pressed="false" data-i18n="speed_fast"></button>
+              <button type="button" data-v="slow" aria-pressed="false" data-i18n="speed_slow">Slow</button>
+              <button type="button" data-v="medium" aria-pressed="true" data-i18n="speed_medium">Medium</button>
+              <button type="button" data-v="fast" aria-pressed="false" data-i18n="speed_fast">Fast</button>
             </div>
           </div>
         </div>
         <div class="st-seq" id="st-seq" aria-live="off"></div>
         <p class="st-judge mb0" id="st-alk-phase" aria-live="polite" style="text-align:center"></p>
         <div class="row" style="justify-content:center">
-          <button class="btn btn-primary btn-lg" id="st-alk-go"><span aria-hidden="true">▶ </span><span id="st-alk-go-txt" data-i18n="alk_listen"></span></button>
+          <button class="btn btn-primary btn-lg" id="st-alk-go"><span aria-hidden="true">▶ </span><span id="st-alk-go-txt" data-i18n="alk_listen">Listen</span></button>
           <button class="btn btn-lg" id="st-alk-stop" data-i18n="stop"></button>
         </div>
-        <label class="check"><input type="checkbox" id="st-alk-guide" checked> <span data-i18n="alk_guide"></span></label>
+        <label class="check"><input type="checkbox" id="st-alk-guide" checked> <span data-i18n="alk_guide">Play the notes softly while I sing</span></label>
         <div class="st-score" id="st-alk-result" aria-live="polite">
           <span class="big-number no-i18n" id="st-alk-score">—</span>
           <span id="st-alk-verdict" class="st-judge"></span>
           <span class="badge" id="st-alk-best"></span>
         </div>
         <div class="st-mic-wrap">
-          <button class="btn st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start"></span></button>
+          <button class="btn st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start">Start listening</span></button>
           <div class="callout danger small st-msg st-msg2" role="alert"></div>
         </div>
       </div>
       <div class="card stack">
-        <h2 class="mb0" data-i18n="hold_title"></h2>
-        <p class="muted small mb0" data-i18n="hold_desc"></p>
+        <h2 class="mb0" data-i18n="hold_title">Hold the swar</h2>
+        <p class="muted small mb0" data-i18n="hold_desc">Pick a swar and hold it steady, within ±20 cents, for 3 seconds. Breathing in between is fine.</p>
         <div class="row">
           <label class="field grow">
-            <span data-i18n="hold_target"></span>
+            <span data-i18n="hold_target">Swar to hold</span>
             <select id="st-hold-sel" class="no-i18n"></select>
           </label>
-          <button class="btn" id="st-hold-hear" data-i18n="hold_play"></button>
+          <button class="btn" id="st-hold-hear" data-i18n="hold_play">Hear it</button>
         </div>
         <div class="progress st-hold-bar" id="st-hold-bar" data-done="0" aria-hidden="true"><span></span></div>
         <p class="st-judge mb0" id="st-hold-status" aria-live="polite"></p>
@@ -280,27 +281,27 @@
     <!-- ============ TAAL ============ -->
     <section class="st-pane st-two" id="st-pane-taal" role="tabpanel" aria-labelledby="st-tab-taal" hidden>
       <div class="card stack" style="text-align:center">
-        <svg class="st-circle" id="st-circle" viewBox="0 0 360 360" role="img" aria-labelledby="st-circle-title" data-beat="0" data-cycle="0"><title id="st-circle-title" data-i18n="beat_circle"></title></svg>
+        <svg class="st-circle" id="st-circle" viewBox="0 0 360 360" role="img" aria-labelledby="st-circle-title" data-beat="0" data-cycle="0"><title id="st-circle-title" data-i18n="beat_circle">Beat circle</title></svg>
         <div class="st-bols" id="st-bols"></div>
         <p class="muted small mb0" id="st-beat-txt" aria-live="off"></p>
         <div class="row" style="justify-content:center">
-          <button class="btn btn-accent btn-lg st-bigbtn" id="st-taal2" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-taal2-txt" data-i18n="taal_play"></span></button>
+          <button class="btn btn-accent btn-lg st-bigbtn" id="st-taal2" aria-pressed="false"><span aria-hidden="true">▶ </span><span id="st-taal2-txt" data-i18n="taal_play">Play taal</span></button>
         </div>
       </div>
       <div class="card stack">
         <label class="field">
-          <span data-i18n="taal_label"></span>
+          <span data-i18n="taal_label">Taal</span>
           <select id="st-taalsel">
-            <option value="teentaal" data-i18n="taal_teentaal"></option>
-            <option value="keherwa" data-i18n="taal_keherwa"></option>
-            <option value="dadra" data-i18n="taal_dadra"></option>
-            <option value="rupak" data-i18n="taal_rupak"></option>
-            <option value="jhaptaal" data-i18n="taal_jhaptaal"></option>
-            <option value="ektaal" data-i18n="taal_ektaal"></option>
+            <option value="teentaal" data-i18n="taal_teentaal">Teentaal (16 beats)</option>
+            <option value="keherwa" data-i18n="taal_keherwa">Keherwa (8 beats)</option>
+            <option value="dadra" data-i18n="taal_dadra">Dadra (6 beats)</option>
+            <option value="rupak" data-i18n="taal_rupak">Rupak (7 beats)</option>
+            <option value="jhaptaal" data-i18n="taal_jhaptaal">Jhaptaal (10 beats)</option>
+            <option value="ektaal" data-i18n="taal_ektaal">Ektaal (12 beats)</option>
           </select>
         </label>
         <div class="field">
-          <span><span data-i18n="tempo"></span>: <b class="no-i18n" id="st-bpm-val"></b> <span class="muted small" id="st-laya"></span></span>
+          <span><span data-i18n="tempo">Tempo</span>: <b class="no-i18n" id="st-bpm-val"></b> <span class="muted small" id="st-laya"></span></span>
           <div class="st-tempo">
             <button class="btn" id="st-bpm-minus" aria-label="−5" data-i18n-aria-label="tempo_down">−</button>
             <input type="range" id="st-bpm" min="40" max="200" step="1" value="80" data-i18n-aria-label="tempo">
@@ -308,11 +309,11 @@
           </div>
         </div>
         <div class="st-legend small">
-          <span><b class="no-i18n">×</b> <span data-i18n="legend_sam"></span></span>
-          <span><b class="no-i18n">2 3 4</b> <span data-i18n="legend_tali"></span></span>
-          <span><b class="no-i18n">0</b> <span data-i18n="legend_khali"></span></span>
+          <span><b class="no-i18n">×</b> <span data-i18n="legend_sam">sam, the first beat (clap)</span></span>
+          <span><b class="no-i18n">2 3 4</b> <span data-i18n="legend_tali">tali (clap)</span></span>
+          <span><b class="no-i18n">0</b> <span data-i18n="legend_khali">khali (wave your hand)</span></span>
         </div>
-        <p class="muted small mb0" data-i18n="taal_hint"></p>
+        <p class="muted small mb0" data-i18n="taal_hint">Clap on × and the numbers, wave on 0, and say the bols aloud. The bols are written in your language.</p>
       </div>
     </section>
 
@@ -320,65 +321,74 @@
     <section class="st-pane st-two" id="st-pane-tuner" role="tabpanel" aria-labelledby="st-tab-tuner" hidden>
       <div class="card st-stage" id="st-tstage" data-zone="">
         <div class="st-swar no-i18n" id="st-tnote" aria-live="polite" data-empty="1">—</div>
-        <svg class="st-meter" id="st-tmeter" viewBox="0 0 520 110" role="img" aria-labelledby="st-tmeter-title"><title id="st-tmeter-title" data-i18n="cents_meter"></title></svg>
+        <svg class="st-meter" id="st-tmeter" viewBox="0 0 520 110" role="img" aria-labelledby="st-tmeter-title"><title id="st-tmeter-title" data-i18n="cents_meter">Cents meter: flat on the left, sharp on the right</title></svg>
         <div class="st-judge" id="st-tjudge" data-zone="" aria-live="polite"></div>
         <div class="st-sub muted small">
           <span><b class="no-i18n" id="st-thz">—</b></span>
-          <span><span data-i18n="cents_label"></span>: <b class="no-i18n" id="st-tcents">—</b></span>
-          <span><span data-i18n="nearest"></span>: <b class="no-i18n" id="st-tnear">—</b></span>
+          <span><span data-i18n="cents_label">Cents</span>: <b class="no-i18n" id="st-tcents">—</b></span>
+          <span><span data-i18n="nearest">Nearest</span>: <b class="no-i18n" id="st-tnear">—</b></span>
         </div>
       </div>
       <div class="stack">
         <div class="card stack">
           <div class="field">
-            <span data-i18n="instrument"></span>
+            <span data-i18n="instrument">Instrument</span>
             <div class="seg" id="st-inst" role="group">
-              <button type="button" data-v="guitar" aria-pressed="true" data-i18n="inst_guitar"></button>
-              <button type="button" data-v="ukulele" aria-pressed="false" data-i18n="inst_ukulele"></button>
-              <button type="button" data-v="violin" aria-pressed="false" data-i18n="inst_violin"></button>
-              <button type="button" data-v="any" aria-pressed="false" data-i18n="inst_any"></button>
+              <button type="button" data-v="guitar" aria-pressed="true" data-i18n="inst_guitar">Guitar</button>
+              <button type="button" data-v="ukulele" aria-pressed="false" data-i18n="inst_ukulele">Ukulele</button>
+              <button type="button" data-v="violin" aria-pressed="false" data-i18n="inst_violin">Violin</button>
+              <button type="button" data-v="any" aria-pressed="false" data-i18n="inst_any">Any note</button>
             </div>
           </div>
           <div class="st-strings" id="st-strings"></div>
-          <p class="muted small mb0" data-i18n="tuner_hint"></p>
+          <p class="muted small mb0" data-i18n="tuner_hint">Play one string. The nearest string lights up; turn the peg slowly until the needle is in the green middle. Tap a string to hear its note.</p>
           <label class="field">
-            <span data-i18n="a4_label"></span>
+            <span data-i18n="a4_label">A4 reference (normally 440)</span>
             <div class="row nowrap"><input type="number" id="st-a4" class="st-a4" min="415" max="466" step="1" value="440"> <span class="muted small">Hz</span></div>
           </label>
         </div>
         <div class="card st-mic-wrap">
-          <button class="btn btn-primary btn-lg st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start"></span></button>
+          <button class="btn btn-primary btn-lg st-mic" data-mic="idle"><span class="st-mic-txt" data-i18n="mic_start">Start listening</span></button>
           <div class="callout danger small st-msg st-msg2" role="alert"></div>
-          <p class="muted small mb0" data-i18n="privacy"></p>
+          <p class="muted small mb0" data-i18n="privacy">🔒 Your voice is analysed on this device and never recorded or sent anywhere.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ HELP ============ -->
     <details class="card st-help">
-      <summary data-i18n="how_title"></summary>
+      <summary data-i18n="how_title">How does a computer hear pitch?</summary>
       <ol>
-        <li data-i18n="how_1"></li>
-        <li data-i18n="how_2"></li>
-        <li data-i18n="how_3"></li>
-        <li data-i18n="how_4"></li>
+        <li data-i18n="how_1">Your voice makes the air shake many times every second. The microphone turns this into thousands of numbers per second.</li>
+        <li data-i18n="how_2">The app looks for the pattern that repeats in these numbers. If it repeats 262 times a second, the pitch is 262 Hz: that is the note C4, the Sa of many harmoniums.</li>
+        <li data-i18n="how_3">It compares that frequency with your Sa. 100 cents make one semitone, so within ±10 cents you are nicely in tune.</li>
+        <li data-i18n="how_4">Noise or two voices together hide the pattern. When the app is not sure, it shows nothing instead of guessing.</li>
       </ol>
     </details>
     <details class="card st-help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / riyaz ideas</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Choose your Sa first. Most men are comfortable around Safed 1 to Kali 2 (C–D#), most women and children around Kali 4 to Safed 7 (G#–B). Play the tanpura and hum until it feels easy.</li>
+        <li data-i18n="tip_2">Daily 10 minutes: hold Sa for 3 seconds, then Pa, then upper Sa. After that sing Alankar 1 slowly with the tanpura, then at a faster speed.</li>
+        <li data-i18n="tip_3">Wear headphones when the tanpura or taal is playing, so the microphone hears only you.</li>
+        <li data-i18n="tip_4">Taal practice: start Keherwa at 60 beats/min, clap on × and the numbers, wave on 0, and speak the bols. Add 10 only when you never miss the sam.</li>
+        <li data-i18n="tip_5">Tuning: pick your instrument, play one string at a time, and turn its peg slowly until the needle sits in the green middle.</li>
+        <li data-i18n="tip_6">Class or group: play a taal on a speaker and let everyone clap; one student sings an alankar and the others say "flat" or "sharp" before looking at the meter.</li>
       </ul>
       <p class="small muted st-kbd" data-i18n-html="kbd_hint"></p>
-      <p><button class="btn btn-sm btn-ghost" id="st-reset" data-i18n="reset_all"></button></p>
+      <p><button class="btn btn-sm btn-ghost" id="st-reset" data-i18n="reset_all">Reset settings</button></p>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Sur &amp; Taal Trainer</h2>
+    <p>Tanpura drone, live swar meter for your voice, sargam alankars with a score, tabla-style taal metronome and tuner. Nothing is recorded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Sur &amp; Taal Trainer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

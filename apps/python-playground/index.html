@@ -153,7 +153,8 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Python Playground</h1>
+    <p class="edu-intro" data-i18n="intro">Write and run real Python in your browser, with ready examples for CBSE Classes 11–12, input(), pandas and charts. Nothing to install.</p>
 
     <div id="ppStatus" class="callout pp-status no-print" role="status" aria-live="polite">
       <span id="ppSpin" class="pp-spin" aria-hidden="true"></span>
@@ -163,12 +164,12 @@
 
     <section class="card pp-toolbar no-print" aria-labelledby="exLbl">
       <div class="field">
-        <label id="exLbl" for="exSel" data-i18n="examples"></label>
+        <label id="exLbl" for="exSel" data-i18n="examples">Example programs</label>
         <select id="exSel"></select>
       </div>
       <div class="pp-actions">
-        <button type="button" id="runBtn" class="btn btn-primary btn-lg pp-run" data-i18n-title="run_title"><span class="pp-ico" aria-hidden="true">▶</span> <span data-i18n="run"></span></button>
-        <button type="button" id="restartBtn" class="btn" data-i18n-title="restart_title"><span aria-hidden="true">⟳</span> <span data-i18n="restart"></span></button>
+        <button type="button" id="runBtn" class="btn btn-primary btn-lg pp-run" data-i18n-title="run_title"><span class="pp-ico" aria-hidden="true">▶</span> <span data-i18n="run">Run</span></button>
+        <button type="button" id="restartBtn" class="btn" data-i18n-title="restart_title"><span aria-hidden="true">⟳</span> <span data-i18n="restart">Restart Python</span></button>
         <button type="button" id="fsBtn" class="btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
       </div>
     </section>
@@ -176,15 +177,15 @@
     <div class="pp-work" id="ppWork">
       <section class="card" aria-labelledby="codeH">
         <div class="pp-head">
-          <h2 id="codeH" data-i18n="code_heading"></h2>
+          <h2 id="codeH" data-i18n="code_heading">Code</h2>
           <div class="pp-tools no-print">
             <button type="button" class="btn btn-sm" dir="ltr" id="fsDown" data-i18n-title="font_smaller" data-i18n-aria-label="font_smaller">A−</button>
             <button type="button" class="btn btn-sm" dir="ltr" id="fsUp" data-i18n-title="font_bigger" data-i18n-aria-label="font_bigger">A+</button>
-            <button type="button" class="btn btn-sm" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="open_py"></span></button>
-            <button type="button" class="btn btn-sm" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="download_py"></span></button>
-            <button type="button" class="btn btn-sm" id="shareBtn"><span aria-hidden="true">🔗</span> <span data-i18n="share_link"></span></button>
+            <button type="button" class="btn btn-sm" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="open_py">Open .py</span></button>
+            <button type="button" class="btn btn-sm" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="download_py">Download .py</span></button>
+            <button type="button" class="btn btn-sm" id="shareBtn"><span aria-hidden="true">🔗</span> <span data-i18n="share_link">Share link</span></button>
             <button type="button" class="btn btn-sm" id="printBtn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
-            <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_code"></button>
+            <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_code">Reset code</button>
           </div>
         </div>
         <p id="exNote" class="pp-note small muted"></p>
@@ -219,52 +220,61 @@
 
       <section class="card" aria-labelledby="outH" id="outCard">
         <div class="pp-head">
-          <h2 id="outH" data-i18n="output_heading"></h2>
+          <h2 id="outH" data-i18n="output_heading">Output</h2>
           <div class="pp-tools no-print">
-            <button type="button" class="btn btn-sm" id="copyOutBtn"><span aria-hidden="true">⧉</span> <span data-i18n="copy_output"></span></button>
-            <button type="button" class="btn btn-sm" id="clearOutBtn"><span aria-hidden="true">✕</span> <span data-i18n="clear_output"></span></button>
+            <button type="button" class="btn btn-sm" id="copyOutBtn"><span aria-hidden="true">⧉</span> <span data-i18n="copy_output">Copy output</span></button>
+            <button type="button" class="btn btn-sm" id="clearOutBtn"><span aria-hidden="true">✕</span> <span data-i18n="clear_output">Clear output</span></button>
           </div>
         </div>
         <div class="pp-out-wrap">
           <div id="out" class="pp-out no-i18n" role="log" aria-live="polite" data-i18n-aria-label="output_heading" tabindex="0"></div>
-          <div id="outEmpty" class="pp-empty small" data-i18n="out_empty"></div>
+          <div id="outEmpty" class="pp-empty small" data-i18n="out_empty">Press ▶ Run to see the output here.</div>
         </div>
         <p id="runInfo" class="pp-info small" aria-live="polite"></p>
         <div id="hint" class="callout warning pp-hint" hidden>
-          <strong data-i18n="hint_head"></strong>
+          <strong data-i18n="hint_head">💡 What does this mean?</strong>
           <p id="hintText"></p>
           <button type="button" class="btn btn-sm" id="gotoBtn" hidden></button>
         </div>
         <div class="panel pp-guard small no-print">
           <label class="check"><input type="checkbox" id="guardChk"> <span id="guardLbl"></span></label>
-          <p class="muted mb0" style="margin-top:6px" data-i18n="guard_note"></p>
+          <p class="muted mb0" style="margin-top:6px" data-i18n="guard_note">Never-ending loop? While your program runs, this page cannot respond, so the app asks whether to stop it. If the page still freezes, close the tab and open it again. Your code is saved on this device.</p>
         </div>
       </section>
     </div>
 
     <details class="card no-print">
-      <summary data-i18n="help_head"></summary>
+      <summary data-i18n="help_head">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
-        <li data-i18n="tip7"></li>
+        <li data-i18n="tip1">Pick an example from the list and press ▶ Run. Then change a number or a word and run it again. Guess the output before you press Run!</li>
+        <li data-i18n="tip2">Ctrl + Enter runs the code. Tab adds 4 spaces and Shift + Tab removes them. After a line that ends with : the next line is pushed in for you. On a phone, use the small key bar under the editor.</li>
+        <li data-i18n="tip3">When your program calls input(), a small box opens at the top of the screen. Type the answer and press OK.</li>
+        <li data-i18n="tip4">Red text is an error. Read its last line and the yellow tip below it, then press “Show line” to jump to the mistake.</li>
+        <li data-i18n="tip5">Teachers: write a program, press Share link and send it to the class WhatsApp group. Students open the same code on their phones.</li>
+        <li data-i18n="tip6">Classroom activity, Bug hunt: project an example with one hidden mistake (a missing :, a wrong indent, a misspelt name). Pairs read the error, fix it and explain the cause. The first pair with the correct output wins.</li>
+        <li data-i18n="tip7">pandas and matplotlib (Class 12 IP) download the first time you use them. Download the chart image for your practical file.</li>
       </ul>
     </details>
     <details class="card no-print">
-      <summary data-i18n="inside_head"></summary>
+      <summary data-i18n="inside_head">What is happening inside?</summary>
       <ul>
-        <li data-i18n="inside1"></li>
-        <li data-i18n="inside2"></li>
-        <li data-i18n="inside3"></li>
-        <li data-i18n="inside4"></li>
+        <li data-i18n="inside1">This page downloads Pyodide: the real Python (CPython 3.12) turned into WebAssembly, a format that every modern browser can run. It is about 10 MB the first time; after that the browser keeps a copy.</li>
+        <li data-i18n="inside2">Your code runs on your own device, inside the browser. Nothing is sent to a server, and you need no account and no installation.</li>
+        <li data-i18n="inside3">Because Python runs inside this page, a never-ending loop could freeze it. So the app checks the program every few seconds and asks whether to stop it.</li>
+        <li data-i18n="inside4">Most standard modules work (math, random, statistics, csv, datetime…). turtle and tkinter need a desktop window, so they do not work here. Files you create live only in the browser’s memory.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Python Playground</h2>
+    <p>Write and run real Python in the browser: CBSE Class 11–12 examples, input(), pandas and charts. No install.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Python Playground free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -120,118 +120,128 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p style="margin:0 0 12px"><span class="badge success" style="white-space:normal" data-i18n="privacy"></span></p>
-    <div id="sampleBanner" class="callout accent" hidden style="margin-bottom:12px"><span data-i18n="sample_banner"></span></div>
+<h1 class="edu-static-title" id="edu-static-title">Fee Receipt Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a neat fee receipt for a school, coaching class or tuition in one minute. Add fee rows, concession and late fee; the total, balance and amount in words are worked out for you. Print two copies on one A4 page or save as PDF.</p>
+    <p style="margin:0 0 12px"><span class="badge success" style="white-space:normal" data-i18n="privacy">Everything stays on this device. Nothing is uploaded.</span></p>
+    <div id="sampleBanner" class="callout accent" hidden style="margin-bottom:12px"><span data-i18n="sample_banner">This is sample data. Type your own details and the receipt changes at once.</span></div>
 
     <div class="fr-split">
       <section class="card form">
         <div class="grp">
-          <h2 data-i18n="sec_inst"></h2>
-          <label class="field"><span data-i18n="f_inst"></span><input type="text" id="instName" data-i="name" maxlength="80" class="no-i18n" data-i18n-placeholder="s_inst" autocomplete="off"></label>
-          <label class="field"><span data-i18n="f_addr"></span><input type="text" id="instAddr" data-i="addr" maxlength="120" class="no-i18n" data-i18n-placeholder="s_addr" autocomplete="off"></label>
-          <label class="field"><span data-i18n="f_contact"></span><input type="text" id="instContact" data-i="contact" maxlength="80" class="no-i18n" data-i18n-placeholder="s_contact" autocomplete="off"></label>
+          <h2 data-i18n="sec_inst">School / class details</h2>
+          <label class="field"><span data-i18n="f_inst">Name of school, coaching or tutor</span><input type="text" id="instName" data-i="name" maxlength="80" class="no-i18n" data-i18n-placeholder="s_inst" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_addr">Address</span><input type="text" id="instAddr" data-i="addr" maxlength="120" class="no-i18n" data-i18n-placeholder="s_addr" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_contact">Phone or email (optional)</span><input type="text" id="instContact" data-i="contact" maxlength="80" class="no-i18n" data-i18n-placeholder="s_contact" autocomplete="off"></label>
           <div class="logo-row">
             <img id="logoImg" alt="" hidden>
-            <label class="btn btn-sm" for="logoFile" id="logoBtn" style="min-height:42px"><span aria-hidden="true">🖼️</span> <span data-i18n="f_logo"></span></label>
+            <label class="btn btn-sm" for="logoFile" id="logoBtn" style="min-height:42px"><span aria-hidden="true">🖼️</span> <span data-i18n="f_logo">Add logo</span></label>
             <input type="file" id="logoFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
-            <button type="button" class="btn btn-sm btn-ghost" id="logoRemove" hidden style="min-height:42px" data-i18n="logo_remove"></button>
-            <span class="muted small" data-i18n="logo_hint"></span>
+            <button type="button" class="btn btn-sm btn-ghost" id="logoRemove" hidden style="min-height:42px" data-i18n="logo_remove">Remove logo</button>
+            <span class="muted small" data-i18n="logo_hint">The logo stays on this device.</span>
           </div>
         </div>
 
         <div class="grp">
-          <h2 data-i18n="sec_receipt"></h2>
+          <h2 data-i18n="sec_receipt">Receipt</h2>
           <div class="two">
-            <label class="field"><span data-i18n="f_no"></span><input type="text" id="no" data-f="no" maxlength="20" class="no-i18n" autocomplete="off"></label>
-            <label class="field"><span data-i18n="f_date"></span><input type="date" id="date" data-f="date"></label>
+            <label class="field"><span data-i18n="f_no">Receipt number</span><input type="text" id="no" data-f="no" maxlength="20" class="no-i18n" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_date">Date</span><input type="date" id="date" data-f="date"></label>
           </div>
-          <label class="field"><span data-i18n="f_period"></span><input type="text" id="period" data-f="period" maxlength="40" class="no-i18n" data-i18n-placeholder="s_period" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_period">Fee for (month or term)</span><input type="text" id="period" data-f="period" maxlength="40" class="no-i18n" data-i18n-placeholder="s_period" autocomplete="off"></label>
         </div>
 
         <div class="grp">
-          <h2 data-i18n="sec_student"></h2>
-          <label class="field"><span data-i18n="f_student"></span><input type="text" id="student" data-f="student" maxlength="60" class="no-i18n" data-i18n-placeholder="s_student" autocomplete="off"></label>
+          <h2 data-i18n="sec_student">Student</h2>
+          <label class="field"><span data-i18n="f_student">Student's name</span><input type="text" id="student" data-f="student" maxlength="60" class="no-i18n" data-i18n-placeholder="s_student" autocomplete="off"></label>
           <div class="two">
-            <label class="field"><span data-i18n="f_class"></span><input type="text" id="cls" data-f="cls" maxlength="40" class="no-i18n" data-i18n-placeholder="s_class" autocomplete="off"></label>
-            <label class="field"><span data-i18n="f_roll"></span><input type="text" id="roll" data-f="roll" maxlength="20" class="no-i18n" data-i18n-placeholder="s_roll" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_class">Class / batch</span><input type="text" id="cls" data-f="cls" maxlength="40" class="no-i18n" data-i18n-placeholder="s_class" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_roll">Roll number</span><input type="text" id="roll" data-f="roll" maxlength="20" class="no-i18n" data-i18n-placeholder="s_roll" autocomplete="off"></label>
           </div>
-          <label class="field"><span data-i18n="f_parent"></span><input type="text" id="parent" data-f="parent" maxlength="60" class="no-i18n" data-i18n-placeholder="s_parent" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_parent">Parent's name</span><input type="text" id="parent" data-f="parent" maxlength="60" class="no-i18n" data-i18n-placeholder="s_parent" autocomplete="off"></label>
         </div>
 
         <div class="grp">
-          <h2 data-i18n="sec_fees"></h2>
+          <h2 data-i18n="sec_fees">Fees</h2>
           <div id="heads"></div>
-          <button type="button" class="btn btn-sm" id="addHead" style="min-height:42px"><span aria-hidden="true">＋</span> <span data-i18n="add_head"></span></button>
+          <button type="button" class="btn btn-sm" id="addHead" style="min-height:42px"><span aria-hidden="true">＋</span> <span data-i18n="add_head">Add a fee row</span></button>
           <div class="two">
-            <label class="field"><span data-i18n="f_concession"></span><input type="text" inputmode="numeric" id="concession" data-f="concession" maxlength="12" class="amt no-i18n" placeholder="0" autocomplete="off"></label>
-            <label class="field"><span data-i18n="f_late"></span><input type="text" inputmode="numeric" id="late" data-f="late" maxlength="12" class="amt no-i18n" placeholder="0" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_concession">Concession (₹)</span><input type="text" inputmode="numeric" id="concession" data-f="concession" maxlength="12" class="amt no-i18n" placeholder="0" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_late">Late fee (₹)</span><input type="text" inputmode="numeric" id="late" data-f="late" maxlength="12" class="amt no-i18n" placeholder="0" autocomplete="off"></label>
           </div>
         </div>
 
         <div class="grp">
-          <h2 data-i18n="sec_pay"></h2>
-          <label class="field"><span data-i18n="f_paid"></span><input type="text" inputmode="numeric" id="paid" data-f="paid" maxlength="12" class="amt no-i18n" autocomplete="off"><span class="hint" data-i18n="paid_hint"></span></label>
+          <h2 data-i18n="sec_pay">Payment</h2>
+          <label class="field"><span data-i18n="f_paid">Amount paid (₹)</span><input type="text" inputmode="numeric" id="paid" data-f="paid" maxlength="12" class="amt no-i18n" autocomplete="off"><span class="hint" data-i18n="paid_hint">Leave empty if the full amount is paid.</span></label>
           <div class="two">
-            <label class="field"><span data-i18n="f_mode"></span>
+            <label class="field"><span data-i18n="f_mode">Paid by</span>
               <select id="mode" data-f="mode">
-                <option value="cash" data-i18n="mode_cash"></option>
-                <option value="upi" data-i18n="mode_upi"></option>
-                <option value="bank" data-i18n="mode_bank"></option>
-                <option value="cheque" data-i18n="mode_cheque"></option>
-                <option value="card" data-i18n="mode_card"></option>
+                <option value="cash" data-i18n="mode_cash">Cash</option>
+                <option value="upi" data-i18n="mode_upi">UPI</option>
+                <option value="bank" data-i18n="mode_bank">Bank transfer</option>
+                <option value="cheque" data-i18n="mode_cheque">Cheque</option>
+                <option value="card" data-i18n="mode_card">Card</option>
               </select></label>
-            <label class="field"><span data-i18n="f_ref"></span><input type="text" id="ref" data-f="ref" maxlength="30" class="no-i18n" autocomplete="off"></label>
+            <label class="field"><span data-i18n="f_ref">UPI / cheque number (optional)</span><input type="text" id="ref" data-f="ref" maxlength="30" class="no-i18n" autocomplete="off"></label>
           </div>
-          <label class="field"><span data-i18n="f_recvby"></span><input type="text" id="recvby" data-f="recvby" maxlength="50" class="no-i18n" data-i18n-placeholder="s_recvby" autocomplete="off"></label>
-          <label class="check" id="enWrap"><input type="checkbox" id="enReceipt"> <span data-i18n="en_receipt"></span></label>
+          <label class="field"><span data-i18n="f_recvby">Received by (name)</span><input type="text" id="recvby" data-f="recvby" maxlength="50" class="no-i18n" data-i18n-placeholder="s_recvby" autocomplete="off"></label>
+          <label class="check" id="enWrap"><input type="checkbox" id="enReceipt"> <span data-i18n="en_receipt">Make the receipt in English</span></label>
         </div>
       </section>
 
       <div class="prev-wrap stack">
         <section class="card stack">
           <div class="sums" aria-live="polite">
-            <div><b id="sumTotal" class="no-i18n"></b><span data-i18n="r_total"></span></div>
-            <div><b id="sumPaid" class="no-i18n"></b><span data-i18n="r_paid"></span></div>
+            <div><b id="sumTotal" class="no-i18n"></b><span data-i18n="r_total">Total fee</span></div>
+            <div><b id="sumPaid" class="no-i18n"></b><span data-i18n="r_paid">Amount paid</span></div>
             <div><b id="sumBal" class="no-i18n"></b><span id="sumBalLabel"></span></div>
           </div>
           <p id="sumWords" class="small" style="margin:0"></p>
           <div class="row actions">
-            <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print"></span></button>
-            <button type="button" class="btn" id="saveBtn"><span aria-hidden="true">💾</span> <span data-i18n="btn_save"></span></button>
-            <button type="button" class="btn" id="newBtn"><span aria-hidden="true">➕</span> <span data-i18n="btn_new"></span></button>
+            <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print">Print / Save as PDF</span></button>
+            <button type="button" class="btn" id="saveBtn"><span aria-hidden="true">💾</span> <span data-i18n="btn_save">Save receipt</span></button>
+            <button type="button" class="btn" id="newBtn"><span aria-hidden="true">➕</span> <span data-i18n="btn_new">New receipt</span></button>
             <button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
           </div>
-          <p class="muted small" style="margin:0" data-i18n="print_tip"></p>
+          <p class="muted small" style="margin:0" data-i18n="print_tip">In the print window choose A4 paper. For a PDF, choose "Save as PDF" as the printer.</p>
         </section>
         <section class="card">
-          <h2 style="font-size:1.08rem" data-i18n="sec_preview"></h2>
+          <h2 style="font-size:1.08rem" data-i18n="sec_preview">Preview</h2>
           <div class="paper" id="preview"></div>
-          <p class="muted small" style="margin:8px 0 0" data-i18n="two_copies"></p>
+          <p class="muted small" style="margin:8px 0 0" data-i18n="two_copies">The printed A4 page has two copies: an office copy and a parent copy, with a line to cut.</p>
         </section>
       </div>
     </div>
 
     <section class="card stack" style="margin-top:16px">
-      <h2 style="font-size:1.08rem;margin:0" data-i18n="sec_history"></h2>
+      <h2 style="font-size:1.08rem;margin:0" data-i18n="sec_history">Saved receipts</h2>
       <p class="muted small" id="histCount" style="margin:0"></p>
       <div class="scroll-x" id="histWrap"></div>
       <div class="row">
-        <button type="button" class="btn btn-sm" id="csvBtn" style="min-height:42px"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_csv"></span></button>
-        <button type="button" class="btn btn-sm btn-danger" id="clearHist" style="min-height:42px" data-i18n="btn_clear_hist"></button>
+        <button type="button" class="btn btn-sm" id="csvBtn" style="min-height:42px"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_csv">Download CSV</span></button>
+        <button type="button" class="btn btn-sm btn-danger" id="clearHist" style="min-height:42px" data-i18n="btn_clear_hist">Delete all saved receipts</button>
       </div>
     </section>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help"></strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Type the name of your school or class once. It is remembered on this device for the next receipt.</li><li data-i18n="tip2">Press "New receipt" for the next student. The receipt number goes up by itself, and the class and fee rows stay. You can also type your own number, like 2026/045.</li><li data-i18n="tip3">If only a part of the fee is paid, type it in "Amount paid". The receipt then shows the balance due.</li><li data-i18n="tip4">Press "Print / Save as PDF". Cut the A4 page on the dotted line, keep the office copy and give the other copy to the parent. A PDF can be sent on WhatsApp.</li><li data-i18n="tip5">At the end of the month, download the CSV file and open it in Excel or Google Sheets to see all the fees collected. Saved receipts stay only in this browser, so keep the CSV as a backup.</li>
       </ul>
     </details>
 
     <div id="printRoot" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Fee Receipt Maker</h2>
+    <p>Fee receipts for schools, coaching and tuition: two copies on one A4 page, amount in words, saved list with CSV. Stays on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Fee Receipt Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

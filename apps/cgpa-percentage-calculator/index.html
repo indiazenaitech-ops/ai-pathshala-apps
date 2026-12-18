@@ -155,72 +155,73 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">CGPA &amp; Percentage Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">Turn CGPA into percentage and back, find grades from marks, work out SGPA and CGPA from credits, and see what you need in the next exam. For CBSE, state boards, colleges and universities.</p>
+    <p class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Everything is calculated on your device. Nothing is sent or uploaded.</span></p>
 
     <nav class="cg-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
-      <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse"><span class="ic" aria-hidden="true">🏫</span><span data-i18n="tab_cbse"></span></button>
-      <button type="button" role="tab" id="tab-uni" data-tab="uni" aria-controls="p-uni"><span class="ic" aria-hidden="true">🎓</span><span data-i18n="tab_uni"></span></button>
-      <button type="button" role="tab" id="tab-conv" data-tab="conv" aria-controls="p-conv"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_conv"></span></button>
-      <button type="button" role="tab" id="tab-marks" data-tab="marks" aria-controls="p-marks"><span class="ic" aria-hidden="true">📝</span><span data-i18n="tab_marks"></span></button>
+      <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse"><span class="ic" aria-hidden="true">🏫</span><span data-i18n="tab_cbse">CBSE</span></button>
+      <button type="button" role="tab" id="tab-uni" data-tab="uni" aria-controls="p-uni"><span class="ic" aria-hidden="true">🎓</span><span data-i18n="tab_uni">University SGPA / CGPA</span></button>
+      <button type="button" role="tab" id="tab-conv" data-tab="conv" aria-controls="p-conv"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_conv">Conversions</span></button>
+      <button type="button" role="tab" id="tab-marks" data-tab="marks" aria-controls="p-marks"><span class="ic" aria-hidden="true">📝</span><span data-i18n="tab_marks">Marks &amp; targets</span></button>
     </nav>
 
     <!-- ============================== 1. CBSE ============================== -->
     <section id="p-cbse" role="tabpanel" aria-labelledby="tab-cbse" class="cg-panel" hidden>
       <div class="cg-two">
         <div class="card stack">
-          <h2 data-i18n="cb_title"></h2>
+          <h2 data-i18n="cb_title">CGPA ↔ percentage (CBSE × 9.5 rule)</h2>
           <div class="cg-fields two">
             <div class="field">
-              <label for="cb-cgpa" data-i18n="cb_cgpa_label"></label>
+              <label for="cb-cgpa" data-i18n="cb_cgpa_label">Your CGPA (out of 10)</label>
               <input id="cb-cgpa" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="10" dir="ltr" autocomplete="off">
             </div>
             <div class="cg-res" aria-live="polite">
-              <span class="cg-res-lbl" data-i18n="res_pct"></span>
+              <span class="cg-res-lbl" data-i18n="res_pct">Percentage</span>
               <div class="cg-big num" id="cb-cgpa-pct">–</div>
               <span class="tiny muted ltr">CGPA × 9.5</span>
             </div>
           </div>
           <div class="cg-fields two">
             <div class="field">
-              <label for="cb-pct" data-i18n="cb_pct_label"></label>
+              <label for="cb-pct" data-i18n="cb_pct_label">Your percentage</label>
               <input id="cb-pct" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="100" dir="ltr" autocomplete="off">
             </div>
             <div class="cg-res" aria-live="polite">
-              <span class="cg-res-lbl" data-i18n="res_cgpa"></span>
+              <span class="cg-res-lbl" data-i18n="res_cgpa">CGPA</span>
               <div class="cg-big num" id="cb-pct-cgpa">–</div>
               <span class="tiny muted ltr">% ÷ 9.5</span>
             </div>
           </div>
-          <p class="cg-note" data-i18n="cb_note"></p>
+          <p class="cg-note" data-i18n="cb_note">CBSE used this rule for Class 10 (2011–2017): percentage = CGPA × 9.5. Many schools, colleges and forms still accept it.</p>
         </div>
 
         <div class="card stack">
-          <h2 data-i18n="cb_grade_title"></h2>
+          <h2 data-i18n="cb_grade_title">Grade from marks (CBSE 9-point scale)</h2>
           <div class="cg-fields two">
             <div class="field">
-              <label for="cb-marks" data-i18n="cb_marks_label"></label>
+              <label for="cb-marks" data-i18n="cb_marks_label">Marks obtained</label>
               <input id="cb-marks" class="num cg-in-big" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr" autocomplete="off">
             </div>
             <div class="field">
-              <label for="cb-max" data-i18n="cb_max_label"></label>
+              <label for="cb-max" data-i18n="cb_max_label">Out of</label>
               <input id="cb-max" class="num" type="number" inputmode="numeric" step="1" min="1" max="1000" dir="ltr" autocomplete="off">
             </div>
           </div>
           <div class="cg-res row" aria-live="polite" style="gap:16px">
             <span class="cg-grade ltr" id="cb-grade">–</span>
             <div>
-              <span class="cg-res-lbl" data-i18n="res_gp"></span>
+              <span class="cg-res-lbl" data-i18n="res_gp">Grade point</span>
               <div class="cg-mid num" id="cb-gp">–</div>
             </div>
             <div>
-              <span class="cg-res-lbl" data-i18n="res_subject_pct"></span>
+              <span class="cg-res-lbl" data-i18n="res_subject_pct">Indicative %</span>
               <div class="cg-mid num" id="cb-subject-pct">–</div>
             </div>
           </div>
           <div class="scroll-x">
             <table class="table cg-table cg-scale9" id="cb-scale">
-              <thead><tr><th data-i18n="col_grade"></th><th data-i18n="col_marks_range"></th><th class="v" data-i18n="col_gp"></th><th class="v" data-i18n="col_indicative_pct"></th></tr></thead>
+              <thead><tr><th data-i18n="col_grade">Grade</th><th data-i18n="col_marks_range">Marks</th><th class="v" data-i18n="col_gp">Grade point</th><th class="v" data-i18n="col_indicative_pct">Indicative %</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -229,26 +230,26 @@
 
       <div class="card stack">
         <div class="row spread">
-          <h2 class="mb0" data-i18n="cb_five_title"></h2>
+          <h2 class="mb0" data-i18n="cb_five_title">CGPA from five subjects</h2>
           <div class="seg" id="cb-mode" role="group" data-i18n-aria-label="cb_mode_label">
-            <button type="button" data-mode="marks" data-i18n="cb_mode_marks"></button>
-            <button type="button" data-mode="grades" data-i18n="cb_mode_grades"></button>
+            <button type="button" data-mode="marks" data-i18n="cb_mode_marks">Marks</button>
+            <button type="button" data-mode="grades" data-i18n="cb_mode_grades">Grades</button>
           </div>
         </div>
         <div class="scroll-x">
           <table class="table cg-table" id="cb-five">
-            <thead><tr><th class="w-name" data-i18n="col_subject"></th><th class="w-num" id="cb-five-h2"></th><th class="c" data-i18n="col_grade"></th><th class="v" data-i18n="col_gp"></th></tr></thead>
+            <thead><tr><th class="w-name" data-i18n="col_subject">Subject</th><th class="w-num" id="cb-five-h2"></th><th class="c" data-i18n="col_grade">Grade</th><th class="v" data-i18n="col_gp">Grade point</th></tr></thead>
             <tbody id="cb-rows"></tbody>
           </table>
         </div>
         <div class="cg-pair" aria-live="polite">
           <div class="cg-res">
-            <span class="cg-res-lbl" data-i18n="res_cgpa"></span>
+            <span class="cg-res-lbl" data-i18n="res_cgpa">CGPA</span>
             <div class="cg-big num" id="cb-overall">–</div>
             <span class="tiny muted" id="cb-overall-how"></span>
           </div>
           <div class="cg-res">
-            <span class="cg-res-lbl" data-i18n="res_pct"></span>
+            <span class="cg-res-lbl" data-i18n="res_pct">Percentage</span>
             <div class="cg-big num" id="cb-overall-pct">–</div>
             <span class="tiny muted ltr">CGPA × 9.5</span>
           </div>
@@ -256,13 +257,13 @@
       </div>
 
       <div class="card stack">
-        <h2 data-i18n="tg_title"></h2>
-        <p class="cg-note" data-i18n="tg_intro"></p>
+        <h2 data-i18n="tg_title">Marks needed in the remaining papers</h2>
+        <p class="cg-note" data-i18n="tg_intro">Some papers are over, some are left. How much do you need on average in the rest to reach your target? (All papers count equally.)</p>
         <div class="cg-fields">
-          <div class="field"><label for="tg-done" data-i18n="tg_done"></label><input id="tg-done" class="num" type="number" inputmode="numeric" step="1" min="0" max="50" dir="ltr"></div>
-          <div class="field"><label for="tg-avg" data-i18n="tg_avg"></label><div class="cg-unit"><input id="tg-avg" class="num" type="number" inputmode="decimal" step="0.1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
-          <div class="field"><label for="tg-total" data-i18n="tg_total"></label><input id="tg-total" class="num" type="number" inputmode="numeric" step="1" min="1" max="50" dir="ltr"></div>
-          <div class="field"><label for="tg-target" data-i18n="tg_target"></label><div class="cg-unit"><input id="tg-target" class="num" type="number" inputmode="decimal" step="0.1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+          <div class="field"><label for="tg-done" data-i18n="tg_done">Papers done</label><input id="tg-done" class="num" type="number" inputmode="numeric" step="1" min="0" max="50" dir="ltr"></div>
+          <div class="field"><label for="tg-avg" data-i18n="tg_avg">Average so far</label><div class="cg-unit"><input id="tg-avg" class="num" type="number" inputmode="decimal" step="0.1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+          <div class="field"><label for="tg-total" data-i18n="tg_total">Total papers</label><input id="tg-total" class="num" type="number" inputmode="numeric" step="1" min="1" max="50" dir="ltr"></div>
+          <div class="field"><label for="tg-target" data-i18n="tg_target">Target overall</label><div class="cg-unit"><input id="tg-target" class="num" type="number" inputmode="decimal" step="0.1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
         </div>
         <div class="cg-status" id="tg-status" data-status="" aria-live="polite">
           <span class="cg-res-lbl" id="tg-lbl"></span>
@@ -275,22 +276,22 @@
     <!-- ============================== 2. University ============================== -->
     <section id="p-uni" role="tabpanel" aria-labelledby="tab-uni" class="cg-panel" hidden>
       <div class="card stack">
-        <h2 data-i18n="un_sem_title"></h2>
+        <h2 data-i18n="un_sem_title">Semester subjects → SGPA</h2>
         <div class="cg-chips" id="sem-list" role="group" data-i18n-aria-label="un_sem_pick"></div>
         <div class="row" style="align-items:flex-end">
-          <div class="field grow" style="max-width:320px"><label for="sem-name" data-i18n="un_sem_name"></label><input id="sem-name" class="no-i18n" type="text" maxlength="40" autocomplete="off"></div>
-          <button type="button" class="btn btn-danger" id="sem-del">🗑 <span data-i18n="un_sem_delete"></span></button>
+          <div class="field grow" style="max-width:320px"><label for="sem-name" data-i18n="un_sem_name">Semester name</label><input id="sem-name" class="no-i18n" type="text" maxlength="40" autocomplete="off"></div>
+          <button type="button" class="btn btn-danger" id="sem-del">🗑 <span data-i18n="un_sem_delete">Delete this semester</span></button>
         </div>
         <div class="scroll-x">
           <table class="table cg-table" id="subj-table">
-            <thead><tr><th class="w-name" data-i18n="col_subject"></th><th class="w-num" data-i18n="col_credits"></th><th class="w-sel" data-i18n="col_grade"></th><th class="v" data-i18n="col_gp"></th><th class="v" data-i18n="col_credit_points"></th><th class="w-del"></th></tr></thead>
+            <thead><tr><th class="w-name" data-i18n="col_subject">Subject</th><th class="w-num" data-i18n="col_credits">Credits</th><th class="w-sel" data-i18n="col_grade">Grade</th><th class="v" data-i18n="col_gp">Grade point</th><th class="v" data-i18n="col_credit_points">Credit points</th><th class="w-del"></th></tr></thead>
             <tbody id="subj-rows"></tbody>
             <tfoot><tr class="sum"><td data-i18n="total"></td><td class="num" id="sem-credits">0</td><td></td><td></td><td class="v num" id="sem-points">0</td><td></td></tr></tfoot>
           </table>
         </div>
         <div class="row">
-          <button type="button" class="btn" id="subj-add">＋ <span data-i18n="un_add_subject"></span></button>
-          <span class="cg-hint-row" data-i18n="un_sgpa_how"></span>
+          <button type="button" class="btn" id="subj-add">＋ <span data-i18n="un_add_subject">Add subject</span></button>
+          <span class="cg-hint-row" data-i18n="un_sgpa_how">SGPA = sum of (credits × grade points) ÷ total credits</span>
           <span class="cg-hint-row" id="sem-scale-hint"></span>
         </div>
         <div class="cg-res" aria-live="polite">
@@ -302,10 +303,10 @@
 
       <div class="cg-two">
         <div class="card stack">
-          <h2 data-i18n="un_cgpa_title"></h2>
+          <h2 data-i18n="un_cgpa_title">All semesters → CGPA</h2>
           <div class="scroll-x">
             <table class="table cg-table" id="cgpa-table">
-              <thead><tr><th data-i18n="col_semester"></th><th class="v" data-i18n="col_credits"></th><th class="v" data-i18n="col_credit_points"></th><th class="v" data-i18n="col_sgpa"></th></tr></thead>
+              <thead><tr><th data-i18n="col_semester">Semester</th><th class="v" data-i18n="col_credits">Credits</th><th class="v" data-i18n="col_credit_points">Credit points</th><th class="v" data-i18n="col_sgpa">SGPA</th></tr></thead>
               <tbody id="cgpa-rows"></tbody>
             </table>
           </div>
@@ -314,13 +315,13 @@
             <div class="cg-big num" id="cgpa">–</div>
             <span class="tiny muted" id="cgpa-how"></span>
           </div>
-          <button type="button" class="btn" id="sem-add">＋ <span data-i18n="un_add_sem"></span></button>
+          <button type="button" class="btn" id="sem-add">＋ <span data-i18n="un_add_sem">Add semester</span></button>
         </div>
 
         <div class="card stack">
-          <h2 data-i18n="un_pct_title"></h2>
+          <h2 data-i18n="un_pct_title">Percentage from CGPA</h2>
           <div class="field" id="formula-field">
-            <label for="formula" data-i18n="un_formula_label"></label>
+            <label for="formula" data-i18n="un_formula_label">Formula used by your university</label>
             <select id="formula"></select>
           </div>
           <div class="cg-fields two" id="custom-fields" hidden>
@@ -328,193 +329,202 @@
             <div class="field"><label for="f-b" class="ltr">b</label><input id="f-b" class="num" type="number" inputmode="decimal" step="0.01" dir="ltr"></div>
           </div>
           <div class="cg-res" aria-live="polite">
-            <span class="cg-res-lbl" data-i18n="res_pct"></span>
+            <span class="cg-res-lbl" data-i18n="res_pct">Percentage</span>
             <div class="cg-big num" id="uni-pct">–</div>
-            <div class="small" style="margin-top:6px"><span data-i18n="un_formula_used"></span> <span class="cg-formula ltr" id="uni-formula"></span></div>
+            <div class="small" style="margin-top:6px"><span data-i18n="un_formula_used">Formula:</span> <span class="cg-formula ltr" id="uni-formula"></span></div>
             <p class="small mb0" id="uni-pct-note" style="margin-top:6px"></p>
           </div>
-          <p class="callout warning small mb0" data-i18n="un_check_rule"></p>
+          <p class="callout warning small mb0" data-i18n="un_check_rule">This is an estimate. Every university has its own conversion rule: check your marksheet, the university website or the exam office before using it on a form.</p>
         </div>
       </div>
 
       <div class="card stack">
         <div class="row spread">
-          <h2 class="mb0" data-i18n="un_scale_title"></h2>
+          <h2 class="mb0" data-i18n="un_scale_title">Grade scale</h2>
           <div class="seg" id="scale-preset" role="group" data-i18n-aria-label="un_scale_pick">
-            <button type="button" id="scale-10" data-kind="10" data-i18n="un_scale_10"></button>
-            <button type="button" id="scale-4" data-kind="4" data-i18n="un_scale_4"></button>
+            <button type="button" id="scale-10" data-kind="10" data-i18n="un_scale_10">10-point</button>
+            <button type="button" id="scale-4" data-kind="4" data-i18n="un_scale_4">4-point</button>
           </div>
         </div>
-        <p class="cg-note" data-i18n="un_scale_note"></p>
+        <p class="cg-note" data-i18n="un_scale_note">The default is the UGC 10-point scale (O 10, A+ 9, A 8, B+ 7, B 6, C 5, P 4, F 0). Change the letters or points if your university differs, or add a letter like A++.</p>
         <div class="scroll-x">
           <table class="table cg-table" id="scale-table">
-            <thead><tr><th data-i18n="col_grade_letter"></th><th class="w-num" data-i18n="col_gp"></th><th class="w-del"></th></tr></thead>
+            <thead><tr><th data-i18n="col_grade_letter">Letter</th><th class="w-num" data-i18n="col_gp">Grade point</th><th class="w-del"></th></tr></thead>
             <tbody id="scale-rows"></tbody>
           </table>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-sm" id="scale-add">＋ <span data-i18n="un_scale_add"></span></button>
-          <button type="button" class="btn btn-sm" id="scale-reset">↺ <span data-i18n="un_scale_reset"></span></button>
+          <button type="button" class="btn btn-sm" id="scale-add">＋ <span data-i18n="un_scale_add">Add grade</span></button>
+          <button type="button" class="btn btn-sm" id="scale-reset">↺ <span data-i18n="un_scale_reset">Default scale</span></button>
         </div>
       </div>
 
       <div class="card stack">
-        <h2 data-i18n="un_sheet_title"></h2>
+        <h2 data-i18n="un_sheet_title">Result sheet</h2>
         <div class="cg-fields">
-          <div class="field"><label for="student-name" data-i18n="un_student"></label><input id="student-name" class="no-i18n" type="text" maxlength="60" autocomplete="off"></div>
-          <div class="field"><label for="college-name" data-i18n="un_college"></label><input id="college-name" class="no-i18n" type="text" maxlength="80" autocomplete="off"></div>
-          <div class="field"><label for="course-name" data-i18n="un_course"></label><input id="course-name" class="no-i18n" type="text" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="student-name" data-i18n="un_student">Student name</label><input id="student-name" class="no-i18n" type="text" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="college-name" data-i18n="un_college">College / university</label><input id="college-name" class="no-i18n" type="text" maxlength="80" autocomplete="off"></div>
+          <div class="field"><label for="course-name" data-i18n="un_course">Course (for example B.Tech CSE)</label><input id="course-name" class="no-i18n" type="text" maxlength="60" autocomplete="off"></div>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-primary" id="print-sheet">🖨 <span data-i18n="un_print"></span></button>
-          <button type="button" class="btn" id="csv-export">⬇ <span data-i18n="un_csv"></span></button>
+          <button type="button" class="btn btn-primary" id="print-sheet">🖨 <span data-i18n="un_print">Print result sheet</span></button>
+          <button type="button" class="btn" id="csv-export">⬇ <span data-i18n="un_csv">Download CSV</span></button>
         </div>
-        <p class="cg-note" data-i18n="un_saved_note"></p>
+        <p class="cg-note" data-i18n="un_saved_note">Semesters are saved on this device and come back when you reopen the page.</p>
       </div>
     </section>
 
     <!-- ============================== 3. Conversions ============================== -->
     <section id="p-conv" role="tabpanel" aria-labelledby="tab-conv" class="cg-panel" hidden>
       <div class="card stack">
-        <h2 data-i18n="cv_title"></h2>
-        <p class="cg-note" data-i18n="cv_intro"></p>
+        <h2 data-i18n="cv_title">Percentage ↔ CGPA ↔ 4.0 GPA</h2>
+        <p class="cg-note" data-i18n="cv_intro">Type any one value. The other two are filled in. The 4.0 GPA is only an approximate band, because there is no single official rule.</p>
         <div class="cg-fields">
-          <div class="field"><label for="cv-pct" data-i18n="cv_pct"></label><div class="cg-unit"><input id="cv-pct" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
-          <div class="field"><label for="cv-cgpa" data-i18n="cv_cgpa"></label><div class="cg-unit"><input id="cv-cgpa" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="10" dir="ltr"><span class="u ltr">/10</span></div></div>
-          <div class="field"><label for="cv-gpa" data-i18n="cv_gpa"></label><div class="cg-unit"><input id="cv-gpa" class="num cg-in-big" type="number" inputmode="decimal" step="0.1" min="0" max="4" dir="ltr"><span class="u ltr">/4</span></div></div>
-          <div class="field"><label for="cv-formula" data-i18n="un_formula_label"></label><select id="cv-formula"></select></div>
+          <div class="field"><label for="cv-pct" data-i18n="cv_pct">Percentage</label><div class="cg-unit"><input id="cv-pct" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+          <div class="field"><label for="cv-cgpa" data-i18n="cv_cgpa">CGPA (10-point)</label><div class="cg-unit"><input id="cv-cgpa" class="num cg-in-big" type="number" inputmode="decimal" step="0.01" min="0" max="10" dir="ltr"><span class="u ltr">/10</span></div></div>
+          <div class="field"><label for="cv-gpa" data-i18n="cv_gpa">GPA (4.0 scale)</label><div class="cg-unit"><input id="cv-gpa" class="num cg-in-big" type="number" inputmode="decimal" step="0.1" min="0" max="4" dir="ltr"><span class="u ltr">/4</span></div></div>
+          <div class="field"><label for="cv-formula" data-i18n="un_formula_label">Formula used by your university</label><select id="cv-formula"></select></div>
         </div>
         <div class="cg-fields two" id="cv-custom-fields" hidden>
           <div class="field"><label for="cv-a" class="ltr">a</label><input id="cv-a" class="num" type="number" inputmode="decimal" step="0.01" dir="ltr"></div>
           <div class="field"><label for="cv-b" class="ltr">b</label><input id="cv-b" class="num" type="number" inputmode="decimal" step="0.01" dir="ltr"></div>
         </div>
         <div class="cg-conv-grid" aria-live="polite">
-          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_pct"></span><div class="cg-big num" id="cv-out-pct">–</div><span class="tiny muted" id="cv-out-pct-note"></span></div>
-          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_cgpa"></span><div class="cg-big num" id="cv-out-cgpa">–</div><span class="tiny muted ltr" id="cv-out-cgpa-note"></span></div>
-          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_gpa"></span><div class="cg-big num" id="cv-out-gpa">–</div><span class="tiny muted" id="cv-out-gpa-note"></span></div>
-          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_letter"></span><div class="cg-big ltr" id="cv-out-letter">–</div><span class="cg-approx" data-i18n="approx"></span></div>
+          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_pct">Percentage</span><div class="cg-big num" id="cv-out-pct">–</div><span class="tiny muted" id="cv-out-pct-note"></span></div>
+          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_cgpa">CGPA (10-point)</span><div class="cg-big num" id="cv-out-cgpa">–</div><span class="tiny muted ltr" id="cv-out-cgpa-note"></span></div>
+          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_gpa">GPA (4.0 scale)</span><div class="cg-big num" id="cv-out-gpa">–</div><span class="tiny muted" id="cv-out-gpa-note"></span></div>
+          <div class="cg-res"><span class="cg-res-lbl" data-i18n="cv_letter">Letter grade</span><div class="cg-big ltr" id="cv-out-letter">–</div><span class="cg-approx" data-i18n="approx">approximate</span></div>
         </div>
-        <p class="callout warning small mb0" data-i18n="cv_warn"></p>
+        <p class="callout warning small mb0" data-i18n="cv_warn">Universities abroad and agencies like WES evaluate marksheets in their own way. Use this GPA only to get an idea, never on an official form.</p>
       </div>
       <div class="card stack">
-        <div class="row"><h2 class="mb0" data-i18n="cv_band_title"></h2><span class="cg-approx" data-i18n="approx"></span></div>
+        <div class="row"><h2 class="mb0" data-i18n="cv_band_title">Approximate band table</h2><span class="cg-approx" data-i18n="approx">approximate</span></div>
         <div class="scroll-x">
           <table class="table cg-table" id="band-table">
-            <thead><tr><th data-i18n="cv_pct"></th><th data-i18n="cv_cgpa_band"></th><th class="v" data-i18n="cv_gpa"></th><th class="c" data-i18n="cv_letter"></th></tr></thead>
+            <thead><tr><th data-i18n="cv_pct">Percentage</th><th data-i18n="cv_cgpa_band">CGPA (by the chosen formula)</th><th class="v" data-i18n="cv_gpa">GPA (4.0 scale)</th><th class="c" data-i18n="cv_letter">Letter grade</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="cg-note" data-i18n="cv_band_note"></p>
+        <p class="cg-note" data-i18n="cv_band_note">The percentage ↔ CGPA column follows the formula chosen above. The GPA column is a common approximate mapping used in India.</p>
       </div>
     </section>
 
     <!-- ============================== 4. Marks ============================== -->
     <section id="p-marks" role="tabpanel" aria-labelledby="tab-marks" class="cg-panel" hidden>
       <div class="card stack">
-        <h2 data-i18n="mk_title"></h2>
+        <h2 data-i18n="mk_title">Percentage from marks and best-of-N</h2>
         <div class="scroll-x">
           <table class="table cg-table" id="mk-table">
-            <thead><tr><th class="w-name" data-i18n="col_subject"></th><th class="w-num" data-i18n="col_obtained"></th><th class="w-num" data-i18n="col_max"></th><th class="v" data-i18n="col_pct"></th><th class="w-del"></th></tr></thead>
+            <thead><tr><th class="w-name" data-i18n="col_subject">Subject</th><th class="w-num" data-i18n="col_obtained">Obtained</th><th class="w-num" data-i18n="col_max">Out of</th><th class="v" data-i18n="col_pct">%</th><th class="w-del"></th></tr></thead>
             <tbody id="mk-rows"></tbody>
             <tfoot><tr class="sum"><td data-i18n="total"></td><td class="num" id="mk-obt">0</td><td class="num" id="mk-max">0</td><td class="v num" id="mk-pct-cell">–</td><td></td></tr></tfoot>
           </table>
         </div>
-        <button type="button" class="btn" id="mk-add" style="align-self:start">＋ <span data-i18n="un_add_subject"></span></button>
+        <button type="button" class="btn" id="mk-add" style="align-self:start">＋ <span data-i18n="un_add_subject">Add subject</span></button>
         <div class="cg-pair" aria-live="polite">
           <div class="cg-res">
-            <span class="cg-res-lbl" data-i18n="mk_all_pct"></span>
+            <span class="cg-res-lbl" data-i18n="mk_all_pct">All subjects</span>
             <div class="cg-big num" id="mk-pct">–</div>
             <span class="tiny muted num" id="mk-pct-how"></span>
           </div>
           <div class="cg-res">
-            <div class="field" style="margin-bottom:6px"><label for="mk-best" data-i18n="mk_best_label"></label><select id="mk-best"></select></div>
+            <div class="field" style="margin-bottom:6px"><label for="mk-best" data-i18n="mk_best_label">Count only the best</label><select id="mk-best"></select></div>
             <span class="cg-res-lbl" id="mk-best-lbl"></span>
             <div class="cg-big num" id="mk-best-pct">–</div>
             <span class="tiny muted num" id="mk-best-how"></span>
           </div>
         </div>
-        <p class="cg-note" data-i18n="mk_best_note"></p>
+        <p class="cg-note" data-i18n="mk_best_note">Best-of-five is used by many colleges for admission. The subjects with the lowest percentage are dropped (struck out in the table).</p>
       </div>
 
       <div class="cg-two">
         <div class="card stack">
-          <h2 data-i18n="wt_title"></h2>
-          <p class="cg-note" data-i18n="wt_intro"></p>
-          <h3 data-i18n="wt_internal"></h3>
+          <h2 data-i18n="wt_title">Weighted average (internal + final)</h2>
+          <p class="cg-note" data-i18n="wt_intro">When the internal assessment and the final exam carry different weights, for example 30 % and 70 %.</p>
+          <h3 data-i18n="wt_internal">Internal / practical</h3>
           <div class="cg-fields">
-            <div class="field"><label for="wt-io" data-i18n="col_obtained"></label><input id="wt-io" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
-            <div class="field"><label for="wt-im" data-i18n="col_max"></label><input id="wt-im" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
-            <div class="field"><label for="wt-iw" data-i18n="wt_weight"></label><div class="cg-unit"><input id="wt-iw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+            <div class="field"><label for="wt-io" data-i18n="col_obtained">Obtained</label><input id="wt-io" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
+            <div class="field"><label for="wt-im" data-i18n="col_max">Out of</label><input id="wt-im" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
+            <div class="field"><label for="wt-iw" data-i18n="wt_weight">Weight</label><div class="cg-unit"><input id="wt-iw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
           </div>
-          <h3 data-i18n="wt_final"></h3>
+          <h3 data-i18n="wt_final">Final exam</h3>
           <div class="cg-fields">
-            <div class="field"><label for="wt-fo" data-i18n="col_obtained"></label><input id="wt-fo" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
-            <div class="field"><label for="wt-fm" data-i18n="col_max"></label><input id="wt-fm" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
-            <div class="field"><label for="wt-fw" data-i18n="wt_weight"></label><div class="cg-unit"><input id="wt-fw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+            <div class="field"><label for="wt-fo" data-i18n="col_obtained">Obtained</label><input id="wt-fo" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
+            <div class="field"><label for="wt-fm" data-i18n="col_max">Out of</label><input id="wt-fm" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
+            <div class="field"><label for="wt-fw" data-i18n="wt_weight">Weight</label><div class="cg-unit"><input id="wt-fw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
           </div>
           <div class="cg-res" aria-live="polite">
-            <span class="cg-res-lbl" data-i18n="wt_overall"></span>
+            <span class="cg-res-lbl" data-i18n="wt_overall">Overall percentage</span>
             <div class="cg-big num" id="wt-overall">–</div>
             <span class="tiny muted" id="wt-how"></span>
           </div>
         </div>
 
         <div class="card stack">
-          <h2 data-i18n="fn_title"></h2>
-          <p class="cg-note" data-i18n="fn_intro"></p>
-          <h3 data-i18n="wt_internal"></h3>
+          <h2 data-i18n="fn_title">What do I need in the final exam?</h2>
+          <p class="cg-note" data-i18n="fn_intro">Your internal marks are known. Enter the target and see the marks you need in the final.</p>
+          <h3 data-i18n="wt_internal">Internal / practical</h3>
           <div class="cg-fields">
-            <div class="field"><label for="fn-io" data-i18n="col_obtained"></label><input id="fn-io" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
-            <div class="field"><label for="fn-im" data-i18n="col_max"></label><input id="fn-im" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
-            <div class="field"><label for="fn-iw" data-i18n="wt_weight"></label><div class="cg-unit"><input id="fn-iw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+            <div class="field"><label for="fn-io" data-i18n="col_obtained">Obtained</label><input id="fn-io" class="num" type="number" inputmode="decimal" step="0.5" min="0" dir="ltr"></div>
+            <div class="field"><label for="fn-im" data-i18n="col_max">Out of</label><input id="fn-im" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
+            <div class="field"><label for="fn-iw" data-i18n="wt_weight">Weight</label><div class="cg-unit"><input id="fn-iw" class="num" type="number" inputmode="decimal" step="1" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
           </div>
-          <h3 data-i18n="wt_final"></h3>
+          <h3 data-i18n="wt_final">Final exam</h3>
           <div class="cg-fields">
-            <div class="field"><label for="fn-fm" data-i18n="col_max"></label><input id="fn-fm" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
-            <div class="field"><label for="fn-fw" data-i18n="wt_weight"></label><div class="cg-unit"><input id="fn-fw" class="num" type="number" inputmode="decimal" step="1" min="1" max="100" dir="ltr"><span class="u">%</span></div></div>
-            <div class="field"><label for="fn-target" data-i18n="fn_target"></label><div class="cg-unit"><input id="fn-target" class="num" type="number" inputmode="decimal" step="0.5" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
+            <div class="field"><label for="fn-fm" data-i18n="col_max">Out of</label><input id="fn-fm" class="num" type="number" inputmode="decimal" step="1" min="1" dir="ltr"></div>
+            <div class="field"><label for="fn-fw" data-i18n="wt_weight">Weight</label><div class="cg-unit"><input id="fn-fw" class="num" type="number" inputmode="decimal" step="1" min="1" max="100" dir="ltr"><span class="u">%</span></div></div>
+            <div class="field"><label for="fn-target" data-i18n="fn_target">Target overall</label><div class="cg-unit"><input id="fn-target" class="num" type="number" inputmode="decimal" step="0.5" min="0" max="100" dir="ltr"><span class="u">%</span></div></div>
           </div>
           <div class="cg-status" id="fn-status" data-status="" aria-live="polite">
             <span class="cg-res-lbl" id="fn-lbl"></span>
             <div class="cg-big num" id="fn-need-pct">–</div>
             <p class="mb0 small" id="fn-text"></p>
             <div class="cg-bar" id="fn-bar" aria-hidden="true"><span class="have" id="fn-bar-have"></span><span class="need" id="fn-bar-need"></span></div>
-            <div class="cg-legend"><span><i style="background:var(--c1)"></i><span data-i18n="fn_leg_have"></span></span><span><i style="background:var(--c2)"></i><span data-i18n="fn_leg_need"></span></span></div>
+            <div class="cg-legend"><span><i style="background:var(--c1)"></i><span data-i18n="fn_leg_have">already in hand</span></span><span><i style="background:var(--c2)"></i><span data-i18n="fn_leg_need">needed from the final</span></span></div>
           </div>
         </div>
       </div>
     </section>
 
     <details class="card no-print" style="margin-top:16px">
-      <summary data-i18n="how_title"></summary>
+      <summary data-i18n="how_title">How to use / Ideas</summary>
       <ul>
-        <li data-i18n="how_1"></li>
-        <li data-i18n="how_2"></li>
-        <li data-i18n="how_3"></li>
-        <li data-i18n="how_4"></li>
-        <li data-i18n="how_5"></li>
-        <li data-i18n="how_6"></li>
+        <li data-i18n="how_1">CBSE tab: type a CGPA to get the percentage (× 9.5), or type marks to see the grade and grade point. Enter five subjects for the overall CGPA.</li>
+        <li data-i18n="how_2">University tab: add your subjects with credits and grades for every semester. SGPA and CGPA update as you type; print the result sheet or download a CSV.</li>
+        <li data-i18n="how_3">Pick the percentage formula your university uses. If it is not in the list, choose Custom and type a and b from your university’s rule.</li>
+        <li data-i18n="how_4">Before an exam, use “Marks needed” or “What do I need in the final exam?” to set a realistic target for each paper.</li>
+        <li data-i18n="how_5">Classroom idea: give students three report cards and ask them to find the CGPA, percentage and best-of-five by hand, then check here on the smartboard.</li>
+        <li data-i18n="how_6">At home: parents can convert the CGPA on an old report card to a percentage for a scholarship or admission form, and keep a copy with Print.</li>
       </ul>
     </details>
     <details class="card no-print" style="margin-top:16px">
-      <summary data-i18n="words_title"></summary>
+      <summary data-i18n="words_title">Words to know</summary>
       <dl>
-        <dt data-i18n="w_cgpa_t"></dt><dd data-i18n="w_cgpa_d"></dd>
-        <dt data-i18n="w_sgpa_t"></dt><dd data-i18n="w_sgpa_d"></dd>
-        <dt data-i18n="w_credit_t"></dt><dd data-i18n="w_credit_d"></dd>
-        <dt data-i18n="w_gp_t"></dt><dd data-i18n="w_gp_d"></dd>
-        <dt data-i18n="w_gpa_t"></dt><dd data-i18n="w_gpa_d"></dd>
+        <dt data-i18n="w_cgpa_t">CGPA</dt><dd data-i18n="w_cgpa_d">Cumulative Grade Point Average: the average of your grade points over all subjects or all semesters, usually out of 10.</dd>
+        <dt data-i18n="w_sgpa_t">SGPA</dt><dd data-i18n="w_sgpa_d">Semester Grade Point Average: the credit-weighted average of one semester.</dd>
+        <dt data-i18n="w_credit_t">Credit</dt><dd data-i18n="w_credit_d">The weight of a subject, usually based on hours per week. A 4-credit subject counts twice as much as a 2-credit one.</dd>
+        <dt data-i18n="w_gp_t">Grade point</dt><dd data-i18n="w_gp_d">The number given to a grade, for example O = 10, A+ = 9. Credits × grade points = credit points.</dd>
+        <dt data-i18n="w_gpa_t">GPA (4.0)</dt><dd data-i18n="w_gpa_d">The grade scale used in the USA and some other countries, where A = 4.0. Indian marks are converted to it only approximately.</dd>
       </dl>
     </details>
 
     <div class="cg-foot no-print">
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>
-      <span class="small muted" data-i18n="checked_note"></span>
+      <span class="small muted" data-i18n="checked_note">Formulas checked in Oct 2026. Estimates only: your board or university’s rule is final.</span>
     </div>
 
     <div id="print-area" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About CGPA &amp; Percentage Calculator</h2>
+    <p>CGPA to percentage, grades from marks, SGPA and CGPA from credits, 4.0 GPA bands, best-of-five and the marks you need in the final. Offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is CGPA &amp; Percentage Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

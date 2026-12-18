@@ -230,7 +230,8 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Ludo</h1>
+    <p class="edu-intro" data-i18n="intro">Classic Ludo for 2 to 4 players: pass the phone around with family, or play against the computer. Free, no ads, works offline.</p>
 
     <section id="game" class="ld-game" data-phase="roll">
       <div class="ld-boardwrap">
@@ -258,37 +259,37 @@
           <div class="ld-msg" role="status" aria-live="polite" aria-atomic="true">
             <strong id="msgMain"></strong>
             <span class="sub small" id="msgSub"></span>
-            <span class="tiny muted" id="rollHint" data-i18n="roll_hint"></span>
+            <span class="tiny muted" id="rollHint" data-i18n="roll_hint">Tap the dice or press Space</span>
           </div>
         </div>
 
         <div class="card">
-          <h2 data-i18n="players_title"></h2>
+          <h2 data-i18n="players_title">Players</h2>
           <ol class="ld-plist" id="players"></ol>
         </div>
 
         <div class="ld-tools">
-          <button type="button" class="btn btn-primary" id="newBtn"><span aria-hidden="true">＋</span><span data-i18n="new_game"></span></button>
-          <button type="button" class="btn" id="resultsBtn" hidden><span aria-hidden="true">🏆</span><span data-i18n="results_title"></span></button>
-          <button type="button" class="btn" id="soundBtn" aria-pressed="false"><span aria-hidden="true" id="soundIc">🔇</span><span data-i18n="sound"></span></button>
-          <button type="button" class="btn" id="autoBtn" aria-pressed="true" data-i18n-title="auto_title"><span aria-hidden="true">⚡</span><span data-i18n="auto_move"></span></button>
+          <button type="button" class="btn btn-primary" id="newBtn"><span aria-hidden="true">＋</span><span data-i18n="new_game">New game</span></button>
+          <button type="button" class="btn" id="resultsBtn" hidden><span aria-hidden="true">🏆</span><span data-i18n="results_title">Results</span></button>
+          <button type="button" class="btn" id="soundBtn" aria-pressed="false"><span aria-hidden="true" id="soundIc">🔇</span><span data-i18n="sound">Sound</span></button>
+          <button type="button" class="btn" id="autoBtn" aria-pressed="true" data-i18n-title="auto_title"><span aria-hidden="true">⚡</span><span data-i18n="auto_move">Auto-move</span></button>
           <button type="button" class="btn" id="fsBtn"><span aria-hidden="true">⛶</span><span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="tiny muted ld-keys"><span data-i18n="keys_hint"></span> · <span aria-hidden="true">🔒 </span><span data-i18n="saved_local"></span></p>
+        <p class="tiny muted ld-keys"><span data-i18n="keys_hint">Keys: Space = roll, 1–4 = move a token</span> · <span aria-hidden="true">🔒 </span><span data-i18n="saved_local"></span></p>
 
         <div class="card ld-rules">
-          <h2 data-i18n="rules_title"></h2>
+          <h2 data-i18n="rules_title">Rules in this game</h2>
           <ul id="rulesList"></ul>
-          <p class="tiny muted" data-i18n="rules_variant"></p>
+          <p class="tiny muted" data-i18n="rules_variant">Common Indian rules, as in most phone Ludo apps. Change them under New game.</p>
         </div>
 
         <div class="card ld-log">
-          <h2 data-i18n="log_title"></h2>
+          <h2 data-i18n="log_title">Moves</h2>
           <ol id="log"></ol>
         </div>
 
         <details class="card ld-stats" id="statsBox">
-          <summary data-i18n="stats_title"></summary>
+          <summary data-i18n="stats_title">How often does each number come?</summary>
           <div class="ld-bars" id="sideBars"></div>
           <p class="small mb0" id="sideStats"></p>
         </details>
@@ -296,41 +297,41 @@
     </section>
 
     <details class="card help no-print" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Tap the big dice (or press Space) to roll. Tokens that can move glow; tap one. A dashed ring shows where it will land.</li>
+        <li data-i18n="help_2">Rules: a 6 brings a token out and gives another roll; three 6s in a row lose the turn. Land on another token to cut it and send it home to its yard. Stars and start squares are safe. You need the exact number to reach the centre.</li>
+        <li data-i18n="help_3">Family play: choose New game, set each colour to Person or Computer and type names. Pass the phone or tablet around; the coloured banner shows whose turn it is.</li>
+        <li data-i18n="help_4">Colour-blind friendly: each colour also has its own shape on tokens, yards and start squares: red ●, green ▲, yellow ■, blue ◆.</li>
+        <li data-i18n="help_5">Classroom idea (probability): play on the projector with the dice chart open. First ask: out of 60 rolls, how many 6s should come? Then compare the real count with 60 ÷ 6 = 10.</li>
+        <li data-i18n="help_6">The game is saved on this device after every move, so you can close the page and continue later. Use Full screen on a projector or smartboard.</li>
       </ul>
     </details>
 
     <dialog class="ld-dlg" id="setupDlg" aria-labelledby="setupTitle">
       <div class="ld-dlg-in stack">
         <div class="row spread nowrap">
-          <h2 class="mb0" id="setupTitle" data-i18n="setup_title"></h2>
+          <h2 class="mb0" id="setupTitle" data-i18n="setup_title">New game</h2>
           <button type="button" class="edu-iconbtn" id="setupX" data-i18n-aria-label="close">✕</button>
         </div>
         <div class="row ld-presets" id="presets">
-          <button type="button" class="btn btn-sm" data-preset="cpu" data-i18n="preset_cpu"></button>
+          <button type="button" class="btn btn-sm" data-preset="cpu" data-i18n="preset_cpu">Me vs computer</button>
           <button type="button" class="btn btn-sm" data-preset="2"></button>
           <button type="button" class="btn btn-sm" data-preset="3"></button>
           <button type="button" class="btn btn-sm" data-preset="4"></button>
         </div>
         <fieldset class="ld-fs">
-          <legend data-i18n="seats_title"></legend>
+          <legend data-i18n="seats_title">Who plays?</legend>
           <div id="seatRows"></div>
           <p class="small mb0" id="seatInfo" aria-live="polite" style="margin-top:8px"></p>
         </fieldset>
         <fieldset class="ld-fs">
-          <legend data-i18n="house_rules"></legend>
+          <legend data-i18n="house_rules">House rules</legend>
           <div class="ld-rulechecks" id="ruleChecks"></div>
-          <button type="button" class="btn btn-sm btn-ghost" id="usualRules" style="margin-top:6px"><span aria-hidden="true">↺ </span><span data-i18n="usual_rules"></span></button>
+          <button type="button" class="btn btn-sm btn-ghost" id="usualRules" style="margin-top:6px"><span aria-hidden="true">↺ </span><span data-i18n="usual_rules">Usual rules</span></button>
         </fieldset>
         <div class="row ld-dlg-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">🎲</span><span data-i18n="start_game"></span></button>
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">🎲</span><span data-i18n="start_game">Start game</span></button>
           <button type="button" class="btn" id="setupCancel" data-i18n="cancel"></button>
         </div>
       </div>
@@ -339,22 +340,31 @@
     <dialog class="ld-dlg" id="resultsDlg" aria-labelledby="resTitle">
       <div class="ld-dlg-in stack">
         <div class="row spread nowrap">
-          <h2 class="mb0" id="resTitle" data-i18n="results_title"></h2>
+          <h2 class="mb0" id="resTitle" data-i18n="results_title">Results</h2>
           <button type="button" class="edu-iconbtn" id="resX" data-i18n-aria-label="close">✕</button>
         </div>
         <p class="ld-win" id="resWin"></p>
         <ol class="ld-places" id="resPlaces"></ol>
-        <h3 data-i18n="stats_title"></h3>
+        <h3 data-i18n="stats_title">How often does each number come?</h3>
         <div class="ld-bars" id="resBars"></div>
         <p class="small" id="resStats"></p>
         <div class="row">
-          <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again"></span></button>
-          <button type="button" class="btn" id="resNew" data-i18n="new_game"></button>
+          <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">Play again</span></button>
+          <button type="button" class="btn" id="resNew" data-i18n="new_game">New game</button>
         </div>
       </div>
     </dialog>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Ludo</h2>
+    <p>Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Ludo free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

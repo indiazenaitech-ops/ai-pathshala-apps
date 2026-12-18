@@ -160,84 +160,85 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Offer &amp; Experience Letter Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make offer, appointment, experience, relieving, salary and other HR letters on your letterhead, in 12 languages. Print, sign and stamp.</p>
     <div class="hr-notes">
-      <span class="badge success" data-i18n="privacy"></span>
-      <div class="callout warning" role="note"><p><strong data-i18n="honest"></strong></p><p data-i18n="legal"></p></div>
+      <span class="badge success" data-i18n="privacy">Private: company and staff details stay on this device. Nothing is uploaded.</span>
+      <div class="callout warning" role="note"><p><strong data-i18n="honest">Use these formats only for genuine letters issued by your organisation. A letter with false details is fraud.</strong></p><p data-i18n="legal">This is not legal advice. Make sure the terms match your actual company policy and the labour laws of your state.</p></div>
     </div>
 
-    <p class="jump-row"><a class="btn btn-sm" href="#hPv"><span data-i18n="h_preview"></span> <span aria-hidden="true">↓</span></a></p>
+    <p class="jump-row"><a class="btn btn-sm" href="#hPv"><span data-i18n="h_preview">Letter preview</span> <span aria-hidden="true">↓</span></a></p>
     <div class="hr-split">
       <div class="hr-form">
         <!-- letter type, language, layout -->
         <section class="card stack" aria-labelledby="hLetter">
-          <h2 id="hLetter" data-i18n="h_letter"></h2>
-          <label class="field" for="type"><span data-i18n="f_type"></span>
+          <h2 id="hLetter" data-i18n="h_letter">Letter</h2>
+          <label class="field" for="type"><span data-i18n="f_type">Letter type</span>
             <select id="type"></select>
             <span class="hint type-desc" id="typeDesc"></span>
           </label>
-          <label class="field" for="letterLang"><span data-i18n="f_letter_lang"></span>
+          <label class="field" for="letterLang"><span data-i18n="f_letter_lang">Letter language</span>
             <select id="letterLang" class="no-i18n"></select>
-            <span class="hint" data-i18n="letter_lang_hint"></span>
+            <span class="hint" data-i18n="letter_lang_hint">The letter can be in a different language from this screen.</span>
           </label>
-          <div class="field"><span data-i18n="f_layout"></span>
+          <div class="field"><span data-i18n="f_layout">Layout</span>
             <div class="seg full" id="layoutSeg" role="group">
-              <button type="button" data-lay="simple" data-i18n="lay_simple"></button>
-              <button type="button" data-lay="band" data-i18n="lay_band"></button>
-              <button type="button" data-lay="pre" data-i18n="lay_pre"></button>
+              <button type="button" data-lay="simple" data-i18n="lay_simple">Simple letterhead</button>
+              <button type="button" data-lay="band" data-i18n="lay_band">Colour band</button>
+              <button type="button" data-lay="pre" data-i18n="lay_pre">Our printed letterhead</button>
             </div>
           </div>
           <div class="band-row" id="bandRow">
-            <label for="bandColor" data-i18n="f_band"></label>
+            <label for="bandColor" data-i18n="f_band">Band colour</label>
             <input type="color" id="bandColor" value="#0b4f5c">
           </div>
-          <label class="field" for="topMm" id="topRow"><span data-i18n="f_top"></span>
+          <label class="field" for="topMm" id="topRow"><span data-i18n="f_top">Space at the top (mm)</span>
             <input type="number" id="topMm" min="10" max="120" step="1" inputmode="numeric">
-            <span class="hint" data-i18n="top_hint"></span>
+            <span class="hint" data-i18n="top_hint">Leave this much empty space for the letterhead already printed on your paper.</span>
           </label>
         </section>
 
         <!-- reference, date, place -->
         <section class="card stack" aria-labelledby="hRef">
-          <h2 id="hRef" data-i18n="h_ref"></h2>
+          <h2 id="hRef" data-i18n="h_ref">Reference number, date and place</h2>
           <div class="ref-row">
-            <label class="field" for="refPrefix"><span data-i18n="f_ref_prefix"></span><input type="text" id="refPrefix" dir="ltr" class="no-i18n" maxlength="40" autocomplete="off"></label>
-            <label class="field" for="refNo"><span data-i18n="f_ref_no"></span><input type="number" id="refNo" min="1" max="999999" step="1" inputmode="numeric"></label>
-            <button type="button" class="btn btn-sm" id="refNext" data-i18n="btn_ref_next"></button>
+            <label class="field" for="refPrefix"><span data-i18n="f_ref_prefix">Reference prefix</span><input type="text" id="refPrefix" dir="ltr" class="no-i18n" maxlength="40" autocomplete="off"></label>
+            <label class="field" for="refNo"><span data-i18n="f_ref_no">Number</span><input type="number" id="refNo" min="1" max="999999" step="1" inputmode="numeric"></label>
+            <button type="button" class="btn btn-sm" id="refNext" data-i18n="btn_ref_next">Next number</button>
           </div>
           <p class="ref-now no-i18n" id="refNow" aria-live="polite"></p>
-          <span class="hint" data-i18n="ref_hint"></span>
+          <span class="hint" data-i18n="ref_hint">The number goes up by one after you print or download a letter.</span>
           <div class="grid-f">
-            <label class="field half" for="lDate"><span data-i18n="f_date"></span><input type="date" id="lDate"></label>
-            <label class="field half" for="lCity"><span data-i18n="f_city"></span><input type="text" id="lCity" dir="auto" class="no-i18n" maxlength="60" autocomplete="off"></label>
+            <label class="field half" for="lDate"><span data-i18n="f_date">Date of the letter</span><input type="date" id="lDate"></label>
+            <label class="field half" for="lCity"><span data-i18n="f_city">Place (city)</span><input type="text" id="lCity" dir="auto" class="no-i18n" maxlength="60" autocomplete="off"></label>
           </div>
         </section>
 
         <!-- employee -->
         <section class="card stack" aria-labelledby="hEmp">
-          <h2 id="hEmp" data-i18n="h_emp"></h2>
+          <h2 id="hEmp" data-i18n="h_emp">Employee</h2>
           <div class="grid-f" id="empFields">
-            <label class="field half" for="eTitle"><span data-i18n="f_title"></span>
-              <select id="eTitle"><option value="m" data-i18n="t_mr"></option><option value="f" data-i18n="t_ms"></option><option value="w" data-i18n="t_mrs"></option><option value="x" data-i18n="t_mx"></option></select></label>
-            <label class="field half" for="eTtext"><span data-i18n="f_title_text"></span><input type="text" id="eTtext" dir="auto" class="no-i18n" maxlength="30" autocomplete="off"></label>
-            <span class="hint field" data-i18n="title_hint" style="margin-top:-4px"></span>
-            <label class="field half" for="eName"><span data-i18n="f_name"></span><input type="text" id="eName" dir="auto" data-e="name" class="no-i18n" maxlength="120" autocomplete="off"></label>
-            <label class="field half" for="eId" data-show="empid"><span><span data-i18n="f_empid"></span> <span class="opt" data-i18n="opt"></span></span><input type="text" id="eId" dir="ltr" data-e="id" class="no-i18n" maxlength="30" autocomplete="off"></label>
-            <label class="field half" for="eDesig" data-show="desig"><span data-i18n="f_desig"></span><input type="text" id="eDesig" dir="auto" data-e="desig" class="no-i18n" maxlength="80" autocomplete="off"></label>
-            <label class="field half" for="eDept"><span><span data-i18n="f_dept"></span> <span class="opt" data-i18n="opt"></span></span><input type="text" id="eDept" dir="auto" data-e="dept" class="no-i18n" maxlength="80" autocomplete="off"></label>
-            <label class="field half" for="eDoj" data-show="doj"><span data-i18n="f_doj"></span><input type="date" id="eDoj" data-e="doj"></label>
-            <label class="field half" for="eLwd" data-show="lwd"><span data-i18n="f_lwd"></span><input type="date" id="eLwd" data-e="lwd"></label>
-            <label class="field" for="eAddr" data-show="addr"><span><span data-i18n="f_addr"></span> <span class="opt" data-i18n="opt"></span></span><textarea id="eAddr" dir="auto" data-e="addr" class="no-i18n" rows="2" maxlength="300"></textarea></label>
+            <label class="field half" for="eTitle"><span data-i18n="f_title">Title</span>
+              <select id="eTitle"><option value="m" data-i18n="t_mr">Mr (he)</option><option value="f" data-i18n="t_ms">Ms (she)</option><option value="w" data-i18n="t_mrs">Mrs (she, married)</option><option value="x" data-i18n="t_mx">Mx (they)</option></select></label>
+            <label class="field half" for="eTtext"><span data-i18n="f_title_text">Title as written in the letter</span><input type="text" id="eTtext" dir="auto" class="no-i18n" maxlength="30" autocomplete="off"></label>
+            <span class="hint field" data-i18n="title_hint" style="margin-top:-4px">Filled in from the choice above and the letter language. Type exactly what you want, for example Dr, Shri, Smt or Kumari, or leave it empty.</span>
+            <label class="field half" for="eName"><span data-i18n="f_name">Full name</span><input type="text" id="eName" dir="auto" data-e="name" class="no-i18n" maxlength="120" autocomplete="off"></label>
+            <label class="field half" for="eId" data-show="empid"><span><span data-i18n="f_empid">Employee ID</span> <span class="opt" data-i18n="opt">(optional)</span></span><input type="text" id="eId" dir="ltr" data-e="id" class="no-i18n" maxlength="30" autocomplete="off"></label>
+            <label class="field half" for="eDesig" data-show="desig"><span data-i18n="f_desig">Designation</span><input type="text" id="eDesig" dir="auto" data-e="desig" class="no-i18n" maxlength="80" autocomplete="off"></label>
+            <label class="field half" for="eDept"><span><span data-i18n="f_dept">Department</span> <span class="opt" data-i18n="opt">(optional)</span></span><input type="text" id="eDept" dir="auto" data-e="dept" class="no-i18n" maxlength="80" autocomplete="off"></label>
+            <label class="field half" for="eDoj" data-show="doj"><span data-i18n="f_doj">Date of joining</span><input type="date" id="eDoj" data-e="doj"></label>
+            <label class="field half" for="eLwd" data-show="lwd"><span data-i18n="f_lwd">Last working day</span><input type="date" id="eLwd" data-e="lwd"></label>
+            <label class="field" for="eAddr" data-show="addr"><span><span data-i18n="f_addr">Address of the employee</span> <span class="opt" data-i18n="opt">(optional)</span></span><textarea id="eAddr" dir="auto" data-e="addr" class="no-i18n" rows="2" maxlength="300"></textarea></label>
           </div>
-          <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="clearEmp" data-i18n="btn_clear_emp"></button></div>
+          <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="clearEmp" data-i18n="btn_clear_emp">Clear employee details</button></div>
         </section>
 
         <!-- details of the chosen letter (built by app.js) -->
         <section class="card stack" aria-labelledby="hDetails">
-          <h2 id="hDetails" data-i18n="h_details"></h2>
+          <h2 id="hDetails" data-i18n="h_details">Details for this letter</h2>
           <div class="grid-f" id="details"></div>
           <div id="termsBox" hidden>
-            <h2 data-i18n="h_terms" style="margin-top:6px"></h2>
+            <h2 data-i18n="h_terms" style="margin-top:6px">Terms in the letter</h2>
             <div class="checks two" id="terms"></div>
           </div>
           <div class="checks" id="opts"></div>
@@ -246,42 +247,42 @@
 
         <!-- company profile -->
         <details class="card" id="coCard">
-          <summary><h2 data-i18n="h_company"></h2></summary>
-          <p class="hint" data-i18n="company_hint" style="margin:6px 0 10px"></p>
+          <summary><h2 data-i18n="h_company">Company profile</h2></summary>
+          <p class="hint" data-i18n="company_hint" style="margin:6px 0 10px">Saved on this device and used on every letter.</p>
           <div class="grid-f">
-            <label class="field" for="cName"><span data-i18n="f_co_name"></span><input type="text" id="cName" dir="auto" data-c="name" class="no-i18n" maxlength="150" autocomplete="organization"></label>
-            <label class="field" for="cAddr"><span data-i18n="f_co_addr"></span><textarea id="cAddr" dir="auto" data-c="addr" class="no-i18n" rows="2" maxlength="300"></textarea></label>
-            <label class="field half" for="cPhone"><span data-i18n="f_phone"></span><input type="tel" id="cPhone" dir="ltr" data-c="phone" class="no-i18n" maxlength="40"></label>
-            <label class="field half" for="cEmail"><span data-i18n="f_email"></span><input type="email" id="cEmail" dir="ltr" data-c="email" class="no-i18n" maxlength="80"></label>
-            <label class="field half" for="cWeb"><span data-i18n="f_web"></span><input type="text" id="cWeb" dir="ltr" data-c="web" class="no-i18n" maxlength="80"></label>
-            <label class="field half" for="cCin"><span><span data-i18n="f_cin"></span> <span class="opt" data-i18n="opt"></span></span><input type="text" id="cCin" dir="ltr" data-c="cin" class="no-i18n" maxlength="25"></label>
-            <label class="field half" for="cGstin"><span><span data-i18n="f_gstin"></span> <span class="opt" data-i18n="opt"></span></span><input type="text" id="cGstin" dir="ltr" data-c="gstin" class="no-i18n" maxlength="15"></label>
-            <label class="field half" for="cUdyam"><span><span data-i18n="f_udyam"></span> <span class="opt" data-i18n="opt"></span></span><input type="text" id="cUdyam" dir="ltr" data-c="udyam" class="no-i18n" maxlength="25"></label>
-            <div class="field"><span data-i18n="f_logo"></span>
+            <label class="field" for="cName"><span data-i18n="f_co_name">Name of the company, shop, school or clinic</span><input type="text" id="cName" dir="auto" data-c="name" class="no-i18n" maxlength="150" autocomplete="organization"></label>
+            <label class="field" for="cAddr"><span data-i18n="f_co_addr">Address</span><textarea id="cAddr" dir="auto" data-c="addr" class="no-i18n" rows="2" maxlength="300"></textarea></label>
+            <label class="field half" for="cPhone"><span data-i18n="f_phone">Phone</span><input type="tel" id="cPhone" dir="ltr" data-c="phone" class="no-i18n" maxlength="40"></label>
+            <label class="field half" for="cEmail"><span data-i18n="f_email">Email</span><input type="email" id="cEmail" dir="ltr" data-c="email" class="no-i18n" maxlength="80"></label>
+            <label class="field half" for="cWeb"><span data-i18n="f_web">Website</span><input type="text" id="cWeb" dir="ltr" data-c="web" class="no-i18n" maxlength="80"></label>
+            <label class="field half" for="cCin"><span><span data-i18n="f_cin">CIN (company number)</span> <span class="opt" data-i18n="opt">(optional)</span></span><input type="text" id="cCin" dir="ltr" data-c="cin" class="no-i18n" maxlength="25"></label>
+            <label class="field half" for="cGstin"><span><span data-i18n="f_gstin">GSTIN</span> <span class="opt" data-i18n="opt">(optional)</span></span><input type="text" id="cGstin" dir="ltr" data-c="gstin" class="no-i18n" maxlength="15"></label>
+            <label class="field half" for="cUdyam"><span><span data-i18n="f_udyam">Udyam registration number</span> <span class="opt" data-i18n="opt">(optional)</span></span><input type="text" id="cUdyam" dir="ltr" data-c="udyam" class="no-i18n" maxlength="25"></label>
+            <div class="field"><span data-i18n="f_logo">Logo</span>
               <div class="logo-box"><div class="thumb" id="logoThumb"></div>
-                <button type="button" class="btn btn-sm" id="logoPick" data-i18n="btn_logo"></button>
-                <button type="button" class="btn btn-sm btn-ghost" id="logoDel" data-i18n="btn_logo_remove" hidden></button></div>
+                <button type="button" class="btn btn-sm" id="logoPick" data-i18n="btn_logo">Choose logo</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="logoDel" data-i18n="btn_logo_remove" hidden>Remove logo</button></div>
             </div>
-            <label class="field half" for="cSname"><span data-i18n="f_sign_name"></span><input type="text" id="cSname" dir="auto" data-c="sname" class="no-i18n" maxlength="80"></label>
-            <label class="field half" for="cSdesig"><span data-i18n="f_sign_desig"></span><input type="text" id="cSdesig" dir="auto" data-c="sdesig" class="no-i18n" maxlength="80"></label>
+            <label class="field half" for="cSname"><span data-i18n="f_sign_name">Name of the person who signs</span><input type="text" id="cSname" dir="auto" data-c="sname" class="no-i18n" maxlength="80"></label>
+            <label class="field half" for="cSdesig"><span data-i18n="f_sign_desig">Designation of the person who signs</span><input type="text" id="cSdesig" dir="auto" data-c="sdesig" class="no-i18n" maxlength="80"></label>
           </div>
         </details>
 
         <!-- batch -->
         <details class="card" id="batchCard">
-          <summary><h2 data-i18n="h_batch"></h2></summary>
+          <summary><h2 data-i18n="h_batch">Many letters at once (CSV)</h2></summary>
           <div class="stack" style="margin-top:10px">
-            <p class="small" data-i18n="batch_intro" style="margin:0"></p>
-            <p class="hint" data-i18n="batch_cols" style="margin:0"></p>
+            <p class="small" data-i18n="batch_intro" style="margin:0">Make the same letter for many people, for example increment letters for the whole staff. Each row of the CSV becomes one letter with its own reference number.</p>
+            <p class="hint" data-i18n="batch_cols" style="margin:0">Only the "name" column is needed. Other columns, such as designation, date_of_joining or new_ctc, fill the matching boxes; anything missing comes from the form.</p>
             <div class="row">
-              <button type="button" class="btn btn-sm" id="csvTemplate" data-i18n="btn_template"></button>
-              <button type="button" class="btn btn-sm" id="csvPick" data-i18n="btn_csv"></button>
+              <button type="button" class="btn btn-sm" id="csvTemplate" data-i18n="btn_template">Download CSV template</button>
+              <button type="button" class="btn btn-sm" id="csvPick" data-i18n="btn_csv">Choose CSV file</button>
             </div>
-            <label class="field" for="csvText"><span data-i18n="csv_label"></span>
+            <label class="field" for="csvText"><span data-i18n="csv_label">CSV text</span>
               <textarea id="csvText" class="csv no-i18n" spellcheck="false" data-i18n-placeholder="csv_ph"></textarea></label>
             <div class="row">
-              <button type="button" class="btn btn-primary" id="batchMake" data-i18n="btn_make"></button>
-              <button type="button" class="btn" id="batchPrint" data-i18n="btn_print_all" hidden></button>
+              <button type="button" class="btn btn-primary" id="batchMake" data-i18n="btn_make">Make letters</button>
+              <button type="button" class="btn" id="batchPrint" data-i18n="btn_print_all" hidden>Print all letters</button>
             </div>
             <div aria-live="polite">
               <p class="batch-msg" id="batchMsg"></p>
@@ -292,34 +293,34 @@
           </div>
         </details>
 
-        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all"></button></div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">Start again</button></div>
       </div>
 
       <!-- preview -->
       <section class="stack hr-pv" aria-labelledby="hPv">
-        <h2 id="hPv" data-i18n="h_preview"></h2>
-        <div class="callout accent" id="sampleBanner" role="note" hidden><span data-i18n="sample_banner"></span></div>
+        <h2 id="hPv" data-i18n="h_preview">Letter preview</h2>
+        <div class="callout accent" id="sampleBanner" role="note" hidden><span data-i18n="sample_banner">A sample company and employee are filled in. Replace them with your own details.</span></div>
         <div class="callout warning" id="warnBox" role="status" hidden></div>
         <div class="callout" id="editedBox" role="status" hidden>
-          <p style="margin:0 0 8px" data-i18n="edited_note"></p>
-          <button type="button" class="btn btn-sm" id="resetWording2" data-i18n="btn_reset_wording"></button>
+          <p style="margin:0 0 8px" data-i18n="edited_note">You changed the wording by hand. Changes in the form will not show in this letter until you reset the wording.</p>
+          <button type="button" class="btn btn-sm" id="resetWording2" data-i18n="btn_reset_wording">Reset wording</button>
         </div>
         <div class="hr-actions">
-          <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print"></span></button>
-          <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="btn_copy_text"></span></button>
-          <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png"></span></button>
-          <button type="button" class="btn btn-ghost" id="resetWording"><span aria-hidden="true">↺</span> <span data-i18n="btn_reset_wording"></span></button>
+          <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print">Print / Save as PDF</span></button>
+          <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="btn_copy_text">Copy text</span></button>
+          <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png">Download PNG</span></button>
+          <button type="button" class="btn btn-ghost" id="resetWording"><span aria-hidden="true">↺</span> <span data-i18n="btn_reset_wording">Reset wording</span></button>
         </div>
-        <p class="hint" data-i18n="edit_hint" style="margin:0"></p>
+        <p class="hint" data-i18n="edit_hint" style="margin:0">You can tap the letter and change any word before printing.</p>
         <div class="pv-wrap"><div id="letter" class="no-i18n" aria-live="polite"></div></div>
-        <p class="hint" id="blankNote" data-i18n="blank_note" hidden></p>
+        <p class="hint" id="blankNote" data-i18n="blank_note" hidden>Lines like __________ are empty. Fill them in the form, or write them by hand after printing.</p>
       </section>
     </div>
 
     <details class="card" style="margin-top:16px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use</strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Fill the company profile once: name, address, logo and the person who signs. It stays saved on this device.</li><li data-i18n="tip2">Pick the letter type and the letter language. The screen and the letter can be in different languages.</li><li data-i18n="tip3">Type the employee details. Amounts are written in words by themselves, in lakh and crore.</li><li data-i18n="tip4">Read the letter. Tap it to change any sentence; "Reset wording" brings the standard text back.</li><li data-i18n="tip5">Print on plain paper with the letterhead, or choose "Our printed letterhead" and set the top space. Sign, stamp and keep a copy.</li><li data-i18n="tip6">For the whole staff, download the CSV template, fill one row per person in Excel, and print all the letters together.</li>
       </ul>
     </details>
 
@@ -327,6 +328,15 @@
     <div id="pngStage" class="no-i18n" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Offer &amp; Experience Letter Maker</h2>
+    <p>Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Offer &amp; Experience Letter Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

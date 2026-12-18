@@ -196,12 +196,13 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Chemical Equation Balancer</h1>
+    <p class="edu-intro" data-i18n="intro">Balance any chemical equation step by step, count the atoms on both sides, and practise 15 reactions from NCERT Class 10.</p>
 
     <div class="eb-tabbar no-print">
       <div class="tabs" role="tablist" id="tabs">
-        <button type="button" role="tab" id="tab-balance" data-tab="balance" aria-controls="p-balance" data-i18n="tab_balance"></button>
-        <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="p-practice" data-i18n="tab_practice"></button>
+        <button type="button" role="tab" id="tab-balance" data-tab="balance" aria-controls="p-balance" data-i18n="tab_balance">Balancer</button>
+        <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="p-practice" data-i18n="tab_practice">Practice: NCERT Class 10</button>
       </div>
       <button type="button" class="btn btn-sm" id="fs-btn" data-i18n-title="fullscreen" data-i18n-aria-label="fullscreen">&#x26F6;</button>
     </div>
@@ -210,17 +211,17 @@
     <section id="p-balance" class="eb-panel" role="tabpanel" aria-labelledby="tab-balance">
       <div class="card stack" id="in-card">
         <div>
-          <label class="eb-label" for="eq-in" data-i18n="eq_label"></label>
+          <label class="eb-label" for="eq-in" data-i18n="eq_label">Type a chemical equation</label>
           <div class="eb-inrow">
             <input id="eq-in" class="eb-in no-i18n" type="text" dir="ltr" placeholder="Fe + H2O -> Fe3O4 + H2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300">
-            <button type="button" class="btn btn-primary btn-lg" id="balance-btn" data-i18n="balance_btn"></button>
+            <button type="button" class="btn btn-primary btn-lg" id="balance-btn" data-i18n="balance_btn">Balance</button>
           </div>
         </div>
         <div class="row eb-keys no-i18n" id="keys" role="group" data-i18n-aria-label="keys_aria"></div>
-        <p class="small muted mb0" data-i18n="eq_hint"></p>
+        <p class="small muted mb0" data-i18n="eq_hint">Put → (or -&gt; or =) between the two sides and + between substances. Brackets, hydrates like CuSO4·5H2O, states like (aq) and charges like Fe^3+ or SO4^2- also work.</p>
         <p class="callout danger mb0" id="eq-msg" role="alert" hidden></p>
         <div>
-          <span class="eb-label small" data-i18n="try_these"></span>
+          <span class="eb-label small" data-i18n="try_these">Try these examples</span>
           <div class="eb-examples no-i18n" id="examples"></div>
         </div>
         <div class="row"><button type="button" class="btn btn-sm" id="clear-btn" data-i18n="clear"></button></div>
@@ -229,7 +230,7 @@
       <section id="result" class="eb-panel" aria-live="polite" hidden>
         <div class="card stack eb-result-card">
           <div class="row spread">
-            <h2 class="mb0" data-i18n="result_title"></h2>
+            <h2 class="mb0" data-i18n="result_title">Balanced equation</h2>
             <span class="badge success" id="eb-status"></span>
           </div>
           <div class="eb-eq eb-big no-i18n" id="result-eq" dir="ltr"></div>
@@ -242,12 +243,12 @@
         </div>
         <div class="eb-grid">
           <div class="card">
-            <h2 data-i18n="atoms_title"></h2>
+            <h2 data-i18n="atoms_title">Atom count on both sides</h2>
             <div class="scroll-x" id="atoms-wrap"></div>
-            <p class="small muted mb0 eb-law" data-i18n="law"></p>
+            <p class="small muted mb0 eb-law" data-i18n="law">Law of conservation of mass: in a chemical reaction atoms are only rearranged. None are created or destroyed, so each element must have the same count on both sides.</p>
           </div>
           <div class="card" id="steps-card">
-            <h2 data-i18n="steps_title"></h2>
+            <h2 data-i18n="steps_title">How it is solved (algebra method)</h2>
             <div id="steps"></div>
           </div>
         </div>
@@ -258,7 +259,7 @@
     <section id="p-practice" class="eb-panel" role="tabpanel" aria-labelledby="tab-practice" hidden>
       <div class="card stack no-print">
         <div class="eb-prnav">
-          <label class="field"><span data-i18n="pr_pick"></span><select id="pr-select" class="no-i18n" dir="ltr"></select></label>
+          <label class="field"><span data-i18n="pr_pick">Choose a reaction</span><select id="pr-select" class="no-i18n" dir="ltr"></select></label>
           <div class="row nowrap">
             <button type="button" class="btn" id="pr-prev" data-i18n="previous"></button>
             <button type="button" class="btn" id="pr-next" data-i18n="next"></button>
@@ -276,19 +277,19 @@
           <span class="badge" id="pr-state" hidden></span>
         </div>
         <p class="eb-desc mb0" id="pr-desc"></p>
-        <p class="small muted mb0 no-print" data-i18n="pr_enter"></p>
+        <p class="small muted mb0 no-print" data-i18n="pr_enter">Write the smallest whole numbers in the boxes. An empty box means 1.</p>
         <div class="eb-eq eb-pr-eq no-i18n" id="pr-eq" dir="ltr"></div>
-        <p class="tiny muted mb0" data-i18n="states_note"></p>
+        <p class="tiny muted mb0" data-i18n="states_note">(s) solid · (l) liquid · (g) gas · (aq) dissolved in water</p>
         <div class="row no-print">
-          <button type="button" class="btn btn-primary btn-lg" id="pr-check" data-i18n="check"></button>
-          <button type="button" class="btn btn-lg" id="pr-hint" data-i18n="hint"></button>
-          <button type="button" class="btn btn-lg" id="pr-show" data-i18n="show_answer"></button>
+          <button type="button" class="btn btn-primary btn-lg" id="pr-check" data-i18n="check">Check</button>
+          <button type="button" class="btn btn-lg" id="pr-hint" data-i18n="hint">Hint</button>
+          <button type="button" class="btn btn-lg" id="pr-show" data-i18n="show_answer">Show answer</button>
           <button type="button" class="btn btn-lg" id="pr-next2" data-i18n="next"></button>
         </div>
         <p class="eb-fb" id="pr-fb" aria-live="polite"></p>
         <div class="scroll-x" id="pr-tally" hidden></div>
         <div class="panel stack" id="pr-type-box">
-          <p class="eb-label mb0" data-i18n="type_q"></p>
+          <p class="eb-label mb0" data-i18n="type_q">What type of reaction is this?</p>
           <div class="eb-types no-print" id="pr-types"></div>
           <p class="eb-fb" id="pr-type-fb" aria-live="polite"></p>
           <div id="pr-type-info" hidden></div>
@@ -296,26 +297,35 @@
       </div>
 
       <div class="row no-print">
-        <button type="button" class="btn" id="ws-print" data-i18n="print_ws"></button>
-        <button type="button" class="btn btn-danger" id="pr-reset" data-i18n="reset_progress"></button>
+        <button type="button" class="btn" id="ws-print" data-i18n="print_ws">Print worksheet</button>
+        <button type="button" class="btn btn-danger" id="pr-reset" data-i18n="reset_progress">Reset progress</button>
       </div>
     </section>
 
     <details class="card no-print" id="help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Type an equation with correct capital letters (Co is cobalt, CO is carbon monoxide) and press Balance. You can use →, -&gt; or = for the arrow.</li>
+        <li data-i18n="help_2">Brackets ( ) and [ ], hydrates (CuSO4·5H2O or CuSO4.5H2O), states (s), (l), (g), (aq) and ions (Fe^3+, SO4^2-, e-) are understood.</li>
+        <li data-i18n="help_3">Read "How it is solved": the app writes one equation for each element and solves them. Compare it with the hit-and-trial method in your NCERT book.</li>
+        <li data-i18n="help_4">Type your own numbers in front of the formulas (for example 2H2 + O2 -&gt; 2H2O) to check whether your answer is right.</li>
+        <li data-i18n="help_5">Practice has 15 reactions from NCERT Class 10. Fill the boxes, press Check, use Hint when stuck, and name the type of reaction.</li>
+        <li data-i18n="help_6">Classroom activity: show a Practice reaction on the smartboard in full screen. Teams balance it on paper in 2 minutes, then one team explains its steps. Print the worksheet for homework.</li>
       </ul>
     </details>
 
     <section id="print-area"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Chemical Equation Balancer</h2>
+    <p>Balance any chemical equation with steps and an atom table, then practise 15 NCERT Class 10 reactions.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Chemical Equation Balancer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

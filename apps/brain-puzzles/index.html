@@ -159,13 +159,14 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Brain Puzzles: 2048 &amp; More</h1>
+    <p class="edu-intro" data-i18n="intro">Four classic brain games in one place: 2048, Number Slide, Memory Sequence and Lights Out. Practise number sense, planning and memory. Best scores are saved on this device.</p>
 
     <div class="tabs gtabs" role="tablist" id="tabs" data-i18n-aria-label="app_title">
-      <button type="button" role="tab" id="tab-t2048" data-tab="t2048" aria-controls="stage" aria-selected="true"><span aria-hidden="true">🔢</span><span data-i18n="tab_2048"></span></button>
-      <button type="button" role="tab" id="tab-slide" data-tab="slide" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🧩</span><span data-i18n="tab_slide"></span></button>
-      <button type="button" role="tab" id="tab-simon" data-tab="simon" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎵</span><span data-i18n="tab_simon"></span></button>
-      <button type="button" role="tab" id="tab-lights" data-tab="lights" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">💡</span><span data-i18n="tab_lights"></span></button>
+      <button type="button" role="tab" id="tab-t2048" data-tab="t2048" aria-controls="stage" aria-selected="true"><span aria-hidden="true">🔢</span><span data-i18n="tab_2048">2048</span></button>
+      <button type="button" role="tab" id="tab-slide" data-tab="slide" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🧩</span><span data-i18n="tab_slide">Number Slide</span></button>
+      <button type="button" role="tab" id="tab-simon" data-tab="simon" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎵</span><span data-i18n="tab_simon">Memory Sequence</span></button>
+      <button type="button" role="tab" id="tab-lights" data-tab="lights" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">💡</span><span data-i18n="tab_lights">Lights Out</span></button>
     </div>
 
     <div class="pg" style="margin-top:12px">
@@ -174,39 +175,48 @@
         <div class="board-host" id="host"></div>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="new-game"><span aria-hidden="true">↻</span> <span id="new-game-txt"></span></button>
-          <button type="button" class="btn btn-accent" id="keep-going" hidden data-i18n="keep_going"></button>
-          <button type="button" class="btn btn-accent" id="cont" hidden data-i18n="continue_btn"></button>
-          <button type="button" class="btn" id="undo" hidden><span aria-hidden="true">↶</span> <span data-i18n="undo"></span></button>
-          <button type="button" class="btn" id="hint" hidden><span aria-hidden="true">💡</span> <span data-i18n="hint"></span></button>
+          <button type="button" class="btn btn-accent" id="keep-going" hidden data-i18n="keep_going">Keep going</button>
+          <button type="button" class="btn btn-accent" id="cont" hidden data-i18n="continue_btn">Continue</button>
+          <button type="button" class="btn" id="undo" hidden><span aria-hidden="true">↶</span> <span data-i18n="undo">Undo</span></button>
+          <button type="button" class="btn" id="hint" hidden><span aria-hidden="true">💡</span> <span data-i18n="hint">Hint</span></button>
           <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
         <p class="hint" id="keys-hint"></p>
       </section>
 
       <aside class="card side" aria-labelledby="score-h">
-        <h2 id="score-h" data-i18n="score_title"></h2>
+        <h2 id="score-h" data-i18n="score_title">Scoreboard</h2>
         <div class="scores" id="scores" aria-live="polite"></div>
         <p class="rule" id="rule"></p>
         <div class="opt" id="opts"></div>
-        <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound"></span></label>
-        <button type="button" class="btn btn-sm btn-danger" id="reset-best" data-i18n="reset_best"></button>
+        <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Sound and tones</span></label>
+        <button type="button" class="btn btn-sm btn-danger" id="reset-best" data-i18n="reset_best">Clear best scores</button>
       </aside>
     </div>
 
     <details class="card help" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to play, plus ideas for home and class</summary>
       <ul>
-        <li data-i18n="help_2048"></li>
-        <li data-i18n="help_slide"></li>
-        <li data-i18n="help_simon"></li>
-        <li data-i18n="help_lights"></li>
-        <li data-i18n="help_family"></li>
-        <li data-i18n="help_class_2048"></li>
-        <li data-i18n="help_class_slide"></li>
+        <li data-i18n="help_2048">2048: keep your biggest tile in one corner and build a chain of numbers next to it. Undo takes back up to 10 moves. Try 3 × 3 for a quick game or 5 × 5 for a long, easy one.</li>
+        <li data-i18n="help_slide">Number Slide: finish the top row first, then the first column, and repeat on the smaller square that is left. The last 2 × 2 corner is solved by turning its tiles round in a circle.</li>
+        <li data-i18n="help_simon">Memory Sequence: say the shapes aloud (“circle, star, square”) or group them in threes, like a phone number. Turn on the sound to remember the tune as well.</li>
+        <li data-i18n="help_lights">Lights Out: “chase the lights” down the board. For each lit square, press the square just below it, row by row, until only the bottom row is lit. Then use Hint to learn how to clear the last row.</li>
+        <li data-i18n="help_family">Family tip: take turns on one phone and compare best scores; grandparents often win at Memory Sequence! There are no ads and no sign-up, and every game has a clear end.</li>
+        <li data-i18n="help_class_2048">Classroom idea (2048): every tile is a power of 2, from 2¹ = 2 up to 2¹¹ = 2048. Ask: how many 2-tiles join to make one 2048 tile? (1024.) Which power of 2 is 512? Let students write each new tile as a power of 2.</li>
+        <li data-i18n="help_class_slide">Classroom idea (Number Slide): swap just two tiles of a solved puzzle and it can never be solved again. Every slide keeps the “parity” (odd or even count of pairs in the wrong order) in step with the gap, and one swap breaks it. Let groups count these “inversions” on a 3 × 3 board.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Brain Puzzles: 2048 &amp; More</h2>
+    <p>2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Brain Puzzles: 2048 &amp; More free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

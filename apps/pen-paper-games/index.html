@@ -162,31 +162,32 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Tic-Tac-Toe &amp; More</h1>
+    <p class="edu-intro" data-i18n="intro">Play four classic pen-and-paper games (Tic-Tac-Toe, Four in a Row, Dots and Boxes, Bulls and Cows) with a friend on one phone or against a fair computer, and see how the computer thinks.</p>
 
     <div class="tabs gtabs" role="tablist" id="tabs" data-i18n-aria-label="app_title">
-      <button type="button" role="tab" id="tab-ttt" data-tab="ttt" aria-controls="stage" aria-selected="true"><span aria-hidden="true">⭕</span><span data-i18n="tab_ttt"></span></button>
-      <button type="button" role="tab" id="tab-c4" data-tab="c4" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔴</span><span data-i18n="tab_c4"></span></button>
-      <button type="button" role="tab" id="tab-dots" data-tab="dots" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔲</span><span data-i18n="tab_dots"></span></button>
-      <button type="button" role="tab" id="tab-bulls" data-tab="bulls" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🐂</span><span data-i18n="tab_bulls"></span></button>
+      <button type="button" role="tab" id="tab-ttt" data-tab="ttt" aria-controls="stage" aria-selected="true"><span aria-hidden="true">⭕</span><span data-i18n="tab_ttt">Tic-Tac-Toe</span></button>
+      <button type="button" role="tab" id="tab-c4" data-tab="c4" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔴</span><span data-i18n="tab_c4">Four in a Row</span></button>
+      <button type="button" role="tab" id="tab-dots" data-tab="dots" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔲</span><span data-i18n="tab_dots">Dots and Boxes</span></button>
+      <button type="button" role="tab" id="tab-bulls" data-tab="bulls" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🐂</span><span data-i18n="tab_bulls">Bulls and Cows</span></button>
     </div>
 
     <section class="setup card" aria-labelledby="mode-lbl">
       <div class="field">
-        <span class="lbl" id="mode-lbl" data-i18n="mode_label"></span>
+        <span class="lbl" id="mode-lbl" data-i18n="mode_label">Play</span>
         <div class="seg" id="mode" role="group" aria-labelledby="mode-lbl"></div>
       </div>
       <div class="field" id="level-box">
-        <span class="lbl" id="level-lbl" data-i18n="level_label"></span>
+        <span class="lbl" id="level-lbl" data-i18n="level_label">Computer level</span>
         <div class="seg" id="level" role="group" aria-labelledby="level-lbl">
-          <button type="button" data-level="easy" data-i18n="level_easy"></button>
-          <button type="button" data-level="medium" data-i18n="level_medium"></button>
-          <button type="button" data-level="hard" data-i18n="level_hard"></button>
+          <button type="button" data-level="easy" data-i18n="level_easy">Easy</button>
+          <button type="button" data-level="medium" data-i18n="level_medium">Medium</button>
+          <button type="button" data-level="hard" data-i18n="level_hard">Hard</button>
         </div>
       </div>
       <div class="names">
-        <label class="field" for="name1"><span class="lbl"><span class="dot p1" aria-hidden="true"></span> <span data-i18n="name1_label"></span></span><input type="text" id="name1" maxlength="16" autocomplete="off" class="no-i18n"></label>
-        <label class="field" for="name2" id="name2-box"><span class="lbl"><span class="dot p2" aria-hidden="true"></span> <span data-i18n="name2_label"></span></span><input type="text" id="name2" maxlength="16" autocomplete="off" class="no-i18n"></label>
+        <label class="field" for="name1"><span class="lbl"><span class="dot p1" aria-hidden="true"></span> <span data-i18n="name1_label">Player 1 name</span></span><input type="text" id="name1" maxlength="16" autocomplete="off" class="no-i18n"></label>
+        <label class="field" for="name2" id="name2-box"><span class="lbl"><span class="dot p2" aria-hidden="true"></span> <span data-i18n="name2_label">Player 2 name</span></span><input type="text" id="name2" maxlength="16" autocomplete="off" class="no-i18n"></label>
       </div>
     </section>
 
@@ -196,36 +197,45 @@
         <div class="board-host" id="host"></div>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="new-game"><span aria-hidden="true">↻</span> <span id="new-game-txt"></span></button>
-          <button type="button" class="btn" id="give-up" hidden data-i18n="bc_give_up"></button>
+          <button type="button" class="btn" id="give-up" hidden data-i18n="bc_give_up">Show the answer</button>
           <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="hint" data-i18n="keys_hint"></p>
+        <p class="hint" data-i18n="keys_hint">Keyboard: arrow keys move, Enter or Space plays. In Four in a Row you can also press 1–7.</p>
       </section>
 
       <aside class="card side" aria-labelledby="score-h">
-        <h2 id="score-h" data-i18n="score_title"></h2>
+        <h2 id="score-h" data-i18n="score_title">Scoreboard</h2>
         <div class="scores" id="scores" aria-live="polite"></div>
         <p class="rule" id="rule"></p>
         <div class="opt" id="opts"></div>
-        <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound"></span></label>
-        <button type="button" class="btn btn-sm btn-danger" id="reset-score" data-i18n="reset_score"></button>
+        <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Sound effects</span></label>
+        <button type="button" class="btn btn-sm btn-danger" id="reset-score" data-i18n="reset_score">Reset scores</button>
       </aside>
     </div>
 
     <details class="card help" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to play / Ideas for family and class</summary>
       <ul>
-        <li data-i18n="help_ttt"></li>
-        <li data-i18n="help_c4"></li>
-        <li data-i18n="help_dots"></li>
-        <li data-i18n="help_bulls"></li>
-        <li data-i18n="help_ai"></li>
-        <li data-i18n="help_family"></li>
-        <li data-i18n="help_class"></li>
+        <li data-i18n="help_ttt">Tic-Tac-Toe (noughts and crosses, “zero-kaata”): take turns to put your X or O. Three in a row wins on 3 × 3; on 4 × 4 and 5 × 5 you need four in a row. When nobody can make a line any more, it is a draw.</li>
+        <li data-i18n="help_c4">Four in a Row: tap a column (or press 1–7) to drop a disc. It falls to the lowest empty space. Make a line of four across, up or slanting. The middle column is the strongest start.</li>
+        <li data-i18n="help_dots">Dots and Boxes: join two neighbouring dots. If your line closes the fourth side of a box, the box is yours and you play again. Tip: try not to draw the third side of a box, or the other player takes it.</li>
+        <li data-i18n="help_bulls">Bulls and Cows: guess the secret number. Example: secret 4271, guess 1234 → 1 bull (the 2 is in the right place) and 2 cows (the 1 and the 4). Use the clues to rule numbers out.</li>
+        <li data-i18n="help_ai">How the computer thinks: on Hard it imagines every move and every reply (this is called minimax) and expects you to play your best. On 3 × 3 it can see to the end of every game, so it never loses. Bigger boards have far too many games, so it looks a few moves ahead and makes a smart guess.</li>
+        <li data-i18n="help_family">Family tip: pass one phone around on a train or in a waiting room. Let the youngest start, use Easy, or try Bulls and Cows with 3 digits. Scores and unfinished games stay saved on this device.</li>
+        <li data-i18n="help_class">Classroom idea: turn on the thinking colours on an empty 3 × 3 board: every square is yellow (a draw). Discuss why two perfect players always draw, then let pairs find a “fork” (two threats at once) that beats Easy. For Bulls and Cows, ask which first guess leaves the fewest numbers possible.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Tic-Tac-Toe &amp; More</h2>
+    <p>Tic-Tac-Toe, Four in a Row, Dots and Boxes and Bulls and Cows: play a friend or a fair computer and see how it thinks. Works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Tic-Tac-Toe &amp; More free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

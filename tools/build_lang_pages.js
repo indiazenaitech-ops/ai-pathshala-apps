@@ -110,7 +110,7 @@ for (const a of apps) {
     ];
     /* the English "more tools" links come out before the relative links are re-pointed; this language's go back in */
     const page = prefill(localize(src.replace(SEO.BLOCK_RE, '').replace(/[ \t]*<meta name="edu-title-lang"[^>]*>\r?\n?/g, ''), l, `../../../apps/${a.slug}/`, head, title), AS && AS[l]);
-    written += writeFile(`${l}/apps/${a.slug}/index.html`, SEO.withRelated(page, SEO.relatedBlock(a, apps, l))); pages++;
+    written += writeFile(`${l}/apps/${a.slug}/index.html`, SEO.withStaticTitle(SEO.withRelated(page, SEO.relatedBlock(a, apps, l)), name)); pages++;
   }
 }
 

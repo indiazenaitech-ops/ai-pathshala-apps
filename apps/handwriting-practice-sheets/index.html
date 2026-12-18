@@ -78,91 +78,92 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="hp-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Handwriting Practice Sheets</h1>
+    <p class="edu-intro" data-i18n="intro">Make printable tracing sheets for young children: English letters, numbers, Indian alphabets or the child's own name.</p>
+    <p class="hp-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Everything is made on this device. Nothing is uploaded.</span></p>
 
     <div class="hp-layout">
       <section class="card stack hp-form no-print" id="form">
-        <label class="field"><span data-i18n="what"></span>
+        <label class="field"><span data-i18n="what">What to practise</span>
           <select id="script"></select>
         </label>
 
         <div class="stack" id="lettersBox">
           <div class="row spread">
-            <strong class="small" id="lettersLbl" data-i18n="letters_lbl"></strong>
+            <strong class="small" id="lettersLbl" data-i18n="letters_lbl">Letters on the sheet</strong>
             <div class="row" id="quick" style="gap:6px">
-              <button type="button" class="btn btn-sm" id="selAll" data-i18n="all_btn"></button>
-              <button type="button" class="btn btn-sm" id="selVow" data-i18n="g_vowels"></button>
-              <button type="button" class="btn btn-sm" id="selCon" data-i18n="g_consonants"></button>
-              <button type="button" class="btn btn-sm" id="selNone" data-i18n="none_btn"></button>
+              <button type="button" class="btn btn-sm" id="selAll" data-i18n="all_btn">All</button>
+              <button type="button" class="btn btn-sm" id="selVow" data-i18n="g_vowels">Vowels</button>
+              <button type="button" class="btn btn-sm" id="selCon" data-i18n="g_consonants">Consonants</button>
+              <button type="button" class="btn btn-sm" id="selNone" data-i18n="none_btn">None</button>
             </div>
           </div>
           <div class="hp-letters no-i18n" id="letters" role="group" aria-labelledby="lettersLbl"></div>
         </div>
 
-        <label class="field" id="customBox" hidden><span data-i18n="custom_lbl"></span>
+        <label class="field" id="customBox" hidden><span data-i18n="custom_lbl">Type one word or name on each line</span>
           <textarea id="customText" class="no-i18n" rows="4" maxlength="1500" spellcheck="false" dir="auto"></textarea>
         </label>
 
-        <label class="field"><span data-i18n="title_lbl"></span>
+        <label class="field"><span data-i18n="title_lbl">Heading on the sheet</span>
           <input type="text" id="title" class="no-i18n" maxlength="60" autocomplete="off" dir="auto">
         </label>
 
-        <div class="field"><span id="sizeLbl" data-i18n="size_lbl"></span>
+        <div class="field"><span id="sizeLbl" data-i18n="size_lbl">Letter size</span>
           <div class="seg" id="size" role="group" aria-labelledby="sizeLbl">
-            <button type="button" data-v="s" data-i18n="size_s"></button>
-            <button type="button" data-v="m" data-i18n="size_m"></button>
-            <button type="button" data-v="l" data-i18n="size_l"></button>
-            <button type="button" data-v="xl" data-i18n="size_xl"></button>
+            <button type="button" data-v="s" data-i18n="size_s">Small</button>
+            <button type="button" data-v="m" data-i18n="size_m">Medium</button>
+            <button type="button" data-v="l" data-i18n="size_l">Large</button>
+            <button type="button" data-v="xl" data-i18n="size_xl">Very large</button>
           </div>
         </div>
 
-        <div class="field"><span id="styleLbl" data-i18n="style_lbl"></span>
+        <div class="field"><span id="styleLbl" data-i18n="style_lbl">Letters to trace</span>
           <div class="seg" id="style" role="group" aria-labelledby="styleLbl">
-            <button type="button" data-v="dot" data-i18n="style_dot"></button>
-            <button type="button" data-v="grey" data-i18n="style_grey"></button>
+            <button type="button" data-v="dot" data-i18n="style_dot">Dotted</button>
+            <button type="button" data-v="grey" data-i18n="style_grey">Light grey</button>
           </div>
         </div>
 
-        <label class="field"><span data-i18n="fill_lbl"></span>
+        <label class="field"><span data-i18n="fill_lbl">Each row has</span>
           <select id="fill">
-            <option value="half" data-i18n="fill_half"></option>
-            <option value="full" data-i18n="fill_full"></option>
-            <option value="model" data-i18n="fill_model"></option>
+            <option value="half" data-i18n="fill_half">Letters to trace, then empty space</option>
+            <option value="full" data-i18n="fill_full">Letters to trace till the end</option>
+            <option value="model" data-i18n="fill_model">Only the first letter, rest empty</option>
           </select>
         </label>
 
         <div class="grid-2" style="gap:12px">
-          <label class="field"><span data-i18n="rows_lbl"></span>
+          <label class="field"><span data-i18n="rows_lbl">Rows on a page</span>
             <select id="rows"></select>
           </label>
-          <label class="field"><span data-i18n="repeat_lbl"></span>
+          <label class="field"><span data-i18n="repeat_lbl">Rows for each letter</span>
             <select id="repeat" class="no-i18n"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
           </label>
         </div>
 
-        <label class="field" id="fontBox"><span data-i18n="font_lbl"></span>
+        <label class="field" id="fontBox"><span data-i18n="font_lbl">English letter shape</span>
           <select id="font">
-            <option value="round" data-i18n="font_round"></option>
-            <option value="plain" data-i18n="font_plain"></option>
+            <option value="round" data-i18n="font_round">Round, like handwriting</option>
+            <option value="plain" data-i18n="font_plain">Plain</option>
           </select>
         </label>
 
         <div class="hp-checks">
-          <label class="check"><input type="checkbox" id="startDot"> <span><span data-i18n="dot_lbl"></span><br><span class="muted small" data-i18n="dot_note"></span></span></label>
-          <label class="check"><input type="checkbox" id="nameLine"> <span data-i18n="name_line"></span></label>
+          <label class="check"><input type="checkbox" id="startDot"> <span><span data-i18n="dot_lbl">Show a dot where the letter starts</span><br><span class="muted small" data-i18n="dot_note">Starting dots are shown for English letters and numbers.</span></span></label>
+          <label class="check"><input type="checkbox" id="nameLine"> <span data-i18n="name_line">Add Name and Date lines</span></label>
         </div>
 
         <div class="row hp-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_btn"></span></button>
+          <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_btn">Print / Save as PDF</span></button>
           <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset"></button>
         </div>
-        <p class="muted small" data-i18n="print_tip" style="margin:0"></p>
+        <p class="muted small" data-i18n="print_tip" style="margin:0">In the print window choose A4 paper. To get a PDF, choose “Save as PDF” as the printer.</p>
       </section>
 
       <section class="hp-prev">
         <div class="row spread hp-prev-head no-print">
-          <h2 data-i18n="preview"></h2>
+          <h2 data-i18n="preview">Preview</h2>
           <span class="badge primary" id="status" aria-live="polite"></span>
         </div>
         <div id="msg" class="stack no-print" aria-live="polite"></div>
@@ -173,11 +174,20 @@
     <details class="card no-print" style="margin-top:16px">
       <summary><strong data-i18n="help"></strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip_class"></li>
+        <li data-i18n="tip1">Choose English letters, numbers or an Indian alphabet, or type the child's name. The sheet changes at once.</li><li data-i18n="tip2">Tap a letter to take it off the sheet or put it back, so the sheet has only today's letters.</li><li data-i18n="tip3">Start small children on very large letters. Use smaller letters and more rows as they get better.</li><li data-i18n="tip4">The first letter in each row is the model. The child writes over the faint letters, then writes alone in the empty space.</li><li data-i18n="tip5">Press Print and choose A4. Choose “Save as PDF” to keep the sheet or to send it on WhatsApp.</li><li data-i18n="tip_class">Classroom activity: print a name sheet for each child. Children trace their own name, then find a friend whose name starts with the same letter.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Handwriting Practice Sheets</h2>
+    <p>Print A4 tracing sheets with guide lines: English letters, numbers, 10 Indian scripts or a child's name. Dotted or grey letters.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Handwriting Practice Sheets free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

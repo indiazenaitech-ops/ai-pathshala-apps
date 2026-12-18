@@ -173,20 +173,21 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Build a Chatbot</h1>
+    <p class="edu-intro" data-i18n="intro">Build your own rule-based chatbot: teach it intents with example phrases, chat with it, and see how it decides what to say.</p>
 
     <div id="playBar" class="callout accent row spread" hidden>
-      <span><b data-i18n="play_text"></b></span>
+      <span><b data-i18n="play_text">You are chatting with a shared bot.</b></span>
       <span class="row">
-        <button class="btn btn-sm" id="playEdit" type="button" data-i18n="play_edit"></button>
-        <button class="btn btn-sm btn-primary" id="playMake" type="button" data-i18n="play_make"></button>
+        <button class="btn btn-sm" id="playEdit" type="button" data-i18n="play_edit">Edit a copy</button>
+        <button class="btn btn-sm btn-primary" id="playMake" type="button" data-i18n="play_make">Make your own bot</button>
       </span>
     </div>
 
     <div class="cb-layout">
       <div class="stack" id="editCol">
         <details class="card help no-print" id="howTo">
-          <summary data-i18n="how_title"></summary>
+          <summary data-i18n="how_title">How to use · Ideas for the classroom</summary>
           <ol>
             <li data-i18n-html="how_1"></li>
             <li data-i18n-html="how_2"></li>
@@ -198,72 +199,72 @@
         </details>
 
         <div class="row cb-toolbar no-print" id="toolbar">
-          <button class="btn" id="sampleBtn" type="button"><span class="ic" aria-hidden="true">📋</span><span data-i18n="tb_sample"></span></button>
-          <button class="btn" id="newBtn" type="button"><span class="ic" aria-hidden="true">✨</span><span data-i18n="tb_new"></span></button>
+          <button class="btn" id="sampleBtn" type="button"><span class="ic" aria-hidden="true">📋</span><span data-i18n="tb_sample">Load sample bot</span></button>
+          <button class="btn" id="newBtn" type="button"><span class="ic" aria-hidden="true">✨</span><span data-i18n="tb_new">New empty bot</span></button>
           <button class="btn" id="exportBtn" type="button"><span class="ic" aria-hidden="true">⬇</span><span data-i18n="export"></span></button>
           <button class="btn" id="importBtn" type="button"><span class="ic" aria-hidden="true">⬆</span><span data-i18n="import"></span></button>
           <button class="btn" id="printBtn" type="button"><span class="ic" aria-hidden="true">🖨</span><span data-i18n="print"></span></button>
-          <button class="btn btn-accent" id="shareBtn" type="button"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tb_share"></span></button>
+          <button class="btn btn-accent" id="shareBtn" type="button"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tb_share">Share play link</span></button>
           <span class="badge" data-i18n="saved_local"></span>
         </div>
         <section class="card stack" id="botCard">
-          <h2 class="mb0" data-i18n="ed_title"></h2>
+          <h2 class="mb0" data-i18n="ed_title">Your bot</h2>
           <div class="grid-2">
-            <label class="field"><b data-i18n="bot_name"></b>
+            <label class="field"><b data-i18n="bot_name">Bot name</b>
               <input type="text" id="botName" maxlength="60" class="no-i18n" autocomplete="off">
             </label>
             <div class="field">
-              <b id="avLbl" data-i18n="avatar"></b>
+              <b id="avLbl" data-i18n="avatar">Avatar</b>
               <div class="av-pick" id="avPick" role="group" aria-labelledby="avLbl"></div>
               <input type="text" id="avCustom" class="av-custom" maxlength="16" autocomplete="off" data-i18n-placeholder="avatar_custom" data-i18n-aria-label="avatar_custom">
             </div>
           </div>
-          <label class="field"><b data-i18n="greeting"></b>
+          <label class="field"><b data-i18n="greeting">Greeting (first message)</b>
             <textarea id="greeting" rows="2" maxlength="600" class="no-i18n" style="min-height:70px"></textarea>
           </label>
-          <label class="field"><b data-i18n="fallback"></b>
-            <span data-i18n="fallback_hint"></span>
+          <label class="field"><b data-i18n="fallback">Fallback reply</b>
+            <span data-i18n="fallback_hint">Used when the bot does not understand. One reply per line; the bot picks one at random.</span>
             <textarea id="fallback" rows="3" class="no-i18n" style="min-height:80px"></textarea>
           </label>
         </section>
 
         <section class="card stack" id="intentsCard">
           <div class="row spread">
-            <h2 class="mb0" data-i18n="intents_title"></h2>
+            <h2 class="mb0" data-i18n="intents_title">Intents</h2>
             <span class="badge primary" id="intentCount"></span>
           </div>
-          <p class="muted small mb0" data-i18n="intents_help"></p>
+          <p class="muted small mb0" data-i18n="intents_help">An intent is one kind of question a user may ask, like “library” or “fees”. Give each intent example phrases or keywords, and 1–5 replies.</p>
           <div id="intentList"></div>
           <div class="row">
-            <button class="btn btn-primary" id="addIntent" type="button"><span aria-hidden="true">＋</span><span data-i18n="add_intent"></span></button>
+            <button class="btn btn-primary" id="addIntent" type="button"><span aria-hidden="true">＋</span><span data-i18n="add_intent">Add intent</span></button>
             <span class="muted small" id="maxNote" hidden></span>
           </div>
         </section>
 
         <section class="card stack" id="brainCard">
-          <h2 class="mb0" data-i18n="brain_title"></h2>
+          <h2 class="mb0" data-i18n="brain_title">Bot’s brain (settings)</h2>
           <label class="field"><b id="thrLabel"></b>
             <input type="range" id="threshold" min="10" max="100" step="5" value="50">
-            <span data-i18n="threshold_hint"></span>
+            <span data-i18n="threshold_hint">Lower: answers more often but makes more mistakes. Higher: says “I don’t understand” more often.</span>
           </label>
           <div>
-            <label class="check"><input type="checkbox" id="useStop"><span data-i18n="use_stop"></span></label>
-            <p class="muted small mt0" style="margin:4px 0 0" data-i18n="stop_hint"></p>
+            <label class="check"><input type="checkbox" id="useStop"><span data-i18n="use_stop">Ignore common words (stop words)</span></label>
+            <p class="muted small mt0" style="margin:4px 0 0" data-i18n="stop_hint">Words like “the”, “is” and “what” are in almost every question, so they don’t tell the bot what you want.</p>
             <details class="panel" style="margin-top:8px">
-              <summary style="cursor:pointer;font-weight:600" data-i18n="stop_edit"></summary>
+              <summary style="cursor:pointer;font-weight:600" data-i18n="stop_edit">See or edit the list of common words</summary>
               <textarea id="stopList" class="stop-area no-i18n" style="margin-top:8px" data-i18n-aria-label="stop_edit"></textarea>
-              <button class="btn btn-sm" id="stopRestore" type="button" style="margin-top:6px" data-i18n="stop_restore"></button>
+              <button class="btn btn-sm" id="stopRestore" type="button" style="margin-top:6px" data-i18n="stop_restore">Restore the default list</button>
             </details>
           </div>
-          <label class="check"><input type="checkbox" id="useFuzzy"><span data-i18n="use_fuzzy"></span></label>
-          <label class="field"><b data-i18n="bot_lang"></b>
+          <label class="check"><input type="checkbox" id="useFuzzy"><span data-i18n="use_fuzzy">Accept small changes in word endings (book = books)</span></label>
+          <label class="field"><b data-i18n="bot_lang">Bot’s language (for voice and common words)</b>
             <select id="botLang" class="no-i18n"></select>
           </label>
         </section>
 
         <section class="card" id="healthCard" aria-live="polite">
           <div class="row spread">
-            <h2 class="mb0" data-i18n="health_title"></h2>
+            <h2 class="mb0" data-i18n="health_title">Bot check-up</h2>
             <span class="health-big" id="healthScore"></span>
           </div>
           <p class="muted small mb0" id="healthCounts"></p>
@@ -277,27 +278,27 @@
             <span class="chat-av" id="chatAvatar" aria-hidden="true"></span>
             <div class="grow">
               <div class="chat-name no-i18n" id="chatName"></div>
-              <div class="chat-status"><span class="dot-on" aria-hidden="true"></span><span data-i18n="online"></span></div>
+              <div class="chat-status"><span class="dot-on" aria-hidden="true"></span><span data-i18n="online">online</span></div>
             </div>
             <button class="edu-iconbtn" id="restartBtn" type="button" data-i18n-title="restart_chat" data-i18n-aria-label="restart_chat">↺</button>
             <button class="edu-iconbtn" id="fsBtn" type="button" data-i18n-title="fullscreen" data-i18n-aria-label="fullscreen">⛶</button>
           </div>
           <div class="chat-opts row">
-            <label class="check"><input type="checkbox" id="thinkToggle"><span data-i18n="show_thinking"></span></label>
-            <label class="check"><input type="checkbox" id="voiceToggle"><span data-i18n="voice_reply"></span></label>
+            <label class="check"><input type="checkbox" id="thinkToggle"><span data-i18n="show_thinking">Show the bot’s thinking</span></label>
+            <label class="check"><input type="checkbox" id="voiceToggle"><span data-i18n="voice_reply">Read replies aloud</span></label>
           </div>
           <div class="chat-log no-i18n" id="chatLog" role="log" aria-live="polite"></div>
           <div class="typing-row" id="typingRow" hidden style="padding:0 12px 6px;background:var(--surface-2)">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="typingTxt"></span>
           </div>
           <div class="suggest row" id="suggest">
-            <span class="tiny muted suggest-lbl" data-i18n="try_asking"></span>
+            <span class="tiny muted suggest-lbl" data-i18n="try_asking">Try asking:</span>
             <span class="row no-i18n" id="suggestChips" style="flex-wrap:nowrap;gap:6px"></span>
           </div>
           <form class="chat-form row nowrap" id="chatForm" autocomplete="off">
-            <label class="sr-only" for="chatInput" data-i18n="type_msg"></label>
+            <label class="sr-only" for="chatInput" data-i18n="type_msg">Type a message…</label>
             <input type="text" id="chatInput" maxlength="300" data-i18n-placeholder="type_msg" enterkeyhint="send">
-            <button class="btn btn-primary" id="sendBtn" type="submit" data-i18n="send"></button>
+            <button class="btn btn-primary" id="sendBtn" type="submit" data-i18n="send">Send</button>
           </form>
           <details class="missed" id="missedBox">
             <summary id="missedTitle"></summary>
@@ -309,8 +310,8 @@
     </div>
 
     <section class="card stack" id="inside" style="margin-top:16px">
-      <h2 class="mb0" data-i18n="inside_title"></h2>
-      <p class="mb0" data-i18n="inside_intro"></p>
+      <h2 class="mb0" data-i18n="inside_title">What’s happening inside?</h2>
+      <p class="mb0" data-i18n="inside_intro">This bot does not think like a person. It follows five simple steps for every message:</p>
       <ol class="steps">
         <li data-i18n-html="step_1"></li>
         <li data-i18n-html="step_2"></li>
@@ -318,33 +319,33 @@
         <li data-i18n-html="step_4"></li>
         <li data-i18n-html="step_5"></li>
       </ol>
-      <h3 data-i18n="trick_title" style="margin-top:8px"></h3>
-      <p class="muted small mt0" data-i18n="trick_hint"></p>
+      <h3 data-i18n="trick_title" style="margin-top:8px">Try to trick the bot</h3>
+      <p class="muted small mt0" data-i18n="trick_hint">Tap a question to send it to the chat, then look at the bot’s thinking.</p>
       <div class="tricks" id="tricks"></div>
-      <h3 data-i18n="vs_title" style="margin-top:8px"></h3>
+      <h3 data-i18n="vs_title" style="margin-top:8px">Rule-based bot vs AI chatbot</h3>
       <div class="scroll-x">
         <table class="table vs">
-          <thead><tr><th></th><th data-i18n="vs_col_rule"></th><th data-i18n="vs_col_ai"></th></tr></thead>
+          <thead><tr><th></th><th data-i18n="vs_col_rule">Rule-based bot (this app)</th><th data-i18n="vs_col_ai">AI chatbot (LLM), like ChatGPT or Gemini</th></tr></thead>
           <tbody>
-            <tr><th data-i18n="vs_how"></th><td data-i18n="vs_how_rule"></td><td data-i18n="vs_how_ai"></td></tr>
-            <tr><th data-i18n="vs_new"></th><td data-i18n="vs_new_rule"></td><td data-i18n="vs_new_ai"></td></tr>
-            <tr><th data-i18n="vs_wrong"></th><td data-i18n="vs_wrong_rule"></td><td data-i18n="vs_wrong_ai"></td></tr>
-            <tr><th data-i18n="vs_why"></th><td data-i18n="vs_why_rule"></td><td data-i18n="vs_why_ai"></td></tr>
-            <tr><th data-i18n="vs_needs"></th><td data-i18n="vs_needs_rule"></td><td data-i18n="vs_needs_ai"></td></tr>
+            <tr><th data-i18n="vs_how">How it decides</th><td data-i18n="vs_how_rule">Follows your rules: matching words → a reply you wrote.</td><td data-i18n="vs_how_ai">A large language model writes new sentences, word by word, after learning from huge amounts of text.</td></tr>
+            <tr><th data-i18n="vs_new">New questions</th><td data-i18n="vs_new_rule">Understands only the words you gave it.</td><td data-i18n="vs_new_ai">Can handle questions it never saw, asked in many different ways.</td></tr>
+            <tr><th data-i18n="vs_wrong">Mistakes</th><td data-i18n="vs_wrong_rule">Picks the wrong intent or says “I don’t understand”, but never makes up facts.</td><td data-i18n="vs_wrong_ai">Can sound sure and still be wrong (this is called “hallucination”). Always check facts.</td></tr>
+            <tr><th data-i18n="vs_why">Can you see why?</th><td data-i18n="vs_why_rule">Yes, every step is visible.</td><td data-i18n="vs_why_ai">Mostly no. It is very hard to explain.</td></tr>
+            <tr><th data-i18n="vs_needs">What it needs</th><td data-i18n="vs_needs_rule">A few examples and replies. Works on any phone, even offline.</td><td data-i18n="vs_needs_ai">Huge data, powerful computers and usually the internet.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="grid-2">
         <div class="callout warning">
-          <h3 data-i18n="limits_title"></h3>
+          <h3 data-i18n="limits_title">Limitations</h3>
           <ul class="mb0" style="padding-inline-start:1.2em;margin-top:0">
-            <li data-i18n="limit_1"></li><li data-i18n="limit_2"></li><li data-i18n="limit_3"></li><li data-i18n="limit_4"></li>
+            <li data-i18n="limit_1">Spelling mistakes and new words confuse it.</li><li data-i18n="limit_2">It does not understand meaning: “I don’t want to know about fees” still matches “fees”.</li><li data-i18n="limit_3">It has no memory: every message is checked on its own.</li><li data-i18n="limit_4">If two intents share words, it can pick the wrong one.</li>
           </ul>
         </div>
         <div class="callout success">
-          <h3 data-i18n="improve_title"></h3>
+          <h3 data-i18n="improve_title">Ideas to make it smarter</h3>
           <ul class="mb0" style="padding-inline-start:1.2em;margin-top:0">
-            <li data-i18n="improve_1"></li><li data-i18n="improve_2"></li><li data-i18n="improve_3"></li><li data-i18n="improve_4"></li><li data-i18n="improve_5"></li>
+            <li data-i18n="improve_1">Add more examples, using the words your friends really type.</li><li data-i18n="improve_2">Add other spellings and words with the same meaning (fees, fee, charges).</li><li data-i18n="improve_3">Add intents for “hello”, “thank you” and “bye”.</li><li data-i18n="improve_4">Read the unanswered questions and teach the bot.</li><li data-i18n="improve_5">Real assistants use machine learning to learn patterns from thousands of examples, or an LLM to write replies.</li>
           </ul>
         </div>
       </div>
@@ -353,6 +354,15 @@
     <section id="printSheet" class="print-only"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Build a Chatbot</h2>
+    <p>Build a rule-based chatbot with intents and example phrases, chat with it, and see how it matches words to pick a reply.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Build a Chatbot free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

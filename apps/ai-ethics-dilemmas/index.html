@@ -218,22 +218,23 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">AI Ethics Discussion Cards</h1>
+    <p class="edu-intro" data-i18n="intro">Discuss 12 real-life AI dilemmas as a class: read a story, vote, talk in groups and learn the 6 principles of responsible AI.</p>
 
     <section class="card toolbar" id="toolbar">
       <div class="row nav-row">
         <div class="nav-group">
           <button class="btn" id="prevBtn" type="button" data-i18n-aria-label="previous"><span class="flip" aria-hidden="true">◀</span><span class="nav-lbl" data-i18n="previous" aria-hidden="true"></span></button>
-          <label class="sr-only" for="jump" data-i18n="choose_card"></label>
+          <label class="sr-only" for="jump" data-i18n="choose_card">Choose a card</label>
           <select id="jump"></select>
           <button class="btn" id="nextBtn" type="button" data-i18n-aria-label="next"><span class="nav-lbl" data-i18n="next" aria-hidden="true"></span><span class="flip" aria-hidden="true">▶</span></button>
         </div>
         <div class="tool-group">
-          <button class="btn btn-accent" id="randomBtn" type="button" data-i18n-title="random_hint"><span aria-hidden="true">🎲</span> <span data-i18n="random_card"></span></button>
+          <button class="btn btn-accent" id="randomBtn" type="button" data-i18n-title="random_hint"><span aria-hidden="true">🎲</span> <span data-i18n="random_card">Random card</span></button>
           <button class="btn tool-extra" id="presentBtn" type="button"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           <button class="btn tool-extra" id="printBtn" type="button"><span aria-hidden="true">🖨️</span> <span data-i18n="print"></span></button>
           <button class="btn btn-danger tool-extra" id="resetBtn" type="button" data-i18n="reset"></button>
-          <button class="btn btn-primary present-exit" id="exitPresentBtn" type="button" hidden><span aria-hidden="true">✕</span> <span data-i18n="exit_present"></span></button>
+          <button class="btn btn-primary present-exit" id="exitPresentBtn" type="button" hidden><span aria-hidden="true">✕</span> <span data-i18n="exit_present">Exit full screen</span></button>
         </div>
       </div>
       <div class="row prog-row">
@@ -257,22 +258,22 @@
         <div class="pchips" id="sceneChips"></div>
         <p class="story" id="story"></p>
 
-        <h3 class="step" data-step="1" data-i18n="vote_title"></h3>
-        <p class="muted small step-hint" data-i18n="vote_hint"></p>
+        <h3 class="step" data-step="1" data-i18n="vote_title">Class vote: what should be done?</h3>
+        <p class="muted small step-hint" data-i18n="vote_hint">Count the raised hands for each option and tap +.</p>
         <ol class="opts" id="opts"></ol>
         <div class="row spread vote-foot">
           <p class="vote-sum" id="voteSum" aria-live="polite"></p>
-          <button class="btn btn-sm btn-danger" id="clearVotesBtn" type="button" data-i18n="clear_votes"></button>
+          <button class="btn btn-sm btn-danger" id="clearVotesBtn" type="button" data-i18n="clear_votes">Clear votes</button>
         </div>
       </article>
 
       <div class="side">
         <section class="card" id="discussCard">
-          <h3 class="step" data-step="2" data-i18n="discuss_title"></h3>
+          <h3 class="step" data-step="2" data-i18n="discuss_title">Discuss in small groups</h3>
           <ol class="qlist" id="questions"></ol>
           <div class="timer" id="timer">
             <div class="row spread timer-head">
-              <h4 data-i18n="timer_title"></h4>
+              <h4 data-i18n="timer_title">Group timer</h4>
               <div class="seg" id="timerSeg" role="group"></div>
             </div>
             <div class="timer-big" id="timerDisplay" role="timer" data-i18n-aria-label="time_left">03:00</div>
@@ -286,8 +287,8 @@
         </section>
 
         <section class="card" id="considerCard">
-          <h3 class="step" data-step="3" data-i18n="consider_title"></h3>
-          <p class="muted small step-hint" data-i18n="consider_hint"></p>
+          <h3 class="step" data-step="3" data-i18n="consider_title">Things to consider</h3>
+          <p class="muted small step-hint" data-i18n="consider_hint">Show these after the vote and the group talk. Then ask: did anyone change their mind?</p>
           <div class="row consider-btns">
             <button class="btn btn-primary" id="revealBtn" type="button" aria-expanded="false" aria-controls="considerList"><span aria-hidden="true">💡</span> <span id="revealLabel"></span></button>
             <button class="btn" id="discussedBtn" type="button" aria-pressed="false"><span aria-hidden="true">✓</span> <span id="discussedLabel"></span></button>
@@ -299,44 +300,53 @@
 
     <div class="below">
       <section class="card" id="principlesCard">
-        <h2 data-i18n="principles_title"></h2>
+        <h2 data-i18n="principles_title">The 6 principles of responsible AI</h2>
         <div class="callout">
-          <strong data-i18n="inside_title"></strong>
-          <span data-i18n="inside_text"></span>
+          <strong data-i18n="inside_title">Why does AI raise these questions?</strong>
+          <span data-i18n="inside_text">AI learns patterns from huge amounts of data made by people. So it can copy people's unfair habits (bias), copy faces and voices, and make decisions very fast for millions of people. That is why we need clear rules, and a human who stays responsible.</span>
         </div>
         <div class="ptiles" id="ptiles"></div>
       </section>
 
       <section class="card" id="cardsCard">
-        <h2 data-i18n="all_cards"></h2>
+        <h2 data-i18n="all_cards">All cards</h2>
         <div class="row filters" id="filters" role="group" data-i18n-aria-label="show_about"></div>
         <div class="tiles" id="tiles"></div>
       </section>
 
       <details class="card" id="howto">
-        <summary><strong data-i18n="help_title"></strong></summary>
+        <summary><strong data-i18n="help_title">How to use / Ideas for the classroom</strong></summary>
         <ol class="help-list">
-          <li data-i18n="help_1"></li>
-          <li data-i18n="help_2"></li>
-          <li data-i18n="help_3"></li>
-          <li data-i18n="help_4"></li>
-          <li data-i18n="help_5"></li>
-          <li data-i18n="help_6"></li>
+          <li data-i18n="help_1">Pick a card, or press Random card. Read the story aloud, or show it on the smartboard in Full screen.</li>
+          <li data-i18n="help_2">Ask students to raise hands for each option, and tap + to count. The bars update live for everyone to see.</li>
+          <li data-i18n="help_3">Start the 2, 3 or 5 minute timer and let small groups talk about the questions.</li>
+          <li data-i18n="help_4">Then show "Things to consider" and ask if anyone has changed their mind. Vote again if you like.</li>
+          <li data-i18n="help_5">Group activity: print all 12 cards and give one to each group. Each group presents its card, its choice and its reasons to the class.</li>
+          <li data-i18n="help_6">Votes and progress are saved only on this device. Reset clears everything.</li>
         </ol>
-        <h3 data-i18n="rules_title"></h3>
+        <h3 data-i18n="rules_title">Ground rules for a good discussion</h3>
         <ul class="help-list">
-          <li data-i18n="rule_1"></li>
-          <li data-i18n="rule_2"></li>
-          <li data-i18n="rule_3"></li>
-          <li data-i18n="rule_4"></li>
+          <li data-i18n="rule_1">There is no single right answer.</li>
+          <li data-i18n="rule_2">Listen fully before you reply.</li>
+          <li data-i18n="rule_3">Disagree with ideas, not with people.</li>
+          <li data-i18n="rule_4">Always give a reason for your view.</li>
         </ul>
-        <p class="small muted mb0" data-i18n="keys_hint"></p>
+        <p class="small muted mb0" data-i18n="keys_hint">Keyboard: keys 1 to 5 add a vote (with Shift they remove one), arrow keys change the card, R picks a random card.</p>
       </details>
     </div>
 
     <div id="printArea" class="print-only"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About AI Ethics Discussion Cards</h2>
+    <p>12 real-life AI dilemmas for class talk: read the story, vote with live bars, discuss in timed groups, print cards.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is AI Ethics Discussion Cards free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

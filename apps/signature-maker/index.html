@@ -89,114 +89,115 @@
 </head>
 <body>
   <main id="app" data-busy="0" data-has="0">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Signature Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a clean signature image for forms and documents: draw it, take it from a photo of paper, or type your name.</p>
     <div class="callout success sm-priv">
-      <strong data-i18n="priv_title"></strong>
-      <p data-i18n="priv_text"></p>
+      <strong data-i18n="priv_title">Your signature stays on this device</strong>
+      <p data-i18n="priv_text">Nothing is uploaded. This page does not save your signature either: it is gone when you close the page.</p>
     </div>
 
     <div class="sm-layout">
       <section class="card stack" id="makeCard" aria-labelledby="hMake">
-        <h2 class="sm-h"><span class="num" aria-hidden="true">1</span> <span id="hMake" data-i18n="h_make"></span></h2>
+        <h2 class="sm-h"><span class="num" aria-hidden="true">1</span> <span id="hMake" data-i18n="h_make">Make your signature</span></h2>
         <div class="seg sm-seg" id="modeSeg" role="group" aria-labelledby="hMake">
-          <button type="button" id="mode-draw" data-mode="draw" data-i18n="mode_draw"></button>
-          <button type="button" id="mode-photo" data-mode="photo" data-i18n="mode_photo"></button>
-          <button type="button" id="mode-type" data-mode="type" data-i18n="mode_type"></button>
+          <button type="button" id="mode-draw" data-mode="draw" data-i18n="mode_draw">Draw</button>
+          <button type="button" id="mode-photo" data-mode="photo" data-i18n="mode_photo">From photo</button>
+          <button type="button" id="mode-type" data-mode="type" data-i18n="mode_type">Type</button>
         </div>
 
         <div id="panel-draw" class="stack">
-          <p class="small muted mb0" data-i18n="draw_hint"></p>
+          <p class="small muted mb0" data-i18n="draw_hint">Sign in the white box with your finger, mouse or stylus pen.</p>
           <div class="sm-padwrap"><canvas id="pad" tabindex="0" role="img" data-i18n-aria-label="pad_label" aria-label="Signature pad"></canvas></div>
           <div class="sm-tools">
-            <label class="field" for="pen"><span data-i18n="pen_size"></span>
+            <label class="field" for="pen"><span data-i18n="pen_size">Pen thickness</span>
               <span class="sm-rangerow"><input type="range" id="pen" min="3" max="26" step="1" value="9"></span>
             </label>
-            <button type="button" class="btn" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo"></span></button>
+            <button type="button" class="btn" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo">Undo</span></button>
             <button type="button" class="btn" id="clearPad" data-i18n="clear"></button>
           </div>
         </div>
 
         <div id="panel-photo" class="stack" hidden>
-          <p class="small muted mb0" data-i18n="photo_hint"></p>
+          <p class="small muted mb0" data-i18n="photo_hint">Sign on plain white paper with a dark pen. Take a clear photo in good light and choose it here. The app removes the paper and keeps only the ink.</p>
           <div class="row">
-            <button type="button" class="btn btn-primary" id="pickPhoto"><span aria-hidden="true">📷</span> <span data-i18n="pick_photo"></span></button>
-            <button type="button" class="btn" id="samplePhoto" data-i18n="try_sample"></button>
+            <button type="button" class="btn btn-primary" id="pickPhoto"><span aria-hidden="true">📷</span> <span data-i18n="pick_photo">Choose photo</span></button>
+            <button type="button" class="btn" id="samplePhoto" data-i18n="try_sample">Try a sample</button>
             <input type="file" id="photoIn" class="sm-file" accept="image/*" tabindex="-1" aria-hidden="true">
           </div>
           <p class="small mb0" id="photoMsg" aria-live="polite"></p>
           <div id="photoCtl" class="stack" hidden>
             <canvas id="photoThumb" width="10" height="10" aria-hidden="true"></canvas>
             <div class="sm-tools">
-              <label class="field" for="thr"><span data-i18n="thr_label"></span>
+              <label class="field" for="thr"><span data-i18n="thr_label">Ink level</span>
                 <span class="sm-rangerow"><input type="range" id="thr" min="20" max="245" step="1" value="150"></span>
               </label>
-              <button type="button" class="btn" id="thrAuto" data-i18n="auto"></button>
-              <button type="button" class="btn" id="rotate"><span aria-hidden="true">⟳</span> <span data-i18n="rotate"></span></button>
+              <button type="button" class="btn" id="thrAuto" data-i18n="auto">Auto</button>
+              <button type="button" class="btn" id="rotate"><span aria-hidden="true">⟳</span> <span data-i18n="rotate">Rotate</span></button>
             </div>
-            <p class="tiny muted mb0" data-i18n="thr_hint"></p>
+            <p class="tiny muted mb0" data-i18n="thr_hint">Slide right to keep light strokes. Slide left if paper marks or shadows show. Auto picks a level for you.</p>
           </div>
         </div>
 
         <div id="panel-type" class="stack" hidden>
-          <label class="field" for="nameIn"><span data-i18n="type_label"></span>
+          <label class="field" for="nameIn"><span data-i18n="type_label">Your name</span>
             <input type="text" id="nameIn" class="no-i18n" maxlength="40" autocomplete="off" data-i18n-placeholder="type_ph" placeholder="">
           </label>
           <div class="field">
-            <span data-i18n="style_label"></span>
+            <span data-i18n="style_label">Writing style</span>
             <div class="sm-styles no-i18n" id="styleGrid" role="group" data-i18n-aria-label="style_label" aria-label="Style"></div>
           </div>
-          <p class="tiny muted mb0" data-i18n="type_note"></p>
+          <p class="tiny muted mb0" data-i18n="type_note">These styles use fonts already on your device, so they look different on each phone or computer. Names in Indian scripts may appear in a simple slanted style.</p>
         </div>
       </section>
 
       <div class="sm-side">
         <section class="card stack" id="lookCard" aria-labelledby="hLook">
-          <h2 class="sm-h"><span class="num" aria-hidden="true">2</span> <span id="hLook" data-i18n="h_look"></span></h2>
+          <h2 class="sm-h"><span class="num" aria-hidden="true">2</span> <span id="hLook" data-i18n="h_look">Colour and size</span></h2>
           <div class="field">
-            <span data-i18n="ink_label"></span>
+            <span data-i18n="ink_label">Ink colour</span>
             <div class="sm-chips" id="inkChips" role="group" data-i18n-aria-label="ink_label" aria-label="Ink colour">
-              <button type="button" class="chip" data-ink="black"><i style="background:#111111"></i><span data-i18n="ink_black"></span></button>
-              <button type="button" class="chip" data-ink="blue"><i style="background:#1d4ed8"></i><span data-i18n="ink_blue"></span></button>
-              <button type="button" class="chip" data-ink="dark"><i style="background:#0b2a6b"></i><span data-i18n="ink_dark"></span></button>
+              <button type="button" class="chip" data-ink="black"><i style="background:#111111"></i><span data-i18n="ink_black">Black</span></button>
+              <button type="button" class="chip" data-ink="blue"><i style="background:#1d4ed8"></i><span data-i18n="ink_blue">Blue</span></button>
+              <button type="button" class="chip" data-ink="dark"><i style="background:#0b2a6b"></i><span data-i18n="ink_dark">Dark blue</span></button>
             </div>
           </div>
           <div class="field">
-            <span data-i18n="bg_label"></span>
+            <span data-i18n="bg_label">Background</span>
             <div class="seg sm-seg" id="bgSeg" role="group" data-i18n-aria-label="bg_label" aria-label="Background">
-              <button type="button" id="bg-clear" data-bg="clear" data-i18n="bg_clear"></button>
-              <button type="button" id="bg-white" data-bg="white" data-i18n="bg_white"></button>
+              <button type="button" id="bg-clear" data-bg="clear" data-i18n="bg_clear">Transparent</button>
+              <button type="button" id="bg-white" data-bg="white" data-i18n="bg_white">White</button>
             </div>
           </div>
           <details class="sm-size" id="sizeBox">
-            <summary data-i18n="size_title"></summary>
+            <summary data-i18n="size_title">Exact size for forms (optional)</summary>
             <div class="sm-sizegrid">
-              <label class="field" for="tw"><span data-i18n="size_w"></span><input type="number" id="tw" min="20" max="4000" step="1" inputmode="numeric"></label>
-              <label class="field" for="th"><span data-i18n="size_h"></span><input type="number" id="th" min="20" max="4000" step="1" inputmode="numeric"></label>
-              <label class="field" for="kb"><span data-i18n="size_kb"></span><input type="number" id="kb" min="1" max="5000" step="1" inputmode="numeric"></label>
+              <label class="field" for="tw"><span data-i18n="size_w">Width (pixels)</span><input type="number" id="tw" min="20" max="4000" step="1" inputmode="numeric"></label>
+              <label class="field" for="th"><span data-i18n="size_h">Height (pixels)</span><input type="number" id="th" min="20" max="4000" step="1" inputmode="numeric"></label>
+              <label class="field" for="kb"><span data-i18n="size_kb">Keep under (KB)</span><input type="number" id="kb" min="1" max="5000" step="1" inputmode="numeric"></label>
             </div>
-            <p class="tiny muted" style="margin:8px 0 0" data-i18n="size_hint"></p>
+            <p class="tiny muted" style="margin:8px 0 0" data-i18n="size_hint">Leave these empty to keep the natural size. Exam and job forms often ask for a fixed size, for example 140 × 60 pixels under 20 KB. Check the rules of your form.</p>
           </details>
         </section>
 
         <section class="card stack" id="saveCard" aria-labelledby="hSave">
-          <h2 class="sm-h"><span class="num" aria-hidden="true">3</span> <span id="hSave" data-i18n="h_save"></span></h2>
+          <h2 class="sm-h"><span class="num" aria-hidden="true">3</span> <span id="hSave" data-i18n="h_save">Check and download</span></h2>
           <div class="sm-stage" id="stage">
             <canvas id="out" width="10" height="10" hidden></canvas>
             <p id="emptyMsg"></p>
           </div>
           <ul class="sm-lines" id="lines" aria-live="polite"></ul>
           <div class="sm-dl">
-            <button type="button" class="btn btn-primary" id="dlPng" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_png"></span></button>
-            <button type="button" class="btn" id="dlJpg" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_jpg"></span></button>
+            <button type="button" class="btn btn-primary" id="dlPng" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">Download PNG</span></button>
+            <button type="button" class="btn" id="dlJpg" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_jpg">Download JPG</span></button>
           </div>
-          <p class="tiny muted mb0" data-i18n="jpg_note"></p>
+          <p class="tiny muted mb0" data-i18n="jpg_note">PNG keeps the transparent background. JPG always has a white background.</p>
           <p class="small mb0" id="status" aria-live="polite"></p>
           <div class="callout warning">
-            <strong data-i18n="private_title"></strong>
-            <p class="small" style="margin:2px 0 0" data-i18n="private_text"></p>
+            <strong data-i18n="private_title">Keep your signature private</strong>
+            <p class="small" style="margin:2px 0 0" data-i18n="private_text">A signature image can be misused. Share it only where it is really needed, and delete copies you no longer need.</p>
           </div>
           <div class="row spread">
-            <span class="tiny muted" data-i18n="settings_saved"></span>
+            <span class="tiny muted" data-i18n="settings_saved">Only your settings are saved, never the signature.</span>
             <button type="button" class="btn btn-sm btn-danger" id="resetAll" data-i18n="reset"></button>
           </div>
         </section>
@@ -206,15 +207,24 @@
     <details class="card sm-help" style="margin-top:16px">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Draw: sign slowly in the white box. Use Undo to remove the last stroke. Turning the phone sideways gives more room.</li>
+        <li data-i18n="tip2">From photo: keep only the paper in the photo, with no shadow of your hand. If the result looks broken, move the ink level slider.</li>
+        <li data-i18n="tip3">A transparent PNG is best for placing on letters, PDFs and certificates. Forms that ask for JPG need the white background.</li>
+        <li data-i18n="tip4">For an online form, open "Exact size for forms", type the width, height and KB limit the form asks for, then download.</li>
+        <li data-i18n="tip5">At work: make one clean signature and keep it in a safe folder for invoices, letters and approvals. Never send it to unknown people.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Signature Maker</h2>
+    <p>Make a clean signature image: draw it, take it from a photo of paper, or type your name. Transparent PNG or JPG, exact size and KB limit.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Signature Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

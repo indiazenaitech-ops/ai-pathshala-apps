@@ -306,22 +306,23 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Fake News Detective</h1>
+    <p class="edu-intro" data-i18n="intro">Read forwards, posts, headlines and videos, decide what is reliable, fake or needs checking, and learn the red flags and the one check that settles each case.</p>
 
     <div class="tabs" role="tablist" id="tabs">
-      <button type="button" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">🎮 <span data-i18n="tab_game"></span></button>
-      <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false">🔎 <span data-i18n="tab_check"></span></button>
-      <button type="button" role="tab" id="tab-kit" aria-controls="panel-kit" aria-selected="false">🧰 <span data-i18n="tab_kit"></span></button>
-      <button type="button" role="tab" id="tab-class" aria-controls="panel-class" aria-selected="false">🏫 <span data-i18n="tab_class"></span></button>
+      <button type="button" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">🎮 <span data-i18n="tab_game">Game</span></button>
+      <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false">🔎 <span data-i18n="tab_check">Message checker</span></button>
+      <button type="button" role="tab" id="tab-kit" aria-controls="panel-kit" aria-selected="false">🧰 <span data-i18n="tab_kit">Verify toolkit</span></button>
+      <button type="button" role="tab" id="tab-class" aria-controls="panel-class" aria-selected="false">🏫 <span data-i18n="tab_class">Class mode</span></button>
     </div>
 
     <!-- ===================== GAME ===================== -->
     <section id="panel-game" role="tabpanel" aria-labelledby="tab-game">
       <div class="lvl-row no-print">
-        <span class="lbl" id="lbl-level" data-i18n="level_label"></span>
+        <span class="lbl" id="lbl-level" data-i18n="level_label">Level</span>
         <div class="seg" role="group" aria-labelledby="lbl-level" id="seg-level">
-          <button type="button" id="lvl-jr" data-v="jr" aria-pressed="true" data-i18n="level_jr"></button>
-          <button type="button" id="lvl-sr" data-v="sr" aria-pressed="false" data-i18n="level_sr"></button>
+          <button type="button" id="lvl-jr" data-v="jr" aria-pressed="true" data-i18n="level_jr">Classes 6–8</button>
+          <button type="button" id="lvl-sr" data-v="sr" aria-pressed="false" data-i18n="level_sr">Classes 9–12</button>
         </div>
       </div>
       <div id="game-start"></div>
@@ -333,81 +334,81 @@
     <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
       <div class="chk-grid">
         <div class="card stack">
-          <h2 data-i18n="chk_title"></h2>
-          <p class="muted small mb0" data-i18n="chk_desc"></p>
-          <label for="chk-in" data-i18n="chk_label"></label>
+          <h2 data-i18n="chk_title">Paste a message and check it</h2>
+          <p class="muted small mb0" data-i18n="chk_desc">The checker looks for the patterns that misleading forwards share. It cannot read minds: a message with no red flags can still be false, and a true message can be badly written.</p>
+          <label for="chk-in" data-i18n="chk_label">Message text</label>
           <textarea id="chk-in" class="no-i18n" rows="7" maxlength="5000" dir="auto" spellcheck="false" data-i18n-placeholder="chk_ph"></textarea>
-          <p class="muted small mb0" data-i18n="chk_examples"></p>
+          <p class="muted small mb0" data-i18n="chk_examples">Or try an example:</p>
           <div class="chips">
-            <button type="button" class="chip" id="ex-scam">🚩 <span data-i18n="ex_scam_btn"></span></button>
-            <button type="button" class="chip" id="ex-calm">🙂 <span data-i18n="ex_calm_btn"></span></button>
-            <button type="button" class="chip" id="ex-bank">🏦 <span data-i18n="ex_bank_btn"></span></button>
+            <button type="button" class="chip" id="ex-scam">🚩 <span data-i18n="ex_scam_btn">Suspicious forward</span></button>
+            <button type="button" class="chip" id="ex-calm">🙂 <span data-i18n="ex_calm_btn">Calm message</span></button>
+            <button type="button" class="chip" id="ex-bank">🏦 <span data-i18n="ex_bank_btn">Bank-style SMS</span></button>
           </div>
           <div class="row">
             <button type="button" class="btn" id="chk-clear">✕ <span data-i18n="clear"></span></button>
-            <button type="button" class="btn" id="chk-copy">📋 <span data-i18n="chk_copy"></span></button>
+            <button type="button" class="btn" id="chk-copy">📋 <span data-i18n="chk_copy">Copy report</span></button>
           </div>
         </div>
         <div class="card stack" id="chk-out" aria-live="polite"></div>
       </div>
-      <p class="callout warning small" style="margin-top:14px" data-i18n="chk_disclaimer"></p>
+      <p class="callout warning small" style="margin-top:14px" data-i18n="chk_disclaimer">This is only a pattern check. Only verification (the 5 questions, the official source, a fact-check site) decides whether a message is true.</p>
     </section>
 
     <!-- ===================== TOOLKIT ===================== -->
     <section id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" hidden>
       <div class="kit">
         <div class="card">
-          <h2 data-i18n="q_title"></h2>
-          <p class="muted" data-i18n="q_sub"></p>
+          <h2 data-i18n="q_title">5 questions before you forward</h2>
+          <p class="muted" data-i18n="q_sub">If you cannot answer two of them, do not forward.</p>
           <ul class="qs" id="five-q">
-            <li><input type="checkbox" id="q-who"><label for="q-who"><b data-i18n="q_who"></b><span data-i18n="q_who_d"></span></label></li>
-            <li><input type="checkbox" id="q-when"><label for="q-when"><b data-i18n="q_when"></b><span data-i18n="q_when_d"></span></label></li>
-            <li><input type="checkbox" id="q-where"><label for="q-where"><b data-i18n="q_where"></b><span data-i18n="q_where_d"></span></label></li>
-            <li><input type="checkbox" id="q-why"><label for="q-why"><b data-i18n="q_why"></b><span data-i18n="q_why_d"></span></label></li>
-            <li><input type="checkbox" id="q-proof"><label for="q-proof"><b data-i18n="q_proof"></b><span data-i18n="q_proof_d"></span></label></li>
+            <li><input type="checkbox" id="q-who"><label for="q-who"><b data-i18n="q_who">Who?</b><span data-i18n="q_who_d">Who wrote this, and can I find them? A name, an office, a newspaper. "Forwarded as received" is nobody.</span></label></li>
+            <li><input type="checkbox" id="q-when"><label for="q-when"><b data-i18n="q_when">When?</b><span data-i18n="q_when_d">Is there a date? Old news and old photos come back every year as "breaking".</span></label></li>
+            <li><input type="checkbox" id="q-where"><label for="q-where"><b data-i18n="q_where">Where?</b><span data-i18n="q_where_d">Where did it happen, and where was it first published? A screenshot has no address.</span></label></li>
+            <li><input type="checkbox" id="q-why"><label for="q-why"><b data-i18n="q_why">Why?</b><span data-i18n="q_why_d">Why was this sent to me? To inform me, or to make me angry, afraid, greedy or proud, and to forward?</span></label></li>
+            <li><input type="checkbox" id="q-proof"><label for="q-proof"><b data-i18n="q_proof">What proof?</b><span data-i18n="q_proof_d">Is there a link, a document, a photo with a date? Can I find the same news on an official site or a known newspaper?</span></label></li>
           </ul>
         </div>
         <div class="card">
-          <h2 data-i18n="ris_title"></h2>
-          <p class="muted" data-i18n="ris_intro"></p>
+          <h2 data-i18n="ris_title">How to do a reverse image search</h2>
+          <p class="muted" data-i18n="ris_intro">A reverse image search finds other places where the same picture appeared, usually with its real date and place.</p>
           <div class="ris">
-            <div class="panel"><h3>📱 <span data-i18n="ris_phone"></span></h3>
-              <ol><li data-i18n="ris_p1"></li><li data-i18n="ris_p2"></li><li data-i18n="ris_p3"></li><li data-i18n="ris_p4"></li></ol></div>
-            <div class="panel"><h3>💻 <span data-i18n="ris_pc"></span></h3>
-              <ol><li data-i18n="ris_c1"></li><li data-i18n="ris_c2"></li><li data-i18n="ris_c3"></li><li data-i18n="ris_c4"></li></ol></div>
+            <div class="panel"><h3>📱 <span data-i18n="ris_phone">On a phone</span></h3>
+              <ol><li data-i18n="ris_p1">Save the picture (long-press → Download) or take a screenshot. For a video, pause it and take a screenshot of a clear frame.</li><li data-i18n="ris_p2">Open the Google app or Chrome and tap the camera icon (Lens) in the search bar. Bing has a similar camera icon.</li><li data-i18n="ris_p3">Choose the saved picture from your gallery.</li><li data-i18n="ris_p4">Scroll past the shopping results to the pages that show the same picture. Look for the oldest date and a trusted site: that tells you where the photo really comes from.</li></ol></div>
+            <div class="panel"><h3>💻 <span data-i18n="ris_pc">On a computer</span></h3>
+              <ol><li data-i18n="ris_c1">Save the picture, or right-click it and copy the image address.</li><li data-i18n="ris_c2">Go to images.google.com (or tineye.com, or bing.com/images) and click the camera icon.</li><li data-i18n="ris_c3">Upload the file or paste the image address.</li><li data-i18n="ris_c4">Compare the dates and places in the results with what the message claims.</li></ol></div>
           </div>
-          <p class="callout accent small" style="margin-top:12px" data-i18n="ris_note"></p>
+          <p class="callout accent small" style="margin-top:12px" data-i18n="ris_note">If a "today" picture appears on pages from years ago, the story is false even if the photo is real.</p>
         </div>
         <div class="card">
-          <h2 data-i18n="fc_title"></h2>
-          <p class="muted" data-i18n="fc_desc"></p>
+          <h2 data-i18n="fc_title">Indian fact-check sources</h2>
+          <p class="muted" data-i18n="fc_desc">Before forwarding a viral claim, search for it here. Type the addresses yourself:</p>
           <div class="scroll-x">
             <table class="table fc-table" id="fc-table">
-              <thead><tr><th data-i18n="fc_name"></th><th data-i18n="fc_site"></th><th data-i18n="fc_what"></th></tr></thead>
+              <thead><tr><th data-i18n="fc_name">Name</th><th data-i18n="fc_site">Website</th><th data-i18n="fc_what">What they do</th></tr></thead>
               <tbody>
-                <tr><td class="no-i18n"><strong>PIB Fact Check</strong></td><td class="no-i18n ltr">pib.gov.in/factcheck.aspx</td><td data-i18n="fc_pib_d"></td></tr>
-                <tr><td class="no-i18n"><strong>Alt News</strong></td><td class="no-i18n ltr">altnews.in</td><td data-i18n="fc_alt_d"></td></tr>
-                <tr><td class="no-i18n"><strong>BOOM</strong></td><td class="no-i18n ltr">boomlive.in</td><td data-i18n="fc_boom_d"></td></tr>
-                <tr><td class="no-i18n"><strong>Factly</strong></td><td class="no-i18n ltr">factly.in</td><td data-i18n="fc_factly_d"></td></tr>
-                <tr><td class="no-i18n"><strong>Vishvas News</strong></td><td class="no-i18n ltr">vishvasnews.com</td><td data-i18n="fc_vishvas_d"></td></tr>
-                <tr><td class="no-i18n"><strong>The Quint WebQoof</strong></td><td class="no-i18n ltr">thequint.com/news/webqoof</td><td data-i18n="fc_quint_d"></td></tr>
+                <tr><td class="no-i18n"><strong>PIB Fact Check</strong></td><td class="no-i18n ltr">pib.gov.in/factcheck.aspx</td><td data-i18n="fc_pib_d">Government of India unit that checks claims about government schemes, orders and announcements.</td></tr>
+                <tr><td class="no-i18n"><strong>Alt News</strong></td><td class="no-i18n ltr">altnews.in</td><td data-i18n="fc_alt_d">Independent fact-checking site, in English and Hindi.</td></tr>
+                <tr><td class="no-i18n"><strong>BOOM</strong></td><td class="no-i18n ltr">boomlive.in</td><td data-i18n="fc_boom_d">Independent fact-checking newsroom, in several languages.</td></tr>
+                <tr><td class="no-i18n"><strong>Factly</strong></td><td class="no-i18n ltr">factly.in</td><td data-i18n="fc_factly_d">Fact checks and public data explained in simple language.</td></tr>
+                <tr><td class="no-i18n"><strong>Vishvas News</strong></td><td class="no-i18n ltr">vishvasnews.com</td><td data-i18n="fc_vishvas_d">Fact-check team of a Hindi newspaper group, in many Indian languages.</td></tr>
+                <tr><td class="no-i18n"><strong>The Quint WebQoof</strong></td><td class="no-i18n ltr">thequint.com/news/webqoof</td><td data-i18n="fc_quint_d">A news site's fact-check desk for viral news and videos.</td></tr>
               </tbody>
             </table>
           </div>
           <div class="helpline" style="margin-top:14px">
             <span class="hl-big">1930</span>
-            <div><h3 data-i18n="help_title"></h3><p data-i18n="help_1930"></p><p class="small muted" style="margin-top:4px" data-i18n="help_note"></p></div>
+            <div><h3 data-i18n="help_title">Cyber crime? Get help</h3><p data-i18n="help_1930">Call 1930 (National Cyber Crime Helpline) or report at cybercrime.gov.in.</p><p class="small muted" style="margin-top:4px" data-i18n="help_note">Lost money to a fake link or an OTP call? Call 1930 at once: reporting in the first hours gives the best chance of stopping the transfer.</p></div>
           </div>
         </div>
         <div class="grid-2">
           <div class="card">
-            <h2 data-i18n="fwd_title"></h2>
-            <p><span class="fwd-demo"><span class="ltr" aria-hidden="true">↪↪</span> <span data-i18n="fwd_many"></span></span></p>
-            <p data-i18n="fwd_d1"></p><p data-i18n="fwd_d2"></p><p class="mb0" data-i18n="fwd_d3"></p>
+            <h2 data-i18n="fwd_title">What "Forwarded many times" means</h2>
+            <p><span class="fwd-demo"><span class="ltr" aria-hidden="true">↪↪</span> <span data-i18n="fwd_many">Forwarded many times</span></span></p>
+            <p data-i18n="fwd_d1">WhatsApp adds "Forwarded" (one arrow) when the sender did not write the message, and "Forwarded many times" (two arrows) when it has passed through a chain of five or more chats.</p><p data-i18n="fwd_d2">Such a message can be forwarded to only one chat at a time: WhatsApp itself is trying to slow it down.</p><p class="mb0" data-i18n="fwd_d3">The label does not say the message is false. It says: nobody in this chain wrote it, and nobody knows who did. Treat it as unverified until you check.</p>
           </div>
           <div class="card">
-            <h2 data-i18n="oops_title"></h2>
-            <p class="mb0" data-i18n="oops_d"></p>
+            <h2 data-i18n="oops_title">Already forwarded something false?</h2>
+            <p class="mb0" data-i18n="oops_d">It happens to everyone. Send a correction in the same group ("Sorry, this turned out to be false, see this fact check"), delete the message for everyone, and tell the person who sent it to you.</p>
           </div>
         </div>
       </div>
@@ -418,76 +419,85 @@
       <div id="class-stage"></div>
       <div class="grid-2" id="class-tools" style="margin-top:16px">
         <div class="card stack">
-          <h2 data-i18n="ws_title"></h2>
-          <p class="muted mb0" data-i18n="ws_desc"></p>
+          <h2 data-i18n="ws_title">Printable worksheet</h2>
+          <p class="muted mb0" data-i18n="ws_desc">8 messages from the chosen level with tick boxes, plus an answer key on a separate page for the teacher.</p>
           <div class="row">
-            <span class="lbl" id="lbl-ws-level" data-i18n="level_label"></span>
+            <span class="lbl" id="lbl-ws-level" data-i18n="level_label">Level</span>
             <div class="seg" role="group" aria-labelledby="lbl-ws-level" id="seg-ws-level">
-              <button type="button" id="ws-jr" data-v="jr" aria-pressed="true" data-i18n="level_jr"></button>
-              <button type="button" id="ws-sr" data-v="sr" aria-pressed="false" data-i18n="level_sr"></button>
+              <button type="button" id="ws-jr" data-v="jr" aria-pressed="true" data-i18n="level_jr">Classes 6–8</button>
+              <button type="button" id="ws-sr" data-v="sr" aria-pressed="false" data-i18n="level_sr">Classes 9–12</button>
             </div>
           </div>
-          <div class="row"><button type="button" class="btn btn-primary" id="ws-print">🖨️ <span data-i18n="ws_print"></span></button></div>
+          <div class="row"><button type="button" class="btn btn-primary" id="ws-print">🖨️ <span data-i18n="ws_print">Print worksheet</span></button></div>
         </div>
         <div class="card stack">
-          <h2 data-i18n="poster_title"></h2>
-          <p class="muted mb0" data-i18n="poster_desc"></p>
-          <div class="row"><button type="button" class="btn btn-primary" id="poster-print">🖨️ <span data-i18n="poster_print"></span></button></div>
+          <h2 data-i18n="poster_title">Think before you forward</h2>
+          <p class="muted mb0" data-i18n="poster_desc">An A4 poster for the class notice board or the computer lab.</p>
+          <div class="row"><button type="button" class="btn btn-primary" id="poster-print">🖨️ <span data-i18n="poster_print">Print poster</span></button></div>
         </div>
       </div>
       <article class="card poster" id="poster" style="margin-top:16px">
         <header class="poster-head">
           <span class="shield" aria-hidden="true">🕵️</span>
-          <h2 data-i18n="poster_title"></h2>
+          <h2 data-i18n="poster_title">Think before you forward</h2>
         </header>
         <div class="poster-q" aria-hidden="true">
-          <span data-i18n="q_who"></span><span data-i18n="q_when"></span><span data-i18n="q_where"></span><span data-i18n="q_why"></span><span data-i18n="q_proof"></span>
+          <span data-i18n="q_who">Who?</span><span data-i18n="q_when">When?</span><span data-i18n="q_where">Where?</span><span data-i18n="q_why">Why?</span><span data-i18n="q_proof">What proof?</span>
         </div>
         <ol class="rules" id="rules">
-          <li class="rule"><span class="ri" aria-hidden="true">⏸️</span><p data-i18n="poster_r1"></p></li>
-          <li class="rule"><span class="ri" aria-hidden="true">❓</span><p data-i18n="poster_r2"></p></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🔗</span><p data-i18n="poster_r3"></p></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🖼️</span><p data-i18n="poster_r4"></p></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🚫</span><p data-i18n="poster_r5"></p></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🔍</span><p data-i18n="poster_r6"></p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">⏸️</span><p data-i18n="poster_r1">Pause. Strong feelings (anger, fear, pride) are a signal to slow down.</p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">❓</span><p data-i18n="poster_r2">Ask the 5 questions: who, when, where, why, what proof.</p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🔗</span><p data-i18n="poster_r3">Read the web address letter by letter. Type official addresses yourself.</p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🖼️</span><p data-i18n="poster_r4">Search the picture. Old photos get new stories every year.</p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🚫</span><p data-i18n="poster_r5">Never pay and never share an OTP for any prize, job or "verification".</p></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🔍</span><p data-i18n="poster_r6">Not sure? Do not forward. One search on a fact-check site takes a minute.</p></li>
         </ol>
         <div class="helpline">
           <span class="hl-big">1930</span>
-          <div><h3 data-i18n="help_title"></h3><p data-i18n="help_1930"></p></div>
+          <div><h3 data-i18n="help_title">Cyber crime? Get help</h3><p data-i18n="help_1930">Call 1930 (National Cyber Crime Helpline) or report at cybercrime.gov.in.</p></div>
         </div>
-        <p class="poster-sites"><span data-i18n="fc_title"></span>: <span class="no-i18n ltr">PIB Fact Check · altnews.in · boomlive.in · factly.in · vishvasnews.com · thequint.com/news/webqoof</span></p>
-        <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title"></span></div>
+        <p class="poster-sites"><span data-i18n="fc_title">Indian fact-check sources</span>: <span class="no-i18n ltr">PIB Fact Check · altnews.in · boomlive.in · factly.in · vishvasnews.com · thequint.com/news/webqoof</span></p>
+        <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title">Fake News Detective</span></div>
       </article>
     </section>
 
     <section id="worksheet" aria-hidden="true"></section>
 
     <details class="card" id="words" style="margin-top:18px">
-      <summary><strong data-i18n="words_title"></strong></summary>
+      <summary><strong data-i18n="words_title">Words to know</strong></summary>
       <dl class="grid" style="margin:12px 0 0">
-        <div><dt><strong data-i18n="w_misinfo"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_misinfo_d"></dd></div>
-        <div><dt><strong data-i18n="w_disinfo"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_disinfo_d"></dd></div>
-        <div><dt><strong data-i18n="w_satire"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_satire_d"></dd></div>
-        <div><dt><strong data-i18n="w_deepfake"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_deepfake_d"></dd></div>
-        <div><dt><strong data-i18n="w_factcheck"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_factcheck_d"></dd></div>
-        <div><dt><strong data-i18n="w_source"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_source_d"></dd></div>
-        <div><dt><strong data-i18n="w_clickbait"></strong></dt><dd class="muted small" style="margin:0" data-i18n="w_clickbait_d"></dd></div>
+        <div><dt><strong data-i18n="w_misinfo">Misinformation</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_misinfo_d">False information shared by someone who believes it is true.</dd></div>
+        <div><dt><strong data-i18n="w_disinfo">Disinformation</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_disinfo_d">False information made and spread on purpose, to mislead or to earn money.</dd></div>
+        <div><dt><strong data-i18n="w_satire">Satire</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_satire_d">Jokes written in the shape of news. Harmless on its own site, misleading when forwarded as fact.</dd></div>
+        <div><dt><strong data-i18n="w_deepfake">Deepfake</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_deepfake_d">A video, photo or voice made or changed by AI so that a person seems to say or do something they never did.</dd></div>
+        <div><dt><strong data-i18n="w_factcheck">Fact check</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_factcheck_d">A report that tests a viral claim against evidence and says: true, false or misleading.</dd></div>
+        <div><dt><strong data-i18n="w_source">Source</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_source_d">The person or organisation a piece of information comes from. No source, no trust.</dd></div>
+        <div><dt><strong data-i18n="w_clickbait">Clickbait</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_clickbait_d">A headline written to make you tap ("You won't believe…"), not to inform you.</dd></div>
       </dl>
     </details>
 
     <details class="card" id="howto" style="margin-top:16px">
-      <summary><strong data-i18n="howto_title"></strong></summary>
+      <summary><strong data-i18n="howto_title">How to use / Ideas for the classroom</strong></summary>
       <ul>
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Game: pick the level, read each message as if it arrived on your phone, decide, then read the red flags and the one check that settles it.</li><li data-i18n="tip2">Message checker: paste any real forward you received. The red flags are marked in the text; the caution level tells you how carefully to check.</li><li data-i18n="tip3">Class activity: in Class mode, show one message on the projector. The class votes by raising hands, then one student explains which check would settle it. Keep a class score.</li>
+        <li data-i18n="tip4">Homework: print the worksheet. Students tick an answer and write one red flag and one check for each message; the key is on the last page.</li><li data-i18n="tip5">Project: each group brings a real viral message (no personal data), runs the 5 questions and a reverse image search, and presents the verdict.</li><li data-i18n="tip6">Print the "Think before you forward" poster for the notice board and the computer lab.</li>
       </ul>
     </details>
 
     <div class="row no-print" style="margin-top:16px">
-      <button type="button" class="btn btn-danger" id="reset">🗑️ <span data-i18n="reset_all"></span></button>
+      <button type="button" class="btn btn-danger" id="reset">🗑️ <span data-i18n="reset_all">Reset scores and progress</span></button>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Fake News Detective</h2>
+    <p>Judge forwards, posts and videos as reliable, fake or verify-first, learn the red flags, check any message and find fact-check sources.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Fake News Detective free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

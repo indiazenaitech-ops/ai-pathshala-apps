@@ -200,7 +200,8 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Probability Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Toss coins, roll dice, spin a spinner, draw balls and cards, even 10,000 times in a second. See experimental probability come closer to theoretical probability.</p>
     <div class="print-only pl-print-head" id="print-head"></div>
 
     <div class="tabs pl-tabs" role="tablist" id="tabs" data-i18n-aria-label="exp_label"></div>
@@ -208,12 +209,12 @@
     <div class="pl-grid">
       <div class="pl-col">
         <section class="card pl-setup" aria-labelledby="setup-h">
-          <h2 id="setup-h" data-i18n="setup_h"></h2>
+          <h2 id="setup-h" data-i18n="setup_h">Set up the experiment</h2>
           <div id="setup"></div>
         </section>
         <section class="card pl-event" aria-labelledby="event-h">
-          <h2 id="event-h" data-i18n="event_h"></h2>
-          <p class="muted small" data-i18n="event_hint"></p>
+          <h2 id="event-h" data-i18n="event_h">Event E</h2>
+          <p class="muted small" data-i18n="event_hint">Tap outcomes to put them in E, or pick a quick event.</p>
           <div id="event-builder"></div>
           <div id="presets" class="pl-presets"></div>
         </section>
@@ -226,35 +227,35 @@
           <p class="pl-last" id="last" aria-live="polite"></p>
           <div class="pl-recent" id="recent" aria-hidden="true"></div>
           <div class="row pl-runrow" id="run-row">
-            <span class="pl-runlbl" data-i18n="run_label"></span>
+            <span class="pl-runlbl" data-i18n="run_label">Run the experiment</span>
           </div>
           <p class="callout warning small pl-cap" id="cap-note" role="status" hidden></p>
           <div class="row spread pl-opts">
-            <label class="check"><input type="checkbox" id="anim"> <span data-i18n="animate"></span></label>
+            <label class="check"><input type="checkbox" id="anim"> <span data-i18n="animate">Show animation (for 1 and 10 trials)</span></label>
             <span class="badge primary pl-trials" id="trials" aria-live="polite"></span>
           </div>
           <div class="row pl-opts">
-            <button class="btn btn-danger btn-sm" id="reset" type="button" data-i18n="reset_results"></button>
+            <button class="btn btn-danger btn-sm" id="reset" type="button" data-i18n="reset_results">Reset results</button>
             <button class="btn btn-sm" id="fs" type="button" data-i18n="fullscreen"></button>
           </div>
         </section>
 
         <section class="card pl-bars" aria-labelledby="bar-h">
-          <h2 id="bar-h" data-i18n="bar_h"></h2>
+          <h2 id="bar-h" data-i18n="bar_h">Experimental vs theoretical</h2>
           <div class="pl-legend" id="bar-legend">
-            <span><i class="sw" style="--sw: var(--c1)"></i><span data-i18n="leg_exp"></span></span>
-            <span><i class="sw" style="--sw: var(--c2)"></i><span data-i18n="leg_theory"></span></span>
-            <span><i class="sw band"></i><span data-i18n="leg_event"></span></span>
+            <span><i class="sw" style="--sw: var(--c1)"></i><span data-i18n="leg_exp">Experimental (relative frequency)</span></span>
+            <span><i class="sw" style="--sw: var(--c2)"></i><span data-i18n="leg_theory">Theoretical probability</span></span>
+            <span><i class="sw band"></i><span data-i18n="leg_event">Outcome in E</span></span>
           </div>
           <div class="stage pl-chart"><canvas id="bar" role="img" data-i18n-aria-label="bar_aria"></canvas></div>
         </section>
 
         <section class="card pl-lines" aria-labelledby="line-h">
-          <h2 id="line-h" data-i18n="line_h"></h2>
-          <p class="muted small" data-i18n="line_note"></p>
+          <h2 id="line-h" data-i18n="line_h">Law of large numbers</h2>
+          <p class="muted small" data-i18n="line_note">The line shows the experimental probability of E after every trial. With more trials it settles near the dashed line, the theoretical P(E).</p>
           <div class="pl-legend">
-            <span><i class="sw" style="--sw: var(--c1)"></i><span data-i18n="axis_relfreq"></span></span>
-            <span><i class="sw dash" style="--sw: var(--c2)"></i><span data-i18n="leg_theory"></span></span>
+            <span><i class="sw" style="--sw: var(--c1)"></i><span data-i18n="axis_relfreq">Experimental P(E)</span></span>
+            <span><i class="sw dash" style="--sw: var(--c2)"></i><span data-i18n="leg_theory">Theoretical probability</span></span>
           </div>
           <div class="stage pl-chart"><canvas id="line" role="img" data-i18n-aria-label="line_aria"></canvas></div>
         </section>
@@ -263,9 +264,9 @@
 
     <section class="card pl-below" aria-labelledby="table-h">
       <div class="pl-head">
-        <h2 id="table-h" data-i18n="table_h"></h2>
+        <h2 id="table-h" data-i18n="table_h">Results table</h2>
         <div class="row no-print">
-          <button class="btn btn-sm" id="csv" type="button" data-i18n="dl_csv"></button>
+          <button class="btn btn-sm" id="csv" type="button" data-i18n="dl_csv">Download CSV</button>
           <button class="btn btn-sm" id="print" type="button" data-i18n="print"></button>
         </div>
       </div>
@@ -273,52 +274,61 @@
     </section>
 
     <section class="card pl-below pl-learn" aria-labelledby="learn-h">
-      <h2 id="learn-h" data-i18n="learn_h"></h2>
+      <h2 id="learn-h" data-i18n="learn_h">Probability in Classes 9 and 10</h2>
       <dl>
-        <div><dt data-i18n="term_experiment"></dt><dd data-i18n="def_experiment"></dd></div>
-        <div><dt data-i18n="term_outcome"></dt><dd data-i18n="def_outcome"></dd></div>
-        <div><dt data-i18n="term_space"></dt><dd data-i18n="def_space"></dd></div>
-        <div><dt data-i18n="term_event"></dt><dd data-i18n="def_event"></dd></div>
+        <div><dt data-i18n="term_experiment">Experiment</dt><dd data-i18n="def_experiment">An action whose result we cannot know for sure in advance, like tossing a coin or rolling a die.</dd></div>
+        <div><dt data-i18n="term_outcome">Outcome</dt><dd data-i18n="def_outcome">One possible result of an experiment. Rolling a die has 6 outcomes.</dd></div>
+        <div><dt data-i18n="term_space">Sample space</dt><dd data-i18n="def_space">The set of all outcomes. For one coin it is {H, T}.</dd></div>
+        <div><dt data-i18n="term_event">Event</dt><dd data-i18n="def_event">A collection of outcomes, like “an even number” = {2, 4, 6}. An event with only one outcome is an elementary event.</dd></div>
         <div>
-          <dt data-i18n="term_exp_p"></dt>
+          <dt data-i18n="term_exp_p">Experimental (empirical) probability</dt>
           <dd>
-            <div class="pl-formula"><span>P(E) =</span><span class="frac"><span data-i18n="exp_formula_num"></span><span data-i18n="exp_formula_den"></span></span></div>
-            <span data-i18n="exp_example"></span>
+            <div class="pl-formula"><span>P(E) =</span><span class="frac"><span data-i18n="exp_formula_num">Number of trials in which E happened</span><span data-i18n="exp_formula_den">Total number of trials</span></span></div>
+            <span data-i18n="exp_example">Example: a coin tossed 1000 times showed 455 heads, so P(head) = 455/1000 = 0.455.</span>
           </dd>
         </div>
         <div>
-          <dt data-i18n="term_th_p"></dt>
+          <dt data-i18n="term_th_p">Theoretical (classical) probability</dt>
           <dd>
-            <div class="pl-formula"><span>P(E) =</span><span class="frac"><span data-i18n="th_formula_num"></span><span data-i18n="th_formula_den"></span></span></div>
-            <span data-i18n="th_condition"></span> <span data-i18n="th_example"></span>
+            <div class="pl-formula"><span>P(E) =</span><span class="frac"><span data-i18n="th_formula_num">Number of outcomes favourable to E</span><span data-i18n="th_formula_den">Number of all possible outcomes</span></span></div>
+            <span data-i18n="th_condition">Use this only when all outcomes are equally likely: a fair coin, a fair die, a well-shuffled deck.</span> <span data-i18n="th_example">Example: P(even number on a die) = 3/6 = 1/2.</span>
           </dd>
         </div>
         <div>
-          <dt data-i18n="term_rules"></dt>
+          <dt data-i18n="term_rules">Rules to remember</dt>
           <dd><ul>
-            <li data-i18n="rule_range"></li>
-            <li data-i18n="rule_compl"></li>
-            <li data-i18n="rule_sum"></li>
-            <li data-i18n="rule_lln"></li>
-            <li data-i18n="cards_fact"></li>
+            <li data-i18n="rule_range">0 ≤ P(E) ≤ 1. An impossible event has probability 0 and a sure event has probability 1.</li>
+            <li data-i18n="rule_compl">P(E) + P(not E) = 1, so P(not E) = 1 − P(E).</li>
+            <li data-i18n="rule_sum">The probabilities of all the elementary events of an experiment add up to 1.</li>
+            <li data-i18n="rule_lln">The more times we repeat an experiment, the closer the experimental probability usually comes to the theoretical probability.</li>
+            <li data-i18n="cards_fact">A deck has 52 cards in 4 suits of 13: spades ♠ and clubs ♣ are black, hearts ♥ and diamonds ♦ are red. Each suit has A, 2 to 10, J, Q, K. J, Q and K are face cards (12 in all).</li>
           </ul></dd>
         </div>
       </dl>
     </section>
 
     <details class="card pl-below no-print">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Choose an experiment at the top. Press ×1 or ×10 to watch it happen slowly, one trial at a time.</li>
+        <li data-i18n="tip2">Build the event E by tapping outcomes or a quick event. The app shows P(E) as a fraction, a decimal and a percent.</li>
+        <li data-i18n="tip3">Now press ×1,000 or ×10,000 and watch the Law of large numbers chart: the line settles near the theoretical value.</li>
+        <li data-i18n="tip4">Make your own spinner: change names, colours and sizes. Ask the class which part will come up most often, and why.</li>
+        <li data-i18n="tip5">Class activity: each group tosses a real coin 20 times and counts the heads. Add up all groups on the board. Is the whole class closer to 1/2 than one group? Compare with the app.</li>
+        <li data-i18n="tip6">Use Full screen on a smartboard. Print gives a results sheet with the table and both charts.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Probability Lab</h2>
+    <p>Toss coins, roll dice, spin, draw balls and cards up to 10,000 times, and watch experimental probability approach theory.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Probability Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

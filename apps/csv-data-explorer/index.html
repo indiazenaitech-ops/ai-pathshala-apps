@@ -130,53 +130,54 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="dx-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Data Explorer</h1>
+    <p class="edu-intro" data-i18n="intro">Open any CSV file and see every column at a glance: types, missing values, mean, median, top values, filters, sorting and correlation.</p>
+    <p class="dx-privacy"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Your data stays on this device. Nothing is uploaded.</span></p>
 
     <details class="card dx-help no-print">
-      <summary data-i18n="howto"></summary>
+      <summary data-i18n="howto">How to use / ideas</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Open your own CSV file, drop it on the box, paste rows from Excel or Google Sheets, or try a sample.</li>
+        <li data-i18n="tip_2">Column profiles show each column at a glance: how many values, how many are missing, the smallest, largest, mean and median, and the most common values.</li>
+        <li data-i18n="tip_3">In the data table, tap a column name to sort, search all columns and add filters (contains, between, missing). Download only the filtered rows as a new CSV.</li>
+        <li data-i18n="tip_4">Office idea: open last month's sales file, filter one region or payment type, check totals and missing bills, then download those rows for your report.</li>
+        <li data-i18n="tip_5">Class idea: load the class marks sample. Students work out the mean and median of Maths by hand, then check with the app. Who is far from the rest? Which subjects rise together?</li>
+        <li data-i18n="tip_6">Excel or Google Sheets file? Save it as CSV first (File → Save as / Download → CSV). Big files with 50,000 rows work too; the table shows 100 rows a page.</li>
       </ul>
-      <h3 data-i18n="words_title"></h3>
+      <h3 data-i18n="words_title">Words to know</h3>
       <dl class="dx-words">
-        <div><dt data-i18n="w_dataset"></dt><dd data-i18n="w_dataset_d"></dd></div>
-        <div><dt data-i18n="w_row"></dt><dd data-i18n="w_row_d"></dd></div>
-        <div><dt data-i18n="w_column"></dt><dd data-i18n="w_column_d"></dd></div>
-        <div><dt data-i18n="w_missing"></dt><dd data-i18n="w_missing_d"></dd></div>
-        <div><dt data-i18n="w_mean"></dt><dd data-i18n="w_mean_d"></dd></div>
-        <div><dt data-i18n="w_median"></dt><dd data-i18n="w_median_d"></dd></div>
-        <div><dt data-i18n="w_sd"></dt><dd data-i18n="w_sd_d"></dd></div>
-        <div><dt data-i18n="w_corr"></dt><dd data-i18n="w_corr_d"></dd></div>
+        <div><dt data-i18n="w_dataset">Dataset</dt><dd data-i18n="w_dataset_d">A table of data, like one sheet in Excel. This app reads it from a CSV file.</dd></div>
+        <div><dt data-i18n="w_row">Row</dt><dd data-i18n="w_row_d">One record in the table: one student, one bill, one state.</dd></div>
+        <div><dt data-i18n="w_column">Column</dt><dd data-i18n="w_column_d">One kind of information for every row: name, marks, date. Each column has a type: number, text, date or yes/no.</dd></div>
+        <div><dt data-i18n="w_missing">Missing value</dt><dd data-i18n="w_missing_d">An empty cell, or text like NA, N/A or "-". It is counted, then left out of sums and averages.</dd></div>
+        <div><dt data-i18n="w_mean">Mean (average)</dt><dd data-i18n="w_mean_d">Add all the numbers and divide by how many there are.</dd></div>
+        <div><dt data-i18n="w_median">Median</dt><dd data-i18n="w_median_d">The middle number after sorting. One very big value cannot pull it far, so it is often fairer than the mean.</dd></div>
+        <div><dt data-i18n="w_sd">Standard deviation</dt><dd data-i18n="w_sd_d">How spread out the numbers are around the mean. Small: values are close together. Big: values are far apart. (This app uses the sample formula, dividing by n − 1.)</dd></div>
+        <div><dt data-i18n="w_corr">Correlation (r)</dt><dd data-i18n="w_corr_d">A number from −1 to +1 that shows whether two number columns rise and fall together. It does not prove that one causes the other.</dd></div>
       </dl>
     </details>
 
     <section class="card stack no-print" aria-labelledby="h-load">
-      <h2 id="h-load" class="sr-only" data-i18n="load_title"></h2>
+      <h2 id="h-load" class="sr-only" data-i18n="load_title">Open data</h2>
       <div class="dx-drop" id="drop">
         <div class="dx-drop-ic" aria-hidden="true">📂</div>
-        <p data-i18n="drop_here"></p>
+        <p data-i18n="drop_here">Drop a CSV file here, or</p>
         <div class="row">
-          <button type="button" class="btn btn-primary" id="open" data-i18n="open_csv"></button>
-          <button type="button" class="btn" id="paste-btn" aria-expanded="false" aria-controls="paste-box" data-i18n="paste_data"></button>
+          <button type="button" class="btn btn-primary" id="open" data-i18n="open_csv">Open CSV file</button>
+          <button type="button" class="btn" id="paste-btn" aria-expanded="false" aria-controls="paste-box" data-i18n="paste_data">Paste data</button>
         </div>
-        <p class="muted small mb0" data-i18n="excel_hint"></p>
+        <p class="muted small mb0" data-i18n="excel_hint">Excel or Sheets file? Choose File → Save as (or Download) → CSV. Your file stays on this device.</p>
       </div>
       <div id="paste-box" class="stack" hidden>
-        <label for="paste" data-i18n="paste_label"></label>
+        <label for="paste" data-i18n="paste_label">Paste rows from Excel, Google Sheets or a CSV file</label>
         <textarea id="paste" class="no-i18n" rows="6" spellcheck="false" data-i18n-placeholder="paste_ph"></textarea>
-        <div class="row"><button type="button" class="btn btn-primary" id="paste-use" data-i18n="paste_use"></button></div>
+        <div class="row"><button type="button" class="btn btn-primary" id="paste-use" data-i18n="paste_use">Use this data</button></div>
       </div>
       <div class="row dx-samples">
-        <span class="muted small" data-i18n="samples"></span>
-        <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks"></button>
-        <button type="button" class="chip" data-sample="shop" data-i18n="sample_shop"></button>
-        <button type="button" class="chip" data-sample="rain" data-i18n="sample_rain"></button>
+        <span class="muted small" data-i18n="samples">Or try a sample:</span>
+        <button type="button" class="chip" data-sample="marks" data-i18n="sample_marks">Class marks</button>
+        <button type="button" class="chip" data-sample="shop" data-i18n="sample_shop">Shop sales (September)</button>
+        <button type="button" class="chip" data-sample="rain" data-i18n="sample_rain">Monsoon rainfall by state</button>
       </div>
     </section>
 
@@ -195,9 +196,9 @@
       </section>
 
       <div class="tabs" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
-        <button type="button" role="tab" id="tab-cols" data-tab="cols" aria-controls="p-cols" data-i18n="tab_cols"></button>
-        <button type="button" role="tab" id="tab-table" data-tab="table" aria-controls="p-table" data-i18n="tab_table"></button>
-        <button type="button" role="tab" id="tab-corr" data-tab="corr" aria-controls="p-corr" data-i18n="tab_corr"></button>
+        <button type="button" role="tab" id="tab-cols" data-tab="cols" aria-controls="p-cols" data-i18n="tab_cols">Column profiles</button>
+        <button type="button" role="tab" id="tab-table" data-tab="table" aria-controls="p-table" data-i18n="tab_table">Data table</button>
+        <button type="button" role="tab" id="tab-corr" data-tab="corr" aria-controls="p-corr" data-i18n="tab_corr">Correlation</button>
       </div>
 
       <section id="p-cols" role="tabpanel" aria-labelledby="tab-cols">
@@ -208,22 +209,22 @@
         <div class="card stack">
           <div class="row dx-tools">
             <input type="search" id="q" data-i18n-placeholder="search_ph" data-i18n-aria-label="search" autocomplete="off">
-            <button type="button" class="btn btn-sm" id="cols-btn" data-i18n="choose_cols"></button>
-            <button type="button" class="btn btn-sm" id="export" data-i18n="export_csv"></button>
+            <button type="button" class="btn btn-sm" id="cols-btn" data-i18n="choose_cols">Choose columns</button>
+            <button type="button" class="btn btn-sm" id="export" data-i18n="export_csv">Download these rows (CSV)</button>
           </div>
           <div class="panel stack">
-            <strong data-i18n="filter_title"></strong>
+            <strong data-i18n="filter_title">Filters</strong>
             <div class="dx-fbuild">
-              <div class="field"><label for="f-col" data-i18n="f_col"></label><select id="f-col" class="no-i18n"></select></div>
-              <div class="field"><label for="f-op" data-i18n="f_op"></label><select id="f-op"></select></div>
-              <div class="field" id="f-a-wrap"><label for="f-a" id="f-a-lbl" data-i18n="f_value"></label><input id="f-a" type="text" autocomplete="off"></div>
-              <div class="field" id="f-b-wrap" hidden><label for="f-b" data-i18n="f_to"></label><input id="f-b" type="text" autocomplete="off"></div>
-              <button type="button" class="btn btn-primary" id="f-add" data-i18n="add_filter"></button>
+              <div class="field"><label for="f-col" data-i18n="f_col">Column</label><select id="f-col" class="no-i18n"></select></div>
+              <div class="field"><label for="f-op" data-i18n="f_op">Rule</label><select id="f-op"></select></div>
+              <div class="field" id="f-a-wrap"><label for="f-a" id="f-a-lbl" data-i18n="f_value">Value</label><input id="f-a" type="text" autocomplete="off"></div>
+              <div class="field" id="f-b-wrap" hidden><label for="f-b" data-i18n="f_to">To</label><input id="f-b" type="text" autocomplete="off"></div>
+              <button type="button" class="btn btn-primary" id="f-add" data-i18n="add_filter">Add filter</button>
             </div>
             <div class="row dx-chips" id="chips"></div>
           </div>
           <p class="small mb0" id="count" aria-live="polite"></p>
-          <p class="tiny muted mb0" data-i18n="sort_hint"></p>
+          <p class="tiny muted mb0" data-i18n="sort_hint">Tap a column name to sort it (▲ low to high, ▼ high to low).</p>
           <div class="dx-tablewrap" id="tablewrap"><table class="table dx-table" id="table"></table></div>
           <div class="row dx-pager">
             <button type="button" class="btn btn-sm" id="prev" data-i18n="previous"></button>
@@ -235,14 +236,23 @@
 
       <section id="p-corr" role="tabpanel" aria-labelledby="tab-corr" hidden>
         <div class="card stack">
-          <h2 class="mb0" data-i18n="corr_title"></h2>
-          <p class="muted small mb0" data-i18n="corr_intro"></p>
+          <h2 class="mb0" data-i18n="corr_title">How do the number columns move together?</h2>
+          <p class="muted small mb0" data-i18n="corr_intro">Correlation (r) goes from −1 to +1. Near +1: when one goes up, the other usually goes up. Near −1: when one goes up, the other usually goes down. Near 0: no straight-line link.</p>
           <div id="corr-body" class="stack"></div>
         </div>
       </section>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Data Explorer</h2>
+    <p>Open a CSV and see each column at a glance: missing values, mean, median, top values, filters, sorting and correlation.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Data Explorer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

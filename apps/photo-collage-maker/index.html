@@ -68,74 +68,75 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p style="margin:0 0 12px"><span class="badge success" style="white-space:normal" data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Photo Collage Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Join 2 to 9 photos into one picture for WhatsApp, Instagram, a story or an A4 print. Choose a layout, move each photo inside its box, add a caption and download as PNG or JPG.</p>
+    <p style="margin:0 0 12px"><span class="badge success" style="white-space:normal" data-i18n="privacy">Your photos stay on this device. Nothing is uploaded.</span></p>
 
     <div class="pc-split">
       <section class="card stack">
         <div class="row">
-          <label class="btn btn-primary" for="file" style="min-height:44px"><span aria-hidden="true">📷</span> <span data-i18n="btn_add"></span></label>
+          <label class="btn btn-primary" for="file" style="min-height:44px"><span aria-hidden="true">📷</span> <span data-i18n="btn_add">Add photos</span></label>
           <input type="file" id="file" class="file-hide" accept="image/*" multiple>
           <input type="file" id="fileOne" class="file-hide" accept="image/*">
-          <button type="button" class="btn btn-ghost" id="clearPhotos" style="min-height:44px" data-i18n="btn_clear_photos"></button>
+          <button type="button" class="btn btn-ghost" id="clearPhotos" style="min-height:44px" data-i18n="btn_clear_photos">Remove all photos</button>
           <span class="muted small" id="count" aria-live="polite"></span>
         </div>
         <div class="callout accent small" id="note"></div>
         <div class="stage-wrap" id="stageWrap"><canvas id="cv" width="600" height="600" tabindex="0" role="img" data-i18n-aria-label="canvas_label"></canvas></div>
         <div class="seg full" id="modeSeg" role="group" data-i18n-aria-label="mode_label">
-          <button type="button" data-mode="swap"><span aria-hidden="true">🔀</span> <span data-i18n="mode_swap"></span></button>
-          <button type="button" data-mode="move"><span aria-hidden="true">✋</span> <span data-i18n="mode_move"></span></button>
+          <button type="button" data-mode="swap"><span aria-hidden="true">🔀</span> <span data-i18n="mode_swap">Swap photos</span></button>
+          <button type="button" data-mode="move"><span aria-hidden="true">✋</span> <span data-i18n="mode_move">Move and zoom</span></button>
         </div>
         <p class="muted small" id="hint" style="margin-bottom:0" aria-live="polite"></p>
         <div class="panel stack" id="selBox">
           <strong id="selLabel" aria-live="polite"></strong>
-          <label class="field"><span data-i18n="f_zoom"></span><input type="range" id="zoom" min="100" max="400" step="5" value="100"></label>
+          <label class="field"><span data-i18n="f_zoom">Zoom</span><input type="range" id="zoom" min="100" max="400" step="5" value="100"></label>
           <div class="row tools">
-            <button type="button" class="btn btn-sm" id="replaceBtn" data-i18n="btn_replace"></button>
-            <button type="button" class="btn btn-sm" id="fitBtn" data-i18n="btn_fit"></button>
-            <button type="button" class="btn btn-sm btn-ghost" id="removeBtn" data-i18n="btn_remove"></button>
+            <button type="button" class="btn btn-sm" id="replaceBtn" data-i18n="btn_replace">Change this photo</button>
+            <button type="button" class="btn btn-sm" id="fitBtn" data-i18n="btn_fit">Centre again</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="removeBtn" data-i18n="btn_remove">Remove this photo</button>
           </div>
         </div>
       </section>
 
       <section class="card form">
         <div class="grp">
-          <h2 data-i18n="sec_layout"></h2>
+          <h2 data-i18n="sec_layout">Layout</h2>
           <div class="lay-grid" id="layouts"></div>
           <div id="stripsWrap" hidden>
-            <div class="muted small" id="stripsLabel" data-i18n="strips_n"></div>
+            <div class="muted small" id="stripsLabel" data-i18n="strips_n">Number of strips</div>
             <div class="seg wrap" id="stripsSeg" role="group" aria-labelledby="stripsLabel" style="margin-top:6px"></div>
           </div>
         </div>
         <div class="grp">
-          <h2 data-i18n="sec_shape"></h2>
+          <h2 data-i18n="sec_shape">Shape</h2>
           <div class="seg wrap" id="shapeSeg" role="group" data-i18n-aria-label="sec_shape">
-            <button type="button" data-shape="square" data-i18n="shape_square"></button>
-            <button type="button" data-shape="portrait" data-i18n="shape_portrait"></button>
-            <button type="button" data-shape="story" data-i18n="shape_story"></button>
-            <button type="button" data-shape="wide" data-i18n="shape_wide"></button>
-            <button type="button" data-shape="a4" data-i18n="shape_a4"></button>
+            <button type="button" data-shape="square" data-i18n="shape_square">Square 1:1</button>
+            <button type="button" data-shape="portrait" data-i18n="shape_portrait">Portrait 4:5</button>
+            <button type="button" data-shape="story" data-i18n="shape_story">Story 9:16</button>
+            <button type="button" data-shape="wide" data-i18n="shape_wide">Landscape 16:9</button>
+            <button type="button" data-shape="a4" data-i18n="shape_a4">A4 page</button>
           </div>
         </div>
         <div class="grp">
-          <label class="field"><span data-i18n="f_gap"></span><input type="range" id="gap" min="0" max="60" step="2"></label>
-          <label class="field"><span data-i18n="f_round"></span><input type="range" id="round" min="0" max="100" step="5"></label>
+          <label class="field"><span data-i18n="f_gap">Gap between photos</span><input type="range" id="gap" min="0" max="60" step="2"></label>
+          <label class="field"><span data-i18n="f_round">Rounded corners</span><input type="range" id="round" min="0" max="100" step="5"></label>
           <div>
-            <div class="muted small" data-i18n="f_bg"></div>
+            <div class="muted small" data-i18n="f_bg">Background colour</div>
             <div class="sw-row" id="swatches" style="margin-top:6px"></div>
           </div>
-          <label class="field"><span data-i18n="f_caption"></span><input type="text" id="caption" maxlength="80" class="no-i18n" data-i18n-placeholder="caption_ph" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_caption">Caption (optional)</span><input type="text" id="caption" maxlength="80" class="no-i18n" data-i18n-placeholder="caption_ph" autocomplete="off"></label>
         </div>
         <div class="grp">
-          <h2 data-i18n="sec_download"></h2>
+          <h2 data-i18n="sec_download">Download</h2>
           <div class="seg full" id="sizeSeg" role="group" data-i18n-aria-label="f_size">
-            <button type="button" data-size="normal" data-i18n="size_normal"></button>
-            <button type="button" data-size="large" data-i18n="size_large"></button>
+            <button type="button" data-size="normal" data-i18n="size_normal">Normal (for sharing)</button>
+            <button type="button" data-size="large" data-i18n="size_large">Large (for printing)</button>
           </div>
           <p class="muted small" id="sizePx" style="margin-bottom:0"></p>
           <div class="row dl">
-            <button type="button" class="btn btn-primary" id="pngBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_png"></span></button>
-            <button type="button" class="btn btn-primary" id="jpgBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_jpg"></span></button>
+            <button type="button" class="btn btn-primary" id="pngBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_png">Download PNG</span></button>
+            <button type="button" class="btn btn-primary" id="jpgBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_jpg">Download JPG</span></button>
             <button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
           </div>
         </div>
@@ -145,11 +146,20 @@
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help"></strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Press "Add photos" and pick 2 to 9 photos together. The layout changes by itself to fit the number of photos.</li><li data-i18n="tip2">To put the best photo in the big box, choose "Swap photos", tap that photo and then tap the big box.</li><li data-i18n="tip3">If a face is cut off, choose "Move and zoom" and drag the photo until the face is in the middle of its box.</li><li data-i18n="tip4">Square and Portrait suit WhatsApp and Instagram posts, Story suits a status, Landscape suits a projector slide, and A4 is for printing.</li><li data-i18n="tip5">Idea: after a school event, a shop opening or a family function, make one collage with a caption and share it in the group instead of sending many photos.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Photo Collage Maker</h2>
+    <p>Join 2 to 9 photos into one picture: grids, strips, square, story or A4, with a caption. PNG or JPG. Photos never leave your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Photo Collage Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

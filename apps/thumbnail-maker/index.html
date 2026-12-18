@@ -129,13 +129,14 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success small tm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">YouTube Thumbnail Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a click-worthy YouTube thumbnail or Shorts cover: your photo, a big headline in Hindi or any Indian language, one highlighted word, stickers and your channel name. Exports a PNG or JPG under 2 MB.</p>
+    <p class="callout success small tm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your photos and logo never leave this device. Nothing is uploaded.</span></p>
 
     <div class="tm-layout">
       <!-- templates -->
       <section class="card stack tm-tpl" aria-labelledby="tplH">
-        <h2 class="mb0" id="tplH" data-i18n="tpl_title"></h2>
+        <h2 class="mb0" id="tplH" data-i18n="tpl_title">Template</h2>
         <div class="tpl-list" id="tplList" role="group" data-i18n-aria-label="tpl_title"></div>
       </section>
 
@@ -143,45 +144,45 @@
       <section class="tm-prev stack">
         <div class="card stack">
           <div class="seg size-seg" id="sizeSeg" role="group" data-i18n-aria-label="size_yt">
-            <button type="button" data-size="yt"><span data-i18n="size_yt"></span><span class="sz-d">1280 × 720</span></button>
-            <button type="button" data-size="shorts"><span data-i18n="size_shorts"></span><span class="sz-d">1080 × 1920</span></button>
+            <button type="button" data-size="yt"><span data-i18n="size_yt">YouTube thumbnail</span><span class="sz-d">1280 × 720</span></button>
+            <button type="button" data-size="shorts"><span data-i18n="size_shorts">Shorts cover</span><span class="sz-d">1080 × 1920</span></button>
           </div>
           <div class="stage tm-stage">
             <canvas id="thumb" width="1280" height="720" tabindex="0" role="img" data-i18n-aria-label="preview_aria" data-i18n-title="preview_aria"></canvas>
-            <div class="tm-busy" id="busy" data-i18n="making" hidden></div>
+            <div class="tm-busy" id="busy" data-i18n="making" hidden>Making the picture…</div>
           </div>
-          <label class="check small"><input type="checkbox" id="guide"> <span data-i18n="guide_label"></span></label>
-          <p class="tiny muted mb0" data-i18n="guide_note"></p>
+          <label class="check small"><input type="checkbox" id="guide"> <span data-i18n="guide_label">Show the parts YouTube covers</span></label>
+          <p class="tiny muted mb0" data-i18n="guide_note">The time badge and the Shorts title area. Shown only here, not in the file.</p>
           <div class="tm-actions">
-            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png"></span></button>
-            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg"></button>
-            <button class="btn btn-accent" id="varSave" type="button"><span aria-hidden="true">＋</span> <span data-i18n="variant_save"></span></button>
+            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">Download PNG</span></button>
+            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg">Download JPG</button>
+            <button class="btn btn-accent" id="varSave" type="button"><span aria-hidden="true">＋</span> <span data-i18n="variant_save">Save this version</span></button>
           </div>
-          <p class="tiny muted mb0" data-i18n="shortcut"></p>
+          <p class="tiny muted mb0" data-i18n="shortcut">Shortcut: Ctrl + S downloads the PNG.</p>
           <p class="small mb0" id="status" aria-live="polite"></p>
         </div>
 
         <div class="card stack">
           <div class="tm-checks">
             <div class="mini-wrap">
-              <strong class="small" data-i18n="mini_title"></strong>
+              <strong class="small" data-i18n="mini_title">Small test (160 px wide)</strong>
               <canvas id="mini" width="160" height="90" aria-hidden="true"></canvas>
             </div>
             <div class="stack">
               <p class="small mb0" id="contrast" aria-live="polite"></p>
               <p class="small muted mb0" id="wordsHint" aria-live="polite"></p>
-              <p class="tiny muted mb0" data-i18n="mini_hint"></p>
+              <p class="tiny muted mb0" data-i18n="mini_hint">This is the size most people see in the sidebar and on phones. If you cannot read the headline here, make it shorter or bigger.</p>
             </div>
           </div>
         </div>
 
         <details class="card stack" id="varCard" open>
-          <summary><strong data-i18n="variants_title"></strong></summary>
-          <p class="small muted" data-i18n="variants_help"></p>
-          <p class="small muted mb0" id="varNone" data-i18n="variant_none"></p>
+          <summary><strong data-i18n="variants_title">Saved versions for A/B testing</strong></summary>
+          <p class="small muted" data-i18n="variants_help">Save 2–3 versions with different headlines or colours, compare them side by side and upload the one people read fastest. Versions share the current photo and logo.</p>
+          <p class="small muted mb0" id="varNone" data-i18n="variant_none">No saved versions yet.</p>
           <div class="var-list no-i18n" id="varList" aria-live="polite"></div>
           <div class="row" id="varActs" hidden>
-            <button class="btn" id="varDlAll" type="button" data-i18n="variant_dl_all"></button>
+            <button class="btn" id="varDlAll" type="button" data-i18n="variant_dl_all">Download all versions</button>
           </div>
         </details>
       </section>
@@ -189,117 +190,117 @@
       <!-- editor -->
       <div class="tm-edit stack">
         <section class="card stack" aria-labelledby="textH">
-          <h2 class="mb0" id="textH" data-i18n="text_title"></h2>
-          <label class="field"><span data-i18n="headline_label"></span><input type="text" id="headline" dir="auto" maxlength="120" class="no-i18n" autocomplete="off"></label>
-          <div class="field"><span data-i18n="hi_label"></span><div class="row hi-chips no-i18n" id="hiChips" role="group" data-i18n-aria-label="hi_label"></div></div>
+          <h2 class="mb0" id="textH" data-i18n="text_title">Headline</h2>
+          <label class="field"><span data-i18n="headline_label">Big headline (3–6 words)</span><input type="text" id="headline" dir="auto" maxlength="120" class="no-i18n" autocomplete="off"></label>
+          <div class="field"><span data-i18n="hi_label">Highlight a word (tap it)</span><div class="row hi-chips no-i18n" id="hiChips" role="group" data-i18n-aria-label="hi_label"></div></div>
           <div class="grid-2">
-            <div class="field"><span data-i18n="hi_style"></span>
+            <div class="field"><span data-i18n="hi_style">Highlight style</span>
               <div class="seg" id="hiStyleSeg" role="group" data-i18n-aria-label="hi_style">
-                <button type="button" data-hi="color" data-i18n="hi_color"></button>
-                <button type="button" data-hi="box" data-i18n="hi_box"></button>
+                <button type="button" data-hi="color" data-i18n="hi_color">Colour</button>
+                <button type="button" data-hi="box" data-i18n="hi_box">Box</button>
               </div>
             </div>
-            <label class="field"><span data-i18n="text_lang"></span><select id="textLang" class="no-i18n"></select></label>
+            <label class="field"><span data-i18n="text_lang">Language of the sample text</span><select id="textLang" class="no-i18n"></select></label>
           </div>
-          <label class="field"><span data-i18n="sub_label"></span><input type="text" id="sub" dir="auto" maxlength="80" class="no-i18n" autocomplete="off"></label>
-          <div class="field"><span data-i18n="font_label"></span>
+          <label class="field"><span data-i18n="sub_label">Small line (optional)</span><input type="text" id="sub" dir="auto" maxlength="80" class="no-i18n" autocomplete="off"></label>
+          <div class="field"><span data-i18n="font_label">Font</span>
             <div class="seg" id="fontSeg" role="group" data-i18n-aria-label="font_label">
-              <button type="button" data-font="bold" data-i18n="font_bold"></button>
-              <button type="button" data-font="round" data-i18n="font_round"></button>
-              <button type="button" data-font="tall" data-i18n="font_tall"></button>
+              <button type="button" data-font="bold" data-i18n="font_bold">Bold</button>
+              <button type="button" data-font="round" data-i18n="font_round">Rounded</button>
+              <button type="button" data-font="tall" data-i18n="font_tall">Tall (English)</button>
             </div>
-            <p class="tiny muted mb0" data-i18n="font_note"></p>
+            <p class="tiny muted mb0" data-i18n="font_note">Fonts download once from Google Fonts. Without internet, the device font is used.</p>
           </div>
-          <label class="field"><span data-i18n="text_size"></span><div class="range-row"><input type="range" id="textSize" min="0.7" max="1.3" step="0.05" value="1"><output for="textSize" id="textSizeOut">100%</output></div></label>
+          <label class="field"><span data-i18n="text_size">Text size</span><div class="range-row"><input type="range" id="textSize" min="0.7" max="1.3" step="0.05" value="1"><output for="textSize" id="textSizeOut">100%</output></div></label>
           <div class="row">
-            <label class="check"><input type="checkbox" id="outline"> <span data-i18n="outline_label"></span></label>
-            <label class="check"><input type="checkbox" id="shadow"> <span data-i18n="shadow_label"></span></label>
-            <label class="check"><input type="checkbox" id="plate"> <span data-i18n="plate_label"></span></label>
+            <label class="check"><input type="checkbox" id="outline"> <span data-i18n="outline_label">Outline around the letters</span></label>
+            <label class="check"><input type="checkbox" id="shadow"> <span data-i18n="shadow_label">Shadow</span></label>
+            <label class="check"><input type="checkbox" id="plate"> <span data-i18n="plate_label">Colour band behind the text</span></label>
           </div>
-          <div class="row"><button class="btn btn-sm btn-ghost" id="textReset" type="button" hidden><span aria-hidden="true">↺</span> <span data-i18n="text_reset"></span></button></div>
+          <div class="row"><button class="btn btn-sm btn-ghost" id="textReset" type="button" hidden><span aria-hidden="true">↺</span> <span data-i18n="text_reset">Use the sample text</span></button></div>
         </section>
 
         <section class="card stack" aria-labelledby="photoH">
-          <h2 class="mb0" id="photoH" data-i18n="photo_title"></h2>
+          <h2 class="mb0" id="photoH" data-i18n="photo_title">Photo and layout</h2>
           <div class="img-row">
             <div class="thumb-box" id="photoThumb"></div>
             <div class="stack">
               <div class="row">
-                <button class="btn" id="photoAdd" type="button"><span aria-hidden="true">📷</span> <span id="photoAddTxt" data-i18n="photo_add"></span></button>
-                <button class="btn btn-sm btn-danger" id="photoRemove" type="button" data-i18n="img_remove" hidden></button>
+                <button class="btn" id="photoAdd" type="button"><span aria-hidden="true">📷</span> <span id="photoAddTxt" data-i18n="photo_add">Add photo or screenshot</span></button>
+                <button class="btn btn-sm btn-danger" id="photoRemove" type="button" data-i18n="img_remove" hidden>Remove</button>
               </div>
-              <label class="field" id="zoomField" hidden><span data-i18n="photo_zoom"></span><input type="range" id="photoZoom" min="1" max="3" step="0.05" value="1"></label>
-              <p class="tiny muted mb0" data-i18n="photo_hint"></p>
+              <label class="field" id="zoomField" hidden><span data-i18n="photo_zoom">Zoom</span><input type="range" id="photoZoom" min="1" max="3" step="0.05" value="1"></label>
+              <p class="tiny muted mb0" data-i18n="photo_hint">Drag the photo on the thumbnail to move it. A close-up face with a clear expression gets more clicks.</p>
             </div>
           </div>
           <p class="callout warning small mb0" id="photoWarn" hidden></p>
-          <div class="field"><span data-i18n="layout_label"></span>
+          <div class="field"><span data-i18n="layout_label">Layout</span>
             <div class="seg" id="layoutSeg" role="group" data-i18n-aria-label="layout_label">
-              <button type="button" data-layout="left" data-i18n="lay_left"></button>
-              <button type="button" data-layout="right" data-i18n="lay_right"></button>
-              <button type="button" data-layout="full" data-i18n="lay_full"></button>
-              <button type="button" data-layout="split" data-i18n="lay_split"></button>
+              <button type="button" data-layout="left" data-i18n="lay_left">Photo left</button>
+              <button type="button" data-layout="right" data-i18n="lay_right">Photo right</button>
+              <button type="button" data-layout="full" data-i18n="lay_full">Full photo</button>
+              <button type="button" data-layout="split" data-i18n="lay_split">Slanted split</button>
             </div>
           </div>
-          <div class="field" id="shapeField"><span data-i18n="shape_label"></span>
+          <div class="field" id="shapeField"><span data-i18n="shape_label">Photo shape</span>
             <div class="seg" id="shapeSeg" role="group" data-i18n-aria-label="shape_label">
-              <button type="button" data-shape="rect" data-i18n="shape_rect"></button>
-              <button type="button" data-shape="round" data-i18n="shape_round"></button>
-              <button type="button" data-shape="circle" data-i18n="shape_circle"></button>
+              <button type="button" data-shape="rect" data-i18n="shape_rect">Straight</button>
+              <button type="button" data-shape="round" data-i18n="shape_round">Rounded</button>
+              <button type="button" data-shape="circle" data-i18n="shape_circle">Circle</button>
             </div>
           </div>
         </section>
 
         <section class="card stack" aria-labelledby="stH">
-          <h2 class="mb0" id="stH" data-i18n="stickers_title"></h2>
+          <h2 class="mb0" id="stH" data-i18n="stickers_title">Stickers</h2>
           <div class="stack" id="stickers"></div>
         </section>
 
         <section class="card stack" aria-labelledby="brandH">
-          <h2 class="mb0" id="brandH" data-i18n="brand_title"></h2>
-          <label class="check"><input type="checkbox" id="brandOn"> <span data-i18n="brand_on"></span></label>
-          <label class="field"><span data-i18n="channel_label"></span><input type="text" id="channel" dir="auto" maxlength="60" class="no-i18n" autocomplete="off"></label>
+          <h2 class="mb0" id="brandH" data-i18n="brand_title">Channel strip</h2>
+          <label class="check"><input type="checkbox" id="brandOn"> <span data-i18n="brand_on">Show the channel name</span></label>
+          <label class="field"><span data-i18n="channel_label">Channel name</span><input type="text" id="channel" dir="auto" maxlength="60" class="no-i18n" autocomplete="off"></label>
           <div class="img-row">
             <div class="thumb-box" id="logoThumb"></div>
             <div class="stack">
-              <strong class="small" data-i18n="logo_label"></strong>
+              <strong class="small" data-i18n="logo_label">Channel logo</strong>
               <div class="row">
-                <button class="btn btn-sm" id="logoAdd" type="button"><span aria-hidden="true">🏷️</span> <span data-i18n="logo_add"></span></button>
-                <button class="btn btn-sm btn-danger" id="logoRemove" type="button" data-i18n="img_remove" hidden></button>
+                <button class="btn btn-sm" id="logoAdd" type="button"><span aria-hidden="true">🏷️</span> <span data-i18n="logo_add">Add logo</span></button>
+                <button class="btn btn-sm btn-danger" id="logoRemove" type="button" data-i18n="img_remove" hidden>Remove</button>
               </div>
             </div>
           </div>
-          <div class="field"><span data-i18n="brand_pos"></span>
+          <div class="field"><span data-i18n="brand_pos">Strip position</span>
             <div class="seg" id="brandPosSeg" role="group" data-i18n-aria-label="brand_pos">
-              <button type="button" data-pos="auto" data-i18n="brand_auto"></button>
-              <button type="button" data-pos="top" data-i18n="pos_t"></button>
-              <button type="button" data-pos="bottom" data-i18n="pos_b"></button>
+              <button type="button" data-pos="auto" data-i18n="brand_auto">Auto</button>
+              <button type="button" data-pos="top" data-i18n="pos_t">Top</button>
+              <button type="button" data-pos="bottom" data-i18n="pos_b">Bottom</button>
             </div>
           </div>
         </section>
 
         <section class="card stack" aria-labelledby="styleH">
-          <h2 class="mb0" id="styleH" data-i18n="style_title"></h2>
+          <h2 class="mb0" id="styleH" data-i18n="style_title">Colours</h2>
           <div class="col-grid">
-            <label class="col-field"><input type="color" id="colBg"> <span data-i18n="col_bg"></span></label>
-            <label class="col-field"><input type="color" id="colText"> <span data-i18n="col_text"></span></label>
-            <label class="col-field"><input type="color" id="colHi"> <span data-i18n="col_hi"></span></label>
-            <label class="col-field"><input type="color" id="colOutline"> <span data-i18n="col_outline"></span></label>
+            <label class="col-field"><input type="color" id="colBg"> <span data-i18n="col_bg">Background</span></label>
+            <label class="col-field"><input type="color" id="colText"> <span data-i18n="col_text">Headline</span></label>
+            <label class="col-field"><input type="color" id="colHi"> <span data-i18n="col_hi">Highlight word</span></label>
+            <label class="col-field"><input type="color" id="colOutline"> <span data-i18n="col_outline">Outline</span></label>
           </div>
-          <div class="row"><button class="btn btn-sm" id="colReset" type="button"><span aria-hidden="true">↺</span> <span data-i18n="col_reset"></span></button></div>
+          <div class="row"><button class="btn btn-sm" id="colReset" type="button"><span aria-hidden="true">↺</span> <span data-i18n="col_reset">Back to template colours</span></button></div>
         </section>
       </div>
     </div>
 
     <details class="card no-print" id="helpBox">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use / Thumbnail tips</strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Pick a template, add your photo and type a 3–6 word headline. Put the one word that matters most in the highlight colour.</li>
+        <li data-i18n="tip2">A face with a clear expression (surprise, joy, worry) and eyes looking at the camera gets more clicks. Zoom in on the face.</li>
+        <li data-i18n="tip3">Do not repeat the video title. The thumbnail should add something: a result, a number, a question or a before and after.</li>
+        <li data-i18n="tip4">Check the small 160 px preview. Most people see your thumbnail that small on a phone. Keep the bottom-right corner free for the time badge.</li>
+        <li data-i18n="tip5">Save 2–3 versions with different headlines and upload the one your friends read fastest. YouTube Studio can also test thumbnails for you.</li>
+        <li data-i18n="tip6">Promise only what the video delivers. Clickbait brings clicks today but loses watch time and trust tomorrow.</li>
       </ul>
       <div class="row spread" style="margin-top:10px">
         <span class="small muted" data-i18n="saved_local"></span>
@@ -308,6 +309,15 @@
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About YouTube Thumbnail Maker</h2>
+    <p>Click-worthy YouTube thumbnails and Shorts covers with a big Hindi or regional headline, stickers and your photo, all on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is YouTube Thumbnail Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

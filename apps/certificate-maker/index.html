@@ -115,110 +115,111 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Certificate Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make beautiful certificates for the whole class in one go: type the names, pick a design, then print them all or save as PNG.</p>
 
     <details class="card help no-print" id="help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
+        <li data-i18n="help_1">Type or paste the names, one per line. Add a position after a dash, like "Aarav Sharma - 1st". 1st, 2nd and 3rd also get a gold, silver or bronze seal.</li>
+        <li data-i18n="help_2">Choose the certificate type and a design. The title and message change by themselves, and you can still edit them.</li>
         <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_4">"Print all" puts each certificate on its own A4 landscape page. In the print window turn on "Background graphics" for full colour, or choose "Save as PDF".</li>
+        <li data-i18n="help_5">Classroom idea: after a quiz or sports day, let students type the winners list and pick the design, then show each certificate full screen on the smartboard during the prize ceremony.</li>
+        <li data-i18n="help_6">Want the certificate in English while the app is in your language? Choose English under "Certificate language".</li>
       </ul>
     </details>
 
     <div class="cm-layout" style="margin-top:16px">
       <section class="cm-form">
         <div class="card">
-          <h2 id="design-h" data-i18n="sec_design"></h2>
+          <h2 id="design-h" data-i18n="sec_design">Design</h2>
           <div class="designs" id="designs" role="group" data-i18n-aria-label="designs_aria"></div>
         </div>
 
         <div class="card">
           <div class="head-row">
-            <h2><label for="names" data-i18n="sec_names"></label></h2>
+            <h2><label for="names" data-i18n="sec_names">Names</label></h2>
             <span class="badge primary count-badge" id="count" aria-live="polite"></span>
           </div>
           <textarea id="names" class="no-i18n" rows="7" spellcheck="false" data-i18n-aria-label="f_names"></textarea>
-          <p class="hint" data-i18n="f_names_hint"></p>
+          <p class="hint" data-i18n="f_names_hint">Add a position after a dash: "Aarav Sharma - 1st". You can also paste a column from Excel.</p>
           <p class="callout warning small warn-line" id="names-warn" hidden></p>
         </div>
 
         <div class="card">
-          <h2 data-i18n="sec_text"></h2>
+          <h2 data-i18n="sec_text">Certificate text</h2>
           <div class="two">
             <div class="field">
-              <label for="type" data-i18n="f_type"></label>
+              <label for="type" data-i18n="f_type">Certificate type</label>
               <select id="type">
-                <option value="merit" data-i18n="type_merit"></option>
-                <option value="participation" data-i18n="type_participation"></option>
-                <option value="appreciation" data-i18n="type_appreciation"></option>
-                <option value="excellence" data-i18n="type_excellence"></option>
-                <option value="completion" data-i18n="type_completion"></option>
+                <option value="merit" data-i18n="type_merit">Merit</option>
+                <option value="participation" data-i18n="type_participation">Participation</option>
+                <option value="appreciation" data-i18n="type_appreciation">Appreciation</option>
+                <option value="excellence" data-i18n="type_excellence">Excellence</option>
+                <option value="completion" data-i18n="type_completion">Completion</option>
               </select>
             </div>
             <div class="field">
-              <label for="certlang" data-i18n="f_certlang"></label>
+              <label for="certlang" data-i18n="f_certlang">Certificate language</label>
               <select id="certlang">
-                <option value="ui" data-i18n="certlang_ui"></option>
-                <option value="en" data-i18n="certlang_en"></option>
+                <option value="ui" data-i18n="certlang_ui">Same as the app</option>
+                <option value="en" data-i18n="certlang_en">English</option>
               </select>
             </div>
           </div>
           <div class="field">
-            <label for="title" data-i18n="f_title"></label>
+            <label for="title" data-i18n="f_title">Title on the certificate</label>
             <input type="text" id="title" class="no-i18n" maxlength="90" autocomplete="off">
           </div>
           <div class="field">
-            <label for="event" data-i18n="f_event"></label>
+            <label for="event" data-i18n="f_event">Event or reason</label>
             <input type="text" id="event" class="no-i18n" maxlength="120" autocomplete="off">
           </div>
           <div class="field">
-            <label for="message" data-i18n="f_message"></label>
+            <label for="message" data-i18n="f_message">Message</label>
             <textarea id="message" class="no-i18n" rows="3" maxlength="400"></textarea>
             <div class="msg-tools">
               <p class="hint" data-i18n="f_message_hint"></p>
-              <button type="button" class="btn btn-sm" id="msg-default" data-i18n="msg_default"></button>
+              <button type="button" class="btn btn-sm" id="msg-default" data-i18n="msg_default">Use default text</button>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <h2 data-i18n="sec_school"></h2>
+          <h2 data-i18n="sec_school">School, signatures and date</h2>
           <div class="field">
-            <label for="school" data-i18n="f_school"></label>
+            <label for="school" data-i18n="f_school">School name</label>
             <input type="text" id="school" class="no-i18n" maxlength="120" autocomplete="organization">
           </div>
           <div class="field">
-            <span class="hint" id="logo-label" data-i18n="f_logo"></span>
+            <span class="hint" id="logo-label" data-i18n="f_logo">School logo (optional)</span>
             <div class="logo-row">
               <img id="logo-thumb" class="logo-thumb" alt="" hidden>
-              <button type="button" class="btn" id="logo-add"><span aria-hidden="true">🖼</span> <span data-i18n="logo_add"></span></button>
-              <button type="button" class="btn btn-danger" id="logo-remove" data-i18n="logo_remove" hidden></button>
+              <button type="button" class="btn" id="logo-add"><span aria-hidden="true">🖼</span> <span data-i18n="logo_add">Add logo</span></button>
+              <button type="button" class="btn btn-danger" id="logo-remove" data-i18n="logo_remove" hidden>Remove logo</button>
             </div>
           </div>
           <div class="field">
-            <label for="date" data-i18n="f_date"></label>
+            <label for="date" data-i18n="f_date">Date on the certificate</label>
             <input type="date" id="date">
-            <span class="hint" data-i18n="f_date_hint"></span>
+            <span class="hint" data-i18n="f_date_hint">Leave it empty to hide the date.</span>
           </div>
           <fieldset>
-            <legend data-i18n="f_sig1"></legend>
+            <legend data-i18n="f_sig1">Signature 1</legend>
             <div class="two">
-              <div class="field"><label for="sig1n" data-i18n="f_sig_name"></label><input type="text" id="sig1n" class="no-i18n" maxlength="60"></div>
-              <div class="field"><label for="sig1r" data-i18n="f_sig_role"></label><input type="text" id="sig1r" class="no-i18n" maxlength="60"></div>
+              <div class="field"><label for="sig1n" data-i18n="f_sig_name">Name</label><input type="text" id="sig1n" class="no-i18n" maxlength="60"></div>
+              <div class="field"><label for="sig1r" data-i18n="f_sig_role">Designation</label><input type="text" id="sig1r" class="no-i18n" maxlength="60"></div>
             </div>
           </fieldset>
           <fieldset>
-            <legend data-i18n="f_sig2"></legend>
+            <legend data-i18n="f_sig2">Signature 2</legend>
             <div class="two">
-              <div class="field"><label for="sig2n" data-i18n="f_sig_name"></label><input type="text" id="sig2n" class="no-i18n" maxlength="60"></div>
-              <div class="field"><label for="sig2r" data-i18n="f_sig_role"></label><input type="text" id="sig2r" class="no-i18n" maxlength="60"></div>
+              <div class="field"><label for="sig2n" data-i18n="f_sig_name">Name</label><input type="text" id="sig2n" class="no-i18n" maxlength="60"></div>
+              <div class="field"><label for="sig2r" data-i18n="f_sig_role">Designation</label><input type="text" id="sig2r" class="no-i18n" maxlength="60"></div>
             </div>
           </fieldset>
-          <label class="check" style="margin-top:12px"><input type="checkbox" id="seal"> <span data-i18n="f_seal"></span></label>
+          <label class="check" style="margin-top:12px"><input type="checkbox" id="seal"> <span data-i18n="f_seal">Show the seal</span></label>
         </div>
 
         <div class="card row spread">
@@ -228,7 +229,7 @@
       </section>
 
       <section class="card cm-preview" aria-labelledby="prev-h">
-        <h2 id="prev-h" data-i18n="sec_preview"></h2>
+        <h2 id="prev-h" data-i18n="sec_preview">Preview</h2>
         <div class="cert-stage" id="stage">
           <div class="cert-view" id="view"><div class="cert-scale" id="scale"></div></div>
           <div class="stage-nav">
@@ -238,18 +239,27 @@
             <button type="button" class="btn" id="fs" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span></button>
           </div>
         </div>
-        <p class="callout accent small" id="empty-note" hidden data-i18n="no_names" style="margin-top:10px"></p>
+        <p class="callout accent small" id="empty-note" hidden data-i18n="no_names" style="margin-top:10px">Type at least one name to make certificates.</p>
         <div class="actions">
-          <button type="button" class="btn btn-primary btn-lg" id="print-all"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print_all"></span> <span id="print-n"></span></button>
-          <button type="button" class="btn" id="print-one"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print_one"></span></button>
-          <button type="button" class="btn btn-accent" id="png"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png"></span></button>
+          <button type="button" class="btn btn-primary btn-lg" id="print-all"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print_all">Print all</span> <span id="print-n"></span></button>
+          <button type="button" class="btn" id="print-one"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print_one">Print this one</span></button>
+          <button type="button" class="btn btn-accent" id="png"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">Save as PNG</span></button>
         </div>
-        <p class="tiny muted" style="margin:10px 0 0" data-i18n="print_tip"></p>
-        <p class="tiny muted" style="margin:4px 0 0" data-i18n="keys_tip"></p>
+        <p class="tiny muted" style="margin:10px 0 0" data-i18n="print_tip">In the print window choose A4, Landscape and margins "None", and turn on "Background graphics".</p>
+        <p class="tiny muted" style="margin:4px 0 0" data-i18n="keys_tip">Tip: use the arrow keys to move between certificates, even in full screen.</p>
       </section>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Certificate Maker</h2>
+    <p>Print merit, participation and other certificates for a whole class at once. 5 designs, 12 languages, PNG too.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Certificate Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

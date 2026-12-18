@@ -239,12 +239,13 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Attendance Register</h1>
+    <p class="edu-intro" data-i18n="intro">Take class attendance in seconds, see monthly totals and attendance %, and print the register. Everything stays on this device.</p>
 
     <section class="card bar">
       <div class="row">
         <div class="bar-cls">
-          <label for="class-sel" data-i18n="class_label"></label>
+          <label for="class-sel" data-i18n="class_label">Class</label>
           <select id="class-sel" class="no-i18n"></select>
         </div>
         <button type="button" class="btn" id="fs-btn" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span> <span class="fs-txt" data-i18n="fullscreen"></span></button>
@@ -253,9 +254,9 @@
     </section>
 
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-day" data-tab="day" aria-controls="p-day"><span class="ti" aria-hidden="true">✅</span><span data-i18n="tab_day"></span></button>
-      <button type="button" role="tab" id="tab-month" data-tab="month" aria-controls="p-month"><span class="ti" aria-hidden="true">📅</span><span data-i18n="tab_month"></span></button>
-      <button type="button" role="tab" id="tab-students" data-tab="students" aria-controls="p-students"><span class="ti" aria-hidden="true">👥</span><span data-i18n="tab_students"></span></button>
+      <button type="button" role="tab" id="tab-day" data-tab="day" aria-controls="p-day"><span class="ti" aria-hidden="true">✅</span><span data-i18n="tab_day">Daily</span></button>
+      <button type="button" role="tab" id="tab-month" data-tab="month" aria-controls="p-month"><span class="ti" aria-hidden="true">📅</span><span data-i18n="tab_month">Monthly</span></button>
+      <button type="button" role="tab" id="tab-students" data-tab="students" aria-controls="p-students"><span class="ti" aria-hidden="true">👥</span><span data-i18n="tab_students">Students</span></button>
     </div>
 
     <!-- DAILY -->
@@ -265,29 +266,29 @@
           <button type="button" class="btn navbtn" id="day-prev" data-i18n-aria-label="prev_day" data-i18n-title="prev_day"><span class="flip" aria-hidden="true">‹</span></button>
           <input type="date" id="day-date" data-i18n-aria-label="date_label">
           <button type="button" class="btn navbtn" id="day-next" data-i18n-aria-label="next_day" data-i18n-title="next_day"><span class="flip" aria-hidden="true">›</span></button>
-          <button type="button" class="btn" id="day-today" data-i18n="today"></button>
+          <button type="button" class="btn" id="day-today" data-i18n="today">Today</button>
         </div>
         <p class="day-long" id="day-long"></p>
-        <div class="callout" id="sample-note" hidden><span data-i18n="sample_note"></span></div>
-        <div class="callout warning" id="day-future" hidden><span data-i18n="future_note"></span></div>
+        <div class="callout" id="sample-note" hidden><span data-i18n="sample_note">This is a sample class with made-up attendance, so you can try the app. Add your own class in the Students tab, then delete the sample.</span></div>
+        <div class="callout warning" id="day-future" hidden><span data-i18n="future_note">This date is in the future.</span></div>
         <div class="callout accent row spread" id="day-holiday" hidden>
           <strong id="day-holiday-txt"></strong>
-          <button type="button" class="btn btn-sm" id="day-unholiday" data-i18n="take_anyway"></button>
+          <button type="button" class="btn btn-sm" id="day-unholiday" data-i18n="take_anyway">Take attendance on this day</button>
         </div>
         <div class="callout row spread" id="day-empty" hidden>
-          <span data-i18n="no_students"></span>
-          <button type="button" class="btn btn-primary btn-sm" id="day-go-students" data-i18n="go_students"></button>
+          <span data-i18n="no_students">This class has no students yet.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="day-go-students" data-i18n="go_students">Add students</button>
         </div>
         <div id="day-work" class="stack">
           <div class="sum" id="day-sum" aria-live="polite"></div>
           <div class="day-actions">
-            <button type="button" class="btn btn-primary btn-lg" id="all-present"><span aria-hidden="true">✓</span> <span data-i18n="mark_all"></span></button>
-            <button type="button" class="btn" id="copy-absent"><span aria-hidden="true">📋</span> <span data-i18n="copy_absent"></span></button>
-            <button type="button" class="btn" id="day-make-holiday" data-i18n="make_holiday"></button>
-            <button type="button" class="btn btn-danger" id="clear-day" data-i18n="clear_day"></button>
+            <button type="button" class="btn btn-primary btn-lg" id="all-present"><span aria-hidden="true">✓</span> <span data-i18n="mark_all">Mark all present</span></button>
+            <button type="button" class="btn" id="copy-absent"><span aria-hidden="true">📋</span> <span data-i18n="copy_absent">Copy absent list</span></button>
+            <button type="button" class="btn" id="day-make-holiday" data-i18n="make_holiday">Mark as holiday</button>
+            <button type="button" class="btn btn-danger" id="clear-day" data-i18n="clear_day">Clear this day</button>
           </div>
           <div class="search"><input type="search" id="day-search" data-i18n-placeholder="search_ph" data-i18n-aria-label="search"></div>
-          <p class="muted small mb0" data-i18n="tap_hint"></p>
+          <p class="muted small mb0" data-i18n="tap_hint">Tap a name to change it: Present → Absent → Late → Leave → not marked.</p>
           <div class="day-grid" id="day-grid"></div>
           <p class="muted" id="day-nomatch" hidden></p>
         </div>
@@ -304,30 +305,30 @@
             <button type="button" class="btn navbtn" id="m-next" data-i18n-aria-label="next_month" data-i18n-title="next_month"><span class="flip" aria-hidden="true">›</span></button>
           </div>
           <div class="row">
-            <button type="button" class="btn" id="export-csv"><span aria-hidden="true">⬇</span> <span data-i18n="export_csv"></span></button>
-            <button type="button" class="btn btn-primary" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print_register"></span></button>
+            <button type="button" class="btn" id="export-csv"><span aria-hidden="true">⬇</span> <span data-i18n="export_csv">Export CSV</span></button>
+            <button type="button" class="btn btn-primary" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print_register">Print register</span></button>
           </div>
         </div>
         <div class="tiles" aria-live="polite">
-          <div class="stat"><div class="stat-l" data-i18n="stat_days"></div><div class="stat-v" id="m-days"></div></div>
-          <div class="stat"><div class="stat-l" data-i18n="stat_avg"></div><div class="stat-v" id="m-avg"></div></div>
+          <div class="stat"><div class="stat-l" data-i18n="stat_days">Days attendance was taken</div><div class="stat-v" id="m-days"></div></div>
+          <div class="stat"><div class="stat-l" data-i18n="stat_avg">Class average</div><div class="stat-v" id="m-avg"></div></div>
           <div class="stat"><div class="stat-l" id="m-below-l"></div><div class="stat-v" id="m-below"></div></div>
         </div>
         <div class="m-opts">
-          <label class="check"><input type="checkbox" id="opt-sun"> <span data-i18n="sundays_off"></span></label>
-          <label class="check"><input type="checkbox" id="opt-leave"> <span data-i18n="leave_counts"></span></label>
-          <label class="minpct"><span data-i18n="min_pct"></span> <input type="number" id="opt-min" min="1" max="100" step="1" inputmode="numeric"></label>
+          <label class="check"><input type="checkbox" id="opt-sun"> <span data-i18n="sundays_off">Sundays and national holidays (26 Jan, 15 Aug, 2 Oct) are off</span></label>
+          <label class="check"><input type="checkbox" id="opt-leave"> <span data-i18n="leave_counts">Count leave as present</span></label>
+          <label class="minpct"><span data-i18n="min_pct">Minimum attendance %</span> <input type="number" id="opt-min" min="1" max="100" step="1" inputmode="numeric"></label>
         </div>
         <div class="search"><input type="search" id="m-search" data-i18n-placeholder="search_ph" data-i18n-aria-label="search"></div>
-        <p class="muted small mb0" data-i18n="month_hint"></p>
+        <p class="muted small mb0" data-i18n="month_hint">Tap a cell to change a mark. Tap a date at the top to make it a holiday, or a working day again.</p>
       </div>
       <div class="print-head">
-        <div><div class="ph-school no-i18n" id="ph-school"></div><h2 data-i18n="app_title"></h2></div>
+        <div><div class="ph-school no-i18n" id="ph-school"></div><h2 data-i18n="app_title">Attendance Register</h2></div>
         <div><p class="strong" id="ph-meta"></p><p id="ph-date"></p></div>
       </div>
       <div class="reg-wrap"><table class="reg" id="month-table"></table></div>
       <div class="legend" id="m-legend"></div>
-      <div class="sign-row"><span data-i18n="sign_teacher"></span><span data-i18n="sign_principal"></span></div>
+      <div class="sign-row"><span data-i18n="sign_teacher">Class teacher</span><span data-i18n="sign_principal">Principal</span></div>
     </section>
 
     <!-- STUDENTS -->
@@ -335,52 +336,52 @@
       <div class="st-grid">
         <div class="stack">
           <div class="card stack">
-            <h2 data-i18n="class_settings"></h2>
-            <label class="field"><span data-i18n="class_name"></span>
+            <h2 data-i18n="class_settings">This class</h2>
+            <label class="field"><span data-i18n="class_name">Class name</span>
               <span class="name-row"><input type="text" id="cls-name" class="no-i18n" maxlength="60" data-i18n-placeholder="class_ph"><button type="button" class="btn" id="cls-save" data-i18n="save"></button></span>
             </label>
             <div class="row">
-              <button type="button" class="btn btn-danger" id="cls-del" data-i18n="delete_class"></button>
+              <button type="button" class="btn btn-danger" id="cls-del" data-i18n="delete_class">Delete this class</button>
             </div>
           </div>
           <div class="card stack">
-            <h2 data-i18n="new_class"></h2>
-            <label class="field"><span data-i18n="class_name"></span>
-              <span class="name-row"><input type="text" id="new-class-name" class="no-i18n" maxlength="60" data-i18n-placeholder="class_ph"><button type="button" class="btn btn-primary" id="add-class" data-i18n="add_class"></button></span>
+            <h2 data-i18n="new_class">Add a new class</h2>
+            <label class="field"><span data-i18n="class_name">Class name</span>
+              <span class="name-row"><input type="text" id="new-class-name" class="no-i18n" maxlength="60" data-i18n-placeholder="class_ph"><button type="button" class="btn btn-primary" id="add-class" data-i18n="add_class">Add class</button></span>
             </label>
           </div>
           <div class="card stack">
-            <h2 data-i18n="paste_title"></h2>
-            <p class="muted small mb0" data-i18n="paste_help"></p>
+            <h2 data-i18n="paste_title">Paste a list of students</h2>
+            <p class="muted small mb0" data-i18n="paste_help">One student per line: roll no., then name. A line with only a name gets the next roll no. You can copy two columns straight from Excel or Google Sheets.</p>
             <textarea id="paste-box" class="no-i18n" data-i18n-placeholder="paste_ph" data-i18n-aria-label="paste_title"></textarea>
             <div class="row">
-              <button type="button" class="btn btn-primary" id="paste-add" data-i18n="paste_add"></button>
-              <button type="button" class="btn" id="import-csv"><span aria-hidden="true">📄</span> <span data-i18n="import_csv"></span></button>
+              <button type="button" class="btn btn-primary" id="paste-add" data-i18n="paste_add">Add these students</button>
+              <button type="button" class="btn" id="import-csv"><span aria-hidden="true">📄</span> <span data-i18n="import_csv">Import CSV</span></button>
             </div>
-            <p class="muted small mb0" data-i18n="csv_help"></p>
+            <p class="muted small mb0" data-i18n="csv_help">Or import a CSV file with roll no. and name columns. A header row is skipped.</p>
           </div>
         </div>
         <div class="stack">
           <div class="card stack">
-            <div class="row spread"><h2 class="mb0" data-i18n="tab_students"></h2><span class="badge primary" id="stu-count"></span></div>
+            <div class="row spread"><h2 class="mb0" data-i18n="tab_students">Students</h2><span class="badge primary" id="stu-count"></span></div>
             <form class="inline-form" id="one-form">
-              <label class="field"><span data-i18n="roll_ph"></span><input type="text" id="one-roll" class="no-i18n" maxlength="8" inputmode="numeric"></label>
-              <label class="field"><span data-i18n="name_ph"></span><input type="text" id="one-name" class="no-i18n" maxlength="80"></label>
+              <label class="field"><span data-i18n="roll_ph">Roll</span><input type="text" id="one-roll" class="no-i18n" maxlength="8" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="name_ph">Student name</span><input type="text" id="one-name" class="no-i18n" maxlength="80"></label>
               <button type="submit" class="btn btn-primary" id="one-add" data-i18n="add"></button>
             </form>
             <div class="callout warning" id="dup-warn" hidden></div>
             <div class="slist" id="stu-list"></div>
           </div>
           <div class="card stack">
-            <label class="field"><span data-i18n="school_name"></span>
+            <label class="field"><span data-i18n="school_name">School name (shown on the printed register)</span>
               <input type="text" id="school" class="no-i18n" maxlength="100" data-i18n-placeholder="school_ph"></label>
           </div>
           <div class="card stack">
-            <h2 data-i18n="backup_title"></h2>
-            <p class="muted small mb0" data-i18n="backup_help"></p>
+            <h2 data-i18n="backup_title">Backup and restore</h2>
+            <p class="muted small mb0" data-i18n="backup_help">Attendance is saved only in this browser. Download a backup every week, and restore it on a new phone or computer.</p>
             <div class="row">
-              <button type="button" class="btn btn-primary" id="backup-btn"><span aria-hidden="true">💾</span> <span data-i18n="backup_dl"></span></button>
-              <button type="button" class="btn" id="restore-btn" data-i18n="restore"></button>
+              <button type="button" class="btn btn-primary" id="backup-btn"><span aria-hidden="true">💾</span> <span data-i18n="backup_dl">Download backup</span></button>
+              <button type="button" class="btn" id="restore-btn" data-i18n="restore">Restore backup</button>
               <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
             </div>
           </div>
@@ -391,16 +392,25 @@
     <details class="card help" style="margin-top:16px">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="help_1"></li>
-        <li data-i18n="help_2"></li>
-        <li data-i18n="help_3"></li>
-        <li data-i18n="help_4"></li>
-        <li data-i18n="help_5"></li>
-        <li data-i18n="help_6"></li>
+        <li data-i18n="help_1">Make one class for each section you teach. Paste names from your school list, or import a CSV file.</li>
+        <li data-i18n="help_2">Every morning tap “Mark all present”, then tap only the students who are absent. Even 60 students take less than a minute.</li>
+        <li data-i18n="help_3">The Monthly tab shows each student’s attendance %. Rows in red are below the minimum (CBSE expects 75%), so you can talk to parents early.</li>
+        <li data-i18n="help_4">At the end of the month, print the register (A4 landscape) and sign it, or export CSV for Excel or Google Sheets.</li>
+        <li data-i18n="help_5">Classroom activity: let the class monitor take attendance on the smartboard. Then students work out their own attendance %: (days present ÷ working days) × 100.</li>
+        <li data-i18n="help_6">Your data never leaves this device. Download a backup every week so nothing is lost if the phone changes.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Attendance Register</h2>
+    <p>Take class attendance in seconds, see monthly % (75% alerts), export CSV and print the register. Data stays on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Attendance Register free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -79,12 +79,13 @@
 </head>
 <body>
   <main id="app" data-mode="sticker">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Sticker &amp; Meme Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Turn your photo into a WhatsApp-size sticker, or make a meme with bold text in any language. Your photos stay on your device: nothing is uploaded.</p>
 
     <div class="sm-top">
       <div class="seg" id="modeSeg" role="group" data-i18n-aria-label="mode_label">
-        <button type="button" id="modeSticker" data-mode="sticker" aria-pressed="true"><span aria-hidden="true">🏷️</span> <span data-i18n="mode_sticker"></span></button>
-        <button type="button" id="modeMeme" data-mode="meme" aria-pressed="false"><span aria-hidden="true">😄</span> <span data-i18n="mode_meme"></span></button>
+        <button type="button" id="modeSticker" data-mode="sticker" aria-pressed="true"><span aria-hidden="true">🏷️</span> <span data-i18n="mode_sticker">Sticker</span></button>
+        <button type="button" id="modeMeme" data-mode="meme" aria-pressed="false"><span aria-hidden="true">😄</span> <span data-i18n="mode_meme">Meme</span></button>
       </div>
       <button type="button" class="btn btn-ghost" id="resetBtn"><span aria-hidden="true">↺</span> <span data-i18n="reset"></span></button>
     </div>
@@ -92,88 +93,97 @@
     <div class="sm-layout">
       <section class="card stack sm-stagecard">
         <div class="sm-stage"><canvas id="cv" width="512" height="512" role="img" data-i18n-aria-label="preview_label" data-rev="0"></canvas></div>
-        <p class="muted small sm-note" data-i18n="stage_hint"></p>
-        <p class="callout warning small sm-note" data-i18n="fair_note"></p>
+        <p class="muted small sm-note" data-i18n="stage_hint">Drag with your finger or mouse: the photo moves inside the sticker, and text or emoji go where you put them.</p>
+        <p class="callout warning small sm-note" data-i18n="fair_note">Use your own photos, or photos you have permission to use. Do not make hurtful memes or stickers of real people.</p>
       </section>
 
       <div class="sm-side">
         <section class="card stack">
-          <h2 data-i18n="photo_title"></h2>
+          <h2 data-i18n="photo_title">Photo</h2>
           <div class="sm-btns">
-            <button type="button" class="btn btn-primary" id="pickBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_pick"></span></button>
-            <button type="button" class="btn" id="sampleBtn" data-i18n="btn_sample"></button>
-            <button type="button" class="btn" id="plainBtn" data-i18n="btn_plain"></button>
+            <button type="button" class="btn btn-primary" id="pickBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_pick">Choose a photo</span></button>
+            <button type="button" class="btn" id="sampleBtn" data-i18n="btn_sample">Use the sample picture</button>
+            <button type="button" class="btn" id="plainBtn" data-i18n="btn_plain">Plain colour background</button>
           </div>
           <input type="file" id="file" accept="image/*" hidden>
-          <div class="sm-row" id="colorRow"><label for="bgColor" data-i18n="bg_color"></label><input type="color" id="bgColor" value="#1d4ed8"></div>
-          <div class="sm-row" id="zoomRow"><label for="zoom" data-i18n="zoom"></label><input type="range" id="zoom" min="1" max="4" step="0.05" value="1"></div>
+          <div class="sm-row" id="colorRow"><label for="bgColor" data-i18n="bg_color">Background colour</label><input type="color" id="bgColor" value="#1d4ed8"></div>
+          <div class="sm-row" id="zoomRow"><label for="zoom" data-i18n="zoom">Zoom in</label><input type="range" id="zoom" min="1" max="4" step="0.05" value="1"></div>
           <div class="callout danger" id="msg" role="alert" hidden></div>
         </section>
 
         <section class="card stack" id="shapeCard">
-          <h2 data-i18n="shape_title"></h2>
+          <h2 data-i18n="shape_title">Shape</h2>
           <div class="seg sm-seg" id="shapeSeg" role="group" data-i18n-aria-label="shape_title">
-            <button type="button" data-shape="square" aria-pressed="false" data-i18n="shape_square"></button>
-            <button type="button" data-shape="round" aria-pressed="false" data-i18n="shape_round"></button>
-            <button type="button" data-shape="circle" aria-pressed="true" data-i18n="shape_circle"></button>
+            <button type="button" data-shape="square" aria-pressed="false" data-i18n="shape_square">Square</button>
+            <button type="button" data-shape="round" aria-pressed="false" data-i18n="shape_round">Rounded</button>
+            <button type="button" data-shape="circle" aria-pressed="true" data-i18n="shape_circle">Circle</button>
           </div>
-          <label class="check"><input type="checkbox" id="outline" checked> <span data-i18n="outline"></span></label>
+          <label class="check"><input type="checkbox" id="outline" checked> <span data-i18n="outline">White border around the sticker</span></label>
         </section>
 
         <section class="card stack" id="memeCard" hidden>
-          <h2 data-i18n="meme_title"></h2>
-          <div class="field"><label for="topText" data-i18n="top_text"></label><input type="text" id="topText" class="no-i18n" maxlength="120" autocomplete="off"></div>
-          <div class="field"><label for="botText" data-i18n="bottom_text"></label><input type="text" id="botText" class="no-i18n" maxlength="120" autocomplete="off"></div>
+          <h2 data-i18n="meme_title">Meme text</h2>
+          <div class="field"><label for="topText" data-i18n="top_text">Top text</label><input type="text" id="topText" class="no-i18n" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="botText" data-i18n="bottom_text">Bottom text</label><input type="text" id="botText" class="no-i18n" maxlength="120" autocomplete="off"></div>
         </section>
 
         <section class="card stack">
-          <h2 data-i18n="text_title"></h2>
+          <h2 data-i18n="text_title">Text and emoji</h2>
           <div class="sm-add">
             <input type="text" id="newText" maxlength="80" autocomplete="off" data-i18n-placeholder="new_text_ph" data-i18n-aria-label="new_text_ph">
-            <button type="button" class="btn btn-primary" id="addText" data-i18n="btn_add_text"></button>
+            <button type="button" class="btn btn-primary" id="addText" data-i18n="btn_add_text">Add text</button>
           </div>
           <div>
-            <div class="small muted" data-i18n="emoji_label" style="margin-bottom:6px"></div>
+            <div class="small muted" data-i18n="emoji_label" style="margin-bottom:6px">Add an emoji</div>
             <div class="sm-emoji no-i18n" id="emojiRow"></div>
           </div>
-          <p class="muted small sm-note" id="selNone" data-i18n="sel_none"></p>
+          <p class="muted small sm-note" id="selNone" data-i18n="sel_none">Tap a text or emoji on the picture to change it.</p>
           <div class="sm-ed" id="itemEd" hidden>
-            <b data-i18n="sel_title"></b>
-            <div class="field" id="itTextField"><label for="itText" data-i18n="it_text"></label><input type="text" id="itText" class="no-i18n" maxlength="80" autocomplete="off"></div>
-            <div class="sm-row"><label for="itSize" data-i18n="it_size"></label><input type="range" id="itSize" min="4" max="40" step="1" value="12"></div>
+            <b data-i18n="sel_title">Selected item</b>
+            <div class="field" id="itTextField"><label for="itText" data-i18n="it_text">Words</label><input type="text" id="itText" class="no-i18n" maxlength="80" autocomplete="off"></div>
+            <div class="sm-row"><label for="itSize" data-i18n="it_size">Size</label><input type="range" id="itSize" min="4" max="40" step="1" value="12"></div>
             <div class="sm-row" id="itColors">
-              <label for="itColor" data-i18n="it_color"></label><input type="color" id="itColor" value="#ffffff">
-              <label for="itStroke" data-i18n="it_stroke"></label><input type="color" id="itStroke" value="#111827">
+              <label for="itColor" data-i18n="it_color">Colour</label><input type="color" id="itColor" value="#ffffff">
+              <label for="itStroke" data-i18n="it_stroke">Outline colour</label><input type="color" id="itStroke" value="#111827">
             </div>
-            <button type="button" class="btn btn-danger btn-sm" id="itDel" style="min-height:40px"><span aria-hidden="true">🗑️</span> <span data-i18n="btn_remove"></span></button>
+            <button type="button" class="btn btn-danger btn-sm" id="itDel" style="min-height:40px"><span aria-hidden="true">🗑️</span> <span data-i18n="btn_remove">Remove this</span></button>
           </div>
         </section>
 
         <section class="card stack">
-          <h2 data-i18n="dl_title"></h2>
+          <h2 data-i18n="dl_title">Download</h2>
           <div class="sm-btns">
-            <button type="button" class="btn btn-accent" id="dlWebp"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_webp"></span></button>
-            <button type="button" class="btn btn-accent" id="dlPng"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_png"></span></button>
-            <button type="button" class="btn" id="dlJpg"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_jpg"></span></button>
+            <button type="button" class="btn btn-accent" id="dlWebp"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_webp">Download WebP</span></button>
+            <button type="button" class="btn btn-accent" id="dlPng"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_png">Download PNG</span></button>
+            <button type="button" class="btn" id="dlJpg"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_jpg">Download JPG</span></button>
           </div>
           <div class="callout success" id="dlMsg" role="status" hidden></div>
-          <p class="muted small sm-note" id="noWebp" data-i18n="no_webp" hidden></p>
-          <p class="callout small sm-note" id="waNote" data-i18n="wa_note"></p>
+          <p class="muted small sm-note" id="noWebp" data-i18n="no_webp" hidden>This browser cannot make WebP files. Use PNG.</p>
+          <p class="callout small sm-note" id="waNote" data-i18n="wa_note">Stickers are 512 × 512 pixels with a see-through background, the size WhatsApp uses. This tool makes the image files only. To add a sticker pack to WhatsApp, you need a sticker app on your phone.</p>
         </section>
       </div>
     </div>
 
     <details class="card sm-help">
-      <summary><b data-i18n="how_title"></b></summary>
+      <summary><b data-i18n="how_title">How to use and ideas</b></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
+        <li data-i18n="tip1">Sticker: choose a photo, zoom and drag it into place, pick a shape, add a few words or an emoji, then download WebP or PNG.</li>
+        <li data-i18n="tip2">Meme: choose a photo or a plain colour, type the top and bottom text. The text fits itself to the picture.</li>
+        <li data-i18n="tip3">Tap any added text on the picture to change its size and colours, or to remove it.</li>
+        <li data-i18n="tip4">Ideas: festival greetings for the family group, a "well done" sticker for students, a funny meme about your own shop or team, a birthday sticker with your own photo.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Sticker &amp; Meme Maker</h2>
+    <p>Make a 512 × 512 WhatsApp-size sticker (PNG / WebP) or a bold-text meme from your own photo, in any language. Nothing is uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Sticker &amp; Meme Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

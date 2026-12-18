@@ -146,34 +146,35 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Graph Plotter</h1>
+    <p class="edu-intro" data-i18n="intro">Type a function of x and see its graph at once. Move the sliders, zoom in and out, and let the app find zeroes, meeting points and turning points.</p>
 
     <div class="gp" id="gp">
       <div class="gp-col gp-col-a">
         <!-- functions -->
         <section class="card gp-fns" aria-labelledby="fns-h">
           <div class="gp-head">
-            <h2 id="fns-h" data-i18n="functions_h"></h2>
+            <h2 id="fns-h" data-i18n="functions_h">Functions</h2>
             <div class="row" style="gap:6px">
-              <button class="btn btn-sm btn-primary" id="add-fn" type="button">+ <span data-i18n="add_fn"></span></button>
+              <button class="btn btn-sm btn-primary" id="add-fn" type="button">+ <span data-i18n="add_fn">Add function</span></button>
               <button class="btn btn-sm btn-danger" id="reset-all" type="button" data-i18n="reset"></button>
             </div>
           </div>
           <div id="fn-list"></div>
           <div class="gp-keys no-i18n" id="keys" role="group" data-i18n-aria-label="keypad_label"></div>
-          <p class="tiny muted mb0" style="margin-top:10px" data-i18n="syntax_hint"></p>
+          <p class="tiny muted mb0" style="margin-top:10px" data-i18n="syntax_hint">Write 2x for 2 × x, x^2 for x², sqrt(x) for √x and |x| for absolute value. Also: sin, cos, tan, log (base 10), ln, exp, pi, e.</p>
         </section>
 
         <!-- sliders -->
         <section class="card gp-params" aria-labelledby="params-h">
-          <h2 id="params-h" data-i18n="params_h" style="margin-bottom:6px"></h2>
-          <p class="small muted" data-i18n="params_hint"></p>
+          <h2 id="params-h" data-i18n="params_h" style="margin-bottom:6px">Sliders a, b, c</h2>
+          <p class="small muted" data-i18n="params_hint">Use a, b or c in a function, then move the slider and watch the graph change.</p>
           <div id="params"></div>
         </section>
 
         <!-- ready examples -->
         <section class="card gp-presets" aria-labelledby="presets-h">
-          <h2 id="presets-h" data-i18n="presets_h" style="margin-bottom:10px"></h2>
+          <h2 id="presets-h" data-i18n="presets_h" style="margin-bottom:10px">Ready examples</h2>
           <div class="chips" id="presets"></div>
           <div class="callout gp-note" id="note" aria-live="polite" hidden></div>
         </section>
@@ -185,38 +186,38 @@
           <div class="gp-toolbar">
             <button class="btn gp-icon" id="zoom-in" type="button" data-i18n-title="zoom_in" data-i18n-aria-label="zoom_in">+</button>
             <button class="btn gp-icon" id="zoom-out" type="button" data-i18n-title="zoom_out" data-i18n-aria-label="zoom_out">−</button>
-            <button class="btn" id="reset-view" type="button" data-i18n="reset_view"></button>
+            <button class="btn" id="reset-view" type="button" data-i18n="reset_view">Reset view</button>
             <span class="grow"></span>
             <button class="btn gp-icon" id="fs-btn" type="button" data-i18n-title="fullscreen" data-i18n-aria-label="fullscreen">⛶</button>
-            <button class="btn" id="save-png" type="button" data-i18n="save_png"></button>
-            <button class="btn" id="share-btn" type="button" data-i18n="share_link"></button>
+            <button class="btn" id="save-png" type="button" data-i18n="save_png">Save picture</button>
+            <button class="btn" id="share-btn" type="button" data-i18n="share_link">Share link</button>
           </div>
           <div class="stage gp-stage" id="stage">
             <canvas id="plot" dir="ltr" tabindex="0" role="img" data-i18n-aria-label="graph_aria"></canvas>
           </div>
           <div class="gp-under">
-            <span class="lbl" id="angle-lbl" data-i18n="angle_label"></span>
+            <span class="lbl" id="angle-lbl" data-i18n="angle_label">Angles in</span>
             <div class="seg" role="group" aria-labelledby="angle-lbl">
-              <button type="button" id="mode-rad" aria-pressed="true" data-i18n="radians"></button>
-              <button type="button" id="mode-deg" aria-pressed="false" data-i18n="degrees"></button>
+              <button type="button" id="mode-rad" aria-pressed="true" data-i18n="radians">Radians</button>
+              <button type="button" id="mode-deg" aria-pressed="false" data-i18n="degrees">Degrees</button>
             </div>
-            <label class="check"><input type="checkbox" id="pi-axis"> <span data-i18n="pi_axis"></span></label>
+            <label class="check"><input type="checkbox" id="pi-axis"> <span data-i18n="pi_axis">Mark x-axis in π</span></label>
           </div>
           <p class="gp-readout" id="readout" aria-live="polite"></p>
         </section>
 
         <!-- special points -->
         <section class="card gp-points" aria-labelledby="points-h">
-          <h2 id="points-h" data-i18n="points_h" style="margin-bottom:6px"></h2>
-          <p class="small muted" data-i18n="points_hint"></p>
+          <h2 id="points-h" data-i18n="points_h" style="margin-bottom:6px">Special points</h2>
+          <p class="small muted" data-i18n="points_hint">The app finds these step by step (numerically) in the part of the graph you can see.</p>
           <div class="gp-checks">
-            <label class="check"><input type="checkbox" id="show-roots"> <span class="gp-dot" style="--col:var(--text)"></span><span data-i18n="show_roots"></span></label>
-            <label class="check"><input type="checkbox" id="show-inter"> <span class="gp-dot ring" style="--col:var(--text)"></span><span data-i18n="show_inter"></span></label>
-            <label class="check"><input type="checkbox" id="show-turn"> <span class="gp-dot diamond" style="--col:var(--text)"></span><span data-i18n="show_turn"></span></label>
+            <label class="check"><input type="checkbox" id="show-roots"> <span class="gp-dot" style="--col:var(--text)"></span><span data-i18n="show_roots">Cuts on the axes</span></label>
+            <label class="check"><input type="checkbox" id="show-inter"> <span class="gp-dot ring" style="--col:var(--text)"></span><span data-i18n="show_inter">Meeting points</span></label>
+            <label class="check"><input type="checkbox" id="show-turn"> <span class="gp-dot diamond" style="--col:var(--text)"></span><span data-i18n="show_turn">Turning points</span></label>
           </div>
           <div class="scroll-x">
             <table class="table" id="points-table">
-              <thead><tr><th data-i18n="col_point"></th><th class="num">x</th><th class="num">y</th></tr></thead>
+              <thead><tr><th data-i18n="col_point">Point</th><th class="num">x</th><th class="num">y</th></tr></thead>
               <tbody id="points-body"></tbody>
             </table>
           </div>
@@ -228,17 +229,17 @@
     <!-- table of values -->
     <section class="card gp-table below" aria-labelledby="tv-h">
       <div class="gp-head">
-        <h2 id="tv-h" data-i18n="table_h"></h2>
+        <h2 id="tv-h" data-i18n="table_h">Table of values</h2>
         <div class="row no-print" style="gap:6px">
-          <button class="btn btn-sm" id="tv-csv" type="button" data-i18n="tv_csv"></button>
+          <button class="btn btn-sm" id="tv-csv" type="button" data-i18n="tv_csv">Download CSV</button>
           <button class="btn btn-sm" id="tv-print" type="button" data-i18n="print"></button>
         </div>
       </div>
       <div class="gp-tv-form">
-        <label class="field field-fn"><span data-i18n="tv_fn"></span><select id="tv-fn" class="no-i18n"></select></label>
-        <label class="field"><span data-i18n="tv_from"></span><input type="number" id="tv-from" dir="ltr" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="tv_to"></span><input type="number" id="tv-to" dir="ltr" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="tv_step"></span><input type="number" id="tv-step" dir="ltr" step="any" min="0" inputmode="decimal"></label>
+        <label class="field field-fn"><span data-i18n="tv_fn">Function</span><select id="tv-fn" class="no-i18n"></select></label>
+        <label class="field"><span data-i18n="tv_from">From x =</span><input type="number" id="tv-from" dir="ltr" step="any" inputmode="decimal"></label>
+        <label class="field"><span data-i18n="tv_to">To x =</span><input type="number" id="tv-to" dir="ltr" step="any" inputmode="decimal"></label>
+        <label class="field"><span data-i18n="tv_step">Step</span><input type="number" id="tv-step" dir="ltr" step="any" min="0" inputmode="decimal"></label>
       </div>
       <div class="gp-tv-wrap" id="tv-wrap">
         <table class="table" id="tv-table">
@@ -251,24 +252,33 @@
 
     <!-- syllabus links -->
     <section class="card gp-learn below" aria-labelledby="learn-h">
-      <h2 id="learn-h" data-i18n="learn_h"></h2>
+      <h2 id="learn-h" data-i18n="learn_h">Links to your syllabus</h2>
       <div class="gp-learn-list" id="learn"></div>
     </section>
 
     <details class="card below">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Type a function of x in a box, for example 2x + 1, x^2 − 4 or sin(x). You can draw up to 8 functions. Tap the coloured dot to hide or show one.</li>
+        <li data-i18n="tip2">Drag the graph to move it. Zoom with the mouse wheel, a two-finger pinch, or the + and − buttons. Tap a curve to read its (x, y) values.</li>
+        <li data-i18n="tip3">Put a, b or c in a formula, like ax^2 + bx + c, then move the sliders and watch the graph change shape.</li>
+        <li data-i18n="tip4">The app marks zeroes, meeting points and turning points and lists them below the graph. Use the table of values to check them by hand.</li>
+        <li data-i18n="tip5">Classroom activity: show y = x². Ask students to sketch y = x² + 2, y = (x − 3)² and y = −x² on paper first, then type them in and compare.</li>
+        <li data-i18n="tip6">On a smartboard use Full screen. Save picture adds a graph to your worksheet, and Share link sends the same graph to students on WhatsApp.</li>
       </ul>
       <p class="tiny muted mb0" style="margin-top:10px" data-i18n="saved_local"></p>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Graph Plotter</h2>
+    <p>Draw graphs of y = f(x) with sliders, and find zeroes, meeting points and turning points. Linear, quadratic, trig and more.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Graph Plotter free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

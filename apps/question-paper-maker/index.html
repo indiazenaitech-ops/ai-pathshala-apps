@@ -140,65 +140,66 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout accent small" id="sampleNote" data-i18n="sample_note"></p>
+<h1 class="edu-static-title" id="edu-static-title">Question Paper Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Build a neat exam paper with sections, marks and an answer key, then print it on A4 or save it as a PDF. Type questions in any language. Nothing leaves your device.</p>
+    <p class="callout accent small" id="sampleNote" data-i18n="sample_note">This is a sample paper. Change anything, or start a blank paper below.</p>
 
     <div class="qp-layout">
       <div class="stack qp-edit">
         <section class="card stack" aria-labelledby="hHead">
-          <h2 id="hHead" data-i18n="h_head"></h2>
-          <label class="field"><b data-i18n="f_school"></b><input type="text" id="fSchool" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
-          <label class="field"><b data-i18n="f_exam"></b><input type="text" id="fExam" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
+          <h2 id="hHead" data-i18n="h_head">Paper heading</h2>
+          <label class="field"><b data-i18n="f_school">School name</b><input type="text" id="fSchool" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
+          <label class="field"><b data-i18n="f_exam">Exam name</b><input type="text" id="fExam" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
           <div class="two">
-            <label class="field"><b data-i18n="f_class"></b><input type="text" id="fClass" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
-            <label class="field"><b data-i18n="f_subject"></b><input type="text" id="fSubject" class="no-i18n" dir="auto" maxlength="80" autocomplete="off"></label>
+            <label class="field"><b data-i18n="f_class">Class</b><input type="text" id="fClass" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
+            <label class="field"><b data-i18n="f_subject">Subject</b><input type="text" id="fSubject" class="no-i18n" dir="auto" maxlength="80" autocomplete="off"></label>
           </div>
           <div class="two">
-            <label class="field"><b data-i18n="f_time"></b><input type="text" id="fTime" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
-            <label class="field"><b data-i18n="f_max"></b><input type="number" id="fMax" min="0" max="1000" step="0.5" inputmode="decimal"></label>
+            <label class="field"><b data-i18n="f_time">Time allowed</b><input type="text" id="fTime" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
+            <label class="field"><b data-i18n="f_max">Maximum marks</b><input type="number" id="fMax" min="0" max="1000" step="0.5" inputmode="decimal"></label>
           </div>
           <div class="two">
-            <label class="field"><b data-i18n="f_date"></b><input type="text" id="fDate" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
-            <label class="field"><b data-i18n="f_lang"></b><select id="fLang"></select></label>
+            <label class="field"><b data-i18n="f_date">Date</b><input type="text" id="fDate" class="no-i18n" dir="auto" maxlength="60" autocomplete="off"></label>
+            <label class="field"><b data-i18n="f_lang">Language of labels on the paper</b><select id="fLang"></select></label>
           </div>
-          <label class="check"><input type="checkbox" id="optName"> <span data-i18n="opt_name"></span></label>
+          <label class="check"><input type="checkbox" id="optName"> <span data-i18n="opt_name">Add lines for the student's name and roll number</span></label>
         </section>
 
         <section class="card stack" aria-labelledby="hInstr">
-          <h2 id="hInstr" data-i18n="h_instr"></h2>
-          <label class="check"><input type="checkbox" id="instrOn"> <span data-i18n="instr_show"></span></label>
-          <label class="field"><span data-i18n="instr_hint"></span>
+          <h2 id="hInstr" data-i18n="h_instr">General instructions</h2>
+          <label class="check"><input type="checkbox" id="instrOn"> <span data-i18n="instr_show">Print the instructions on the paper</span></label>
+          <label class="field"><span data-i18n="instr_hint">Write one instruction on each line.</span>
             <textarea id="fInstr" class="no-i18n" dir="auto" rows="4" maxlength="3000"></textarea>
           </label>
         </section>
 
         <div id="sections" class="stack"></div>
-        <button type="button" class="btn w100" id="secAdd"><span aria-hidden="true">＋</span> <span data-i18n="sec_add"></span></button>
+        <button type="button" class="btn w100" id="secAdd"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">Add a section</span></button>
 
         <section class="card stack">
           <div class="callout" id="total" aria-live="polite"></div>
           <p class="callout warning small" id="warnEmpty" hidden></p>
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print"></span></button>
-            <button type="button" class="btn btn-accent" id="btnPrintKey"><span aria-hidden="true">🗝</span> <span data-i18n="btn_print_key"></span></button>
+            <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">Print or save as PDF</span></button>
+            <button type="button" class="btn btn-accent" id="btnPrintKey"><span aria-hidden="true">🗝</span> <span data-i18n="btn_print_key">Print the answer key</span></button>
           </div>
           <div class="actions">
-            <button type="button" class="btn" id="btnSave"><span aria-hidden="true">💾</span> <span data-i18n="btn_save"></span></button>
-            <button type="button" class="btn" id="btnOpen"><span aria-hidden="true">📂</span> <span data-i18n="btn_open"></span></button>
+            <button type="button" class="btn" id="btnSave"><span aria-hidden="true">💾</span> <span data-i18n="btn_save">Save paper as a file</span></button>
+            <button type="button" class="btn" id="btnOpen"><span aria-hidden="true">📂</span> <span data-i18n="btn_open">Open a saved paper</span></button>
           </div>
           <div class="actions">
-            <button type="button" class="btn" id="btnNew" data-i18n="btn_new"></button>
-            <button type="button" class="btn btn-danger" id="btnReset" data-i18n="btn_sample"></button>
+            <button type="button" class="btn" id="btnNew" data-i18n="btn_new">Start a blank paper</button>
+            <button type="button" class="btn btn-danger" id="btnReset" data-i18n="btn_sample">Bring back the sample paper</button>
           </div>
-          <p class="hint" data-i18n="print_tip"></p>
+          <p class="hint" data-i18n="print_tip">In the print window choose A4 paper. To get a PDF, choose Save as PDF as the printer.</p>
           <p class="hint" data-i18n="saved_local"></p>
         </section>
       </div>
 
       <div class="stack qp-side">
         <div class="seg" role="group" id="viewSeg">
-          <button type="button" id="view-paper" data-view="paper" data-i18n="tab_paper"></button>
-          <button type="button" id="view-key" data-view="key" data-i18n="tab_key"></button>
+          <button type="button" id="view-paper" data-view="paper" data-i18n="tab_paper">Question paper</button>
+          <button type="button" id="view-key" data-view="key" data-i18n="tab_key">Answer key</button>
         </div>
         <article class="paper no-i18n" id="paperView"></article>
         <article class="paper no-i18n" id="keyView" hidden></article>
@@ -208,15 +209,24 @@
     <details class="card help" style="margin-top:16px">
       <summary data-i18n="help"></summary>
       <ul class="tips">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Fill in the heading, then add sections. In each section set the marks for one question and add questions with the + buttons.</li>
+        <li data-i18n="tip2">The app numbers the questions and adds up the marks by itself. The total box turns green when it matches the maximum marks.</li>
+        <li data-i18n="tip3">You can type questions in any language, whatever language this app is in. Use the box called Language of labels on the paper to print words like Time and Section in the language of your paper.</li>
+        <li data-i18n="tip4">Save the paper as a file to keep it or to send it to another teacher, who can open it here and change it. Next year, open the file and change a few questions.</li>
+        <li data-i18n="tip5">Classroom idea: let groups of students make a short paper on a chapter, swap papers with another group, and then check the answers with the answer key.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Question Paper Maker</h2>
+    <p>Build an exam paper with sections, six question types, auto numbering and a marks check. Print on A4 or save as PDF, with an answer key.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Question Paper Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

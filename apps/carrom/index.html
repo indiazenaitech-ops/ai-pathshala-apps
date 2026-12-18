@@ -119,11 +119,12 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Carrom</h1>
+    <p class="edu-intro" data-i18n="intro">Play carrom on one phone or computer: two players, against the computer, or solo practice. Real physics: the heavy striker, bounces and pockets work like on a real board.</p>
     <div class="cr-wrap">
       <div class="cr-col">
         <section class="card cr-play" id="play" aria-labelledby="h-play">
-          <h2 id="h-play" class="edu-sr" data-i18n="app_title"></h2>
+          <h2 id="h-play" class="edu-sr" data-i18n="app_title">Carrom</h2>
           <div class="cr-score" id="scorebar">
             <div class="cr-pl" id="pl0"><span class="cr-dot" id="dot0"></span><span class="nm no-i18n" id="nm0"></span><span class="pts" id="pts0">0</span><span class="sub" id="sub0"></span></div>
             <div class="cr-pl" id="pl1"><span class="cr-dot" id="dot1"></span><span class="nm no-i18n" id="nm1"></span><span class="pts" id="pts1">0</span><span class="sub" id="sub1"></span></div>
@@ -136,113 +137,122 @@
               <h3 id="end-h"></h3>
               <p id="end-p"></p>
               <div class="row">
-                <button type="button" class="btn btn-primary" id="next-board" data-i18n="next_board"></button>
-                <button type="button" class="btn btn-primary" id="again" data-i18n="play_again" hidden></button>
+                <button type="button" class="btn btn-primary" id="next-board" data-i18n="next_board">Next board</button>
+                <button type="button" class="btn btn-primary" id="again" data-i18n="play_again" hidden>New match</button>
               </div>
             </div>
           </div>
           <div class="cr-ctrl no-print">
-            <label for="pos" data-i18n="pos"></label>
+            <label for="pos" data-i18n="pos">Striker</label>
             <input type="range" id="pos" min="-100" max="100" step="1" value="0" dir="ltr">
             <output id="pos-out" for="pos"></output>
-            <label for="angle" data-i18n="aim"></label>
+            <label for="angle" data-i18n="aim">Aim</label>
             <input type="range" id="angle" min="-88" max="88" step="0.5" value="0" dir="ltr">
             <output id="angle-out" for="angle"></output>
-            <label for="power" data-i18n="power"></label>
+            <label for="power" data-i18n="power">Power</label>
             <input type="range" id="power" min="0" max="100" step="1" value="60" dir="ltr">
             <output id="power-out" for="power"></output>
             <span></span><div class="cr-meter" aria-hidden="true"><span id="meter"></span></div>
           </div>
           <div class="cr-acts no-print">
-            <button type="button" class="btn btn-accent btn-lg cr-strike" id="strike"><span aria-hidden="true">🎯</span> <span data-i18n="strike"></span></button>
-            <span class="grow small muted cr-thinking" id="thinking" hidden><span aria-hidden="true">🤔</span> <span data-i18n="thinking"></span></span>
+            <button type="button" class="btn btn-accent btn-lg cr-strike" id="strike"><span aria-hidden="true">🎯</span> <span data-i18n="strike">Strike</span></button>
+            <span class="grow small muted cr-thinking" id="thinking" hidden><span aria-hidden="true">🤔</span> <span data-i18n="thinking">Computer is thinking…</span></span>
             <span class="grow"></span>
             <button type="button" class="btn btn-sm" id="fs"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           </div>
           <div class="cr-acts no-print">
-            <label class="check"><input type="checkbox" id="guide" checked> <span data-i18n="guide"></span></label>
-            <label class="check"><input type="checkbox" id="paths"> <span data-i18n="paths"></span></label>
-            <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound"></span></label>
+            <label class="check"><input type="checkbox" id="guide" checked> <span data-i18n="guide">Aim guide</span></label>
+            <label class="check"><input type="checkbox" id="paths"> <span data-i18n="paths">Show paths</span></label>
+            <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Sound</span></label>
           </div>
-          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint"></p>
+          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint">Drag the striker along your line. Pull back from it like a slingshot and let go. Or tap the board to aim, set the power and press Strike.</p>
         </section>
 
         <section class="card cr-phys" aria-labelledby="h-phys">
-          <h2 id="h-phys" data-i18n="h_phys"></h2>
-          <p class="muted small mb0" id="phys-none" data-i18n="phys_none"></p>
+          <h2 id="h-phys" data-i18n="h_phys">Physics of the last shot</h2>
+          <p class="muted small mb0" id="phys-none" data-i18n="phys_none">Take a shot to see the speeds and momentum here.</p>
           <dl id="phys" hidden></dl>
         </section>
       </div>
 
       <div class="cr-col">
         <section class="card" aria-labelledby="h-game">
-          <h2 id="h-game" data-i18n="h_game"></h2>
+          <h2 id="h-game" data-i18n="h_game">Game</h2>
           <div class="cr-set no-print">
             <div class="seg" role="group" data-i18n-aria-label="mode">
-              <button type="button" id="mode-pvp" aria-pressed="true" data-i18n="mode_pvp"></button>
-              <button type="button" id="mode-cpu" aria-pressed="false" data-i18n="mode_cpu"></button>
-              <button type="button" id="mode-practice" aria-pressed="false" data-i18n="mode_practice"></button>
+              <button type="button" id="mode-pvp" aria-pressed="true" data-i18n="mode_pvp">2 players</button>
+              <button type="button" id="mode-cpu" aria-pressed="false" data-i18n="mode_cpu">vs Computer</button>
+              <button type="button" id="mode-practice" aria-pressed="false" data-i18n="mode_practice">Practice</button>
             </div>
             <div class="row" id="level-row">
-              <span class="small" style="font-weight:600" id="lvl-label" data-i18n="level"></span>
+              <span class="small" style="font-weight:600" id="lvl-label" data-i18n="level">Computer level</span>
               <div class="seg" role="group" aria-labelledby="lvl-label">
-                <button type="button" id="lvl-easy" aria-pressed="false" data-i18n="lvl_easy"></button>
-                <button type="button" id="lvl-medium" aria-pressed="true" data-i18n="lvl_medium"></button>
-                <button type="button" id="lvl-hard" aria-pressed="false" data-i18n="lvl_hard"></button>
+                <button type="button" id="lvl-easy" aria-pressed="false" data-i18n="lvl_easy">Easy</button>
+                <button type="button" id="lvl-medium" aria-pressed="true" data-i18n="lvl_medium">Medium</button>
+                <button type="button" id="lvl-hard" aria-pressed="false" data-i18n="lvl_hard">Hard</button>
               </div>
             </div>
             <div class="cr-names" id="names-row">
-              <div class="field"><label for="name1" data-i18n="name1"></label><input type="text" id="name1" maxlength="20" class="no-i18n" autocomplete="off"></div>
-              <div class="field" id="name2-f"><label for="name2" data-i18n="name2"></label><input type="text" id="name2" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field"><label for="name1" data-i18n="name1">Player 1 name (bottom)</label><input type="text" id="name1" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field" id="name2-f"><label for="name2" data-i18n="name2">Player 2 name (top)</label><input type="text" id="name2" maxlength="20" class="no-i18n" autocomplete="off"></div>
             </div>
             <div class="field" id="match-f">
-              <label for="match" data-i18n="match_len"></label>
+              <label for="match" data-i18n="match_len">Match length</label>
               <select id="match">
-                <option value="short" data-i18n="m_short"></option>
-                <option value="icf" data-i18n="m_icf"></option>
-                <option value="club" data-i18n="m_club"></option>
+                <option value="short" data-i18n="m_short">Family: 3 boards (queen 3 points)</option>
+                <option value="icf" data-i18n="m_icf">ICF: 25 points or 8 boards (queen 3)</option>
+                <option value="club" data-i18n="m_club">Club: 29 points or 8 boards (queen 5)</option>
               </select>
             </div>
-            <label class="check" id="qf-row"><input type="checkbox" id="queen-first" checked> <span data-i18n="queen_first"></span></label>
-            <p class="callout warning small cr-pending" id="pending" hidden data-i18n="pending"></p>
+            <label class="check" id="qf-row"><input type="checkbox" id="queen-first" checked> <span data-i18n="queen_first">Queen counts only after your first coin (ICF rule)</span></label>
+            <p class="callout warning small cr-pending" id="pending" hidden data-i18n="pending">These changes start with a new match.</p>
             <div class="row">
-              <button type="button" class="btn btn-primary" id="new-match"><span aria-hidden="true">↺</span> <span data-i18n="new_match"></span></button>
+              <button type="button" class="btn btn-primary" id="new-match"><span aria-hidden="true">↺</span> <span data-i18n="new_match">New match</span></button>
             </div>
           </div>
         </section>
 
         <section class="card" aria-labelledby="h-match">
-          <h2 id="h-match" data-i18n="h_match"></h2>
+          <h2 id="h-match" data-i18n="h_match">Match</h2>
           <p class="small muted cr-target" id="target"></p>
           <div class="scroll-x" id="boards-wrap">
             <table class="table cr-boards">
-              <thead><tr><th data-i18n="col_board"></th><th data-i18n="col_winner"></th><th class="num" data-i18n="col_points"></th></tr></thead>
+              <thead><tr><th data-i18n="col_board">Board</th><th data-i18n="col_winner">Winner</th><th class="num" data-i18n="col_points">Points</th></tr></thead>
               <tbody id="boards"></tbody>
             </table>
           </div>
-          <p class="small muted mb0" id="saved" data-i18n="saved_note"></p>
+          <p class="small muted mb0" id="saved" data-i18n="saved_note">The match is saved on this device after every shot, so you can close the page and continue later.</p>
         </section>
 
         <section class="card cr-rules" aria-labelledby="h-rules">
-          <h2 id="h-rules" data-i18n="h_rules"></h2>
+          <h2 id="h-rules" data-i18n="h_rules">Rules we use</h2>
           <ol>
-            <li data-i18n="r1"></li><li data-i18n="r2"></li><li data-i18n="r3"></li><li data-i18n="r4"></li>
-            <li data-i18n="r5"></li><li data-i18n="r6"></li><li data-i18n="r7"></li><li data-i18n="r8"></li><li data-i18n="r9"></li>
+            <li data-i18n="r1">White breaks. Players take turns to break, so the colours swap every board. The break must touch a coin (3 tries).</li><li data-i18n="r2">Put the striker on your base line, anywhere between the two red circles but not on a coin, and shoot forward.</li><li data-i18n="r3">Pocket your own coin: shoot again. Pocket the other side's coin: it stays pocketed and your turn ends.</li><li data-i18n="r4">Queen: after pocketing her, cover her by pocketing one of your own coins in the same shot or the next shot. If not, she goes back to the centre.</li>
+            <li data-i18n="r5">Striker in a pocket is a foul: your turn ends and one of your pocketed coins comes back to the centre (if you have none yet, you owe one).</li><li data-i18n="r6">Nobody can finish before the queen is covered: a last coin that goes in while the queen is still on the board comes back to the centre.</li><li data-i18n="r7">The side that pockets all its coins first wins the board: 1 point for every coin the other side still has on the board, plus the queen points if it covered the queen.</li><li data-i18n="r8">Match: Family = 3 boards, most points wins. ICF = first to 25 points or 8 boards; no queen points once you have 22. Club = 29 points, queen 5, none once you have 24.</li><li data-i18n="r9">Practice: pocket all 19 pieces in as few shots as you can. If the striker goes in, one coin comes back.</li>
           </ol>
-          <p class="small muted cr-src mb0" data-i18n="r_src"></p>
+          <p class="small muted cr-src mb0" data-i18n="r_src">Simplified from the laws of the International Carrom Federation (ICF) and the All India Carrom Federation (board 74 cm, pockets 4.45 cm, coins 5.5 g, striker 15 g). Clubs have many house rules: agree on yours before you play.</p>
         </section>
 
         <details class="card">
           <summary data-i18n="help"></summary>
           <ul>
-            <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li>
-            <li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+            <li data-i18n="tip1">Slingshot: put your finger on the striker, pull back away from where you want it to go, and let go. A longer pull gives more power.</li><li data-i18n="tip2">Precise mode: tap the board where you want to aim (or use the Aim slider), set Power and press Strike. Keyboard: ← → move the striker, ↑ ↓ aim, + − power, Enter strikes.</li><li data-i18n="tip3">The aim guide shows the first coin the striker will touch and, as a red line, the way that coin will go: it always moves along the line joining the two centres.</li>
+            <li data-i18n="tip4">Classroom idea (momentum): the striker (15 g) is almost 3 times heavier than a coin (5.5 g). Hit a coin head-on and read the Physics card: the striker keeps moving forward and the total momentum stays the same. What would happen if both had the same mass?</li><li data-i18n="tip5">Classroom idea (reflection): bounce the striker off a cushion with "Show paths" on. The angle in and the angle out are nearly equal; a real cushion takes away a little speed, so the striker comes out a bit flatter.</li><li data-i18n="tip6">Pass-and-play on one phone: hand it over after each turn. The highlighted name shows whose turn it is.</li>
           </ul>
         </details>
       </div>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Carrom</h2>
+    <p>Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Carrom free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

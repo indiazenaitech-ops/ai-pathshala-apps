@@ -212,16 +212,17 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">OMR Sheet Maker &amp; Practice</h1>
+    <p class="edu-intro" data-i18n="intro">Make and print an OMR bubble answer sheet for any mock test, practise filling it on screen with a timer, then check your score with negative marking.</p>
     <div class="row omr-quick no-print">
-      <button class="btn btn-accent" id="btnDemo" type="button" data-i18n="demo_btn"></button>
-      <span class="small muted" data-i18n="demo_hint"></span>
+      <button class="btn btn-accent" id="btnDemo" type="button" data-i18n="demo_btn">Try a 10-question demo</button>
+      <span class="small muted" data-i18n="demo_hint">Opens a short practice test that already has an answer key.</span>
     </div>
 
     <div class="tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_aria">
-      <button role="tab" type="button" id="tab-make" data-tab="make" aria-controls="pane-make" data-i18n="tab_make"></button>
-      <button role="tab" type="button" id="tab-practice" data-tab="practice" aria-controls="pane-practice" data-i18n="tab_practice"></button>
-      <button role="tab" type="button" id="tab-check" data-tab="check" aria-controls="pane-check" data-i18n="tab_check"></button>
+      <button role="tab" type="button" id="tab-make" data-tab="make" aria-controls="pane-make" data-i18n="tab_make">1. Make &amp; print</button>
+      <button role="tab" type="button" id="tab-practice" data-tab="practice" aria-controls="pane-practice" data-i18n="tab_practice">2. Practise on screen</button>
+      <button role="tab" type="button" id="tab-check" data-tab="check" aria-controls="pane-check" data-i18n="tab_check">3. Check &amp; score</button>
     </div>
 
     <!-- ===================== 1. MAKE & PRINT ===================== -->
@@ -229,61 +230,61 @@
       <div class="mk-layout">
         <div class="stack">
           <div class="card stack">
-            <h2 data-i18n="h_presets"></h2>
+            <h2 data-i18n="h_presets">Start from an exam pattern</h2>
             <div class="row" id="presets"></div>
-            <p class="small muted mb0" data-i18n="presets_note"></p>
+            <p class="small muted mb0" data-i18n="presets_note">Exam patterns change. Check the latest official notice for the number of questions, time and marks.</p>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_questions"></h2>
+            <h2 data-i18n="h_questions">Questions</h2>
             <div class="two">
-              <label class="field"><span data-i18n="f_count"></span><input type="number" id="fCount" min="5" max="300" inputmode="numeric"></label>
-              <label class="field"><span data-i18n="f_start"></span><input type="number" id="fStart" min="1" max="700" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="f_count">Number of questions (5 to 300)</span><input type="number" id="fCount" min="5" max="300" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="f_start">First question number</span><input type="number" id="fStart" min="1" max="700" inputmode="numeric"></label>
             </div>
             <div class="two">
-              <div class="field"><span id="lblOpts" data-i18n="f_opts"></span>
+              <div class="field"><span id="lblOpts" data-i18n="f_opts">Options per question</span>
                 <div class="seg" role="group" aria-labelledby="lblOpts" id="segOpts"><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
-              <div class="field"><span id="lblLab" data-i18n="f_labels"></span>
+              <div class="field"><span id="lblLab" data-i18n="f_labels">Option labels</span>
                 <div class="seg" role="group" aria-labelledby="lblLab" id="segLab"><button type="button" data-v="abc" id="labAbc" dir="ltr">A B C D</button><button type="button" data-v="num" id="labNum" dir="ltr">1 2 3 4</button></div></div>
             </div>
-            <label class="check"><input type="checkbox" id="fSecOn"> <span data-i18n="f_sections"></span></label>
+            <label class="check"><input type="checkbox" id="fSecOn"> <span data-i18n="f_sections">Split into sections (subjects)</span></label>
             <div id="secBox" class="stack" hidden>
-              <p class="small muted mb0" data-i18n="sec_help"></p>
+              <p class="small muted mb0" data-i18n="sec_help">Each section starts a new group on the sheet. The question numbers continue.</p>
               <div id="secList"></div>
-              <div class="row"><button class="btn btn-sm" id="secAdd" type="button" data-i18n="sec_add"></button><span id="secSum" class="small muted" aria-live="polite"></span></div>
+              <div class="row"><button class="btn btn-sm" id="secAdd" type="button" data-i18n="sec_add">+ Add section</button><span id="secSum" class="small muted" aria-live="polite"></span></div>
             </div>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_header"></h2>
-            <label class="field"><span data-i18n="f_school"></span><input type="text" id="fSchool" maxlength="160" data-i18n-placeholder="ph_school"></label>
-            <label class="field"><span data-i18n="f_title"></span><input type="text" id="fTitle" maxlength="160" data-i18n-placeholder="ph_title"></label>
-            <label class="field"><span data-i18n="f_instr"></span><input type="text" id="fInstr" maxlength="160" data-i18n-placeholder="instr_default"></label>
+            <h2 data-i18n="h_header">Top of the sheet</h2>
+            <label class="field"><span data-i18n="f_school">School or coaching name</span><input type="text" id="fSchool" maxlength="160" data-i18n-placeholder="ph_school"></label>
+            <label class="field"><span data-i18n="f_title">Test name</span><input type="text" id="fTitle" maxlength="160" data-i18n-placeholder="ph_title"></label>
+            <label class="field"><span data-i18n="f_instr">Instructions line</span><input type="text" id="fInstr" maxlength="160" data-i18n-placeholder="instr_default"></label>
             <fieldset class="checks">
-              <legend data-i18n="f_show"></legend>
-              <label class="check"><input type="checkbox" id="f_name"> <span data-i18n="lbl_name"></span></label>
-              <label class="check"><input type="checkbox" id="f_roll"> <span data-i18n="lbl_roll"></span></label>
-              <label class="check"><input type="checkbox" id="f_cls"> <span data-i18n="lbl_cls"></span></label>
-              <label class="check"><input type="checkbox" id="f_subj"> <span data-i18n="lbl_subj"></span></label>
-              <label class="check"><input type="checkbox" id="f_date"> <span data-i18n="lbl_date"></span></label>
-              <label class="check"><input type="checkbox" id="f_tid"> <span data-i18n="lbl_tid"></span></label>
-              <label class="check"><input type="checkbox" id="f_sign"> <span data-i18n="f_signs"></span></label>
-              <label class="check"><input type="checkbox" id="f_instr"> <span data-i18n="lbl_instr"></span></label>
-              <label class="digits"><span data-i18n="f_digits"></span><input type="number" id="f_digits" min="2" max="12" inputmode="numeric"></label>
+              <legend data-i18n="f_show">Show on the sheet</legend>
+              <label class="check"><input type="checkbox" id="f_name"> <span data-i18n="lbl_name">Name</span></label>
+              <label class="check"><input type="checkbox" id="f_roll"> <span data-i18n="lbl_roll">Roll number</span></label>
+              <label class="check"><input type="checkbox" id="f_cls"> <span data-i18n="lbl_cls">Class / Batch</span></label>
+              <label class="check"><input type="checkbox" id="f_subj"> <span data-i18n="lbl_subj">Subject</span></label>
+              <label class="check"><input type="checkbox" id="f_date"> <span data-i18n="lbl_date">Date</span></label>
+              <label class="check"><input type="checkbox" id="f_tid"> <span data-i18n="lbl_tid">Test ID</span></label>
+              <label class="check"><input type="checkbox" id="f_sign"> <span data-i18n="f_signs">Signature boxes</span></label>
+              <label class="check"><input type="checkbox" id="f_instr"> <span data-i18n="lbl_instr">Instructions</span></label>
+              <label class="digits"><span data-i18n="f_digits">Digits in roll number</span><input type="number" id="f_digits" min="2" max="12" inputmode="numeric"></label>
             </fieldset>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_print"></h2>
-            <div class="field"><span id="lblCopies" data-i18n="f_copies"></span>
-              <div class="seg" role="group" aria-labelledby="lblCopies" id="segCopies"><button type="button" data-v="1" data-i18n="copies_1"></button><button type="button" data-v="2" data-i18n="copies_2"></button></div></div>
+            <h2 data-i18n="h_print">Print</h2>
+            <div class="field"><span id="lblCopies" data-i18n="f_copies">Sheets on one A4 page</span>
+              <div class="seg" role="group" aria-labelledby="lblCopies" id="segCopies"><button type="button" data-v="1" data-i18n="copies_1">1 sheet</button><button type="button" data-v="2" data-i18n="copies_2">2 sheets</button></div></div>
             <p id="copiesNote" class="small muted mb0"></p>
             <div class="row">
-              <button class="btn btn-primary btn-lg" id="btnPrint" type="button" data-i18n="print_sheet"></button>
+              <button class="btn btn-primary btn-lg" id="btnPrint" type="button" data-i18n="print_sheet">Print / Save as PDF</button>
               <button class="btn btn-danger" id="btnReset" type="button" data-i18n="reset"></button>
             </div>
-            <p class="small muted mb0" data-i18n="print_tip"></p>
+            <p class="small muted mb0" data-i18n="print_tip">In the print window choose A4, portrait, scale 100% (or "Actual size") and turn off "Headers and footers". To get a PDF, choose "Save as PDF".</p>
           </div>
         </div>
         <div class="mk-prev stack">
-          <div class="row spread"><strong data-i18n="h_preview"></strong><span id="pvInfo" class="small muted" aria-live="polite"></span></div>
+          <div class="row spread"><strong data-i18n="h_preview">Preview</strong><span id="pvInfo" class="small muted" aria-live="polite"></span></div>
           <div id="preview" class="pv"></div>
         </div>
       </div>
@@ -296,78 +297,78 @@
         <div class="pr-counts small" id="prCounts" aria-live="polite"></div>
         <div class="row">
           <button id="btnRun" class="btn btn-primary" type="button"></button>
-          <button id="btnSubmit" class="btn btn-accent" type="button" data-i18n="submit"></button>
+          <button id="btnSubmit" class="btn btn-accent" type="button" data-i18n="submit">Submit</button>
         </div>
       </div>
       <div class="card stack">
         <div class="row pr-opts-row">
-          <label class="field"><span data-i18n="f_minutes"></span><input type="number" id="fMinutes" min="0" max="600" inputmode="numeric"></label>
-          <label class="check"><input type="checkbox" id="fPen"> <span data-i18n="pen_mode"></span></label>
-          <button class="btn btn-danger btn-sm" id="btnNewAttempt" type="button" data-i18n="new_attempt"></button>
+          <label class="field"><span data-i18n="f_minutes">Time (minutes, 0 = no limit)</span><input type="number" id="fMinutes" min="0" max="600" inputmode="numeric"></label>
+          <label class="check"><input type="checkbox" id="fPen"> <span data-i18n="pen_mode">Pen mode (an answer cannot be changed once filled)</span></label>
+          <button class="btn btn-danger btn-sm" id="btnNewAttempt" type="button" data-i18n="new_attempt">New attempt</button>
         </div>
-        <p class="small muted mb0" data-i18n="pen_hint"></p>
+        <p class="small muted mb0" data-i18n="pen_hint">Set the time and Pen mode before you start. Tap a circle to fill it. Tap it again to clear it (not in Pen mode).</p>
         <div id="prNotice" aria-live="polite"></div>
         <details class="jump" open>
-          <summary data-i18n="jump_title"></summary>
+          <summary data-i18n="jump_title">Go to a question</summary>
           <div id="jump" class="jump-strip"></div>
         </details>
       </div>
       <div id="prSheet" class="pr-sheet" style="margin-top:12px"></div>
-      <p class="small muted" data-i18n="kbd_hint"></p>
+      <p class="small muted" data-i18n="kbd_hint">Keyboard: arrow keys move, Space fills, A–E or 1–5 fills and goes to the next question, Delete clears, M marks for review.</p>
     </section>
 
     <!-- ===================== 3. CHECK & SCORE ===================== -->
     <section id="pane-check" role="tabpanel" aria-labelledby="tab-check" class="no-print" hidden>
-      <div class="callout warning" style="margin-bottom:14px" data-i18n="honest_note"></div>
+      <div class="callout warning" style="margin-bottom:14px" data-i18n="honest_note">This tool cannot read a photo of a filled paper sheet. Paper sheets are checked by hand: print the answer key below to check faster, or type a student's answers here to get the full result.</div>
       <div class="ck-layout">
         <div class="stack">
           <div class="card stack">
-            <h2 data-i18n="h_source"></h2>
-            <div class="seg" role="group" id="segSrc" data-i18n-aria-label="h_source"><button type="button" data-v="attempt" data-i18n="src_attempt"></button><button type="button" data-v="typed" data-i18n="src_typed"></button></div>
+            <h2 data-i18n="h_source">Answers to check</h2>
+            <div class="seg" role="group" id="segSrc" data-i18n-aria-label="h_source"><button type="button" data-v="attempt" data-i18n="src_attempt">My on-screen attempt</button><button type="button" data-v="typed" data-i18n="src_typed">Type answers from paper</button></div>
             <p id="srcInfo" class="small muted mb0"></p>
             <div id="typedBox" class="stack" hidden>
-              <label class="field"><span data-i18n="f_student"></span><input type="text" id="fStudent" maxlength="80" data-i18n-placeholder="ph_student"></label>
-              <label class="field"><span data-i18n="f_typed"></span><textarea id="fTyped" spellcheck="false" autocomplete="off" data-i18n-placeholder="ph_typed"></textarea></label>
+              <label class="field"><span data-i18n="f_student">Student name (optional)</span><input type="text" id="fStudent" maxlength="80" data-i18n-placeholder="ph_student"></label>
+              <label class="field"><span data-i18n="f_typed">Answers from the paper sheet</span><textarea id="fTyped" spellcheck="false" autocomplete="off" data-i18n-placeholder="ph_typed"></textarea></label>
               <p id="typedStatus" class="small muted mb0" aria-live="polite"></p>
             </div>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_key"></h2>
-            <label class="field"><span data-i18n="f_key"></span><textarea id="fKey" spellcheck="false" autocomplete="off" data-i18n-placeholder="ph_key"></textarea></label>
-            <p class="small muted mb0" data-i18n="key_help"></p>
+            <h2 data-i18n="h_key">Answer key</h2>
+            <label class="field"><span data-i18n="f_key">Type or paste the answer key</span><textarea id="fKey" spellcheck="false" autocomplete="off" data-i18n-placeholder="ph_key"></textarea></label>
+            <p class="small muted mb0" data-i18n="key_help">Write "1-A 2-C", or the letters in order like "ACBD". Use X for a bonus or cancelled question (full marks to everyone). "5-AC" means A and C are both right.</p>
             <p id="keyStatus" class="small mb0" aria-live="polite"></p>
-            <details id="keyTapBox"><summary data-i18n="key_tap"></summary><p class="small muted" data-i18n="key_tap_help"></p><div id="keyTap" class="key-tap"></div></details>
+            <details id="keyTapBox"><summary data-i18n="key_tap">Or tap the answers</summary><p class="small muted" data-i18n="key_tap_help">Tap the right circle for each question. Hold Shift to choose two right answers. Tap Bonus for a cancelled question.</p><div id="keyTap" class="key-tap"></div></details>
             <div class="row">
-              <button id="btnPrintKey" class="btn" type="button" data-i18n="print_key"></button>
-              <button id="btnClearKey" class="btn btn-danger btn-sm" type="button" data-i18n="clear_key"></button>
+              <button id="btnPrintKey" class="btn" type="button" data-i18n="print_key">Print answer key sheet</button>
+              <button id="btnClearKey" class="btn btn-danger btn-sm" type="button" data-i18n="clear_key">Clear key</button>
             </div>
-            <p class="small muted mb0" data-i18n="stencil_tip"></p>
+            <p class="small muted mb0" data-i18n="stencil_tip">Tip for teachers: print the key sheet, punch a hole in every filled circle, and lay it on a student's sheet. Marks that show through the holes are correct.</p>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_marking"></h2>
+            <h2 data-i18n="h_marking">Marking scheme</h2>
             <div id="markBox" class="stack"></div>
-            <button class="btn btn-primary btn-lg" id="btnCheck" type="button" data-i18n="check_btn"></button>
+            <button class="btn btn-primary btn-lg" id="btnCheck" type="button" data-i18n="check_btn">Check &amp; score</button>
           </div>
         </div>
         <div class="stack">
           <div class="card stack" id="resultCard" tabindex="-1" aria-live="polite">
-            <h2 data-i18n="h_result"></h2>
+            <h2 data-i18n="h_result">Result</h2>
             <p id="staleNote" class="small warn mb0" hidden></p>
             <div id="resultBody"></div>
           </div>
           <div class="card stack">
-            <h2 data-i18n="h_history"></h2>
-            <p id="histEmpty" class="muted mb0" data-i18n="hist_empty"></p>
+            <h2 data-i18n="h_history">My progress</h2>
+            <p id="histEmpty" class="muted mb0" data-i18n="hist_empty">No scores yet. Check a test to see your progress here.</p>
             <div class="chart-box"><canvas id="chart" role="img" data-i18n-aria-label="chart_aria"></canvas></div>
             <div id="histWrap" class="scroll-x" hidden>
               <table class="table" id="histTable">
-                <thead><tr><th data-i18n="csv_date"></th><th data-i18n="csv_test"></th><th data-i18n="score"></th><th data-i18n="r_pct"></th><th data-i18n="r_time"></th></tr></thead>
+                <thead><tr><th data-i18n="csv_date">Date</th><th data-i18n="csv_test">Test</th><th data-i18n="score"></th><th data-i18n="r_pct">Percentage</th><th data-i18n="r_time">Time used</th></tr></thead>
                 <tbody id="histBody"></tbody>
               </table>
             </div>
             <div class="row">
-              <button class="btn" id="btnCsv" type="button" data-i18n="csv_btn"></button>
-              <button class="btn btn-danger btn-sm" id="btnClearHist" type="button" data-i18n="clear_hist"></button>
+              <button class="btn" id="btnCsv" type="button" data-i18n="csv_btn">Download CSV</button>
+              <button class="btn btn-danger btn-sm" id="btnClearHist" type="button" data-i18n="clear_hist">Clear history</button>
             </div>
             <p class="small muted mb0" data-i18n="saved_local"></p>
           </div>
@@ -376,21 +377,30 @@
     </section>
 
     <details class="card help no-print" style="margin-top:18px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use + ideas for students and teachers</strong></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
-        <li data-i18n="tip7"></li>
+        <li data-i18n="tip1">Mock test at home: choose your exam pattern, set the timer in "Practise on screen" and answer from your question paper or book. Treat it like the real exam: no breaks.</li>
+        <li data-i18n="tip2">On paper, fill every circle fully and darkly with a black or blue ball pen. A tick, a cross or a half-filled circle may not be read in a real exam.</li>
+        <li data-i18n="tip3">Turn on Pen mode to practise like the real exam: once you fill a circle you cannot change it. It teaches you to think before you mark.</li>
+        <li data-i18n="tip4">Negative marking: with +4 and −1, a wild guess often costs marks. Look at your accuracy, not only your score, and revise the red questions first.</li>
+        <li data-i18n="tip5">Class test idea: make a 20 or 25 question sheet, print 2 sheets on one A4 page to save paper, and write the questions on the board.</li>
+        <li data-i18n="tip6">Checking paper sheets: print the answer key sheet, punch holes on the filled circles and place it on each student's sheet. Or type a student's answers in "Check &amp; score" for the full result and the history.</li>
+        <li data-i18n="tip7">Your sheet, attempt and scores are saved only in this browser. Nothing is sent anywhere. Download the CSV to keep a copy.</li>
       </ul>
     </details>
 
     <div id="printRoot" class="print-root" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About OMR Sheet Maker &amp; Practice</h2>
+    <p>Print an A4 OMR bubble sheet (5 to 300 questions, NEET/JEE/SSC presets), practise on screen with a timer, and score with negative marking.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is OMR Sheet Maker &amp; Practice free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -229,26 +229,27 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Acids, Bases &amp; pH Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Explore the pH of 24 everyday things, test them with litmus, turmeric and other indicators, neutralise an acid drop by drop, learn which salts are acidic or basic, and take a quiz. Class 7 to 10.</p>
 
     <div class="tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
-      <button type="button" role="tab" id="tab-scale" data-panel="panel-scale" aria-controls="panel-scale" aria-selected="true">🌈 <span data-i18n="tab_scale"></span></button>
-      <button type="button" role="tab" id="tab-ind" data-panel="panel-ind" aria-controls="panel-ind" aria-selected="false">🧪 <span data-i18n="tab_ind"></span></button>
-      <button type="button" role="tab" id="tab-titr" data-panel="panel-titr" aria-controls="panel-titr" aria-selected="false">⚗️ <span data-i18n="tab_titr"></span></button>
-      <button type="button" role="tab" id="tab-salts" data-panel="panel-salts" aria-controls="panel-salts" aria-selected="false">🧂 <span data-i18n="tab_salts"></span></button>
-      <button type="button" role="tab" id="tab-life" data-panel="panel-life" aria-controls="panel-life" aria-selected="false">🌍 <span data-i18n="tab_life"></span></button>
-      <button type="button" role="tab" id="tab-quiz" data-panel="panel-quiz" aria-controls="panel-quiz" aria-selected="false">📝 <span data-i18n="tab_quiz"></span></button>
+      <button type="button" role="tab" id="tab-scale" data-panel="panel-scale" aria-controls="panel-scale" aria-selected="true">🌈 <span data-i18n="tab_scale">pH scale</span></button>
+      <button type="button" role="tab" id="tab-ind" data-panel="panel-ind" aria-controls="panel-ind" aria-selected="false">🧪 <span data-i18n="tab_ind">Indicators</span></button>
+      <button type="button" role="tab" id="tab-titr" data-panel="panel-titr" aria-controls="panel-titr" aria-selected="false">⚗️ <span data-i18n="tab_titr">Neutralisation</span></button>
+      <button type="button" role="tab" id="tab-salts" data-panel="panel-salts" aria-controls="panel-salts" aria-selected="false">🧂 <span data-i18n="tab_salts">Salts</span></button>
+      <button type="button" role="tab" id="tab-life" data-panel="panel-life" aria-controls="panel-life" aria-selected="false">🌍 <span data-i18n="tab_life">Daily life</span></button>
+      <button type="button" role="tab" id="tab-quiz" data-panel="panel-quiz" aria-controls="panel-quiz" aria-selected="false">📝 <span data-i18n="tab_quiz">Quiz</span></button>
     </div>
 
     <!-- ===================== pH SCALE ===================== -->
     <section id="panel-scale" role="tabpanel" aria-labelledby="tab-scale" class="stack">
       <div class="card">
-        <h2 data-i18n="scale_title"></h2>
-        <p class="muted small" data-i18n="scale_hint"></p>
+        <h2 data-i18n="scale_title">The pH scale: 0 to 14</h2>
+        <p class="muted small" data-i18n="scale_hint">Tap a substance to see its pH, its H⁺ ion concentration, how it compares with others and what each indicator shows.</p>
         <div class="ph-wrap">
           <div class="ph-marks" id="ph-marks"></div>
           <div class="ph-bar" id="ph-bar" role="img" data-i18n-aria-label="bar_aria"></div>
-          <div class="ph-ends"><span>← <span data-i18n="scale_acid_end"></span></span><span class="mid" data-i18n="scale_neutral"></span><span><span data-i18n="scale_base_end"></span> →</span></div>
+          <div class="ph-ends"><span>← <span data-i18n="scale_acid_end">more acidic</span></span><span class="mid" data-i18n="scale_neutral">neutral (7)</span><span><span data-i18n="scale_base_end">more basic</span> →</span></div>
         </div>
         <div id="sub-list"></div>
       </div>
@@ -258,19 +259,19 @@
     <!-- ===================== INDICATORS ===================== -->
     <section id="panel-ind" role="tabpanel" aria-labelledby="tab-ind" class="stack" hidden>
       <div class="card">
-        <h2 data-i18n="ind_title"></h2>
+        <h2 data-i18n="ind_title">Indicator lab: dip and see</h2>
         <div class="lab-grid">
           <div class="stack">
             <div class="field">
-              <label for="ind-sub" data-i18n="ind_pick_sub"></label>
+              <label for="ind-sub" data-i18n="ind_pick_sub">Choose a substance</label>
               <select id="ind-sub"></select>
             </div>
             <div>
-              <span class="lbl" id="ind-pick-lbl" data-i18n="ind_pick_ind"></span>
+              <span class="lbl" id="ind-pick-lbl" data-i18n="ind_pick_ind">Choose an indicator</span>
               <div class="ind-chips" role="group" aria-labelledby="ind-pick-lbl" id="ind-chips" style="margin-top:6px"></div>
             </div>
             <div class="callout" id="ind-why-box">
-              <p class="lbl mb0" data-i18n="ind_why_label"></p>
+              <p class="lbl mb0" data-i18n="ind_why_label">Why?</p>
               <p class="ind-why mb0" id="ind-why"></p>
             </div>
           </div>
@@ -287,34 +288,34 @@
     <!-- ===================== TITRATION ===================== -->
     <section id="panel-titr" role="tabpanel" aria-labelledby="tab-titr" class="stack" hidden>
       <div class="card">
-        <h2 data-i18n="titr_title"></h2>
-        <p class="muted small" data-i18n="titr_intro"></p>
+        <h2 data-i18n="titr_title">Neutralisation: acid + base, drop by drop</h2>
+        <p class="muted small" data-i18n="titr_intro">The flask holds hydrochloric acid (HCl). Add sodium hydroxide (NaOH) from the burette a little at a time, watch the pH climb and the indicator change colour at the end point.</p>
         <div class="titr-grid">
           <div class="stack">
             <div class="titr-params">
-              <label class="field"><span data-i18n="titr_va"></span><input type="number" id="t-va" min="1" max="100" step="1" inputmode="decimal" dir="ltr"></label>
-              <label class="field"><span data-i18n="titr_ca"></span><input type="number" id="t-ca" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
-              <label class="field"><span data-i18n="titr_cb"></span><input type="number" id="t-cb" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
+              <label class="field"><span data-i18n="titr_va">Acid in flask (mL)</span><input type="number" id="t-va" min="1" max="100" step="1" inputmode="decimal" dir="ltr"></label>
+              <label class="field"><span data-i18n="titr_ca">Acid strength (mol/L)</span><input type="number" id="t-ca" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
+              <label class="field"><span data-i18n="titr_cb">Base strength (mol/L)</span><input type="number" id="t-cb" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
             </div>
             <div class="field">
-              <label for="t-ind" data-i18n="titr_ind"></label>
+              <label for="t-ind" data-i18n="titr_ind">Indicator in the flask</label>
               <select id="t-ind"></select>
             </div>
             <div>
-              <label for="t-vb" class="lbl" data-i18n="titr_vb"></label>
+              <label for="t-vb" class="lbl" data-i18n="titr_vb">NaOH added (mL)</label>
               <div class="titr-vb">
                 <input type="range" id="t-vb" min="0" max="50" step="0.05" value="0">
                 <input type="number" id="t-vb-num" min="0" max="50" step="0.05" inputmode="decimal" dir="ltr" data-i18n-aria-label="titr_vb">
               </div>
             </div>
             <div class="titr-btns">
-              <button type="button" class="btn" id="t-drop" data-i18n="btn_drop"></button>
-              <button type="button" class="btn" id="t-1ml" data-i18n="btn_1ml"></button>
-              <button type="button" class="btn" id="t-5ml" data-i18n="btn_5ml"></button>
+              <button type="button" class="btn" id="t-drop" data-i18n="btn_drop">+1 drop (0.05 mL)</button>
+              <button type="button" class="btn" id="t-1ml" data-i18n="btn_1ml">+1 mL</button>
+              <button type="button" class="btn" id="t-5ml" data-i18n="btn_5ml">+5 mL</button>
             </div>
             <div class="titr-btns">
-              <button type="button" class="btn btn-primary" id="t-auto">▶ <span data-i18n="btn_auto"></span></button>
-              <button type="button" class="btn btn-ghost" id="t-empty">↺ <span data-i18n="btn_empty"></span></button>
+              <button type="button" class="btn btn-primary" id="t-auto">▶ <span data-i18n="btn_auto">Add until the colour changes</span></button>
+              <button type="button" class="btn btn-ghost" id="t-empty">↺ <span data-i18n="btn_empty">Start again</span></button>
             </div>
             <p class="callout small mb0" id="t-veq"></p>
           </div>
@@ -322,24 +323,24 @@
             <div class="flask-row">
               <div id="flask"></div>
               <div aria-live="polite">
-                <div class="muted small" data-i18n="titr_ph_now"></div>
+                <div class="muted small" data-i18n="titr_ph_now">pH in the flask now</div>
                 <div class="ph-now" id="t-ph"></div>
                 <p class="ph-state" id="t-state"></p>
                 <p class="small mb0" id="t-hint"></p>
               </div>
             </div>
             <div class="curve-wrap stage"><canvas id="curve" width="600" height="300"></canvas></div>
-            <div class="eq"><span class="formula no-i18n">HCl + NaOH → NaCl + H₂O</span><small data-i18n="eq_words"></small></div>
+            <div class="eq"><span class="formula no-i18n">HCl + NaOH → NaCl + H₂O</span><small data-i18n="eq_words">acid + base → salt + water</small></div>
           </div>
         </div>
       </div>
       <div class="card">
-        <h2 data-i18n="titr_work_title"></h2>
+        <h2 data-i18n="titr_work_title">The maths behind the pH</h2>
         <div class="scroll-x"><table class="table work-tbl" id="work"><tbody></tbody></table></div>
         <p class="small muted mb0" id="work-note"></p>
       </div>
       <div class="card">
-        <h2 data-i18n="stories_title"></h2>
+        <h2 data-i18n="stories_title">Neutralisation around us</h2>
         <div class="stories" id="stories"></div>
       </div>
     </section>
@@ -347,16 +348,16 @@
     <!-- ===================== SALTS ===================== -->
     <section id="panel-salts" role="tabpanel" aria-labelledby="tab-salts" class="stack" hidden>
       <div class="card">
-        <h2 data-i18n="salts_title"></h2>
-        <p class="callout" data-i18n="salts_rule"></p>
+        <h2 data-i18n="salts_title">Which salt is acidic, basic or neutral?</h2>
+        <p class="callout" data-i18n="salts_rule">Rule: the strong parent wins. Strong acid + strong base → neutral salt. Strong acid + weak base → acidic salt. Weak acid + strong base → basic salt.</p>
         <div class="salts-grid" id="salts-list"></div>
         <div class="row" style="margin-top:10px">
           <span class="pill" id="salts-score"></span>
-          <button type="button" class="btn btn-sm" id="salts-show" data-i18n="salts_show"></button>
+          <button type="button" class="btn btn-sm" id="salts-show" data-i18n="salts_show">Show all answers</button>
         </div>
       </div>
       <div class="card">
-        <h2 data-i18n="uses_title"></h2>
+        <h2 data-i18n="uses_title">Useful salts and what they are made from (Class 10)</h2>
         <div class="uses-grid" id="uses"></div>
       </div>
     </section>
@@ -364,8 +365,8 @@
     <!-- ===================== DAILY LIFE ===================== -->
     <section id="panel-life" role="tabpanel" aria-labelledby="tab-life" class="stack" hidden>
       <div class="row spread no-print">
-        <h2 class="mb0" data-i18n="life_title"></h2>
-        <button type="button" class="btn btn-primary" id="print-summary">🖨️ <span data-i18n="print_summary"></span></button>
+        <h2 class="mb0" data-i18n="life_title">pH in daily life</h2>
+        <button type="button" class="btn btn-primary" id="print-summary">🖨️ <span data-i18n="print_summary">Print one-page summary</span></button>
       </div>
       <div class="life-grid" id="life"></div>
     </section>
@@ -378,35 +379,44 @@
     <section id="summary" aria-hidden="true"></section>
 
     <details class="card" id="inside" style="margin-top:18px">
-      <summary><strong data-i18n="inside_title"></strong></summary>
+      <summary><strong data-i18n="inside_title">What is happening inside?</strong></summary>
       <ol style="padding-inline-start:20px;margin:12px 0 0">
-        <li data-i18n="inside_1"></li>
-        <li data-i18n="inside_2"></li>
-        <li data-i18n="inside_3"></li>
-        <li data-i18n="inside_4"></li>
+        <li data-i18n="inside_1">pH counts H⁺ ions. pH = −log₁₀[H⁺]: pH 2 means 0.01 mol of H⁺ per litre, pH 3 means 0.001. So pH 2 is 10 times more acidic than pH 3.</li>
+        <li data-i18n="inside_2">Indicators are dyes that have one colour in acid and another in base. Each one switches colour over its own pH range: litmus around 5 to 8, phenolphthalein from 8.2, methyl orange below 4.4.</li>
+        <li data-i18n="inside_3">In the neutralisation lab, the app counts moles: n = concentration × volume. The H⁺ left over (or the OH⁻ left over) is spread over the total volume, and that gives the pH. When they are equal, only water and salt remain: pH 7.</li>
+        <li data-i18n="inside_4">All values are approximate textbook values at 25 °C. Real lemon juice or soap can differ a little from these numbers.</li>
       </ol>
     </details>
     <details class="card" id="words" style="margin-top:12px">
-      <summary><strong data-i18n="words_title"></strong></summary>
+      <summary><strong data-i18n="words_title">Words to know</strong></summary>
       <dl id="words-list" style="margin:12px 0 0"></dl>
     </details>
     <details class="card" id="howto" style="margin-top:12px">
-      <summary><strong data-i18n="howto_title"></strong></summary>
+      <summary><strong data-i18n="howto_title">How to use / Ideas for the classroom</strong></summary>
       <ul style="margin:12px 0 0">
-        <li data-i18n="how1"></li>
-        <li data-i18n="how2"></li>
-        <li data-i18n="how3"></li>
-        <li data-i18n="how4"></li>
-        <li data-i18n="how5"></li>
+        <li data-i18n="how1">Start with the pH scale: tap lemon juice, then soap, and compare how many times more acidic or basic they are.</li>
+        <li data-i18n="how2">Indicator lab: predict the colour before you tap the indicator. Then play the colour game in pairs and compare scores.</li>
+        <li data-i18n="how3">Neutralisation: add 5 mL at a time until 20 mL, then switch to single drops. Watch how fast the pH jumps near 25 mL. Change the acid strength and predict the new end point first.</li>
+        <li data-i18n="how4">Classroom activity: make your own indicator from china rose petals or red cabbage soaked in warm water. Test lemon juice, soap, baking soda, milk and salt water, and compare with the app.</li>
+        <li data-i18n="how5">Before an exam: print the one-page summary and take the quiz until you score 15 out of 15.</li>
       </ul>
     </details>
     <div class="row no-print" style="margin-top:14px">
-      <button type="button" class="btn" id="print-summary-2">🖨️ <span data-i18n="print_summary"></span></button>
+      <button type="button" class="btn" id="print-summary-2">🖨️ <span data-i18n="print_summary">Print one-page summary</span></button>
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>
       <span class="muted small" data-i18n="saved_local"></span>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Acids, Bases &amp; pH Lab</h2>
+    <p>Explore the pH of 24 everyday things, test indicators, neutralise an acid drop by drop, learn salts and take a quiz. Class 7 to 10.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Acids, Bases &amp; pH Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

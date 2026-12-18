@@ -172,15 +172,16 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="gs-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Gold &amp; Silver Price Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">Check a jewellery bill before you pay: metal value, making charges, wastage, 3% GST and the real price per gram. Also value old gold, compare shops and convert rates.</p>
+    <p class="gs-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">Works offline. Your rates and bills stay on this device.</span></p>
 
     <nav class="gs-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
-      <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="panel-price"><span class="ic" aria-hidden="true">💍</span><span data-i18n="tab_price"></span></button>
-      <button type="button" role="tab" id="tab-exch" data-tab="exch" aria-controls="panel-exch"><span class="ic" aria-hidden="true">♻️</span><span data-i18n="tab_exch"></span></button>
-      <button type="button" role="tab" id="tab-cmp" data-tab="cmp" aria-controls="panel-cmp"><span class="ic" aria-hidden="true">⚖️</span><span data-i18n="tab_cmp"></span></button>
-      <button type="button" role="tab" id="tab-conv" data-tab="conv" aria-controls="panel-conv"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_conv"></span></button>
-      <button type="button" role="tab" id="tab-check" data-tab="check" aria-controls="panel-check"><span class="ic" aria-hidden="true">✅</span><span data-i18n="tab_check"></span></button>
+      <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="panel-price"><span class="ic" aria-hidden="true">💍</span><span data-i18n="tab_price">Jewellery price</span></button>
+      <button type="button" role="tab" id="tab-exch" data-tab="exch" aria-controls="panel-exch"><span class="ic" aria-hidden="true">♻️</span><span data-i18n="tab_exch">Old gold exchange</span></button>
+      <button type="button" role="tab" id="tab-cmp" data-tab="cmp" aria-controls="panel-cmp"><span class="ic" aria-hidden="true">⚖️</span><span data-i18n="tab_cmp">Compare shops</span></button>
+      <button type="button" role="tab" id="tab-conv" data-tab="conv" aria-controls="panel-conv"><span class="ic" aria-hidden="true">🔁</span><span data-i18n="tab_conv">Rate converter</span></button>
+      <button type="button" role="tab" id="tab-check" data-tab="check" aria-controls="panel-check"><span class="ic" aria-hidden="true">✅</span><span data-i18n="tab_check">Buyer checklist</span></button>
     </nav>
 
     <!-- 1. Jewellery price -->
@@ -188,85 +189,85 @@
       <div class="gs-two">
         <div class="card stack">
           <div class="field">
-            <span class="gs-lbl" id="p-metal-lbl" data-i18n="metal_label"></span>
+            <span class="gs-lbl" id="p-metal-lbl" data-i18n="metal_label">Metal</span>
             <div class="seg gs-seg" id="p-metal" role="group" aria-labelledby="p-metal-lbl">
-              <button type="button" data-metal="gold" data-i18n="m_gold"></button>
-              <button type="button" data-metal="silver" data-i18n="m_silver"></button>
-              <button type="button" data-metal="plat" data-i18n="m_plat"></button>
+              <button type="button" data-metal="gold" data-i18n="m_gold">Gold</button>
+              <button type="button" data-metal="silver" data-i18n="m_silver">Silver</button>
+              <button type="button" data-metal="plat" data-i18n="m_plat">Platinum</button>
             </div>
           </div>
           <div class="field">
-            <span class="gs-lbl" id="p-pur-lbl" data-i18n="purity_label"></span>
+            <span class="gs-lbl" id="p-pur-lbl" data-i18n="purity_label">Purity (hallmark)</span>
             <div class="gs-chips" id="p-pur" role="group" aria-labelledby="p-pur-lbl"></div>
             <div class="gs-fine" id="p-fine-box" hidden>
-              <label for="p-fine" data-i18n="fine_label"></label>
+              <label for="p-fine" data-i18n="fine_label">Fineness (parts per 1000)</label>
               <input id="p-fine" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="958">
-              <span class="hint" data-i18n="fine_hint"></span>
+              <span class="hint" data-i18n="fine_hint">For example 958 for 23K, 833 for 20K, 375 for 9K, 800 for silver.</span>
             </div>
           </div>
           <div class="field">
-            <label for="p-rate" data-i18n="rate_label"></label>
+            <label for="p-rate" data-i18n="rate_label">Today's rate (₹)</label>
             <div class="gs-in" id="p-rate-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="p-rate" class="gs-num" type="text" inputmode="decimal" autocomplete="off" aria-describedby="p-rate-hint"><select id="p-runit" data-i18n-aria-label="rate_unit_aria"></select></div>
-            <span class="gs-sub" id="p-rfor-lbl" data-i18n="rate_for_label"></span>
+            <span class="gs-sub" id="p-rfor-lbl" data-i18n="rate_for_label">This rate is for</span>
             <div class="seg gs-seg" id="p-rfor" role="group" aria-labelledby="p-rfor-lbl">
               <button type="button" data-rfor="pur"></button>
               <button type="button" data-rfor="base"></button>
             </div>
             <p class="gs-derived" id="p-derived"></p>
-            <span class="hint" id="p-rate-hint" data-i18n="rate_hint"></span>
+            <span class="hint" id="p-rate-hint" data-i18n="rate_hint">Enter today's rate from your jeweller or the IBJA rate. IBJA rates do not include GST or making.</span>
           </div>
           <div class="gs-pair">
             <div class="field">
-              <label for="p-w" data-i18n="weight_label"></label>
+              <label for="p-w" data-i18n="weight_label">Gross weight</label>
               <div class="gs-in" id="p-w-wrap"><input id="p-w" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><select id="p-wu" data-i18n-aria-label="wunit_aria"></select></div>
             </div>
             <div class="field">
-              <label for="p-sw" data-i18n="stone_wt_label"></label>
+              <label for="p-sw" data-i18n="stone_wt_label">Stone weight (to deduct)</label>
               <div class="gs-in" id="p-sw-wrap"><input id="p-sw" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select id="p-swu" data-i18n-aria-label="wunit_aria"></select></div>
             </div>
           </div>
           <p class="gs-info" id="p-net"></p>
           <div class="field">
-            <span class="gs-lbl" id="p-mk-lbl" data-i18n="making_label"></span>
+            <span class="gs-lbl" id="p-mk-lbl" data-i18n="making_label">Making charges</span>
             <div class="seg gs-seg" id="p-mktype" role="group" aria-labelledby="p-mk-lbl">
-              <button type="button" data-mk="pct" data-i18n="mk_pct"></button>
-              <button type="button" data-mk="pg" data-i18n="mk_pg"></button>
-              <button type="button" data-mk="flat" data-i18n="mk_flat"></button>
+              <button type="button" data-mk="pct" data-i18n="mk_pct">% of metal value</button>
+              <button type="button" data-mk="pg" data-i18n="mk_pg">₹ per gram</button>
+              <button type="button" data-mk="flat" data-i18n="mk_flat">Flat ₹</button>
             </div>
             <div class="gs-in" id="p-mk-wrap"><span class="gs-pfx" id="p-mk-pfx" aria-hidden="true"></span><input id="p-mk" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-labelledby="p-mk-lbl"><span class="gs-sfx" id="p-mk-sfx" aria-hidden="true"></span></div>
           </div>
           <div class="gs-pair">
             <div class="field">
-              <label for="p-disc" data-i18n="disc_label"></label>
+              <label for="p-disc" data-i18n="disc_label">Discount on making (%)</label>
               <div class="gs-in" id="p-disc-wrap"><input id="p-disc" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="gs-sfx" aria-hidden="true">%</span></div>
             </div>
             <div class="field">
-              <label for="p-wst" data-i18n="wastage_label"></label>
+              <label for="p-wst" data-i18n="wastage_label">Wastage / VA</label>
               <div class="gs-in" id="p-wst-wrap"><input id="p-wst" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select id="p-wstu" data-i18n-aria-label="wastage_label"></select></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="wastage_hint"></p>
+          <p class="gs-info" data-i18n="wastage_hint">Wastage or value addition (VA) is common in South India: extra metal charged at the gold rate. Leave it 0 if the shop does not charge it.</p>
           <div class="gs-pair">
             <div class="field">
-              <label for="p-stones" data-i18n="stones_label"></label>
+              <label for="p-stones" data-i18n="stones_label">Stones / beads (₹)</label>
               <div class="gs-in" id="p-stones-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="p-stones" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
             </div>
             <div class="field">
-              <label for="p-other" data-i18n="other_label"></label>
+              <label for="p-other" data-i18n="other_label">Other charges (₹)</label>
               <div class="gs-in" id="p-other-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="p-other" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="other_hint"></p>
+          <p class="gs-info" data-i18n="other_hint">Hallmark fee, certificate, polishing and so on. GST applies to these too.</p>
           <p class="gs-err" id="p-err" role="alert"></p>
           <div class="field">
-            <span class="gs-lbl" id="p-mode-lbl" data-i18n="mode_label"></span>
+            <span class="gs-lbl" id="p-mode-lbl" data-i18n="mode_label">Whose gold?</span>
             <div class="seg gs-seg" id="p-mode" role="group" aria-labelledby="p-mode-lbl">
-              <button type="button" data-mode="buy" data-i18n="mode_buy"></button>
-              <button type="button" data-mode="own" data-i18n="mode_own"></button>
+              <button type="button" data-mode="buy" data-i18n="mode_buy">Buying from the jeweller</button>
+              <button type="button" data-mode="own" data-i18n="mode_own">My own gold (job work)</button>
             </div>
             <div class="gs-own" id="p-own-box" hidden>
-              <span class="hint" data-i18n="own_hint"></span>
-              <span class="gs-lbl" id="p-jw-lbl" data-i18n="jw_rate_label"></span>
+              <span class="hint" data-i18n="own_hint">You give your own gold to be made into jewellery. You pay only for making, extra gold and stones.</span>
+              <span class="gs-lbl" id="p-jw-lbl" data-i18n="jw_rate_label">GST on making charges</span>
               <div class="gs-chips" id="p-jw" role="group" aria-labelledby="p-jw-lbl">
                 <button type="button" class="chip" data-jw="5">5%</button>
                 <button type="button" class="chip" data-jw="18">18%</button>
@@ -274,22 +275,22 @@
             </div>
           </div>
           <div class="field">
-            <span class="gs-lbl" id="p-supply-lbl" data-i18n="supply_label"></span>
+            <span class="gs-lbl" id="p-supply-lbl" data-i18n="supply_label">Where is the shop?</span>
             <div class="seg gs-seg" id="p-supply" role="group" aria-labelledby="p-supply-lbl">
-              <button type="button" data-supply="intra" data-i18n="supply_intra"></button>
-              <button type="button" data-supply="inter" data-i18n="supply_inter"></button>
+              <button type="button" data-supply="intra" data-i18n="supply_intra">My state: CGST + SGST</button>
+              <button type="button" data-supply="inter" data-i18n="supply_inter">Other state: IGST</button>
             </div>
           </div>
-          <label class="check"><input type="checkbox" id="p-round"><span data-i18n="round_label"></span></label>
-          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="p-reset" data-i18n="reset_tab"></button></div>
+          <label class="check"><input type="checkbox" id="p-round"><span data-i18n="round_label">Round the total to the nearest ₹1</span></label>
+          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="p-reset" data-i18n="reset_tab">Reset this tab</button></div>
         </div>
         <div class="card gs-result" id="p-result" aria-live="polite"></div>
       </div>
       <div class="callout gs-note" id="p-note">
-        <p><strong data-i18n="gst_rule_title"></strong></p>
-        <p data-i18n="gst_rule_1"></p>
-        <p data-i18n="gst_rule_2"></p>
-        <p data-i18n="gst_rule_3"></p>
+        <p><strong data-i18n="gst_rule_title">GST rule used (October 2026)</strong></p>
+        <p data-i18n="gst_rule_1">Buying jewellery from a jeweller: GST is 3% on the full bill value, that is metal, making, wastage and stones together, even if making is shown separately. In your own state it is CGST 1.5% + SGST 1.5%. GST 2.0 (22 Sep 2025) did not change this rate.</p>
+        <p data-i18n="gst_rule_2">Your own gold made into jewellery (job work): GST is 5% on the making charges, and any extra gold added carries 3%. Some jewellers charge 18% on labour for customers who are not GST-registered, so choose the rate shown on your bill.</p>
+        <p data-i18n="gst_rule_3">Old gold exchange: GST is charged on the price of the new jewellery; your old gold is taken as part payment. For business purchases or doubts, check with your CA.</p>
       </div>
     </section>
 
@@ -297,39 +298,39 @@
     <section id="panel-exch" role="tabpanel" aria-labelledby="tab-exch" class="gs-panel" hidden>
       <div class="gs-two">
         <div class="card stack">
-          <h2 class="mb0" data-i18n="ex_title"></h2>
+          <h2 class="mb0" data-i18n="ex_title">Value of your old gold</h2>
           <div class="field">
-            <span class="gs-lbl" id="x-metal-lbl" data-i18n="metal_label"></span>
+            <span class="gs-lbl" id="x-metal-lbl" data-i18n="metal_label">Metal</span>
             <div class="seg gs-seg" id="x-metal" role="group" aria-labelledby="x-metal-lbl">
-              <button type="button" data-metal="gold" data-i18n="m_gold"></button>
-              <button type="button" data-metal="silver" data-i18n="m_silver"></button>
+              <button type="button" data-metal="gold" data-i18n="m_gold">Gold</button>
+              <button type="button" data-metal="silver" data-i18n="m_silver">Silver</button>
             </div>
           </div>
           <div class="gs-pair">
             <div class="field">
-              <label for="x-w" data-i18n="ex_weight"></label>
+              <label for="x-w" data-i18n="ex_weight">Old jewellery weight</label>
               <div class="gs-in" id="x-w-wrap"><input id="x-w" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><select id="x-wu" data-i18n-aria-label="wunit_aria"></select></div>
             </div>
             <div class="field">
-              <label for="x-sw" data-i18n="stone_wt_label"></label>
+              <label for="x-sw" data-i18n="stone_wt_label">Stone weight (to deduct)</label>
               <div class="gs-in" id="x-sw-wrap"><input id="x-sw" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select id="x-swu" data-i18n-aria-label="wunit_aria"></select></div>
             </div>
           </div>
           <p class="gs-info" id="x-net"></p>
           <div class="field">
-            <span class="gs-lbl" id="x-pur-lbl" data-i18n="ex_purity"></span>
+            <span class="gs-lbl" id="x-pur-lbl" data-i18n="ex_purity">Purity (as tested)</span>
             <div class="gs-chips" id="x-pur" role="group" aria-labelledby="x-pur-lbl"></div>
             <div class="gs-fine" id="x-fine-box" hidden>
-              <label for="x-fine" data-i18n="fine_label"></label>
+              <label for="x-fine" data-i18n="fine_label">Fineness (parts per 1000)</label>
               <input id="x-fine" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="912">
-              <span class="hint" data-i18n="fine_hint"></span>
+              <span class="hint" data-i18n="fine_hint">For example 958 for 23K, 833 for 20K, 375 for 9K, 800 for silver.</span>
             </div>
-            <span class="hint" data-i18n="ex_purity_hint"></span>
+            <span class="hint" data-i18n="ex_purity_hint">Ask the shop to test it in front of you on a karat meter (XRF). Old pieces are often below the purity you think.</span>
           </div>
           <div class="field">
-            <label for="x-rate" data-i18n="rate_label"></label>
+            <label for="x-rate" data-i18n="rate_label">Today's rate (₹)</label>
             <div class="gs-in" id="x-rate-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="x-rate" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><select id="x-runit" data-i18n-aria-label="rate_unit_aria"></select></div>
-            <span class="gs-sub" id="x-rfor-lbl" data-i18n="rate_for_label"></span>
+            <span class="gs-sub" id="x-rfor-lbl" data-i18n="rate_for_label">This rate is for</span>
             <div class="seg gs-seg" id="x-rfor" role="group" aria-labelledby="x-rfor-lbl">
               <button type="button" data-rfor="pur"></button>
               <button type="button" data-rfor="base"></button>
@@ -337,35 +338,35 @@
             <p class="gs-derived" id="x-derived"></p>
           </div>
           <div class="field">
-            <label for="x-ded" data-i18n="ex_ded"></label>
+            <label for="x-ded" data-i18n="ex_ded">Deduction (melting loss)</label>
             <div class="gs-in" id="x-ded-wrap"><input id="x-ded" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="gs-sfx" aria-hidden="true">%</span></div>
-            <span class="hint" data-i18n="ex_ded_hint"></span>
+            <span class="hint" data-i18n="ex_ded_hint">Often 0 to 5%. It is usually less for jewellery bought from the same shop. Ask before testing.</span>
           </div>
           <div class="field">
-            <label for="x-new" data-i18n="ex_new_label"></label>
+            <label for="x-new" data-i18n="ex_new_label">New jewellery total (optional, ₹)</label>
             <div class="gs-in" id="x-new-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="x-new" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-            <div class="row"><button type="button" class="btn btn-sm" id="x-use" data-i18n="ex_use_price"></button></div>
+            <div class="row"><button type="button" class="btn btn-sm" id="x-use" data-i18n="ex_use_price">Use the total from Jewellery price</button></div>
           </div>
           <p class="gs-err" id="x-err" role="alert"></p>
-          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="x-reset" data-i18n="reset_tab"></button></div>
+          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="x-reset" data-i18n="reset_tab">Reset this tab</button></div>
         </div>
         <div class="card gs-result" id="x-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="ex_note"></p></div>
+      <div class="callout gs-note"><p data-i18n="ex_note">New jewellery minus old gold = amount to pay. GST stays on the full price of the new jewellery. Stones in old jewellery are usually not paid for.</p></div>
     </section>
 
     <!-- 3. Compare shops -->
     <section id="panel-cmp" role="tabpanel" aria-labelledby="tab-cmp" class="gs-panel" hidden>
       <div class="card stack">
-        <h2 class="mb0" data-i18n="cmp_title"></h2>
-        <p class="muted small mb0" data-i18n="cmp_intro"></p>
+        <h2 class="mb0" data-i18n="cmp_title">Compare up to 3 jewellers</h2>
+        <p class="muted small mb0" data-i18n="cmp_intro">Ask each shop for the same design and purity. Type their rate, making and wastage to see who is really cheaper after 3% GST.</p>
         <div class="gs-pair">
           <div class="field">
-            <label for="c-w" data-i18n="cmp_weight"></label>
-            <div class="gs-in" id="c-w-wrap"><input id="c-w" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><span class="gs-sfx" aria-hidden="true" data-i18n="u_g"></span></div>
+            <label for="c-w" data-i18n="cmp_weight">Weight of the piece</label>
+            <div class="gs-in" id="c-w-wrap"><input id="c-w" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><span class="gs-sfx" aria-hidden="true" data-i18n="u_g">g</span></div>
           </div>
           <div class="field">
-            <label for="c-runit" data-i18n="cmp_unit"></label>
+            <label for="c-runit" data-i18n="cmp_unit">Shops quote the rate</label>
             <select id="c-runit"></select>
           </div>
         </div>
@@ -379,62 +380,62 @@
     <section id="panel-conv" role="tabpanel" aria-labelledby="tab-conv" class="gs-panel" hidden>
       <div class="gs-two">
         <div class="card stack">
-          <h2 class="mb0" data-i18n="cv_title"></h2>
+          <h2 class="mb0" data-i18n="cv_title">Convert a rate</h2>
           <div class="field">
-            <span class="gs-lbl" id="v-metal-lbl" data-i18n="metal_label"></span>
+            <span class="gs-lbl" id="v-metal-lbl" data-i18n="metal_label">Metal</span>
             <div class="seg gs-seg" id="v-metal" role="group" aria-labelledby="v-metal-lbl">
-              <button type="button" data-metal="gold" data-i18n="m_gold"></button>
-              <button type="button" data-metal="silver" data-i18n="m_silver"></button>
-              <button type="button" data-metal="plat" data-i18n="m_plat"></button>
+              <button type="button" data-metal="gold" data-i18n="m_gold">Gold</button>
+              <button type="button" data-metal="silver" data-i18n="m_silver">Silver</button>
+              <button type="button" data-metal="plat" data-i18n="m_plat">Platinum</button>
             </div>
           </div>
           <div class="field">
-            <label for="v-rate" data-i18n="rate_label"></label>
+            <label for="v-rate" data-i18n="rate_label">Today's rate (₹)</label>
             <div class="gs-in" id="v-rate-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="v-rate" class="gs-num" type="text" inputmode="decimal" autocomplete="off"><select id="v-runit" data-i18n-aria-label="rate_unit_aria"></select></div>
           </div>
           <div class="field">
-            <span class="gs-lbl" id="v-pur-lbl" data-i18n="cv_for"></span>
+            <span class="gs-lbl" id="v-pur-lbl" data-i18n="cv_for">The rate above is for</span>
             <div class="gs-chips" id="v-pur" role="group" aria-labelledby="v-pur-lbl"></div>
             <div class="gs-fine" id="v-fine-box" hidden>
-              <label for="v-fine" data-i18n="fine_label"></label>
+              <label for="v-fine" data-i18n="fine_label">Fineness (parts per 1000)</label>
               <input id="v-fine" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="958">
-              <span class="hint" data-i18n="fine_hint"></span>
+              <span class="hint" data-i18n="fine_hint">For example 958 for 23K, 833 for 20K, 375 for 9K, 800 for silver.</span>
             </div>
           </div>
           <p class="gs-err" id="v-err" role="alert"></p>
-          <p class="gs-info" data-i18n="cv_units_note"></p>
-          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="v-reset" data-i18n="reset_tab"></button></div>
+          <p class="gs-info" data-i18n="cv_units_note">1 tola = 11.6638 g · 1 sovereign (pavan) = 8 g · 1 masha = 1/12 tola · 1 ratti = 1/96 tola.</p>
+          <div class="row"><button type="button" class="btn btn-sm btn-danger" id="v-reset" data-i18n="reset_tab">Reset this tab</button></div>
         </div>
         <div class="card" id="v-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="cv_method"></p></div>
+      <div class="callout gs-note"><p data-i18n="cv_method">Other purities are worked out the way IBJA does: 999 rate × fineness ÷ 1000 (995 = 999 rate × 995 ÷ 999). Shops often set their own 22K rate, so ask for it.</p></div>
     </section>
 
     <!-- 5. Buyer checklist -->
     <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" class="gs-panel" hidden>
       <div class="card stack">
         <div class="row spread">
-          <h2 class="mb0" data-i18n="ck_title"></h2>
+          <h2 class="mb0" data-i18n="ck_title">Check before you pay</h2>
           <strong id="ck-count" aria-live="polite"></strong>
         </div>
         <ul class="gs-ck" id="ck-list"></ul>
         <div class="row">
           <button type="button" class="btn" id="ck-print">🖨 <span data-i18n="print"></span></button>
-          <button type="button" class="btn btn-danger" id="ck-clear" data-i18n="ck_clear"></button>
+          <button type="button" class="btn btn-danger" id="ck-clear" data-i18n="ck_clear">Untick all</button>
         </div>
-        <p class="muted small mb0" data-i18n="ck_source"></p>
+        <p class="muted small mb0" data-i18n="ck_source">Based on BIS hallmarking rules (Hallmarking Order 2026: gold hallmarking is compulsory in 385 districts for 14K to 24K; 9K may also be hallmarked) and income-tax rules. If purity is lower than marked, BIS rules allow compensation of twice the shortfall plus testing charges.</p>
       </div>
     </section>
 
     <details class="card no-print" style="margin-top:16px">
-      <summary data-i18n="how_title"></summary>
+      <summary data-i18n="how_title">How to use</summary>
       <ul>
-        <li data-i18n="how_1"></li>
-        <li data-i18n="how_2"></li>
-        <li data-i18n="how_3"></li>
-        <li data-i18n="how_4"></li>
-        <li data-i18n="how_5"></li>
-        <li data-i18n="how_6"></li>
+        <li data-i18n="how_1">At the shop, type the rate on the board, the weight and the making charge. Show the total on your phone and ask the jeweller to explain any difference.</li>
+        <li data-i18n="how_2">Is the board rate for 24K? Choose "24K 999: work out my purity" and the 22K or 18K rate is worked out for you.</li>
+        <li data-i18n="how_3">Getting quotes from 2 or 3 shops? Use Compare shops: a lower gold rate with high making or wastage often costs more.</li>
+        <li data-i18n="how_4">Exchanging old gold? Use Old gold exchange, then "Use the total from Jewellery price" to see exactly how much to pay.</li>
+        <li data-i18n="how_5">Copy or send the summary on WhatsApp to family before you decide, or print it.</li>
+        <li data-i18n="how_6">Your last rates and settings are saved on this phone. Rates change every day, so update them before you use the totals.</li>
       </ul>
     </details>
     <p class="muted small no-print" id="rules-checked" style="margin-top:12px"></p>
@@ -442,6 +443,15 @@
     <div id="print-area" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Gold &amp; Silver Price Calculator</h2>
+    <p>Check a jewellery bill: making, wastage, 3% GST and price per gram. Value old gold, compare shops, convert tola and 22K rates.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Gold &amp; Silver Price Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

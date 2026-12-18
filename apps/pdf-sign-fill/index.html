@@ -172,27 +172,28 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Sign &amp; Fill PDF</h1>
+    <p class="edu-intro" data-i18n="intro">Sign, fill and stamp a PDF right here: draw or type your signature, add text, a date, a tick, a “Self attested” note or a stamp, and fill form fields. The file never leaves your device.</p>
 
     <div class="callout success sf-privacy" id="privacy">
       <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title"></strong><span data-i18n="privacy_body"></span></p>
+      <p><strong data-i18n="privacy_title">Your PDF never leaves this device.</strong><span data-i18n="privacy_body">Offer letters, contracts, KYC copies and forms are signed inside your browser. Nothing is uploaded, and the file is gone when you close this page.</span></p>
     </div>
 
     <div id="engine" class="sf-engine small" role="status" aria-live="polite">
       <span class="sf-spin" id="engSpin" aria-hidden="true"></span>
       <span id="engMsg"></span>
-      <button class="btn btn-sm" id="engRetry" type="button" data-i18n="retry" hidden></button>
+      <button class="btn btn-sm" id="engRetry" type="button" data-i18n="retry" hidden>Retry</button>
     </div>
 
     <div class="card sf-drop" id="drop">
       <div class="big" aria-hidden="true">✍️</div>
-      <h2 id="dropTitle" data-i18n="drop_title"></h2>
-      <p class="muted small mb0 sf-drop-hint" data-i18n="drop_hint"></p>
+      <h2 id="dropTitle" data-i18n="drop_title">Drop a PDF here</h2>
+      <p class="muted small mb0 sf-drop-hint" data-i18n="drop_hint">or open one from your phone or computer. Offer letter, agreement, application form, Aadhaar or PAN copy.</p>
       <span class="sf-fname no-i18n" id="fname"><span aria-hidden="true">📄</span><span class="nm" id="fnameTxt"></span><span class="inf" id="fnameInf"></span></span>
       <div class="row">
-        <button class="btn btn-primary btn-lg" id="openBtn" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_pdf"></span></button>
-        <button class="btn" id="sampleBtn" type="button" data-i18n="try_sample"></button>
+        <button class="btn btn-primary btn-lg" id="openBtn" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_pdf">Open PDF</span></button>
+        <button class="btn" id="sampleBtn" type="button" data-i18n="try_sample">Try the sample letter</button>
       </div>
       <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
     </div>
@@ -205,15 +206,15 @@
         <div class="card sf-bar" id="bar">
           <div class="grp">
             <button class="tb" type="button" id="prevBtn" data-i18n-title="prev_page" data-i18n-aria-label="prev_page"><span class="i flipx" aria-hidden="true">◀</span></button>
-            <label class="sf-pageno"><span class="sr-only" data-i18n="goto_page"></span><input type="number" id="pageNo" min="1" step="1" inputmode="numeric" value="1"><span id="pageTotal" class="no-i18n"></span></label>
+            <label class="sf-pageno"><span class="sr-only" data-i18n="goto_page">Go to page</span><input type="number" id="pageNo" min="1" step="1" inputmode="numeric" value="1"><span id="pageTotal" class="no-i18n"></span></label>
             <button class="tb" type="button" id="nextBtn" data-i18n-title="next_page" data-i18n-aria-label="next_page"><span class="i flipx" aria-hidden="true">▶</span></button>
           </div>
           <span class="sep" aria-hidden="true"></span>
           <div class="grp">
-            <button class="tb" type="button" id="undoBtn" data-i18n-title="undo" data-i18n-aria-label="undo"><span class="i flipx" aria-hidden="true">↶</span><span class="lbl" data-i18n="undo"></span></button>
+            <button class="tb" type="button" id="undoBtn" data-i18n-title="undo" data-i18n-aria-label="undo"><span class="i flipx" aria-hidden="true">↶</span><span class="lbl" data-i18n="undo">Undo</span></button>
             <button class="tb" type="button" id="redoBtn" data-i18n-title="redo" data-i18n-aria-label="redo"><span class="i flipx" aria-hidden="true">↷</span></button>
-            <button class="tb danger" type="button" id="delBtn" data-i18n-title="it_delete" data-i18n-aria-label="it_delete"><span class="i" aria-hidden="true">🗑</span><span class="lbl" data-i18n="it_delete"></span></button>
-            <button class="tb" type="button" id="clearPageBtn" data-i18n-title="clear_page" data-i18n-aria-label="clear_page"><span class="i" aria-hidden="true">⌫</span><span class="lbl" data-i18n="clear_page"></span></button>
+            <button class="tb danger" type="button" id="delBtn" data-i18n-title="it_delete" data-i18n-aria-label="it_delete"><span class="i" aria-hidden="true">🗑</span><span class="lbl" data-i18n="it_delete">Remove</span></button>
+            <button class="tb" type="button" id="clearPageBtn" data-i18n-title="clear_page" data-i18n-aria-label="clear_page"><span class="i" aria-hidden="true">⌫</span><span class="lbl" data-i18n="clear_page">Clear this page</span></button>
           </div>
           <span class="sf-count" id="countTxt" aria-live="polite"></span>
         </div>
@@ -224,29 +225,29 @@
             <div id="overlay" class="sf-overlay no-i18n" data-i18n-aria-label="items_label" role="group"></div>
           </div>
         </div>
-        <p class="small muted sf-stage-hint" data-i18n="stage_hint"></p>
+        <p class="small muted sf-stage-hint" data-i18n="stage_hint">Tap an item to select it, drag to move it, drag the blue corner to resize. Arrow keys also move it.</p>
         <p id="live" class="sr-only" aria-live="polite"></p>
       </section>
 
       <aside class="sf-side" id="side">
         <div class="card stack">
           <div class="sf-tools" role="tablist" data-i18n-aria-label="tools_label">
-            <button type="button" role="tab" data-tool="sign" aria-controls="pSign"><span class="i" aria-hidden="true">✍️</span><span data-i18n="tool_sign"></span></button>
-            <button type="button" role="tab" data-tool="text" aria-controls="pText"><span class="i" aria-hidden="true">🔤</span><span data-i18n="tool_text"></span></button>
-            <button type="button" role="tab" data-tool="date" aria-controls="pDate"><span class="i" aria-hidden="true">📅</span><span data-i18n="tool_date"></span></button>
-            <button type="button" role="tab" data-tool="mark" aria-controls="pMark"><span class="i" aria-hidden="true">✅</span><span data-i18n="tool_mark"></span></button>
-            <button type="button" role="tab" data-tool="self" aria-controls="pSelf"><span class="i" aria-hidden="true">🪪</span><span data-i18n="tool_self"></span></button>
-            <button type="button" role="tab" data-tool="stamp" aria-controls="pStamp"><span class="i" aria-hidden="true">📮</span><span data-i18n="tool_stamp"></span></button>
-            <button type="button" role="tab" data-tool="hide" aria-controls="pHide"><span class="i" aria-hidden="true">⬜</span><span data-i18n="tool_hide"></span></button>
-            <button type="button" role="tab" data-tool="form" aria-controls="pForm"><span class="i" aria-hidden="true">📝</span><span data-i18n="tool_form"></span></button>
+            <button type="button" role="tab" data-tool="sign" aria-controls="pSign"><span class="i" aria-hidden="true">✍️</span><span data-i18n="tool_sign">Signature</span></button>
+            <button type="button" role="tab" data-tool="text" aria-controls="pText"><span class="i" aria-hidden="true">🔤</span><span data-i18n="tool_text">Text</span></button>
+            <button type="button" role="tab" data-tool="date" aria-controls="pDate"><span class="i" aria-hidden="true">📅</span><span data-i18n="tool_date">Date</span></button>
+            <button type="button" role="tab" data-tool="mark" aria-controls="pMark"><span class="i" aria-hidden="true">✅</span><span data-i18n="tool_mark">Tick / cross</span></button>
+            <button type="button" role="tab" data-tool="self" aria-controls="pSelf"><span class="i" aria-hidden="true">🪪</span><span data-i18n="tool_self">Self attested</span></button>
+            <button type="button" role="tab" data-tool="stamp" aria-controls="pStamp"><span class="i" aria-hidden="true">📮</span><span data-i18n="tool_stamp">Stamp</span></button>
+            <button type="button" role="tab" data-tool="hide" aria-controls="pHide"><span class="i" aria-hidden="true">⬜</span><span data-i18n="tool_hide">White-out</span></button>
+            <button type="button" role="tab" data-tool="form" aria-controls="pForm"><span class="i" aria-hidden="true">📝</span><span data-i18n="tool_form">Form fields</span></button>
           </div>
 
           <!-- Signature -->
           <div class="sf-panel" id="pSign" role="tabpanel">
             <div class="seg w100" role="group" id="sigModeSeg">
-              <button type="button" data-val="draw" data-i18n="sig_draw"></button>
-              <button type="button" data-val="type" data-i18n="sig_type"></button>
-              <button type="button" data-val="photo" data-i18n="sig_photo"></button>
+              <button type="button" data-val="draw" data-i18n="sig_draw">Draw</button>
+              <button type="button" data-val="type" data-i18n="sig_type">Type</button>
+              <button type="button" data-val="photo" data-i18n="sig_photo">Photo</button>
             </div>
             <div id="sigDrawBox" class="stack">
               <div class="sf-pad-wrap">
@@ -254,115 +255,115 @@
                 <span class="sf-pad-line" aria-hidden="true"></span><span class="sf-pad-x" aria-hidden="true">✕</span>
               </div>
               <div class="row spread">
-                <span class="tiny muted" data-i18n="sig_pad_hint"></span>
+                <span class="tiny muted" data-i18n="sig_pad_hint">Sign here with your finger, stylus or mouse.</span>
                 <button class="btn btn-sm" type="button" id="sigClear" data-i18n="clear"></button>
               </div>
             </div>
             <div id="sigTypeBox" class="stack" hidden>
-              <label class="field"><span data-i18n="sig_type_label"></span><input type="text" id="sigTypeText" class="no-i18n" maxlength="60" autocomplete="name" data-i18n-placeholder="sig_type_ph"></label>
+              <label class="field"><span data-i18n="sig_type_label">Your name</span><input type="text" id="sigTypeText" class="no-i18n" maxlength="60" autocomplete="name" data-i18n-placeholder="sig_type_ph"></label>
               <div class="sf-type-prev no-i18n" id="sigTypePrev" aria-hidden="true"></div>
             </div>
             <div id="sigPhotoBox" class="stack" hidden>
-              <button class="btn" type="button" id="sigPhotoBtn"><span aria-hidden="true">🖼</span> <span data-i18n="sig_photo_pick"></span></button>
+              <button class="btn" type="button" id="sigPhotoBtn"><span aria-hidden="true">🖼</span> <span data-i18n="sig_photo_pick">Choose a photo of your signature</span></button>
               <input type="file" id="sigPhotoInput" accept="image/*" hidden>
               <img id="sigPhotoPrev" class="sf-photo-prev" alt="" hidden>
-              <p class="tiny muted mb0" data-i18n="sig_photo_hint"></p>
+              <p class="tiny muted mb0" data-i18n="sig_photo_hint">Sign with a dark pen on white paper and take a clear photo. The paper is made transparent automatically.</p>
             </div>
-            <div class="field"><span data-i18n="ink"></span>
+            <div class="field"><span data-i18n="ink">Ink colour</span>
               <div class="sf-colors" role="group" id="inkColors">
-                <button type="button" data-val="#1a3fb5" aria-pressed="true"><i style="background:#1a3fb5"></i><span data-i18n="col_blue"></span></button>
-                <button type="button" data-val="#111111"><i style="background:#111"></i><span data-i18n="col_black"></span></button>
-                <button type="button" data-val="#c81e1e"><i style="background:#c81e1e"></i><span data-i18n="col_red"></span></button>
-                <button type="button" data-val="#1b7f3b"><i style="background:#1b7f3b"></i><span data-i18n="col_green"></span></button>
+                <button type="button" data-val="#1a3fb5" aria-pressed="true"><i style="background:#1a3fb5"></i><span data-i18n="col_blue">Blue</span></button>
+                <button type="button" data-val="#111111"><i style="background:#111"></i><span data-i18n="col_black">Black</span></button>
+                <button type="button" data-val="#c81e1e"><i style="background:#c81e1e"></i><span data-i18n="col_red">Red</span></button>
+                <button type="button" data-val="#1b7f3b"><i style="background:#1b7f3b"></i><span data-i18n="col_green">Green</span></button>
               </div>
             </div>
             <div class="row">
-              <button class="btn btn-primary" type="button" id="sigUse"><span aria-hidden="true">＋</span> <span data-i18n="sig_use"></span></button>
-              <button class="btn" type="button" id="sigUseInit" data-i18n="sig_use_init"></button>
+              <button class="btn btn-primary" type="button" id="sigUse"><span aria-hidden="true">＋</span> <span data-i18n="sig_use">Add as signature</span></button>
+              <button class="btn" type="button" id="sigUseInit" data-i18n="sig_use_init">Add as initials</button>
             </div>
             <div id="savedBox" class="stack" hidden>
-              <p class="small muted mb0" data-i18n="sig_saved_title"></p>
+              <p class="small muted mb0" data-i18n="sig_saved_title">Saved on this device</p>
               <div class="sf-saved" id="savedSig" hidden>
                 <img alt="" id="savedSigImg">
-                <div><strong data-i18n="sig_saved_sig"></strong>
+                <div><strong data-i18n="sig_saved_sig">Signature</strong>
                   <div class="acts">
-                    <button class="btn btn-sm btn-primary" type="button" data-slot="sig" data-act="add" data-i18n="sig_add"></button>
-                    <button class="btn btn-sm" type="button" data-slot="sig" data-act="all" data-i18n="sig_add_all"></button>
-                    <button class="btn btn-sm btn-ghost" type="button" data-slot="sig" data-act="forget" data-i18n="sig_forget"></button>
+                    <button class="btn btn-sm btn-primary" type="button" data-slot="sig" data-act="add" data-i18n="sig_add">Add to page</button>
+                    <button class="btn btn-sm" type="button" data-slot="sig" data-act="all" data-i18n="sig_add_all">Every page</button>
+                    <button class="btn btn-sm btn-ghost" type="button" data-slot="sig" data-act="forget" data-i18n="sig_forget">Forget</button>
                   </div>
                 </div>
               </div>
               <div class="sf-saved" id="savedInit" hidden>
                 <img alt="" id="savedInitImg">
-                <div><strong data-i18n="sig_saved_init"></strong>
+                <div><strong data-i18n="sig_saved_init">Initials</strong>
                   <div class="acts">
-                    <button class="btn btn-sm btn-primary" type="button" data-slot="init" data-act="add" data-i18n="sig_add"></button>
-                    <button class="btn btn-sm" type="button" data-slot="init" data-act="all" data-i18n="sig_add_all"></button>
-                    <button class="btn btn-sm btn-ghost" type="button" data-slot="init" data-act="forget" data-i18n="sig_forget"></button>
+                    <button class="btn btn-sm btn-primary" type="button" data-slot="init" data-act="add" data-i18n="sig_add">Add to page</button>
+                    <button class="btn btn-sm" type="button" data-slot="init" data-act="all" data-i18n="sig_add_all">Every page</button>
+                    <button class="btn btn-sm btn-ghost" type="button" data-slot="init" data-act="forget" data-i18n="sig_forget">Forget</button>
                   </div>
                 </div>
               </div>
-              <p class="tiny muted mb0" data-i18n="sig_saved_note"></p>
+              <p class="tiny muted mb0" data-i18n="sig_saved_note">Saved only in this browser so you can reuse it. On a shared computer press Forget when you are done.</p>
             </div>
           </div>
 
           <!-- Text -->
           <div class="sf-panel" id="pText" role="tabpanel" hidden>
-            <label class="field"><span data-i18n="text_label"></span><input type="text" id="textIn" class="no-i18n" dir="auto" maxlength="200" data-i18n-placeholder="text_ph"></label>
+            <label class="field"><span data-i18n="text_label">Text</span><input type="text" id="textIn" class="no-i18n" dir="auto" maxlength="200" data-i18n-placeholder="text_ph"></label>
             <div class="sf-two">
-              <label class="field"><span data-i18n="text_size"></span><input type="number" id="textSize" min="6" max="72" step="1" inputmode="numeric" value="14"></label>
-              <div class="field"><span data-i18n="text_style"></span>
+              <label class="field"><span data-i18n="text_size">Size</span><input type="number" id="textSize" min="6" max="72" step="1" inputmode="numeric" value="14"></label>
+              <div class="field"><span data-i18n="text_style">Style</span>
                 <div class="seg w100" role="group" id="fontSeg">
-                  <button type="button" data-val="sans" data-i18n="font_normal"></button>
-                  <button type="button" data-val="hand" data-i18n="font_hand"></button>
+                  <button type="button" data-val="sans" data-i18n="font_normal">Normal</button>
+                  <button type="button" data-val="hand" data-i18n="font_hand">Handwriting</button>
                 </div>
               </div>
             </div>
-            <p class="tiny muted mb0" data-i18n="text_ink_note"></p>
-            <button class="btn btn-primary" type="button" id="textAdd"><span aria-hidden="true">＋</span> <span data-i18n="text_add"></span></button>
+            <p class="tiny muted mb0" data-i18n="text_ink_note">Uses the ink colour chosen under Signature.</p>
+            <button class="btn btn-primary" type="button" id="textAdd"><span aria-hidden="true">＋</span> <span data-i18n="text_add">Add text</span></button>
           </div>
 
           <!-- Date -->
           <div class="sf-panel" id="pDate" role="tabpanel" hidden>
             <div class="sf-two">
-              <label class="field"><span data-i18n="date_label"></span><input type="date" id="dateIn"></label>
-              <label class="field"><span data-i18n="date_fmt"></span><select id="dateFmt" class="no-i18n"></select></label>
+              <label class="field"><span data-i18n="date_label">Date</span><input type="date" id="dateIn"></label>
+              <label class="field"><span data-i18n="date_fmt">Format</span><select id="dateFmt" class="no-i18n"></select></label>
             </div>
-            <label class="field"><span data-i18n="text_size"></span><input type="number" id="dateSize" min="6" max="72" step="1" inputmode="numeric" value="12"></label>
-            <button class="btn btn-primary" type="button" id="dateAdd"><span aria-hidden="true">＋</span> <span data-i18n="date_add"></span></button>
+            <label class="field"><span data-i18n="text_size">Size</span><input type="number" id="dateSize" min="6" max="72" step="1" inputmode="numeric" value="12"></label>
+            <button class="btn btn-primary" type="button" id="dateAdd"><span aria-hidden="true">＋</span> <span data-i18n="date_add">Add date</span></button>
           </div>
 
           <!-- Tick / cross -->
           <div class="sf-panel" id="pMark" role="tabpanel" hidden>
-            <p class="small muted mb0" data-i18n="mark_help"></p>
+            <p class="small muted mb0" data-i18n="mark_help">Tick a box or cross out an option. Drag the corner to make it bigger.</p>
             <div class="sf-marks">
-              <button class="btn btn-primary" type="button" id="tickAdd"><span aria-hidden="true">✔</span> <span data-i18n="mark_tick"></span></button>
-              <button class="btn" type="button" id="crossAdd"><span aria-hidden="true">✘</span> <span data-i18n="mark_cross"></span></button>
+              <button class="btn btn-primary" type="button" id="tickAdd"><span aria-hidden="true">✔</span> <span data-i18n="mark_tick">Tick</span></button>
+              <button class="btn" type="button" id="crossAdd"><span aria-hidden="true">✘</span> <span data-i18n="mark_cross">Cross</span></button>
             </div>
           </div>
 
           <!-- Self attested -->
           <div class="sf-panel" id="pSelf" role="tabpanel" hidden>
-            <p class="small mb0" data-i18n="self_help"></p>
-            <label class="field"><span data-i18n="self_text_label"></span><input type="text" id="selfText" class="no-i18n" dir="auto" maxlength="80"></label>
-            <p class="tiny muted mb0" id="selfNeed" data-i18n="self_need_sig" hidden></p>
+            <p class="small mb0" data-i18n="self_help">Offices ask for “Self attested” copies of Aadhaar, PAN, marksheets and certificates: write it, sign and date each copy. This adds all three together.</p>
+            <label class="field"><span data-i18n="self_text_label">Text</span><input type="text" id="selfText" class="no-i18n" dir="auto" maxlength="80"></label>
+            <p class="tiny muted mb0" id="selfNeed" data-i18n="self_need_sig" hidden>Make a signature first (draw, type or photo). It is placed together with the text and today’s date.</p>
             <div class="row">
-              <button class="btn btn-primary" type="button" id="selfAdd"><span aria-hidden="true">＋</span> <span data-i18n="self_add"></span></button>
-              <button class="btn" type="button" id="selfAddAll" data-i18n="self_add_all"></button>
+              <button class="btn btn-primary" type="button" id="selfAdd"><span aria-hidden="true">＋</span> <span data-i18n="self_add">Add to this page</span></button>
+              <button class="btn" type="button" id="selfAddAll" data-i18n="self_add_all">Every page</button>
             </div>
           </div>
 
           <!-- Stamp / seal -->
           <div class="sf-panel" id="pStamp" role="tabpanel" hidden>
-            <p class="small muted mb0" data-i18n="stamp_help"></p>
-            <button class="btn btn-primary" type="button" id="stampBtn"><span aria-hidden="true">🖼</span> <span data-i18n="stamp_pick"></span></button>
+            <p class="small muted mb0" data-i18n="stamp_help">Company seal, “PAID”, “RECEIVED”, school stamp. A PNG with a transparent background looks best.</p>
+            <button class="btn btn-primary" type="button" id="stampBtn"><span aria-hidden="true">🖼</span> <span data-i18n="stamp_pick">Choose stamp image</span></button>
             <input type="file" id="stampInput" accept="image/*" hidden>
             <div class="sf-saved" id="stampBox" hidden>
               <img alt="" id="stampImg">
-              <div><strong data-i18n="stamp_last"></strong>
+              <div><strong data-i18n="stamp_last">Stamp</strong>
                 <div class="acts">
-                  <button class="btn btn-sm btn-primary" type="button" id="stampAdd" data-i18n="sig_add"></button>
-                  <button class="btn btn-sm" type="button" id="stampAddAll" data-i18n="sig_add_all"></button>
+                  <button class="btn btn-sm btn-primary" type="button" id="stampAdd" data-i18n="sig_add">Add to page</button>
+                  <button class="btn btn-sm" type="button" id="stampAddAll" data-i18n="sig_add_all">Every page</button>
                 </div>
               </div>
             </div>
@@ -370,29 +371,29 @@
 
           <!-- White-out -->
           <div class="sf-panel" id="pHide" role="tabpanel" hidden>
-            <p class="small mb0" data-i18n="hide_help"></p>
-            <button class="btn btn-primary" type="button" id="hideAdd"><span aria-hidden="true">＋</span> <span data-i18n="hide_add"></span></button>
+            <p class="small mb0" data-i18n="hide_help">Covers part of the page with a white box, e.g. an old date or a wrong entry. The text under it still exists in the file, so do not use it to hide secrets.</p>
+            <button class="btn btn-primary" type="button" id="hideAdd"><span aria-hidden="true">＋</span> <span data-i18n="hide_add">Add white box</span></button>
           </div>
 
           <!-- Form fields -->
           <div class="sf-panel" id="pForm" role="tabpanel" hidden>
             <p class="small muted mb0" id="formHelp"></p>
             <div class="sf-form-list no-i18n" id="formList"></div>
-            <label class="check" id="flattenBox" hidden><input type="checkbox" id="flatten" checked> <span data-i18n="form_flatten"></span></label>
+            <label class="check" id="flattenBox" hidden><input type="checkbox" id="flatten" checked> <span data-i18n="form_flatten">Lock the fields after saving (flatten)</span></label>
           </div>
         </div>
 
         <div class="card stack sf-save">
           <label class="field">
-            <span data-i18n="out_name"></span>
+            <span data-i18n="out_name">File name</span>
             <input type="text" id="outName" maxlength="80" autocomplete="off" spellcheck="false">
           </label>
-          <button class="btn btn-primary btn-lg" id="saveBtn" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="save_btn"></span></button>
+          <button class="btn btn-primary btn-lg" id="saveBtn" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="save_btn">Save signed PDF</span></button>
           <div id="progBox" class="row" hidden><span class="sf-spin" aria-hidden="true"></span><span class="small muted" id="progMsg" aria-live="polite"></span></div>
           <div class="callout success sf-result" id="result" role="status" hidden>
             <p class="mb0" id="resultMsg"></p>
             <div class="row">
-              <button class="btn btn-sm" type="button" id="againBtn"><span aria-hidden="true">⬇</span> <span data-i18n="download_again"></span></button>
+              <button class="btn btn-sm" type="button" id="againBtn"><span aria-hidden="true">⬇</span> <span data-i18n="download_again">Download again</span></button>
             </div>
           </div>
         </div>
@@ -400,33 +401,42 @@
     </div>
 
     <div class="callout warning sf-legal" id="legal">
-      <p><strong data-i18n="legal_title"></strong><span data-i18n="legal_body"></span></p>
+      <p><strong data-i18n="legal_title">Please note</strong><span data-i18n="legal_body">This puts a picture of your signature on the PDF. It is not a Digital Signature Certificate (DSC) or Aadhaar eSign under the IT Act. Many offices accept it for everyday papers, but some filings (GST, MCA, income tax, tenders) need a DSC or eSign. Check what the receiver needs.</span></p>
     </div>
 
     <details class="card" id="helpBox">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use · Ideas for work</strong></summary>
       <ul class="stack">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Open the PDF, draw your signature once and press “Add as signature”. It is saved on this device, so next time you just press “Add to page”.</li>
+        <li data-i18n="tip2">Offer letter or agreement: add your signature, then “Date”, then type your name with the Text tool. Save and send the new file back.</li>
+        <li data-i18n="tip3">Document copies for a bank, school or job: use “Self attested” on every page. Add the KYC watermark with the PDF Merge app if the bank asks.</li>
+        <li data-i18n="tip4">Shop or office: make a PNG of your rubber stamp (photo on white paper, Photo tool) and use “Stamp” on invoices and receipts.</li>
+        <li data-i18n="tip5">Forms with boxes: the Form fields tool lists them; fill and tick directly. For scanned forms, use Text, Tick and Cross.</li>
+        <li data-i18n="tip6">Made a mistake on paper? Scan it, cover the error with a White-out box and write the correction with Text.</li>
       </ul>
-      <h3 style="margin-top:14px" data-i18n="keys_title"></h3>
+      <h3 style="margin-top:14px" data-i18n="keys_title">Keyboard</h3>
       <ul class="sf-keys small">
-        <li data-i18n="key1"></li>
-        <li data-i18n="key2"></li>
-        <li data-i18n="key3"></li>
-        <li data-i18n="key4"></li>
+        <li data-i18n="key1">Tab to an item, then arrow keys move it; Shift + arrow moves faster.</li>
+        <li data-i18n="key2">+ and − make the selected item bigger or smaller.</li>
+        <li data-i18n="key3">Delete removes it; Esc unselects.</li>
+        <li data-i18n="key4">Ctrl+Z undo, Ctrl+Y redo.</li>
       </ul>
       <div class="row spread" style="margin-top:12px">
-        <span class="small muted" data-i18n="reset_help"></span>
+        <span class="small muted" data-i18n="reset_help">Forget the saved signature and settings on this device.</span>
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Sign &amp; Fill PDF</h2>
+    <p>Sign, fill and stamp PDFs: drawn or typed signature, text, date, tick, Self attested, stamp, form fields. Files never leave your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Sign &amp; Fill PDF free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

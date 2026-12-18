@@ -145,27 +145,28 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro no-print" data-i18n="intro"></p>
-    <div class="callout success privacy no-print"><span aria-hidden="true">🔒</span><p class="mb0"><b data-i18n="privacy_h"></b><span data-i18n="privacy"></span></p></div>
+<h1 class="edu-static-title" id="edu-static-title">Shagun Register: Gift Book</h1>
+    <p class="edu-intro no-print" data-i18n="intro">Write down shagun envelopes, gold, silver and gifts at weddings, birthdays, griha pravesh and naming ceremonies. See totals by side, and look up what a family gave before you go to their function.</p>
+    <div class="callout success privacy no-print"><span aria-hidden="true">🔒</span><p class="mb0"><b data-i18n="privacy_h">This is private family data.</b><span data-i18n="privacy">Everything stays only on this phone or computer. Nothing is uploaded, there is no sign-up, and nobody else can see it. Anyone who uses this device can open it, so keep a backup file somewhere safe.</span></p></div>
     <div class="callout accent no-print sample-box" id="sampleNote" hidden>
-      <p data-i18n="sample_note"></p>
-      <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample"></button>
+      <p data-i18n="sample_note">This is a made-up example (one wedding and one function you attended), only to show how it works. It is cleared as soon as you make your first change.</p>
+      <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample">Clear example and start</button>
     </div>
 
     <section class="card stack no-print">
-      <div class="sr-head"><h3 data-i18n="h_events"></h3><button class="btn btn-primary" id="evNew" type="button" data-i18n="new_event"></button></div>
-      <p class="muted mb0" id="noEvents" data-i18n="no_events" hidden></p>
+      <div class="sr-head"><h3 data-i18n="h_events">Functions</h3><button class="btn btn-primary" id="evNew" type="button" data-i18n="new_event">+ New function</button></div>
+      <p class="muted mb0" id="noEvents" data-i18n="no_events" hidden>No functions yet. Tap “+ New function” to start, for example a wedding in your family or a griha pravesh.</p>
       <div id="evBox" class="stack">
         <div class="ev-row">
-          <label class="field"><span data-i18n="pick_event"></span><select id="evSel" class="no-i18n"></select></label>
+          <label class="field"><span data-i18n="pick_event">Function</span><select id="evSel" class="no-i18n"></select></label>
           <div class="ev-btns">
-            <button class="btn" id="evEdit" type="button" data-i18n="edit_event"></button>
-            <button class="btn btn-danger" id="evDel" type="button" data-i18n="delete_event"></button>
+            <button class="btn" id="evEdit" type="button" data-i18n="edit_event">Edit function</button>
+            <button class="btn btn-danger" id="evDel" type="button" data-i18n="delete_event">Delete function</button>
           </div>
         </div>
         <p class="ev-meta small muted" id="evMeta"></p>
         <details>
-          <summary data-i18n="all_events"></summary>
+          <summary data-i18n="all_events">All functions</summary>
           <div class="scroll-x"><table class="t" id="evAll"></table></div>
         </details>
       </div>
@@ -174,11 +175,11 @@
     <section class="card stack no-print" id="totCard">
       <h3 id="totHead"></h3>
       <div class="tiles" aria-live="polite">
-        <div class="tile big"><span data-i18n="t_cash"></span><b class="num" id="tCash"></b><small id="tCashN"></small></div>
-        <div class="tile"><span data-i18n="t_entries"></span><b class="num" id="tCount"></b></div>
-        <div class="tile"><span data-i18n="g_gold"></span><b class="num" id="tGold"></b><small id="tGoldW"></small></div>
-        <div class="tile"><span data-i18n="g_silver"></span><b class="num" id="tSilver"></b><small id="tSilverW"></small></div>
-        <div class="tile"><span data-i18n="g_other"></span><b class="num" id="tOther"></b><small id="tOtherV"></small></div>
+        <div class="tile big"><span data-i18n="t_cash">Cash</span><b class="num" id="tCash"></b><small id="tCashN"></small></div>
+        <div class="tile"><span data-i18n="t_entries">Entries</span><b class="num" id="tCount"></b></div>
+        <div class="tile"><span data-i18n="g_gold">Gold</span><b class="num" id="tGold"></b><small id="tGoldW"></small></div>
+        <div class="tile"><span data-i18n="g_silver">Silver</span><b class="num" id="tSilver"></b><small id="tSilverW"></small></div>
+        <div class="tile"><span data-i18n="g_other">Other gift</span><b class="num" id="tOther"></b><small id="tOtherV"></small></div>
       </div>
       <div class="scroll-x"><table class="t" id="tSides"></table></div>
     </section>
@@ -186,30 +187,30 @@
     <section class="card stack no-print" id="formCard">
       <div class="sr-head">
         <h3 id="formHead"></h3>
-        <button class="btn btn-accent" id="btnQuick" type="button" data-i18n="quick_open"></button>
+        <button class="btn btn-accent" id="btnQuick" type="button" data-i18n="quick_open">Quick envelope counting</button>
       </div>
       <form id="eForm" class="stack" novalidate>
         <div class="two">
           <label class="field"><span id="fNameLbl"></span><input type="text" id="fName" class="no-i18n" maxlength="60" autocomplete="off" list="knownNames"></label>
-          <label class="field"><span data-i18n="f_city"></span><input type="text" id="fCity" class="no-i18n" maxlength="40" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_city">City / village</span><input type="text" id="fCity" class="no-i18n" maxlength="40" autocomplete="off"></label>
         </div>
         <div id="fHint" class="hint-box" aria-live="polite" hidden></div>
         <div class="two">
-          <label class="field"><span data-i18n="f_side"></span><select id="fSide"></select></label>
-          <label class="field" id="fSideNewBox" hidden><span data-i18n="f_side_new"></span><input type="text" id="fSideNew" class="no-i18n" maxlength="30" autocomplete="off"></label>
-          <label class="field"><span data-i18n="f_phone"></span><input type="tel" id="fPhone" class="no-i18n" maxlength="20" autocomplete="off" inputmode="tel"></label>
+          <label class="field"><span data-i18n="f_side">Side / relation</span><select id="fSide"></select></label>
+          <label class="field" id="fSideNewBox" hidden><span data-i18n="f_side_new">Name of the new side</span><input type="text" id="fSideNew" class="no-i18n" maxlength="30" autocomplete="off"></label>
+          <label class="field"><span data-i18n="f_phone">Phone (optional)</span><input type="tel" id="fPhone" class="no-i18n" maxlength="20" autocomplete="off" inputmode="tel"></label>
         </div>
-        <div class="field"><span data-i18n="f_gift"></span>
+        <div class="field"><span data-i18n="f_gift">Gift</span>
           <div class="seg gift" id="fGift" role="group" data-i18n-aria-label="f_gift">
-            <button type="button" data-g="cash" data-i18n="g_cash"></button>
-            <button type="button" data-g="gold" data-i18n="g_gold"></button>
-            <button type="button" data-g="silver" data-i18n="g_silver"></button>
-            <button type="button" data-g="other" data-i18n="g_other"></button>
+            <button type="button" data-g="cash" data-i18n="g_cash">Cash / envelope</button>
+            <button type="button" data-g="gold" data-i18n="g_gold">Gold</button>
+            <button type="button" data-g="silver" data-i18n="g_silver">Silver</button>
+            <button type="button" data-g="other" data-i18n="g_other">Other gift</button>
           </div>
         </div>
         <div class="three">
           <label class="field"><span id="fAmtLbl"></span><input type="text" id="fAmt" inputmode="decimal" maxlength="16" autocomplete="off"></label>
-          <label class="field" id="fWtBox"><span data-i18n="f_weight"></span><input type="text" id="fWt" inputmode="decimal" maxlength="9" autocomplete="off"></label>
+          <label class="field" id="fWtBox"><span data-i18n="f_weight">Weight in grams (optional)</span><input type="text" id="fWt" inputmode="decimal" maxlength="9" autocomplete="off"></label>
           <label class="field" id="fDescBox"><span id="fDescLbl"></span><input type="text" id="fDesc" class="no-i18n" maxlength="60" autocomplete="off"></label>
         </div>
         <p class="err" id="fErr" role="alert"></p>
@@ -224,14 +225,14 @@
 
     <section class="card stack no-print quick" id="quickCard" hidden>
       <div class="sr-head">
-        <h3 data-i18n="quick_h"></h3>
+        <h3 data-i18n="quick_h">Quick envelope counting</h3>
         <div class="row">
           <button class="btn btn-sm" id="qFull" type="button" data-i18n="fullscreen"></button>
-          <button class="btn btn-sm" id="qClose" type="button" data-i18n="quick_close"></button>
+          <button class="btn btn-sm" id="qClose" type="button" data-i18n="quick_close">Back to full form</button>
         </div>
       </div>
-      <p class="small muted mb0" data-i18n="quick_help"></p>
-      <label class="field"><span data-i18n="q_name"></span><input type="text" id="qName" class="q-name no-i18n" maxlength="60" autocomplete="off" list="knownNames"></label>
+      <p class="small muted mb0" data-i18n="quick_help">Type the name on the envelope (or leave it empty), choose the side once, then tap the amount. It is saved at once and ready for the next envelope.</p>
+      <label class="field"><span data-i18n="q_name">Name on the envelope</span><input type="text" id="qName" class="q-name no-i18n" maxlength="60" autocomplete="off" list="knownNames"></label>
       <div class="q-sides" id="qSides" role="group" data-i18n-aria-label="f_side"></div>
       <div class="q-amts" id="qAmts"></div>
       <div class="q-other">
@@ -240,22 +241,22 @@
       </div>
       <p class="err" id="qErr" role="alert"></p>
       <p class="q-flash" id="qFlash" aria-live="polite"></p>
-      <div class="q-stat"><span data-i18n="q_count"></span><b class="num" id="qCount"></b><span data-i18n="t_cash"></span><b class="num" id="qTotal"></b></div>
+      <div class="q-stat"><span data-i18n="q_count">Envelopes:</span><b class="num" id="qCount"></b><span data-i18n="t_cash">Cash</span><b class="num" id="qTotal"></b></div>
       <ul class="q-recent" id="qRecent"></ul>
-      <div class="row"><button class="btn" id="qUndo" type="button" data-i18n="q_undo"></button></div>
+      <div class="row"><button class="btn" id="qUndo" type="button" data-i18n="q_undo">Undo last</button></div>
     </section>
 
     <section class="card stack no-print" id="listCard">
-      <div class="sr-head"><h3 data-i18n="h_register"></h3><span class="muted small" id="rCount"></span></div>
+      <div class="sr-head"><h3 data-i18n="h_register">Register</h3><span class="muted small" id="rCount"></span></div>
       <div class="filters">
         <label class="field search"><span data-i18n="search"></span><input type="search" id="rSearch" class="no-i18n" autocomplete="off" data-i18n-placeholder="search_ph"></label>
-        <label class="field"><span data-i18n="f_side"></span><select id="rSide"></select></label>
-        <label class="field"><span data-i18n="f_gift"></span><select id="rGift"></select></label>
-        <label class="field"><span data-i18n="sort"></span><select id="rSort">
-          <option value="order" data-i18n="sort_order"></option>
-          <option value="name" data-i18n="sort_name"></option>
-          <option value="amt" data-i18n="sort_amt"></option>
-          <option value="side" data-i18n="sort_side"></option>
+        <label class="field"><span data-i18n="f_side">Side / relation</span><select id="rSide"></select></label>
+        <label class="field"><span data-i18n="f_gift">Gift</span><select id="rGift"></select></label>
+        <label class="field"><span data-i18n="sort">Sort</span><select id="rSort">
+          <option value="order" data-i18n="sort_order">As written</option>
+          <option value="name" data-i18n="sort_name">By name</option>
+          <option value="amt" data-i18n="sort_amt">Amount, high to low</option>
+          <option value="side" data-i18n="sort_side">By side</option>
         </select></label>
       </div>
       <div class="rlist" id="rList"></div>
@@ -263,42 +264,51 @@
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_lookup"></h3>
-      <p class="small muted mb0" data-i18n="lookup_help"></p>
-      <label class="field"><span data-i18n="lookup_q"></span><input type="search" id="lQ" class="no-i18n" autocomplete="off" list="knownNames"></label>
+      <h3 data-i18n="h_lookup">What did they give before?</h3>
+      <p class="small muted mb0" data-i18n="lookup_help">Going to someone's function? Type their name to see what they gave at your functions and what you gave at theirs.</p>
+      <label class="field"><span data-i18n="lookup_q">Name, city or phone</span><input type="search" id="lQ" class="no-i18n" autocomplete="off" list="knownNames"></label>
       <div class="lres" id="lRes" aria-live="polite"></div>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_data"></h3>
+      <h3 data-i18n="h_data">Print, export and backup</h3>
       <div class="act-row">
-        <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="print_reg"></button>
-        <button class="btn" id="btnCsv" type="button" data-i18n="csv_event"></button>
-        <button class="btn" id="btnCsvAll" type="button" data-i18n="csv_all"></button>
+        <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="print_reg">Print register</button>
+        <button class="btn" id="btnCsv" type="button" data-i18n="csv_event">CSV of this function</button>
+        <button class="btn" id="btnCsvAll" type="button" data-i18n="csv_all">CSV of all functions</button>
       </div>
       <div class="act-row">
-        <button class="btn" id="btnBackup" type="button" data-i18n="backup"></button>
-        <button class="btn" id="btnRestore" type="button" data-i18n="restore"></button>
+        <button class="btn" id="btnBackup" type="button" data-i18n="backup">Backup file</button>
+        <button class="btn" id="btnRestore" type="button" data-i18n="restore">Restore from file</button>
         <button class="btn btn-danger" id="btnReset" type="button" data-i18n="reset"></button>
       </div>
-      <p class="tiny muted mb0" data-i18n="backup_note"></p>
+      <p class="tiny muted mb0" data-i18n="backup_note">The backup file has all functions and names. Keep it private, like a family diary.</p>
     </section>
 
     <details class="card no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Make one function for each event: your own (gifts you got) or someone else's (what you gave).</li>
+        <li data-i18n="tip2">On the day, use “Quick envelope counting”: type the name, tap the amount, next envelope. Big buttons for ₹101, ₹501, ₹1,100 and more.</li>
+        <li data-i18n="tip3">Write gold and silver with the weight in grams, and other gifts with a short description.</li>
+        <li data-i18n="tip4">Before going to a function, look up the family to see what they gave at yours.</li>
+        <li data-i18n="tip5">Totals by side show how much came from the bride's side, the groom's side, friends and office.</li>
+        <li data-i18n="tip6">Print the register or download a CSV for the family, and keep a backup file in a safe place.</li>
       </ul>
     </details>
 
     <section id="printReg" class="print-only"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Shagun Register: Gift Book</h2>
+    <p>Private gift register for weddings and functions: shagun envelopes, gold, silver, totals by side, who gave what. Stays on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Shagun Register: Gift Book free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

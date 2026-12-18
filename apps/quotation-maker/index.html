@@ -130,111 +130,121 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="qm-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
-    <p class="qm-disc small muted" data-i18n="disclaimer"></p>
+<h1 class="edu-static-title" id="edu-static-title">Quotation Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a neat quotation or estimate for a customer: items, discount, GST, total and amount in words. Print it or save it as a PDF.</p>
+    <p class="qm-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your details, prices and logo stay on this device. Nothing is uploaded.</span></p>
+    <p class="qm-disc small muted" data-i18n="disclaimer">This tool only helps with the format. It is not tax or legal advice. Check GST rates and rules with your accountant.</p>
 
     <div id="sampleBanner" class="callout accent row spread no-print" hidden style="margin-bottom:14px">
-      <span class="grow" data-i18n="sample_banner"></span>
-      <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank"></button>
+      <span class="grow" data-i18n="sample_banner">This is a made-up sample. Type your own details over it, or start a blank quotation.</span>
+      <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank">New blank quotation</button>
     </div>
 
     <div class="qm-grid">
       <div class="qm-form stack no-print">
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="biz_title"></h2>
+          <h2 class="h-sec" data-i18n="biz_title">Business details</h2>
           <div class="fgrid">
-            <label class="field wide"><span data-i18n="biz_name"></span><input type="text" id="bName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
-            <label class="field wide"><span data-i18n="address"></span><textarea id="bAddr" class="no-i18n" rows="2" maxlength="240" dir="auto"></textarea></label>
-            <label class="field"><span data-i18n="phone"></span><input type="tel" id="bPhone" class="no-i18n" maxlength="30" autocomplete="off" dir="ltr"></label>
-            <label class="field"><span data-i18n="email"></span><input type="email" id="bEmail" class="no-i18n" maxlength="80" autocomplete="off" dir="ltr"></label>
-            <label class="field"><span><span data-i18n="gstin"></span> (<span data-i18n="optional"></span>)</span><input type="text" id="bGstin" class="no-i18n up" maxlength="15" autocomplete="off" dir="ltr"></label>
+            <label class="field wide"><span data-i18n="biz_name">Business name</span><input type="text" id="bName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
+            <label class="field wide"><span data-i18n="address">Address</span><textarea id="bAddr" class="no-i18n" rows="2" maxlength="240" dir="auto"></textarea></label>
+            <label class="field"><span data-i18n="phone">Phone</span><input type="tel" id="bPhone" class="no-i18n" maxlength="30" autocomplete="off" dir="ltr"></label>
+            <label class="field"><span data-i18n="email">Email</span><input type="email" id="bEmail" class="no-i18n" maxlength="80" autocomplete="off" dir="ltr"></label>
+            <label class="field"><span><span data-i18n="gstin">GSTIN</span> (<span data-i18n="optional">optional</span>)</span><input type="text" id="bGstin" class="no-i18n up" maxlength="15" autocomplete="off" dir="ltr"></label>
           </div>
           <div class="row logo-row">
-            <strong class="small"><span data-i18n="logo"></span> (<span data-i18n="optional"></span>)</strong>
+            <strong class="small"><span data-i18n="logo">Logo</span> (<span data-i18n="optional">optional</span>)</strong>
             <img id="logoThumb" alt="" hidden>
-            <button type="button" class="btn btn-sm" id="logoPick" data-i18n="pick_image"></button>
-            <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="remove" hidden></button>
+            <button type="button" class="btn btn-sm" id="logoPick" data-i18n="pick_image">Choose image</button>
+            <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="remove" hidden>Remove</button>
           </div>
-          <p class="muted small" data-i18n="img_hint" style="margin:0"></p>
+          <p class="muted small" data-i18n="img_hint" style="margin:0">PNG or JPG. It is made smaller and kept only on this device.</p>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="cust_title"></h2>
+          <h2 class="h-sec" data-i18n="cust_title">Customer details</h2>
           <div class="fgrid">
-            <label class="field wide"><span data-i18n="cust_name"></span><input type="text" id="cName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
-            <label class="field wide"><span data-i18n="address"></span><textarea id="cAddr" class="no-i18n" rows="2" maxlength="240" dir="auto"></textarea></label>
-            <label class="field"><span data-i18n="phone"></span><input type="tel" id="cPhone" class="no-i18n" maxlength="30" autocomplete="off" dir="ltr"></label>
-            <label class="field"><span><span data-i18n="gstin"></span> (<span data-i18n="optional"></span>)</span><input type="text" id="cGstin" class="no-i18n up" maxlength="15" autocomplete="off" dir="ltr"></label>
+            <label class="field wide"><span data-i18n="cust_name">Customer name</span><input type="text" id="cName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
+            <label class="field wide"><span data-i18n="address">Address</span><textarea id="cAddr" class="no-i18n" rows="2" maxlength="240" dir="auto"></textarea></label>
+            <label class="field"><span data-i18n="phone">Phone</span><input type="tel" id="cPhone" class="no-i18n" maxlength="30" autocomplete="off" dir="ltr"></label>
+            <label class="field"><span><span data-i18n="gstin">GSTIN</span> (<span data-i18n="optional">optional</span>)</span><input type="text" id="cGstin" class="no-i18n up" maxlength="15" autocomplete="off" dir="ltr"></label>
           </div>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="quote_title"></h2>
+          <h2 class="h-sec" data-i18n="quote_title">Quotation details</h2>
           <div class="fgrid">
-            <label class="field"><span data-i18n="doc_no"></span><input type="text" id="qNo" class="no-i18n" maxlength="24" autocomplete="off" dir="ltr"></label>
-            <label class="field"><span data-i18n="doc_date"></span><input type="date" id="qDate" class="no-i18n"></label>
-            <label class="field"><span data-i18n="valid_till"></span><input type="date" id="qValid" class="no-i18n"></label>
+            <label class="field"><span data-i18n="doc_no">Number</span><input type="text" id="qNo" class="no-i18n" maxlength="24" autocomplete="off" dir="ltr"></label>
+            <label class="field"><span data-i18n="doc_date">Date</span><input type="date" id="qDate" class="no-i18n"></label>
+            <label class="field"><span data-i18n="valid_till">Valid till</span><input type="date" id="qValid" class="no-i18n"></label>
           </div>
-          <div class="field"><span id="modeLbl" data-i18n="tax_type"></span>
+          <div class="field"><span id="modeLbl" data-i18n="tax_type">GST type</span>
             <div class="seg full" id="mode" role="group" aria-labelledby="modeLbl">
-              <button type="button" data-v="intra" data-i18n="mode_intra"></button>
-              <button type="button" data-v="inter" data-i18n="mode_inter"></button>
+              <button type="button" data-v="intra" data-i18n="mode_intra">Same state: CGST + SGST</button>
+              <button type="button" data-v="inter" data-i18n="mode_inter">Other state: IGST</button>
             </div>
           </div>
-          <label class="check"><input type="checkbox" id="round"> <span data-i18n="opt_round"></span></label>
-          <label class="check" id="enBox"><input type="checkbox" id="enLabels"> <span data-i18n="en_labels"></span></label>
+          <label class="check"><input type="checkbox" id="round"> <span data-i18n="opt_round">Round off to the nearest rupee</span></label>
+          <label class="check" id="enBox"><input type="checkbox" id="enLabels"> <span data-i18n="en_labels">Print the headings in English</span></label>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="items"></h2>
-          <p class="muted small" data-i18n="line_hint" style="margin:0"></p>
+          <h2 class="h-sec" data-i18n="items">Items</h2>
+          <p class="muted small" data-i18n="line_hint" style="margin:0">Discount: type 10% or an amount in ₹. Leave GST % empty if you do not charge GST. An empty quantity counts as 1.</p>
           <div id="lines"></div>
-          <div><button type="button" class="btn" id="addLine">＋ <span data-i18n="add_line"></span></button></div>
+          <div><button type="button" class="btn" id="addLine">＋ <span data-i18n="add_line">Add line</span></button></div>
           <div id="errs" class="callout danger small stack" role="alert"></div>
           <div class="sum" id="sum" aria-live="polite">
-            <div><span data-i18n="subtotal"></span><span id="tSub" class="no-i18n"></span></div>
-            <div id="rowC"><span data-i18n="cgst"></span><span id="tC" class="no-i18n"></span></div>
-            <div id="rowS"><span data-i18n="sgst"></span><span id="tS" class="no-i18n"></span></div>
-            <div id="rowI"><span data-i18n="igst"></span><span id="tI" class="no-i18n"></span></div>
-            <div id="rowR"><span data-i18n="round_off"></span><span id="tR" class="no-i18n"></span></div>
-            <div class="g"><span data-i18n="grand"></span><span id="tTotal" class="no-i18n"></span></div>
+            <div><span data-i18n="subtotal">Subtotal</span><span id="tSub" class="no-i18n"></span></div>
+            <div id="rowC"><span data-i18n="cgst">CGST</span><span id="tC" class="no-i18n"></span></div>
+            <div id="rowS"><span data-i18n="sgst">SGST</span><span id="tS" class="no-i18n"></span></div>
+            <div id="rowI"><span data-i18n="igst">IGST</span><span id="tI" class="no-i18n"></span></div>
+            <div id="rowR"><span data-i18n="round_off">Round off</span><span id="tR" class="no-i18n"></span></div>
+            <div class="g"><span data-i18n="grand">Grand total</span><span id="tTotal" class="no-i18n"></span></div>
           </div>
           <p class="small" id="tWords" style="margin:0"></p>
         </section>
 
         <section class="card stack">
-          <label class="field"><span data-i18n="terms"></span><textarea id="terms" class="no-i18n" rows="4" maxlength="1500" dir="auto"></textarea></label>
-          <label class="field"><span data-i18n="notes"></span><textarea id="notes" class="no-i18n" rows="2" maxlength="600" dir="auto"></textarea></label>
+          <label class="field"><span data-i18n="terms">Terms &amp; conditions</span><textarea id="terms" class="no-i18n" rows="4" maxlength="1500" dir="auto"></textarea></label>
+          <label class="field"><span data-i18n="notes">Notes</span><textarea id="notes" class="no-i18n" rows="2" maxlength="600" dir="auto"></textarea></label>
         </section>
       </div>
 
       <div class="qm-side stack">
         <section class="card stack no-print">
           <div class="row acts">
-            <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_pdf"></span></button>
-            <button type="button" class="btn" id="saveFile"><span aria-hidden="true">💾</span> <span data-i18n="save_file"></span></button>
-            <button type="button" class="btn" id="openFile"><span aria-hidden="true">📂</span> <span data-i18n="open_file"></span></button>
+            <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_pdf">Print / PDF</span></button>
+            <button type="button" class="btn" id="saveFile"><span aria-hidden="true">💾</span> <span data-i18n="save_file">Save as file</span></button>
+            <button type="button" class="btn" id="openFile"><span aria-hidden="true">📂</span> <span data-i18n="open_file">Open saved file</span></button>
           </div>
           <div class="row acts">
-            <button type="button" class="btn btn-sm" id="newBtn" data-i18n="new_blank"></button>
-            <button type="button" class="btn btn-sm" id="sampleBtn" data-i18n="show_sample"></button>
+            <button type="button" class="btn btn-sm" id="newBtn" data-i18n="new_blank">New blank quotation</button>
+            <button type="button" class="btn btn-sm" id="sampleBtn" data-i18n="show_sample">Show the sample</button>
           </div>
-          <p class="muted small" style="margin:0"><span data-i18n="file_hint"></span> <span data-i18n="autosave"></span></p>
+          <p class="muted small" style="margin:0"><span data-i18n="file_hint">The file is saved on this device. Open it later to change the quotation or to make a new one from it.</span> <span data-i18n="autosave">Saved on this device as you type.</span></p>
         </section>
-        <h2 class="h-sec no-print" data-i18n="preview"></h2>
+        <h2 class="h-sec no-print" data-i18n="preview">Preview</h2>
         <div id="prevWrap"><div id="sheet"></div></div>
       </div>
     </div>
 
     <details class="card no-print" style="margin-top:16px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use · ideas for work</strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Fill in your business details once. They stay on this device and are used for every new quotation.</li><li data-i18n="tip2">Add one line for each item or service. The amount, GST and total are worked out for you.</li><li data-i18n="tip3">Customer in your own state: choose CGST + SGST. Customer in another state: choose IGST. Not registered for GST: leave GST % empty.</li><li data-i18n="tip4">Press Print / PDF and choose “Save as PDF” to send the quotation on WhatsApp or by email.</li><li data-i18n="tip5">Use “Save as file” to keep a copy. Open it later to change the rates or to make a similar quotation for another customer.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Quotation Maker</h2>
+    <p>Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Quotation Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

@@ -133,90 +133,91 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">A/B Test Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">You tried two versions of a message, banner or notice. Did B really do better than A, or was it just luck? See the p-value, a confidence range, the chance B beats A, and plan how many people you need.</p>
 
     <div class="ab-ex no-print" role="group" aria-labelledby="ex-lbl">
-      <span class="ab-ex-lbl" id="ex-lbl" data-i18n="ex_label"></span>
-      <button class="chip" type="button" id="ex-whatsapp" data-ex="whatsapp" data-i18n="ex_whatsapp"></button>
-      <button class="chip" type="button" id="ex-banner" data-ex="banner" data-i18n="ex_banner"></button>
-      <button class="chip" type="button" id="ex-notice" data-ex="notice" data-i18n="ex_notice"></button>
+      <span class="ab-ex-lbl" id="ex-lbl" data-i18n="ex_label">Try an example:</span>
+      <button class="chip" type="button" id="ex-whatsapp" data-ex="whatsapp" data-i18n="ex_whatsapp">Two WhatsApp messages</button>
+      <button class="chip" type="button" id="ex-banner" data-ex="banner" data-i18n="ex_banner">Shop banner</button>
+      <button class="chip" type="button" id="ex-notice" data-ex="notice" data-i18n="ex_notice">School notice reminder</button>
     </div>
     <p class="muted small ab-ex-note" id="ex-note"></p>
 
     <div class="ab-layout">
       <section class="card" aria-labelledby="data-h">
-        <h2 id="data-h" data-i18n="data_h"></h2>
+        <h2 id="data-h" data-i18n="data_h">Your test results</h2>
         <div class="ab-head" aria-hidden="true">
-          <span data-i18n="col_version"></span><span data-i18n="col_visitors"></span><span data-i18n="col_conv"></span><span style="text-align:end" data-i18n="col_rate"></span>
+          <span data-i18n="col_version">Version</span><span data-i18n="col_visitors">Visitors (people who saw it)</span><span data-i18n="col_conv">Conversions (people who did the action)</span><span style="text-align:end" data-i18n="col_rate">Conversion rate</span>
         </div>
         <div class="ab-rows" id="rows"></div>
         <div class="ab-tools">
           <button class="btn btn-sm" type="button" id="toggle-c"></button>
-          <span class="lbl" id="sig-lbl" data-i18n="sig_label"></span>
+          <span class="lbl" id="sig-lbl" data-i18n="sig_label">Significance level</span>
           <div class="seg ab-seg" role="group" aria-labelledby="sig-lbl">
-            <button type="button" id="sig-5" data-sig="0.05" data-i18n="sig_5"></button>
-            <button type="button" id="sig-1" data-sig="0.01" data-i18n="sig_1"></button>
+            <button type="button" id="sig-5" data-sig="0.05" data-i18n="sig_5">5% (usual)</button>
+            <button type="button" id="sig-1" data-sig="0.01" data-i18n="sig_1">1% (strict)</button>
           </div>
         </div>
         <p class="ab-err" id="err" role="alert"></p>
         <div class="row" style="margin-top:14px">
-          <button class="btn btn-sm" type="button" id="copy" data-i18n="copy_result"></button>
+          <button class="btn btn-sm" type="button" id="copy" data-i18n="copy_result">Copy result</button>
           <button class="btn btn-sm" type="button" id="print" data-i18n="print"></button>
           <button class="btn btn-sm btn-danger" type="button" id="reset" data-i18n="reset"></button>
         </div>
       </section>
 
       <section class="card" aria-labelledby="res-h">
-        <h2 id="res-h" data-i18n="res_h"></h2>
+        <h2 id="res-h" data-i18n="res_h">Result</h2>
         <div id="result" aria-live="polite"></div>
         <div class="ab-warns" id="warns"></div>
       </section>
     </div>
 
     <section class="card ab-chart" aria-labelledby="chart-h" style="margin-top:16px">
-      <h2 id="chart-h" data-i18n="chart_h"></h2>
-      <p class="muted small" data-i18n="chart_note"></p>
+      <h2 id="chart-h" data-i18n="chart_h">Where the true rate probably lies</h2>
+      <p class="muted small" data-i18n="chart_note">Each curve shows the believable values of a version's true conversion rate. If the curves overlap a lot, the test cannot tell the versions apart yet.</p>
       <div class="ab-legend" id="legend"></div>
       <div id="chart" role="img" data-i18n-aria-label="chart_aria"></div>
     </section>
 
     <section class="card" aria-labelledby="plan-h" style="margin-top:16px">
-      <h2 id="plan-h" data-i18n="plan_h"></h2>
-      <p class="muted" data-i18n="plan_intro"></p>
+      <h2 id="plan-h" data-i18n="plan_h">Sample-size planner</h2>
+      <p class="muted" data-i18n="plan_intro">Before you start a test: how many people should see each version?</p>
       <div class="ab-plan">
-        <label class="field"><span data-i18n="plan_base"></span>
+        <label class="field"><span data-i18n="plan_base">Current conversion rate (%)</span>
           <div class="ab-inrow">
             <input id="pl-base" type="text" inputmode="decimal" class="ab-num" autocomplete="off">
-            <button class="btn btn-sm" type="button" id="pl-use-a" data-i18n="plan_use_a"></button>
+            <button class="btn btn-sm" type="button" id="pl-use-a" data-i18n="plan_use_a">Use rate of A</button>
           </div>
         </label>
         <div class="field">
-          <label for="pl-change" data-i18n="plan_change"></label>
+          <label for="pl-change" data-i18n="plan_change">Smallest change worth finding</label>
           <input id="pl-change" type="text" inputmode="decimal" class="ab-num" autocomplete="off">
           <div class="seg ab-seg" role="group" data-i18n-aria-label="plan_change">
-            <button type="button" id="pl-abs" data-i18n="plan_abs"></button>
-            <button type="button" id="pl-rel" data-i18n="plan_rel"></button>
+            <button type="button" id="pl-abs" data-i18n="plan_abs">percentage points</button>
+            <button type="button" id="pl-rel" data-i18n="plan_rel">% of current rate</button>
           </div>
         </div>
         <div class="field">
-          <span id="pl-pow-lbl" data-i18n="plan_power"></span>
+          <span id="pl-pow-lbl" data-i18n="plan_power">Power (chance to catch a real change)</span>
           <div class="seg ab-seg" role="group" aria-labelledby="pl-pow-lbl">
             <button type="button" id="pl-p80" class="ab-num">80%</button>
             <button type="button" id="pl-p90" class="ab-num">90%</button>
           </div>
-          <span id="pl-sig-lbl" data-i18n="plan_sig" style="margin-top:8px"></span>
+          <span id="pl-sig-lbl" data-i18n="plan_sig" style="margin-top:8px">Significance level</span>
           <div class="seg ab-seg" role="group" aria-labelledby="pl-sig-lbl">
             <button type="button" id="pl-s5" class="ab-num">5%</button>
             <button type="button" id="pl-s1" class="ab-num">1%</button>
           </div>
         </div>
         <div class="field">
-          <span id="pl-ver-lbl" data-i18n="plan_versions"></span>
+          <span id="pl-ver-lbl" data-i18n="plan_versions">Versions in the test</span>
           <div class="seg ab-seg" role="group" aria-labelledby="pl-ver-lbl">
             <button type="button" id="pl-v2" class="ab-num">2</button>
             <button type="button" id="pl-v3" class="ab-num">3</button>
           </div>
-          <label class="field" style="margin-top:8px"><span data-i18n="plan_daily"></span>
+          <label class="field" style="margin-top:8px"><span data-i18n="plan_daily">People per day (all versions together)</span>
             <input id="pl-daily" type="text" inputmode="numeric" class="ab-num" autocomplete="off"></label>
         </div>
       </div>
@@ -224,42 +225,51 @@
       <div aria-live="polite">
         <p class="ab-err" id="pl-err"></p>
         <div class="ab-out" id="pl-out">
-          <div class="ab-tile"><span class="k" data-i18n="plan_per"></span><span class="v ab-num" id="pl-n"></span></div>
-          <div class="ab-tile"><span class="k" data-i18n="plan_total"></span><span class="v ab-num" id="pl-total"></span></div>
-          <div class="ab-tile"><span class="k" data-i18n="plan_days"></span><span class="v" id="pl-days"></span></div>
+          <div class="ab-tile"><span class="k" data-i18n="plan_per">People per version</span><span class="v ab-num" id="pl-n"></span></div>
+          <div class="ab-tile"><span class="k" data-i18n="plan_total">Total people</span><span class="v ab-num" id="pl-total"></span></div>
+          <div class="ab-tile"><span class="k" data-i18n="plan_days">Days needed</span><span class="v" id="pl-days"></span></div>
         </div>
         <p class="muted ab-formula" id="pl-formula"></p>
-        <p class="callout ab-formula" data-i18n="plan_note"></p>
+        <p class="callout ab-formula" data-i18n="plan_note">Small changes need many more people: to find half the change, you need about 4 times as many people.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="words-h" style="margin-top:16px">
-      <h2 id="words-h" data-i18n="words_h"></h2>
+      <h2 id="words-h" data-i18n="words_h">Words to know</h2>
       <dl class="ab-words">
-        <div><dt data-i18n="w_conv"></dt><dd data-i18n="d_conv"></dd></div>
-        <div><dt data-i18n="w_rate"></dt><dd data-i18n="d_rate"></dd></div>
-        <div><dt data-i18n="w_uplift"></dt><dd data-i18n="d_uplift"></dd></div>
-        <div><dt data-i18n="w_p"></dt><dd data-i18n="d_p"></dd></div>
-        <div><dt data-i18n="w_sig"></dt><dd data-i18n="d_sig"></dd></div>
-        <div><dt data-i18n="w_ci"></dt><dd data-i18n="d_ci"></dd></div>
-        <div><dt data-i18n="w_power"></dt><dd data-i18n="d_power"></dd></div>
-        <div><dt data-i18n="w_bayes"></dt><dd data-i18n="d_bayes"></dd></div>
-        <div><dt data-i18n="w_peek"></dt><dd data-i18n="d_peek"></dd></div>
+        <div><dt data-i18n="w_conv">Conversion</dt><dd data-i18n="d_conv">The action you want: a reply, a purchase, a form filled, a fee paid, a click.</dd></div>
+        <div><dt data-i18n="w_rate">Conversion rate</dt><dd data-i18n="d_rate">Conversions ÷ people who saw it. 250 buyers out of 1,000 visitors = 25%.</dd></div>
+        <div><dt data-i18n="w_uplift">Uplift</dt><dd data-i18n="d_uplift">From 20% to 25% is a rise of 5 percentage points, which is a relative uplift of 25% (5 is a quarter of 20).</dd></div>
+        <div><dt data-i18n="w_p">p-value</dt><dd data-i18n="d_p">If A and B were really the same, how often would luck alone give a difference this big? A small p-value (like 0.01) means luck is an unlikely explanation.</dd></div>
+        <div><dt data-i18n="w_sig">Significance level</dt><dd data-i18n="d_sig">The p-value cut-off you choose before the test, usually 5%. Below it we call the result "significant".</dd></div>
+        <div><dt data-i18n="w_ci">Confidence range</dt><dd data-i18n="d_ci">The range of differences that fit the data. If it does not include 0, the result is significant.</dd></div>
+        <div><dt data-i18n="w_power">Power</dt><dd data-i18n="d_power">The chance that your test catches a real change of the size you planned for. 80% is common.</dd></div>
+        <div><dt data-i18n="w_bayes">Chance B beats A</dt><dd data-i18n="d_bayes">Another way to read the same data (Bayesian): how likely is it that the true rate of B is higher than that of A?</dd></div>
+        <div><dt data-i18n="w_peek">Peeking</dt><dd data-i18n="d_peek">Checking again and again and stopping as soon as the result looks significant. It makes false wins much more common.</dd></div>
       </dl>
     </section>
 
     <details class="card no-print" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use / ideas</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Pick an example, or type the people and conversions for each version. The result updates as you type.</li>
+        <li data-i18n="tip2">At work: send two versions of a WhatsApp offer to two random halves of your customer list and count replies. Use the planner first to see how big the list must be.</li>
+        <li data-i18n="tip3">Shops and websites: show banner A or B at random during the same days (not A this week and B next week), and change only one thing at a time.</li>
+        <li data-i18n="tip4">In class: half the class gets homework reminder A, half gets B. Count who submits on time and test if the difference is real. Then toss coins to see how often pure luck makes a difference.</li>
+        <li data-i18n="tip5">Decide the number of people and the significance level before you start, and do not stop early just because the result looks good.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About A/B Test Calculator</h2>
+    <p>Did version B really beat A, or was it luck? p-value, confidence range, chance to win and a sample-size planner.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is A/B Test Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

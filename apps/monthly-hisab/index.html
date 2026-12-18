@@ -160,11 +160,12 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro no-print" data-i18n="intro"></p>
-    <p class="callout small no-print" data-i18n="privacy"></p>
+<h1 class="edu-static-title" id="edu-static-title">Monthly Hisab: Milk, Maid, Paper</h1>
+    <p class="edu-intro no-print" data-i18n="intro">Keep the monthly account for milk, newspaper, house help, cook, driver, water cans and tiffin. Tap only the days that were different, and the bill, dues and balance are worked out for you.</p>
+    <p class="callout small no-print" data-i18n="privacy">🔒 Your hisab stays only on this phone or computer. Nothing is uploaded and there is no sign-up. Use “Backup file” to keep a copy.</p>
     <div class="callout accent no-print sample-box" id="sampleNote" hidden>
-      <p data-i18n="sample_note"></p>
-      <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample"></button>
+      <p data-i18n="sample_note">This is a made-up example month, only to show how it works. It is cleared as soon as you make your first change.</p>
+      <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample">Clear example and start</button>
     </div>
 
     <section class="card no-print">
@@ -173,93 +174,93 @@
         <h2 id="monthLabel" aria-live="polite"></h2>
         <button class="btn mh-nav" id="btnNext" type="button" data-i18n-aria-label="next_month" data-i18n-title="next_month"><span class="flip" aria-hidden="true">›</span></button>
       </div>
-      <div class="mh-month-sub"><button class="btn btn-sm btn-ghost" id="btnToday" type="button" data-i18n="this_month"></button></div>
+      <div class="mh-month-sub"><button class="btn btn-sm btn-ghost" id="btnToday" type="button" data-i18n="this_month">Go to this month</button></div>
     </section>
 
     <section class="card stack no-print">
       <div class="mh-head">
-        <h3 data-i18n="h_items"></h3>
-        <button class="btn btn-primary" id="btnAdd" type="button" data-i18n="add_item"></button>
+        <h3 data-i18n="h_items">Items this month</h3>
+        <button class="btn btn-primary" id="btnAdd" type="button" data-i18n="add_item">+ Add item</button>
       </div>
       <div id="itemChips" class="mh-chips"></div>
-      <p id="noItems" class="muted mb0" data-i18n="no_items" hidden></p>
+      <p id="noItems" class="muted mb0" data-i18n="no_items" hidden>No items in this month yet. Tap “+ Add item” for milk, newspaper, house help and more.</p>
       <div id="inactive" class="inactive small" hidden></div>
     </section>
 
     <section class="card stack no-print" id="itemCard" hidden>
       <div>
-        <h3 class="it-title"><span id="itName" class="no-i18n"></span> <span class="badge accent" id="itEx" data-i18n="badge_example" hidden></span></h3>
+        <h3 class="it-title"><span id="itName" class="no-i18n"></span> <span class="badge accent" id="itEx" data-i18n="badge_example" hidden>Example</span></h3>
         <p class="it-plan muted small" id="itPlan"></p>
       </div>
       <div class="tool-row">
-        <button class="btn btn-sm" id="btnEdit" type="button" data-i18n="edit_item"></button>
-        <button class="btn btn-sm" id="btnShareItem" type="button" data-i18n="share_item"></button>
+        <button class="btn btn-sm" id="btnEdit" type="button" data-i18n="edit_item">Edit item</button>
+        <button class="btn btn-sm" id="btnShareItem" type="button" data-i18n="share_item">Share bill</button>
         <button class="btn btn-sm" id="btnSkip" type="button"></button>
-        <button class="btn btn-sm" id="btnStop" type="button" data-i18n="stop_item"></button>
-        <button class="btn btn-sm btn-danger" id="btnDel" type="button" data-i18n="delete_item"></button>
+        <button class="btn btn-sm" id="btnStop" type="button" data-i18n="stop_item">Stop after this month</button>
+        <button class="btn btn-sm btn-danger" id="btnDel" type="button" data-i18n="delete_item">Delete item</button>
       </div>
       <p class="callout warning small mb0" id="skipNote" hidden></p>
 
       <div id="calWrap" class="stack">
         <div>
-          <p class="small mb0" style="margin-bottom:6px" data-i18n="tap_to_set"></p>
+          <p class="small mb0" style="margin-bottom:6px" data-i18n="tap_to_set">Choose a mark, then tap the days:</p>
           <div id="brushes" class="mh-brush" role="group" data-i18n-aria-label="tap_to_set"></div>
           <div class="other-row" id="otherRow" hidden style="margin-top:6px">
-            <label class="field"><span data-i18n="other_qty"></span><input type="text" inputmode="decimal" id="otherQty" maxlength="8" autocomplete="off"></label>
-            <button class="btn" id="otherUse" type="button" data-i18n="use_qty"></button>
+            <label class="field"><span data-i18n="other_qty">Quantity</span><input type="text" inputmode="decimal" id="otherQty" maxlength="8" autocomplete="off"></label>
+            <button class="btn" id="otherUse" type="button" data-i18n="use_qty">Use</button>
           </div>
           <p class="err" id="otherErr" role="alert"></p>
         </div>
         <div id="cal" class="mh-cal"></div>
         <p class="tiny muted mb0" id="legend"></p>
-        <div class="row"><button class="btn btn-sm" id="btnResetMarks" type="button" data-i18n="reset_marks"></button></div>
+        <div class="row"><button class="btn btn-sm" id="btnResetMarks" type="button" data-i18n="reset_marks">Reset this month's marks</button></div>
       </div>
 
       <div class="mh-bill" id="bill" aria-live="polite"></div>
 
       <div class="pay-grid">
-        <label class="field"><span data-i18n="f_prev"></span><input type="text" inputmode="decimal" id="inPrev" maxlength="16" autocomplete="off"><span class="hint" id="prevHint"></span><span class="err" id="prevErr" role="alert"></span></label>
-        <label class="field"><span data-i18n="f_paid"></span><input type="text" inputmode="decimal" id="inPaid" maxlength="16" autocomplete="off"><span class="err" id="paidErr" role="alert"></span></label>
-        <label class="field"><span data-i18n="f_extra"></span><input type="text" inputmode="decimal" id="inAdj" maxlength="16" autocomplete="off"><span class="err" id="adjErr" role="alert"></span></label>
-        <label class="field"><span data-i18n="f_extra_note"></span><input type="text" id="inAdjNote" class="no-i18n" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span data-i18n="f_prev">Previous dues (₹)</span><input type="text" inputmode="decimal" id="inPrev" maxlength="16" autocomplete="off"><span class="hint" id="prevHint"></span><span class="err" id="prevErr" role="alert"></span></label>
+        <label class="field"><span data-i18n="f_paid">Paid this month, with advance (₹)</span><input type="text" inputmode="decimal" id="inPaid" maxlength="16" autocomplete="off"><span class="err" id="paidErr" role="alert"></span></label>
+        <label class="field"><span data-i18n="f_extra">Extra (+) or cut (−) (₹)</span><input type="text" inputmode="decimal" id="inAdj" maxlength="16" autocomplete="off"><span class="err" id="adjErr" role="alert"></span></label>
+        <label class="field"><span data-i18n="f_extra_note">What for? (optional)</span><input type="text" id="inAdjNote" class="no-i18n" maxlength="40" autocomplete="off"></label>
       </div>
       <div class="bal" id="itBal" aria-live="polite"></div>
 
       <details class="rates-box" id="ratesBox">
-        <summary data-i18n="h_rates"></summary>
+        <summary data-i18n="h_rates">Rate changed in the middle of the month?</summary>
         <ul class="rate-list" id="rateList"></ul>
         <div class="row" id="rateForm">
-          <label class="field"><span data-i18n="r_from"></span><input type="date" id="rcDate"></label>
-          <label class="field"><span data-i18n="r_new"></span><input type="text" inputmode="decimal" id="rcRate" maxlength="12" autocomplete="off"></label>
-          <button class="btn" id="rcSave" type="button" data-i18n="r_add" style="align-self:flex-end"></button>
+          <label class="field"><span data-i18n="r_from">From date</span><input type="date" id="rcDate"></label>
+          <label class="field"><span data-i18n="r_new">New rate (₹)</span><input type="text" inputmode="decimal" id="rcRate" maxlength="12" autocomplete="off"></label>
+          <button class="btn" id="rcSave" type="button" data-i18n="r_add" style="align-self:flex-end">Save new rate</button>
         </div>
         <p class="err" id="rcErr" role="alert"></p>
-        <p class="small muted mb0" id="rcMonthOnly" data-i18n="r_month_only" hidden></p>
+        <p class="small muted mb0" id="rcMonthOnly" data-i18n="r_month_only" hidden>For a monthly salary, use “Edit item” to change the salary. It applies from that month.</p>
       </details>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_summary"></h3>
+      <h3 data-i18n="h_summary">Month summary</h3>
       <div class="big-total" aria-live="polite">
-        <div><span data-i18n="c_bill"></span><b class="num" id="totBill"></b></div>
-        <div><span data-i18n="c_paid"></span><b class="num" id="totPaid"></b></div>
-        <div><span data-i18n="c_bal"></span><b class="num" id="totBal"></b></div>
+        <div><span data-i18n="c_bill">This month</span><b class="num" id="totBill"></b></div>
+        <div><span data-i18n="c_paid">Paid</span><b class="num" id="totPaid"></b></div>
+        <div><span data-i18n="c_bal">Balance</span><b class="num" id="totBal"></b></div>
       </div>
       <div class="scroll-x"><table class="sum" id="sumTable"></table></div>
-      <p class="muted small mb0" id="sumEmpty" data-i18n="sum_empty" hidden></p>
+      <p class="muted small mb0" id="sumEmpty" data-i18n="sum_empty" hidden>Nothing to show for this month.</p>
       <div class="act-row">
-        <button class="btn btn-wa" id="btnShareMonth" type="button" data-i18n="share_month"></button>
-        <button class="btn" id="btnPrint" type="button" data-i18n="print_sum"></button>
-        <button class="btn" id="btnCsv" type="button" data-i18n="csv_month"></button>
+        <button class="btn btn-wa" id="btnShareMonth" type="button" data-i18n="share_month">Share month bill (WhatsApp)</button>
+        <button class="btn" id="btnPrint" type="button" data-i18n="print_sum">Print one-page summary</button>
+        <button class="btn" id="btnCsv" type="button" data-i18n="csv_month">Download CSV</button>
       </div>
     </section>
 
     <section class="card stack no-print">
-      <h3 data-i18n="h_data"></h3>
-      <label class="field" style="max-width:420px"><span data-i18n="f_house"></span><input type="text" id="inHouse" class="no-i18n" maxlength="50" autocomplete="off" data-i18n-placeholder="ph_house"></label>
+      <h3 data-i18n="h_data">Your data</h3>
+      <label class="field" style="max-width:420px"><span data-i18n="f_house">Home name for the bill (optional)</span><input type="text" id="inHouse" class="no-i18n" maxlength="50" autocomplete="off" data-i18n-placeholder="ph_house"></label>
       <div class="act-row">
-        <button class="btn" id="btnBackup" type="button" data-i18n="backup"></button>
-        <button class="btn" id="btnRestore" type="button" data-i18n="restore"></button>
+        <button class="btn" id="btnBackup" type="button" data-i18n="backup">Backup file</button>
+        <button class="btn" id="btnRestore" type="button" data-i18n="restore">Restore from file</button>
         <button class="btn btn-danger" id="btnReset" type="button" data-i18n="reset"></button>
       </div>
       <p class="tiny muted mb0" data-i18n="saved_local"></p>
@@ -268,23 +269,32 @@
     <details class="card no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Add each thing you pay for every month: milk, newspaper, house help, cook, driver, water cans, tiffin.</li>
+        <li data-i18n="tip2">Set the usual quantity once. Then tap only the days that were different: ✕ when nothing came, 1.5 or 2 when more came.</li>
+        <li data-i18n="tip3">For house help, tap the days they did not come. Leave up to the allowed days is not cut.</li>
+        <li data-i18n="tip4">Type what you paid (advance too). Whatever is left moves to next month as previous dues.</li>
+        <li data-i18n="tip5">At month end, tap “Share bill” to send it on WhatsApp, or print the one-page summary.</li>
+        <li data-i18n="tip6">Make a backup file now and then; use “Restore from file” to move your hisab to a new phone.</li>
       </ul>
-      <h4 data-i18n="help_rule_h"></h4>
-      <p class="small" data-i18n="rule_month"></p>
-      <p class="small" data-i18n="rule_30"></p>
-      <p class="small" data-i18n="rule_day"></p>
-      <p class="small mb0" data-i18n="rule_qty"></p>
+      <h4 data-i18n="help_rule_h">How the bill is worked out</h4>
+      <p class="small" data-i18n="rule_month">Monthly salary: 1 day's pay = salary ÷ the number of days in that month (28, 29, 30 or 31), rounded to the paisa. Leave up to the allowed days is not cut. Each extra absent day is cut at 1 day's pay; a half day counts as ½ day. Holidays you give are not leave.</p>
+      <p class="small" data-i18n="rule_30">Salary ÷ 30: some families always divide by 30. Then 1 day's pay is the same in every month. You can choose this for each person.</p>
+      <p class="small" data-i18n="rule_day">Pay per day: paid for each day present (a half day is ½ day). Absent days and holidays are not paid.</p>
+      <p class="small mb0" data-i18n="rule_qty">Milk, newspaper and other items: bill = quantity of each day × the rate on that day. If the rate changes in the middle of the month, the days before and after are worked out separately.</p>
     </details>
 
     <section id="printSum" class="print-only"></section>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Monthly Hisab: Milk, Maid, Paper</h2>
+    <p>Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Monthly Hisab: Milk, Maid, Paper free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

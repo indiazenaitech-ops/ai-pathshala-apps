@@ -183,23 +183,24 @@
 </head>
 <body>
   <main id="app" data-busy="0">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Image Compressor &amp; Resizer</h1>
+    <p class="edu-intro" data-i18n="intro">Resize, compress, watermark and rename up to 100 photos at once: for Instagram, WhatsApp status, YouTube, Amazon, Flipkart and your website.</p>
 
     <div class="callout success ic-privacy" role="note">
       <span class="ic-lock" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title"></strong> <span data-i18n="privacy_body"></span></p>
+      <p><strong data-i18n="privacy_title">Your files never leave this device.</strong> <span data-i18n="privacy_body">Photos are processed inside this browser and nothing is uploaded, so unreleased product shots, client work and family photos stay private. Hidden details such as the GPS location are removed.</span></p>
     </div>
 
     <section class="card ic-drop" id="drop" tabindex="0" aria-labelledby="dropTitle">
       <div class="ic-drop-ico" aria-hidden="true">🖼️</div>
       <div class="ic-drop-txt">
-        <strong id="dropTitle" data-i18n="drop_title"></strong>
-        <span class="small muted" data-i18n="drop_hint"></span>
+        <strong id="dropTitle" data-i18n="drop_title">Drop photos here</strong>
+        <span class="small muted" data-i18n="drop_hint">JPG, PNG, WebP, HEIC (iPhone), GIF, AVIF. Up to 100 at a time.</span>
         <div class="tiny muted ic-kbd" data-i18n-html="drop_keys"></div>
       </div>
       <div class="ic-drop-btns">
-        <button class="btn btn-primary btn-lg" id="pickBtn" type="button"><span aria-hidden="true">＋</span> <span data-i18n="pick_photos"></span></button>
-        <button class="btn" id="sampleBtn" type="button" data-i18n="try_samples"></button>
+        <button class="btn btn-primary btn-lg" id="pickBtn" type="button"><span aria-hidden="true">＋</span> <span data-i18n="pick_photos">Choose photos</span></button>
+        <button class="btn" id="sampleBtn" type="button" data-i18n="try_samples">Try sample photos</button>
       </div>
       <input type="file" id="fileInput" multiple accept="image/*,.heic,.heif,.avif,.webp" hidden>
     </section>
@@ -213,52 +214,52 @@
       <!-- ============ settings ============ -->
       <section class="card ic-settings" aria-label="settings" data-i18n-aria-label="settings_aria">
         <div class="ic-sec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_size"></span></h2>
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_size">Size</span></h2>
           <div id="presetGrid"></div>
           <div id="customBox" hidden>
             <div class="ic-two">
-              <label class="field"><span data-i18n="custom_w"></span><input type="number" id="customW" min="1" max="20000" inputmode="numeric"></label>
-              <label class="field"><span data-i18n="custom_h"></span><input type="number" id="customH" min="1" max="20000" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="custom_w">Width (px)</span><input type="number" id="customW" min="1" max="20000" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="custom_h">Height (px)</span><input type="number" id="customH" min="1" max="20000" inputmode="numeric"></label>
             </div>
-            <p class="tiny muted mb0" data-i18n="custom_hint"></p>
+            <p class="tiny muted mb0" data-i18n="custom_hint">Leave one box empty to keep the shape of each photo.</p>
           </div>
           <p class="callout ic-note mb0" id="presetNote"></p>
         </div>
 
         <div class="ic-sec" id="modeSec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_fit"></span></h2>
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_fit">Shape</span></h2>
           <div class="seg ic-seg" role="group" data-i18n-aria-label="h_fit" aria-label="fit">
-            <button type="button" id="mode-fit" data-mode="fit" data-i18n="mode_fit"></button>
-            <button type="button" id="mode-fill" data-mode="fill" data-i18n="mode_fill"></button>
-            <button type="button" id="mode-exact" data-mode="exact" data-i18n="mode_exact"></button>
+            <button type="button" id="mode-fit" data-mode="fit" data-i18n="mode_fit">Fit</button>
+            <button type="button" id="mode-fill" data-mode="fill" data-i18n="mode_fill">Fill (crop)</button>
+            <button type="button" id="mode-exact" data-mode="exact" data-i18n="mode_exact">Stretch</button>
           </div>
           <p class="small muted mb0" id="modeHint"></p>
           <div id="fitOpts" class="stack">
             <div class="field">
-              <span data-i18n="bg_label"></span>
+              <span data-i18n="bg_label">Background</span>
               <div class="seg ic-seg" role="group" data-i18n-aria-label="bg_label" aria-label="background">
-                <button type="button" id="bg-color" data-bg="color" data-i18n="bg_color"></button>
-                <button type="button" id="bg-blur" data-bg="blur" data-i18n="bg_blur"></button>
-                <button type="button" id="bg-transparent" data-bg="transparent" data-i18n="bg_transparent"></button>
+                <button type="button" id="bg-color" data-bg="color" data-i18n="bg_color">Colour</button>
+                <button type="button" id="bg-blur" data-bg="blur" data-i18n="bg_blur">Blurred photo</button>
+                <button type="button" id="bg-transparent" data-bg="transparent" data-i18n="bg_transparent">Transparent</button>
               </div>
             </div>
             <div class="ic-colorrow" id="colorRow">
-              <label class="check" for="bgColor"><span data-i18n="bg_pick"></span></label>
+              <label class="check" for="bgColor"><span data-i18n="bg_pick">Background colour</span></label>
               <input type="color" id="bgColor" value="#ffffff">
-              <button type="button" class="chip" data-color="#ffffff" data-i18n="c_white"></button>
-              <button type="button" class="chip" data-color="#000000" data-i18n="c_black"></button>
+              <button type="button" class="chip" data-color="#ffffff" data-i18n="c_white">White</button>
+              <button type="button" class="chip" data-color="#000000" data-i18n="c_black">Black</button>
             </div>
-            <label class="field"><span><span data-i18n="margin_label"></span></span>
+            <label class="field"><span><span data-i18n="margin_label">Empty space around the photo</span></span>
               <span class="ic-rangerow"><input type="range" id="margin" min="0" max="30" step="1"><output id="marginOut" for="margin"></output></span>
             </label>
           </div>
         </div>
         <div class="ic-sec" id="enlargeSec" hidden>
-          <label class="check"><input type="checkbox" id="noEnlarge"> <span data-i18n="no_enlarge"></span></label>
+          <label class="check"><input type="checkbox" id="noEnlarge"> <span data-i18n="no_enlarge">Do not enlarge small photos</span></label>
         </div>
 
         <div class="ic-sec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_format"></span></h2>
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_format">File type &amp; quality</span></h2>
           <div class="seg ic-seg no-i18n" role="group" id="fmtSeg" aria-label="format" data-i18n-aria-label="h_format">
             <button type="button" id="fmt-jpg" data-fmt="jpg">JPG</button>
             <button type="button" id="fmt-webp" data-fmt="webp">WebP</button>
@@ -267,16 +268,16 @@
           </div>
           <p class="small muted mb0" id="fmtHint"></p>
           <div class="seg ic-seg" role="group" data-i18n-aria-label="cm_label" aria-label="compress">
-            <button type="button" id="cm-quality" data-cm="quality" data-i18n="cm_quality"></button>
-            <button type="button" id="cm-size" data-cm="size" data-i18n="cm_size"></button>
+            <button type="button" id="cm-quality" data-cm="quality" data-i18n="cm_quality">By quality</button>
+            <button type="button" id="cm-size" data-cm="size" data-i18n="cm_size">By file size</button>
           </div>
           <div id="qualityBox" class="field">
-            <span data-i18n="quality_label"></span>
+            <span data-i18n="quality_label">Quality</span>
             <span class="ic-rangerow"><input type="range" id="quality" min="10" max="100" step="1"><output id="qualityOut" for="quality"></output></span>
-            <span class="hint" data-i18n="quality_hint"></span>
+            <span class="hint" data-i18n="quality_hint">75–85 looks the same as the original for most photos and saves a lot of space.</span>
           </div>
           <div id="sizeBox" class="stack" hidden>
-            <label class="field"><span data-i18n="target_label"></span>
+            <label class="field"><span data-i18n="target_label">Maximum file size (KB)</span>
               <input type="number" id="targetKB" min="5" max="50000" step="1" inputmode="numeric">
             </label>
             <div class="ic-chips no-i18n" id="kbChips">
@@ -292,46 +293,46 @@
 
         <div class="ic-sec">
           <details class="ic-det" id="wmDet">
-            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_wm"></span></h2> <span class="badge" id="wmBadge"></span></summary>
+            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_wm">Watermark</span></h2> <span class="badge" id="wmBadge"></span></summary>
             <div>
               <div class="seg ic-seg" role="group" data-i18n-aria-label="h_wm" aria-label="watermark">
-                <button type="button" id="wm-none" data-wm="none" data-i18n="wm_none"></button>
-                <button type="button" id="wm-text" data-wm="text" data-i18n="wm_text"></button>
-                <button type="button" id="wm-logo" data-wm="logo" data-i18n="wm_logo"></button>
+                <button type="button" id="wm-none" data-wm="none" data-i18n="wm_none">None</button>
+                <button type="button" id="wm-text" data-wm="text" data-i18n="wm_text">Text</button>
+                <button type="button" id="wm-logo" data-wm="logo" data-i18n="wm_logo">Logo</button>
               </div>
               <div id="wmTextBox" class="stack" hidden>
-                <label class="field"><span data-i18n="wm_text_label"></span>
+                <label class="field"><span data-i18n="wm_text_label">Watermark text</span>
                   <input type="text" id="wmText" class="no-i18n" maxlength="80" data-i18n-placeholder="wm_placeholder">
                 </label>
                 <div class="ic-colorrow">
-                  <label class="check" for="wmColor"><span data-i18n="wm_color"></span></label>
+                  <label class="check" for="wmColor"><span data-i18n="wm_color">Text colour</span></label>
                   <input type="color" id="wmColor" value="#ffffff">
                 </div>
-                <label class="field"><span data-i18n="wm_size"></span>
+                <label class="field"><span data-i18n="wm_size">Text size</span>
                   <span class="ic-rangerow"><input type="range" id="wmSize" min="2" max="20" step="0.5"><output id="wmSizeOut" for="wmSize"></output></span>
                 </label>
               </div>
               <div id="wmLogoBox" class="stack" hidden>
                 <div class="row">
                   <img class="ic-logo-prev" id="logoPrev" alt="" hidden>
-                  <button type="button" class="btn" id="logoPick" data-i18n="wm_logo_pick"></button>
+                  <button type="button" class="btn" id="logoPick" data-i18n="wm_logo_pick">Choose logo</button>
                   <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="delete" hidden></button>
                 </div>
-                <p class="tiny muted mb0" data-i18n="wm_logo_hint"></p>
-                <label class="field"><span data-i18n="wm_lsize"></span>
+                <p class="tiny muted mb0" data-i18n="wm_logo_hint">A PNG logo with a transparent background looks best. Your logo is remembered on this device.</p>
+                <label class="field"><span data-i18n="wm_lsize">Logo size</span>
                   <span class="ic-rangerow"><input type="range" id="wmLsize" min="5" max="60" step="1"><output id="wmLsizeOut" for="wmLsize"></output></span>
                 </label>
               </div>
               <div id="wmCommon" class="stack" hidden>
-                <label class="field"><span data-i18n="wm_opacity"></span>
+                <label class="field"><span data-i18n="wm_opacity">Visibility</span>
                   <span class="ic-rangerow"><input type="range" id="wmOpacity" min="10" max="100" step="1"><output id="wmOpacityOut" for="wmOpacity"></output></span>
                 </label>
                 <div class="field">
-                  <span data-i18n="wm_pos"></span>
+                  <span data-i18n="wm_pos">Position</span>
                   <div class="ic-pos" id="posGrid" role="group" data-i18n-aria-label="wm_pos" aria-label="position"></div>
                 </div>
-                <label class="check"><input type="checkbox" id="wmTile"> <span data-i18n="wm_tile"></span></label>
-                <p class="tiny muted mb0" data-i18n="wm_hint"></p>
+                <label class="check"><input type="checkbox" id="wmTile"> <span data-i18n="wm_tile">Repeat across the whole photo</span></label>
+                <p class="tiny muted mb0" data-i18n="wm_hint">Amazon and Flipkart do not allow watermarks on the main product photo. Use them on social media posts.</p>
               </div>
             </div>
           </details>
@@ -339,9 +340,9 @@
 
         <div class="ic-sec">
           <details class="ic-det" id="nameDet">
-            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_names"></span></h2></summary>
+            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_names">File names</span></h2></summary>
             <div>
-              <label class="field"><span data-i18n="name_label"></span>
+              <label class="field"><span data-i18n="name_label">Name pattern</span>
                 <input type="text" id="pattern" class="no-i18n" maxlength="80" spellcheck="false" autocomplete="off">
               </label>
               <div class="ic-chips no-i18n" id="tokChips">
@@ -352,34 +353,34 @@
                 <button type="button" class="chip" data-tok="{date}">{date}</button>
               </div>
               <p class="tiny muted mb0" data-i18n="name_hint"></p>
-              <p class="small mb0"><span data-i18n="name_example"></span> <code class="no-i18n" id="nameEx"></code></p>
+              <p class="small mb0"><span data-i18n="name_example">Example:</span> <code class="no-i18n" id="nameEx"></code></p>
             </div>
           </details>
         </div>
 
         <div class="ic-sec row spread">
-          <span class="tiny muted" data-i18n="settings_saved"></span>
-          <button type="button" class="btn btn-sm btn-danger" id="resetSettings" data-i18n="reset_settings"></button>
+          <span class="tiny muted" data-i18n="settings_saved">Settings are saved on this device. Photos are not.</span>
+          <button type="button" class="btn btn-sm btn-danger" id="resetSettings" data-i18n="reset_settings">Reset settings</button>
         </div>
       </section>
 
       <!-- ============ results ============ -->
       <section class="stack ic-results" aria-labelledby="hResults">
         <div class="card stack" id="summary">
-          <h2 id="hResults" class="mb0" data-i18n="h_results"></h2>
+          <h2 id="hResults" class="mb0" data-i18n="h_results">Your photos</h2>
           <div class="ic-stats" aria-live="polite">
-            <div><div class="tiny muted" data-i18n="st_photos"></div><div class="ic-stat" id="stCount">0</div></div>
-            <div><div class="tiny muted" data-i18n="st_before"></div><div class="ic-stat" id="stBefore">0</div></div>
-            <div><div class="tiny muted" data-i18n="st_after"></div><div class="ic-stat" id="stAfter">0</div></div>
-            <div><div class="tiny muted" data-i18n="st_saved"></div><div class="ic-stat" id="stSaved">0%</div></div>
+            <div><div class="tiny muted" data-i18n="st_photos">Photos</div><div class="ic-stat" id="stCount">0</div></div>
+            <div><div class="tiny muted" data-i18n="st_before">Before</div><div class="ic-stat" id="stBefore">0</div></div>
+            <div><div class="tiny muted" data-i18n="st_after">After</div><div class="ic-stat" id="stAfter">0</div></div>
+            <div><div class="tiny muted" data-i18n="st_saved">Saved</div><div class="ic-stat" id="stSaved">0%</div></div>
           </div>
           <div class="progress" id="prog" hidden><span style="width:0%"></span></div>
           <p class="small muted ic-status" id="status" aria-live="polite"></p>
           <div class="ic-actions">
-            <button class="btn btn-primary" id="zipBtn" type="button" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_zip"></span></button>
-            <button class="btn" id="eachBtn" type="button" disabled data-i18n="dl_each"></button>
-            <button class="btn" id="shareBtn" type="button" hidden disabled><span aria-hidden="true">↗</span> <span data-i18n="share_files"></span></button>
-            <button class="btn btn-danger" id="clearBtn" type="button" disabled data-i18n="clear_all"></button>
+            <button class="btn btn-primary" id="zipBtn" type="button" disabled><span aria-hidden="true">⬇</span> <span data-i18n="dl_zip">Download all (ZIP)</span></button>
+            <button class="btn" id="eachBtn" type="button" disabled data-i18n="dl_each">Download one by one</button>
+            <button class="btn" id="shareBtn" type="button" hidden disabled><span aria-hidden="true">↗</span> <span data-i18n="share_files">Share</span></button>
+            <button class="btn btn-danger" id="clearBtn" type="button" disabled data-i18n="clear_all">Remove all</button>
           </div>
         </div>
 
@@ -387,8 +388,8 @@
           <div class="ic-vhead">
             <h3 class="ic-vname no-i18n" id="vName"></h3>
             <div class="seg" role="group" id="viewSeg" aria-label="view" data-i18n-aria-label="view_aria">
-              <button type="button" id="vCompare" data-view="compare" data-i18n="v_compare"></button>
-              <button type="button" id="vCrop" data-view="crop" data-i18n="v_crop"></button>
+              <button type="button" id="vCompare" data-view="compare" data-i18n="v_compare">Before / after</button>
+              <button type="button" id="vCrop" data-view="crop" data-i18n="v_crop">Choose crop</button>
             </div>
           </div>
           <div id="cmpPane">
@@ -397,18 +398,18 @@
                 <canvas id="cmpBefore" width="10" height="10"></canvas>
                 <img id="cmpAfter" alt="">
                 <div class="ic-line" id="cmpLine"></div>
-                <span class="ic-tag b" data-i18n="before"></span>
-                <span class="ic-tag a" data-i18n="after"></span>
+                <span class="ic-tag b" data-i18n="before">Before</span>
+                <span class="ic-tag a" data-i18n="after">After</span>
               </div>
             </div>
             <input type="range" id="cmpRange" min="0" max="100" value="50" data-i18n-aria-label="v_compare" aria-label="compare">
             <div class="ic-vinfo">
               <span class="small muted" id="cmpInfo"></span>
-              <label class="check small"><input type="checkbox" id="zoom1"> <span data-i18n="zoom_100"></span></label>
+              <label class="check small"><input type="checkbox" id="zoom1"> <span data-i18n="zoom_100">Actual size (100%)</span></label>
             </div>
           </div>
           <div id="cropPane" hidden>
-            <p class="small muted" data-i18n="crop_hint"></p>
+            <p class="small muted" data-i18n="crop_hint">Drag the bright frame (or use the arrow keys) to choose which part of the photo stays.</p>
             <div class="ic-cropwrap">
               <div class="ic-crop" id="crop" dir="ltr">
                 <img id="cropImg" alt="">
@@ -416,47 +417,56 @@
               </div>
             </div>
             <div class="row" style="margin-top:10px">
-              <button type="button" class="btn btn-sm" id="cropCenter" data-i18n="crop_center"></button>
-              <button type="button" class="btn btn-sm" id="cropAll" data-i18n="crop_all"></button>
+              <button type="button" class="btn btn-sm" id="cropCenter" data-i18n="crop_center">Centre</button>
+              <button type="button" class="btn btn-sm" id="cropAll" data-i18n="crop_all">Use for all photos</button>
             </div>
           </div>
         </div>
 
         <div class="card ic-empty" id="empty">
           <div class="ic-big" aria-hidden="true">📷</div>
-          <p class="mb0" data-i18n="empty"></p>
+          <p class="mb0" data-i18n="empty">No photos yet. Choose photos, drop them here, or try the sample photos.</p>
         </div>
         <ul class="ic-list" id="list" aria-labelledby="hResults"></ul>
       </section>
     </div>
 
     <details class="card ic-help no-print" style="margin-top:16px">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · ideas for work</summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Add photos with the button, by dragging them onto the page, or by pasting (Ctrl + V). Up to 100 at a time, even on a phone.</li>
+        <li data-i18n="tip2">Pick a size. "Fill" crops to the exact shape: open a photo and drag the frame to keep the important part. "Fit" keeps everything and adds a border; a blurred background looks great for WhatsApp status.</li>
+        <li data-i18n="tip3">Use "By file size" when a website has a limit, like a job portal that accepts 200 KB or a marketplace that accepts 10 MB.</li>
+        <li data-i18n="tip4">Put your shop name or logo on social media photos so others cannot copy them easily. Keep it light (visibility 30–50%) so the product still shines.</li>
+        <li data-i18n="tip5">Idea: a boutique owner shoots 20 kurtas on the phone, picks "Amazon / Flipkart / Meesho", and downloads one ZIP ready for the seller panel, all on a white background.</li>
         <li data-i18n="tip6"></li>
       </ul>
     </details>
     <details class="card ic-help no-print">
-      <summary data-i18n="inside_title"></summary>
+      <summary data-i18n="inside_title">What happens inside? (privacy)</summary>
       <ul>
-        <li data-i18n="inside1"></li>
-        <li data-i18n="inside2"></li>
-        <li data-i18n="inside3"></li>
-        <li data-i18n="inside4"></li>
+        <li data-i18n="inside1">Your browser opens each photo and redraws it on a canvas at the new size. Nothing is sent to any server. After this page has loaded once, it works even with the internet off.</li>
+        <li data-i18n="inside2">JPG and WebP make files small by dropping tiny details the eye hardly notices. Lower quality means smaller files but more blur and blocks. PNG keeps every pixel, so it is bigger.</li>
+        <li data-i18n="inside3">Phone photos carry hidden details (EXIF): the phone model, the date and often the exact GPS location of your home or shop. Redrawing the photo removes all of them, so it is safe to post.</li>
+        <li data-i18n="inside4">"By file size" tries different quality levels, halving the gap each time like a number-guessing game, until the file fits under your limit.</li>
       </ul>
     </details>
 
     <div class="ic-mbar" id="mbar" hidden>
       <span class="ic-mtxt" id="mbarTxt"></span>
-      <button class="btn btn-primary btn-sm" id="mbarZip" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_zip_short"></span></button>
+      <button class="btn btn-primary btn-sm" id="mbarZip" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_zip_short">ZIP</span></button>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Image Compressor &amp; Resizer</h2>
+    <p>Resize, compress and watermark 100 photos at once for Instagram, WhatsApp, YouTube, Amazon and websites. Photos never leave your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Image Compressor &amp; Resizer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

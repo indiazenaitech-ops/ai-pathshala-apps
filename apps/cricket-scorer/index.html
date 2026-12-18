@@ -209,52 +209,53 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success small privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Cricket Scorer</h1>
+    <p class="edu-intro" data-i18n="intro">Score a gully, school or office cricket match ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Works offline.</p>
+    <p class="callout success small privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Free and offline. No sign-up, no ads. The match is saved only on this phone or computer.</span></p>
 
     <!-- ============ SETUP ============ -->
     <section class="card" id="setupView" aria-labelledby="hSetup">
-      <h2 id="hSetup" data-i18n="h_setup"></h2>
+      <h2 id="hSetup" data-i18n="h_setup">Match setup</h2>
       <form id="setupForm" novalidate>
         <div class="su-grid">
-          <div class="field"><label for="suT1" data-i18n="lbl_team1"></label><input id="suT1" type="text" class="no-i18n" maxlength="30" autocomplete="off"></div>
-          <div class="field"><label for="suT2" data-i18n="lbl_team2"></label><input id="suT2" type="text" class="no-i18n" maxlength="30" autocomplete="off"></div>
+          <div class="field"><label for="suT1" data-i18n="lbl_team1">Team 1</label><input id="suT1" type="text" class="no-i18n" maxlength="30" autocomplete="off"></div>
+          <div class="field"><label for="suT2" data-i18n="lbl_team2">Team 2</label><input id="suT2" type="text" class="no-i18n" maxlength="30" autocomplete="off"></div>
           <div class="field">
-            <label for="suPps" data-i18n="lbl_pps"></label>
+            <label for="suPps" data-i18n="lbl_pps">Players per side</label>
             <div class="su-num"><input id="suPps" type="number" min="2" max="11" step="1" inputmode="numeric"><span class="hint">2–11</span></div>
           </div>
           <div class="field">
-            <label for="suOvers" data-i18n="lbl_overs"></label>
+            <label for="suOvers" data-i18n="lbl_overs">Overs per innings</label>
             <div class="su-num"><input id="suOvers" type="number" min="1" max="50" step="1" inputmode="numeric">
-              <label class="check"><input type="checkbox" id="suUnl"> <span data-i18n="lbl_unlimited"></span></label></div>
+              <label class="check"><input type="checkbox" id="suUnl"> <span data-i18n="lbl_unlimited">No over limit</span></label></div>
           </div>
           <div class="field"><label for="suP1" id="suP1L"></label><textarea id="suP1" class="no-i18n" rows="4" aria-describedby="suPH"></textarea><span class="hint" id="suP1C"></span></div>
           <div class="field"><label for="suP2" id="suP2L"></label><textarea id="suP2" class="no-i18n" rows="4" aria-describedby="suPH"></textarea><span class="hint" id="suP2C"></span></div>
-          <p class="hint wide mb0" id="suPH" data-i18n="hint_players"></p>
-          <div class="field"><label for="suToss" data-i18n="lbl_toss"></label><select id="suToss" class="no-i18n"></select></div>
-          <div class="field"><span class="lbl" id="suDecL"><b data-i18n="lbl_decision"></b></span>
+          <p class="hint wide mb0" id="suPH" data-i18n="hint_players">Player names are optional: one name per line. You can paste a list from WhatsApp.</p>
+          <div class="field"><label for="suToss" data-i18n="lbl_toss">Toss won by</label><select id="suToss" class="no-i18n"></select></div>
+          <div class="field"><span class="lbl" id="suDecL"><b data-i18n="lbl_decision">Chose to</b></span>
             <div class="seg" role="group" aria-labelledby="suDecL" id="suDec">
-              <button type="button" data-v="bat" id="decBat" data-i18n="opt_bat"></button><button type="button" data-v="bowl" id="decBowl" data-i18n="opt_bowl"></button>
+              <button type="button" data-v="bat" id="decBat" data-i18n="opt_bat">Bat first</button><button type="button" data-v="bowl" id="decBowl" data-i18n="opt_bowl">Bowl first</button>
             </div>
           </div>
         </div>
         <details class="su-rules" id="suRules">
-          <summary data-i18n="h_rules"></summary>
+          <summary data-i18n="h_rules">Gully rules</summary>
           <div class="su-grid">
-            <div class="field"><label for="suWd" data-i18n="lbl_wide"></label>
-              <select id="suWd"><option value="1" data-i18n="opt_run_reball"></option><option value="0" data-i18n="opt_norun_reball"></option></select></div>
-            <div class="field"><label for="suNb" data-i18n="lbl_noball"></label>
-              <select id="suNb"><option value="1" data-i18n="opt_run_reball"></option><option value="0" data-i18n="opt_norun_reball"></option></select></div>
-            <label class="check"><input type="checkbox" id="suFh"> <span data-i18n="lbl_freehit"></span></label>
-            <label class="check"><input type="checkbox" id="suAlone"> <span data-i18n="lbl_lastalone"></span></label>
-            <div class="field"><label for="suMax" data-i18n="lbl_maxov"></label>
-              <div class="su-num"><input id="suMax" type="number" min="0" max="50" step="1" inputmode="numeric"><span class="hint" data-i18n="hint_maxov"></span></div></div>
+            <div class="field"><label for="suWd" data-i18n="lbl_wide">Wide ball</label>
+              <select id="suWd"><option value="1" data-i18n="opt_run_reball">1 run + bowl again</option><option value="0" data-i18n="opt_norun_reball">No run, just bowl again</option></select></div>
+            <div class="field"><label for="suNb" data-i18n="lbl_noball">No-ball</label>
+              <select id="suNb"><option value="1" data-i18n="opt_run_reball">1 run + bowl again</option><option value="0" data-i18n="opt_norun_reball">No run, just bowl again</option></select></div>
+            <label class="check"><input type="checkbox" id="suFh"> <span data-i18n="lbl_freehit">Free hit after a no-ball</span></label>
+            <label class="check"><input type="checkbox" id="suAlone"> <span data-i18n="lbl_lastalone">Last batter can bat alone</span></label>
+            <div class="field"><label for="suMax" data-i18n="lbl_maxov">Max overs per bowler</label>
+              <div class="su-num"><input id="suMax" type="number" min="0" max="50" step="1" inputmode="numeric"><span class="hint" data-i18n="hint_maxov">0 = no limit</span></div></div>
           </div>
-          <p class="hint mb0" style="margin-top:10px" data-i18n="rules_note"></p>
+          <p class="hint mb0" style="margin-top:10px" data-i18n="rules_note">Scoring follows the MCC Laws of Cricket (2017 Code, 2022 edition) with the gully rules you choose here. Free hit and Super Over follow ICC playing conditions.</p>
         </details>
         <div class="row su-btns">
-          <button type="submit" class="btn btn-primary btn-lg" id="btnStart"><span aria-hidden="true">🏏</span> <span data-i18n="btn_start"></span></button>
-          <button type="button" class="btn" id="btnSample" data-i18n="btn_sample"></button>
+          <button type="submit" class="btn btn-primary btn-lg" id="btnStart"><span aria-hidden="true">🏏</span> <span data-i18n="btn_start">Start match</span></button>
+          <button type="button" class="btn" id="btnSample" data-i18n="btn_sample">Try a sample match</button>
         </div>
       </form>
     </section>
@@ -263,20 +264,20 @@
     <div class="lv" id="liveView" hidden>
       <div class="lv-col">
         <div class="board" id="board" aria-live="polite">
-          <div class="b-top"><span id="bInn"></span><span class="b-fh" id="bFh" hidden data-i18n="free_hit"></span><span class="grow"></span>
+          <div class="b-top"><span id="bInn"></span><span class="b-fh" id="bFh" hidden data-i18n="free_hit">Free hit</span><span class="grow"></span>
             <button type="button" class="b-fsbtn no-print" id="btnBoard"></button></div>
           <div class="b-team no-i18n" id="bTeam"></div>
           <div class="b-score"><span class="b-total num" id="sTotal">0/0</span>
-            <span class="b-ov"><bdi class="num" dir="ltr"><span id="sOvers">0</span><span id="sOvMax"></span></bdi> <small data-i18n="lbl_overs_word"></small></span></div>
+            <span class="b-ov"><bdi class="num" dir="ltr"><span id="sOvers">0</span><span id="sOvMax"></span></bdi> <small data-i18n="lbl_overs_word">overs</small></span></div>
           <div class="b-stats">
-            <div class="b-stat"><span data-i18n="lbl_crr"></span><b class="num" id="sCrr">-</b></div>
-            <div class="b-stat" id="stTarget" hidden><span data-i18n="lbl_target"></span><b class="num" id="sTarget"></b></div>
-            <div class="b-stat" id="stRrr" hidden><span data-i18n="lbl_rrr"></span><b class="num" id="sRrr"></b></div>
+            <div class="b-stat"><span data-i18n="lbl_crr">Run rate</span><b class="num" id="sCrr">-</b></div>
+            <div class="b-stat" id="stTarget" hidden><span data-i18n="lbl_target">Target</span><b class="num" id="sTarget"></b></div>
+            <div class="b-stat" id="stRrr" hidden><span data-i18n="lbl_rrr">Required rate</span><b class="num" id="sRrr"></b></div>
           </div>
           <div class="b-need" id="bNeed"></div>
           <div class="b-result" id="bResult"></div>
           <div class="b-rows no-i18n" id="bRows"></div>
-          <div class="b-over"><span data-i18n="lbl_this_over"></span><div class="chips no-i18n" id="bOver"></div></div>
+          <div class="b-over"><span data-i18n="lbl_this_over">This over</span><div class="chips no-i18n" id="bOver"></div></div>
           <div class="b-part" id="bPart"></div>
           <div class="b-toss" id="bToss"></div>
         </div>
@@ -284,74 +285,74 @@
         <div class="card prompt" id="prompt"></div>
 
         <section class="card pad" id="pad" aria-labelledby="padH">
-          <h2 class="sr-only" id="padH" data-i18n="btn_wkt"></h2>
+          <h2 class="sr-only" id="padH" data-i18n="btn_wkt">Wicket</h2>
           <div class="pad-runs" id="padRuns">
             <button type="button" class="btn key" data-run="0" id="run0">0</button><button type="button" class="btn key" data-run="1" id="run1">1</button><button type="button" class="btn key" data-run="2" id="run2">2</button><button type="button" class="btn key" data-run="3" id="run3">3</button><button type="button" class="btn key k4" data-run="4" id="run4">4</button><button type="button" class="btn key" data-run="5" id="run5">5</button><button type="button" class="btn key k6" data-run="6" id="run6">6</button>
           </div>
           <div class="pad-x">
-            <button type="button" class="btn" id="xWd" data-x="wd" aria-pressed="false" data-i18n="btn_wd"></button>
-            <button type="button" class="btn" id="xNb" data-x="nb" aria-pressed="false" data-i18n="btn_nb"></button>
-            <button type="button" class="btn" id="xB" data-x="b" aria-pressed="false" data-i18n="btn_bye"></button>
-            <button type="button" class="btn" id="xLb" data-x="lb" aria-pressed="false" data-i18n="btn_lb"></button>
-            <button type="button" class="btn btn-out" id="btnWkt" data-i18n="btn_wkt"></button>
+            <button type="button" class="btn" id="xWd" data-x="wd" aria-pressed="false" data-i18n="btn_wd">Wide</button>
+            <button type="button" class="btn" id="xNb" data-x="nb" aria-pressed="false" data-i18n="btn_nb">No-ball</button>
+            <button type="button" class="btn" id="xB" data-x="b" aria-pressed="false" data-i18n="btn_bye">Bye</button>
+            <button type="button" class="btn" id="xLb" data-x="lb" aria-pressed="false" data-i18n="btn_lb">Leg-bye</button>
+            <button type="button" class="btn btn-out" id="btnWkt" data-i18n="btn_wkt">Wicket</button>
           </div>
           <p class="arm hint" id="armHint" aria-live="polite"></p>
           <div class="pad-tools">
-            <button type="button" class="btn" id="btnUndo"><span aria-hidden="true">↶</span> <span data-i18n="btn_undo"></span></button>
-            <button type="button" class="btn" id="btnSwap"><span aria-hidden="true">⇄</span> <span data-i18n="btn_swap"></span></button>
-            <button type="button" class="btn" id="btnChBowl" data-i18n="btn_chbowl"></button>
-            <button type="button" class="btn" id="btnRetire" data-i18n="btn_retire"></button>
-            <button type="button" class="btn btn-danger" id="btnEnd" data-i18n="btn_end"></button>
+            <button type="button" class="btn" id="btnUndo"><span aria-hidden="true">↶</span> <span data-i18n="btn_undo">Undo</span></button>
+            <button type="button" class="btn" id="btnSwap"><span aria-hidden="true">⇄</span> <span data-i18n="btn_swap">Swap strike</span></button>
+            <button type="button" class="btn" id="btnChBowl" data-i18n="btn_chbowl">Change bowler</button>
+            <button type="button" class="btn" id="btnRetire" data-i18n="btn_retire">Retire batter</button>
+            <button type="button" class="btn btn-danger" id="btnEnd" data-i18n="btn_end">End innings</button>
           </div>
-          <p class="tiny muted mb0" style="margin-top:10px" data-i18n="key_hint"></p>
+          <p class="tiny muted mb0" style="margin-top:10px" data-i18n="key_hint">Keyboard: 0 to 6 for runs, W for a wicket, U to undo.</p>
         </section>
       </div>
 
       <div class="lv-col" id="lvTables">
         <section class="card" aria-labelledby="hBat">
-          <h2 id="hBat" data-i18n="sum_top_bat"></h2>
+          <h2 id="hBat" data-i18n="sum_top_bat">Batting</h2>
           <div class="scroll-x"><table class="table" id="tBat"></table></div>
-          <h2 style="margin-top:16px" data-i18n="sum_top_bowl"></h2>
+          <h2 style="margin-top:16px" data-i18n="sum_top_bowl">Bowling</h2>
           <div class="scroll-x"><table class="table" id="tBowl"></table></div>
-          <h3 style="margin-top:16px" data-i18n="lbl_fow"></h3>
+          <h3 style="margin-top:16px" data-i18n="lbl_fow">Fall of wickets</h3>
           <p class="fow" id="lvFow"></p>
         </section>
         <div class="row">
-          <button type="button" class="btn" id="btnNew"><span aria-hidden="true">＋</span> <span data-i18n="btn_newmatch"></span></button>
+          <button type="button" class="btn" id="btnNew"><span aria-hidden="true">＋</span> <span data-i18n="btn_newmatch">New match</span></button>
         </div>
       </div>
     </div>
 
     <!-- ============ SCORECARD ============ -->
     <section class="card" id="scCard" aria-labelledby="hSc">
-      <h2 id="hSc" data-i18n="h_scorecard"></h2>
-      <div class="callout warning small row spread" id="scSaved" hidden><span data-i18n="viewing_saved"></span><button type="button" class="btn btn-sm" id="btnCloseSaved" data-i18n="btn_back_live"></button></div>
+      <h2 id="hSc" data-i18n="h_scorecard">Scorecard</h2>
+      <div class="callout warning small row spread" id="scSaved" hidden><span data-i18n="viewing_saved">You are looking at a saved match.</span><button type="button" class="btn btn-sm" id="btnCloseSaved" data-i18n="btn_back_live">Close</button></div>
       <p class="result-line" id="scResult" aria-live="polite"></p>
       <div id="scBody"></div>
       <div class="chart-box" id="chartBox">
-        <h3 data-i18n="h_chart"></h3>
+        <h3 data-i18n="h_chart">Runs in each over</h3>
         <div class="chart" id="chart"></div>
         <div class="legend no-i18n" id="legend"></div>
-        <details class="chart-tbl"><summary data-i18n="show_table"></summary><div class="scroll-x"><table class="table" id="chartTbl"></table></div></details>
+        <details class="chart-tbl"><summary data-i18n="show_table">Show the numbers</summary><div class="scroll-x"><table class="table" id="chartTbl"></table></div></details>
       </div>
       <div class="actions">
-        <button type="button" class="btn" id="btnCopy"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_sum"></span></button>
-        <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-i18n="btn_wa_sum"></span></a>
+        <button type="button" class="btn" id="btnCopy"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_sum">Copy summary</span></button>
+        <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-i18n="btn_wa_sum">Share on WhatsApp</span></a>
         <button type="button" class="btn" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
       </div>
     </section>
 
     <!-- ============ HISTORY ============ -->
     <section class="card" id="histCard" aria-labelledby="hHist">
-      <h2 id="hHist" data-i18n="h_history"></h2>
+      <h2 id="hHist" data-i18n="h_history">Finished matches</h2>
       <div class="hist" id="histList"></div>
     </section>
 
     <details class="card help no-print">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Type the team names and overs, or keep the defaults, and tap Start match. Player names are optional.</li><li data-i18n="tip2">Tap the runs after every ball. For a wide or no-ball, tap Wide or No-ball first, then the runs taken (0 if none).</li><li data-i18n="tip3">Made a mistake? Undo as many balls as you like: the whole score is worked out again from the list of balls.</li>
+        <li data-i18n="tip4">Put a phone on a tripod or connect a projector and tap Big scoreboard so everyone at the ground can see the score.</li><li data-i18n="tip5">After the match, share the summary on the team WhatsApp group or print the full scorecard.</li><li data-i18n="tip6">Office or school tournament? Set the gully rules and max overs per bowler before the match. Every finished scorecard stays in Finished matches.</li>
       </ul>
     </details>
 
@@ -361,6 +362,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Cricket Scorer</h2>
+    <p>Score gully, school and office cricket ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Cricket Scorer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

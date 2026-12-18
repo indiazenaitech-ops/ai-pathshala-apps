@@ -117,32 +117,33 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="privacy muted small">🔒 <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Word Puzzle Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make a printable word search, crossword or word scramble from your own words, in any language. An answer key is included.</p>
+    <p class="privacy muted small">🔒 <span data-i18n="privacy">Your words stay on this device. Nothing is uploaded.</span></p>
 
     <section class="card stack" id="controls">
       <div class="seg" id="mode" role="group">
-        <button type="button" id="tab-search" data-mode="search" data-i18n="tab_search"></button>
-        <button type="button" id="tab-cross" data-mode="cross" data-i18n="tab_cross"></button>
-        <button type="button" id="tab-scramble" data-mode="scramble" data-i18n="tab_scramble"></button>
+        <button type="button" id="tab-search" data-mode="search" data-i18n="tab_search">Word Search</button>
+        <button type="button" id="tab-cross" data-mode="cross" data-i18n="tab_cross">Crossword</button>
+        <button type="button" id="tab-scramble" data-mode="scramble" data-i18n="tab_scramble">Word Scramble</button>
       </div>
 
-      <label class="field"><span data-i18n="lbl_title"></span>
+      <label class="field"><span data-i18n="lbl_title">Puzzle title</span>
         <input type="text" id="title" maxlength="80" dir="auto" autocomplete="off">
       </label>
-      <label class="field"><span data-i18n="lbl_words"></span>
+      <label class="field"><span data-i18n="lbl_words">Your words (one on each line)</span>
         <textarea id="words" rows="9" dir="auto" spellcheck="false" autocomplete="off" data-i18n-placeholder="ph_words"></textarea>
-        <span class="hint" data-i18n="hint_words"></span>
+        <span class="hint" data-i18n="hint_words">To add a clue, write it after a colon, like  SUN : It gives us light. The crossword needs clues.</span>
       </label>
       <div class="row">
-        <button type="button" class="btn btn-sm" id="btn-sample" data-i18n="btn_sample"></button>
+        <button type="button" class="btn btn-sm" id="btn-sample" data-i18n="btn_sample">Sample words</button>
         <button type="button" class="btn btn-sm" id="btn-clear" data-i18n="clear"></button>
       </div>
 
       <div class="opts" id="opts-search">
-        <div class="field"><span data-i18n="lbl_size"></span>
+        <div class="field"><span data-i18n="lbl_size">Grid size</span>
           <div class="seg" id="size" role="group">
-            <button type="button" data-size="0" data-i18n="size_auto"></button>
+            <button type="button" data-size="0" data-i18n="size_auto">Auto</button>
             <button type="button" data-size="8">8</button>
             <button type="button" data-size="10">10</button>
             <button type="button" data-size="12">12</button>
@@ -150,25 +151,25 @@
             <button type="button" data-size="20">20</button>
           </div>
         </div>
-        <div class="field"><span data-i18n="lbl_level"></span>
+        <div class="field"><span data-i18n="lbl_level">Level</span>
           <div class="seg" id="level" role="group">
-            <button type="button" data-level="0" data-i18n="lvl_easy"></button>
-            <button type="button" data-level="1" data-i18n="lvl_medium"></button>
-            <button type="button" data-level="2" data-i18n="lvl_hard"></button>
+            <button type="button" data-level="0" data-i18n="lvl_easy">Easy</button>
+            <button type="button" data-level="1" data-i18n="lvl_medium">Medium</button>
+            <button type="button" data-level="2" data-i18n="lvl_hard">Hard</button>
           </div>
           <span class="hint" id="level-hint"></span>
         </div>
       </div>
 
       <div class="checks">
-        <label class="check" id="wrap-list"><input type="checkbox" id="opt-list"><span data-i18n="opt_list"></span></label>
-        <label class="check" id="wrap-hints"><input type="checkbox" id="opt-hints"><span data-i18n="opt_hints"></span></label>
-        <label class="check"><input type="checkbox" id="opt-name"><span data-i18n="opt_name"></span></label>
-        <label class="check"><input type="checkbox" id="opt-key"><span data-i18n="opt_key"></span></label>
+        <label class="check" id="wrap-list"><input type="checkbox" id="opt-list"><span data-i18n="opt_list">Show the word list</span></label>
+        <label class="check" id="wrap-hints"><input type="checkbox" id="opt-hints"><span data-i18n="opt_hints">Show clues as hints</span></label>
+        <label class="check"><input type="checkbox" id="opt-name"><span data-i18n="opt_name">Name and date line</span></label>
+        <label class="check"><input type="checkbox" id="opt-key"><span data-i18n="opt_key">Answer key page</span></label>
       </div>
 
       <div class="row actions">
-        <button type="button" class="btn btn-accent" id="btn-new">🔀 <span data-i18n="btn_new"></span></button>
+        <button type="button" class="btn btn-accent" id="btn-new">🔀 <span data-i18n="btn_new">New arrangement</span></button>
         <button type="button" class="btn btn-primary" id="btn-print">🖨️ <span data-i18n="print"></span></button>
         <button type="button" class="btn btn-ghost" id="btn-reset" data-i18n="reset"></button>
       </div>
@@ -183,15 +184,24 @@
     <details class="card" id="howto">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Type or paste your words, one on each line. Use the words of a chapter, spellings, or new vocabulary.</li>
+        <li data-i18n="tip2">Any language works. In Hindi, Tamil and other Indian languages a letter stays together with its matra in one box.</li>
+        <li data-i18n="tip3">Press “New arrangement” to get a different puzzle from the same words, so neighbours cannot copy.</li>
+        <li data-i18n="tip4">Print gives the puzzle on one page and the answer key on the next. To make a PDF, choose “Save as PDF” in the print window.</li>
+        <li data-i18n="tip5">Classroom activity: each group makes a crossword from the key words of a chapter and exchanges it with another group.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Word Puzzle Maker</h2>
+    <p>Make printable word search, crossword and word scramble sheets from your own words in any Indian language, with an answer key.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Word Puzzle Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

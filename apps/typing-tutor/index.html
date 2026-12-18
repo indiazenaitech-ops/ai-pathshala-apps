@@ -232,21 +232,22 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Typing Tutor</h1>
+    <p class="edu-intro" data-i18n="intro">Learn to type without looking at the keys: follow the coloured fingers, build speed and accuracy lesson by lesson, and practise typing in your own language too.</p>
 
     <div class="tabs tt-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_aria">
-      <button type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="panel-lessons"><span class="ico" aria-hidden="true">⌨️</span><span data-i18n="tab_lessons"></span></button>
-      <button type="button" role="tab" id="tab-free" data-tab="free" aria-controls="panel-free"><span class="ico" aria-hidden="true">📝</span><span data-i18n="tab_free"></span></button>
-      <button type="button" role="tab" id="tab-lang" data-tab="lang" aria-controls="panel-lang"><span class="ico" aria-hidden="true">🌐</span><span data-i18n="tab_lang"></span></button>
-      <button type="button" role="tab" id="tab-progress" data-tab="progress" aria-controls="panel-progress"><span class="ico" aria-hidden="true">⭐</span><span data-i18n="tab_progress"></span></button>
+      <button type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="panel-lessons"><span class="ico" aria-hidden="true">⌨️</span><span data-i18n="tab_lessons">Lessons</span></button>
+      <button type="button" role="tab" id="tab-free" data-tab="free" aria-controls="panel-free"><span class="ico" aria-hidden="true">📝</span><span data-i18n="tab_free">Free practice</span></button>
+      <button type="button" role="tab" id="tab-lang" data-tab="lang" aria-controls="panel-lang"><span class="ico" aria-hidden="true">🌐</span><span data-i18n="tab_lang">Type in your language</span></button>
+      <button type="button" role="tab" id="tab-progress" data-tab="progress" aria-controls="panel-progress"><span class="ico" aria-hidden="true">⭐</span><span data-i18n="tab_progress">My progress</span></button>
     </div>
 
     <!-- ================= LESSONS ================= -->
     <section class="card tt-panel" role="tabpanel" id="panel-lessons" aria-labelledby="tab-lessons">
       <div class="tt-top-row">
         <div>
-          <h2 data-i18n="lessons_h"></h2>
-          <p class="muted small mb0" data-i18n="lessons_hint"></p>
+          <h2 data-i18n="lessons_h">English typing lessons</h2>
+          <p class="muted small mb0" data-i18n="lessons_hint">Go in order, starting with the home row. Earn up to 3 stars in every lesson.</p>
         </div>
         <button type="button" class="btn btn-primary btn-lg" id="continue"></button>
       </div>
@@ -256,49 +257,49 @@
 
     <!-- ================= FREE PRACTICE ================= -->
     <section class="card tt-panel" role="tabpanel" id="panel-free" aria-labelledby="tab-free" hidden>
-      <h2 data-i18n="free_h"></h2>
-      <p class="muted small tt-sub" data-i18n="free_hint"></p>
+      <h2 data-i18n="free_h">Practise with any text</h2>
+      <p class="muted small tt-sub" data-i18n="free_hint">Paste or type any passage, for example a paragraph from your English textbook.</p>
       <div class="field">
-        <label for="free-text" data-i18n="free_label"></label>
+        <label for="free-text" data-i18n="free_label">Your text</label>
         <textarea id="free-text" class="no-i18n" rows="5" spellcheck="false" dir="auto"></textarea>
       </div>
       <div class="row" style="margin-top:8px">
-        <button type="button" class="btn btn-sm" id="free-sample" data-i18n="use_sample"></button>
+        <button type="button" class="btn btn-sm" id="free-sample" data-i18n="use_sample">Sample text</button>
         <button type="button" class="btn btn-sm" id="free-clear" data-i18n="clear"></button>
         <span class="small muted" id="free-count" aria-live="polite"></span>
       </div>
       <div class="tt-opts">
         <div class="row" style="gap:6px">
-          <span class="lbl" id="limit-lbl" data-i18n="time_limit"></span>
+          <span class="lbl" id="limit-lbl" data-i18n="time_limit">Time limit</span>
           <div class="seg" id="limit" role="group" aria-labelledby="limit-lbl">
-            <button type="button" data-limit="0" data-i18n="no_limit"></button>
+            <button type="button" data-limit="0" data-i18n="no_limit">No limit</button>
             <button type="button" data-limit="60"></button>
             <button type="button" data-limit="120"></button>
             <button type="button" data-limit="300"></button>
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="easy"><span data-i18n="easy_mode"></span></label>
+        <label class="check"><input type="checkbox" id="easy"><span data-i18n="easy_mode">Easy mode: no capital letters or punctuation</span></label>
       </div>
       <div class="row" style="margin-top:14px">
-        <button type="button" class="btn btn-primary btn-lg" id="free-start"><span aria-hidden="true">▶</span><span data-i18n="start_typing"></span></button>
+        <button type="button" class="btn btn-primary btn-lg" id="free-start"><span aria-hidden="true">▶</span><span data-i18n="start_typing">Start typing</span></button>
       </div>
     </section>
 
     <!-- ================= TYPE IN YOUR LANGUAGE ================= -->
     <section class="tt-panel" role="tabpanel" id="panel-lang" aria-labelledby="tab-lang" hidden>
       <div class="card">
-        <h2 data-i18n="lang_h"></h2>
-        <p class="muted small tt-sub" data-i18n="lang_hint"></p>
+        <h2 data-i18n="lang_h">Type in your language</h2>
+        <p class="muted small tt-sub" data-i18n="lang_hint">Choose a language and a short passage, then type it with your phone or computer keyboard set to that language. Speed is counted in characters per minute.</p>
         <div class="field" style="max-width:320px">
-          <label for="lang-sel" data-i18n="lang_pick"></label>
+          <label for="lang-sel" data-i18n="lang_pick">Language</label>
           <select id="lang-sel"></select>
         </div>
-        <h3 style="margin-top:16px" data-i18n="passage_pick"></h3>
+        <h3 style="margin-top:16px" data-i18n="passage_pick">Choose a passage</h3>
         <div class="tt-passages" id="passages"></div>
         <p class="small muted" style="margin-top:12px" id="lang-best"></p>
       </div>
       <div class="card tt-tips" style="margin-top:14px">
-        <h2 data-i18n="how_enable_h"></h2>
+        <h2 data-i18n="how_enable_h">How to type in Indian languages</h2>
         <div id="tips-main"></div>
       </div>
     </section>
@@ -306,29 +307,29 @@
     <!-- ================= PROGRESS ================= -->
     <section class="tt-panel" role="tabpanel" id="panel-progress" aria-labelledby="tab-progress" hidden>
       <div class="card">
-        <h2 data-i18n="prog_h"></h2>
+        <h2 data-i18n="prog_h">My progress</h2>
         <div class="tt-sumgrid" id="prog-sum"></div>
         <div class="scroll-x" style="margin-top:14px">
           <table class="table tt-table" id="prog-table"></table>
         </div>
       </div>
       <div class="card" style="margin-top:14px">
-        <h2 data-i18n="recent_h"></h2>
+        <h2 data-i18n="recent_h">Recent practice</h2>
         <div class="scroll-x"><table class="table tt-table" id="hist-table"></table></div>
-        <p class="muted small" id="hist-none" data-i18n="recent_none"></p>
+        <p class="muted small" id="hist-none" data-i18n="recent_none">Your results will appear here after you finish a text.</p>
       </div>
       <div class="card no-print" style="margin-top:14px">
         <div class="tt-name">
           <div class="field">
-            <label for="student-name" data-i18n="student_name"></label>
+            <label for="student-name" data-i18n="student_name">Student name (printed on the report)</label>
             <input type="text" id="student-name" class="no-i18n" maxlength="60" data-i18n-placeholder="name_ph">
           </div>
-          <button type="button" class="btn" id="print-report"><span aria-hidden="true">🖨</span><span data-i18n="print_report"></span></button>
-          <button type="button" class="btn" id="print-chart"><span aria-hidden="true">🖨</span><span data-i18n="print_chart"></span></button>
+          <button type="button" class="btn" id="print-report"><span aria-hidden="true">🖨</span><span data-i18n="print_report">Print progress report</span></button>
+          <button type="button" class="btn" id="print-chart"><span aria-hidden="true">🖨</span><span data-i18n="print_chart">Print finger chart</span></button>
         </div>
         <div class="row spread" style="margin-top:14px">
           <span class="small muted" data-i18n="saved_local"></span>
-          <button type="button" class="btn btn-danger btn-sm" id="reset-progress" data-i18n="reset_progress"></button>
+          <button type="button" class="btn btn-danger btn-sm" id="reset-progress" data-i18n="reset_progress">Reset progress</button>
         </div>
       </div>
     </section>
@@ -341,17 +342,17 @@
           <div class="small muted" id="run-sub"></div>
         </div>
         <div class="tt-actions">
-          <button type="button" class="btn btn-sm" id="back"><span class="edu-back-arrow" aria-hidden="true">←</span><span data-i18n="back"></span></button>
-          <button type="button" class="btn btn-sm" id="restart"><span aria-hidden="true">↺</span><span data-i18n="restart"></span></button>
+          <button type="button" class="btn btn-sm" id="back"><span class="edu-back-arrow" aria-hidden="true">←</span><span data-i18n="back">Back</span></button>
+          <button type="button" class="btn btn-sm" id="restart"><span aria-hidden="true">↺</span><span data-i18n="restart">Start again</span></button>
           <button type="button" class="btn btn-sm" id="fs" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span></button>
         </div>
       </div>
 
       <div class="tt-stats">
         <div class="tt-stat"><b id="st-speed">0</b><span id="st-speed-lbl"></span></div>
-        <div class="tt-stat"><b id="st-acc">100%</b><span data-i18n="accuracy"></span></div>
-        <div class="tt-stat"><b id="st-err">0</b><span data-i18n="errors"></span></div>
-        <div class="tt-stat"><b id="st-time">0:00</b><span id="st-time-lbl" data-i18n="time"></span></div>
+        <div class="tt-stat"><b id="st-acc">100%</b><span data-i18n="accuracy">Accuracy</span></div>
+        <div class="tt-stat"><b id="st-err">0</b><span data-i18n="errors">Mistakes</span></div>
+        <div class="tt-stat"><b id="st-time">0:00</b><span id="st-time-lbl" data-i18n="time">Time</span></div>
       </div>
       <div class="progress tt-bar" role="presentation"><span id="st-bar" style="width:0%"></span></div>
 
@@ -361,27 +362,27 @@
         <div id="res-best"></div>
         <div class="tt-res-grid">
           <div><b id="res-speed"></b><span id="res-speed-lbl"></span></div>
-          <div><b id="res-acc"></b><span data-i18n="accuracy"></span></div>
-          <div><b id="res-err"></b><span data-i18n="errors"></span></div>
-          <div><b id="res-time"></b><span data-i18n="time"></span></div>
+          <div><b id="res-acc"></b><span data-i18n="accuracy">Accuracy</span></div>
+          <div><b id="res-err"></b><span data-i18n="errors">Mistakes</span></div>
+          <div><b id="res-time"></b><span data-i18n="time">Time</span></div>
         </div>
         <p class="mb0" id="res-msg"></p>
         <p class="small muted mb0" id="res-detail"></p>
         <div class="row">
           <button type="button" class="btn btn-primary" id="again" data-i18n="try_again"></button>
-          <button type="button" class="btn btn-accent" id="next-lesson"><span data-i18n="next_lesson"></span><span class="tt-fwd" aria-hidden="true">→</span></button>
-          <button type="button" class="btn" id="new-text" data-i18n="new_text"></button>
+          <button type="button" class="btn btn-accent" id="next-lesson"><span data-i18n="next_lesson">Next lesson</span><span class="tt-fwd" aria-hidden="true">→</span></button>
+          <button type="button" class="btn" id="new-text" data-i18n="new_text">New text</button>
         </div>
       </div>
 
       <div id="target" class="tt-target no-i18n" role="textbox" aria-readonly="true" data-i18n-aria-label="target_aria"></div>
-      <label for="typein" class="tt-typelabel" data-i18n="type_here"></label>
+      <label for="typein" class="tt-typelabel" data-i18n="type_here">Type here</label>
       <textarea id="typein" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="no-i18n" data-i18n-placeholder="type_ph"></textarea>
-      <p class="tiny muted mb0" data-i18n="start_hint"></p>
+      <p class="tiny muted mb0" data-i18n="start_hint">The timer starts with your first key. Press Esc to start again.</p>
       <div class="tt-hint" id="hint" aria-live="off"></div>
 
       <div class="tt-kbarea" id="kb-area">
-        <label class="check"><input type="checkbox" id="show-kbd" checked><span data-i18n="show_kbd"></span></label>
+        <label class="check"><input type="checkbox" id="show-kbd" checked><span data-i18n="show_kbd">Show keyboard and hands</span></label>
         <div id="kb-box">
           <div class="tt-kbd no-i18n" id="kbd" aria-hidden="true"></div>
           <div class="tt-handrow">
@@ -391,30 +392,39 @@
         </div>
       </div>
       <div class="tt-langnote" id="lang-note" hidden>
-        <p class="callout small" data-i18n="lang_note"></p>
+        <p class="callout small" data-i18n="lang_note">Switch your keyboard to this language first. Not set up yet? Open the tips below.</p>
         <details class="tt-tips">
-          <summary><strong data-i18n="how_enable_h"></strong></summary>
+          <summary><strong data-i18n="how_enable_h">How to type in Indian languages</strong></summary>
           <div id="tips-mini" style="margin-top:8px"></div>
         </details>
       </div>
     </section>
 
     <details class="card tt-help no-print">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use · Ideas for the classroom</strong></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">Practise 10–15 minutes a day, one or two lessons at a time. Short daily practice works better than one long session.</li>
+        <li data-i18n="tip2">Don't look down at the keys. Watch the highlighted key and the coloured finger on the screen instead.</li>
+        <li data-i18n="tip3">Accuracy first, speed later. You need 80% accuracy for one star and 97% for three stars.</li>
+        <li data-i18n="tip4">Classroom activity: a 1-minute typing race. Everyone types the same passage in Free practice with a 1 min limit. Cheer for the most improved student, not only the fastest.</li>
+        <li data-i18n="tip5">Print the finger chart for the computer lab wall, and print each student's progress report at the end of the term.</li>
+        <li data-i18n="tip6">Use 'Type in your language' to practise Hindi, Tamil, Urdu or any Indian language with Gboard or a Windows INSCRIPT keyboard.</li>
       </ul>
-      <p class="small muted mb0" data-i18n="wpm_explain"></p>
+      <p class="small muted mb0" data-i18n="wpm_explain">WPM = words per minute. Every 5 correct characters (spaces too) count as one word. Accuracy = correct key presses ÷ all key presses.</p>
     </details>
 
     <div id="print-area" class="print-only"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Typing Tutor</h2>
+    <p>Learn touch typing with colour-coded fingers, live speed and accuracy, stars for every lesson and practice in 12 Indian languages.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Typing Tutor free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

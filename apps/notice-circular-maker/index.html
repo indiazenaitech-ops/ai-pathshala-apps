@@ -103,83 +103,84 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro no-print" data-i18n="intro"></p>
-    <p class="privacy muted small no-print">🔒 <span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Notice &amp; Circular Maker</h1>
+    <p class="edu-intro no-print" data-i18n="intro">Make a clean notice or circular for a school, coaching class, housing society or office. Print it, save it as PDF, or share it as a picture on WhatsApp.</p>
+    <p class="privacy muted small no-print">🔒 <span data-i18n="privacy">Everything stays on this device. Nothing is uploaded.</span></p>
 
     <div class="layout">
       <div class="stack no-print" id="form">
         <section class="card stack" id="sec-formats">
-          <h2 class="h-sec" data-i18n="sec_formats"></h2>
-          <p class="hint" data-i18n="formats_hint"></p>
+          <h2 class="h-sec" data-i18n="sec_formats">Ready formats</h2>
+          <p class="hint" data-i18n="formats_hint">Pick one, then change the words to suit you.</p>
           <div class="chips" id="tpl-chips"></div>
-          <label class="field"><span data-i18n="lbl_nlang"></span>
+          <label class="field"><span data-i18n="lbl_nlang">Notice language</span>
             <select id="f-nlang" class="no-i18n"></select>
-            <span class="hint" data-i18n="nlang_hint"></span>
+            <span class="hint" data-i18n="nlang_hint">The notice can be in a different language from this screen.</span>
           </label>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="sec_org"></h2>
-          <label class="field"><span data-i18n="lbl_org"></span><input type="text" id="f-org" maxlength="160" dir="auto" autocomplete="off"></label>
-          <label class="field"><span data-i18n="lbl_addr"></span><input type="text" id="f-addr" maxlength="240" dir="auto" autocomplete="off"></label>
+          <h2 class="h-sec" data-i18n="sec_org">Organisation</h2>
+          <label class="field"><span data-i18n="lbl_org">Organisation name</span><input type="text" id="f-org" maxlength="160" dir="auto" autocomplete="off"></label>
+          <label class="field"><span data-i18n="lbl_addr">Address or contact line (optional)</span><input type="text" id="f-addr" maxlength="240" dir="auto" autocomplete="off"></label>
           <div class="logo-row">
             <img id="logo-thumb" alt="" hidden>
-            <button type="button" class="btn btn-sm" id="btn-logo">🖼️ <span data-i18n="btn_logo"></span></button>
-            <button type="button" class="btn btn-sm btn-ghost" id="btn-logo-remove" data-i18n="btn_logo_remove" hidden></button>
-            <span class="hint" data-i18n="logo_hint"></span>
+            <button type="button" class="btn btn-sm" id="btn-logo">🖼️ <span data-i18n="btn_logo">Add logo</span></button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-logo-remove" data-i18n="btn_logo_remove" hidden>Remove logo</button>
+            <span class="hint" data-i18n="logo_hint">The logo stays on your device.</span>
           </div>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="sec_details"></h2>
+          <h2 class="h-sec" data-i18n="sec_details">Notice details</h2>
           <div class="two">
-            <label class="field"><span data-i18n="lbl_ref"></span><input type="text" id="f-ref" maxlength="80" dir="auto" autocomplete="off"></label>
-            <label class="field"><span data-i18n="lbl_date"></span><input type="date" id="f-date"></label>
+            <label class="field"><span data-i18n="lbl_ref">Reference number (optional)</span><input type="text" id="f-ref" maxlength="80" dir="auto" autocomplete="off"></label>
+            <label class="field"><span data-i18n="lbl_date">Date</span><input type="date" id="f-date"></label>
           </div>
-          <div class="field"><span data-i18n="lbl_heading"></span>
+          <div class="field"><span data-i18n="lbl_heading">Heading</span>
             <div class="seg" id="f-kind" role="group">
-              <button type="button" data-kind="notice" data-i18n="head_notice"></button>
-              <button type="button" data-kind="circular" data-i18n="head_circular"></button>
-              <button type="button" data-kind="custom" data-i18n="head_custom"></button>
+              <button type="button" data-kind="notice" data-i18n="head_notice">Notice</button>
+              <button type="button" data-kind="circular" data-i18n="head_circular">Circular</button>
+              <button type="button" data-kind="custom" data-i18n="head_custom">Custom</button>
             </div>
           </div>
-          <label class="field" id="wrap-custom"><span data-i18n="lbl_custom"></span><input type="text" id="f-custom" maxlength="80" dir="auto" autocomplete="off"></label>
-          <label class="field"><span data-i18n="lbl_subject"></span><input type="text" id="f-subject" maxlength="240" dir="auto" autocomplete="off"></label>
-          <label class="field"><span data-i18n="lbl_body"></span><textarea id="f-body" dir="auto"></textarea></label>
-          <label class="field"><span data-i18n="lbl_points"></span><textarea id="f-points" dir="auto"></textarea></label>
+          <label class="field" id="wrap-custom"><span data-i18n="lbl_custom">Your heading</span><input type="text" id="f-custom" maxlength="80" dir="auto" autocomplete="off"></label>
+          <label class="field"><span data-i18n="lbl_subject">Subject</span><input type="text" id="f-subject" maxlength="240" dir="auto" autocomplete="off"></label>
+          <label class="field"><span data-i18n="lbl_body">Notice text</span><textarea id="f-body" dir="auto"></textarea></label>
+          <label class="field"><span data-i18n="lbl_points">Points (optional, one on each line)</span><textarea id="f-points" dir="auto"></textarea></label>
         </section>
 
         <section class="card stack">
-          <h2 class="h-sec" data-i18n="sec_sign"></h2>
+          <h2 class="h-sec" data-i18n="sec_sign">Signature</h2>
           <div class="two">
-            <label class="field"><span data-i18n="lbl_sign"></span><input type="text" id="f-sign" maxlength="120" dir="auto" autocomplete="off"></label>
-            <label class="field"><span data-i18n="lbl_desig"></span><input type="text" id="f-desig" maxlength="120" dir="auto" autocomplete="off"></label>
+            <label class="field"><span data-i18n="lbl_sign">Name</span><input type="text" id="f-sign" maxlength="120" dir="auto" autocomplete="off"></label>
+            <label class="field"><span data-i18n="lbl_desig">Designation</span><input type="text" id="f-desig" maxlength="120" dir="auto" autocomplete="off"></label>
           </div>
-          <label class="field"><span data-i18n="lbl_copy"></span><textarea id="f-copy" dir="auto"></textarea></label>
+          <label class="field"><span data-i18n="lbl_copy">Copy to (optional, one on each line)</span><textarea id="f-copy" dir="auto"></textarea></label>
         </section>
       </div>
 
       <div id="side">
         <section class="card stack no-print" id="sec-preview">
-          <h2 class="h-sec" data-i18n="sec_preview"></h2>
-          <p class="callout small" id="sample-note" data-i18n="sample_note"></p>
+          <h2 class="h-sec" data-i18n="sec_preview">Preview (A4 page)</h2>
+          <p class="callout small" id="sample-note" data-i18n="sample_note">This is sample data. Change it to your own details.</p>
           <div class="look">
-            <div class="field"><span data-i18n="lbl_size"></span>
+            <div class="field"><span data-i18n="lbl_size">Text size</span>
               <div class="seg" id="f-size" role="group">
-                <button type="button" data-size="s" data-i18n="size_s"></button>
-                <button type="button" data-size="m" data-i18n="size_m"></button>
-                <button type="button" data-size="l" data-i18n="size_l"></button>
+                <button type="button" data-size="s" data-i18n="size_s">Small</button>
+                <button type="button" data-size="m" data-i18n="size_m">Medium</button>
+                <button type="button" data-size="l" data-i18n="size_l">Large</button>
               </div>
             </div>
-            <label class="check"><input type="checkbox" id="opt-border"><span data-i18n="opt_border"></span></label>
+            <label class="check"><input type="checkbox" id="opt-border"><span data-i18n="opt_border">Border around the page</span></label>
           </div>
           <div class="row actions">
-            <button type="button" class="btn btn-primary" id="btn-pdf">🖨️ <span data-i18n="btn_pdf"></span></button>
-            <button type="button" class="btn btn-accent" id="btn-png">🖼️ <span data-i18n="btn_png"></span></button>
-            <button type="button" class="btn" id="btn-copy">📋 <span data-i18n="btn_copy"></span></button>
+            <button type="button" class="btn btn-primary" id="btn-pdf">🖨️ <span data-i18n="btn_pdf">Print / Save as PDF</span></button>
+            <button type="button" class="btn btn-accent" id="btn-png">🖼️ <span data-i18n="btn_png">Download picture (PNG)</span></button>
+            <button type="button" class="btn" id="btn-copy">📋 <span data-i18n="btn_copy">Copy as text</span></button>
             <button type="button" class="btn btn-ghost" id="btn-reset" data-i18n="reset"></button>
           </div>
-          <p class="hint" data-i18n="pdf_hint"></p>
+          <p class="hint" data-i18n="pdf_hint">To make a PDF, choose “Save as PDF” in the print window.</p>
         </section>
         <div id="print-area"><div class="a4 no-i18n" id="notice"></div></div>
       </div>
@@ -188,15 +189,24 @@
     <details class="card no-print" id="howto">
       <summary data-i18n="help"></summary>
       <ul>
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
+        <li data-i18n="tip1">Pick a ready format, then change the dates, names and other details. Every line can be edited.</li>
+        <li data-i18n="tip2">Choose the notice language separately. For example, keep this screen in English and write the notice in Hindi or Tamil.</li>
+        <li data-i18n="tip3">Leave a box empty if you do not need it. An empty reference number, points list or “copy to” is not printed.</li>
+        <li data-i18n="tip4">Use “Download picture” to send the notice to a WhatsApp group. Use “Print / Save as PDF” for the notice board and the file.</li>
+        <li data-i18n="tip5">Idea for work: keep one notice for each kind of event. Next time, only change the date and print again.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Notice &amp; Circular Maker</h2>
+    <p>Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Notice &amp; Circular Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

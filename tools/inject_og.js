@@ -100,6 +100,19 @@ const LINKABLE = ALL.filter(m => !HOLD.has(m.slug));
 const cp = require('child_process');
 const published = slug => { try { cp.execSync(`git cat-file -e HEAD:apps/${slug}/meta.json`, { cwd: ROOT, stdio: 'ignore' }); return true; } catch (e) { return false; } };
 
+/* fill every empty element that carries data-i18n="key" with the app's English string (shared/edu.js sets the same text
+   again on load). Only elements with no child elements are touched, the same rule as build_lang_pages.js. */
+const vm = require('vm');
+function prefillEn(html, slug) {
+  let S = null;
+  try { const sb = { window: {} }; sb.self = sb.window; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'apps', slug, 'strings.js'), 'utf8'), sb, { timeout: 2000 }); S = sb.window.APP_STRINGS && sb.window.APP_STRINGS.en; } catch (e) { }
+  if (!S) return html;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  /* {placeholders} are filled in by the app at run time: leave those strings to it */
+  return html.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/gi,
+    (m0, open, tag, key, old, close) => (typeof S[key] === 'string' && S[key] && !/\{\w+\}/.test(S[key])) ? open + esc(S[key]) + close : m0);
+}
+
 let changed = 0, stale = 0, seen = 0;
 for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   if (slug.startsWith('_') || (ONLY.length && !ONLY.includes(slug))) continue;
@@ -116,6 +129,9 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   /* the page title people see in search results, and the links to six tools of the same kind under the app */
   next = next.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${attr(SEO.title(m, 'en', 'AI Pathshala'))}</title>`);
   next = SEO.withRelated(next, SEO.relatedBlock(m, LINKABLE, 'en'));
+  /* December 2026: the English page also carries its text in the HTML (the language pages already did, see
+     tools/build_lang_pages.js prefill), plus a static <h1> with the tool's name */
+  next = SEO.withStaticTitle(prefillEn(next, slug), m.title.en);
   /* a hand-written description that search results would cut off: use the one-line description instead */
   const unesc = x => x.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   next = next.replace(/(<meta\s+name=["']description["']\s+content=")([^"]*)(")/i, (m0, a, old, c) => Array.from(unesc(old)).length > 165 ? a + attr(descFor(m)) + c : m0);

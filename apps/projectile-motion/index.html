@@ -176,34 +176,35 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <h2 class="print-only pm-print-h" data-i18n="app_title"></h2>
+<h1 class="edu-static-title" id="edu-static-title">Projectile Motion Lab</h1>
+    <p class="edu-intro" data-i18n="intro">Launch a cricket ball at any speed, angle and height, on Earth or other planets. Watch its path and check the time of flight, range and maximum height with the Class 11 formulas.</p>
+    <h2 class="print-only pm-print-h" data-i18n="app_title">Projectile Motion Lab</h2>
 
     <div class="pm-top" id="pm-top">
       <!-- picture -->
       <section class="card pm-stagecard" aria-labelledby="h-stage">
-        <h2 id="h-stage" hidden data-i18n="app_title"></h2>
+        <h2 id="h-stage" hidden data-i18n="app_title">Projectile Motion Lab</h2>
         <div class="pm-bar no-print">
           <div class="seg" role="group" data-i18n-aria-label="mode_label">
-            <button type="button" id="mode-explore" aria-pressed="true" data-i18n="mode_explore"></button>
-            <button type="button" id="mode-game" aria-pressed="false" data-i18n="mode_game"></button>
+            <button type="button" id="mode-explore" aria-pressed="true" data-i18n="mode_explore">Explore</button>
+            <button type="button" id="mode-game" aria-pressed="false" data-i18n="mode_game">Target game</button>
           </div>
           <span class="grow"></span>
-          <button type="button" class="btn btn-sm" id="save-png"><span aria-hidden="true">🖼</span> <span data-i18n="save_png"></span></button>
+          <button type="button" class="btn btn-sm" id="save-png"><span aria-hidden="true">🖼</span> <span data-i18n="save_png">Save picture</span></button>
           <button type="button" class="btn btn-sm" id="print"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
           <button type="button" class="btn btn-sm" id="fs"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
 
         <div class="callout accent pm-game stack" id="game-panel" hidden>
           <div class="row spread">
-            <h2 data-i18n="h_game"></h2>
+            <h2 data-i18n="h_game">Hit the stumps!</h2>
             <div class="row no-print">
-              <span class="small muted" data-i18n="level"></span>
+              <span class="small muted" data-i18n="level">Level</span>
               <div class="seg" role="group" data-i18n-aria-label="level">
-                <button type="button" id="lvl-easy" aria-pressed="true" data-i18n="level_easy"></button>
-                <button type="button" id="lvl-hard" aria-pressed="false" data-i18n="level_hard"></button>
+                <button type="button" id="lvl-easy" aria-pressed="true" data-i18n="level_easy">Easy</button>
+                <button type="button" id="lvl-hard" aria-pressed="false" data-i18n="level_hard">Hard</button>
               </div>
-              <button type="button" class="btn btn-sm btn-primary" id="new-target"><span aria-hidden="true">🎯</span> <span data-i18n="new_target"></span></button>
+              <button type="button" class="btn btn-sm btn-primary" id="new-target"><span aria-hidden="true">🎯</span> <span data-i18n="new_target">New target</span></button>
             </div>
           </div>
           <p class="mb0" id="target-info"></p>
@@ -215,66 +216,66 @@
         <div class="stage pm-stage"><canvas id="cv" dir="ltr" role="img" data-i18n-aria-label="cv_aria" data-busy="0"></canvas></div>
 
         <div class="pm-actions no-print">
-          <button type="button" class="btn btn-accent btn-lg pm-launch" id="launch"><span aria-hidden="true">🏏</span> <span data-i18n="launch"></span></button>
-          <button type="button" class="btn" id="clear"><span aria-hidden="true">🧹</span> <span data-i18n="clear_trails"></span></button>
-          <label class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors"></span></label>
-          <label class="check"><input type="checkbox" id="slow"> <span data-i18n="slow"></span></label>
+          <button type="button" class="btn btn-accent btn-lg pm-launch" id="launch"><span aria-hidden="true">🏏</span> <span data-i18n="launch">Launch</span></button>
+          <button type="button" class="btn" id="clear"><span aria-hidden="true">🧹</span> <span data-i18n="clear_trails">Clear trails</span></button>
+          <label class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors">Velocity arrows</span></label>
+          <label class="check"><input type="checkbox" id="slow"> <span data-i18n="slow">Slow motion</span></label>
         </div>
         <div class="pm-scrub no-print">
-          <label for="scrub" data-i18n="scrub"></label>
+          <label for="scrub" data-i18n="scrub">Move along the last path</label>
           <input type="range" id="scrub" dir="ltr" min="0" max="1000" step="1" value="1000">
           <div class="pm-readout no-i18n" id="readout" aria-live="off"></div>
         </div>
         <div class="pm-stats" id="stats" aria-live="polite">
-          <div class="pm-stat"><span class="lbl" data-i18n="r_time"></span><span class="val" id="st-T">–</span></div>
-          <div class="pm-stat"><span class="lbl" data-i18n="r_range"></span><span class="val" id="st-R">–</span></div>
-          <div class="pm-stat"><span class="lbl" data-i18n="r_height"></span><span class="val" id="st-H">–</span></div>
+          <div class="pm-stat"><span class="lbl" data-i18n="r_time">Time of flight (T)</span><span class="val" id="st-T">–</span></div>
+          <div class="pm-stat"><span class="lbl" data-i18n="r_range">Range (R)</span><span class="val" id="st-R">–</span></div>
+          <div class="pm-stat"><span class="lbl" data-i18n="r_height">Maximum height (H)</span><span class="val" id="st-H">–</span></div>
         </div>
       </section>
 
       <!-- settings -->
       <section class="card pm-ctrl no-print" aria-labelledby="h-settings">
-        <h2 id="h-settings" data-i18n="h_settings"></h2>
+        <h2 id="h-settings" data-i18n="h_settings">Launch settings</h2>
         <div class="pm-param">
-          <div class="pm-plabel"><label for="speed-num" data-i18n="speed"></label><span class="pm-kmh" id="kmh"></span></div>
+          <div class="pm-plabel"><label for="speed-num" data-i18n="speed">Speed (u)</label><span class="pm-kmh" id="kmh"></span></div>
           <input type="range" id="speed" min="1" max="60" step="0.5" data-i18n-aria-label="speed">
           <input type="number" id="speed-num" min="0.1" max="100" step="0.1" inputmode="decimal">
           <span class="pm-unit">m/s</span>
         </div>
         <div class="pm-param">
-          <div class="pm-plabel"><label for="angle-num" data-i18n="angle"></label></div>
+          <div class="pm-plabel"><label for="angle-num" data-i18n="angle">Angle (θ)</label></div>
           <input type="range" id="angle" min="0" max="90" step="1" data-i18n-aria-label="angle">
           <input type="number" id="angle-num" min="0" max="90" step="0.1" inputmode="decimal">
           <span class="pm-unit">°</span>
         </div>
         <fieldset class="pm-fs" id="fixed-fs">
           <div class="pm-param">
-            <div class="pm-plabel"><label for="height-num" data-i18n="height"></label></div>
+            <div class="pm-plabel"><label for="height-num" data-i18n="height">Launch height (h)</label></div>
             <input type="range" id="height" min="0" max="100" step="1" data-i18n-aria-label="height">
             <input type="number" id="height-num" min="0" max="500" step="0.1" inputmode="decimal">
             <span class="pm-unit">m</span>
           </div>
           <div class="pm-sub">
-            <div class="pm-plabel"><span class="small" style="font-weight:600" id="g-label" data-i18n="gravity"></span></div>
+            <div class="pm-plabel"><span class="small" style="font-weight:600" id="g-label" data-i18n="gravity">Gravity (g in m/s²)</span></div>
             <div class="pm-chips" role="group" aria-labelledby="g-label" id="g-chips">
-              <button type="button" class="chip" id="g-earth" data-g="earth"><span aria-hidden="true">🌍</span> <span data-i18n="g_earth"></span> <span class="gv">9.8</span></button>
-              <button type="button" class="chip" id="g-moon" data-g="moon"><span aria-hidden="true">🌕</span> <span data-i18n="g_moon"></span> <span class="gv">1.6</span></button>
-              <button type="button" class="chip" id="g-mars" data-g="mars"><span aria-hidden="true">🔴</span> <span data-i18n="g_mars"></span> <span class="gv">3.7</span></button>
-              <button type="button" class="chip" id="g-jupiter" data-g="jupiter"><span aria-hidden="true">🪐</span> <span data-i18n="g_jupiter"></span> <span class="gv">24.8</span></button>
-              <button type="button" class="chip" id="g-custom" data-g="custom"><span aria-hidden="true">✏️</span> <span data-i18n="g_custom"></span></button>
+              <button type="button" class="chip" id="g-earth" data-g="earth"><span aria-hidden="true">🌍</span> <span data-i18n="g_earth">Earth</span> <span class="gv">9.8</span></button>
+              <button type="button" class="chip" id="g-moon" data-g="moon"><span aria-hidden="true">🌕</span> <span data-i18n="g_moon">Moon</span> <span class="gv">1.6</span></button>
+              <button type="button" class="chip" id="g-mars" data-g="mars"><span aria-hidden="true">🔴</span> <span data-i18n="g_mars">Mars</span> <span class="gv">3.7</span></button>
+              <button type="button" class="chip" id="g-jupiter" data-g="jupiter"><span aria-hidden="true">🪐</span> <span data-i18n="g_jupiter">Jupiter</span> <span class="gv">24.8</span></button>
+              <button type="button" class="chip" id="g-custom" data-g="custom"><span aria-hidden="true">✏️</span> <span data-i18n="g_custom">Custom</span></button>
             </div>
             <div class="pm-custom" id="custom-row" hidden>
-              <label for="g-custom-val" data-i18n="custom_g"></label>
+              <label for="g-custom-val" data-i18n="custom_g">Your value of g</label>
               <input type="number" id="g-custom-val" min="0.1" max="100" step="0.1" inputmode="decimal">
               <span class="pm-unit">m/s²</span>
             </div>
           </div>
           <div class="pm-sub">
-            <label class="check"><input type="checkbox" id="air"> <span data-i18n="air"></span></label>
+            <label class="check"><input type="checkbox" id="air"> <span data-i18n="air">Air resistance (approximate)</span></label>
             <p class="callout small mb0" id="air-note"></p>
           </div>
         </fieldset>
-        <p class="callout warning small" id="game-locked" hidden data-i18n="game_locked"></p>
+        <p class="callout warning small" id="game-locked" hidden data-i18n="game_locked">In the target game, height and gravity are fixed for each target. You choose only speed and angle.</p>
         <div class="row pm-sub">
           <button type="button" class="btn btn-danger btn-sm" id="reset"><span aria-hidden="true">↺</span> <span data-i18n="reset"></span></button>
         </div>
@@ -284,62 +285,71 @@
     <div class="pm-below">
       <div class="pm-col">
         <section class="card pm-results" aria-labelledby="h-results">
-          <h2 id="h-results" data-i18n="h_results"></h2>
-          <p class="muted" id="res-none" data-i18n="res_none"></p>
+          <h2 id="h-results" data-i18n="h_results">Results of the last launch</h2>
+          <p class="muted" id="res-none" data-i18n="res_none">Launch the ball to see the results here.</p>
           <div id="res-wrap" hidden>
             <div class="scroll-x">
               <table class="table pm-res">
-                <thead><tr><th data-i18n="col_qty"></th><th class="num" data-i18n="col_sim"></th><th class="num" id="col-formula" data-i18n="col_formula"></th></tr></thead>
+                <thead><tr><th data-i18n="col_qty">Quantity</th><th class="num" data-i18n="col_sim">Simulation</th><th class="num" id="col-formula" data-i18n="col_formula">Formula (no air)</th></tr></thead>
                 <tbody id="res-body"></tbody>
               </table>
             </div>
             <p class="callout pm-note small" id="res-note" aria-live="polite"></p>
-            <h3 class="pm-sub" data-i18n="h_working"></h3>
+            <h3 class="pm-sub" data-i18n="h_working">Working with the formulas</h3>
             <p class="small muted mb0" id="work-intro"></p>
             <div class="pm-work" id="work"></div>
           </div>
         </section>
         <section class="card pm-trails-card" aria-labelledby="h-trails">
-          <h2 id="h-trails" data-i18n="h_trails"></h2>
+          <h2 id="h-trails" data-i18n="h_trails">Trails for comparison</h2>
           <p class="small muted" id="trails-hint"></p>
           <ol class="pm-trails" id="trails"></ol>
-          <p class="muted mb0" id="trails-empty" data-i18n="trails_empty"></p>
+          <p class="muted mb0" id="trails-empty" data-i18n="trails_empty">No trails yet.</p>
         </section>
       </div>
       <div class="pm-col">
         <section class="card pm-learn" aria-labelledby="h-learn">
-          <h2 id="h-learn" data-i18n="h_learn"></h2>
+          <h2 id="h-learn" data-i18n="h_learn">Learn the ideas</h2>
           <div class="pm-learn-grid">
-            <div class="pm-learn-item"><h3 data-i18n="learn_45_t"></h3><p data-i18n="learn_45"></p></div>
-            <div class="pm-learn-item"><h3 data-i18n="learn_comp_t"></h3><p data-i18n="learn_comp"></p></div>
-            <div class="pm-learn-item"><h3 data-i18n="learn_ind_t"></h3><p data-i18n="learn_ind"></p></div>
-            <div class="pm-learn-item"><h3 data-i18n="learn_real_t"></h3><p data-i18n="learn_real"></p></div>
+            <div class="pm-learn-item"><h3 data-i18n="learn_45_t">Why does 45° go farthest?</h3><p data-i18n="learn_45">On level ground R = u² sin 2θ / g. sin 2θ is largest (= 1) when 2θ = 90°, that is θ = 45°. So for the same speed, 45° gives the longest range.</p></div>
+            <div class="pm-learn-item"><h3 data-i18n="learn_comp_t">Complementary angles</h3><p data-i18n="learn_comp">Angles θ and 90° − θ (like 30° and 60°) give the same range, because sin 2θ = sin (180° − 2θ). The steeper throw goes higher and stays in the air longer.</p></div>
+            <div class="pm-learn-item"><h3 data-i18n="learn_ind_t">Two motions at once</h3><p data-i18n="learn_ind">The horizontal velocity vx = u cosθ never changes (no air). The vertical velocity vy = u sinθ − gt drops by g every second and is 0 at the highest point. Turn on velocity arrows to see it.</p></div>
+            <div class="pm-learn-item"><h3 data-i18n="learn_real_t">Real life</h3><p data-i18n="learn_real">From a height, or with air resistance, the best angle is less than 45°. Air also makes the path lopsided: the ball comes down more steeply than it went up.</p></div>
           </div>
           <div class="pm-demos">
-            <button type="button" class="btn" id="demo-45"><span aria-hidden="true">📐</span> <span data-i18n="demo_45"></span></button>
-            <button type="button" class="btn" id="demo-comp"><span aria-hidden="true">⚖️</span> <span data-i18n="demo_comp"></span></button>
-            <button type="button" class="btn" id="find-best"><span aria-hidden="true">🔍</span> <span data-i18n="find_best"></span></button>
+            <button type="button" class="btn" id="demo-45"><span aria-hidden="true">📐</span> <span data-i18n="demo_45">Show 15°, 30°, 45°, 60°, 75°</span></button>
+            <button type="button" class="btn" id="demo-comp"><span aria-hidden="true">⚖️</span> <span data-i18n="demo_comp">Compare θ and 90° − θ</span></button>
+            <button type="button" class="btn" id="find-best"><span aria-hidden="true">🔍</span> <span data-i18n="find_best">Find the best angle</span></button>
           </div>
           <div class="callout success pm-best row" id="best-box" hidden>
             <span class="grow" id="best-out" aria-live="polite"></span>
-            <button type="button" class="btn btn-sm btn-primary" id="use-best" data-i18n="use_best"></button>
+            <button type="button" class="btn btn-sm btn-primary" id="use-best" data-i18n="use_best">Launch at this angle</button>
           </div>
         </section>
         <details class="card pm-help">
-          <summary data-i18n="h_help"></summary>
+          <summary data-i18n="h_help">How to use / Ideas for the classroom</summary>
           <ul>
-            <li data-i18n="tip1"></li>
-            <li data-i18n="tip2"></li>
-            <li data-i18n="tip3"></li>
-            <li data-i18n="tip4"></li>
-            <li data-i18n="tip5"></li>
-            <li data-i18n="tip6"></li>
+            <li data-i18n="tip1">Set speed, angle, height and gravity, then press Launch. Old paths stay as coloured trails so you can compare them.</li>
+            <li data-i18n="tip2">Turn on velocity arrows and drag the slider under the picture to stop the ball anywhere and read t, x, y, vx and vy.</li>
+            <li data-i18n="tip3">Class activity: each group works out the range on paper with R = u² sin 2θ / g, then launches to check. The closest group wins!</li>
+            <li data-i18n="tip4">Cricket link: a fast bowler bowls at about 140 km/h ≈ 39 m/s, and a strong throw from the boundary is about 30 m/s.</li>
+            <li data-i18n="tip5">Throw the same ball on the Moon and on Jupiter. How do T, R and H change? Compare with the formulas.</li>
+            <li data-i18n="tip6">Use Print to make a worksheet with the picture, the results and the full working.</li>
           </ul>
         </details>
       </div>
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Projectile Motion Lab</h2>
+    <p>Launch a cricket ball on Earth, Moon, Mars or Jupiter; compare paths and check range and height with Class 11 formulas.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Projectile Motion Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

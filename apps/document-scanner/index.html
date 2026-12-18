@@ -120,28 +120,29 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="callout success ds-privacy"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy"></span></p>
+<h1 class="edu-static-title" id="edu-static-title">Document Scanner: Photo to PDF</h1>
+    <p class="edu-intro" data-i18n="intro">Turn phone photos of marksheets, certificates, notes, bills and forms into a clean scanned PDF or JPG, right on your device. No upload, no watermark, no sign-up.</p>
+    <p class="callout success ds-privacy"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy">Private: your photos never leave this device. Nothing is uploaded, and the pages are gone when you close this page.</span></p>
 
     <!-- 1. add pages -->
     <section class="card stack" id="addCard">
-      <h2 class="ds-h ds-step" data-i18n="step_add"></h2>
+      <h2 class="ds-h ds-step" data-i18n="step_add">Add pages</h2>
       <div class="ds-add stack" id="dropZone">
         <div class="stack">
           <div class="row ds-add-btns">
-            <button type="button" class="btn btn-primary btn-lg" id="btnCamera"><span class="ds-ic" aria-hidden="true">📷</span><span data-i18n="take_photo"></span></button>
-            <button type="button" class="btn btn-lg" id="btnGallery"><span class="ds-ic" aria-hidden="true">🖼️</span><span data-i18n="choose_photos"></span></button>
+            <button type="button" class="btn btn-primary btn-lg" id="btnCamera"><span class="ds-ic" aria-hidden="true">📷</span><span data-i18n="take_photo">Take a photo</span></button>
+            <button type="button" class="btn btn-lg" id="btnGallery"><span class="ds-ic" aria-hidden="true">🖼️</span><span data-i18n="choose_photos">Choose photos</span></button>
           </div>
           <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
           <input type="file" id="fileGallery" accept="image/*" multiple hidden>
-          <p class="muted small mb0" data-i18n="add_hint"></p>
+          <p class="muted small mb0" data-i18n="add_hint">On a phone, “Take a photo” opens the camera. You can also pick many photos at once, paste one, or drop them here.</p>
           <p class="small mb0" id="addStatus" aria-live="polite"></p>
         </div>
         <figure class="ds-sample panel">
           <canvas id="samplePrev" width="240" height="320" role="img" data-i18n-aria-label="sample_caption"></canvas>
           <figcaption>
-            <p class="muted small" data-i18n="sample_caption"></p>
-            <button type="button" class="btn btn-accent" id="sample" data-i18n="try_sample"></button>
+            <p class="muted small" data-i18n="sample_caption">Sample: a marksheet photographed on a table, a little tilted, with a shadow.</p>
+            <button type="button" class="btn btn-accent" id="sample" data-i18n="try_sample">Try the sample</button>
           </figcaption>
         </figure>
       </div>
@@ -150,7 +151,7 @@
     <!-- 2. corners + look -->
     <section class="card stack" id="editCard" hidden>
       <div class="row spread">
-        <h2 class="ds-h ds-step" data-i18n="step_edit"></h2>
+        <h2 class="ds-h ds-step" data-i18n="step_edit">Fix corners and look</h2>
         <span class="badge primary" id="pageOf"></span>
       </div>
       <div class="ds-edit">
@@ -165,36 +166,36 @@
               <canvas class="ds-loupe" id="loupe" width="128" height="128" aria-hidden="true" hidden></canvas>
             </div>
           </div>
-          <p class="muted small mb0" data-i18n="corners_help"></p>
+          <p class="muted small mb0" data-i18n="corners_help">Drag the 4 round handles onto the corners of the paper. A magnifier shows the exact spot. Keyboard: Tab to a handle, then use the arrow keys (hold Shift for bigger steps).</p>
           <div class="row ds-tools">
-            <button type="button" class="btn" id="autoDetect"><span aria-hidden="true">🔍</span><span data-i18n="auto_detect"></span></button>
-            <button type="button" class="btn" id="fullPhoto"><span aria-hidden="true">⛶</span><span data-i18n="full_photo"></span></button>
-            <button type="button" class="btn btn-primary" id="applyCrop"><span aria-hidden="true">✔</span><span data-i18n="apply_crop"></span></button>
+            <button type="button" class="btn" id="autoDetect"><span aria-hidden="true">🔍</span><span data-i18n="auto_detect">Find edges</span></button>
+            <button type="button" class="btn" id="fullPhoto"><span aria-hidden="true">⛶</span><span data-i18n="full_photo">Whole photo</span></button>
+            <button type="button" class="btn btn-primary" id="applyCrop"><span aria-hidden="true">✔</span><span data-i18n="apply_crop">Straighten page</span></button>
           </div>
           <p class="small mb0 ds-msg" id="detectMsg" aria-live="polite"></p>
         </div>
         <div class="stack">
           <div class="ds-result" id="resultWrap" data-busy="0">
             <canvas id="preview" width="10" height="10" role="img" data-i18n-aria-label="result_label"></canvas>
-            <span class="badge accent ds-busy"><span class="ds-spin" aria-hidden="true"></span><span data-i18n="working"></span></span>
+            <span class="badge accent ds-busy"><span class="ds-spin" aria-hidden="true"></span><span data-i18n="working">Working…</span></span>
           </div>
           <p class="muted small mb0" id="resultInfo" aria-live="polite"></p>
           <div class="field">
-            <span id="lookLabel" class="small" data-i18n="look_label"></span>
+            <span id="lookLabel" class="small" data-i18n="look_label">Look</span>
             <div class="ds-chips" id="looks" role="group" aria-labelledby="lookLabel">
-              <button type="button" class="chip" data-look="original" data-i18n="look_original"></button>
-              <button type="button" class="chip" data-look="color" data-i18n="look_color"></button>
-              <button type="button" class="chip" data-look="gray" data-i18n="look_gray"></button>
-              <button type="button" class="chip" data-look="bw" data-i18n="look_bw"></button>
+              <button type="button" class="chip" data-look="original" data-i18n="look_original">Original</button>
+              <button type="button" class="chip" data-look="color" data-i18n="look_color">Colour</button>
+              <button type="button" class="chip" data-look="gray" data-i18n="look_gray">Grayscale</button>
+              <button type="button" class="chip" data-look="bw" data-i18n="look_bw">Black &amp; white</button>
             </div>
           </div>
           <div class="field" id="bwBox">
-            <label for="bw" class="small" data-i18n="bw_strength"></label>
-            <div class="ds-range"><span class="tiny muted" data-i18n="lighter"></span><input type="range" id="bw" min="0" max="100" step="5"><span class="tiny muted" data-i18n="darker"></span></div>
+            <label for="bw" class="small" data-i18n="bw_strength">Black &amp; white strength</label>
+            <div class="ds-range"><span class="tiny muted" data-i18n="lighter">Lighter</span><input type="range" id="bw" min="0" max="100" step="5"><span class="tiny muted" data-i18n="darker">Darker</span></div>
           </div>
           <div class="ds-rot">
-            <button type="button" class="btn" id="rotL"><span aria-hidden="true">⟲</span><span data-i18n="rotate_left"></span></button>
-            <button type="button" class="btn" id="rotR"><span aria-hidden="true">⟳</span><span data-i18n="rotate_right"></span></button>
+            <button type="button" class="btn" id="rotL"><span aria-hidden="true">⟲</span><span data-i18n="rotate_left">Rotate left</span></button>
+            <button type="button" class="btn" id="rotR"><span aria-hidden="true">⟳</span><span data-i18n="rotate_right">Rotate right</span></button>
           </div>
         </div>
       </div>
@@ -203,35 +204,35 @@
     <!-- 3. pages -->
     <section class="card stack" id="pagesCard">
       <div class="row spread">
-        <h2 class="ds-h ds-step" data-i18n="step_pages"></h2>
+        <h2 class="ds-h ds-step" data-i18n="step_pages">Pages</h2>
         <span class="badge" id="pagesCount" aria-live="polite"></span>
       </div>
-      <p class="muted mb0" id="noPages" data-i18n="no_pages"></p>
+      <p class="muted mb0" id="noPages" data-i18n="no_pages">No pages yet. Take a photo, choose photos or try the sample.</p>
       <ol class="ds-pages" id="pageList"></ol>
-      <p class="muted small mb0" id="pagesNote" data-i18n="pages_note"></p>
+      <p class="muted small mb0" id="pagesNote" data-i18n="pages_note">Pages stay only while this page is open. Save before you close it.</p>
       <div class="row">
-        <button type="button" class="btn btn-sm" id="undoDel" hidden data-i18n="undo_delete"></button>
-        <button type="button" class="btn btn-sm btn-danger" id="clearAll" data-i18n="clear_all"></button>
+        <button type="button" class="btn btn-sm" id="undoDel" hidden data-i18n="undo_delete">Undo delete</button>
+        <button type="button" class="btn btn-sm btn-danger" id="clearAll" data-i18n="clear_all">Remove all pages</button>
       </div>
     </section>
 
     <!-- 4. save -->
     <section class="card stack" id="saveCard">
-      <h2 class="ds-h ds-step" data-i18n="step_save"></h2>
+      <h2 class="ds-h ds-step" data-i18n="step_save">Save</h2>
       <div class="ds-save">
         <div class="stack">
           <div class="field">
-            <span id="fmtLabel" data-i18n="format_label"></span>
+            <span id="fmtLabel" data-i18n="format_label">Save as</span>
             <div class="ds-chips" id="fmtSeg" role="group" aria-labelledby="fmtLabel">
-              <button type="button" class="chip" data-fmt="pdf" data-i18n="fmt_pdf"></button>
-              <button type="button" class="chip" data-fmt="jpg" data-i18n="fmt_jpg"></button>
+              <button type="button" class="chip" data-fmt="pdf" data-i18n="fmt_pdf">PDF: all pages in one file</button>
+              <button type="button" class="chip" data-fmt="jpg" data-i18n="fmt_jpg">JPG: one picture per page</button>
             </div>
           </div>
           <div class="field" id="sizeField">
-            <span id="sizeLabel" data-i18n="page_size"></span>
+            <span id="sizeLabel" data-i18n="page_size">PDF page size</span>
             <div class="ds-chips" id="sizeSeg" role="group" aria-labelledby="sizeLabel">
-              <button type="button" class="chip" data-size="a4" data-i18n="size_a4"></button>
-              <button type="button" class="chip" data-size="image" data-i18n="size_image"></button>
+              <button type="button" class="chip" data-size="a4" data-i18n="size_a4">A4</button>
+              <button type="button" class="chip" data-size="image" data-i18n="size_image">Same shape as the page</button>
             </div>
           </div>
           <label class="field"><span id="qLabel"></span><input type="range" id="quality" min="30" max="95" step="1"></label>
@@ -239,19 +240,19 @@
         </div>
         <div class="stack">
           <div class="field">
-            <span id="tgLabel" data-i18n="targets_label"></span>
+            <span id="tgLabel" data-i18n="targets_label">Quick sizes for online forms</span>
             <div class="ds-chips" id="targets" role="group" aria-labelledby="tgLabel">
-              <button type="button" class="chip" data-kb="200" data-i18n="under_200"></button>
-              <button type="button" class="chip" data-kb="500" data-i18n="under_500"></button>
-              <button type="button" class="chip" data-kb="1000" data-i18n="under_1mb"></button>
+              <button type="button" class="chip" data-kb="200" data-i18n="under_200">Under 200 KB</button>
+              <button type="button" class="chip" data-kb="500" data-i18n="under_500">Under 500 KB</button>
+              <button type="button" class="chip" data-kb="1000" data-i18n="under_1mb">Under 1 MB</button>
             </div>
           </div>
-          <label class="field"><span data-i18n="file_name"></span><input type="text" id="fileName" class="no-i18n" autocomplete="off" spellcheck="false" maxlength="80"></label>
+          <label class="field"><span data-i18n="file_name">File name</span><input type="text" id="fileName" class="no-i18n" autocomplete="off" spellcheck="false" maxlength="80"></label>
           <p class="ds-estimate" id="estimate" aria-live="polite" data-state="none"></p>
           <p class="small mb0" id="fitMsg" aria-live="polite"></p>
           <div class="ds-savebtns">
             <button type="button" class="btn btn-primary btn-lg" id="saveBtn"></button>
-            <button type="button" class="btn btn-lg" id="shareBtn" hidden><span aria-hidden="true">📤</span><span data-i18n="share_btn"></span></button>
+            <button type="button" class="btn btn-lg" id="shareBtn" hidden><span aria-hidden="true">📤</span><span data-i18n="share_btn">Share</span></button>
           </div>
           <p class="small mb0" id="saveMsg" aria-live="polite" data-state="none"></p>
         </div>
@@ -259,27 +260,36 @@
     </section>
 
     <details class="card">
-      <summary data-i18n="how_title"></summary>
+      <summary data-i18n="how_title">How to use: tips for home, school and office</summary>
       <ul class="stack ds-tips">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li data-i18n="tip6"></li>
+        <li data-i18n="tip1">At home: put the paper on a dark bed sheet or table, switch on the light and hold the phone straight above it. Edges are found best when the paper stands out from what is under it.</li>
+        <li data-i18n="tip2">Aadhaar, PAN, caste or income certificate for a form: choose Colour, then tap “Under 200 KB” before saving, so the website accepts the file.</li>
+        <li data-i18n="tip3">At school: a teacher can scan a whole set of notes or answer sheets into one PDF and share it on the class WhatsApp group. Black &amp; white keeps the text sharp and the file small.</li>
+        <li data-i18n="tip4">Students: scan your notebook pages in order, fix the order with the arrows, and save one PDF per chapter.</li>
+        <li data-i18n="tip5">At the office: scan bills, receipts and signed forms for accounts. Use A4 for letters and “Same shape as the page” for long bills and receipts.</li>
+        <li data-i18n="tip6">Shadows or yellow light? Colour and Black &amp; white clean them up. If thin writing disappears in Black &amp; white, move the strength towards Darker.</li>
       </ul>
     </details>
     <details class="card">
-      <summary data-i18n="inside_title"></summary>
+      <summary data-i18n="inside_title">What happens inside?</summary>
       <ol class="stack ds-inside">
-        <li data-i18n="inside1"></li>
-        <li data-i18n="inside2"></li>
-        <li data-i18n="inside3"></li>
-        <li data-i18n="inside4"></li>
+        <li data-i18n="inside1">Corner points: the 4 corners you mark (or the app finds) tell it where the paper is in the photo.</li>
+        <li data-i18n="inside2">Perspective maths: a formula called a homography works out, for every dot of the flat page, which dot of the tilted photo it comes from. That is how a slanted sheet becomes a straight rectangle.</li>
+        <li data-i18n="inside3">Clean-up: the app measures how bright the paper is in each small patch (this finds shadows) and evens it out. For Black &amp; white it then compares every dot with its neighbours and makes it black or white (adaptive threshold).</li>
+        <li data-i18n="inside4">Finding edges: the app shrinks the photo, separates the bright paper from the darker background and takes the paper’s 4 corners. If it is not sure, it tells you, and you place them by hand.</li>
       </ol>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Document Scanner: Photo to PDF</h2>
+    <p>Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Document Scanner: Photo to PDF free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

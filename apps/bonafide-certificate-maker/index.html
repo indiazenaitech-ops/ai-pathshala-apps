@@ -149,177 +149,178 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
-    <p class="bcm-priv"><span class="badge success" data-i18n="privacy"></span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t"></strong> <span data-i18n="honest"></span></div>
+<h1 class="edu-static-title" id="edu-static-title">Bonafide Certificate Maker</h1>
+    <p class="edu-intro" data-i18n="intro">For the school or college office: fill a short form once and get a correctly worded bonafide, character, study, conduct, date of birth, fee, medium, attendance or no objection certificate on your letterhead, ready to print, sign and stamp. The certificate can be in any of 12 languages.</p>
+    <p class="bcm-priv"><span class="badge success" data-i18n="privacy">Everything stays on this device. Nothing is uploaded.</span></p>
+    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">Please note:</strong> <span data-i18n="honest">a certificate is valid only when the school itself issues it, signs it and puts its seal on it, using its own records. This tool only sets out the wording for the school office.</span></div>
 
     <div class="bcm-split">
       <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
-        <h2 id="hPreview" data-i18n="h_preview"></h2>
-        <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner"></span></div>
+        <h2 id="hPreview" data-i18n="h_preview">Preview</h2>
+        <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">Sample details are shown (a made-up school and student). Type your own and they replace the sample.</span></div>
         <div class="bcm-actions">
-          <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print"></span></button>
-          <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png"></span></button>
-          <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="btn_copy"></span></button>
+          <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print">Print / Save as PDF</span></button>
+          <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png">Download PNG</span></button>
+          <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="btn_copy">Copy text</span></button>
         </div>
         <div id="pvWrap" class="pv-wrap no-i18n" dir="ltr" aria-live="polite"><div id="pvSheet" class="pv-sheet"></div></div>
-        <p class="muted small mt0" data-i18n="print_hint"></p>
-        <p id="blankNote" class="muted small" hidden data-i18n="blank_note"></p>
-        <p id="fitNote" class="muted small" hidden data-i18n="fit_note"></p>
-        <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over"></span></div>
+        <p class="muted small mt0" data-i18n="print_hint">In the print window choose "Save as PDF" to keep a PDF. Then print it on good paper, sign it and put the school seal.</p>
+        <p id="blankNote" class="muted small" hidden data-i18n="blank_note">Lines like __________ are still empty. Fill them in the form, or write them by hand after printing.</p>
+        <p id="fitNote" class="muted small" hidden data-i18n="fit_note">The text was made a little smaller so that everything fits on one page.</p>
+        <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">This certificate is too long to fit on the page. Choose A4 instead of A5, or shorten the address, the fee rows or the class table.</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
         <div class="card stack">
-          <h2 data-i18n="h_cert"></h2>
-          <label class="field" for="type"><span data-i18n="f_type"></span>
+          <h2 data-i18n="h_cert">Certificate</h2>
+          <label class="field" for="type"><span data-i18n="f_type">Type of certificate</span>
             <select id="type" data-b="doc.type">
-              <option value="bonafide" data-i18n="ty_bonafide"></option>
-              <option value="character" data-i18n="ty_character"></option>
-              <option value="study" data-i18n="ty_study"></option>
-              <option value="conduct" data-i18n="ty_conduct"></option>
-              <option value="dob" data-i18n="ty_dob"></option>
-              <option value="fee" data-i18n="ty_fee"></option>
-              <option value="medium" data-i18n="ty_medium"></option>
-              <option value="attendance" data-i18n="ty_attendance"></option>
-              <option value="noc" data-i18n="ty_noc"></option>
+              <option value="bonafide" data-i18n="ty_bonafide">Bonafide certificate</option>
+              <option value="character" data-i18n="ty_character">Character certificate</option>
+              <option value="study" data-i18n="ty_study">Study certificate (classes and years)</option>
+              <option value="conduct" data-i18n="ty_conduct">Conduct certificate</option>
+              <option value="dob" data-i18n="ty_dob">Date of birth certificate</option>
+              <option value="fee" data-i18n="ty_fee">Fee paid / fee structure certificate</option>
+              <option value="medium" data-i18n="ty_medium">Medium of instruction certificate</option>
+              <option value="attendance" data-i18n="ty_attendance">Attendance certificate</option>
+              <option value="noc" data-i18n="ty_noc">No objection certificate (NOC)</option>
             </select>
           </label>
-          <label class="field" for="certLang"><span data-i18n="f_cert_lang"></span>
+          <label class="field" for="certLang"><span data-i18n="f_cert_lang">Language of the certificate</span>
             <select id="certLang" class="no-i18n" data-b="doc.ll"></select>
-            <span class="hint" data-i18n="cert_lang_hint"></span>
+            <span class="hint" data-i18n="cert_lang_hint">This can be different from the language of this screen. Type names in the same script as the certificate.</span>
           </label>
         </div>
 
         <!-- 2. the student -->
         <div class="card stack">
-          <h2 data-i18n="h_student"></h2>
+          <h2 data-i18n="h_student">Student</h2>
           <div class="bcm-grid">
-            <label class="field full" for="st_name"><span data-i18n="f_name"></span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
-            <label class="field" for="st_gender"><span data-i18n="f_gender"></span>
-              <select id="st_gender" data-b="st.gender"><option value="m" data-i18n="g_m"></option><option value="f" data-i18n="g_f"></option><option value="o" data-i18n="g_o"></option></select></label>
-            <label class="field" for="st_status"><span data-i18n="f_status"></span>
-              <select id="st_status" data-b="st.status"><option value="cur" data-i18n="st_cur"></option><option value="past" data-i18n="st_past"></option></select></label>
-            <label class="field" for="st_father"><span data-i18n="f_father"></span><input id="st_father" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.father"></label>
-            <label class="field" for="st_mother"><span data-i18n="f_mother"></span><input id="st_mother" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.mother"></label>
-            <label class="field full" for="st_guardian"><span data-i18n="f_guardian"></span><input id="st_guardian" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.guardian">
-              <span class="hint" data-i18n="guardian_hint"></span></label>
-            <label class="check full"><input type="checkbox" id="d_hon" data-b="doc.hon"> <span data-i18n="f_hon"></span></label>
-            <label class="field" for="st_cls"><span data-i18n="f_cls"></span><input id="st_cls" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="st.cls"></label>
-            <label class="field" for="st_sec"><span data-i18n="f_sec"></span><input id="st_sec" type="text" maxlength="10" autocomplete="off" class="no-i18n" data-b="st.sec"></label>
-            <label class="field" for="st_adm"><span data-i18n="f_adm"></span><input id="st_adm" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="st.adm"></label>
-            <label class="field" for="st_roll"><span data-i18n="f_roll"></span><input id="st_roll" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="st.roll"></label>
-            <label class="field" for="st_dob"><span data-i18n="f_dob"></span><input id="st_dob" type="date" min="1900-01-01" max="2099-12-31" class="no-i18n" data-b="st.dob"></label>
-            <label class="field" for="st_year"><span data-i18n="f_year"></span><input id="st_year" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="st.year"></label>
-            <label class="field full" for="st_addr"><span data-i18n="f_addr"></span><input id="st_addr" type="text" maxlength="160" autocomplete="off" class="no-i18n" data-b="st.addr"></label>
+            <label class="field full" for="st_name"><span data-i18n="f_name">Student name</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
+            <label class="field" for="st_gender"><span data-i18n="f_gender">Student is a</span>
+              <select id="st_gender" data-b="st.gender"><option value="m" data-i18n="g_m">Boy (he / son)</option><option value="f" data-i18n="g_f">Girl (she / daughter)</option><option value="o" data-i18n="g_o">Not stated (they / child)</option></select></label>
+            <label class="field" for="st_status"><span data-i18n="f_status">Studying now?</span>
+              <select id="st_status" data-b="st.status"><option value="cur" data-i18n="st_cur">Current student (is)</option><option value="past" data-i18n="st_past">Past student (was)</option></select></label>
+            <label class="field" for="st_father"><span data-i18n="f_father">Father's name</span><input id="st_father" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.father"></label>
+            <label class="field" for="st_mother"><span data-i18n="f_mother">Mother's name</span><input id="st_mother" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.mother"></label>
+            <label class="field full" for="st_guardian"><span data-i18n="f_guardian">Guardian's name (optional)</span><input id="st_guardian" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.guardian">
+              <span class="hint" data-i18n="guardian_hint">Used only when no parent name is filled ("ward of").</span></label>
+            <label class="check full"><input type="checkbox" id="d_hon" data-b="doc.hon"> <span data-i18n="f_hon">Add Shri / Smt. before the parents’ names</span></label>
+            <label class="field" for="st_cls"><span data-i18n="f_cls">Class or course</span><input id="st_cls" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="st.cls"></label>
+            <label class="field" for="st_sec"><span data-i18n="f_sec">Section</span><input id="st_sec" type="text" maxlength="10" autocomplete="off" class="no-i18n" data-b="st.sec"></label>
+            <label class="field" for="st_adm"><span data-i18n="f_adm">Admission / GR No.</span><input id="st_adm" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="st.adm"></label>
+            <label class="field" for="st_roll"><span data-i18n="f_roll">Roll No. (optional)</span><input id="st_roll" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="st.roll"></label>
+            <label class="field" for="st_dob"><span data-i18n="f_dob">Date of birth (as in the register)</span><input id="st_dob" type="date" min="1900-01-01" max="2099-12-31" class="no-i18n" data-b="st.dob"></label>
+            <label class="field" for="st_year"><span data-i18n="f_year">Academic year</span><input id="st_year" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="st.year"></label>
+            <label class="field full" for="st_addr"><span data-i18n="f_addr">Address (optional)</span><input id="st_addr" type="text" maxlength="160" autocomplete="off" class="no-i18n" data-b="st.addr"></label>
           </div>
-          <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="clearStudent" data-i18n="btn_clear_student"></button></div>
+          <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="clearStudent" data-i18n="btn_clear_student">Clear student details</button></div>
         </div>
 
         <!-- 3. details for this kind of certificate -->
         <div class="card stack" id="typeCard">
-          <h2 data-i18n="h_type_details"></h2>
+          <h2 data-i18n="h_type_details">Details for this certificate</h2>
           <div class="bcm-grid" data-show="bonafide">
-            <label class="field full" for="x_purpose"><span data-i18n="f_purpose"></span>
+            <label class="field full" for="x_purpose"><span data-i18n="f_purpose">Purpose (what it is needed for)</span>
               <select id="x_purpose" data-b="x.purpose">
-                <option value="bank" data-i18n="pu_bank"></option><option value="scholarship" data-i18n="pu_scholarship"></option>
-                <option value="passport" data-i18n="pu_passport"></option><option value="pass" data-i18n="pu_pass"></option>
-                <option value="caste" data-i18n="pu_caste"></option><option value="income" data-i18n="pu_income"></option>
-                <option value="domicile" data-i18n="pu_domicile"></option><option value="competition" data-i18n="pu_competition"></option>
-                <option value="hostel" data-i18n="pu_hostel"></option><option value="other" data-i18n="pu_other"></option>
+                <option value="bank" data-i18n="pu_bank">Opening a bank account</option><option value="scholarship" data-i18n="pu_scholarship">Scholarship</option>
+                <option value="passport" data-i18n="pu_passport">Passport</option><option value="pass" data-i18n="pu_pass">Bus / railway concession pass</option>
+                <option value="caste" data-i18n="pu_caste">Caste certificate application</option><option value="income" data-i18n="pu_income">Income certificate application</option>
+                <option value="domicile" data-i18n="pu_domicile">Domicile certificate application</option><option value="competition" data-i18n="pu_competition">Competition / olympiad</option>
+                <option value="hostel" data-i18n="pu_hostel">Hostel admission</option><option value="other" data-i18n="pu_other">Other (type it)</option>
               </select></label>
-            <label class="field full" for="x_purpose_other" data-show-if="purpose"><span data-i18n="f_purpose_other"></span><input id="x_purpose_other" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.purposeOther"></label>
+            <label class="field full" for="x_purpose_other" data-show-if="purpose"><span data-i18n="f_purpose_other">Purpose, in the certificate language</span><input id="x_purpose_other" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.purposeOther"></label>
           </div>
           <div class="bcm-grid" data-show="character conduct">
-            <label class="field full" for="x_rating"><span data-i18n="f_rating"></span>
-              <select id="x_rating" data-b="x.rating"><option value="good" data-i18n="ra_good"></option><option value="vgood" data-i18n="ra_vgood"></option><option value="excellent" data-i18n="ra_excellent"></option></select></label>
+            <label class="field full" for="x_rating"><span data-i18n="f_rating">Conduct and character were</span>
+              <select id="x_rating" data-b="x.rating"><option value="good" data-i18n="ra_good">Good</option><option value="vgood" data-i18n="ra_vgood">Very good</option><option value="excellent" data-i18n="ra_excellent">Excellent</option></select></label>
           </div>
           <div class="bcm-grid" data-show="study">
-            <label class="field" for="x_fc"><span data-i18n="f_fc"></span><input id="x_fc" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.fc"></label>
-            <label class="field" for="x_fy"><span data-i18n="f_fy"></span><input id="x_fy" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.fy"></label>
-            <label class="field" for="x_tc"><span data-i18n="f_tc"></span><input id="x_tc" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.tc"></label>
-            <label class="field" for="x_ty"><span data-i18n="f_ty"></span><input id="x_ty" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.ty"></label>
-            <label class="check full"><input type="checkbox" id="x_table" data-b="x.table"> <span data-i18n="f_table"></span></label>
-            <p class="muted small full mt0" id="tableNote" hidden data-i18n="table_note"></p>
+            <label class="field" for="x_fc"><span data-i18n="f_fc">First class studied here</span><input id="x_fc" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.fc"></label>
+            <label class="field" for="x_fy"><span data-i18n="f_fy">In the year</span><input id="x_fy" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.fy"></label>
+            <label class="field" for="x_tc"><span data-i18n="f_tc">Last (or present) class</span><input id="x_tc" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.tc"></label>
+            <label class="field" for="x_ty"><span data-i18n="f_ty">In the year</span><input id="x_ty" type="text" maxlength="20" autocomplete="off" class="no-i18n" data-b="x.ty"></label>
+            <label class="check full"><input type="checkbox" id="x_table" data-b="x.table"> <span data-i18n="f_table">Add a year-by-year table</span></label>
+            <p class="muted small full mt0" id="tableNote" hidden data-i18n="table_note">The table needs class numbers (like 1 and 8) and a year like 2019-20.</p>
           </div>
           <div class="stack" data-show="fee">
-            <label class="field" for="x_feekind"><span data-i18n="f_fee_kind"></span>
-              <select id="x_feekind" data-b="x.feeKind"><option value="paid" data-i18n="fk_paid"></option><option value="struct" data-i18n="fk_struct"></option></select></label>
+            <label class="field" for="x_feekind"><span data-i18n="f_fee_kind">What it shows</span>
+              <select id="x_feekind" data-b="x.feeKind"><option value="paid" data-i18n="fk_paid">Fees paid (for income tax, reimbursement)</option><option value="struct" data-i18n="fk_struct">Fee structure (for an education loan)</option></select></label>
             <div class="stack" id="feeRows"></div>
-            <div class="row spread"><button type="button" class="btn btn-sm" id="addFee"><span aria-hidden="true">＋</span> <span data-i18n="btn_add_fee"></span></button>
+            <div class="row spread"><button type="button" class="btn btn-sm" id="addFee"><span aria-hidden="true">＋</span> <span data-i18n="btn_add_fee">Add a fee row</span></button>
               <span class="fee-sum" id="feeSum" aria-live="polite"></span></div>
           </div>
           <div class="bcm-grid" data-show="medium">
-            <label class="field full" for="x_medium"><span data-i18n="f_medium"></span><select id="x_medium" class="no-i18n" data-b="x.medium"></select></label>
-            <label class="field full" for="x_medium_other" data-show-if="medium"><span data-i18n="f_medium_other"></span><input id="x_medium_other" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="x.mediumOther"></label>
+            <label class="field full" for="x_medium"><span data-i18n="f_medium">Medium of instruction</span><select id="x_medium" class="no-i18n" data-b="x.medium"></select></label>
+            <label class="field full" for="x_medium_other" data-show-if="medium"><span data-i18n="f_medium_other">Medium, in the certificate language</span><input id="x_medium_other" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="x.mediumOther"></label>
           </div>
           <div class="bcm-grid" data-show="attendance">
-            <label class="field" for="x_afrom"><span data-i18n="f_afrom"></span><input id="x_afrom" type="date" class="no-i18n" data-b="x.afrom"></label>
-            <label class="field" for="x_ato"><span data-i18n="f_ato"></span><input id="x_ato" type="date" class="no-i18n" data-b="x.ato"></label>
-            <label class="field" for="x_work"><span data-i18n="f_work"></span><input id="x_work" type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="no-i18n" data-b="x.work"></label>
-            <label class="field" for="x_att"><span data-i18n="f_att"></span><input id="x_att" type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="no-i18n" data-b="x.att"></label>
+            <label class="field" for="x_afrom"><span data-i18n="f_afrom">From date</span><input id="x_afrom" type="date" class="no-i18n" data-b="x.afrom"></label>
+            <label class="field" for="x_ato"><span data-i18n="f_ato">To date</span><input id="x_ato" type="date" class="no-i18n" data-b="x.ato"></label>
+            <label class="field" for="x_work"><span data-i18n="f_work">Working days</span><input id="x_work" type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="no-i18n" data-b="x.work"></label>
+            <label class="field" for="x_att"><span data-i18n="f_att">Days present</span><input id="x_att" type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="no-i18n" data-b="x.att"></label>
             <p class="full mt0" id="attOut" aria-live="polite"></p>
           </div>
           <div class="bcm-grid" data-show="noc">
-            <label class="field full" for="x_nockind"><span data-i18n="f_noc_kind"></span>
-              <select id="x_nockind" data-b="x.nocKind"><option value="event" data-i18n="nk_event"></option><option value="tc" data-i18n="nk_tc"></option></select></label>
-            <label class="field full" for="x_event" data-show-if="event"><span data-i18n="f_event"></span><input id="x_event" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.event"></label>
-            <label class="field full" for="x_org" data-show-if="event"><span data-i18n="f_org"></span><input id="x_org" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.org"></label>
-            <label class="field" for="x_efrom" data-show-if="event"><span data-i18n="f_efrom"></span><input id="x_efrom" type="date" class="no-i18n" data-b="x.efrom"></label>
-            <label class="field" for="x_eto" data-show-if="event"><span data-i18n="f_eto"></span><input id="x_eto" type="date" class="no-i18n" data-b="x.eto"></label>
-            <label class="check full"><input type="checkbox" id="x_dues" data-b="x.dues"> <span data-i18n="f_dues"></span></label>
+            <label class="field full" for="x_nockind"><span data-i18n="f_noc_kind">No objection for</span>
+              <select id="x_nockind" data-b="x.nocKind"><option value="event" data-i18n="nk_event">Taking part in an event</option><option value="tc" data-i18n="nk_tc">Changing to another school</option></select></label>
+            <label class="field full" for="x_event" data-show-if="event"><span data-i18n="f_event">Event name</span><input id="x_event" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.event"></label>
+            <label class="field full" for="x_org" data-show-if="event"><span data-i18n="f_org">Organised by (optional)</span><input id="x_org" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="x.org"></label>
+            <label class="field" for="x_efrom" data-show-if="event"><span data-i18n="f_efrom">Event date (from)</span><input id="x_efrom" type="date" class="no-i18n" data-b="x.efrom"></label>
+            <label class="field" for="x_eto" data-show-if="event"><span data-i18n="f_eto">To (optional)</span><input id="x_eto" type="date" class="no-i18n" data-b="x.eto"></label>
+            <label class="check full"><input type="checkbox" id="x_dues" data-b="x.dues"> <span data-i18n="f_dues">Say that no fees are due</span></label>
           </div>
         </div>
 
         <!-- 4. the school (saved once) -->
         <details class="card" id="schoolCard">
-          <summary><h2 data-i18n="h_school"></h2></summary>
+          <summary><h2 data-i18n="h_school">School or college details</h2></summary>
           <div class="stack" style="margin-top:10px">
-            <p class="muted small mt0" data-i18n="school_hint"></p>
+            <p class="muted small mt0" data-i18n="school_hint">Fill these once. They are saved on this device and used on every certificate.</p>
             <div class="bcm-grid">
-              <label class="field" for="sc_kind"><span data-i18n="f_kind"></span>
-                <select id="sc_kind" data-b="school.kind"><option value="school" data-i18n="kind_school"></option><option value="college" data-i18n="kind_college"></option></select></label>
-              <label class="field" for="sc_place"><span data-i18n="f_place"></span><input id="sc_place" type="text" maxlength="60" autocomplete="off" class="no-i18n" data-b="school.place"></label>
-              <label class="field full" for="sc_name"><span data-i18n="f_sname"></span><input id="sc_name" type="text" maxlength="120" autocomplete="off" class="no-i18n" data-b="school.name"></label>
-              <label class="field full" for="sc_addr"><span data-i18n="f_saddr"></span><input id="sc_addr" type="text" maxlength="160" autocomplete="off" class="no-i18n" data-b="school.addr"></label>
-              <label class="field full" for="sc_board"><span data-i18n="f_board"></span><input id="sc_board" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="school.board"></label>
-              <label class="field" for="sc_aff"><span data-i18n="f_aff"></span><input id="sc_aff" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="school.aff"></label>
-              <label class="field" for="sc_udise"><span data-i18n="f_udise"></span><input id="sc_udise" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="school.udise"></label>
-              <label class="field" for="sc_phone"><span data-i18n="f_phone"></span><input id="sc_phone" type="text" inputmode="tel" maxlength="40" autocomplete="off" class="no-i18n" data-b="school.phone"></label>
-              <label class="field" for="sc_email"><span data-i18n="f_email"></span><input id="sc_email" type="email" maxlength="80" autocomplete="off" class="no-i18n" data-b="school.email"></label>
-              <div class="field full"><span data-i18n="f_logo"></span>
+              <label class="field" for="sc_kind"><span data-i18n="f_kind">Institution</span>
+                <select id="sc_kind" data-b="school.kind"><option value="school" data-i18n="kind_school">School</option><option value="college" data-i18n="kind_college">College</option></select></label>
+              <label class="field" for="sc_place"><span data-i18n="f_place">Place (town or city)</span><input id="sc_place" type="text" maxlength="60" autocomplete="off" class="no-i18n" data-b="school.place"></label>
+              <label class="field full" for="sc_name"><span data-i18n="f_sname">Name of the school or college</span><input id="sc_name" type="text" maxlength="120" autocomplete="off" class="no-i18n" data-b="school.name"></label>
+              <label class="field full" for="sc_addr"><span data-i18n="f_saddr">Address</span><input id="sc_addr" type="text" maxlength="160" autocomplete="off" class="no-i18n" data-b="school.addr"></label>
+              <label class="field full" for="sc_board"><span data-i18n="f_board">Board or university</span><input id="sc_board" type="text" maxlength="100" autocomplete="off" class="no-i18n" data-b="school.board"></label>
+              <label class="field" for="sc_aff"><span data-i18n="f_aff">Affiliation No.</span><input id="sc_aff" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="school.aff"></label>
+              <label class="field" for="sc_udise"><span data-i18n="f_udise">UDISE / school code</span><input id="sc_udise" type="text" maxlength="30" autocomplete="off" class="no-i18n" data-b="school.udise"></label>
+              <label class="field" for="sc_phone"><span data-i18n="f_phone">Phone</span><input id="sc_phone" type="text" inputmode="tel" maxlength="40" autocomplete="off" class="no-i18n" data-b="school.phone"></label>
+              <label class="field" for="sc_email"><span data-i18n="f_email">Email</span><input id="sc_email" type="email" maxlength="80" autocomplete="off" class="no-i18n" data-b="school.email"></label>
+              <div class="field full"><span data-i18n="f_logo">Logo (optional)</span>
                 <div class="bcm-logo">
                   <img id="logoImg" alt="" hidden>
-                  <label class="btn btn-sm" for="logoFile"><span aria-hidden="true">📁</span> <span data-i18n="btn_logo"></span></label>
+                  <label class="btn btn-sm" for="logoFile"><span aria-hidden="true">📁</span> <span data-i18n="btn_logo">Choose a logo picture</span></label>
                   <input id="logoFile" type="file" accept="image/*" hidden>
-                  <button type="button" class="btn btn-sm btn-ghost" id="logoRemove" hidden data-i18n="btn_logo_remove"></button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="logoRemove" hidden data-i18n="btn_logo_remove">Remove logo</button>
                 </div></div>
-              <label class="field full" for="sc_signer"><span data-i18n="f_signer"></span><input id="sc_signer" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="school.signer"></label>
-              <label class="field" for="sc_desig"><span data-i18n="f_desig"></span>
+              <label class="field full" for="sc_signer"><span data-i18n="f_signer">Name of the person who signs</span><input id="sc_signer" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="school.signer"></label>
+              <label class="field" for="sc_desig"><span data-i18n="f_desig">Designation</span>
                 <select id="sc_desig" data-b="school.desig">
-                  <option value="principal" data-i18n="d_principal"></option><option value="headmaster" data-i18n="d_headmaster"></option>
-                  <option value="headmistress" data-i18n="d_headmistress"></option><option value="registrar" data-i18n="d_registrar"></option>
-                  <option value="other" data-i18n="d_other"></option></select></label>
-              <label class="field" for="sc_desig_other" data-show-if="desig"><span data-i18n="f_desig_other"></span><input id="sc_desig_other" type="text" maxlength="60" autocomplete="off" class="no-i18n" data-b="school.desigOther"></label>
+                  <option value="principal" data-i18n="d_principal">Principal</option><option value="headmaster" data-i18n="d_headmaster">Headmaster</option>
+                  <option value="headmistress" data-i18n="d_headmistress">Headmistress</option><option value="registrar" data-i18n="d_registrar">Registrar</option>
+                  <option value="other" data-i18n="d_other">Other (type it)</option></select></label>
+              <label class="field" for="sc_desig_other" data-show-if="desig"><span data-i18n="f_desig_other">Designation as printed</span><input id="sc_desig_other" type="text" maxlength="60" autocomplete="off" class="no-i18n" data-b="school.desigOther"></label>
             </div>
           </div>
         </details>
 
         <!-- 5. number, date and page -->
         <div class="card stack">
-          <h2 data-i18n="h_layout"></h2>
+          <h2 data-i18n="h_layout">Number, date and page</h2>
           <div class="bcm-grid">
-            <label class="field" for="d_ref"><span data-i18n="f_ref"></span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
-            <label class="field" for="d_date"><span data-i18n="f_date"></span><input id="d_date" type="date" class="no-i18n" data-b="doc.date"></label>
-            <p class="muted small full mt0" data-i18n="ref_hint"></p>
-            <label class="check full"><input type="checkbox" id="d_twimc" data-b="doc.twimc"> <span data-i18n="f_twimc"></span></label>
-            <label class="check full"><input type="checkbox" id="d_photo" data-b="doc.photo"> <span data-i18n="f_photo"></span></label>
-            <label class="field" for="d_layout"><span data-i18n="f_layout"></span>
-              <select id="d_layout" data-b="doc.layout"><option value="classic" data-i18n="lay_classic"></option><option value="plain" data-i18n="lay_plain"></option><option value="pre" data-i18n="lay_pre"></option></select></label>
-            <label class="field" for="d_paper"><span data-i18n="f_paper"></span>
-              <select id="d_paper" data-b="doc.paper"><option value="a4" data-i18n="pa_a4"></option><option value="a5" data-i18n="pa_a5"></option></select></label>
-            <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm"></span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
+            <label class="field" for="d_ref"><span data-i18n="f_ref">Reference No.</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
+            <label class="field" for="d_date"><span data-i18n="f_date">Date of issue</span><input id="d_date" type="date" class="no-i18n" data-b="doc.date"></label>
+            <p class="muted small full mt0" data-i18n="ref_hint">After each print the number goes up by one, and the certificate is added to the list below.</p>
+            <label class="check full"><input type="checkbox" id="d_twimc" data-b="doc.twimc"> <span data-i18n="f_twimc">Heading "To whomsoever it may concern"</span></label>
+            <label class="check full"><input type="checkbox" id="d_photo" data-b="doc.photo"> <span data-i18n="f_photo">Box for the student’s photo</span></label>
+            <label class="field" for="d_layout"><span data-i18n="f_layout">Layout</span>
+              <select id="d_layout" data-b="doc.layout"><option value="classic" data-i18n="lay_classic">Classic with border</option><option value="plain" data-i18n="lay_plain">Plain letterhead</option><option value="pre" data-i18n="lay_pre">Print on our printed letterhead</option></select></label>
+            <label class="field" for="d_paper"><span data-i18n="f_paper">Paper</span>
+              <select id="d_paper" data-b="doc.paper"><option value="a4" data-i18n="pa_a4">A4, one per page</option><option value="a5" data-i18n="pa_a5">Two A5 on one A4</option></select></label>
+            <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">Blank space at the top for your letterhead (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
       </section>
@@ -327,20 +328,20 @@
 
     <!-- batch -->
     <section class="card stack" id="batchCard" style="margin-top:16px">
-      <h2 data-i18n="h_batch"></h2>
-      <p class="muted mt0" data-i18n="batch_intro"></p>
+      <h2 data-i18n="h_batch">Many students at once (class list)</h2>
+      <p class="muted mt0" data-i18n="batch_intro">Paste rows from Excel or Google Sheets, or import a CSV file. You get one certificate per student, all in one print, with the type, language, school and page settings chosen above. Reference numbers follow one after another.</p>
       <div class="row">
-        <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl"></span></button>
-        <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import"></span></button>
-        <button type="button" class="btn btn-sm btn-ghost" id="csvClear" data-i18n="btn_csv_clear"></button>
+        <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">Download the CSV template</span></button>
+        <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">Import a CSV file</span></button>
+        <button type="button" class="btn btn-sm btn-ghost" id="csvClear" data-i18n="btn_csv_clear">Clear the list</button>
       </div>
-      <label class="field" for="csvText"><span data-i18n="f_csv"></span>
+      <label class="field" for="csvText"><span data-i18n="f_csv">Class list (first row = column headings)</span>
         <textarea id="csvText" class="no-i18n" spellcheck="false" autocomplete="off"></textarea></label>
-      <p class="muted small mt0" data-i18n="batch_cols"></p>
+      <p class="muted small mt0" data-i18n="batch_cols">Columns: name, gender (M / F / O), father, mother, guardian, class, section, admission_no, roll_no, date_of_birth (DD/MM/YYYY), academic_year, address, status (current / past). Only name, gender and class are needed.</p>
       <p id="batchSum" class="mt0" aria-live="polite" data-count="0"></p>
       <ul id="batchErr" class="bt-errs small" hidden></ul>
       <div id="batchPrevWrap" class="stack" hidden>
-        <p class="muted small mt0" data-i18n="batch_preview"></p>
+        <p class="muted small mt0" data-i18n="batch_preview">The first certificates:</p>
         <div id="batchPrev" class="bt-prev no-i18n"></div>
       </div>
       <div class="row"><button type="button" class="btn btn-primary" id="batchPrint" disabled><span aria-hidden="true">🖨️</span> <span id="batchPrintLbl"></span></button></div>
@@ -348,28 +349,37 @@
 
     <!-- register of issued certificates -->
     <details class="card" id="regCard" style="margin-top:16px">
-      <summary><strong data-i18n="h_reg"></strong> <span class="badge" id="regCount"></span></summary>
+      <summary><strong data-i18n="h_reg">Certificates issued from this device</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
-        <p class="muted small mt0" data-i18n="reg_hint"></p>
+        <p class="muted small mt0" data-i18n="reg_hint">A simple issue register: copy it into the school’s certificate register or download it as CSV.</p>
         <div class="reg-wrap scroll-x" id="regWrap"></div>
         <div class="row">
-          <button type="button" class="btn btn-sm" id="regCsv"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_reg_csv"></span></button>
-          <button type="button" class="btn btn-sm btn-ghost" id="regClear" data-i18n="btn_reg_clear"></button>
+          <button type="button" class="btn btn-sm" id="regCsv"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_reg_csv">Download list (CSV)</span></button>
+          <button type="button" class="btn btn-sm btn-ghost" id="regClear" data-i18n="btn_reg_clear">Clear the list</button>
         </div>
       </div>
     </details>
 
     <details class="card" style="margin-top:16px">
-      <summary><strong data-i18n="help_title"></strong></summary>
+      <summary><strong data-i18n="help_title">How to use (for the school office)</strong></summary>
       <ul class="stack" style="margin-top:10px">
-        <li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li><li data-i18n="tip6"></li>
+        <li data-i18n="tip1">First open "School or college details" and fill the name, address, board, codes and the name of the person who signs. Add the logo if you have one. You do this only once.</li><li data-i18n="tip2">Choose the certificate and its language, then type the student’s details exactly as they are in the admission register. Check boy / girl and current / past: the wording changes with them.</li><li data-i18n="tip3">Already have printed letterhead paper? Choose "Print on our printed letterhead" and set the blank space at the top so the text starts below your printed heading.</li><li data-i18n="tip4">Many students need the same certificate (for example a scholarship drive)? Download the CSV template, fill it in Excel or Google Sheets, paste it in "Many students at once" and print all of them together.</li><li data-i18n="tip5">Always read the preview once before printing. Check the spelling of names and the date of birth in words against the register.</li><li data-i18n="tip6">Sign with ink and put the school seal in the round space. Keep a copy: with "Two A5 on one A4" you get two copies on one sheet, one for the office file.</li>
       </ul>
     </details>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="resetAll" data-i18n="btn_reset_all"></button></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="resetAll" data-i18n="btn_reset_all">Clear everything (school, student, settings)</button></div>
 
     <div id="printRoot" class="no-i18n" aria-hidden="true"></div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Bonafide Certificate Maker</h2>
+    <p>Bonafide, character, study, DOB, fee and other school certificates on your letterhead in 12 languages. Batch print. Stays on device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Bonafide Certificate Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

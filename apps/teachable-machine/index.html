@@ -182,7 +182,8 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Teach the Computer (Image AI)</h1>
+    <p class="edu-intro" data-i18n="intro">Teach a computer to recognise pictures: show it examples with the camera, then test it live. Learn what features, training data and bias mean.</p>
 
     <div id="modelState" class="callout" data-state="loading" aria-live="polite">
       <span class="spin" id="msSpin" aria-hidden="true"></span>
@@ -193,43 +194,43 @@
     <section id="lab" class="lab">
       <!-- 1. camera -->
       <div class="card cam-card" id="camCard">
-        <h2 class="step"><span class="num">1</span><span data-i18n="step_camera"></span></h2>
+        <h2 class="step"><span class="num">1</span><span data-i18n="step_camera">Camera</span></h2>
         <div class="cam-box" id="camBox">
           <video id="video" playsinline muted autoplay hidden></video>
           <div class="cam-off" id="camOff">
             <div class="big-ico" aria-hidden="true">📷</div>
-            <p class="mb0" id="camOffMsg" data-i18n="cam_off_msg"></p>
-            <button class="btn btn-primary btn-lg" id="camStart" type="button" data-i18n="cam_start"></button>
+            <p class="mb0" id="camOffMsg" data-i18n="cam_off_msg">The camera is off. Start it to record examples, or use “Upload photos” in each class.</p>
+            <button class="btn btn-primary btn-lg" id="camStart" type="button" data-i18n="cam_start">Start camera</button>
           </div>
-          <div class="rec-dot" id="recDot" hidden><span data-i18n="recording"></span></div>
+          <div class="rec-dot" id="recDot" hidden><span data-i18n="recording">Recording</span></div>
           <div class="cam-label" id="camLabel" hidden><span class="no-i18n" id="camLabelTxt"></span></div>
         </div>
         <div class="callout warning small" id="camMsg" role="alert" hidden></div>
         <div class="row cam-tools">
-          <button class="btn" id="camStop" type="button" data-i18n="cam_stop" hidden></button>
-          <button class="btn" id="camFlip" type="button" hidden><span aria-hidden="true">🔄</span> <span data-i18n="cam_flip"></span></button>
+          <button class="btn" id="camStop" type="button" data-i18n="cam_stop" hidden>Stop camera</button>
+          <button class="btn" id="camFlip" type="button" hidden><span aria-hidden="true">🔄</span> <span data-i18n="cam_flip">Switch camera</span></button>
           <button class="btn" id="fsBtn" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="muted small center cam-hint mb0" style="margin-top:10px" data-i18n="record_hint"></p>
+        <p class="muted small center cam-hint mb0" style="margin-top:10px" data-i18n="record_hint">Tip: hold the button for 3–5 seconds and move the object a little — nearer, farther, tilted.</p>
       </div>
 
       <!-- 2. teach -->
       <div class="card teach-card" id="teachCard">
         <div class="teach-head">
-          <h2 class="step"><span class="num">2</span><span data-i18n="step_teach"></span></h2>
+          <h2 class="step"><span class="num">2</span><span data-i18n="step_teach">Teach: give examples</span></h2>
           <div class="teach-tools">
-            <label class="sr-only" for="preset" data-i18n="preset_label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label>
+            <label class="sr-only" for="preset" data-i18n="preset_label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ready-made class sets</label>
             <select id="preset"></select>
-            <button class="btn btn-accent" id="addClass" type="button"><span aria-hidden="true">＋</span> <span data-i18n="add_class"></span></button>
+            <button class="btn btn-accent" id="addClass" type="button"><span aria-hidden="true">＋</span> <span data-i18n="add_class">Add class</span></button>
           </div>
         </div>
         <div class="classes" id="classes"></div>
       </div>
       <!-- 3. test -->
       <div class="card test-card" id="testCard">
-        <h2 class="step"><span class="num">3</span><span data-i18n="step_test"></span></h2>
+        <h2 class="step"><span class="num">3</span><span data-i18n="step_test">Test: what does the AI think?</span></h2>
         <div class="winner-box" id="winnerBox">
-          <div class="winner-cap" id="winnerCap" data-i18n="winner_cap" hidden></div>
+          <div class="winner-cap" id="winnerCap" data-i18n="winner_cap" hidden>The AI thinks it is</div>
           <div class="winner idle" id="winner" aria-live="polite"></div>
           <div class="winner-sub" id="winnerSub"></div>
         </div>
@@ -237,80 +238,89 @@
         <p class="muted small" id="votesNote" style="margin-top:12px"></p>
         <div class="test-prev" id="testPrev" hidden>
           <img id="testImg" alt="">
-          <button class="btn btn-sm" id="backLive" type="button" data-i18n="back_live"></button>
+          <button class="btn btn-sm" id="backLive" type="button" data-i18n="back_live">Back to live camera</button>
         </div>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="testPhoto" type="button"><span aria-hidden="true">🖼️</span> <span data-i18n="test_photo"></span></button>
-          <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="speak_result"></span></label>
+          <button class="btn" id="testPhoto" type="button"><span aria-hidden="true">🖼️</span> <span data-i18n="test_photo">Test with a photo</span></button>
+          <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="speak_result">Say the answer aloud</span></label>
         </div>
       </div>
 
     </section>
 
     <div class="tm-bottom">
-      <button class="btn" id="saveModel" type="button"><span aria-hidden="true">💾</span> <span data-i18n="save_model"></span></button>
-      <button class="btn" id="openModel" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_model"></span></button>
+      <button class="btn" id="saveModel" type="button"><span aria-hidden="true">💾</span> <span data-i18n="save_model">Save model (file)</span></button>
+      <button class="btn" id="openModel" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_model">Open saved model</span></button>
       <button class="btn btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
-      <span class="muted small grow" data-i18n="saved_note"></span>
+      <span class="muted small grow" data-i18n="saved_note">Examples are kept only while this page is open. Save the model to a file to use it again later.</span>
     </div>
 
     <details class="card" id="insideBox" style="margin-top:16px">
-      <summary data-i18n="inside_title"></summary>
+      <summary data-i18n="inside_title">What is happening inside the AI?</summary>
       <div class="inside-grid">
         <div>
-          <h3 data-i18n="in1_h"></h3>
-          <p data-i18n="in1"></p>
+          <h3 data-i18n="in1_h">1. Picture → numbers (features)</h3>
+          <p data-i18n="in1">Each camera picture is cut into a square, shrunk to 224 × 224 pixels and given to MobileNet, a neural network that has already learned from about 1.2 million photos. It does not give the answer. It turns the picture into a list of 1,280 numbers called features. Pictures that look alike get similar numbers.</p>
           <div class="fp-wrap" style="margin-top:10px">
             <canvas id="fp" width="640" height="200" aria-hidden="true"></canvas>
-            <p class="tiny muted mb0" style="margin-top:6px" data-i18n="fp_caption"></p>
+            <p class="tiny muted mb0" style="margin-top:6px" data-i18n="fp_caption">Live feature fingerprint: each small square is one of the 1,280 numbers for the current picture (more colour = bigger number). Show something different and watch the pattern change.</p>
           </div>
         </div>
-        <div><h3 data-i18n="in2_h"></h3><p data-i18n="in2"></p></div>
+        <div><h3 data-i18n="in2_h">2. Your examples = training data</h3><p data-i18n="in2">While you hold “Hold to record”, about 10 pictures a second are turned into features and saved under that class. This collection is the training data. The AI has no idea what a “thumbs up” is — it only knows your examples.</p></div>
         <div>
-          <h3 data-i18n="in3_h"></h3><p data-i18n="in3"></p>
+          <h3 data-i18n="in3_h">3. Asking the nearest neighbours (KNN)</h3><p data-i18n="in3">For a new picture, the app finds the K saved examples whose numbers are closest to it. Each neighbour votes for its own class. The class with the most votes wins, and its share of the votes is the confidence.</p>
           <label class="field" style="margin-top:10px"><span id="kLabel"></span>
             <input type="range" id="kRange" min="1" max="20" step="1" value="10">
           </label>
           <p class="tiny muted mb0" id="kNote" hidden></p>
         </div>
-        <div><h3 data-i18n="in4_h"></h3><p data-i18n="in4"></p></div>
-        <div class="callout warning"><h3 data-i18n="in5_h"></h3><p data-i18n="in5"></p></div>
+        <div><h3 data-i18n="in4_h">4. Why more and varied examples help</h3><p data-i18n="in4">If all examples look the same, the AI learns only that one view. Record from near and far, at different angles, with different hands and in different light. Keep the number of examples in each class about equal, otherwise the bigger class collects more votes.</p></div>
+        <div class="callout warning"><h3 data-i18n="in5_h">5. Bias: when the AI learns the wrong thing</h3><p data-i18n="in5">If you train in one room with one person, the AI may learn the wall, the light or a shirt colour instead of the object, and then fail for other people and places. This is called bias. Real AI, like face unlock or medical apps, must be tested with many kinds of people and places to be fair.</p></div>
       </div>
     </details>
 
     <details class="card" id="helpBox" style="margin-top:16px">
-      <summary data-i18n="help_ideas"></summary>
+      <summary data-i18n="help_ideas">How to use · Ideas for the classroom</summary>
       <ul class="tips">
-        <li data-i18n="tip1"></li>
-        <li data-i18n="tip2"></li>
-        <li data-i18n="tip3"></li>
-        <li data-i18n="tip4"></li>
-        <li data-i18n="tip5"></li>
-        <li><strong data-i18n="act_h"></strong> <span data-i18n="act1"></span></li>
-        <li><strong data-i18n="act2_h"></strong> <span data-i18n="act2"></span></li>
+        <li data-i18n="tip1">Press Start camera. For each class, keep “Hold to record” pressed for a few seconds. 30–50 examples per class is a good start.</li>
+        <li data-i18n="tip2">Always add a “Nothing” class (just the background), so the AI has an answer when nothing is shown.</li>
+        <li data-i18n="tip3">No camera, or permission blocked? Use “Upload photos” in each class, then “Test with a photo”.</li>
+        <li data-i18n="tip4">On a smartboard, press Full screen. With a keyboard, hold the number keys 1–5 to record into that class.</li>
+        <li data-i18n="tip5">Prepare a model at home, keep it with “Save model (file)” and open it in class. Pictures never leave this device.</li>
+        <li><strong data-i18n="act_h">Activity — Rock, Paper, Scissors:</strong> <span data-i18n="act1">One group trains the AI, another group tests it. Count how many times out of 10 it is right. Then add more varied examples and test again.</span></li>
+        <li><strong data-i18n="act2_h">Activity — Bias detective:</strong> <span data-i18n="act2">Train with only one student’s hand in one corner of the room. Let others test it in another place or light. Why does it fail? How can you fix it? Fill in the worksheet below.</span></li>
       </ul>
     </details>
 
     <details class="card" id="wsBox" style="margin-top:16px">
-      <summary data-i18n="ws_title"></summary>
+      <summary data-i18n="ws_title">Worksheet: does more data help?</summary>
       <div class="stack">
-        <div class="row no-print"><button class="btn btn-primary" id="printWs" type="button"><span aria-hidden="true">🖨️</span> <span data-i18n="print_ws"></span></button></div>
-        <h2 class="print-only" data-i18n="ws_title"></h2>
-        <div class="ws-head-line"><span data-i18n="ws_name"></span><span data-i18n="ws_class"></span><span data-i18n="ws_date"></span></div>
-        <p data-i18n="ws_intro"></p>
+        <div class="row no-print"><button class="btn btn-primary" id="printWs" type="button"><span aria-hidden="true">🖨️</span> <span data-i18n="print_ws">Print worksheet</span></button></div>
+        <h2 class="print-only" data-i18n="ws_title">Worksheet: does more data help?</h2>
+        <div class="ws-head-line"><span data-i18n="ws_name">Name: ____________</span><span data-i18n="ws_class">Class: ______</span><span data-i18n="ws_date">Date: ________</span></div>
+        <p data-i18n="ws_intro">Train the AI, then test it 10 times. Change one thing at a time (more examples, more people, different light) and write down what happens.</p>
         <div class="scroll-x">
           <table class="table ws-table">
-            <thead><tr><th>#</th><th data-i18n="ws_col_change"></th><th data-i18n="ws_col_examples"></th><th data-i18n="ws_col_where"></th><th data-i18n="ws_col_right"></th></tr></thead>
+            <thead><tr><th>#</th><th data-i18n="ws_col_change">What we changed</th><th data-i18n="ws_col_examples">Examples per class</th><th data-i18n="ws_col_where">Tested by / where</th><th data-i18n="ws_col_right">Right out of 10</th></tr></thead>
             <tbody id="wsRows"></tbody>
           </table>
         </div>
-        <p class="mb0" data-i18n="ws_q1"></p><div class="ws-lines"></div><div class="ws-lines"></div>
-        <p class="mb0" data-i18n="ws_q2"></p><div class="ws-lines"></div><div class="ws-lines"></div>
-        <p class="mb0" data-i18n="ws_q3"></p><div class="ws-lines"></div><div class="ws-lines"></div>
+        <p class="mb0" data-i18n="ws_q1">1. Which class was easiest for the AI? Why?</p><div class="ws-lines"></div><div class="ws-lines"></div>
+        <p class="mb0" data-i18n="ws_q2">2. When did the AI make mistakes? What was different in those pictures?</p><div class="ws-lines"></div><div class="ws-lines"></div>
+        <p class="mb0" data-i18n="ws_q3">3. How would you make this AI work fairly for every student in your school?</p><div class="ws-lines"></div><div class="ws-lines"></div>
       </div>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Teach the Computer (Image AI)</h2>
+    <p>Train your own image AI with the camera or photos, test it live, and learn about features, training data and bias.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Teach the Computer (Image AI) free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

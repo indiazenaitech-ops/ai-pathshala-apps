@@ -234,32 +234,33 @@
 </head>
 <body>
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">Password Strength Lab</h1>
+    <p class="edu-intro" data-i18n="intro">See how fast a computer could guess a password, learn the tricks attackers try first, and make strong passphrases that are easy to remember.</p>
 
     <div class="callout success privacy" id="privacy">
       <span class="pi" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy"></strong><span class="small" data-i18n="privacy_more"></span></p>
+      <p><strong data-i18n="privacy">Everything stays on this device.</strong><span class="small" data-i18n="privacy_more">Your password is never sent, saved or shared, and this page works even without internet. Still, practise with made-up passwords, not your real ones.</span></p>
     </div>
 
     <div class="tabs" role="tablist" id="tabs">
-      <button type="button" role="tab" id="tab-check" data-panel="panel-check" aria-controls="panel-check" aria-selected="true">🔍 <span data-i18n="tab_check"></span></button>
-      <button type="button" role="tab" id="tab-gen" data-panel="panel-gen" aria-controls="panel-gen" aria-selected="false">🎲 <span data-i18n="tab_gen"></span></button>
-      <button type="button" role="tab" id="tab-quiz" data-panel="panel-quiz" aria-controls="panel-quiz" aria-selected="false">🧠 <span data-i18n="tab_quiz"></span></button>
-      <button type="button" role="tab" id="tab-tips" data-panel="panel-tips" aria-controls="panel-tips" aria-selected="false">🛡️ <span data-i18n="tab_tips"></span></button>
+      <button type="button" role="tab" id="tab-check" data-panel="panel-check" aria-controls="panel-check" aria-selected="true">🔍 <span data-i18n="tab_check">Check a password</span></button>
+      <button type="button" role="tab" id="tab-gen" data-panel="panel-gen" aria-controls="panel-gen" aria-selected="false">🎲 <span data-i18n="tab_gen">Passphrase maker</span></button>
+      <button type="button" role="tab" id="tab-quiz" data-panel="panel-quiz" aria-controls="panel-quiz" aria-selected="false">🧠 <span data-i18n="tab_quiz">Quiz</span></button>
+      <button type="button" role="tab" id="tab-tips" data-panel="panel-tips" aria-controls="panel-tips" aria-selected="false">🛡️ <span data-i18n="tab_tips">Safety tips</span></button>
     </div>
 
     <!-- ===================== CHECK ===================== -->
     <section id="panel-check" role="tabpanel" aria-labelledby="tab-check">
       <div class="check-grid">
         <div class="card stack" id="input-card">
-          <label for="pw" class="lbl" data-i18n="pw_label"></label>
+          <label for="pw" class="lbl" data-i18n="pw_label">Type a password to test</label>
           <div class="pw-row">
             <input id="pw" type="password" dir="ltr" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
               data-lpignore="true" data-1p-ignore data-i18n-placeholder="pw_ph">
             <button type="button" class="btn" id="toggle" aria-pressed="false" aria-controls="pw" data-i18n-title="show_aria"><span aria-hidden="true">👁</span> <span id="toggle-txt"></span></button>
             <button type="button" class="btn btn-ghost" id="clear" data-i18n-aria-label="clear_aria" data-i18n-title="clear_aria">✕</button>
           </div>
-          <p class="muted small mb0" data-i18n="examples"></p>
+          <p class="muted small mb0" data-i18n="examples">Or tap an example:</p>
           <div class="examples no-i18n" id="examples"></div>
           <div class="row">
             <button type="button" class="btn btn-sm" id="fs">⛶ <span data-i18n="fullscreen"></span></button>
@@ -271,18 +272,18 @@
       </div>
 
       <details class="card" id="inside" style="margin-top:16px">
-        <summary><strong data-i18n="inside_title"></strong></summary>
+        <summary><strong data-i18n="inside_title">What is happening inside?</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
-          <li data-i18n="inside_1"></li>
-          <li data-i18n="inside_2"></li>
-          <li data-i18n="inside_3"></li>
-          <li data-i18n="inside_4"></li>
+          <li data-i18n="inside_1">Count the choices. Small letters give 26 choices for each character; with capitals, digits and symbols there are up to 95. Simple maths multiplies the choices once for every character.</li>
+          <li data-i18n="inside_2">Spot the patterns. Real attackers do not guess at random. First they try leaked common passwords, words, names, dates, keyboard lines (qwerty), sequences (1234), repeats and look-alike swaps (p@ssw0rd). This app looks for the same patterns.</li>
+          <li data-i18n="inside_3">Multiply. The guesses for each piece are multiplied together. A “bit” is a short way to count them: every extra bit doubles the number of guesses.</li>
+          <li data-i18n="inside_4">Divide by speed. We imagine an attacker who has stolen a file of scrambled passwords and uses powerful graphics cards to try 10 billion guesses every second. Websites usually block you after a few wrong tries, but a stolen file can be attacked at full speed.</li>
         </ol>
-        <p class="callout warning small" data-i18n="inside_5"></p>
-        <h3 data-i18n="scale_title"></h3>
+        <p class="callout warning small" data-i18n="inside_5">This is only an estimate. Our word lists are small, so words we do not know (and words typed in Indian scripts) can look stronger than they really are.</p>
+        <h3 data-i18n="scale_title">Strength scale</h3>
         <div class="scroll-x">
           <table class="table scale" id="scale">
-            <thead><tr><th data-i18n="scale_level"></th><th data-i18n="scale_time"></th></tr></thead>
+            <thead><tr><th data-i18n="scale_level">Level</th><th data-i18n="scale_time">Time to guess it</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -293,44 +294,44 @@
     <section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
       <div class="gen-grid">
         <div class="card stack">
-          <h2 data-i18n="gen_title"></h2>
-          <p class="muted mb0" data-i18n="gen_intro"></p>
+          <h2 data-i18n="gen_title">Make a passphrase</h2>
+          <p class="muted mb0" data-i18n="gen_intro">A passphrase is a few random words joined together. It is long, so it is hard to guess, but easy to remember.</p>
           <div id="phrase" class="phrase no-i18n" aria-live="polite" data-i18n-aria-label="gen_aria" role="status"></div>
           <div class="row">
-            <button type="button" class="btn btn-primary btn-lg" id="gen-new">🎲 <span data-i18n="gen_new"></span></button>
+            <button type="button" class="btn btn-primary btn-lg" id="gen-new">🎲 <span data-i18n="gen_new">New passphrase</span></button>
             <button type="button" class="btn" id="gen-copy">📋 <span data-i18n="copy"></span></button>
-            <button type="button" class="btn" id="gen-test">🔍 <span data-i18n="gen_test"></span></button>
+            <button type="button" class="btn" id="gen-test">🔍 <span data-i18n="gen_test">Check it</span></button>
           </div>
           <div id="gen-strength" class="stack"></div>
         </div>
         <div class="card stack" id="gen-opts">
           <div class="opt-block">
-            <span class="lbl" id="lbl-words" data-i18n="opt_words"></span>
+            <span class="lbl" id="lbl-words" data-i18n="opt_words">Number of words</span>
             <div class="seg" role="group" aria-labelledby="lbl-words" id="seg-words"></div>
           </div>
           <div class="opt-block">
-            <span class="lbl" id="lbl-list" data-i18n="opt_list"></span>
+            <span class="lbl" id="lbl-list" data-i18n="opt_list">Word list</span>
             <div class="seg" role="group" aria-labelledby="lbl-list" id="seg-list">
-              <button type="button" data-v="en" id="list-en" data-i18n="list_en"></button>
-              <button type="button" data-v="hi" id="list-hi" data-i18n="list_hi"></button>
-              <button type="button" data-v="both" id="list-both" data-i18n="list_both"></button>
+              <button type="button" data-v="en" id="list-en" data-i18n="list_en">English</button>
+              <button type="button" data-v="hi" id="list-hi" data-i18n="list_hi">Hindi (Roman letters)</button>
+              <button type="button" data-v="both" id="list-both" data-i18n="list_both">Both</button>
             </div>
           </div>
           <div class="opt-block">
-            <span class="lbl" id="lbl-sep" data-i18n="opt_sep"></span>
+            <span class="lbl" id="lbl-sep" data-i18n="opt_sep">Between words</span>
             <div class="seg" role="group" aria-labelledby="lbl-sep" id="seg-sep">
               <button type="button" data-v="-" id="sep-dash" class="mono">-</button>
               <button type="button" data-v="." id="sep-dot" class="mono">.</button>
               <button type="button" data-v="_" id="sep-under" class="mono">_</button>
-              <button type="button" data-v=" " id="sep-space" data-i18n="sep_space"></button>
-              <button type="button" data-v="" id="sep-none" data-i18n="sep_none"></button>
+              <button type="button" data-v=" " id="sep-space" data-i18n="sep_space">space</button>
+              <button type="button" data-v="" id="sep-none" data-i18n="sep_none">nothing</button>
             </div>
           </div>
-          <label class="check"><input type="checkbox" id="opt-num"> <span data-i18n="opt_number"></span></label>
-          <label class="check"><input type="checkbox" id="opt-caps"> <span data-i18n="opt_caps"></span></label>
-          <p class="callout small mb0" data-i18n="gen_random_note"></p>
-          <p class="callout accent small mb0" data-i18n="gen_memory_tip"></p>
-          <p class="callout warning small mb0" data-i18n="gen_screen_warn"></p>
+          <label class="check"><input type="checkbox" id="opt-num"> <span data-i18n="opt_number">Add a number</span></label>
+          <label class="check"><input type="checkbox" id="opt-caps"> <span data-i18n="opt_caps">Capital first letters</span></label>
+          <p class="callout small mb0" data-i18n="gen_random_note">Words are picked by your browser’s secure random generator, not by a person, so there is no pattern to guess.</p>
+          <p class="callout accent small mb0" data-i18n="gen_memory_tip">To remember it, imagine a funny picture or a little story with the words.</p>
+          <p class="callout warning small mb0" data-i18n="gen_screen_warn">Don’t use a passphrase that others saw on a screen. Make your real one in private.</p>
         </div>
       </div>
     </section>
@@ -339,7 +340,7 @@
     <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
       <div class="card stack" id="quiz"></div>
       <div class="row" style="margin-top:12px">
-        <button type="button" class="btn" id="quiz-print">🖨️ <span data-i18n="quiz_print"></span></button>
+        <button type="button" class="btn" id="quiz-print">🖨️ <span data-i18n="quiz_print">Print worksheet</span></button>
         <button type="button" class="btn btn-ghost" id="reset">↺ <span data-i18n="reset"></span></button>
       </div>
     </section>
@@ -347,47 +348,56 @@
     <!-- ===================== TIPS ===================== -->
     <section id="panel-tips" role="tabpanel" aria-labelledby="tab-tips" hidden>
       <div class="row spread no-print" style="margin-bottom:12px">
-        <p class="muted mb0" data-i18n="tips_sub"></p>
-        <button type="button" class="btn btn-primary" id="print-poster">🖨️ <span data-i18n="print_poster"></span></button>
+        <p class="muted mb0" data-i18n="tips_sub">Print this poster for the computer lab or the class notice board.</p>
+        <button type="button" class="btn btn-primary" id="print-poster">🖨️ <span data-i18n="print_poster">Print poster</span></button>
       </div>
       <article class="card poster" id="poster">
         <header class="poster-head">
           <span class="shield" aria-hidden="true">🔐</span>
-          <h2 data-i18n="tips_title"></h2>
+          <h2 data-i18n="tips_title">Password safety rules</h2>
         </header>
         <ol class="rules" id="rules">
-          <li class="rule"><span class="ri" aria-hidden="true">🗝️</span><div><h3 data-i18n="tip1_t"></h3><p data-i18n="tip1_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">📏</span><div><h3 data-i18n="tip2_t"></h3><p data-i18n="tip2_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🧰</span><div><h3 data-i18n="tip3_t"></h3><p data-i18n="tip3_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">📲</span><div><h3 data-i18n="tip4_t"></h3><p data-i18n="tip4_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🤫</span><div><h3 data-i18n="tip5_t"></h3><p data-i18n="tip5_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🎂</span><div><h3 data-i18n="tip6_t"></h3><p data-i18n="tip6_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🖥️</span><div><h3 data-i18n="tip7_t"></h3><p data-i18n="tip7_d"></p></div></li>
-          <li class="rule"><span class="ri" aria-hidden="true">🔄</span><div><h3 data-i18n="tip8_t"></h3><p data-i18n="tip8_d"></p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🗝️</span><div><h3 data-i18n="tip1_t">One password, one account</h3><p data-i18n="tip1_d">If one website is hacked, criminals try the same password on your email, social media and bank. Different passwords stop this.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">📏</span><div><h3 data-i18n="tip2_t">Long beats clever</h3><p data-i18n="tip2_d">Use 5 or more random words, or 12+ random characters. Length matters more than swapping letters for symbols.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🧰</span><div><h3 data-i18n="tip3_t">Use a password manager</h3><p data-i18n="tip3_d">A password manager (like the one built into your phone or browser) remembers strong passwords for you. You remember only one strong passphrase.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">📲</span><div><h3 data-i18n="tip4_t">Turn on 2-step verification</h3><p data-i18n="tip4_d">Then a stolen password alone is not enough. Turn it on for email, WhatsApp (two-step PIN), Instagram and other important accounts.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🤫</span><div><h3 data-i18n="tip5_t">Never share an OTP</h3><p data-i18n="tip5_d">Bank staff, police, delivery agents or “customer care” will never ask for your OTP, PIN or password. Anyone who asks is a fraud.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🎂</span><div><h3 data-i18n="tip6_t">Keep it impersonal</h3><p data-i18n="tip6_d">No names, birthdays, phone numbers, pet names or favourite cricketers. These are easy to find on social media.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🖥️</span><div><h3 data-i18n="tip7_t">Careful on shared computers</h3><p data-i18n="tip7_d">In a cyber café or computer lab, don’t tick “remember password”, and always log out.</p></div></li>
+          <li class="rule"><span class="ri" aria-hidden="true">🔄</span><div><h3 data-i18n="tip8_t">Change it after a leak</h3><p data-i18n="tip8_d">If a website says its data leaked, or you told someone your password, change it at once, everywhere you used it.</p></div></li>
         </ol>
         <div class="helpline">
           <span class="hl-big" dir="ltr">1930</span>
-          <div><h3 data-i18n="help_title"></h3><p data-i18n="help_text"></p></div>
+          <div><h3 data-i18n="help_title">Cyber fraud? Get help fast</h3><p data-i18n="help_text">Call 1930 (National Cyber Crime Helpline) or report at cybercrime.gov.in</p></div>
         </div>
-        <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title"></span></div>
+        <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title">Password Strength Lab</span></div>
       </article>
     </section>
 
     <section id="worksheet" aria-hidden="true"></section>
 
     <details class="card" id="howto" style="margin-top:18px">
-      <summary><strong data-i18n="howto_title"></strong></summary>
+      <summary><strong data-i18n="howto_title">How to use / Ideas for the classroom</strong></summary>
       <ul>
-        <li data-i18n="how1"></li>
-        <li data-i18n="how2"></li>
-        <li data-i18n="how3"></li>
-        <li data-i18n="how4"></li>
-        <li data-i18n="how5"></li>
-        <li data-i18n="how6"></li>
+        <li data-i18n="how1">Type any made-up password, or tap an example. Press Show to see the pieces an attacker would spot.</li>
+        <li data-i18n="how2">Read “Problems found”, change the password, and watch the guessing time grow.</li>
+        <li data-i18n="how3">In Passphrase maker, choose the number of words and press New passphrase. Then press Check it.</li>
+        <li data-i18n="how4">Class activity: each group writes 3 made-up passwords on the board. The class ranks them from weakest to strongest, then checks them here on the smartboard.</li>
+        <li data-i18n="how5">Play the Quiz in pairs, or print the worksheet for homework.</li>
+        <li data-i18n="how6">Print the Safety tips poster for the computer lab or notice board.</li>
       </ul>
     </details>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Password Strength Lab</h2>
+    <p>See how fast a password can be guessed, spot the patterns attackers try first, and make strong passphrases. All on your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Password Strength Lab free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>

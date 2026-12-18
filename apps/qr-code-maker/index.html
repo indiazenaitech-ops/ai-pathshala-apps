@@ -185,131 +185,132 @@
 </head>
 <body class="pm-single">
   <main id="app">
-    <p class="edu-intro" data-i18n="intro"></p>
+<h1 class="edu-static-title" id="edu-static-title">QR Code Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make QR codes for links, homework, Wi-Fi and contacts, print a sheet of codes, and see how a QR code stores data.</p>
 
     <div class="qr-layout">
       <section class="card qr-input stack" aria-labelledby="hType">
-        <h2 id="hType" data-i18n="h_type"></h2>
+        <h2 id="hType" data-i18n="h_type">What should the code hold?</h2>
         <div class="qr-types" id="types" role="group" data-i18n-aria-label="types_aria"></div>
         <div id="fields" class="qr-fields"></div>
         <div class="field">
-          <label for="f-caption" data-i18n="f_caption"></label>
+          <label for="f-caption" data-i18n="f_caption">Caption under the code</label>
           <input id="f-caption" type="text" dir="auto" maxlength="80" autocomplete="off">
-          <span class="hint" data-i18n="f_caption_hint"></span>
+          <span class="hint" data-i18n="f_caption_hint">Printed below the code so people know what it opens. Leave empty for no caption.</span>
         </div>
         <details class="qr-inside" id="insideBox" open>
-          <summary data-i18n="payload_title"></summary>
+          <summary data-i18n="payload_title">What is stored inside the code?</summary>
           <pre id="payload" dir="auto"></pre>
-          <p class="small muted" data-i18n="payload_hint"></p>
-          <button type="button" class="btn btn-sm" id="btnCopyText" data-i18n="btn_copy_text"></button>
+          <p class="small muted" data-i18n="payload_hint">A phone reads exactly this text. The start tells it what to do: https:// opens a website, tel: makes a call, WIFI: joins a network, mailto: writes an email, BEGIN:VCARD saves a contact.</p>
+          <button type="button" class="btn btn-sm" id="btnCopyText" data-i18n="btn_copy_text">Copy text</button>
         </details>
-        <p class="tiny muted qr-privacy">🔒 <span data-i18n="privacy_note"></span></p>
+        <p class="tiny muted qr-privacy">🔒 <span data-i18n="privacy_note">Codes are made on this device. Nothing you type is sent anywhere.</span></p>
       </section>
 
       <section class="card qr-preview" aria-labelledby="hPreview">
-        <h2 id="hPreview" data-i18n="h_preview"></h2>
+        <h2 id="hPreview" data-i18n="h_preview">Your QR code</h2>
         <div class="qr-canvas-wrap"><canvas id="qrCanvas" class="no-i18n" role="img" width="300" height="300"></canvas></div>
         <div class="qr-status" id="qrStatus" aria-live="polite"></div>
         <div class="qr-info" id="qrInfo"></div>
         <div class="qr-actions">
-          <button type="button" class="btn btn-primary wide" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png"></span></button>
-          <button type="button" class="btn" id="btnCopyImg"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_img"></span></button>
+          <button type="button" class="btn btn-primary wide" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">Download PNG</span></button>
+          <button type="button" class="btn" id="btnCopyImg"><span aria-hidden="true">⧉</span> <span data-i18n="btn_copy_img">Copy image</span></button>
           <button type="button" class="btn" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
-          <button type="button" class="btn" id="btnBig"><span aria-hidden="true">⛶</span> <span data-i18n="btn_big"></span></button>
-          <button type="button" class="btn" id="btnSvg"><span aria-hidden="true">⬇</span> <span data-i18n="btn_svg"></span></button>
-          <button type="button" class="btn btn-accent wide" id="btnAdd"><span aria-hidden="true">＋</span> <span data-i18n="btn_add"></span></button>
+          <button type="button" class="btn" id="btnBig"><span aria-hidden="true">⛶</span> <span data-i18n="btn_big">Show on big screen</span></button>
+          <button type="button" class="btn" id="btnSvg"><span aria-hidden="true">⬇</span> <span data-i18n="btn_svg">Download SVG</span></button>
+          <button type="button" class="btn btn-accent wide" id="btnAdd"><span aria-hidden="true">＋</span> <span data-i18n="btn_add">Add to poster sheet</span></button>
         </div>
       </section>
 
       <section class="card qr-options stack" aria-labelledby="hOptions">
-        <h2 id="hOptions" data-i18n="h_options"></h2>
+        <h2 id="hOptions" data-i18n="h_options">Look and size</h2>
         <div class="field">
-          <label class="qr-range-lbl" for="o-size"><span data-i18n="o_size"></span> <output id="o-size-out" class="badge" for="o-size"></output></label>
+          <label class="qr-range-lbl" for="o-size"><span data-i18n="o_size">Image size</span> <output id="o-size-out" class="badge" for="o-size"></output></label>
           <input type="range" id="o-size" min="200" max="1200" step="50">
         </div>
         <div class="field">
-          <div class="qr-lbl" id="eclLbl" data-i18n="o_ecl"></div>
+          <div class="qr-lbl" id="eclLbl" data-i18n="o_ecl">Error correction</div>
           <div class="seg" id="eclSeg" role="group" aria-labelledby="eclLbl"></div>
-          <span class="hint" data-i18n="o_ecl_hint"></span>
+          <span class="hint" data-i18n="o_ecl_hint">Higher levels still scan when part of the code is torn, dirty or covered, but the code gets more squares. M suits most uses; choose H for posters that stay on a wall for months.</span>
         </div>
         <div class="qr-colors">
-          <label class="qr-color" for="o-fg"><input type="color" id="o-fg"> <span data-i18n="o_fg"></span></label>
-          <label class="qr-color" for="o-bg"><input type="color" id="o-bg"> <span data-i18n="o_bg"></span></label>
-          <button type="button" class="btn btn-sm" id="o-swap"><span aria-hidden="true">⇄</span> <span data-i18n="o_swap"></span></button>
-          <button type="button" class="btn btn-sm" id="o-bw" data-i18n="o_bw"></button>
+          <label class="qr-color" for="o-fg"><input type="color" id="o-fg"> <span data-i18n="o_fg">Code colour</span></label>
+          <label class="qr-color" for="o-bg"><input type="color" id="o-bg"> <span data-i18n="o_bg">Background</span></label>
+          <button type="button" class="btn btn-sm" id="o-swap"><span aria-hidden="true">⇄</span> <span data-i18n="o_swap">Swap colours</span></button>
+          <button type="button" class="btn btn-sm" id="o-bw" data-i18n="o_bw">Black on white</button>
         </div>
         <div class="callout warning small" id="colorWarn" role="status" hidden></div>
         <div class="field">
-          <label class="qr-range-lbl" for="o-margin"><span data-i18n="o_margin"></span> <output id="o-margin-out" class="badge" for="o-margin"></output></label>
+          <label class="qr-range-lbl" for="o-margin"><span data-i18n="o_margin">Margin (quiet zone)</span> <output id="o-margin-out" class="badge" for="o-margin"></output></label>
           <input type="range" id="o-margin" min="0" max="10" step="1">
-          <span class="hint" data-i18n="o_margin_hint"></span>
+          <span class="hint" data-i18n="o_margin_hint">The empty border helps the camera find the code. The standard is 4 squares.</span>
         </div>
-        <label class="check"><input type="checkbox" id="o-parts"> <span data-i18n="o_parts"></span></label>
+        <label class="check"><input type="checkbox" id="o-parts"> <span data-i18n="o_parts">Show the parts of a QR code (learning colours)</span></label>
         <ul class="parts-legend" id="partsLegend" hidden>
-          <li><span class="sw" style="background:#d9480f"></span><span data-i18n="part_finder"></span></li>
-          <li><span class="sw" style="background:#2b8a3e"></span><span data-i18n="part_timing"></span></li>
-          <li><span class="sw" style="background:#6741d9"></span><span data-i18n="part_align"></span></li>
-          <li><span class="sw" style="background:#c2255c"></span><span data-i18n="part_format"></span></li>
-          <li><span class="sw" style="background:#1971c2"></span><span data-i18n="part_version"></span></li>
-          <li><span class="sw" style="background:#111111"></span><span data-i18n="part_data"></span></li>
-          <li><span class="sw" style="background:#fff3bf"></span><span data-i18n="part_quiet"></span></li>
+          <li><span class="sw" style="background:#d9480f"></span><span data-i18n="part_finder">Finder patterns — the 3 big squares that tell the camera where the code is and which way is up.</span></li>
+          <li><span class="sw" style="background:#2b8a3e"></span><span data-i18n="part_timing">Timing lines — dotted lines that help count the rows and columns.</span></li>
+          <li><span class="sw" style="background:#6741d9"></span><span data-i18n="part_align">Alignment marks — small squares that help read the code when the paper is curved or tilted.</span></li>
+          <li><span class="sw" style="background:#c2255c"></span><span data-i18n="part_format">Format info — the error-correction level and mask, stored twice for safety.</span></li>
+          <li><span class="sw" style="background:#1971c2"></span><span data-i18n="part_version">Version info — the size of the code (only in big codes, version 7 and up).</span></li>
+          <li><span class="sw" style="background:#111111"></span><span data-i18n="part_data">Data — your message as dark (1) and light (0) squares, plus extra repair bytes.</span></li>
+          <li><span class="sw" style="background:#fff3bf"></span><span data-i18n="part_quiet">Quiet zone — the empty margin around the code.</span></li>
         </ul>
       </section>
     </div>
 
     <section class="card stack" id="sheetCard" aria-labelledby="hSheet">
       <div class="row spread no-print">
-        <h2 id="hSheet" class="mb0" data-i18n="h_sheet"></h2>
+        <h2 id="hSheet" class="mb0" data-i18n="h_sheet">Poster sheet</h2>
         <span class="badge primary" id="sheetCount"></span>
       </div>
-      <p class="muted no-print mb0" data-i18n="sheet_intro"></p>
+      <p class="muted no-print mb0" data-i18n="sheet_intro">Put many QR codes on one page — lab stations, a treasure hunt, a science fair — then print and cut them out.</p>
       <div class="sheet-controls no-print">
         <div class="field grow">
-          <label for="sheetHeading" data-i18n="sheet_heading"></label>
+          <label for="sheetHeading" data-i18n="sheet_heading">Sheet heading</label>
           <input id="sheetHeading" type="text" dir="auto" maxlength="90" autocomplete="off" data-i18n-placeholder="sheet_heading_ph">
         </div>
         <div class="field">
-          <div class="qr-lbl" id="colsLbl" data-i18n="sheet_cols"></div>
+          <div class="qr-lbl" id="colsLbl" data-i18n="sheet_cols">Codes per row</div>
           <div class="seg" id="colsSeg" role="group" aria-labelledby="colsLbl">
             <button type="button" data-cols="2" id="cols-2">2</button><button type="button" data-cols="3" id="cols-3">3</button><button type="button" data-cols="4" id="cols-4">4</button>
           </div>
         </div>
       </div>
       <div class="sheet-checks no-print">
-        <label class="check"><input type="checkbox" id="sheetShowText"> <span data-i18n="sheet_show_text"></span></label>
-        <label class="check"><input type="checkbox" id="sheetNumbers"> <span data-i18n="sheet_numbers"></span></label>
+        <label class="check"><input type="checkbox" id="sheetShowText"> <span data-i18n="sheet_show_text">Show what each code contains</span></label>
+        <label class="check"><input type="checkbox" id="sheetNumbers"> <span data-i18n="sheet_numbers">Number the codes</span></label>
       </div>
-      <p class="callout small no-print mb0" id="sheetSecret" data-i18n="secret_note" hidden></p>
+      <p class="callout small no-print mb0" id="sheetSecret" data-i18n="secret_note" hidden>Treasure-hunt clues (🔒) are not printed under their codes, so players have to scan them.</p>
       <div class="row no-print">
-        <button type="button" class="btn btn-primary" id="btnSheetPrint"><span aria-hidden="true">🖨</span> <span data-i18n="sheet_print"></span></button>
-        <button type="button" class="btn" id="btnSheetSample"><span aria-hidden="true">🗺</span> <span data-i18n="sheet_sample"></span></button>
-        <button type="button" class="btn btn-danger" id="btnSheetClear" data-i18n="sheet_clear"></button>
+        <button type="button" class="btn btn-primary" id="btnSheetPrint"><span aria-hidden="true">🖨</span> <span data-i18n="sheet_print">Print sheet</span></button>
+        <button type="button" class="btn" id="btnSheetSample"><span aria-hidden="true">🗺</span> <span data-i18n="sheet_sample">Add treasure-hunt sample</span></button>
+        <button type="button" class="btn btn-danger" id="btnSheetClear" data-i18n="sheet_clear">Clear sheet</button>
       </div>
       <h2 class="sheet-h print-only no-i18n" id="sheetH" dir="auto"></h2>
-      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty"></p>
+      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">No codes yet. Make a code above and press "Add to poster sheet", or try the treasure-hunt sample.</p>
       <div class="sheet-grid" id="sheetGrid"></div>
-      <p class="print-only tiny sheet-foot" data-i18n="made_with"></p>
+      <p class="print-only tiny sheet-foot" data-i18n="made_with">Made free with AI Pathshala · QR Code Maker</p>
     </section>
 
     <details class="card qr-help">
-      <summary data-i18n="help_title"></summary>
+      <summary data-i18n="help_title">How to use · Ideas for the classroom</summary>
       <ul>
-        <li data-i18n="tip_1"></li>
-        <li data-i18n="tip_2"></li>
-        <li data-i18n="tip_3"></li>
-        <li data-i18n="tip_4"></li>
-        <li data-i18n="tip_5"></li>
-        <li data-i18n="tip_6"></li>
+        <li data-i18n="tip_1">Pick a type, fill in the boxes, and the code updates at once. Test it with a phone camera or Google Lens before you print.</li>
+        <li data-i18n="tip_2">Size rule: a code can be scanned from about 10 times its width. A 5 cm code works from about 50 cm. For a classroom wall, print it 15–20 cm wide, or use "Show on big screen" on the smartboard.</li>
+        <li data-i18n="tip_3">Classroom activity, QR treasure hunt: add the sample and print it. Hand out Station 1, stick Station 2 near the drinking water, Station 3 in the library and Station 4 by the biggest tree. Teams scan each code to find the next place.</li>
+        <li data-i18n="tip_4">Add a code to a worksheet or notice that opens an NCERT chapter, a revision video or a Google Form quiz.</li>
+        <li data-i18n="tip_5">Text, Wi-Fi and contact codes work without internet: everything is stored in the code itself. Hindi, Tamil, Urdu and other scripts are stored as UTF-8.</li>
+        <li data-i18n="tip_6">Safety lesson: a QR code can hide any link. Read the link your phone shows before you open it. You never need to scan a QR code or enter your UPI PIN to receive money; scanning is only for paying.</li>
       </ul>
     </details>
     <details class="card qr-help">
-      <summary data-i18n="learn_title"></summary>
+      <summary data-i18n="learn_title">How does a QR code work?</summary>
       <ol>
-        <li data-i18n="learn_1"></li>
-        <li data-i18n="learn_2"></li>
-        <li data-i18n="learn_3"></li>
-        <li data-i18n="learn_4"></li>
-        <li data-i18n="learn_5"></li>
+        <li data-i18n="learn_1">QR stands for "Quick Response". It was invented in Japan in 1994 to keep track of car parts in factories.</li>
+        <li data-i18n="learn_2">Your text is changed into bytes, that is, 0s and 1s. In the data area, a dark square means 1 and a light square means 0.</li>
+        <li data-i18n="learn_3">Extra error-correction bytes are added using Reed–Solomon maths. With them, a phone can still read the code even if part of it is missing.</li>
+        <li data-i18n="learn_4">A mask pattern flips some squares so there are no big empty or dark patches. This app tries all 8 masks and keeps the one that is easiest to scan.</li>
+        <li data-i18n="learn_5">A bigger message needs a bigger version: version 1 is 21×21 squares and version 40 is 177×177.</li>
       </ol>
     </details>
 
@@ -319,6 +320,15 @@
     </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About QR Code Maker</h2>
+    <p>Make QR codes for links, text in any language, Wi-Fi, phone and contacts, and print poster sheets. Works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is QR Code Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>
@@ -337,7 +347,7 @@
   <div class="qr-big" id="bigView" role="dialog" aria-modal="true" aria-labelledby="bigHint" hidden>
     <button type="button" class="btn big-close" id="bigClose"><span aria-hidden="true">✕</span> <span data-i18n="close"></span></button>
     <canvas id="bigCanvas" class="no-i18n" width="10" height="10"></canvas>
-    <p class="big-hint" id="bigHint" data-i18n="big_hint"></p>
+    <p class="big-hint" id="bigHint" data-i18n="big_hint">Scan with a phone camera or Google Lens</p>
   </div>
 
   <script src="../../shared/edu.js"></script>
