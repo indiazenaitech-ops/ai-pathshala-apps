@@ -161,7 +161,7 @@
         el('span', { class: 'app-n', 'aria-hidden': 'true', text: EDU.fmt(i + 1) }),
         el('span', { class: 'app-aud', text: gradesLabel(a) })),
       el('div', { class: 'app-name' },
-        el('span', { class: 'ic', 'aria-hidden': 'true', text: a.icon }),
+        EDU.ic3d(a.slug, a.icon, 'ic'),
         el('h3', null, marked(a.title))),
       el('p', { text: a.desc }),
       el('span', { class: 'cat-tag', text: '# ' + t('cat_' + a.category) + (needs ? ' · ' + needs : '') }),
@@ -171,7 +171,7 @@
   /* small card for the rows */
   function mini(a, isNew) {
     return el('a', { class: 'mini', href: appHref(a.slug), 'data-app': a.slug, style: { '--cat': catVar(a) } },
-      el('span', { class: 'm-ic', 'aria-hidden': 'true', text: a.icon }),
+      EDU.ic3d(a.slug, a.icon, 'm-ic'),
       el('span', { class: 'm-t', text: a.title }),
       isNew ? el('span', { class: 'm-new', text: t('new_badge') }) : null);
   }
@@ -276,7 +276,7 @@
     var box = $('#orbit'); if (!box || !ready()) return;
     box.innerHTML = '';
     ORBIT.map(function (s) { return BY[s]; }).filter(Boolean).forEach(function (a) {
-      box.appendChild(el('a', { class: 'orb', href: appHref(a.slug), tabindex: '-1', 'data-tip': a.title, text: a.icon }));
+      box.appendChild(el('a', { class: 'orb', href: appHref(a.slug), tabindex: '-1', 'data-tip': a.title }, EDU.ic3d(a.slug, a.icon)));
     });
   }
   /* "Surprise me": a little slot machine that lands on one tool */
@@ -291,7 +291,7 @@
     var timer = null;
     function land() {
       var a = EDU.pick(pool);
-      ic.className = 'sp-ic landed'; ic.textContent = a.icon;
+      ic.className = 'sp-ic landed'; ic.textContent = ''; ic.appendChild(EDU.ic3d(a.slug, a.icon));
       name.textContent = a.title; desc.textContent = a.desc;
       open.href = appHref(a.slug); open.removeAttribute('aria-disabled'); again.disabled = false;
     }
@@ -441,7 +441,19 @@
     e.preventDefault(); window.scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); qEl.focus({ preventScroll: true });
   });
 
-  /* cards lean a little towards the pointer, with a soft light under it (mouse only) */
+  /* the floating hero icons drift with the mouse, near ones more than far ones (home-fx.css: --d per icon) */
+  (function heroDepth() {
+    var hero = $('.lib-hero'), orbit = $('#orbit');
+    if (!hero || !orbit || CALM) return;
+    var raf = 0, px = 0, py = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = hero.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - .5) * 2; py = ((e.clientY - r.top) / r.height - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; orbit.style.setProperty('--px', px.toFixed(3)); orbit.style.setProperty('--py', py.toFixed(3)); });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { orbit.style.setProperty('--px', 0); orbit.style.setProperty('--py', 0); });
+  })();  /* cards lean a little towards the pointer, with a soft light under it (mouse only) */
   (function tilt() {
     var list = $('#list');
     if (CALM || !list || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;

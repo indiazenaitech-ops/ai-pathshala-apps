@@ -120,3 +120,27 @@
 .nt-ic.nt-3d, .nt-who .nt-ic.nt-3d { background: none; box-shadow: none; width: 48px; height: 48px; }
 .nt-3d img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 4px rgba(20, 30, 35, .18)); }
 @media (max-width: 600px) { .nt-ic.nt-3d, .nt-who .nt-ic.nt-3d { width: 40px; height: 40px; } }
+
+/* Depth (December 2026): tiles are raised slabs that tilt towards the pointer (edu.js sets --rx/--ry/--mx/--my),
+   with a moving sheen, and their 3D icon lifts off the card. Mouse only; nothing moves with reduced motion. */
+.nav-tile, .hub-app { transform-style: preserve-3d; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 3px 0 -1px color-mix(in srgb, var(--cat, var(--primary)) 22%, var(--border)), 0 16px 26px -18px rgba(20, 30, 35, .45);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .2s; }
+.nav-tile::after, .hub-app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .7), transparent 55%); }
+.hub-app { position: relative; }
+.nav-tile:hover, .hub-app:hover { transform: translateY(-5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 5px 0 -1px color-mix(in srgb, var(--cat, var(--primary)) 30%, var(--border)), 0 26px 34px -18px rgba(20, 30, 35, .5); }
+.nav-tile.t3d, .hub-app.t3d { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .08s linear, box-shadow .3s, border-color .2s; }
+.nav-tile:hover::after, .hub-app:hover::after { opacity: 1; }
+.nav-tile .nt-ic, .hub-app .ic { transition: transform .4s cubic-bezier(.2, .8, .2, 1.4); }
+.nav-tile:hover .nt-ic, .hub-app:hover .ic { transform: translateZ(30px) translateY(-4px) scale(1.16) rotate(-5deg); }
+.nt-ic.nt-3d img, .nt-who .nt-ic.nt-3d img { filter: drop-shadow(0 6px 6px rgba(20, 30, 35, .28)); transition: filter .4s; }
+.nav-tile:hover .nt-3d img { filter: drop-shadow(0 14px 10px rgba(20, 30, 35, .26)); }
+.nt-who .nt-ic.nt-3d { width: 60px; height: 60px; margin-top: -4px; }
+.hub-app .ic.i3d img { width: 100%; height: 100%; }
+.hub-app:hover .ic.i3d img { transform: none; }
+:root[data-theme="dark"] .nav-tile, :root[data-theme="dark"] .hub-app { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 0 -1px rgba(0, 0, 0, .5), 0 16px 26px -18px rgba(0, 0, 0, .8); }
+:root[data-theme="dark"] .nav-tile::after, :root[data-theme="dark"] .hub-app::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .1), transparent 55%); }
+@media (max-width: 600px) { .nt-who .nt-ic.nt-3d { width: 50px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .nav-tile.t3d, .hub-app.t3d, .nav-tile:hover .nt-ic, .hub-app:hover .ic { transform: none; } }

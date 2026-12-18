@@ -101,8 +101,15 @@ function newest(apps) {
   const fresh = dated.filter(a => top - (Date.parse(a.added) || 0) <= 21 * 86400000);
   return (fresh.length >= 6 ? fresh : dated).slice(0, 14);
 }
+/* a tool's 3D icon (shared/img/app3d/<slug>.webp, Microsoft Fluent Emoji 3D, MIT); base = path from the page to the site root */
+const APP3D = new Set(fs.readdirSync(path.join(ROOT, 'shared', 'img', 'app3d')).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)));
+function ic3d(a, base, cls) {
+  return APP3D.has(a.slug)
+    ? `<span class="${cls} i3d" aria-hidden="true" data-emoji="${esc(a.icon)}"><img src="${base}shared/img/app3d/${a.slug}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>`
+    : `<span class="${cls}" aria-hidden="true">${esc(a.icon)}</span>`;
+}
 function mini(a, l, isNew) {
-  return `<a class="mini" href="apps/${a.slug}/" data-app="${a.slug}"><span class="m-ic" aria-hidden="true">${esc(a.icon)}</span><span class="m-t">${esc(loc(a.title, l))}</span>${isNew ? `<span class="m-new">${esc(hs(l, 'new_badge'))}</span>` : ''}</a>`;
+  return `<a class="mini" href="apps/${a.slug}/" data-app="${a.slug}">${ic3d(a, l === 'en' ? '' : '../', 'm-ic')}<span class="m-t">${esc(loc(a.title, l))}</span>${isNew ? `<span class="m-new">${esc(hs(l, 'new_badge'))}</span>` : ''}</a>`;
 }
 function homeShelf(apps, l, which) {
   const by = Object.fromEntries(apps.map(a => [a.slug, a]));
@@ -131,4 +138,4 @@ function homeLd(apps, l) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-module.exports = { ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest };
+module.exports = { ic3d, ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest };

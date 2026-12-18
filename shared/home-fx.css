@@ -174,3 +174,39 @@ mark.hit { background: color-mix(in srgb, var(--accent) 26%, transparent); color
 [dir="rtl"] .nav-all .btn-primary:hover .arrow { transform: translateX(-4px) scaleX(-1); }
 @media (max-width: 600px) { .lib-hero h1#home-title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); } .hero-fx::after { background-size: 18px 18px; } }
 :root[lang="ur"] .lib-hero h1#home-title { letter-spacing: 0; line-height: 1.9; }
+
+/* Depth (December 2026): the floating hero icons are 3D objects at three depths that drift with the pointer
+   (home.js sets --px/--py on #orbit), the row and result icons are 3D and lift on hover. */
+.orb { background: none !important; border: 0 !important; box-shadow: none !important; width: 78px; height: 78px; font-size: 2.6rem;
+  transform: translate(calc(var(--px, 0) * var(--d, 14px)), calc(var(--py, 0) * var(--d, 14px))); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.orb .i3d img { width: 100%; height: 100%; filter: drop-shadow(0 16px 14px rgba(20, 30, 35, .28)); }
+.orb:hover .i3d img { transform: scale(1.15) rotate(-6deg); }
+.orb:nth-child(1), .orb:nth-child(5) { width: 92px; height: 92px; --d: 26px; }
+.orb:nth-child(3), .orb:nth-child(7) { width: 84px; height: 84px; --d: 20px; }
+.orb:nth-child(2), .orb:nth-child(6) { width: 58px; height: 58px; --d: 7px; opacity: .8; filter: blur(.6px) saturate(.9); }
+.orb:nth-child(4), .orb:nth-child(8) { width: 64px; height: 64px; --d: 10px; }
+.mini .m-ic.i3d img { width: 100%; height: 100%; }
+.mini:hover .m-ic.i3d { transform: none; }
+.mini:hover .m-ic.i3d img { transform: translateY(-4px) scale(1.15) rotate(-6deg); }
+.app-card .ic.i3d { display: inline-grid; }
+.app-card .ic.i3d img { width: 1.6em; height: 1.6em; }
+.sp-ic .i3d img { width: 5rem; height: 5rem; filter: drop-shadow(0 14px 12px rgba(20, 30, 35, .3)); }
+/* phones, tablets and touch screens: the same 3D icons float in a row above the title */
+@media (max-width: 1099px), (hover: none) {
+  .hero-orbit { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 2.4vw, 20px); height: 80px; margin: -4px auto 12px; }
+  .orb { position: relative; display: grid; place-items: center; text-decoration: none; -webkit-tap-highlight-color: transparent;
+    animation: orb-in .6s cubic-bezier(.2, .8, .2, 1) both, orb-float 6s ease-in-out infinite alternate; }
+  .orb, .orb:nth-child(n) { width: 50px; height: 50px; --d: 0px; opacity: 1; filter: none; }
+  .orb:nth-child(1), .orb:nth-child(5) { width: 66px; height: 66px; }
+  .orb:nth-child(3), .orb:nth-child(7) { width: 58px; height: 58px; }
+  .orb:nth-child(2), .orb:nth-child(6) { width: 42px; height: 42px; opacity: .85; }
+  .orb:nth-child(2) { animation-delay: .1s, -3s; animation-duration: .6s, 7.5s; }
+  .orb:nth-child(3) { animation-delay: .2s, -2s; animation-duration: .6s, 5.5s; }
+  .orb:nth-child(4) { animation-delay: .3s, -4s; animation-duration: .6s, 8s; }
+  .orb:nth-child(5) { order: -1; animation-delay: .05s, -2.5s; animation-duration: .6s, 7s; }
+  .orb:nth-child(6) { animation-delay: .25s, -.5s; }
+  .orb:nth-child(7) { animation-delay: .35s, -3.5s; animation-duration: .6s, 8.5s; }
+  .orb:nth-child(8) { animation-delay: .4s, -1.5s; animation-duration: .6s, 5s; }
+}
+@media (max-width: 420px) { .orb:nth-child(n+7) { display: none; } .hero-orbit { height: 70px; } }
+@media (prefers-reduced-motion: reduce) { .orb { transform: none; transition: none; } }

@@ -93,6 +93,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   phrase, it scores each word on its own (typos, old addresses).
 - **Footer**: a "Popular topics" column (home pages only: names from `home-strings.js`) and Sign in + Press kit links.
 - **3D icons on the topic tiles**: `shared/img/hub3d/<hub id>.webp` (Microsoft Fluent Emoji 3D, MIT, notice in that folder's LICENSE.txt). `tools/site_blocks.js` `tile()` uses one when the file exists, else the emoji; the builders pass the folder's path from each page.
+- **3D icons for every tool** (18 Dec): `shared/img/app3d/<slug>.webp` (Fluent Emoji 3D, MIT), drawn by `EDU.ic3d(slug, emoji, cls)` in scripts and `B.ic3d(app, base, cls)` (`tools/site_blocks.js`) in built pages; a missing picture falls back to the emoji. A new app needs its icon: find its emoji's Fluent 3D PNG (github.com/microsoft/fluentui-emoji, `assets/<Name>/3D/`) and save it as 96 px WebP. Tiles tilt towards the mouse (`edu.js`, styles at the end of `hub.css`); the hero icons float at three depths (`home-fx.css`).
+- **Videos page in groups** (18 Dec): every public video of the channel is in `VIDEOS` in `shared/videos.js` with its group (`cat`), Short or not and the tool it shows; group labels `vid_c_*` in `EDU.COMMON`; group pictures `shared/img/vid3d/`.
 - The home `<title>` says "175+" while the heading says 179 on purpose: `roundCount` keeps the title from changing
   with every new app.
 

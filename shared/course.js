@@ -51,7 +51,7 @@ window.EDU_COURSE = [
     open.addEventListener('click', function () { setDone(slug, true); });
     return el('li', { class: 'c-lesson' + (done ? ' done' : '') + (slug === nextSlug ? ' next' : ''), id: 'lesson-' + slug },
       check,
-      el('span', { class: 'ic', 'aria-hidden': 'true', text: a.icon }),
+      EDU.ic3d(slug, a.icon, 'ic'),
       el('div', { class: 'txt' }, el('b', { text: loc(a.title) }), el('span', { text: loc(a.desc) })),
       open);
   }

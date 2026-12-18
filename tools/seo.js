@@ -67,7 +67,7 @@ function related(app, apps, n) {
 function relatedBlock(app, apps, lang) {
   const C = (DATA.common && (DATA.common[lang] || DATA.common.en)) || { rel_title: 'More free tools like this', rel_all: 'See all free tools' };
   const items = related(app, apps, 6).map(a =>
-    `      <li><a href="../${a.slug}/"><span class="ic" aria-hidden="true">${esc(a.icon)}</span><span>${esc((a.title && a.title[lang]) || a.title.en)}</span></a></li>`);
+    `      <li><a href="../${a.slug}/">${B.ic3d(a, lang === 'en' ? '../../' : '../../../', 'ic')}<span>${esc((a.title && a.title[lang]) || a.title.en)}</span></a></li>`);
   if (!items.length) return '';
   /* the topic pages this tool is listed on: its category first, then the task pages (PDF tools, calculators ...) */
   const hubs = HUBS.hubsOf(app).map(h => `<a href="../../free/${h.id}/"><span aria-hidden="true">${h.icon}</span> ${esc(B.hubName(h, lang))}</a>`);

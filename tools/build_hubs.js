@@ -53,7 +53,7 @@ const guideTitle = (slug, l) => {
   } catch (e) { return ''; }
 };
 const appCard = (a, l) => `<li><a class="hub-app" href="../../apps/${a.slug}/" data-k="${esc((a.title.en + ' ' + (a.tags || []).join(' ') + ' ' + a.slug).toLowerCase())}">` +
-  `<span class="ic" aria-hidden="true">${esc(a.icon)}</span><span class="tx"><b>${esc(loc(a.title, l))}</b><span>${esc(loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
+  `${B.ic3d(a, l === 'en' ? '../../' : '../../../', 'ic')}<span class="tx"><b>${esc(loc(a.title, l))}</b><span>${esc(loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
 const list = (items, l) => `<ul class="hub-apps">\n        ${items.map(a => appCard(a, l)).join('\n        ')}\n      </ul>`;
 
 /* texts that are always true: the page's name, its tile line and the names of the tools it lists */
