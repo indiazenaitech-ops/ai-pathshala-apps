@@ -370,8 +370,14 @@
   if (typeof document.addEventListener === 'function' && typeof window.addEventListener === 'function') (function () {
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, cur = null;
     function clear() { if (!cur) return; cur.classList.remove('t3d'); ['--rx', '--ry'].forEach(function (p) { cur.style.removeProperty(p); }); cur = null; }
+    var gridRaf = 0, gx = 0, gy = 0;
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse' || (mq && mq.matches)) return;
+      /* new look: the dot grid behind site pages is brightest at the pointer; a card glows where the pointer is */
+      gx = e.clientX; gy = e.clientY;
+      if (!gridRaf) gridRaf = requestAnimationFrame(function () { gridRaf = 0; var b = document.body; if (b) { b.style.setProperty('--gx', gx + 'px'); b.style.setProperty('--gy', gy + 'px'); } });
+      var card = e.target && e.target.closest ? e.target.closest('.card') : null;
+      if (card) { var cr = card.getBoundingClientRect(); card.style.setProperty('--mx', (e.clientX - cr.left) + 'px'); card.style.setProperty('--my', (e.clientY - cr.top) + 'px'); }
       var c = e.target && e.target.closest ? e.target.closest('.nav-tile, .hub-app') : null;
       if (c !== cur) clear();
       if (!c) return;
@@ -384,7 +390,8 @@
     }, { passive: true });
     document.addEventListener('pointerleave', clear);
     window.addEventListener('blur', clear);
-  })();  if (typeof document.addEventListener === 'function') document.addEventListener('error', function (e) {
+  })();
+  if (typeof document.addEventListener === 'function') document.addEventListener('error', function (e) {
     var img = e.target, box = img && img.parentNode;
     if (img && img.tagName === 'IMG' && box && box.classList && box.classList.contains('i3d')) {
       box.classList.remove('i3d'); box.textContent = box.getAttribute('data-emoji') || '';

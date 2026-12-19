@@ -144,3 +144,27 @@
 :root[data-theme="dark"] .nav-tile::after, :root[data-theme="dark"] .hub-app::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .1), transparent 55%); }
 @media (max-width: 600px) { .nt-who .nt-ic.nt-3d { width: 50px; height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .nav-tile.t3d, .hub-app.t3d, .nav-tile:hover .nt-ic, .hub-app:hover .ic { transform: none; } }
+
+/* New look (19 Dec 2026): flat dark/paper cards with a fine border instead of raised slabs; a saffron glow follows
+   the pointer and the 3D icon still lifts. Overrides the "Depth" block above. */
+.nav-tile, .hub-app { border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 1px 2px rgba(18, 20, 24, .04); }
+.nav-tile::before { opacity: 0; }
+.nav-tile::after, .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%); }
+.nav-tile:hover, .hub-app:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 18px 36px -22px var(--glow); }
+.nav-tile.t3d, .hub-app.t3d { transform: perspective(900px) rotateX(calc(var(--rx, 0deg) * .6)) rotateY(calc(var(--ry, 0deg) * .6)) translateY(-3px); }
+:root[data-theme="dark"] .nav-tile, :root[data-theme="dark"] .hub-app { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+:root[data-theme="dark"] .nav-tile:hover, :root[data-theme="dark"] .hub-app:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 44px -22px var(--glow); }
+:root[data-theme="dark"] .nav-tile::after, :root[data-theme="dark"] .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav-tile, :root:not([data-theme="light"]) .hub-app { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset; }
+  :root:not([data-theme="light"]) .nav-tile:hover, :root:not([data-theme="light"]) .hub-app:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 44px -22px var(--glow); }
+  :root:not([data-theme="light"]) .nav-tile::after, :root:not([data-theme="light"]) .hub-app::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%); }
+}
+/* "Who are you?" in the new look: plain cards with a bigger 3D icon and title, the first one lit in saffron */
+.nt-who .nav-tile { background: var(--surface); min-height: 150px; padding: 18px 16px 14px; justify-content: flex-end; }
+.nt-who .nav-tile:first-child { background: linear-gradient(140deg, var(--surface) 45%, color-mix(in srgb, var(--primary) 16%, var(--surface))); }
+.nt-who .nt-ic.nt-3d { width: 66px; height: 66px; margin: 0 0 auto; }
+.nt-who .nt-tx b { font-size: 1.12rem; font-weight: 600; }
+@media (max-width: 600px) { .nt-who .nav-tile { min-height: 128px; } .nt-who .nt-ic.nt-3d { width: 52px; height: 52px; } }

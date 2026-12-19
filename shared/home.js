@@ -478,6 +478,51 @@
     list.addEventListener('pointerleave', function () { clear(cur); cur = null; });
   })();
 
+  /* New look (19 Dec 2026): the numbers in the strip are drawn as glowing LED dots on a 5x7 grid. The real number
+     stays in the <b> for screen readers and search engines (visually hidden once a canvas draws it); the canvas
+     follows the <b> as it counts up, and is redrawn when the theme changes. Digits, ₹, %, + and , only. */
+  (function leds() {
+    var F = { '0': '01110100011001110101110011000101110', '1': '00100011000010000100001000010001110', '2': '01110100010000100010001000100011111',
+      '3': '11111000100010000010000011000101110', '4': '00010001100101010010111110001000010', '5': '11111100001111000001000011000101110',
+      '6': '00110010001000011110100011000101110', '7': '11111000010001000100010000100001000', '8': '01110100011000101110100011000101110',
+      '9': '01110100011000101111000010001001100', '%': '11000110010001000100010001001100011', '₹': '11111000101111100010111000011000011',
+      ',': '00000000000000000000001100010001000', '+': '00000001000010011111001000010000000' };
+    var list = [];
+    function draw(o) {
+      var cv = o.cv, txt = (o.b.textContent || '').trim(), W = cv.clientWidth, H = cv.clientHeight;
+      if (!W || !H || !txt) return;
+      /* ₹ does not read at 5x7 dots: it is drawn as a glowing letter in the same place */
+      for (var i = 0; i < txt.length; i++) if (!F[txt[i]] && txt[i] !== '₹') { o.st.classList.remove('has-led'); return; }
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var css = getComputedStyle(document.documentElement), col = css.getPropertyValue('--primary').trim() || '#c2410c', dot = css.getPropertyValue('--dot').trim() || 'rgba(128,128,128,.15)';
+      var n = Math.max(3, txt.length), cell = Math.min(H / 7, W / (n * 6 + 1)), ox = (W - (txt.length * 6 - 1) * cell) / 2, oy = (H - 7 * cell) / 2;
+      /* the unlit panel: dots around the number only, two cells either side */
+      g.fillStyle = dot;
+      var x0 = ox - 2 * cell, x1 = ox + (txt.length * 6 + 1) * cell;
+      for (var y = oy; y < oy + 7 * cell - 1; y += cell) for (var x = x0; x < x1; x += cell) { g.beginPath(); g.arc(x + cell / 2, y + cell / 2, cell * .13, 0, 7); g.fill(); }
+      g.shadowColor = col; g.shadowBlur = cell * .8; g.fillStyle = col;
+      for (var c = 0; c < txt.length; c++) {
+        if (txt[c] === '₹') { g.font = '600 ' + Math.round(cell * 7.4) + 'px system-ui, "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('₹', ox + (c * 6 + 2.5) * cell, oy + 3.6 * cell); continue; }
+        var f = F[txt[c]]; for (var k = 0; k < 35; k++) if (f[k] === '1') {
+        g.beginPath(); g.arc(ox + (c * 6 + k % 5) * cell + cell / 2, oy + Math.floor(k / 5) * cell + cell / 2, cell * .36, 0, 7); g.fill(); } }
+      g.shadowBlur = 0;
+      o.st.classList.add('has-led');
+    }
+    $$('.stat').forEach(function (st) {
+      var b = st.querySelector('b'); if (!b) return;
+      var cv = document.createElement('canvas'); cv.className = 'led'; cv.setAttribute('aria-hidden', 'true');
+      st.insertBefore(cv, st.firstChild);
+      var o = { st: st, b: b, cv: cv }; list.push(o);
+      if ('MutationObserver' in window) new MutationObserver(function () { draw(o); }).observe(b, { childList: true, characterData: true, subtree: true });
+    });
+    function all() { list.forEach(draw); }
+    all();
+    window.addEventListener('resize', function () { list.forEach(function (o) { o.cv.width = 0; }); all(); });
+    if ('MutationObserver' in window) new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (window.matchMedia) { var m = matchMedia('(prefers-color-scheme: dark)'); if (m.addEventListener) m.addEventListener('change', all); }
+  })();
   /* sections further down fade up when they come into view; the numbers strip counts up.
      Only blocks that start below the first screen: what is visible at once must not wait for an animation. */
   (function rise() {

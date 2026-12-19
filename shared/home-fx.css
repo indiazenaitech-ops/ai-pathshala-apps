@@ -39,7 +39,7 @@
 
 .lib-kicker { animation: fx-up .5s .05s both; }
 /* the heading itself does not fade in: it is the biggest text on the first screen, and it should be readable in the first frame */
-.lib-hero h1 b { display: inline-block; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 .lib-sub { animation: fx-up .5s .16s both; }
 .lib-search { animation: fx-up .5s .22s both; transition: border-color .15s, box-shadow .2s, transform .2s; }
 .lib-search:focus-within { box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 16%, transparent), var(--shadow-lg); transform: translateY(-1px); }
@@ -54,7 +54,7 @@
 .lib-quick .chip:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
 .lib-quick .chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 .lib-quick .chip[aria-pressed="true"]:hover { color: var(--primary-ink); }
-.q-dice { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)) !important; background: var(--accent-soft) !important; color: var(--text) !important; }
+.q-dice { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)) !important; background: var(--primary-soft) !important; color: var(--text) !important; }
 .q-dice .die { display: inline-block; transition: transform .5s cubic-bezier(.2, .8, .2, 1.3); }
 .q-dice:hover .die { transform: rotate(180deg) scale(1.15); }
 @media (max-width: 600px) {
@@ -156,23 +156,19 @@ mark.hit { background: color-mix(in srgb, var(--accent) 26%, transparent); color
 /* ---------- December 2026: a more finished first screen ----------
    Bolder heading, a faint dotted grid behind the hero, a gradient ring on the search box, a stronger sign-up bar
    and a glowing "See all tools" button. Transform/opacity/background only; reduced motion switches the motion off. */
-.lib-hero h1#home-title { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+
 .hero-fx::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1.3px);
   background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 20%, transparent 75%); opacity: .9; }
-.lib-search { position: relative; border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box,
-  linear-gradient(120deg, color-mix(in srgb, var(--primary) 55%, var(--border)), var(--border) 40%, var(--border) 60%, color-mix(in srgb, var(--accent) 55%, var(--border))) border-box;
-  box-shadow: 0 12px 34px -14px color-mix(in srgb, var(--primary) 35%, transparent); }
-.lib-search:focus-within { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, var(--primary), var(--accent)) border-box; }
-.welcome { position: relative; border: 1px solid transparent !important; background: linear-gradient(color-mix(in srgb, var(--surface) 92%, var(--primary)), color-mix(in srgb, var(--surface) 92%, var(--primary))) padding-box,
-  linear-gradient(100deg, var(--primary), var(--accent)) border-box !important; box-shadow: 0 10px 28px -16px color-mix(in srgb, var(--primary) 45%, transparent); }
-.welcome .btn-primary, .nav-all .btn-primary { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 65%, var(--accent))); border-color: transparent;
+.lib-search { position: relative; }
+.welcome { position: relative; background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: none; }
+.welcome .btn-primary, .nav-all .btn-primary { background: var(--primary); border-color: transparent;
   box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--primary) 70%, transparent); transition: transform .15s, box-shadow .2s; }
 .welcome .btn-primary:hover, .nav-all .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--primary) 80%, transparent); }
-.nav-all .btn-primary { padding: 12px 26px; font-size: 1.02rem; border-radius: 999px; }
+.nav-all .btn-primary { padding: 13px 26px; font-size: 1.02rem; border-radius: 10px; }
 .nav-all .btn-primary .arrow { display: inline-block; transition: transform .2s; }
 .nav-all .btn-primary:hover .arrow { transform: translateX(4px); }
 [dir="rtl"] .nav-all .btn-primary:hover .arrow { transform: translateX(-4px) scaleX(-1); }
-@media (max-width: 600px) { .lib-hero h1#home-title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); } .hero-fx::after { background-size: 18px 18px; } }
+
 :root[lang="ur"] .lib-hero h1#home-title { letter-spacing: 0; line-height: 1.9; }
 
 /* Depth (December 2026): the floating hero icons are 3D objects at three depths that drift with the pointer
@@ -210,3 +206,17 @@ mark.hit { background: color-mix(in srgb, var(--accent) 26%, transparent); color
 }
 @media (max-width: 420px) { .orb:nth-child(n+7) { display: none; } .hero-orbit { height: 70px; } }
 @media (prefers-reduced-motion: reduce) { .orb { transform: none; transition: none; } }
+
+/* New look (19 Dec 2026): a clean hero like the reference: outlined badge, a big thin heading with the number in
+   saffron, a tall search box that glows when used, LED-dot numbers in the stats strip (home.js draws them). */
+.hero-fx { display: none; }
+.lib-search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent), 0 18px 50px -20px var(--glow); }
+.lib-quick .chip { border-radius: 9px; background: var(--surface); border: 1px solid var(--border); }
+.lib-quick .chip:hover { border-color: var(--primary); color: var(--primary); }
+.stat { border-radius: 14px; padding: 22px 10px 16px; }
+.stat canvas.led { display: block; width: 100%; height: 62px; margin: 0 auto 8px; }
+.stat.has-led b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.stat span { color: var(--text); font-weight: 500; }
+.lib-hero h1 b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.lib-search input { min-height: 62px; }
+@media (max-width: 700px) { .stat canvas.led { height: 46px; } .lib-search input { min-height: 54px; } }
