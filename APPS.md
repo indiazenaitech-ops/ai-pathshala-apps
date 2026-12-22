@@ -1,4 +1,4 @@
-# App list (216)
+# App list (217)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -173,6 +173,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📷 | [QR & Barcode Scanner](https://apnipathshala.ai/apps/qr-barcode-scanner/) | everyday | all | Scan QR codes and barcodes with the camera or from a picture, on your device. See the full link before you open it. Nothing is uploaded. |
 | 🔔 | [Renewal Reminder](https://apnipathshala.ai/apps/renewal-reminder/) | everyday | all | Track free trials, subscriptions, warranties and expiry dates, see the cost in a year, and add reminders to your calendar. |
 | 📄 | [Resume & CV Builder](https://apnipathshala.ai/apps/resume-builder/) | everyday | all | Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device. |
+| 🎁 | [Secret Santa Gift Draw](https://apnipathshala.ai/apps/gift-draw/) | everyday | all | Secret Santa name draw for office, class or family: private WhatsApp links or pass the phone, pairs kept apart, budget and date. |
 | 🎁 | [Shagun Register: Gift Book](https://apnipathshala.ai/apps/shagun-register/) | everyday | all | Private gift register for weddings and functions: shagun envelopes, gold, silver, totals by side, who gave what. Stays on your device. |
 | 🛒 | [Shopping Calculator](https://apnipathshala.ai/apps/shopping-calculator/) | everyday | all | Price after discount, which pack is cheaper per kg or litre, what an offer is really worth, and the fuel cost of a trip. Works offline. |
 | ✍️ | [Signature Maker](https://apnipathshala.ai/apps/signature-maker/) | everyday | all | Make a clean signature image: draw it, take it from a photo of paper, or type your name. Transparent PNG or JPG, exact size and KB limit. |
