@@ -26,7 +26,7 @@
   const breath = (b) => t('b_' + b), legText = (l) => (l ? t('leg_' + l) : ''), nose = (s) => t('n_' + s.side + s.breath);
   function words(s) {
     if (s.k === 'ready') { const n = run.p.segs[1]; return { big: t('ready'), sub: n.k === 'pose' ? t('p1') : '', small: '' }; }
-    if (s.k === 'pose') return { big: breath(s.breath), sub: t('p' + s.pose), small: [legText(s.leg), t('d' + s.pose)].filter(Boolean).join('. ').replace('..', '.') };
+    if (s.k === 'pose') return { big: breath(s.breath), sub: t('p' + s.pose), small: [legText(s.leg), t('d' + s.pose)].filter(Boolean).join(' · ') };
     if (s.k === 'breath') return { big: breath(s.breath), sub: s.side ? nose(s) : '', small: '' };
     return { big: t(s.k === 'work' ? 'go_l' : 'rest_l'), sub: '', small: '' };
   }
@@ -54,7 +54,7 @@
     $('big').textContent = w ? w.big : last.s ? t(last.full ? 'done_h' : 'log_h') : ''; $('sub').textContent = w ? w.sub : last.s ? (last.r ? t('done_r', { r: last.r, t: clock(last.s) }) : clock(last.s)) : ''; $('small').textContent = w ? w.small : ''; $('where').textContent = s ? where(s) : ''; $('num').hidden = !run; $('prog').hidden = !run; $('left').hidden = !run;
     $('btn-start').hidden = !!run; $('btn-pause').hidden = $('btn-stop').hidden = !run; $('btn-pause').textContent = t(state === 'held' ? 'btn_resume' : 'btn_pause'); $('voice').checked = S.voice; $('no-voice').hidden = voiceOk || !S.voice; $('alt-how').hidden = S.pattern !== 'alt'; const tot = E.plan(Object.assign({}, S)).total; $('takes').textContent = '⏱ ' + clock(tot); diary(); if (run) tick();
   }
-  function sheet() { $('steps').replaceChildren(...Array.from({ length: 12 }, (_, i) => { const s = E.step(1, i), v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 -16 160 136'); v.setAttribute('aria-hidden', 'true'); v.setAttribute('class', 'fg'); drawFig(v, E.shape(s.pose, s.back)); return el('li', {}, v, el('div', {}, el('b', { text: (i + 1) + '. ' + t('p' + s.pose) }), el('span', { class: 'br ' + s.breath, text: breath(s.breath) }), el('p', { text: [legText(s.leg), t('d' + s.pose)].filter(Boolean).join('. ').replace('..', '.') }))); })); }
+  function sheet() { $('steps').replaceChildren(...Array.from({ length: 12 }, (_, i) => { const s = E.step(1, i), v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 -16 160 136'); v.setAttribute('aria-hidden', 'true'); v.setAttribute('class', 'fg'); drawFig(v, E.shape(s.pose, s.back)); return el('li', {}, v, el('div', {}, el('b', { text: (i + 1) + '. ' + t('p' + s.pose) }), el('span', { class: 'br ' + s.breath, text: breath(s.breath) }), el('p', { text: [legText(s.leg), t('d' + s.pose)].filter(Boolean).join(' · ') }))); })); }
   function diary() {
     const day = new Date(), k = dayKey(day), o = LOG[k], cols = [], f = new Intl.DateTimeFormat(EDU.lang + '-IN', { weekday: 'short', numberingSystem: 'latn', calendar: 'gregory' }); let n = 0; const d = new Date(); if (!LOG[dayKey(d)]) d.setDate(d.getDate() - 1); while (LOG[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
     for (let i = 6; i >= 0; i--) { const x = new Date(day.getFullYear(), day.getMonth(), day.getDate() - i); cols.push([f.format(x), LOG[dayKey(x)] ? Math.max(1, Math.round(LOG[dayKey(x)].s / 60)) : 0]); } const top = Math.max(5, ...cols.map((c) => c[1]));

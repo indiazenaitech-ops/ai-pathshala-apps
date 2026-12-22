@@ -1,4 +1,4 @@
-# App list (207)
+# App list (208)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -146,6 +146,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🛒 | [Grocery List (Kirana)](https://apnipathshala.ai/apps/grocery-list/) | everyday | all | Make a kirana list by tapping, in 12 Indian languages. Read it in your language, send it in the shopkeeper's. Works offline, no sign-up. |
 | 🎸 | [Guitar & Ukulele Chords](https://apnipathshala.ai/apps/guitar-chords/) | everyday | all | Guitar and ukulele chords for beginners: finger pictures, sound, and practice changing chords to a beat. No ads, works offline. |
 | ✅ | [Habit Tracker](https://apnipathshala.ai/apps/habit-tracker/) | everyday | all | Free habit tracker: daily or weekly goals, streaks, a monthly sheet to print and your own backup file. No account, works offline. |
+| ✊ | [Hand Cricket](https://apnipathshala.ai/apps/hand-cricket/) | everyday | all | Hand cricket against the computer or a friend: toss, overs, wickets and a target. See how the computer learns your habits. Free, no ads. |
 | 🩺 | [Health Calculators](https://apnipathshala.ai/apps/health-calculators/) | everyday | all | BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio. |
 | 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
