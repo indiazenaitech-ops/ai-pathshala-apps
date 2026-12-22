@@ -1,4 +1,4 @@
-# App list (212)
+# App list (213)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -149,6 +149,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✅ | [Habit Tracker](https://apnipathshala.ai/apps/habit-tracker/) | everyday | all | Free habit tracker: daily or weekly goals, streaks, a monthly sheet to print and your own backup file. No account, works offline. |
 | ✊ | [Hand Cricket](https://apnipathshala.ai/apps/hand-cricket/) | everyday | all | Hand cricket against the computer or a friend: toss, overs, wickets and a target. See how the computer learns your habits. Free, no ads. |
 | 🩺 | [Health Calculators](https://apnipathshala.ai/apps/health-calculators/) | everyday | all | BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio. |
+| 🏖️ | [Holiday & Leave Planner 2027](https://apnipathshala.ai/apps/holiday-planner/) | everyday | all | All holidays of 2027 and the best days to take leave: long weekends, festival dates, year calendar, print. Free, in 12 languages. |
 | 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
 | 🍳 | [Kitchen Recipe Finder](https://apnipathshala.ai/apps/recipe-finder/) | everyday | all | Tap what you have at home and get Indian home recipes ranked by match, with missing items, substitutes and a shopping list. |
