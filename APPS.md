@@ -1,4 +1,4 @@
-# App list (204)
+# App list (205)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -136,6 +136,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✉️ | [Application & Letter Writer](https://apnipathshala.ai/apps/application-letter-writer/) | everyday | all | Ready formats for leave, bank, TC, fee, complaint, job and resignation letters in 12 languages. Fill, copy, print. Stays on your device. |
 | ✂️ | [Audio Recorder & Trimmer](https://apnipathshala.ai/apps/audio-recorder-trimmer/) | everyday | all | Record your voice or open an audio file, cut the part you want, add fades and download WAV or a smaller file. Nothing is uploaded. |
 | 🏏 | [Cricket Scorer](https://apnipathshala.ai/apps/cricket-scorer/) | everyday | all | Score gully, school and office cricket ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Offline. |
+| 🧶 | [Crochet Chart & Row Counter](https://apnipathshala.ai/apps/crochet-helper/) | everyday | all | Row counter for crochet, knitting and cross stitch. Turn a photo into a colour chart and follow it row by row. No ads, works offline. |
 | 📄 | [Document Scanner: Photo to PDF](https://apnipathshala.ai/apps/document-scanner/) | everyday | all | Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded. |
 | 🗓️ | [Duty Roster Maker](https://apnipathshala.ai/apps/duty-roster/) | everyday | all | Free duty roster maker: morning, evening, night shifts or home chores shared fairly, with weekly offs, leave, print and message. |
 | 💡 | [Electricity Bill Calculator](https://apnipathshala.ai/apps/electricity-bill-calculator/) | everyday | all | Appliance energy audit in units, slab-wise bill estimate for 12 states, savings coach, meter and solar check, and a Class 10 science corner. |
