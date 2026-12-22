@@ -1,4 +1,4 @@
-# App list (185)
+# App list (187)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -167,6 +167,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✍️ | [Text to Handwriting](https://apnipathshala.ai/apps/text-to-handwriting/) | everyday | all | Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline. |
 | 🔤 | [Text Tools: Clean & Compare](https://apnipathshala.ai/apps/text-tools/) | everyday | all | Change case, remove extra spaces and duplicate lines, sort, find and replace, extract e-mails and mobile numbers, and compare two texts. |
 | 🎙️ | [Voice Note to Text](https://apnipathshala.ai/apps/voice-to-text/) | everyday | all | Turn voice notes, recordings and videos into text and subtitles (SRT) with on-device AI. Your audio is not uploaded. |
+| 🔎 | [Where Did I Keep It?](https://apnipathshala.ai/apps/where-is-it/) | everyday | all | Make a list of where things are kept at home or office and who borrowed them. Search in seconds, print the list. Stays on your device. |
 | 🆎 | [A/B Test Calculator](https://apnipathshala.ai/apps/ab-test-calculator/) | data | all | Did version B really beat A, or was it luck? p-value, confidence range, chance to win and a sample-size planner. |
 | 📈 | [Chart Maker](https://apnipathshala.ai/apps/chart-maker/) | data | all | Type or paste data and make bar, line, pie, donut, scatter or histogram charts. Download PNG or SVG. |
 | 🧹 | [Data Cleaning Lab](https://apnipathshala.ai/apps/data-cleaning-lab/) | data | all | Clean messy CSV lists: spaces, duplicates, dates, mobile numbers and ₹ amounts. Save the steps as a recipe and replay it next month. |
@@ -179,6 +180,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
+| 🧺 | [Four Baskets](https://apnipathshala.ai/apps/four-baskets/) | games | all | Daily word game in 12 languages: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline. |
 | 🐅 | [Indian Board Games](https://apnipathshala.ai/apps/indian-board-games/) | games | all | Play Aadu Puli Attam (goats and tigers), Pallanguzhi and Navakankari with a friend or the computer, with rules and a little history. |
 | 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |
