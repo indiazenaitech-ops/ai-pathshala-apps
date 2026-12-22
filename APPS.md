@@ -1,4 +1,4 @@
-# App list (210)
+# App list (211)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -135,6 +135,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📝 | [AI Text Summarizer](https://apnipathshala.ai/apps/smart-summarizer/) | everyday | all | Get the key points, keywords and highlights of notes, chapters, articles or PDFs. Works offline in 12 languages; text is not uploaded. |
 | ✉️ | [Application & Letter Writer](https://apnipathshala.ai/apps/application-letter-writer/) | everyday | all | Ready formats for leave, bank, TC, fee, complaint, job and resignation letters in 12 languages. Fill, copy, print. Stays on your device. |
 | ✂️ | [Audio Recorder & Trimmer](https://apnipathshala.ai/apps/audio-recorder-trimmer/) | everyday | all | Record your voice or open an audio file, cut the part you want, add fades and download WAV or a smaller file. Nothing is uploaded. |
+| 💉 | [Child Vaccination Dates](https://apnipathshala.ai/apps/vaccine-dates/) | everyday | all | Free vaccination chart for Indian children: enter the date of birth, see every date up to 16 years, tick, print and set reminders. |
 | 🏏 | [Cricket Scorer](https://apnipathshala.ai/apps/cricket-scorer/) | everyday | all | Score gully, school and office cricket ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Offline. |
 | 🧶 | [Crochet Chart & Row Counter](https://apnipathshala.ai/apps/crochet-helper/) | everyday | all | Row counter for crochet, knitting and cross stitch. Turn a photo into a colour chart and follow it row by row. No ads, works offline. |
 | 📄 | [Document Scanner: Photo to PDF](https://apnipathshala.ai/apps/document-scanner/) | everyday | all | Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded. |
@@ -165,7 +166,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🖼️ | [Photo Collage Maker](https://apnipathshala.ai/apps/photo-collage-maker/) | everyday | all | Join 2 to 9 photos into one picture: grids, strips, square, story or A4, with a caption. PNG or JPG. Photos never leave your device. |
 | 🪴 | [Plant Care Diary](https://apnipathshala.ai/apps/plant-care/) | everyday | all | Free plant diary: which pots to check today and when each was last watered. It learns how fast each plant dries. Works offline. |
 | 🗓️ | [Printable Calendar Maker](https://apnipathshala.ai/apps/printable-calendar-maker/) | everyday | all | Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays, in 12 languages. |
-| 🌸 | [Private Period Calendar](https://apnipathshala.ai/apps/period-calendar/) | everyday | all | Free period calendar that stays on your phone: mark your days and see when the next period may come. No account, nothing sent. |
+| 🌸 | [Private Period Calendar](https://apnipathshala.ai/apps/period-calendar/) | everyday | all | Free period calendar that stays on your phone: mark your days and see when the next period may come. No account needed. |
 | 📷 | [QR & Barcode Scanner](https://apnipathshala.ai/apps/qr-barcode-scanner/) | everyday | all | Scan QR codes and barcodes with the camera or from a picture, on your device. See the full link before you open it. Nothing is uploaded. |
 | 🔔 | [Renewal Reminder](https://apnipathshala.ai/apps/renewal-reminder/) | everyday | all | Track free trials, subscriptions, warranties and expiry dates, see the cost in a year, and add reminders to your calendar. |
 | 📄 | [Resume & CV Builder](https://apnipathshala.ai/apps/resume-builder/) | everyday | all | Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device. |
