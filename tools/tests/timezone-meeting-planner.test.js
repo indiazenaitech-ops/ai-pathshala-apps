@@ -131,6 +131,7 @@ module.exports = async function ({ page, lang, expect, t, log, base }) {
   expect(errors.length === 0, 'no page errors on corrupted links: ' + errors.join(' | '));
 
   /* 13) leap day + four-digit year handling: 29 Feb 2028 is a Tuesday; years below 100 are not mapped to 19xx */
+  await page.fill('#time', '15:00'); /* a saved plan whose date has passed opens with a new date and time */
   await page.fill('#date', '2028-02-29');
   await page.waitForTimeout(150);
   expect((await txt('#res-date')).includes('2028') && (await rt('Asia/Tokyo')).startsWith('18:30'), '29 Feb 2028 accepted: ' + await txt('#res-date'));

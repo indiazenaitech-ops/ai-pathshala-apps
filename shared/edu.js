@@ -10,6 +10,55 @@
 (function () {
   'use strict';
 
+  /* Dates in Punjabi and Odia. Chrome has no day and month names for these two languages: it prints "2026 M12 24, Thu" or
+     English. Every app formats dates with Intl, so the names are put in here, once, and only where the browser lacks them
+     (Firefox, Safari and newer browsers that know them are left alone). Dates in numbers only and times are not changed. */
+  (function () {
+    if (!window.Intl || !Intl.DateTimeFormat || !Intl.DateTimeFormat.prototype.formatToParts) return;
+    var Native = Intl.DateTimeFormat, DP = Date.prototype, lacking = {};
+    var NAMES = {
+      pa: { month: 'ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ', long: 'ਐਤਵਾਰ ਸੋਮਵਾਰ ਮੰਗਲਵਾਰ ਬੁੱਧਵਾਰ ਵੀਰਵਾਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ਨੀਵਾਰ', short: 'ਐਤ ਸੋਮ ਮੰਗਲ ਬੁੱਧ ਵੀਰ ਸ਼ੁੱਕਰ ਸ਼ਨੀ' },
+      or: { month: 'ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର', long: 'ରବିବାର ସୋମବାର ମଙ୍ଗଳବାର ବୁଧବାର ଗୁରୁବାର ଶୁକ୍ରବାର ଶନିବାର', short: 'ରବି ସୋମ ମଙ୍ଗଳ ବୁଧ ଗୁରୁ ଶୁକ୍ର ଶନି' }
+    };
+    function name(code, kind, i) { return NAMES[code][kind].split(' ')[i]; }
+    /* 'pa' or 'or' when this date needs our names, otherwise null */
+    function ours(loc, o) {
+      var m = /^(pa|or)(?:-(?!Arab)|$)/i.exec(String((Array.isArray(loc) ? loc[0] : loc) || ''));
+      if (!m || !o || !(o.weekday || /long|short|narrow/.test(o.month) || /full|long|medium/.test(o.dateStyle))) return null;
+      var code = m[1].toLowerCase();
+      if (!(code in lacking)) lacking[code] = /[A-Za-z]/.test(new Native(code + '-IN', { weekday: 'long', month: 'long' }).format(0));
+      return lacking[code] ? code : null;
+    }
+    /* an Indian English formatter whose words are swapped for ours */
+    function make(code, o) {
+      var f = new Native('en-IN-u-nu-latn-ca-gregory', o), zone = f.resolvedOptions().timeZone;
+      var month = new Native('en-US', { timeZone: zone, month: 'numeric' }), week = new Native('en-US', { timeZone: zone, weekday: 'short' });
+      var parts = f.formatToParts.bind(f), range = f.formatRangeToParts && f.formatRangeToParts.bind(f);
+      function swap(p, d) {
+        var v = p.value;
+        if (p.type === 'month' && /[A-Za-z]/.test(v)) v = name(code, 'month', +month.format(d) - 1);
+        else if (p.type === 'weekday') v = name(code, v.length > 4 ? 'long' : 'short', ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(week.format(d)));
+        else if (p.type === 'dayPeriod') v = v.toUpperCase();
+        else if (p.type === 'literal') v = v.replace(/\s+at\s+/, ', ');
+        var q = { type: p.type, value: v }; if (p.source) q.source = p.source; return q;
+      }
+      function toParts(d) { if (d === undefined) d = Date.now(); return parts(d).map(function (p) { return swap(p, d); }); }
+      function toRange(a, b) { return range(a, b).map(function (p) { return swap(p, p.source === 'endRange' ? b : a); }); }
+      function text(list) { return list.map(function (p) { return p.value; }).join(''); }
+      var own = { formatToParts: { value: toParts }, format: { value: function (d) { return text(toParts(d)); } } };
+      if (range) { own.formatRangeToParts = { value: toRange }; own.formatRange = { value: function (a, b) { return text(toRange(a, b)); } }; }
+      return Object.defineProperties(f, own);
+    }
+    function DateTimeFormat(loc, o) { var code = ours(loc, o); return code ? make(code, o) : new Native(loc, o); }
+    DateTimeFormat.prototype = Native.prototype;
+    DateTimeFormat.supportedLocalesOf = Native.supportedLocalesOf.bind(Native);
+    Intl.DateTimeFormat = DateTimeFormat;
+    ['toLocaleDateString', 'toLocaleString'].forEach(function (k) {
+      var native = DP[k];
+      DP[k] = function (loc, o) { var code = isNaN(this) ? null : ours(loc, o); return code ? make(code, o).format(this) : native.call(this, loc, o); };
+    });
+  })();
+
   var LANGS = [
     { code: 'en', name: 'English', native: 'English', tag: 'en-IN', font: null, dir: 'ltr' },
     { code: 'hi', name: 'Hindi', native: 'हिन्दी', tag: 'hi-IN', font: 'Noto Sans Devanagari', dir: 'ltr' },
