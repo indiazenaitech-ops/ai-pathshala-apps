@@ -1,4 +1,4 @@
-# App list (217)
+# App list (218)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -180,6 +180,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧾 | [Split Bill & Trip Expenses](https://apnipathshala.ai/apps/split-bill/) | everyday | all | Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary. |
 | 📈 | [Sukanya & Savings Comparison](https://apnipathshala.ai/apps/savings-growth/) | everyday | all | Compare the same monthly savings in RD, PPF and SIP side by side, and see Sukanya Samriddhi year by year. In 12 languages. |
 | 🎵 | [Sur & Taal Trainer](https://apnipathshala.ai/apps/sur-taal-trainer/) | everyday | all | Tanpura drone, live swar meter for your voice, sargam alankars with a score, tabla-style taal metronome and tuner. Nothing is recorded. |
+| 🧵 | [Tailor Measurement Book](https://apnipathshala.ai/apps/tailor-book/) | everyday | all | Free measurement book for tailors and boutiques: sizes, orders, delivery dates and balance. Stays on your device. |
 | 🎟️ | [Tambola Tickets & Caller](https://apnipathshala.ai/apps/tambola-housie/) | everyday | all | Print valid Tambola (Housie) tickets, call numbers 1–90 aloud on a big screen and check every claim. Free, offline. |
 | ✍️ | [Text to Handwriting](https://apnipathshala.ai/apps/text-to-handwriting/) | everyday | all | Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline. |
 | 🔤 | [Text Tools: Clean & Compare](https://apnipathshala.ai/apps/text-tools/) | everyday | all | Change case, remove extra spaces and duplicate lines, sort, find and replace, extract e-mails and mobile numbers, and compare two texts. |
