@@ -1,4 +1,4 @@
-# App list (215)
+# App list (216)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -176,6 +176,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎁 | [Shagun Register: Gift Book](https://apnipathshala.ai/apps/shagun-register/) | everyday | all | Private gift register for weddings and functions: shagun envelopes, gold, silver, totals by side, who gave what. Stays on your device. |
 | 🛒 | [Shopping Calculator](https://apnipathshala.ai/apps/shopping-calculator/) | everyday | all | Price after discount, which pack is cheaper per kg or litre, what an offer is really worth, and the fuel cost of a trip. Works offline. |
 | ✍️ | [Signature Maker](https://apnipathshala.ai/apps/signature-maker/) | everyday | all | Make a clean signature image: draw it, take it from a photo of paper, or type your name. Transparent PNG or JPG, exact size and KB limit. |
+| 📈 | [SIP, FD, RD & PPF Calculator](https://apnipathshala.ai/apps/savings-growth/) | everyday | all | See how much a SIP, FD, RD, PPF, Sukanya Samriddhi or one-time amount can grow, year by year, or plan for a goal. |
 | 🧾 | [Split Bill & Trip Expenses](https://apnipathshala.ai/apps/split-bill/) | everyday | all | Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary. |
 | 🎵 | [Sur & Taal Trainer](https://apnipathshala.ai/apps/sur-taal-trainer/) | everyday | all | Tanpura drone, live swar meter for your voice, sargam alankars with a score, tabla-style taal metronome and tuner. Nothing is recorded. |
 | 🎟️ | [Tambola Tickets & Caller](https://apnipathshala.ai/apps/tambola-housie/) | everyday | all | Print valid Tambola (Housie) tickets, call numbers 1–90 aloud on a big screen and check every claim. Free, offline. |
