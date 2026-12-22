@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bee Garden: Minesweeper puzzle without guessing | AI Pathshala</title>
+  <meta name="description" content="Free Minesweeper-style number puzzle with sleeping bees: never needs a guess, hints explain the reason. New daily puzzle, no ads, works offline.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .game { max-width: 520px; margin-inline: auto; }
+    .bar { display: flex; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bar h2 { margin: 0; font-size: 1.2rem; }
+    .wrap { padding: 8px; }
+    #board { --n: 8; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; direction: ltr; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; max-width: 440px; margin-inline: auto; isolation: isolate; z-index: 0; position: relative; }
+    #board.small { max-width: 340px; }
+    .x { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: #3f9b57; box-shadow: inset 0 -3px 0 #2c7a42; cursor: pointer; display: grid; place-items: center; font: inherit; font-size: clamp(1rem, 5.2vw, 1.5rem); font-weight: 800; line-height: 1; color: var(--text); overflow: hidden; }
+    @media (hover: hover) { #board:not(.over) .x:not(.o):not(.w):hover { background: #4dae67; } }
+    .x.o { background: var(--surface-2); box-shadow: none; cursor: default; }
+    .x.n1 { color: var(--n1); } .x.n2 { color: var(--n2); } .x.n3 { color: var(--n3); } .x.n4 { color: var(--n4); } .x.n5, .x.n6, .x.n7, .x.n8 { color: var(--n5); }
+    #board { --n1: #1d5fc4; --n2: #1c7a3a; --n3: #c22a2a; --n4: #6a35b8; --n5: #a04a00; }
+    [data-theme="dark"] #board { --n1: #8ab8ff; --n2: #7fdc9a; --n3: #ff9a94; --n4: #cbb0ff; --n5: #ffc078; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #board { --n1: #8ab8ff; --n2: #7fdc9a; --n3: #ff9a94; --n4: #cbb0ff; --n5: #ffc078; } }
+    .x.w { background: #ffd9d4; box-shadow: inset 0 0 0 3px var(--danger); cursor: default; }
+    .x.z:not(.w) { background: #ffe9a8; box-shadow: none; } .over .x { cursor: default; }
+    .x.why { outline: 3px solid var(--primary); outline-offset: -3px; }
+    .x.safe { background: #bfe8ff; box-shadow: inset 0 0 0 3px #1273b5; } .x.bee, .x.bad { background: #ffe08a; box-shadow: inset 0 0 0 3px #a86400; }
+    .x.safe::after { content: "✓"; color: #0b4f80; } .x.bee::after { content: "🐝"; } .x.bad::after { content: "?"; color: #5d3700; } .x.bad { grid-auto-flow: column; }
+    .x:focus-visible { outline: 3px solid var(--text); outline-offset: 0; z-index: 2; }
+    .stat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 10px 2px 0; font-weight: 700; } #woke { color: var(--danger); }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .tools .btn { min-height: 52px; font-size: 1.05rem; white-space: normal; }
+    .tools .btn[aria-pressed=true] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
+    .acts .btn { white-space: normal; min-height: 46px; }
+    #done { text-align: center; margin-top: 12px; } #done h2, #done p { margin: 0 0 8px; } #done .row { justify-content: center; } #done-s { font-size: 1.6rem; letter-spacing: 4px; }
+    .lvgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .lvgrid .btn { flex-direction: column; gap: 0; padding: 4px; min-height: 54px; line-height: 1.2; }
+    .help { margin-top: 18px; }
+    .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; }
+    .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
+    .tips li + li { margin-top: 6px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <p class="edu-intro" data-i18n="intro"></p>
+    <section class="game">
+      <div class="bar"><h2 id="where"></h2><span class="muted" id="streak"></span></div>
+      <div class="card wrap"><div id="board" role="group"></div></div>
+      <div class="stat"><span id="left"></span><span id="woke"></span></div>
+      <div id="done" class="card" hidden role="status"><h2 data-i18n="win_h"></h2><p id="done-s" aria-hidden="true"></p><p id="done-p" class="muted"></p><div class="row"><button class="btn btn-primary" id="btn-next"></button></div></div>
+      <p id="msg" class="callout" role="status" hidden style="margin:12px 0 0"></p>
+      <div class="tools" id="tools"><button class="btn" id="btn-open"></button><button class="btn" id="btn-mark"></button></div>
+      <div class="acts">
+        <button class="btn" id="btn-hint" data-i18n="hint"></button><button class="btn" id="btn-restart" data-i18n="restart"></button><button class="btn" id="btn-levels" data-i18n="levels"></button><button class="btn" id="btn-daily"></button><button class="btn" id="btn-sound"></button>
+      </div>
+    </section>
+    <details class="card help">
+      <summary><strong data-i18n="how_h"></strong></summary>
+      <ul class="tips"><li data-i18n="tip1"></li><li data-i18n="tip2"></li><li data-i18n="tip3"></li><li data-i18n="tip4"></li><li data-i18n="tip5"></li></ul>
+    </details>
+  </main>
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
