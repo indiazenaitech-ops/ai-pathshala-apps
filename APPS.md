@@ -1,4 +1,4 @@
-# App list (214)
+# App list (215)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -161,6 +161,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |
 | 🧳 | [Packing List](https://apnipathshala.ai/apps/packing-list/) | everyday | all | Packing list for train, flight, wedding, hostel, hospital or exam day. Counts clothes by days; add your own things, print or copy. |
+| 🧱 | [Paint, Tile & Cement Calculator](https://apnipathshala.ai/apps/home-materials/) | everyday | all | How much paint, tiles, bricks, cement and sand for your room, wall or slab, with cost and a shopping list. In 12 languages. |
 | 🪪 | [Passport Photo Sheet Maker](https://apnipathshala.ai/apps/passport-photo-sheet/) | everyday | all | One photo to a print-ready sheet of passport-size photos on 4 × 6, 5 × 7 or A4 at true size. Nothing is uploaded. |
 | 🗜️ | [PDF Compress & JPG to PDF](https://apnipathshala.ai/apps/pdf-compress-convert/) | everyday | all | Compress a PDF under 100 KB or 200 KB, turn photos into a PDF, save pages as JPG, unlock your own PDF. Files stay on your device. |
 | ％ | [Percentage & Marks Calculator](https://apnipathshala.ai/apps/percentage-calculator/) | everyday | all | Percentages with step-by-step working: marks %, CGPA to %, SGPA, discounts, profit & loss and 75% attendance. Works offline. |
