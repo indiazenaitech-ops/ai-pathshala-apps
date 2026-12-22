@@ -1,4 +1,4 @@
-# App list (203)
+# App list (204)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -143,6 +143,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🪪 | [Form Photo & Signature Resizer](https://apnipathshala.ai/apps/form-photo-resizer/) | everyday | all | Resize photo, signature or thumb to the exact px, cm and KB for SSC, UPSC, IBPS, NEET or PAN forms. Nothing is uploaded. |
 | 🪙 | [Gold & Silver Price Calculator](https://apnipathshala.ai/apps/gold-silver-calculator/) | everyday | all | Check a jewellery bill: making, wastage, 3% GST and price per gram. Value old gold, compare shops, convert tola and 22K rates. |
 | 🛒 | [Grocery List (Kirana)](https://apnipathshala.ai/apps/grocery-list/) | everyday | all | Make a kirana list by tapping, in 12 Indian languages. Read it in your language, send it in the shopkeeper's. Works offline, no sign-up. |
+| 🎸 | [Guitar & Ukulele Chords](https://apnipathshala.ai/apps/guitar-chords/) | everyday | all | Guitar and ukulele chords for beginners: finger pictures, sound, and practice changing chords to a beat. No ads, works offline. |
 | ✅ | [Habit Tracker](https://apnipathshala.ai/apps/habit-tracker/) | everyday | all | Free habit tracker: daily or weekly goals, streaks, a monthly sheet to print and your own backup file. No account, works offline. |
 | 🩺 | [Health Calculators](https://apnipathshala.ai/apps/health-calculators/) | everyday | all | BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio. |
 | 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
