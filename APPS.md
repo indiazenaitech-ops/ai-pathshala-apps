@@ -1,4 +1,4 @@
-# App list (197)
+# App list (198)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -196,6 +196,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎉 | [Party Games: Dumb Charades](https://apnipathshala.ai/apps/party-games/) | games | all | Dumb Charades, Antakshari, Draw & Guess and icebreakers with a timer and team scores. Word cards in 12 languages, works offline. |
 | 🪔 | [Rangoli & Kolam Maker](https://apnipathshala.ai/apps/rangoli-maker/) | games | all | Design rangoli and kolam with mirror and turning symmetry, colour in mandala patterns, then print or save them. Works offline. |
 | 🏵️ | [Rangoli Blocks](https://apnipathshala.ai/apps/rangoli-blocks/) | games | all | Ad-free 8×8 block puzzle: fill rows and columns to clear them and colour a rangoli petal by petal. Works offline. |
+| 📝 | [Score Sheet for Cards & Games](https://apnipathshala.ai/apps/score-sheet/) | games | all | Free score sheet for rummy 101 and 201 and any card or board game: totals, who is out, who deals, winner. No ads, works offline. |
 | 🐍 | [Snakes & Ladders](https://apnipathshala.ai/apps/snakes-ladders/) | games | all | Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads. |
 | 🔢 | [Sudoku](https://apnipathshala.ai/apps/sudoku/) | games | all | Ad-free Sudoku in 9×9, 6×6 and 4×4: real difficulty levels, a daily puzzle, notes, hints that explain each step and printable puzzles. |
 | ⭕ | [Tic-Tac-Toe & More](https://apnipathshala.ai/apps/pen-paper-games/) | games | all | Tic-Tac-Toe, Four in a Row, Dots and Boxes and Bulls and Cows: play a friend or a fair computer and see how it thinks. Works offline. |
