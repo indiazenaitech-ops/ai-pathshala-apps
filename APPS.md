@@ -1,4 +1,4 @@
-# App list (193)
+# App list (195)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -153,6 +153,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ⛽ | [Mileage & Vehicle Log](https://apnipathshala.ai/apps/vehicle-log/) | everyday | all | Work out the real mileage of your bike, scooter or car from each fuel fill, with cost per km, monthly spending and next service due. |
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |
+| 🧳 | [Packing List](https://apnipathshala.ai/apps/packing-list/) | everyday | all | Packing list for train, flight, wedding, hostel, hospital or exam day. Counts clothes by days; add your own things, print or copy. |
 | 🪪 | [Passport Photo Sheet Maker](https://apnipathshala.ai/apps/passport-photo-sheet/) | everyday | all | One photo to a print-ready sheet of passport-size photos on 4 × 6, 5 × 7 or A4 at true size. Nothing is uploaded. |
 | 🗜️ | [PDF Compress & JPG to PDF](https://apnipathshala.ai/apps/pdf-compress-convert/) | everyday | all | Compress a PDF under 100 KB or 200 KB, turn photos into a PDF, save pages as JPG, unlock your own PDF. Files stay on your device. |
 | ％ | [Percentage & Marks Calculator](https://apnipathshala.ai/apps/percentage-calculator/) | everyday | all | Percentages with step-by-step working: marks %, CGPA to %, SGPA, discounts, profit & loss and 75% attendance. Works offline. |
@@ -181,6 +182,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧮 | [Pivot Table Maker](https://apnipathshala.ai/apps/pivot-table-maker/) | data | all | Summarise a CSV like Excel pivot tables: totals by region or month, counts, averages, % of total, filters, top N and a chart. |
 | 🎯 | [Statistics & Sampling Lab](https://apnipathshala.ai/apps/sampling-lab/) | data | 9-12 | Learn by experiment: random samples, the central limit theorem, standard error, 95% intervals, survey bias and mean vs median. |
 | 💍 | [Bangle Sort](https://apnipathshala.ai/apps/bangle-sort/) | games | all | Ad-free colour sort puzzle: move bangles between stands until each stand has one colour. Many levels, hints and undo, works offline. |
+| 🐝 | [Bee Garden](https://apnipathshala.ai/apps/bee-garden/) | games | all | Number logic puzzle like Minesweeper, with sleeping bees. Never needs a guess, hints give the reason. New daily puzzle, works offline. |
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
