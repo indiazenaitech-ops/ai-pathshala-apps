@@ -1,4 +1,4 @@
-# App list (208)
+# App list (209)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -178,6 +178,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔤 | [Text Tools: Clean & Compare](https://apnipathshala.ai/apps/text-tools/) | everyday | all | Change case, remove extra spaces and duplicate lines, sort, find and replace, extract e-mails and mobile numbers, and compare two texts. |
 | ✅ | [To-Do List](https://apnipathshala.ai/apps/todo-list/) | everyday | all | Free to-do list for home, study and work: day, person and repeat for each task. Send lists on WhatsApp. No sign-up, works offline. |
 | 🎙️ | [Voice Note to Text](https://apnipathshala.ai/apps/voice-to-text/) | everyday | all | Turn voice notes, recordings and videos into text and subtitles (SRT) with on-device AI. Your audio is not uploaded. |
+| 💍 | [Wedding Guest List & Budget](https://apnipathshala.ai/apps/wedding-planner/) | everyday | all | Free wedding planner: guest list for every function, who is coming, headcount for the cook, WhatsApp invites and budget. No sign-up. |
 | 🍛 | [Weekly Menu Maker](https://apnipathshala.ai/apps/weekly-menu/) | everyday | all | What to cook today? A free 7-day menu of Indian home food: veg, Jain or non-veg, with a soaking reminder and a shopping list. |
 | 🔎 | [Where Did I Keep It?](https://apnipathshala.ai/apps/where-is-it/) | everyday | all | Make a list of where things are kept at home or office and who borrowed them. Search in seconds, print the list. Stays on your device. |
 | ⏱️ | [Work Hours & Overtime](https://apnipathshala.ai/apps/work-hours/) | everyday | all | Work hours calculator and timesheet: start and finish times, breaks, overtime, daily or hourly pay, money received. Private, works offline. |
