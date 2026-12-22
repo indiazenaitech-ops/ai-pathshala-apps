@@ -1,0 +1,23 @@
+/* Interaction test for Private Period Calendar (run by tools/verify.js in en and hi). */
+module.exports = async function ({ page, expect, t }) {
+  const T = (f, a) => page.evaluate(f, a), text = async (s) => (await page.textContent(s)).trim(), seen = (s) => page.isVisible(s), day = (k) => T((k) => window.CYCLE.iso(window.CYCLE.now() - k), k), days = () => T(() => window.__appTest.p().days.map((d) => window.CYCLE.now() - d).join()), rows = () => page.$$eval('#list li', (a) => a.length), go = async (k) => { await page.fill('#date', await day(k)); await page.click('#btn'); };
+  expect(await seen('#begin') && !await seen('#nx') && !await seen('#hist'), 'empty at first'); await page.fill('#date', await day(-1)); await page.click('#btn'); expect(await days() === '', 'a day in the future is refused');
+
+  /* two old periods, each with its last day; then one that is going on now */
+  await go(58); expect((await text('#btn')) === t('b_end') && await seen('#ask'), 'asks for the last day'); await go(55); expect(await days() === '58,57,56,55' && (await text('#btn')) === t('b_start'), 'first period ' + await days()); await go(30); await go(26);
+  await go(2); expect(await days() === '58,57,56,55,30,29,28,27,26,2,1,0' && (await text('#state')) === t('on_day', { n: 3 }), 'day 3 today: ' + await days()); expect((await rows()) === 3 && (await text('#nums')).includes('28'), 'three periods, 28 and 28 days');
+  const F = await T(() => { const C = window.CYCLE, f = C.forecast(C.runs(window.__appTest.p().days), C.now()); return [f.a - C.now(), f.b - C.now(), f.guess]; }); expect(F.join() === '23,29,true' && (await text('#nx-n')) === t('in_n', { n: 23 }) && await seen('#nx-g'), 'next one ' + F);
+  /* it goes on by itself the next day, and ends when told */
+  await T(() => { const C = window.CYCLE, s = EDU.store('period-calendar'), d = s.get('data'); d.days = d.days.filter((x) => x !== C.iso(C.now())); d.open = C.iso(C.now() - 1); s.set('data', d); }); await page.reload(); await page.waitForTimeout(300); expect((await days()).endsWith(',2,1,0'), 'grew by a day'); await go(1); expect((await days()).endsWith(',26,2,1') && !await seen('#state'), 'ended yesterday');
+
+  /* tap a day on the calendar: off and on; days to come cannot be tapped */
+  const one = await day(1), cell = '[data-d="' + one + '"]'; if (!await page.$(cell)) await page.click('#prev'); await page.click(cell); expect(!(await days()).endsWith(',1') && (await page.getAttribute(cell, 'aria-pressed')) === 'false', 'mark removed'); await page.click(cell); expect((await days()).endsWith(',2,1') && (await page.getAttribute(cell, 'aria-pressed')) === 'true', 'mark back');
+  await page.click('#next'); expect(await T(() => [...document.querySelectorAll('.day')].filter((b) => window.CYCLE.num(b.dataset.d) > window.CYCLE.now()).every((b) => b.disabled)), 'the future is locked'); expect((await page.$$('.day.exp')).length > 0 || await (async () => { await page.click('#next'); return (await page.$$('.day.exp')).length > 0; })(), 'expected days shown');
+
+  /* note, list for the doctor, delete, undo, reload */
+  const first = await day(58); await page.fill('[data-n="' + first + '"]', 'Pain <b>2 days</b>'); expect((await T(() => window.__appTest.text())).includes('Pain <b>2 days</b>'), 'note in the list'); await page.click('[data-x="' + first + '"]'); expect((await rows()) === 2 && await seen('#undo'), 'deleted'); await page.click('#btn-undo'); await page.reload(); await page.waitForTimeout(300); expect((await rows()) === 3 && (await page.inputValue('[data-n="' + first + '"]')) === 'Pain <b>2 days</b>', 'back with its note');
+  /* long bleeding is pointed out; a normal one is not */
+  expect(!await seen('#signs'), 'nothing to point out'); const put = (d) => page.setInputFiles('#file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(d)) }), many = await T(() => Array.from({ length: 9 }, (_, i) => window.CYCLE.iso(window.CYCLE.now() - 100 + i)));
+  await put({ a: 1 }); await page.waitForTimeout(200); expect((await rows()) === 3, 'a wrong file changes nothing'); await put({ app: 'period-calendar', v: 1, data: { days: many.concat('2999-01-01', 'x'), notes: { '2001-01-01': 'old' }, open: '' } }); await page.click('#yes'); await page.waitForTimeout(100); expect((await rows()) === 1 && (await text('#signs')).includes(t('s_long')) && (await text('#signs')).includes(t('s_late')) && (await text('#nx-r')) === t('late_n', { n: 65 }), 'signs: ' + await text('#signs'));
+  await page.click('#btn-wipe'); await page.click('#yes'); expect(await days() === '' && await seen('#begin') && !await T(() => JSON.stringify(localStorage).includes('Pain')), 'all gone');
+};

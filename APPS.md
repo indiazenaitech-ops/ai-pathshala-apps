@@ -1,4 +1,4 @@
-# App list (209)
+# App list (210)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -165,6 +165,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🖼️ | [Photo Collage Maker](https://apnipathshala.ai/apps/photo-collage-maker/) | everyday | all | Join 2 to 9 photos into one picture: grids, strips, square, story or A4, with a caption. PNG or JPG. Photos never leave your device. |
 | 🪴 | [Plant Care Diary](https://apnipathshala.ai/apps/plant-care/) | everyday | all | Free plant diary: which pots to check today and when each was last watered. It learns how fast each plant dries. Works offline. |
 | 🗓️ | [Printable Calendar Maker](https://apnipathshala.ai/apps/printable-calendar-maker/) | everyday | all | Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays, in 12 languages. |
+| 🌸 | [Private Period Calendar](https://apnipathshala.ai/apps/period-calendar/) | everyday | all | Free period calendar that stays on your phone: mark your days and see when the next period may come. No account, nothing sent. |
 | 📷 | [QR & Barcode Scanner](https://apnipathshala.ai/apps/qr-barcode-scanner/) | everyday | all | Scan QR codes and barcodes with the camera or from a picture, on your device. See the full link before you open it. Nothing is uploaded. |
 | 🔔 | [Renewal Reminder](https://apnipathshala.ai/apps/renewal-reminder/) | everyday | all | Track free trials, subscriptions, warranties and expiry dates, see the cost in a year, and add reminders to your calendar. |
 | 📄 | [Resume & CV Builder](https://apnipathshala.ai/apps/resume-builder/) | everyday | all | Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device. |
