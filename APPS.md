@@ -1,4 +1,4 @@
-# App list (206)
+# App list (207)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -180,6 +180,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🍛 | [Weekly Menu Maker](https://apnipathshala.ai/apps/weekly-menu/) | everyday | all | What to cook today? A free 7-day menu of Indian home food: veg, Jain or non-veg, with a soaking reminder and a shopping list. |
 | 🔎 | [Where Did I Keep It?](https://apnipathshala.ai/apps/where-is-it/) | everyday | all | Make a list of where things are kept at home or office and who borrowed them. Search in seconds, print the list. Stays on your device. |
 | ⏱️ | [Work Hours & Overtime](https://apnipathshala.ai/apps/work-hours/) | everyday | all | Work hours calculator and timesheet: start and finish times, breaks, overtime, daily or hourly pay, money received. Private, works offline. |
+| 🪷 | [Yoga & Breathing Timer](https://apnipathshala.ai/apps/yoga-timer/) | everyday | all | Surya Namaskar counter with moving pictures and voice, slow breathing, anulom vilom and an exercise timer. No ads, works offline. |
 | 🆎 | [A/B Test Calculator](https://apnipathshala.ai/apps/ab-test-calculator/) | data | all | Did version B really beat A, or was it luck? p-value, confidence range, chance to win and a sample-size planner. |
 | 📈 | [Chart Maker](https://apnipathshala.ai/apps/chart-maker/) | data | all | Type or paste data and make bar, line, pie, donut, scatter or histogram charts. Download PNG or SVG. |
 | 🧹 | [Data Cleaning Lab](https://apnipathshala.ai/apps/data-cleaning-lab/) | data | all | Clean messy CSV lists: spaces, duplicates, dates, mobile numbers and ₹ amounts. Save the steps as a recipe and replay it next month. |
