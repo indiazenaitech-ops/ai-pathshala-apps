@@ -29,7 +29,9 @@
   var CONF = EDU.SITE || {};
   var store = EDU.store('home');
   var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var FILE = location.protocol === 'file:';
+  var FILE = location.protocol === 'file:';
+  /* the assistant page needs a web server: not offered in a downloaded copy of the site */
+  if (FILE && document.getElementById('ask-ai')) document.getElementById('ask-ai').hidden = true;
   /* the language the HTML was written in: /<lang>/ pages are fixed to theirs, index.html is English */
   var STATIC_LANG = window.EDU_PAGE_LANG || 'en';
   /* The home page has no app title, so the shell's header <h1> stays empty; the hero heading is the page's h1. */

@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/* The AI assistant page: /ai/ (English) and /hi/ai/ (Hindi), made from tools/ai-page.html, ai/js/strings.js and the
+ * site's own texts. Run by tools/build_all.js, so a new tool, video or changed text reaches it by itself.
+ *   node tools/build_ai.js
+ * Writes: ai/index.html, hi/ai/index.html      the page, with its words, every tool and every lesson in plain HTML
+ *         ai/data/videos.json                  the lessons, from shared/videos.js
+ *         ai/data/pages-en.json, pages-hi.json the pages behind "More", from shared/*-strings.js and legal/
+ * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
+'use strict';
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
+/* a list written inside a page's script: var NAME = [ ... ]; */
+const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
+const PAGES_L = ['en', 'hi'];
+const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
+
+/* ---------- the pages behind "More" ---------- */
+function morePages() {
+  const conf = {}; new Function('window', read('shared/firebase-config.js'))(conf); const mail = conf.EDU_CONTACT_EMAIL.split('@');
+  const press = (load('catalog.js', 'EDU_SITE') || {}).press || {}, langs = B.LANGS.map(l => [l, B.NATIVE[l]]);
+  const ALIGN = listIn('shared/schools.js', 'ALIGN'), USES = listIn('shared/business.js', 'USES');
+  const F = { about: load('shared/about-strings.js', 'ABOUT_STRINGS'), contact: load('shared/contact-strings.js', 'CONTACT_STRINGS'), signin: load('shared/login-strings.js', 'LOGIN_STRINGS'), schools: load('shared/schools-strings.js', 'SCHOOLS_STRINGS'),
+    business: load('shared/business-strings.js', 'BUSINESS_STRINGS'), form: load('shared/signup-strings.js', 'SIGNUP_STRINGS'), privacy: load('legal/privacy-strings.js', 'APP_STRINGS'), terms: load('legal/terms-strings.js', 'APP_STRINGS') };
+
+  function legal(kind, s) {
+    const html = read('legal/' + kind + '.html'), blocks = [], t = k => { if (!s[k]) throw new Error(kind + ': no text for ' + k); return s[k]; };
+    for (const [, attr, inner] of html.matchAll(/<section([^>]*)>([\s\S]*?)<\/section>/g)) {
+      const b = { id: /id="([\w-]+)"/.exec(attr)[1], h: '', body: [] }, own = inner.split('contact-box')[0]; let term = '';
+      for (const [, tag, k] of own.matchAll(/<(h2|p|li|strong|span)\b[^>]*?data-i18n="(\w+)"/g)) {
+        const at = b.body[b.body.length - 1];
+        if (tag === 'h2') b.h = t(k); else if (tag === 'p') b.body.push({ p: t(k) });
+        else if (tag === 'li') { if (at && at.list) at.list.push(t(k)); else b.body.push({ list: [t(k)] }); }
+        else if (tag === 'strong') term = t(k);
+        else if (term) { if (at && at.defs) at.defs.push([term, t(k)]); else b.body.push({ defs: [[term, t(k)]] }); term = ''; }
+      }
+      if (inner.includes('contact-box')) { b.acts = [{ label: s.write_email, mail: { subject: s[kind[0] + '_mail_subject'] }, hot: 1 }]; b.address = 1; }
+      blocks.push(b);
+    }
+    const other = kind === 'privacy' ? 'terms' : 'privacy';
+    return { title: s[kind + '_title'], h: s[kind + '_title'], lead: s[kind[0] + '_intro'], meta: [s.effective, kind === 'privacy' ? s.p_updated : '', s.lang_note].filter(Boolean), toc: s.on_page,
+      blocks: [...blocks, { p: s.also_read + ':', acts: [{ label: s['read_' + other], go: other }] }] };
+  }
+
+  for (const l of PAGES_L) {
+    const g = k => new Proxy(F[k][l], { get: (o, key) => { if (!o[key]) throw new Error(l + ' ' + k + ': no text for ' + String(key)); return o[key]; } });
+    const a = g('about'), c = g('contact'), i = g('signin'), s = g('schools'), b = g('business'), sub = YT + '?sub_confirmation=1';
+    const pairs = (o, keys, p) => keys.map(k => [o[p + k + '_t'], o[p + k]]), faq = (o, keys) => keys.map(k => [o['faq_' + k + '_q'], o['faq_' + k + '_a']]);
+    const flyer = press['flyer_' + l] || press.flyer;
+    const pages = {
+      schools: { title: s.page_title, h: s.hero_title, lead: s.hero_lead, path: 'schools.html',
+        acts: [{ label: s.open_lib, go: 'explore', hot: 1 }, { label: s.get_updates, jump: 'updates' }, { label: 'WhatsApp', wa: s.wa_schools }], facts: [['{n}', s.stat_apps], ['12', s.stat_langs], ['₹0', s.stat_cost], ['0', s.stat_ads]],
+        blocks: [{ h: s.what_title, body: [{ p: s.what_text }] }, { h: s.safe_title, body: [{ list: [1, 2, 3, 4, 5, 6].map(k => s['safe_' + k]) }] },
+          { h: s.day_title, body: [{ steps: pairs({ ...F.schools[l], day_1: s.day_1.replace('{timer}', '{app:class-timer}').replace('{picker}', '{app:name-picker}') }, [1, 2, 3, 4], 'day_') }] },
+          { h: s.parents_title, message: s.parents_msg, copy: s.copy_msg },
+          { h: s.align_title, body: [{ p: s.align_note }], chapters: ALIGN.map(x => ({ t: s[x.subj], c: s.class_n.replace('{n}', x.cls), rows: x.rows.map(r => ({ u: s.unit_n.replace('{n}', r[0]), t: s[r[1]], apps: r[2] })) })) },
+          { id: 'updates', form: 'schools' }, ...(flyer ? [{ h: s.flyer_title, body: [{ p: s.flyer_text }], acts: [{ label: s.flyer_btn, href: '/' + flyer, ext: 1 }] }] : []),
+          { h: s.yt_title, body: [{ p: s.yt_text }], acts: [{ label: s.subscribe_yt, href: sub, ext: 1 }] }, { h: s.faq_title, faq: faq(s, ['cost', 'data', 'net', 'android', 'lang', 'who', 'cbse', 'req']) }, { h: s.share_title, body: [{ p: s.share_text }], acts: [{ label: 'WhatsApp', wa: s.wa_schools }] }] },
+      business: { title: b.page_title, h: b.hero_title, lead: b.hero_lead, path: 'business.html',
+        acts: [{ label: b.open_tools, go: 'explore', cat: 'business', hot: 1 }, { label: b.get_updates, jump: 'updates' }, { label: 'WhatsApp', wa: b.wa_business }], facts: [['{n}', b.stat_tools], ['12', b.stat_langs], ['₹0', b.stat_cost], ['0', b.stat_ads]],
+        blocks: [{ h: b.why_title, body: [{ defs: pairs(b, [1, 2, 3, 4, 5, 6], 'why_') }] },
+          { h: b.uses_title, uses: USES.map(u => ({ t: b['use_' + u.key + '_t'], d: b['use_' + u.key], cats: u.cats || [], tags: u.tags ? u.tags.source : '', apps: u.slugs, more: u.more ? u.more[1] : '' })), see: b.see_all },
+          { id: 'updates', form: 'business' }, { h: b.custom_title, body: [{ p: b.custom_text }], acts: [{ label: b.custom_btn, mail: { subject: b.custom_subject, body: b.custom_body } }] },
+          { h: b.yt_title, body: [{ p: b.yt_text }], acts: [{ label: b.subscribe_yt, href: sub, ext: 1 }] }, { h: b.faq_title, faq: faq(b, ['data', 'net', 'it', 'cost', 'custom', 'lang', 'who']) }, { h: b.share_title, body: [{ p: b.share_text }], acts: [{ label: 'WhatsApp', wa: b.wa_business }] }] },
+      about: { title: a.page_title, h: a.hero_title, lead: a.hero_lead, path: 'about.html', acts: [{ label: a.browse_btn, go: 'explore', hot: 1 }, { label: a.contact_btn, go: 'contact' }],
+        blocks: [{ h: a.mission_title, body: [{ p: a.mission_text }] }, { h: a.who_title, body: [{ p: a.who_text }] }, { h: a.values_title, body: [{ defs: pairs({ ...F.about[l], v4: a.v4.replace('{langs}', langs.map(n => n[1]).join(', ')) }, [1, 2, 3, 4, 5, 6], 'v') }] },
+          { h: a.what_title, body: [{ defs: pairs(a, ['apps', 'videos', 'guides'], 'w_') }], acts: [{ label: a.w_videos_btn, href: YT, ext: 1 }, { label: a.w_guides_btn, href: '/guides/' + (l === 'en' ? '' : l + '/') }] }, { h: a.cta_title, body: [{ p: a.cta_text }], acts: [{ label: a.contact_btn, go: 'contact' }] }] },
+      contact: { title: c.page_title, h: c.hero_title, lead: c.hero_lead, path: 'contact.html',
+        blocks: [{ h: c.email_t, body: [{ p: c.email_text }], address: 1, acts: [{ label: c.email_btn, mail: { subject: c.email_subject }, hot: 1 }, { label: c.copy_btn, copy: 'mail' }] }, { h: c.yt_t, body: [{ p: c.yt_text }], acts: [{ label: c.yt_btn, href: YT, ext: 1 }] },
+          { h: c.topics_title, body: [{ list: [c.t1, c.t2, c.t3, c.t4] }] }, { h: c.note_title, body: [{ p: c.note_text }], acts: [{ label: c.privacy_link, go: 'privacy' }] }, { h: c.share_t, body: [{ p: c.share_text }], acts: [{ label: 'WhatsApp', wa: c.wa_contact }] }] },
+      signin: { title: i.page_title, h: i.hero_title, lead: i.hero_lead, path: 'login.html', acts: [{ label: i.signin_btn, signin: 1, hot: 1 }, { label: i.browse_btn, go: 'explore' }],
+        blocks: [{ h: i.why_title, body: [{ defs: pairs(i, [1, 2, 3], 'w') }] }, { h: i.safe_title, body: [{ list: [i.s1, i.s2, i.s3, i.s4] }], acts: [{ label: F.privacy[l].read_privacy, go: 'privacy', at: 'account' }] }, { h: i.faq_title, faq: [1, 2, 3, 4].map(k => [i['q' + k], i['a' + k]]) }] },
+      privacy: legal('privacy', F.privacy[l]), terms: legal('terms', F.terms[l])
+    };
+    write('ai/data/pages-' + l + '.json', JSON.stringify({ mail, langs, form: F.form[l], pages }) + '\n');
+  }
+}
+
+/* ---------- the page itself ---------- */
+(async () => {
+  const { STR, SHELVES } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href);
+  const apps = load('catalog.js', 'EDU_CATALOG'), n = apps.length, about = roundCount(n);
+  const videos = listIn('shared/videos.js', 'VIDEOS').map(v => ({ id: v.id, lang: v.lang, cat: v.cat, title: v.title, min: v.min || 0, app: v.app || '', from: v.from || '' }));
+  write('ai/data/videos.json', '[\n' + videos.map(v => JSON.stringify(v)).join(',\n') + '\n]\n');
+  morePages();
+  const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
+
+  const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/') + 'ai/';
+  for (const l of PAGES_L) {
+    const S = STR[l], ui = S.ui, put = s => String(s).replace(/\{n\}/g, n).replace(/\{about\}/g, about);
+    const title = put(ui.page_title), desc = put(ui.page_desc), up = '/', ai = '/ai/',      /* from the root: the language switch changes the address without loading a page */
+      img = SITE + 'shared/img/og-ai-' + l + '.png', faq = S.faq.map(([q, a]) => [q, put(a)]);
+    if (Array.from(title).length > 65 || Array.from(desc).length > 170) throw new Error(l + ': title or description too long for search results');
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebApplication', '@id': url(l) + '#app', name: ui.app_name, url: url(l), description: desc, image: img, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: l,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'AI Pathshala', url: SITE }, isPartOf: { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'AI Pathshala' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + (l === 'en' ? '' : l + '/') }, { '@type': 'ListItem', position: 2, name: ui.app_name, item: url(l) }] },
+      { '@type': 'FAQPage', '@id': url(l) + '#faq', inLanguage: l, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+    const head = [`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`, `<link rel="canonical" href="${url(l)}">`,
+      ...PAGES_L.map(x => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`), `<link rel="alternate" hreflang="x-default" href="${url('en')}">`,
+      '<meta property="og:type" content="website">', `<meta property="og:site_name" content="${esc(brandOf[l])}">`, `<meta property="og:url" content="${url(l)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
+      `<meta property="og:image" content="${img}">`, '<meta property="og:image:type" content="image/png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(ui.app_name)}">`, `<meta property="og:locale" content="${LOCALE[l]}">`,
+      '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`, `<meta name="twitter:image" content="${img}">`,
+      `<script type="application/ld+json">${json(ld)}</script>`].map(x => '  ' + x).join('\n');
+    const shelves = SHELVES.map(c => [c, apps.filter(a => a.category === c)]).filter(x => x[1].length);
+    const list = shelves.map(([c, as]) => `      <section data-cat="${c}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="../apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
+    const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
+    const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
+    const fill = { lang: l, head, up, ai, h1: esc(ui.static_h1), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
+    let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });
+    h = h.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, k, close) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return open + esc(put(ui[k])) + close; });
+    write((l === 'en' ? '' : l + '/') + 'ai/index.html', h);
+  }
+  console.log(`ai/: ${n} tools, ${videos.filter(v => v.min).length} full lessons, English and Hindi`);
+})().catch(e => { console.error(e); process.exit(1); });

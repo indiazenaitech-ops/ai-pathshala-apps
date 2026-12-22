@@ -190,6 +190,8 @@ const urls = [];
 const add = (rel, pri, ...files) => urls.push({ loc: SITE_URL + rel, lastmod: dateOf(...files), pri });
 add('', '1.0', 'index.html', 'shared/home-strings.js', 'tools/hubs.js', 'catalog.js');
 for (const [pg, str] of [['schools.html', 'schools-strings.js'], ['business.html', 'business-strings.js'], ['course.html', 'course-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) add(pg, '0.9', pg, 'shared/' + str);
+/* the AI assistant (tools/build_ai.js): English and Hindi */
+for (const l of ['', 'hi/']) if (fs.existsSync(path.join(ROOT, l + 'ai', 'index.html'))) add(l + 'ai/', '0.9', l + 'ai/index.html', 'ai/js/', 'ai/app.css');
 /* topic pages (tools/build_hubs.js): they change when their texts or their list of tools change */
 const hubFiles = ['tools/hubs.js', 'tools/hub-strings.json', 'tools/build_hubs.js', 'catalog.js'];
 for (const h of HUB.HUBS) if (fs.existsSync(path.join(ROOT, HUB.path(h.id, 'en'), 'index.html'))) add(HUB.path(h.id, 'en'), '0.9', ...hubFiles);

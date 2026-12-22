@@ -133,6 +133,7 @@ for (const a of apps) {
     let h = localize(src, l, '../', head, title);
     /* links to the site pages that exist in this language stay inside /<lang>/ */
     h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html")/g, '$1$2');
+    if (l === 'hi') h = h.replace('id="ask-ai" href="../ai/"', 'id="ask-ai" href="ai/"');      /* the assistant page exists in English and Hindi */
     /* the navigation tiles and the "Popular" / "New" rows in this language (their links stay relative: /<lang>/free/...,
        /<lang>/apps/...), then every other text that carries data-i18n, the heading and the numbers */
     h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l, '../shared/img/hub3d/') + '\n      ' + b);

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Rebuild everything that is generated, in the right order:
- *   node tools/build_all.js            catalog -> topic pages -> share tags and related links -> language pages -> sitemap
+ *   node tools/build_all.js            catalog -> topic pages -> share tags and related links -> language pages -> AI assistant page -> sitemap
  *   node tools/build_all.js --check    the same, then the string-table check and the search-engine audit (exit 1 on errors)
  * Run it after adding or changing an app, a hub (tools/hubs.js) or any string table, then commit apps/, free/, catalog/
  * and the 11 language folders too. It does not publish anything: see tools/publish.sh for that. */
@@ -13,6 +13,7 @@ const steps = [
   ['build_hubs.js'],                    /* free/<id>/ and <lang>/free/<id>/ */
   ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
   ['build_lang_pages.js'],              /* <lang>/ home, apps and site pages */
+  ['build_ai.js'],                      /* ai/ and hi/ai/ */
   ['build_catalog.js']                  /* once more: the sitemap lists the pages made above */
 ];
 if (CHECK) steps.push(['build_hubs.js', '--check'], ['seo_audit.js', '--strict']);
