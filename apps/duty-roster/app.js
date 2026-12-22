@@ -8,15 +8,7 @@
   const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), copyOf = (x) => JSON.parse(JSON.stringify(x));
   const num = (s) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }, str = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
   const now = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
-  /* Chrome has no Punjabi or Odia names of days and months: ours are used when the browser answers in English or with 'M12' */
-  const OWN = {
-    pa: ['ਐਤਵਾਰ ਸੋਮਵਾਰ ਮੰਗਲਵਾਰ ਬੁੱਧਵਾਰ ਵੀਰਵਾਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ਨਿੱਚਰਵਾਰ', 'ਐਤ ਸੋਮ ਮੰਗਲ ਬੁੱਧ ਵੀਰ ਸ਼ੁੱਕਰ ਸ਼ਨੀ', 'ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ'],
-    or: ['ରବିବାର ସୋମବାର ମଙ୍ଗଳବାର ବୁଧବାର ଗୁରୁବାର ଶୁକ୍ରବାର ଶନିବାର', 'ରବି ସୋମ ମଙ୍ଗଳ ବୁଧ ଗୁରୁ ଶୁକ୍ର ଶନି', 'ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର']
-  };
-  const ownNames = () => OWN[EDU.lang] && /[A-Za-z]/.test(new Intl.DateTimeFormat(EDU.lang + '-IN', { weekday: 'long', month: 'long' }).format(0)) ? OWN[EDU.lang].map((x) => x.split(' ')) : null;
-  function ownFmt(N, n, o) { const d = new Date(n * 864e5), rest = [o.day && d.getUTCDate(), o.month && N[2][d.getUTCMonth()], o.year && d.getUTCFullYear()].filter(Boolean).join(' '); return [o.weekday && N[o.weekday === 'long' ? 0 : 1][d.getUTCDay()], rest].filter(Boolean).join(', '); }
-  const fmt = (n, o) => { const N = ownNames(); return N ? ownFmt(N, n, o) : intl(n, o); };
-  const intl = (n, o) => new Intl.DateTimeFormat(EDU.lang + '-IN', Object.assign({ numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC' }, o)).format(new Date(n * 864e5));
+  const fmt = (n, o) => new Intl.DateTimeFormat(EDU.lang + '-IN', Object.assign({ numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC' }, o)).format(new Date(n * 864e5));
   const wd = (w, o = 'long') => fmt(3 + w, { weekday: o }); /* day 3 = Sunday 4 January 1970 */
 
   /* ---------- what is saved ---------- */
@@ -87,7 +79,7 @@
 
   /* ---------- the roster ---------- */
   const names = (d, s) => D.people.filter((p) => E.has(D.roster.grid[p.id][d], s)).map((p) => p.name), SHORT = { day: 'numeric', month: 'short' }, LONG = { weekday: 'long', day: 'numeric', month: 'long' };
-  const range = () => { if (ownNames()) return fmt(day0(), SHORT) + ' – ' + fmt(day0() + D.roster.n - 1, { day: 'numeric', month: 'short', year: 'numeric' }); const f = new Intl.DateTimeFormat(EDU.lang + '-IN', { numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }), a = new Date(day0() * 864e5), b = new Date((day0() + D.roster.n - 1) * 864e5); return f.formatRange ? f.formatRange(a, b) : f.format(a) + ' – ' + f.format(b); };
+  const range = () => { const f = new Intl.DateTimeFormat(EDU.lang + '-IN', { numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }), a = new Date(day0() * 864e5), b = new Date((day0() + D.roster.n - 1) * 864e5); return f.formatRange ? f.formatRange(a, b) : f.format(a) + ' – ' + f.format(b); };
   const NARROW = ['ta', 'ml', 'te', 'kn', 'bn']; /* the short day names are too wide for a phone here */
   function table(from, to, C, live) {
     const R = D.roster, td = now(), days = Array.from({ length: to - from }, (_, i) => from + i);
