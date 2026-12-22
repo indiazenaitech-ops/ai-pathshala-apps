@@ -57,6 +57,8 @@ node tools/seo_audit.js            # what search engines see on every page (titl
   Graph/Twitter tags and JSON-LD (home: Organization + WebSite with its search + the list of topic pages; topic pages:
   CollectionPage + ItemList + BreadcrumbList; apps: WebApplication + BreadcrumbList). The home page's blocks are
   generated between the `build:home-...` markers in `index.html`; `node tools/seo_audit.js` checks all of it.
+- **AI assistant:** `/ai/` and `/hi/ai/`, a talking page with 3D cards that finds the right tool. Built by `tools/build_ai.js`;
+  see "AI assistant page" in `CLAUDE.md`.
 - **Navigation:** the home page shows tiles, not a list. Which tools a topic page (`free/<id>/`) shows is set in
   `tools/hubs.js`; the pages are written by `tools/build_hubs.js` in all 12 languages.
 - **Social images:** `node tools/make_og.js` renders `shared/img/og-home.png` and `og-schools.png` (1200x630, under

@@ -104,7 +104,8 @@ for (const rel of indexable) {
   const hl = Object.keys(p.hreflang);
   if (!hl.length) stat.noHreflang++;
   else {
-    if (LANGS.some(l => !p.hreflang[l]) || !p.hreflang['x-default']) { stat.hreflangIncomplete++; warn(rel, 'hreflang set is incomplete: ' + hl.join(' ')); }
+    const own = /^(hi\/)?ai\/index\.html$/.test(rel) ? ['en', 'hi'] : LANGS;      /* the AI assistant page exists in English and Hindi */
+    if (own.some(l => !p.hreflang[l]) || !p.hreflang['x-default']) { stat.hreflangIncomplete++; warn(rel, 'hreflang set is incomplete: ' + hl.join(' ')); }
     if (p.hreflang[p.lang] !== p.url) { stat.hreflangBroken++; err(rel, `hreflang ${p.lang} is not this page: ${p.hreflang[p.lang]}`); }
     for (const l of hl) {
       const target = p.hreflang[l];

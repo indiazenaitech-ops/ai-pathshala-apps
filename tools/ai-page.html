@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="{{lang}}">
+<!-- made by tools/build_ai.js from tools/ai-page.html: do not edit ai/index.html or hi/ai/index.html -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{{head}}
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#08090b">
+  <link rel="icon" href="{{up}}shared/img/icon-32.png">
+  <link rel="apple-touch-icon" href="{{up}}shared/img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Anek+Latin:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="{{ai}}app.css">
+  <noscript><style>body { overflow: auto; } #world, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
+</head>
+<body data-view="talk" data-state="idle">
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="#talk"><img src="{{up}}shared/img/icon-96.png" alt="" width="34" height="34"><span>AI Pathshala</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#talk" data-go="talk" data-t="talk">Talk</a><a href="#explore" data-go="explore" data-t="explore">Explore</a><a href="#learn" data-go="learn" data-t="learn">Learn</a><a href="#more" data-go="more" data-t="more">More</a>
+    </nav>
+    <div class="top-r">
+      <button type="button" id="sound" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+      <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="hi" lang="hi" aria-label="हिन्दी">हिं</button></div>
+    </div>
+  </header>
+
+  <!-- TALK -->
+  <main class="view talk" id="v-talk" aria-label="Talk">
+    <div class="stage" id="stage-talk"></div>
+    <div class="say">
+      <p class="you" id="you" hidden></p>
+      <h1 id="reply" aria-live="polite">{{h1}}</h1>
+      <div class="acts" id="acts"></div>
+      <ul class="sr" id="hits"></ul>
+    </div>
+    <div class="ask-wrap">
+      <div class="try" id="try"></div>
+      <form class="ask" id="ask">
+        <input id="q" type="text" autocomplete="off" enterkeyhint="send" maxlength="200" aria-label="Ask the assistant">
+        <button type="submit" class="send ib" id="send" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5.500-6 6 6-6 6"/></svg></button>
+        <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+      </form>
+      <p class="note" id="note" hidden></p>
+    </div>
+  </main>
+
+  <!-- EXPLORE -->
+  <section class="view explore" id="v-explore" aria-label="Explore" hidden>
+    <div class="shelves" id="shelves" role="group"></div>
+    <div class="list-top"><h2 id="list-h">{{list_h}}</h2><button type="button" class="btn" id="x-cards" data-t="as_cards"></button></div>
+    <div class="list" id="list" tabindex="-1">
+{{list}}
+    </div>
+    <div class="stage" id="stage-explore" tabindex="0" role="group" aria-describedby="drag-tip">
+      <button type="button" class="ib arrow a-up" id="x-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6"/></svg></button>
+      <button type="button" class="ib arrow a-down" id="x-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button>
+    </div>
+    <div class="cap">
+      <div class="cap-row">
+        <button type="button" class="ib arrow" id="x-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button>
+        <div><p class="cap-n" id="x-n"></p><h2 id="x-t" aria-live="polite"></h2></div>
+        <button type="button" class="ib arrow" id="x-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button>
+      </div>
+      <p class="cap-d" id="x-d"></p>
+      <div class="acts"><a class="btn hot" id="x-open"></a><button type="button" class="btn" id="x-turn"></button><button type="button" class="btn quiet" id="x-list" data-t="as_list"></button></div>
+      <p class="sr" id="drag-tip" data-t="drag"></p>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="view sheet" id="v-learn" aria-labelledby="learn-h" hidden>
+    <div class="sheet-in">
+      <h2 id="learn-h" data-t="learn_h"></h2><p class="lead" data-t="learn_p"></p>
+      <a class="course" href="../course.html" data-page="course.html"><b data-t="course"></b><span data-t="course_p"></span></a>
+      <ol class="lessons" id="lessons">
+{{lessons}}
+      </ol>
+      <div class="acts left"><a class="btn" href="../videos.html" data-page="videos.html" data-t="all_videos"></a><a class="btn" href="{{up}}guides/" id="guides" data-t="guides"></a></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="view sheet" id="v-more" aria-labelledby="more-h" hidden>
+    <div class="sheet-in">
+      <h2 id="more-h" data-t="more_h"></h2><p class="lead" data-t="more_p"></p>
+      <ul class="links">
+        <li><button type="button" id="m-list" data-t="all_tools"></button></li><li><a href="../schools.html" data-page="schools.html" data-in="schools" data-t="schools"></a></li><li><a href="../business.html" data-page="business.html" data-in="business" data-t="business"></a></li>
+        <li><a href="../about.html" data-page="about.html" data-in="about" data-t="about"></a></li><li><a href="../contact.html" data-page="contact.html" data-in="contact" data-t="contact"></a></li><li><a href="../login.html" data-page="login.html" data-in="signin" data-t="signin"></a></li><li><a href="{{up}}legal/privacy.html" data-in="privacy" data-t="privacy"></a></li><li><a href="../" data-page="" data-t="classic"></a></li><li><button type="button" id="replay" data-t="replay"></button></li>
+      </ul>
+      <div class="page"><section aria-labelledby="faq-h"><h3 id="faq-h" data-t="faq_h"></h3><div id="faq">
+        {{faq}}
+      </div></section></div>
+      <p class="fine" data-t="voice_note"></p>
+    </div>
+  </section>
+
+  <!-- the pages behind MORE, drawn by js/pages.js -->
+  <section class="view sheet" id="v-page" aria-labelledby="page-h" hidden></section>
+
+  <!-- phone: the menu sits under the thumb, with the mic in the middle -->
+  <nav class="dock" aria-label="Main">
+    <a href="#talk" data-go="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-9L6.500 20v-4H4z"/></svg><span data-t="talk"></span></a>
+    <a href="#explore" data-go="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="1.500"/><path d="M5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7"/></svg><span data-t="explore"></span></a>
+    <button type="button" class="mic" id="mic2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <a href="#learn" data-go="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10.300 9.300 4.700 2.700-4.700 2.700z"/></svg><span data-t="learn"></span></a>
+    <a href="#more" data-go="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-t="more"></span></a>
+  </nav>
+  <script type="module" src="{{ai}}js/main.js"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@ node tools/build_catalog.js --only-passing --zip "$ZIP"
 node tools/build_hubs.js
 # language pages (<lang>/ and <lang>/apps/<slug>/) from the published catalog, then the sitemap again so it lists them
 node tools/build_lang_pages.js
+# the AI assistant page (ai/ and hi/ai/)
+node tools/build_ai.js
 node tools/build_catalog.js --only-passing --zip "$ZIP" > /dev/null
 
 [ -f CNAME ] && git add CNAME
@@ -18,7 +20,8 @@ git add .gitignore .nojekyll README.md LICENSE AGENTS.md APPS.md index.html cata
         apps/_template tools/tests/_template.test.js
 # site pages + SEO files + site tools (each only if present, so a missing file never stops a publish)
 for f in schools.html business.html about.html contact.html videos.html course.html login.html robots.txt sitemap.xml tools/verify_pages.js tools/chrome-path.js tools/build_lang_pages.js CLAUDE.md tools/inject_og.js tools/make_og.js tools/seo.js tools/seo-strings.json tools/app_dates.json tools/serve.js \
-         tools/hubs.js tools/hub-strings.json tools/site_blocks.js tools/build_hubs.js tools/build_all.js tools/seo_audit.js tools/perf_home.js tools/tests/_hubs.check.js tools/tests/_lang_pages.check.js; do
+         tools/hubs.js tools/hub-strings.json tools/site_blocks.js tools/build_hubs.js tools/build_all.js tools/seo_audit.js tools/perf_home.js tools/tests/_hubs.check.js tools/tests/_lang_pages.check.js \
+         tools/build_ai.js tools/ai-page.html tools/ai-lines.mjs tools/tests/_ai.check.js tools/tests/_ai_brain.check.mjs; do
   if [ -f "$f" ]; then git add "$f"; fi
 done
 # press kit / printable flyer (linked from schools.html via EDU_SITE.press in catalog.js)
@@ -35,7 +38,7 @@ for f in [0-9a-f]*.txt tools/indexnow.js; do
 done
 # Live Quiz: legal pages, short links, Firebase rules/tests (node_modules is gitignored), spec + e2e tests
 # + the topic pages (free/) and the per-language search files (catalog/)
-for d in legal join teacher firebase go free catalog hi bn mr gu pa or ta te kn ml ur; do if [ -d "$d" ]; then git add "$d"; fi; done
+for d in ai legal join teacher firebase go free catalog hi bn mr gu pa or ta te kn ml ur; do if [ -d "$d" ]; then git add "$d"; fi; done
 for f in LIVE_SPEC.md tools/tests/_live_e2e.js tools/tests/_cloud_mock.e2e.js tools/tests/_legal.check.js tools/tests/_signup.check.js; do if [ -f "$f" ]; then git add "$f"; fi; done
 for slug in $(cat tools/.publish_stage); do
   git add "apps/$slug"

@@ -1,0 +1,68 @@
+/* Listening with what the browser has. Speaking: recorded lines (voice/, made by record.py) where there is one, and the
+   device's own voice for what cannot be recorded in advance, such as the answer to a sum. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const synth = window.speechSynthesis, FILES = new URL('../voice/', import.meta.url);
+
+export function createVoice(on) {   /* on: { interim(text), final(text), state('listening'|'idle'), problem(kind), beat(), said(), level(0..1 or null) } */
+  let rec = null, voices = [], turn = 0;
+  const load = () => { voices = synth ? synth.getVoices() : []; }; load(); if (synth) synth.addEventListener && synth.addEventListener('voiceschanged', load);
+
+  /* ---- recorded lines ---- */
+  const el = new Audio(), ready = new Map(), lastTake = {}; let clips = {}, playing = null, unlocked = false; el.preload = 'auto';
+  const SILENT = (() => { const n = 800, b = new DataView(new ArrayBuffer(44 + n * 2)), s = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0))); s(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); s(36, 'data'); b.setUint32(40, n * 2, true); return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' })); })();
+  async function loadClips() { try { clips = await (await fetch(new URL('clips.json', FILES))).json(); } catch (e) { clips = {}; } }
+  /* the line for each tool, one file per language, fetched when that language is first used */
+  const tools = {}; function loadTools(lang) { return tools[lang] || (tools[lang] = fetch(new URL('tools-' + lang + '.json', FILES)).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(t => { tools[lang].all = t; })); }
+  const tool = (lang, slug) => { const t = tools[lang] && tools[lang].all && tools[lang].all[slug]; return t ? Object.assign({ key: 't_' + slug }, t[0]) : null; };
+  function fetchTake(c) { if (c && !ready.has(c.f)) { ready.set(c.f, ''); fetch(new URL(c.f, FILES)).then(r => r.ok ? r.blob() : null).then(b => { if (b) ready.set(c.f, URL.createObjectURL(b)); else ready.delete(c.f); }).catch(() => ready.delete(c.f)); } }
+  function warm(lang, keys) { const b = clips[lang] || {}; keys.forEach(k => (b[k] || []).forEach(fetchTake)); }
+  /* a take for a key, or for a sentence that was recorded word for word; never the same take twice running */
+  function take(lang, what) {
+    const b = clips[lang] || {}, key = b[what] ? what : Object.keys(b).find(k => b[k].some(c => c.t === what)); if (!key) return null;
+    const all = b[key], id = lang + key; let i = Math.floor(Math.random() * all.length); if (all.length > 1 && i === lastTake[id]) i = (i + 1) % all.length; lastTake[id] = i; return Object.assign({ key }, all[i]);
+  }
+  /* phones only let a page make sound after a touch; this uses the first touch to open that door */
+  function unlock() { if (unlocked || playing) return; unlocked = true; el.src = SILENT; const p = el.play(); if (p) p.catch(() => { unlocked = false; }); }
+  function play(c, o = {}) {           /* resolves true once it is really sounding, false if the browser refused */
+    hush(); const id = ++turn, me = playing = { c }; let w = -1;
+    const over = () => { if (id !== turn) return; turn++; playing = null; on.level(null); if (o.word) o.word(c.w ? c.w.length : 1e3); on.said(); if (o.done) o.done(); };
+    const tick = () => {
+      if (playing !== me) return; const t = el.currentTime; on.level(Number(c.e[Math.floor(t * 20)] || 0) / 9);
+      if (o.word) { let k = w; while (c.w && k + 1 < c.w.length && c.w[k + 1] <= t * 1000 + 60) k++; if (!c.w) k = 1e3; if (k !== w) o.word(w = k); } requestAnimationFrame(tick);
+    };
+    el.onended = over; el.onerror = over; el.src = ready.get(c.f) || new URL(c.f, FILES);
+    return Promise.resolve(el.play()).then(() => { unlocked = true; tick(); return true; }, e => { if (id === turn) { turn++; playing = null; on.level(null); } return false; });
+  }
+
+  function listen(lang, quiet) {
+    if (!SR) { on.problem('none'); return; }
+    stopListening(); hush();
+    const r = rec = new SR(); let text = '', failed = false;
+    r.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'; r.interimResults = true; r.maxAlternatives = 1;
+    r.onstart = () => on.state('listening');
+    r.onresult = e => { if (rec !== r) return; text = ''; for (const x of e.results) text += x[0].transcript; on.interim(text.trim()); on.beat(); };
+    r.onspeechstart = () => on.beat();
+    r.onerror = e => { if (rec !== r) return; failed = true; if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') on.problem('blocked'); else if (e.error === 'network') on.problem('net'); else if (e.error === 'no-speech' && !quiet) on.problem('silence'); };
+    r.onend = () => { if (rec !== r) return; rec = null; if (text.trim()) on.final(text.trim()); else { on.state('idle'); if (!failed && !quiet) on.problem('silence'); } };
+    try { r.start(); } catch (e) { rec = null; on.state('idle'); }
+  }
+  function stopListening() { if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) { } } }
+  function finish() { if (rec) try { rec.stop(); } catch (e) { } }
+
+  function pickVoice(lang) {
+    const want = lang === 'hi' ? ['hi-in', 'hi'] : ['en-us', 'en-gb', 'en-in', 'en'], n = v => v.lang.toLowerCase().replace('_', '-');
+    for (const w of want) { const m = voices.filter(v => n(v).indexOf(w) === 0); if (m.length) return m.find(v => /natural|online|google/i.test(v.name)) || m[0]; }
+    return null;
+  }
+  function speak(text, lang, done) {
+    hush(); const id = ++turn, v = synth && pickVoice(lang), end = () => { if (id === turn) { turn++; on.said(); if (done) done(); } };
+    if (!synth || (!v && lang === 'hi') || !text) { end(); return; }          /* no Hindi voice on this device: the words on screen are enough */
+    const u = new SpeechSynthesisUtterance(text.replace(/₹\s?([\d,.]+)/g, lang === 'hi' ? '$1 रुपये' : '$1 rupees').replace(/(\d),(?=\d)/g, '$1').replace(/×/g, lang === 'hi' ? ' गुणा ' : ' times ').replace(/÷/g, ' / '));
+    if (v) u.voice = v; u.lang = v ? v.lang : 'en-US'; u.rate = 1.04;
+    u.onboundary = () => on.beat(); u.onend = end; u.onerror = end;
+    synth.speak(u);
+    setTimeout(() => { if (id === turn && !synth.speaking && !synth.pending) end(); }, 1500);      /* some browsers drop the request without a word */
+  }
+  function hush() { turn++; if (synth) synth.cancel(); if (playing) { playing = null; el.pause(); on.level(null); } }
+  return { loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, hush, get listening() { return !!rec; }, supported: !!SR };
+}
