@@ -1,4 +1,4 @@
-# App list (218)
+# App list (219)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -152,6 +152,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🏖️ | [Holiday & Leave Planner 2027](https://apnipathshala.ai/apps/holiday-planner/) | everyday | all | All holidays of 2027 and the best days to take leave: long weekends, festival dates, year calendar, print. Free, in 12 languages. |
 | 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
+| 🥣 | [Kitchen Cups to Grams](https://apnipathshala.ai/apps/kitchen-measures/) | everyday | all | Cups, katoris and spoons to grams for maida, atta, sugar, butter and more. Change a recipe for more people and convert oven heat. |
 | 🍳 | [Kitchen Recipe Finder](https://apnipathshala.ai/apps/recipe-finder/) | everyday | all | Tap what you have at home and get Indian home recipes ranked by match, with missing items, substitutes and a shopping list. |
 | 🌾 | [Land Area Converter & Calculator](https://apnipathshala.ai/apps/land-area-converter/) | everyday | all | Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. |
 | 💍 | [Marriage Biodata Maker](https://apnipathshala.ai/apps/biodata-maker/) | everyday | all | Make a neat marriage biodata in any of 12 Indian languages: 8 designs, photo, horoscope. Print, PDF or WhatsApp image. Stays private. |
