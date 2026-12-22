@@ -1,4 +1,4 @@
-# App list (205)
+# App list (206)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -154,6 +154,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💍 | [Marriage Biodata Maker](https://apnipathshala.ai/apps/biodata-maker/) | everyday | all | Make a neat marriage biodata in any of 12 Indian languages: 8 designs, photo, horoscope. Print, PDF or WhatsApp image. Stays private. |
 | 💊 | [Medicine Chart & Tracker](https://apnipathshala.ai/apps/medicine-chart/) | everyday | all | Free medicine timetable for you or your parents: tick each dose, know when to buy more, get calendar reminders and print a big chart. |
 | ⛽ | [Mileage & Vehicle Log](https://apnipathshala.ai/apps/vehicle-log/) | everyday | all | Work out the real mileage of your bike, scooter or car from each fuel fill, with cost per km, monthly spending and next service due. |
+| 🍬 | [Mithai Match](https://apnipathshala.ai/apps/mithai-match/) | everyday | all | Match three Indian sweets in a line. 200 levels, a daily puzzle, hints. No lives, no waiting, no ads, works offline. |
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |
 | 🧳 | [Packing List](https://apnipathshala.ai/apps/packing-list/) | everyday | all | Packing list for train, flight, wedding, hostel, hospital or exam day. Counts clothes by days; add your own things, print or copy. |
