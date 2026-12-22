@@ -22,11 +22,12 @@ const srv = http.createServer((q, r) => {
   const browser = await chromium.launch({ executablePath: CHROME, headless: true });
   const errors = []; let ok = 0;
   for (const l of LANGS) for (const page of ['', 'schools.html', 'business.html', 'about.html', 'contact.html', 'videos.html', ...APPS.map(a => `apps/${a}/`)]) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const pg = await ctx.newPage();
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const pg = await ctx.newPage(); 
     const errs = []; pg.on('pageerror', e => errs.push(e.message));
     pg.on('requestfailed', q => { if (q.url().startsWith(base)) errs.push('failed ' + q.url()); });
     pg.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
-    await pg.goto(base + l + '/' + page, { waitUntil: 'load' }); await pg.waitForTimeout(600);
+    await pg.goto(base + l + '/' + (l === 'hi' && !page ? 'library.html' : page),      /* the Hindi home page is the assistant: _ai.check.js */
+      { waitUntil: 'load' }); await pg.waitForTimeout(600);
     const s = await pg.evaluate(() => ({ lang: window.EDU && EDU.lang, html: document.documentElement.lang, dir: document.documentElement.dir,
       h: ((document.getElementById('edu-title') || {}).textContent || (document.getElementById('home-title') || {}).textContent || '').trim(),
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));

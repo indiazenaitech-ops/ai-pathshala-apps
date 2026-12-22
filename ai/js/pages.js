@@ -1,6 +1,6 @@
 /* The pages behind "More", drawn from data/pages-<lang>.json (made by tools/build_ai.js from the site's own pages). */
 const REAL = /(^|\.)apnipathshala\.ai$/.test(location.hostname), HOME = 'https://apnipathshala.ai/';
-export const PAGES = ['schools', 'business', 'about', 'contact', 'signin', 'privacy', 'terms'];
+export const PAGES = ['schools', 'business', 'about', 'contact', 'signin', 'updates', 'privacy', 'terms'];
 
 export function createPages({ box, L, lang, base, apps, title, href, go }) {
   const data = {}; let open = '';
@@ -75,7 +75,7 @@ export function createPages({ box, L, lang, base, apps, title, href, go }) {
   })().catch(e => { cloud = null; throw e; }));
 
   function form(D, b) {
-    const T = D.form, s = el('section', 'join'); s.dataset.at = b.id; s.append(el('h3', '', T.su_title), el('p', '', T['su_intro_' + b.form]));
+    const T = D.form, s = el('section', 'join'); s.dataset.at = b.id; if (b.form !== 'home') s.append(el('h3', '', T.su_title), el('p', '', T['su_intro_' + b.form]));
     if (b.form === 'schools') {
       const pdf = l => { const a = el('a', 'btn', T['su_pack_' + l]); a.href = '/downloads/ai-classroom-starter-pack-' + l + '.pdf'; a.target = '_blank'; a.rel = 'noopener'; return a; };
       s.append(el('div', 'use', el('h4', '', T.su_pack_title), el('p', '', T.su_pack_text), el('div', 'acts left', ...(lang() === 'hi' ? ['hi', 'en'] : ['en', 'hi']).map(pdf))));
@@ -118,6 +118,8 @@ export function createPages({ box, L, lang, base, apps, title, href, go }) {
   function jump(at) { const s = box.querySelector('[data-at="' + at + '"]'); if (s) box.scrollTop += s.getBoundingClientRect().top - box.getBoundingClientRect().top - 12; }
   let turn = 0;
   return {
+    /* the topic pages, for the menu page after a change of language */
+    topics: () => load(lang()).then(D => D.topics),
     warm: () => load(lang()).catch(() => { }), close() { open = ''; turn++; },
     /* back: return to where the page was left. at: a part of the page to start from. keep: the same page in another language */
     async show(id, { back, at, keep } = {}) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds catalog.js (window.EDU_CATALOG) + the per-language search files catalog/<lang>.js + APPS.md + sitemap.xml +
-   the generated blocks of index.html, all from apps/<slug>/meta.json (and tools/hubs.js for the navigation).
+   the generated blocks of library.html, all from apps/<slug>/meta.json (and tools/hubs.js for the navigation).
    node tools/build_catalog.js [--zip <url>] [--only-passing]
    --only-passing: an app is "fresh" when tools/reports/<slug>.json says ok AND was written after the
    newest file in apps/<slug>/ (+ its test). Fresh apps are listed from the working tree and written to
@@ -14,10 +14,10 @@
    - sitemap.xml lists home, the site pages, the topic pages (free/<id>/), the legal pages, press/index.html (if present),
      every catalogued app, the language versions that exist, and every guide page. <lastmod> is the date of the last
      git commit that changed the page (today for a page with uncommitted changes), not the date the files were copied.
-   - index.html: the blocks between <!-- build:home-... --> markers are replaced: title and description tags, JSON-LD
+   - library.html: the blocks between <!-- build:home-... --> markers are replaced: title and description tags, JSON-LD
      (Organization, WebSite with its search, the list of topic pages), the navigation tiles, the "Popular" and "New"
      rows, the language links and the small data script. Text that carries data-i18n gets its English words, so the
-     page reads properly before any script runs. Nothing else in index.html is touched. */
+     page reads properly before any script runs. Nothing else in library.html is touched. */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const HUB = require('./hubs'), B = require('./site_blocks');
@@ -188,10 +188,8 @@ function dateOf(...rels) {
 const OTHER = LANGS.filter(l => l !== 'en');
 const urls = [];
 const add = (rel, pri, ...files) => urls.push({ loc: SITE_URL + rel, lastmod: dateOf(...files), pri });
-add('', '1.0', 'index.html', 'shared/home-strings.js', 'tools/hubs.js', 'catalog.js');
+add('', '1.0', 'index.html', 'ai/js/', 'ai/app.css', 'shared/home-strings.js', 'tools/hubs.js', 'catalog.js');
 for (const [pg, str] of [['schools.html', 'schools-strings.js'], ['business.html', 'business-strings.js'], ['course.html', 'course-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) add(pg, '0.9', pg, 'shared/' + str);
-/* the AI assistant (tools/build_ai.js): English and Hindi */
-for (const l of ['', 'hi/']) if (fs.existsSync(path.join(ROOT, l + 'ai', 'index.html'))) add(l + 'ai/', '0.9', l + 'ai/index.html', 'ai/js/', 'ai/app.css');
 /* topic pages (tools/build_hubs.js): they change when their texts or their list of tools change */
 const hubFiles = ['tools/hubs.js', 'tools/hub-strings.json', 'tools/build_hubs.js', 'catalog.js'];
 for (const h of HUB.HUBS) if (fs.existsSync(path.join(ROOT, HUB.path(h.id, 'en'), 'index.html'))) add(HUB.path(h.id, 'en'), '0.9', ...hubFiles);
@@ -227,8 +225,8 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 writeIfChanged(path.join(ROOT, 'sitemap.xml'), sitemap);
 console.log(`sitemap.xml: ${urls.length} urls` + (GIT ? '' : ' (no git history: file dates used)'));
 
-/* ---------- index.html: the generated blocks ---------- */
-const idx = path.join(ROOT, 'index.html');
+/* ---------- library.html: the generated blocks ---------- */
+const idx = path.join(ROOT, 'library.html');
 try {
   let html = fs.readFileSync(idx, 'utf8');
   const nl = /\r\n/.test(html) ? '\r\n' : '\n';
@@ -236,24 +234,23 @@ try {
   const before = html;
   const block = (name, content, indent) => {
     const re = new RegExp('(<!-- build:' + name + '[^>]*-->)[\\s\\S]*?(<!-- \\/build:' + name + ' -->)');
-    if (!re.test(html)) { console.log('index.html: no ' + name + ' markers, skipped'); return; }
+    if (!re.test(html)) { console.log('library.html: no ' + name + ' markers, skipped'); return; }
     html = html.replace(re, (m0, a, b) => a + '\n' + indent + content + '\n' + indent + b);
   };
   const n = B.roundCount(apps.length), esc = B.esc;
   const title = B.hs('en', 'doc_title', { n }), desc = B.hs('en', 'doc_desc', { n }), img = SITE_URL + 'shared/img/og-everyone-en.png';
-  const L = B.langLinks('');
+  const L = B.langLinks(''), self = { ...L.map, en: SITE_URL + 'library.html', hi: SITE_URL + 'hi/library.html' };      /* English and Hindi have the assistant as their home page (tools/build_ai.js); this page stays beside it, out of search results */
   html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
   block('home-head', [
     `<meta name="description" content="${esc(desc)}">`,
-    `<link rel="canonical" href="${SITE_URL}">`, ...L.tags,
-    `<script>window.EDU_LANG_URLS = ${B.json(L.map)};</script>`,
+    `<link rel="canonical" href="${self.en}">`,
+    `<script>window.EDU_LANG_URLS = ${B.json(self)};</script>`,
     '<meta property="og:type" content="website">', '<meta property="og:site_name" content="AI Pathshala">', `<meta property="og:url" content="${SITE_URL}">`,
     `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:image" content="${img}">`, '<meta property="og:image:type" content="image/png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${esc(title)}">`, '<meta property="og:locale" content="en_IN">',
     '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`, `<meta name="twitter:image" content="${img}">`
   ].join('\n  '), '  ');
-  block('home-jsonld', `<script type="application/ld+json">${B.json(B.homeLd(apps, 'en'))}</script>`, '  ');
   block('home-nav', B.homeNav(apps, 'en', 'shared/img/hub3d/'), '      ');
   block('home-langs', `<p>${B.homeLangs()}</p>`, '      ');
   /* what shared/home.js needs before its search file arrives: how many tools there are and the ZIP / flyer links */
@@ -262,5 +259,5 @@ try {
   html = html.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/gi, (m, open, tag, key, old, close) => { const v = B.hs('en', key, { n: apps.length }); return v ? open + esc(v) + close : m; });
   html = html.replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(B.hs('en', 'lib_title', { n: apps.length })) + b);
   html = html.replace(/(<b id="stat-tools">)[^<]*(<\/b>)/, (m, a, b) => a + apps.length + b);
-  if (html !== before) { fs.writeFileSync(idx, html.replace(/\n/g, nl)); console.log(`index.html: generated blocks updated (${apps.length} apps, ${HUB.HUBS.length} topic pages)`); }
-} catch (e) { console.log('index.html blocks skipped: ' + e.message); }
+  if (html !== before) { fs.writeFileSync(idx, html.replace(/\n/g, nl)); console.log(`library.html: generated blocks updated (${apps.length} apps, ${HUB.HUBS.length} topic pages)`); }
+} catch (e) { console.log('library.html blocks skipped: ' + e.message); }

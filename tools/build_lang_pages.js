@@ -116,31 +116,31 @@ for (const a of apps) {
 
 /* ---------- home ---------- */
 {
-  const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const L = langLinks('');
+  const src = fs.readFileSync(path.join(ROOT, 'library.html'), 'utf8');      /* the home page of ten languages; Hindi has the assistant (tools/build_ai.js) and keeps this page as hi/library.html */
+  const L = langLinks(''), MAP = { ...L.map, hi: SITE + 'hi/library.html', en: SITE + 'library.html' };
   for (const l of OTHER) {
     const S = HOME[l] || HOME.en, n = B.roundCount(apps.length), title = B.hs(l, 'doc_title', { n }), desc = B.hs(l, 'doc_desc', { n });
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
-      `<link rel="canonical" href="${L.url(l)}">`, ...L.tags,
+      ...(l === 'hi' ? [`<link rel="canonical" href="${MAP.hi}">`] : [`<link rel="canonical" href="${L.url(l)}">`, ...L.tags]),
       `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(brandOf[l])}">`,
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:image" content="${SITE}shared/img/og-everyone-en.png">`,
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,
-      `<script type="application/ld+json">${json(B.homeLd(apps, l))}</script>`,
-      `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(L.map)};</script>`
+      ...(l === 'hi' ? [] : [`<script type="application/ld+json">${json(B.homeLd(apps, l))}</script>`]),
+      `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(l === 'hi' ? MAP : L.map)};</script>`
     ];
     let h = localize(src, l, '../', head, title);
     /* links to the site pages that exist in this language stay inside /<lang>/ */
     h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html")/g, '$1$2');
-    if (l === 'hi') h = h.replace('id="ask-ai" href="../ai/"', 'id="ask-ai" href="ai/"');      /* the assistant page exists in English and Hindi */
+    if (l === 'hi') h = h.replace(/(id="ask-ai" href=")[^"]*/, '$1./'); else h = h.replace('<meta name="robots" content="noindex, follow">', '<meta name="robots" content="index, follow, max-image-preview:large">');
     /* the navigation tiles and the "Popular" / "New" rows in this language (their links stay relative: /<lang>/free/...,
        /<lang>/apps/...), then every other text that carries data-i18n, the heading and the numbers */
     h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l, '../shared/img/hub3d/') + '\n      ' + b);
     h = h.replace(/(id="guides-link" href=")[^"]*(")/, (m, a, b) => a + '../guides/' + l + '/' + b);
     h = prefill(h, B.homeTable(l), { n: apps.length });
     h = h.replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(B.hs(l, 'lib_title', { n: apps.length })) + b);
-    written += writeFile(`${l}/index.html`, h); pages++;
+    written += writeFile(l === 'hi' ? 'hi/library.html' : `${l}/index.html`, h); pages++;
   }
 }
 /* ---------- site pages: schools, business, about, contact, videos ---------- */

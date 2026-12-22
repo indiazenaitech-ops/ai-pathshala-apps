@@ -10,12 +10,12 @@ node tools/build_catalog.js --only-passing --zip "$ZIP"
 node tools/build_hubs.js
 # language pages (<lang>/ and <lang>/apps/<slug>/) from the published catalog, then the sitemap again so it lists them
 node tools/build_lang_pages.js
-# the AI assistant page (ai/ and hi/ai/)
+# the home page (index.html, hi/index.html: the AI assistant)
 node tools/build_ai.js
 node tools/build_catalog.js --only-passing --zip "$ZIP" > /dev/null
 
 [ -f CNAME ] && git add CNAME
-git add .gitignore .nojekyll README.md LICENSE AGENTS.md APPS.md index.html catalog.js manifest.webmanifest sw.js shared \
+git add .gitignore .nojekyll README.md LICENSE AGENTS.md APPS.md index.html library.html catalog.js manifest.webmanifest sw.js shared \
         tools/verify.js tools/build_catalog.js tools/publish.sh tools/package.json tools/package-lock.json \
         apps/_template tools/tests/_template.test.js
 # site pages + SEO files + site tools (each only if present, so a missing file never stops a publish)

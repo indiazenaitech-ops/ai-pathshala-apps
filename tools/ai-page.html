@@ -1,20 +1,24 @@
 <!doctype html>
 <html lang="{{lang}}">
-<!-- made by tools/build_ai.js from tools/ai-page.html: do not edit ai/index.html or hi/ai/index.html -->
+<!-- made by tools/build_ai.js from tools/ai-page.html: do not edit index.html or hi/index.html -->
 <head>
   <meta charset="utf-8">
+  <script>{{router}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 {{head}}
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#08090b">
   <link rel="icon" href="{{up}}shared/img/icon-32.png">
   <link rel="apple-touch-icon" href="{{up}}shared/img/icon-192.png">
+  <link rel="manifest" href="{{up}}manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Anek+Latin:wdth,wght@75..125,400..700&display=swap">
   <link rel="stylesheet" href="{{ai}}app.css">
+  <link rel="modulepreload" href="{{ai}}js/brain.js"><link rel="modulepreload" href="{{ai}}js/strings.js"><link rel="modulepreload" href="{{ai}}js/voice.js"><link rel="modulepreload" href="{{ai}}js/pages.js">
+  <link rel="modulepreload" href="{{ai}}js/scene.js" fetchpriority="low"><link rel="modulepreload" href="{{ai}}vendor/three.module.min.js" fetchpriority="low"><link rel="modulepreload" href="{{ai}}vendor/three.core.min.js" fetchpriority="low">
   <noscript><style>body { overflow: auto; } #world, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
 </head>
-<body data-view="talk" data-state="idle">
+<body data-view="talk" data-state="idle" data-n="{{n}}" data-title-en="{{title_en}}" data-title-hi="{{title_hi}}">
   <canvas id="world" aria-hidden="true"></canvas>
 
   <header class="top">
@@ -25,6 +29,7 @@
     <div class="top-r">
       <button type="button" id="sound" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
       <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="hi" lang="hi" aria-label="हिन्दी">हिं</button></div>
+      <a class="ib" id="more-langs" href="#languages" aria-label="More languages / और भाषाएँ" title="More languages / और भाषाएँ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg></a>
     </div>
   </header>
 
@@ -32,8 +37,9 @@
   <main class="view talk" id="v-talk" aria-label="Talk">
     <div class="stage" id="stage-talk"></div>
     <div class="say">
+      <h1 id="site-h" data-en="{{h1_en}}" data-hi="{{h1_hi}}">{{h1}}</h1>
       <p class="you" id="you" hidden></p>
-      <h1 id="reply" aria-live="polite">{{h1}}</h1>
+      <p id="reply" aria-live="polite">{{first}}</p>
       <div class="acts" id="acts"></div>
       <ul class="sr" id="hits"></ul>
     </div>
@@ -75,11 +81,11 @@
   <section class="view sheet" id="v-learn" aria-labelledby="learn-h" hidden>
     <div class="sheet-in">
       <h2 id="learn-h" data-t="learn_h"></h2><p class="lead" data-t="learn_p"></p>
-      <a class="course" href="../course.html" data-page="course.html"><b data-t="course"></b><span data-t="course_p"></span></a>
+      <a class="course" href="course.html" data-page="course.html"><b data-t="course"></b><span data-t="course_p"></span></a>
       <ol class="lessons" id="lessons">
 {{lessons}}
       </ol>
-      <div class="acts left"><a class="btn" href="../videos.html" data-page="videos.html" data-t="all_videos"></a><a class="btn" href="{{up}}guides/" id="guides" data-t="guides"></a></div>
+      <div class="acts left"><a class="btn" href="videos.html" data-page="videos.html" data-t="all_videos"></a><a class="btn" href="{{up}}guides/" id="guides" data-t="guides"></a></div>
     </div>
   </section>
 
@@ -88,13 +94,19 @@
     <div class="sheet-in">
       <h2 id="more-h" data-t="more_h"></h2><p class="lead" data-t="more_p"></p>
       <ul class="links">
-        <li><button type="button" id="m-list" data-t="all_tools"></button></li><li><a href="../schools.html" data-page="schools.html" data-in="schools" data-t="schools"></a></li><li><a href="../business.html" data-page="business.html" data-in="business" data-t="business"></a></li>
-        <li><a href="../about.html" data-page="about.html" data-in="about" data-t="about"></a></li><li><a href="../contact.html" data-page="contact.html" data-in="contact" data-t="contact"></a></li><li><a href="../login.html" data-page="login.html" data-in="signin" data-t="signin"></a></li><li><a href="{{up}}legal/privacy.html" data-in="privacy" data-t="privacy"></a></li><li><a href="../" data-page="" data-t="classic"></a></li><li><button type="button" id="replay" data-t="replay"></button></li>
+        <li><button type="button" id="m-list" data-t="all_tools"></button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools"></a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business"></a></li>
+        <li><a href="about.html" data-page="about.html" data-in="about" data-t="about"></a></li><li><a href="contact.html" data-page="contact.html" data-in="contact" data-t="contact"></a></li><li><a href="login.html" data-page="login.html" data-in="signin" data-t="signin"></a></li><li><a href="{{up}}legal/privacy.html" data-in="privacy" data-t="privacy"></a></li><li><a href="library.html" data-page="library.html" data-t="classic"></a></li><li><button type="button" id="replay" data-t="replay"></button></li>
       </ul>
-      <div class="page"><section aria-labelledby="faq-h"><h3 id="faq-h" data-t="faq_h"></h3><div id="faq">
+      <div class="page"><section id="mine" aria-labelledby="mine-h" hidden><h3 id="mine-h" data-t="my_tools"></h3><ul class="chips" id="mine-l"></ul></section>
+      <div id="topics">
+{{topics}}
+      </div>
+      <section id="m-langs" aria-labelledby="langs-h"><h3 id="langs-h" tabindex="-1" data-t="langs_h"></h3><ul class="chips langs">{{langs}}</ul></section>
+      <section aria-labelledby="faq-h"><h3 id="faq-h" data-t="faq_h"></h3><div id="faq">
         {{faq}}
       </div></section></div>
       <p class="fine" data-t="voice_note"></p>
+      <p class="fine" id="visits" hidden></p>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-/* The AI assistant page (/ai/, /hi/ai/). The site's own colours (near-black, saffron, teal). One screen: a 3D world behind,
+/* The home page in English and Hindi: the AI assistant. The site's own colours (near-black, saffron, teal). One screen: a 3D world behind,
    and on top of it only what you say, what the assistant says, and the way to the next thing. */
 :root {
   --bg: #08090b; --panel: #14161a; --line: #2b2f36; --text: #f2f1ed; --muted: #a9abb2; --saffron: #ff8a3d; --on-saffron: #1a0900; --teal: #4cc3d1;
@@ -40,6 +40,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .btn:hover { border-color: #565c67; } .btn.hot { background: var(--saffron); border-color: var(--saffron); color: var(--on-saffron); } .btn.hot:hover { background: #ffa466; } .btn.quiet { background: transparent; border-color: transparent; color: var(--muted); } .btn.quiet:hover { color: var(--text); }
 
 .say { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 14px; min-height: 104px; padding: 0 var(--pad); text-align: center; }
+#site-h { color: var(--muted); font-size: 1.05rem; font-weight: 550; line-height: 1.4; } .answered #site-h { display: none; }
 .you { color: var(--teal); font-weight: 550; overflow-wrap: anywhere; }
 #reply { max-width: 27em; font-size: clamp(1.3rem, 2.5vw, 2.05rem); font-weight: 500; line-height: 1.24; letter-spacing: -.008em; text-wrap: balance; }
 #reply.long { font-size: clamp(1.1rem, 1.75vw, 1.45rem); line-height: 1.34; max-width: 40em; }
@@ -61,6 +62,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---- opening: one button, because a browser stays silent until it is touched ---- */
 .gate .ask-wrap { display: none; } .gate .say { min-height: 0; gap: 22px; padding-bottom: max(8vh, 40px); } .gate #reply { font-size: clamp(1.7rem, 3.4vw, 2.7rem); } .gate .acts { flex-direction: column; align-items: center; gap: 6px; }
+.gate #site-h { font-size: 1.2rem; margin-bottom: -10px; color: var(--text); }
 .btn.go { min-width: 220px; min-height: 62px; border-radius: 18px; font-size: 1.3rem; }
 
 /* ---- explore ---- */
@@ -104,7 +106,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .dots { display: grid; gap: 10px; padding-left: 20px; list-style: disc; max-width: 66ch; } .dots li::marker { color: var(--saffron); } .page section > p + .dots { margin-top: 12px; }
 .message { padding: 18px 20px; border-radius: 14px; background: var(--panel); white-space: pre-wrap; } .address { display: inline-block; margin-top: 6px; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 600; color: var(--saffron); overflow-wrap: anywhere; }
 .rows > li { row-gap: 10px; } .rows small { display: block; color: var(--muted); font-size: .9rem; } .rows b { font-weight: 550; line-height: 1.35; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 14px 7px 9px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 500; line-height: 1.25; } .chips a:hover { border-color: var(--saffron); } .use .chips { margin-top: 12px; } .use p { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 14px 7px 9px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 500; line-height: 1.25; } .chips a:hover { border-color: var(--saffron); } .langs a { padding: 7px 16px; } .use .chips { margin-top: 12px; } .use p { color: var(--muted); }
 .toc { margin-top: 28px; } .page summary { padding: 13px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 1.08rem; cursor: pointer; } .page summary::marker { color: var(--saffron); } .ask-a p { padding: 12px 0 18px; color: var(--muted); }
 .toc ol { columns: 2 260px; column-gap: 32px; padding: 8px 0 0; } .toc button, .plain { padding: 9px 0; border: 0; background: none; text-align: start; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #565c67; } .toc button:hover, .plain:hover { color: var(--saffron); }
 .join form { margin-top: 26px; } .join .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; } .field label, .join legend { display: block; margin-bottom: 6px; padding: 0; font-weight: 550; }
@@ -117,7 +119,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .dock { display: none; }
 @media (max-width: 760px) {
   :root { --dock: calc(72px + env(safe-area-inset-bottom)); }
-  .menu { display: none; } .top { grid-template-columns: 1fr auto; }
+  .menu { display: none; } .top { grid-template-columns: 1fr auto; } .top-r { gap: 2px; }
   .dock { position: fixed; inset: auto 0 0; z-index: 6; display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr; align-items: center; height: var(--dock); padding: 0 6px env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); }
   .dock a { display: grid; justify-items: center; align-content: center; gap: 3px; height: 72px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 550; line-height: 1.2; } .dock a[aria-current] { color: var(--saffron); }
   .dock .mic { justify-self: center; width: 68px; height: 68px; margin-top: -26px; border-radius: 22px; border: 5px solid var(--bg); box-sizing: content-box; }

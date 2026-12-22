@@ -101,7 +101,7 @@ const exists = (base, href) => {
     await ctx.close();
   }
   { /* a saved language follows the visitor to a topic page opened in English */
-    const { ctx, page } = await open('index.html?lang=ta');
+    const { ctx, page } = await open('library.html?lang=ta');
     await page.evaluate(() => EDU.setLang('ta'));
     await page.goto(base + 'free/calculators/', { waitUntil: 'load' }); await page.waitForTimeout(900);
     check(page.url().slice(base.length).split('?')[0] === 'ta/free/calculators/', 'a visitor who chose Tamil is not taken to the Tamil topic page: ' + page.url());
@@ -109,7 +109,7 @@ const exists = (base, href) => {
   }
 
   /* ---------- home page ---------- */
-  for (const l of FULL) for (const rel of [`index.html?lang=${l}`].concat(l === 'en' ? [] : [l + '/'])) {
+  for (const l of FULL) for (const rel of [`library.html?lang=${l}`].concat(l === 'en' ? [] : [l === 'hi' ? 'hi/library.html' : l + '/'])) {
     const where = 'home ' + rel;
     const { ctx, page, errs } = await open(rel);
     await page.waitForFunction(() => !!window.EDU_CAT && window.EDU_CAT.lang === document.documentElement.lang, null, { timeout: 8000 }).catch(() => errors.push(where + ': the search data (catalog/<lang>.js) did not load'));
@@ -137,11 +137,11 @@ const exists = (base, href) => {
     const r = await page.evaluate(() => ({ cards: document.querySelectorAll('#list .app-card').length, browse: document.getElementById('browse').hidden, hubs: document.querySelectorAll('#res-hubs a').length, first: (document.querySelector('#list .app-card') || {}).href || '' }));
     check(r.cards >= 4 && r.browse && r.hubs >= 1, `${where}: searching "pdf" gave ${r.cards} tools, ${r.hubs} topics, navigation hidden: ${r.browse}`);
     check(exists(base, r.first), `${where}: first search result leads nowhere: ${r.first}`);
-    if (rel.startsWith('index')) await page.screenshot({ path: path.join(SHOTS, `home-search-${l}-mobile.png`) });
+    if (rel.startsWith('library')) await page.screenshot({ path: path.join(SHOTS, `home-search-${l}-mobile.png`) });
     await page.click('#clear-q'); await page.waitForTimeout(250);
     const c = await page.evaluate(() => ({ browse: document.getElementById('browse').hidden, results: document.getElementById('results').hidden, q: document.getElementById('q').value }));
     check(!c.browse && c.results && c.q === '', `${where}: clearing the search does not bring the navigation back`);
-    if (rel.startsWith('index')) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(SHOTS, `home-${l}-mobile.png`), fullPage: true }); }
+    if (rel.startsWith('library')) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(SHOTS, `home-${l}-mobile.png`), fullPage: true }); }
     await ctx.close();
   }
   for (const [rel, want] of [['index.html?cat=math', 'free/maths-tools/'], ['hi/?cat=everyday', 'hi/free/everyday-tools/'], ['index.html?for=business', 'free/business-tools/']]) {
@@ -150,14 +150,14 @@ const exists = (base, href) => {
     await ctx.close();
   }
   { /* a language chosen on another language's home page (test server, downloaded copy): the tiles follow it */
-    const { ctx, page } = await open('hi/');
+    const { ctx, page } = await open('hi/library.html');
     await page.evaluate(() => EDU.setLang('ta')); await page.waitForTimeout(900);
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('#browse .nav-tile, #browse .mini')].map(a => a.href));
     check(hrefs.length > 30 && hrefs.every(u => /^ta\/(free|apps)\//.test(u.slice(base.length)) && exists(base, u)), 'home hi/ switched to Tamil: links do not open the Tamil pages: ' + hrefs.find(u => !/^ta\//.test(u.slice(base.length))));
     await ctx.close();
   }
   { /* desktop screenshots for a human to look at */
-    for (const l of FULL) { const { ctx, page } = await open(`index.html?lang=${l}`, { width: 1280, height: 800 }); await page.waitForTimeout(900); await page.screenshot({ path: path.join(SHOTS, `home-${l}-desktop.png`), fullPage: true }); await ctx.close(); }
+    for (const l of FULL) { const { ctx, page } = await open(`library.html?lang=${l}`, { width: 1280, height: 800 }); await page.waitForTimeout(900); await page.screenshot({ path: path.join(SHOTS, `home-${l}-desktop.png`), fullPage: true }); await ctx.close(); }
     const { ctx, page } = await open('free/for-teachers/?lang=en', { width: 1280, height: 800 }); await page.screenshot({ path: path.join(SHOTS, 'for-teachers-en-desktop.png'), fullPage: true }); await ctx.close();
   }
 

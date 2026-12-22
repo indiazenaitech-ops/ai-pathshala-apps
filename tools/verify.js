@@ -3,7 +3,7 @@
  *
  *   node tools/verify.js <slug>            full check: static + 12 languages + test + file:// + screenshots
  *   node tools/verify.js <slug> --quick    static + en/hi/ur only, no screenshots
- *   node tools/verify.js home              checks index.html (library home)
+ *   node tools/verify.js home              checks library.html (the navigation home)
  *
  * Exit code 0 = no errors (warnings allowed), 1 = errors.
  * Report: tools/reports/<slug>.json   Screenshots: tools/shots/<slug>/*.png
@@ -39,7 +39,7 @@ const errors = [], warnings = [], info = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
 const isHome = slug === 'home';
 const appDir = isHome ? ROOT : path.join(ROOT, 'apps', slug);
-const pageRel = isHome ? 'index.html' : `apps/${slug}/index.html`;
+const pageRel = isHome ? 'library.html' : `apps/${slug}/index.html`;
 
 /* ------------------------------------------------------------ static */
 function loadStrings(file, globalName) {
@@ -130,11 +130,11 @@ function checkContent(table, code) {
 }
 
 function staticChecks() {
-  const must = isHome ? ['index.html'] : ['index.html', 'strings.js', 'meta.json', 'app.js'];
+  const must = isHome ? ['library.html'] : ['index.html', 'strings.js', 'meta.json', 'app.js'];
   for (const f of must) if (!fs.existsSync(path.join(appDir, f))) err(`missing file ${f}`);
   if (errors.length) return;
 
-  const html = fs.readFileSync(path.join(appDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(appDir, isHome ? 'library.html' : 'index.html'), 'utf8');
   const up = isHome ? '' : '../../';
   if (!html.includes(`${up}shared/edu.css`)) err('index.html must link ' + up + 'shared/edu.css');
   if (!html.includes(`${up}shared/edu.js`)) err('index.html must load ' + up + 'shared/edu.js');

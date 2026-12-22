@@ -1,19 +1,22 @@
 #!/usr/bin/env node
-/* The AI assistant page: /ai/ (English) and /hi/ai/ (Hindi), made from tools/ai-page.html, ai/js/strings.js and the
- * site's own texts. Run by tools/build_all.js, so a new tool, video or changed text reaches it by itself.
+/* The home page in English (/) and Hindi (/hi/): the talking AI assistant, made from tools/ai-page.html, ai/js/strings.js
+ * and the site's own texts. (The home page of the other ten languages is made from library.html by build_lang_pages.js.) Run by tools/build_all.js, so a new tool, video or changed text reaches it by itself.
  *   node tools/build_ai.js
- * Writes: ai/index.html, hi/ai/index.html      the page, with its words, every tool and every lesson in plain HTML
+ * Writes: index.html, hi/index.html            the page, with its words, every tool, topic and lesson in plain HTML
+ *         ai/index.html, hi/ai/index.html      its first address (22 December 2026): these only lead to the home page
  *         ai/data/videos.json                  the lessons, from shared/videos.js
  *         ai/data/pages-en.json, pages-hi.json the pages behind "More", from shared/*-strings.js and legal/
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
-const B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const H = require('./hubs'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
 const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
 const PAGES_L = ['en', 'hi'];
+/* the topic pages, in three groups, with the names the site uses */
+const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => [h.id, B.hubName(h, l)]) }));
 const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
 
 /* ---------- the pages behind "More" ---------- */
@@ -71,9 +74,10 @@ function morePages() {
           { h: c.topics_title, body: [{ list: [c.t1, c.t2, c.t3, c.t4] }] }, { h: c.note_title, body: [{ p: c.note_text }], acts: [{ label: c.privacy_link, go: 'privacy' }] }, { h: c.share_t, body: [{ p: c.share_text }], acts: [{ label: 'WhatsApp', wa: c.wa_contact }] }] },
       signin: { title: i.page_title, h: i.hero_title, lead: i.hero_lead, path: 'login.html', acts: [{ label: i.signin_btn, signin: 1, hot: 1 }, { label: i.browse_btn, go: 'explore' }],
         blocks: [{ h: i.why_title, body: [{ defs: pairs(i, [1, 2, 3], 'w') }] }, { h: i.safe_title, body: [{ list: [i.s1, i.s2, i.s3, i.s4] }], acts: [{ label: F.privacy[l].read_privacy, go: 'privacy', at: 'account' }] }, { h: i.faq_title, faq: [1, 2, 3, 4].map(k => [i['q' + k], i['a' + k]]) }] },
+      updates: { title: F.form[l].su_title, h: F.form[l].su_title, lead: F.form[l].su_intro_home, path: '#updates', blocks: [{ id: 'updates', form: 'home' }] },
       privacy: legal('privacy', F.privacy[l]), terms: legal('terms', F.terms[l])
     };
-    write('ai/data/pages-' + l + '.json', JSON.stringify({ mail, langs, form: F.form[l], pages }) + '\n');
+    write('ai/data/pages-' + l + '.json', JSON.stringify({ mail, langs, topics: topicsOf(l), form: F.form[l], pages }) + '\n');
   }
 }
 
@@ -86,31 +90,47 @@ function morePages() {
   morePages();
   const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
 
-  const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/') + 'ai/';
+  const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/');
+  const home = Object.fromEntries(PAGES_L.map(l => [l, { title: B.hs(l, 'doc_title', { n: about }), desc: B.hs(l, 'doc_desc', { n: about }), h1: B.hs(l, 'lib_title', { n }) }]));
+  /* Runs before anything is drawn. The page itself speaks English and Hindi: people who chose (or whose phone uses) one of
+     the other ten languages go to that language's home page, as before. A downloaded copy (file://) cannot run modules,
+     and old links to a category or to "My tools" belong to library.html. */
+  const router = me => `(function () {
+    var L = location, q = new URLSearchParams(L.search), codes = ${JSON.stringify(B.LANGS)}, me = '${me}', want = q.get('lang'), get = function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } };
+    if (L.protocol === 'file:' || q.get('cat') || q.get('for') || /^#(shelves|who|tasks|cats)$/.test(L.hash)) return L.replace('library.html' + L.search + L.hash);
+    if (codes.indexOf(want) < 0) want = me === 'en' ? get('sessionStorage', 'aip.home') || get('localStorage', 'edu.lang') || (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).toLowerCase().split('-')[0]; }).filter(function (x) { return codes.indexOf(x) >= 0; })[0] : me;
+    else if (want === 'en') try { sessionStorage.setItem('aip.home', 'en'); } catch (e) { }
+    if (codes.indexOf(want) < 0 || want === me) return;
+    if (want !== 'en') q.delete('lang');
+    var s = q.toString(); L.replace('/' + (want === 'en' ? '' : want + '/') + (s ? '?' + s : '') + L.hash);
+  })();`;
   for (const l of PAGES_L) {
     const S = STR[l], ui = S.ui, put = s => String(s).replace(/\{n\}/g, n).replace(/\{about\}/g, about);
-    const title = put(ui.page_title), desc = put(ui.page_desc), up = '/', ai = '/ai/',      /* from the root: the language switch changes the address without loading a page */
+    const { title, desc, h1 } = home[l], up = '/', ai = '/ai/',      /* from the root: the language switch changes the address without loading a page */
       img = SITE + 'shared/img/og-ai-' + l + '.png', faq = S.faq.map(([q, a]) => [q, put(a)]);
     if (Array.from(title).length > 65 || Array.from(desc).length > 170) throw new Error(l + ': title or description too long for search results');
-    const ld = { '@context': 'https://schema.org', '@graph': [
+    const ld = { '@context': 'https://schema.org', '@graph': [...B.homeLd(apps, l)['@graph'],
       { '@type': 'WebApplication', '@id': url(l) + '#app', name: ui.app_name, url: url(l), description: desc, image: img, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: l,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'AI Pathshala', url: SITE }, isPartOf: { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'AI Pathshala' } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + (l === 'en' ? '' : l + '/') }, { '@type': 'ListItem', position: 2, name: ui.app_name, item: url(l) }] },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'AI Pathshala', url: SITE }, isPartOf: { '@id': SITE + '#website' } },
       { '@type': 'FAQPage', '@id': url(l) + '#faq', inLanguage: l, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
     const head = [`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`, `<link rel="canonical" href="${url(l)}">`,
-      ...PAGES_L.map(x => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`), `<link rel="alternate" hreflang="x-default" href="${url('en')}">`,
+      ...B.langLinks('').tags,
       '<meta property="og:type" content="website">', `<meta property="og:site_name" content="${esc(brandOf[l])}">`, `<meta property="og:url" content="${url(l)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
       `<meta property="og:image" content="${img}">`, '<meta property="og:image:type" content="image/png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(ui.app_name)}">`, `<meta property="og:locale" content="${LOCALE[l]}">`,
       '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`, `<meta name="twitter:image" content="${img}">`,
       `<script type="application/ld+json">${json(ld)}</script>`].map(x => '  ' + x).join('\n');
     const shelves = SHELVES.map(c => [c, apps.filter(a => a.category === c)]).filter(x => x[1].length);
-    const list = shelves.map(([c, as]) => `      <section data-cat="${c}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="../apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
+    const list = shelves.map(([c, as]) => `      <section data-cat="${c}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
     const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
-    const fill = { lang: l, head, up, ai, h1: esc(ui.static_h1), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
+    const fill = { lang: l, n, head, up, ai, router: router(l), h1: esc(h1), h1_en: esc(home.en.h1), h1_hi: esc(home.hi.h1), title_en: esc(home.en.title), title_hi: esc(home.hi.title), first: esc(ui.gate_h),
+      topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([id, name]) => `<li><a href="free/${id}/"><img src="${up}shared/img/hub3d/${id}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
+      langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });
     h = h.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, k, close) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return open + esc(put(ui[k])) + close; });
-    write((l === 'en' ? '' : l + '/') + 'ai/index.html', h);
+    write((l === 'en' ? '' : l + '/') + 'index.html', h);
+    const to = l === 'en' ? '/' : '/' + l + '/';
+    write(to.slice(1) + 'ai/index.html', `<!doctype html>\n<html lang="${l}">\n<!-- made by tools/build_ai.js: the assistant is the home page now -->\n<head>\n  <meta charset="utf-8">\n  <title>${esc(title)}</title>\n  <link rel="canonical" href="${url(l)}">\n  <script>location.replace('${to}' + location.search + location.hash);</script>\n  <meta http-equiv="refresh" content="0; url=${to}">\n</head>\n<body><p><a href="${to}">${esc(title)}</a></p></body>\n</html>\n`);
   }
-  console.log(`ai/: ${n} tools, ${videos.filter(v => v.min).length} full lessons, English and Hindi`);
+  console.log(`home page: ${n} tools, ${videos.filter(v => v.min).length} full lessons, English and Hindi`);
 })().catch(e => { console.error(e); process.exit(1); });
