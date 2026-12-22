@@ -1,4 +1,4 @@
-# App list (187)
+# App list (189)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -141,7 +141,9 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧮 | [EMI, SIP & FD Calculator](https://apnipathshala.ai/apps/emi-savings-calculator/) | everyday | all | Loan EMI with schedule, prepayment, rate change, APR and flat-rate checks, plus SIP, FD, RD and PPF calculators. Private, works offline. |
 | 🪪 | [Form Photo & Signature Resizer](https://apnipathshala.ai/apps/form-photo-resizer/) | everyday | all | Resize photo, signature or thumb to the exact px, cm and KB for SSC, UPSC, IBPS, NEET or PAN forms. Nothing is uploaded. |
 | 🪙 | [Gold & Silver Price Calculator](https://apnipathshala.ai/apps/gold-silver-calculator/) | everyday | all | Check a jewellery bill: making, wastage, 3% GST and price per gram. Value old gold, compare shops, convert tola and 22K rates. |
+| 🛒 | [Grocery List (Kirana)](https://apnipathshala.ai/apps/grocery-list/) | everyday | all | Make a kirana list by tapping, in 12 Indian languages. Read it in your language, send it in the shopkeeper's. Works offline, no sign-up. |
 | 🩺 | [Health Calculators](https://apnipathshala.ai/apps/health-calculators/) | everyday | all | BMI with WHO and Asian cut-offs, healthy weight for your height, daily calories, a rough water guide and waist-to-height ratio. |
+| 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
 | 🍳 | [Kitchen Recipe Finder](https://apnipathshala.ai/apps/recipe-finder/) | everyday | all | Tap what you have at home and get Indian home recipes ranked by match, with missing items, substitutes and a shopping list. |
 | 🌾 | [Land Area Converter & Calculator](https://apnipathshala.ai/apps/land-area-converter/) | everyday | all | Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. |
