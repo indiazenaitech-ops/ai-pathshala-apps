@@ -1,4 +1,4 @@
-# App list (202)
+# App list (203)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -193,6 +193,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧺 | [Four Baskets](https://apnipathshala.ai/apps/four-baskets/) | games | all | Daily word game in 12 languages: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline. |
 | 🧩 | [Hidden Picture (Nonogram)](https://apnipathshala.ai/apps/picture-logic/) | games | all | Nonogram picture puzzles without ads: use the number clues to find hidden pictures and rangoli patterns. New daily puzzle, works offline. |
 | 🐅 | [Indian Board Games](https://apnipathshala.ai/apps/indian-board-games/) | games | all | Play Aadu Puli Attam (goats and tigers), Pallanguzhi and Navakankari with a friend or the computer, with rules and a little history. |
+| 🛒 | [Kirana Shelves](https://apnipathshala.ai/apps/kirana-shelves/) | games | all | Goods sorting puzzle in an Indian shop: put three alike on one shelf to sell them. 200 levels, daily puzzle, hints. No timer, no ads. |
 | 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |
 | 🃏 | [Memory Card Game](https://apnipathshala.ai/apps/memory-match/) | games | all | Flip cards and find the pairs: picture decks for little ones, plus numbers, letters, words and sums in your language. Solo or 2–4 players. |
