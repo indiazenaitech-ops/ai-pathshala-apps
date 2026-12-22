@@ -1,4 +1,4 @@
-/* SIP, FD, RD & PPF Calculator: the sums. Rates in % a year, money in rupees; no page code here.
+/* Sukanya & Savings Comparison: the sums. Rates in % a year, money in rupees; no page code here.
    sip/goal: monthly, paid at the start of the month, growth rate/12 a month (the usual SIP formula). one: grows once a year.
    fd/rd: interest added every 3 months, as Indian banks and the post office do.
    ppf/ssy: interest on the lowest balance after the 5th of each month, added once a year; ssy: 15 years of paying, 21 years in all. */
