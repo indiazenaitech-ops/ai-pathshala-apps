@@ -1,4 +1,4 @@
-# App list (179)
+# App list (182)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -154,6 +154,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🖼️ | [Photo Collage Maker](https://apnipathshala.ai/apps/photo-collage-maker/) | everyday | all | Join 2 to 9 photos into one picture: grids, strips, square, story or A4, with a caption. PNG or JPG. Photos never leave your device. |
 | 🗓️ | [Printable Calendar Maker](https://apnipathshala.ai/apps/printable-calendar-maker/) | everyday | all | Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays, in 12 languages. |
 | 📷 | [QR & Barcode Scanner](https://apnipathshala.ai/apps/qr-barcode-scanner/) | everyday | all | Scan QR codes and barcodes with the camera or from a picture, on your device. See the full link before you open it. Nothing is uploaded. |
+| 🔔 | [Renewal Reminder](https://apnipathshala.ai/apps/renewal-reminder/) | everyday | all | Track free trials, subscriptions, warranties and expiry dates, see the cost in a year, and add reminders to your calendar. |
 | 📄 | [Resume & CV Builder](https://apnipathshala.ai/apps/resume-builder/) | everyday | all | Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device. |
 | 🎁 | [Shagun Register: Gift Book](https://apnipathshala.ai/apps/shagun-register/) | everyday | all | Private gift register for weddings and functions: shagun envelopes, gold, silver, totals by side, who gave what. Stays on your device. |
 | 🛒 | [Shopping Calculator](https://apnipathshala.ai/apps/shopping-calculator/) | everyday | all | Price after discount, which pack is cheaper per kg or litre, what an offer is really worth, and the fuel cost of a trip. Works offline. |
@@ -176,10 +177,12 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
 | 🐅 | [Indian Board Games](https://apnipathshala.ai/apps/indian-board-games/) | games | all | Play Aadu Puli Attam (goats and tigers), Pallanguzhi and Navakankari with a friend or the computer, with rules and a little history. |
+| 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |
 | 🃏 | [Memory Card Game](https://apnipathshala.ai/apps/memory-match/) | games | all | Flip cards and find the pairs: picture decks for little ones, plus numbers, letters, words and sums in your language. Solo or 2–4 players. |
 | 🎉 | [Party Games: Dumb Charades](https://apnipathshala.ai/apps/party-games/) | games | all | Dumb Charades, Antakshari, Draw & Guess and icebreakers with a timer and team scores. Word cards in 12 languages, works offline. |
 | 🪔 | [Rangoli & Kolam Maker](https://apnipathshala.ai/apps/rangoli-maker/) | games | all | Design rangoli and kolam with mirror and turning symmetry, colour in mandala patterns, then print or save them. Works offline. |
+| 🏵️ | [Rangoli Blocks](https://apnipathshala.ai/apps/rangoli-blocks/) | games | all | Ad-free 8×8 block puzzle: fill rows and columns to clear them and colour a rangoli petal by petal. Works offline. |
 | 🐍 | [Snakes & Ladders](https://apnipathshala.ai/apps/snakes-ladders/) | games | all | Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads. |
 | 🔢 | [Sudoku](https://apnipathshala.ai/apps/sudoku/) | games | all | Ad-free Sudoku in 9×9, 6×6 and 4×4: real difficulty levels, a daily puzzle, notes, hints that explain each step and printable puzzles. |
 | ⭕ | [Tic-Tac-Toe & More](https://apnipathshala.ai/apps/pen-paper-games/) | games | all | Tic-Tac-Toe, Four in a Row, Dots and Boxes and Bulls and Cows: play a friend or a fair computer and see how it thinks. Works offline. |
