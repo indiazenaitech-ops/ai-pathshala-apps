@@ -134,7 +134,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   texts `tools/chart-word-strings.js`, pictures `tools/word-pics.js` (Noto emoji or our own drawings; run it after adding a word: it writes
   `shared/img/words/`). Then `charts_pdf.js --only <id>` and `build_all.js`. A new list = `LISTS` + `IDS`/`names` + one line in `tools/charts.js`.
 - **Blank forms** (24 Dec): `forms/` and `forms/<id>/` in 12 languages: attendance sheet, fee receipt, salary slip, rent receipt, class
-  timetable, question paper, each as an A4 PDF, three of them as Excel files with working totals, the question paper as a Word file. The labels come from the tool that fills the same form
+  timetable, question paper, marriage biodata, fresher resume, each as an A4 PDF, three as Excel files with working totals, the last three as Word files
+  (our address is not on the Word biodata and resume: they are a person's own papers). The labels come from the tool that fills the same form
   (`apps/<slug>/strings.js`). Data and layout `tools/forms.js`, texts `tools/form-strings.js`, pages `tools/build_forms.js` (part of
   `build_all.js`), files `node tools/forms_pdf.js [--only ids --lang codes]` (Excel: `tools/forms_xlsx.py`, Word: `tools/forms_docx.py`). The assistant opens them for
   "salary slip format", "blank attendance sheet"; "salary slip" alone still opens the tool.
@@ -168,7 +169,7 @@ node tools/tests/_layout.check.js           # no page wider than the screen, hea
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)
-node tools/tests/_forms.check.js             # the blank forms (72 pages, PDF and Excel files, links)
+node tools/tests/_forms.check.js             # the blank forms (108 pages, PDF, Excel and Word files, links)
 node tools/tests/_calendar.check.js          # the 2027 calendar (from disk: 365 days, 49 holidays, 12 languages, PDFs)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)

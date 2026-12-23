@@ -281,12 +281,12 @@ function filesBlock(gd, L, P) {
 }
 
 /* blank forms that belong to a guide (tools/forms.js; their pages and files are in /forms/) */
-const FORMS = require('../../tools/forms'), GUIDE_FORMS = { fee: ['fee-receipt', 'rent-receipt'], sal: ['salary-slip'], tch: ['attendance-sheet', 'class-timetable', 'fee-receipt'], qp: ['question-paper'] };
+const FORMS = require('../../tools/forms'), GUIDE_FORMS = { fee: ['fee-receipt', 'rent-receipt'], sal: ['salary-slip'], tch: ['attendance-sheet', 'class-timetable', 'fee-receipt'], qp: ['question-paper'], bio: ['marriage-biodata'], res: ['fresher-resume'] };
 function formsBlock(gd, L, P) {
   const w = FORMS.T[L], root = P.up + (L === 'en' ? '' : L + '/'), at = f => `${P.up}forms/files/${f.id}-${L}`;
   return `    <section class="g-sec g-files" id="forms" aria-labelledby="g-forms-h">
       <h2 id="g-forms-h"><a href="${root}forms/">${esc(w.crumb)}</a></h2>
-      <p class="g-let-p">${esc(GUIDE_FORMS[gd.id].every(id => FORMS.BY_ID[id].word) ? w.wnote : w.idx_intro)}</p>
+      <p class="g-let-p">${esc(GUIDE_FORMS[gd.id].every(id => FORMS.BY_ID[id].word) ? FORMS.note(FORMS.BY_ID[GUIDE_FORMS[gd.id][0]], L) : w.idx_intro)}</p>
       <ul class="g-file-grid">${GUIDE_FORMS[gd.id].map(id => FORMS.BY_ID[id]).map(f => `
         <li class="card g-file">
           <a class="g-file-pic" href="${root}forms/${f.id}/"><img src="${at(f)}.webp" width="${f.wide ? 1200 : 900}" height="${f.wide ? 849 : 1273}" loading="lazy" decoding="async" alt="${esc(FORMS.name(f, L))}"></a>

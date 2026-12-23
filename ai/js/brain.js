@@ -209,7 +209,8 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     if (is(/\b(blank|format|pdf|excel|xlsx?|word|docx?|printable|print|sample|template|khali)\b|फॉर्मेट|फार्मेट|खाली|नमूना|पीडीएफ|एक्सेल|वर्ड/)) {
       const form = [['attendance-sheet', /\b(attendance|hajiri|haziri|hajari|upasthiti)\b|हाजिरी|हाजरी|उपस्थिति/], ['fee-receipt', /\bfees? (receipt|rasid|raseed|slip)\b|फीस (की )?रसीद/], ['salary-slip', /\b(salary|pay|payment|vetan) ?slip\b|\bpayslip\b|सैलरी स्लिप|वेतन पर्ची/],
         ['rent-receipt', /\b(rent|house rent|hra|kiraya) (receipt|rasid|raseed|slip)\b|किराय[ाे] (की )?रसीद/], ['class-timetable', /\btime ?table\b|टाइम ?टेबल|समय सारणी/],
-        ['question-paper', /^(?!.*\b(maker?|create|generat\w*|banao|bana[no]a?)\b).*(\b(question|exam|test|prash?a?n|sawal) ?(paper|patra)\b|प्रश्न ?पत्र)/]].find(x => x[1].test(s));
+        ['question-paper', /^(?!.*\b(maker?|create|generat\w*|banao|bana[no]a?)\b).*(\b(question|exam|test|prash?a?n|sawal) ?(paper|patra)\b|प्रश्न ?पत्र)/],
+        ['fresher-resume', /^(?!.*\b(maker?|builder|create|banao|bana[no]a?|convert|compress|merge|split|edit|my)\b).*(\b(resumes?|cv|curriculum vitae|bio ?data\b.*\b(job|naukri)|(job|naukri)\b.*\bbio ?data)\b|रिज्यूमे|रेज्यूमे|रिज्यूम|सीवी)/], ['marriage-biodata', /^(?!.*\b(maker?|builder|create|banao|bana[no]a?|convert|compress|merge|split|edit|my)\b).*(\bbio ?data\b|बायोडाटा|बायोडेटा)/]].find(x => x[1].test(s));
       if (form) return { say: L.opening, items: [], action: { href: 'forms/' + form[0] + '/', label: 'form' } };
       if (is(/\bblank forms?\b|खाली फॉर्म/)) return { say: L.opening, items: [], action: { href: 'forms/', label: 'form' } };
     }

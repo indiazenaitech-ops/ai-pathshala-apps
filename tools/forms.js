@@ -12,7 +12,9 @@ const FORMS = [
   { id: 'salary-slip', icon: '💼', color: '--c5', xl: 1, app: 'salary-slip-maker', guide: 'in-hand-salary-calculator', more: ['salary-tax-calculator', 'gst-invoice-maker'] },
   { id: 'rent-receipt', icon: '🏠', color: '--c3', app: 'rent-receipt-maker', more: ['gst-invoice-maker', 'monthly-hisab'] },
   { id: 'class-timetable', icon: '🗓️', color: '--c7', wide: 1, xl: 1, app: 'timetable-maker', more: ['attendance-register', 'printable-calendar-maker'] },
-  { id: 'question-paper', icon: '📃', color: '--c1', word: 1, app: 'question-paper-maker', more: ['quiz-maker', 'worksheet-generator', 'marks-report-card'], guide: 'question-paper-format-for-teachers' }
+  { id: 'question-paper', icon: '📃', color: '--c1', word: 1, app: 'question-paper-maker', more: ['quiz-maker', 'worksheet-generator', 'marks-report-card'], guide: 'question-paper-format-for-teachers' },
+  { id: 'marriage-biodata', icon: '💍', color: '--c2', word: 1, note: 'wnote2', app: 'biodata-maker', more: ['passport-photo-sheet', 'pdf-compress-convert'], guide: 'marriage-biodata-format' },
+  { id: 'fresher-resume', icon: '👔', color: '--c5', word: 1, note: 'wnote2', app: 'resume-builder', more: ['passport-photo-sheet', 'pdf-compress-convert'], guide: 'resume-format-for-freshers' }
 ];
 const BY_ID = Object.fromEntries(FORMS.map(f => [f.id, f]));
 const ON_HUBS = ['for-teachers', 'for-office', 'for-shops', 'for-home', 'document-makers', 'teacher-tools', 'business-tools', 'all-tools'];
@@ -21,6 +23,7 @@ const at = f => IDS.indexOf(f.id), name = (f, l) => T[l].f[at(f)][0];
 const ofApp = slug => FORMS.filter(f => f.app === slug || f.more.includes(slug));
 /* the file to type in, if there is one */
 const office = f => f.xl ? { ext: 'xlsx', name: 'Excel', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' } : f.word ? { ext: 'docx', name: 'Word', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' } : null;
+const note = (f, l) => T[l][f.note || (f.xl ? 'xnote' : 'wnote')];
 const officeText = (f, l) => T[l].xl.replace('Excel', office(f).name);
 const cap = s => s.replace(/\b(?!and\b)[a-z]/g, c => c.toUpperCase());
 function texts(f, l) {
@@ -30,7 +33,8 @@ function texts(f, l) {
 
 /* ---------- the words on the forms ---------- */
 const cache = {};
-const strings = app => cache[app] || (cache[app] = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'apps', app, 'strings.js'), 'utf8'))(w); return w.APP_STRINGS; })());
+const load = (app, file, key) => cache[app + file] || (cache[app + file] = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'apps', app, file + '.js'), 'utf8'))(w); return w[key]; })());
+const strings = app => load(app, 'strings', 'APP_STRINGS'), words = app => load(app, 'content', 'APP_CONTENT');
 function L(l) {
   const a = strings('attendance-register')[l], f = strings('fee-receipt-maker')[l], s = strings('salary-slip-maker')[l], r = strings('rent-receipt-maker')[l], t = strings('timetable-maker')[l], q = strings('question-paper-maker')[l];
   return { a, f, s, r, t, q, school: T[l].school, month: s.month, year: s.year, cls: a.class_label, days: W.words('days-and-months', l, ['', '', ''])[0].items.slice(0, 6).map(x => x.w) };
@@ -45,14 +49,20 @@ function content(id, l) {
     'rent-receipt': () => ({ head: [r.r_no, r.r_date, r.r_tenant, r.r_landlord, r.address, x.month, f.r_amount, s.net_words, r.r_mode, r.r_pan], modes: [r.mode_cash, r.mode_upi, r.mode_cheque, r.mode_bank], stamp: r.r_stamp, sign: r.r_sign, cut: f.r_cut, copies: 3 }),
     'class-timetable': () => ({ head: [x.school, x.cls, t.class_teacher], corner: t.col_day, time: t.col_time, days: x.days, periods: Array.from({ length: 8 }, (_, i) => t.period_n.replace('{n}', i + 1)), lunch: t.brk_lunch, after: 4 }),
     'question-paper': () => ({ head: [q.f_school, q.f_exam], meta: [q.p_class, q.p_subject, q.p_date, q.p_time], max: q.p_max, total: '50', student: [q.p_name, q.p_roll], instr_h: q.p_instr, instr: q.s_instr.split('\n'), or: q.p_or,
-      sections: [sec('A', q.s_sec_a, 10, 1, { mcq: 6 }), sec('B', q.s_sec_b, 5, 2), sec('C', q.s_sec_c, 6, 5, { lines: 2, or: 1 })] })
+      sections: [sec('A', q.s_sec_a, 10, 1, { mcq: 6 }), sec('B', q.s_sec_b, 5, 2), sec('C', q.s_sec_c, 6, 5, { lines: 2, or: 1 })] }),
+    'marriage-biodata': () => { const b = words('biodata-maker')[l], w = b.l, pick = (k, list) => ({ h: b.sec[k], rows: list.split(' ').map(x => w[x]) });      /* no horoscope in Urdu */
+      return { heading: b.heading, photo: strings('biodata-maker')[l].sec_photo, sections: [pick('personal', 'name dob tob pob height education occupation income mother_tongue hobbies'), pick('family', 'father father_occ mother mother_occ brother sister native')]
+        .concat(l === 'ur' ? [] : Object.assign(pick('horoscope', 'rashi nakshatra gotra manglik'), { two: 1 }), pick('contact', 'contact_person phone address')) }; },
+    'fresher-resume': () => { const c = words('resume-builder')[l], u = strings('resume-builder')[l];
+      return { name: u.f_name, contact: [c.l.phone, c.l.email, u.f_city], h: c.h, cols: [c.l.course, u.f_inst, c.l.board, c.l.year, c.l.marks], project: u.f_ptitle, org: u.f_org, role: u.f_role, summary: u.ph_summary, personal: [c.l.dob, c.l.father, c.l.nationality, c.l.address], decl: c.decl, place: c.l.place, date: c.l.date, signature: c.l.signature }; }
   }[id]();
 }
 /* the lines of text shown on the page: what a person finds on the paper */
 function parts(id, l) {
   const c = content(id, l);
   return { 'attendance-sheet': () => [c.head.slice(0, 4), c.cols, c.keys.map(k => k.join(' = ')), c.sign], 'fee-receipt': () => [c.head, c.rows, c.sums, [c.words, c.mode + ': ' + c.modes.join(', ')], c.copies.concat(c.sign)], 'salary-slip': () => [c.head.concat(c.month), c.emp, c.earn.concat(c.total_e), c.ded.concat(c.total_d), [c.net, c.words, c.sign[0]]],
-    'rent-receipt': () => [c.head.slice(0, 5), c.head.slice(5), c.modes, [c.stamp, c.sign]], 'class-timetable': () => [c.head, c.days, c.periods.concat(c.lunch), [c.time]], 'question-paper': () => [c.head.concat(c.meta, c.max + ': ' + c.total), c.student.concat(c.instr_h), ...c.sections.map(s => [s.h, s.sub, s.marks])] }[id]();
+    'rent-receipt': () => [c.head.slice(0, 5), c.head.slice(5), c.modes, [c.stamp, c.sign]], 'class-timetable': () => [c.head, c.days, c.periods.concat(c.lunch), [c.time]], 'question-paper': () => [c.head.concat(c.meta, c.max + ': ' + c.total), c.student.concat(c.instr_h), ...c.sections.map(s => [s.h, s.sub, s.marks])],
+    'marriage-biodata': () => [[c.heading, c.photo], ...c.sections.map(s => [s.h, ...s.rows])], 'fresher-resume': () => [[c.name, ...c.contact], [c.h.summary], [c.h.education, ...c.cols], [c.h.skills], [c.h.projects, c.h.internships], [c.h.languages, c.h.achievements], [c.h.personal, ...c.personal], [c.h.declaration, c.place, c.date, c.signature]] }[id]();
 }
 
 /* ---------- the printed page(s) ---------- */
@@ -78,10 +88,15 @@ const print = {
     const q = (s, i) => `<div class="q"><p><b>${++n}.</b><i></i><em>(${s.m})</em></p>${s.mcq > i ? `<p class="op">${'abcd'.split('').map(x => `<span>(${x})</span><i></i>`).join('')}</p>` : s.lines ? '<p class="l2"><i></i></p>' : ''}</div>`;
     const part = s => `<header class="sec"><h2>${esc(s.h)}</h2><p><b>${esc(s.sub)}</b><b>${esc(s.marks)}</b></p></header>${Array.from({ length: s.n }, (_, i) => q(s, i)).join('')}${s.or ? `<p class="or">${esc(c.or)}</p><div class="q"><p class="l2"><i></i></p><p class="l2"><i></i></p></div>` : ''}`;
     return [`<div class="page qp">${line(c.head[0], 'big')}${line(c.head[1])}<div class="g2">${c.meta.map(x => line(x)).join('')}<p class="ln"><span>${esc(c.max)}: <b>${c.total}</b></span></p>${line(c.student[1])}${line(c.student[0], 'all')}</div><div class="ins"><b>${esc(c.instr_h)}</b><ul>${c.instr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>${part(c.sections[0])}@@</div>`,
-      `<div class="page qp p2">${part(c.sections[1])}${part(c.sections[2])}@@</div>`]; }
+      `<div class="page qp p2">${part(c.sections[1])}${part(c.sections[2])}@@</div>`]; },
+  'marriage-biodata': c => [`<div class="page bio"><div class="frame">${'<b class="cn"></b>'.repeat(4)}<h1>${esc(c.heading)}</h1>${c.sections.map((s, i) => `<h2><span>${esc(s.h)}</span></h2><div class="${s.two ? 'g2' : 'bd'}${i ? '' : ' ph'}">${i ? '' : `<p class="photo">${esc(c.photo)}</p>`}${s.rows.map(x => line(x)).join('')}${i === c.sections.length - 1 ? line('') : ''}</div>`).join('')}</div>@@</div>`],
+  'fresher-resume': c => { const h = x => `<h2>${esc(x)}</h2>`, blank = n => line('').repeat(n);
+    return [`<div class="page cv">${line(c.name, 'big')}<div class="row">${c.contact.map(x => line(x)).join('')}</div>${h(c.h.summary)}${blank(2)}${h(c.h.education)}
+    <table><thead><tr>${c.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${`<tr>${'<td></td>'.repeat(5)}</tr>`.repeat(3)}</tbody></table>${h(c.h.skills)}${blank(2)}${h(c.h.projects)}${line(c.project)}${blank(1)}${line(c.project)}${blank(1)}${h(c.h.internships)}<div class="row">${line(c.role)}${line(c.org)}</div>${blank(1)}
+    <div class="row top"><div class="hf">${h(c.h.languages)}${blank(2)}</div><div class="hf">${h(c.h.achievements)}${blank(2)}</div></div>${h(c.h.personal)}<div class="g2">${c.personal.slice(0, 3).map(x => line(x)).join('')}</div>${line(c.personal[3])}${h(c.h.declaration)}<p class="dc">${esc(c.decl)}</p><div class="row end">${line(c.place)}${line(c.date)}${sig(c.signature)}</div>@@</div>`]; }
 };
 const pages = (f, l) => print[f.id](content(f.id, l), f, l).map(h => h.replace('@@', `<footer dir="ltr">apnipathshala.ai</footer>`));
-module.exports = { FORMS, BY_ID, IDS, T, LANGS, ON_HUBS, pathOf, name, ofApp, office, officeText, texts, content, parts, pages };
+module.exports = { FORMS, BY_ID, IDS, T, LANGS, ON_HUBS, pathOf, name, ofApp, office, officeText, note, texts, content, parts, pages };
 
 const kind = process.argv.includes('--json-word') ? 'word' : process.argv.includes('--json') ? 'xl' : '';
 if (require.main === module && kind) process.stdout.write(JSON.stringify(Object.fromEntries(LANGS.map(l => [l, Object.fromEntries(FORMS.filter(f => f[kind]).map(f => [f.id, Object.assign(content(f.id, l), { title: name(f, l) })]))]))));

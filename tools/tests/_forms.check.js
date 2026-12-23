@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The blank forms in a browser: node tools/tests/_forms.check.js   (all 72 pages at 360 and 1100 px, about 30 s)
+/* The blank forms in a browser: node tools/tests/_forms.check.js   (all 108 pages at 360 and 1100 px, about 30 s)
  * Right language, files that exist and open (PDF pages, Excel sheet), the words of the form as text, nothing wider than the screen, links that lead
  * somewhere, the language switch. */
 'use strict';

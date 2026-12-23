@@ -36,7 +36,7 @@ function page(f, l) {
     body: f ? `<p class="fo-pic${f.wide ? ' fo-wide' : ''}"><a href="${up + file(f, 'pdf')}">${img(f, false, X.name + ' · ' + S.kicker)}</a></p>
     <section class="fo-has" aria-labelledby="fo-has-h">
       <h2 class="hub-h" id="fo-has-h">${esc(S.has)}</h2>
-      <ul>${F.parts(f.id, l).map(g => `<li>${g.map(esc).join(' · ')}</li>`).join('')}</ul>${F.office(f) ? `\n      <p class="ch-note">${esc(f.xl ? S.xnote : S.wnote)}</p>` : ''}
+      <ul>${F.parts(f.id, l).map(g => `<li>${g.map(esc).join(' · ')}</li>`).join('')}</ul>${F.office(f) ? `\n      <p class="ch-note">${esc(F.note(f, l))}</p>` : ''}
     </section>
     <section class="ch-tools no-print" aria-labelledby="ch-tools-h">
       <h2 class="hub-h" id="ch-tools-h">${esc(S.fill)}</h2>
