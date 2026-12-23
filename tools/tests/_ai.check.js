@@ -1,7 +1,13 @@
 #!/usr/bin/env node
 /* node tools/tests/_ai.check.js : opens the home page, the AI assistant (/ and /hi/), in real Chrome (desktop and phone size), talks to it with
-   a stand-in microphone, and saves pictures in tools/shots/ai/. Starts tools/serve.js itself. */
+   a stand-in microphone, and saves pictures in tools/shots/ai/. Starts tools/serve.js itself.
+   It runs its three parts (desktop, phone, rest) at the same time; one alone: --part phone */
 'use strict';
+const PART = (i => i < 0 ? '' : process.argv[i + 1])(process.argv.indexOf('--part')), PARTS = ['desktop', 'phone', 'rest'];
+if (!PART) {
+  Promise.all(PARTS.map(part => new Promise(done => { let out = ''; const c = require('child_process').spawn(process.execPath, [__filename, '--part', part]); c.stdout.on('data', d => { out += d; }); c.stderr.on('data', d => { out += d; }); c.on('close', code => { console.log('\n######## ' + part + '\n' + out.trim()); done([part, code]); }); })))
+    .then(all => { const lost = all.filter(x => x[1] !== 0).map(x => x[0]); console.log('\n' + (lost.length ? 'FAILED: ' + lost.join(', ') : 'all three parts passed')); process.exit(lost.length ? 1 : 0); });
+} else {
 const path = require('path'), T = path.join(__dirname, '..'), fs = require('fs'), { chromium } = require(path.join(T, 'node_modules', 'playwright-core'));
 let exe = require(path.join(T, 'chrome-path.js')); exe = typeof exe === 'function' ? exe() : exe.find ? exe.find() : exe.chromePath ? exe.chromePath() : exe.path || exe;
 /* a free port each time: with a fixed one, two copies of the site checked at once would test each other's pages */
@@ -21,7 +27,7 @@ const fps = p => p.evaluate(() => new Promise(r => { const a = []; let l = perfo
 (async () => {
   await new Promise(r => setTimeout(r, 1200));
   const b = await chromium.launch({ executablePath: exe, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=document-user-activation-required'] });
-  for (const [who, vp] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+  for (const [who, vp] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]].filter(x => x[0] === PART)) {
     const cx = await b.newContext(vp), p = await cx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); }); await p.addInitScript(fake);
     const shot = n => p.screenshot({ path: path.join(SHOTS, who + '-' + n + '.png') }), say = () => p.locator('#reply').innerText(), tap = s => p.locator(s).click(), W = ms => p.waitForTimeout(ms), D = () => p.evaluate(() => AGENT.scene.debug());
     const t0 = Date.now(); await p.goto(URL); await p.waitForFunction(() => window.AGENT && document.querySelector('#reply').textContent, null, { polling: 200 }); const m0 = await D(); await W(2600); const m1 = await D(); ok(who === 'phone' ? m1.loop > m0.loop + .6 : m1.spin > m0.spin + .4, 'cards turn by themselves before anything is touched: ' + (who === 'phone' ? m0.loop + ' > ' + m1.loop : m0.spin + ' > ' + m1.spin)); await shot('0-start');
@@ -67,6 +73,8 @@ const fps = p => p.evaluate(() => new Promise(r => { const a = []; let l = perfo
     await tap('#acts .hot'); await p.waitForLoadState('load'); ok(/\/hi\/apps\/electricity-bill-calculator\/$/.test(p.url()), 'Open goes to the Hindi app: ' + p.url());
     await p.goBack(); await W(1800); ok(!!(await p.locator('#reply').innerText()) && !(await p.locator('.btn.go').count()), 'Back returns to the assistant, without the opening'); ok(!errs.length, 'no errors ' + errs.slice(0, 4).join(' | ')); await cx.close();
   }
+  const finish = async () => { await b.close(); console.log('\n' + (bad.length ? bad.length + ' FAILED' : 'all passed')); process.exit(bad.length ? 1 : 0); };
+  if (PART !== 'rest') return finish();
   const cx = await b.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), p = await cx.newPage(); await p.goto(URL); await p.waitForTimeout(2500); await p.screenshot({ path: path.join(SHOTS, 'calm.png') }); await cx.close();
   const c2 = await b.newContext({ viewport: { width: 390, height: 844 } }), q = await c2.newPage(); await q.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }); await q.goto(URL); await q.waitForTimeout(2000); await q.locator('.acts .quiet').first().click(); await q.fill('#q', 'rent receipt'); await q.press('#q', 'Enter'); await q.waitForTimeout(1200); console.log('\n== no WebGL'); ok(await q.locator('#hits a').first().isVisible(), 'answers become links'); await q.screenshot({ path: path.join(SHOTS, 'no3d.png') });
   /* the addresses around it */
@@ -94,5 +102,6 @@ const fps = p => p.evaluate(() => new Promise(r => { const a = []; let l = perfo
   { const c = await b.newContext({ javaScriptEnabled: false }), g = await c.newPage(); await g.goto(B + '/'); ok(await g.locator('h1').innerText().then(t => /free AI tools/.test(t)) && await g.locator('#list a').first().isVisible() && await g.locator('#topics a').first().isVisible(), 'without scripts: heading, tools and topics can be read'); await c.close(); }
   { const c = await b.newContext(), g = await c.newPage(); await g.goto('file:///' + path.resolve(T, '..', 'index.html').replace(/\\/g, '/')); await g.waitForTimeout(1500); ok(/library\.html/.test(g.url()) && await g.locator('#home-title').isVisible(), 'a downloaded copy opens the simple page: ' + g.url().slice(-30)); await c.close(); }
   { const c = await b.newContext(), g = await c.newPage(); await g.goto(B + '/'); await g.evaluate(async () => { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; }); await g.waitForTimeout(4000); await c.setOffline(true); await g.reload().catch(() => { }); await g.waitForTimeout(5000); ok(await g.locator('#reply').innerText().then(t => t && !/did not load/.test(t)) && await g.evaluate(() => !!window.AGENT), 'opens again without internet'); await c.close(); }
-  await b.close(); console.log('\n' + (bad.length ? bad.length + ' FAILED' : 'all passed')); process.exit(bad.length ? 1 : 0);
+  await finish();
 })().catch(e => { console.error(e); process.exit(2); });
+}

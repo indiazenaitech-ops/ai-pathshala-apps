@@ -1,4 +1,4 @@
-# App list (220)
+# App list (221)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -186,6 +186,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✍️ | [Text to Handwriting](https://apnipathshala.ai/apps/text-to-handwriting/) | everyday | all | Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline. |
 | 🔤 | [Text Tools: Clean & Compare](https://apnipathshala.ai/apps/text-tools/) | everyday | all | Change case, remove extra spaces and duplicate lines, sort, find and replace, extract e-mails and mobile numbers, and compare two texts. |
 | ✅ | [To-Do List](https://apnipathshala.ai/apps/todo-list/) | everyday | all | Free to-do list for home, study and work: day, person and repeat for each task. Send lists on WhatsApp. No sign-up, works offline. |
+| 🏆 | [Tournament Fixture Maker](https://apnipathshala.ai/apps/tournament-fixtures/) | everyday | all | Free fixture maker for cricket, kabaddi, badminton or carrom: knockout draw or league, dates, scores and points table. |
 | 🎙️ | [Voice Note to Text](https://apnipathshala.ai/apps/voice-to-text/) | everyday | all | Turn voice notes, recordings and videos into text and subtitles (SRT) with on-device AI. Your audio is not uploaded. |
 | 💍 | [Wedding Guest List & Budget](https://apnipathshala.ai/apps/wedding-planner/) | everyday | all | Free wedding planner: guest list for every function, who is coming, headcount for the cook, WhatsApp invites and budget. No sign-up. |
 | 🍛 | [Weekly Menu Maker](https://apnipathshala.ai/apps/weekly-menu/) | everyday | all | What to cook today? A free 7-day menu of Indian home food: veg, Jain or non-veg, with a soaking reminder and a shopping list. |
