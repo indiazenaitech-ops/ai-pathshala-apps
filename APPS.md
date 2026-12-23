@@ -1,4 +1,4 @@
-# App list (219)
+# App list (220)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -222,4 +222,5 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔢 | [Sudoku](https://apnipathshala.ai/apps/sudoku/) | games | all | Ad-free Sudoku in 9×9, 6×6 and 4×4: real difficulty levels, a daily puzzle, notes, hints that explain each step and printable puzzles. |
 | ⭕ | [Tic-Tac-Toe & More](https://apnipathshala.ai/apps/pen-paper-games/) | games | all | Tic-Tac-Toe, Four in a Row, Dots and Boxes and Bulls and Cows: play a friend or a fair computer and see how it thinks. Works offline. |
 | 🀄 | [Tile Pairs](https://apnipathshala.ai/apps/tile-pairs/) | games | all | Mahjong-style tile matching with big Indian pictures: clear the board pair by pair. No ads, no timer, new daily puzzle, works offline. |
+| 🎭 | [Truth or Dare for Everyone](https://apnipathshala.ai/apps/truth-dare/) | games | all | Truth or Dare, Never Have I Ever and Who Is Most Likely: clean party cards for family and friends. Add names and your own cards. |
 | 🔎 | [Word Search](https://apnipathshala.ai/apps/word-search/) | games | all | Word search in 12 Indian languages. Read the list in one language and find the words in another. New daily puzzle, works offline. |
