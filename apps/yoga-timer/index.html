@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoga &amp; Breathing Timer: Free online tool | AI Pathshala</title>
+  <meta name="description" content="Free Surya Namaskar counter with 12 steps, a moving figure and voice, plus slow breathing, anulom vilom and an exercise timer. No ads, offline.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 16px; } .mds { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; } .mds[hidden] { display: none; } .md { white-space: normal; min-height: 52px; padding: 6px; line-height: 1.25; justify-content: center; text-align: center; min-width: 0; overflow-wrap: anywhere; } .md[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); opacity: 1; }
+    #stage { text-align: center; padding: 14px 16px 18px; } #stage.run { padding: 8px 14px 12px; } #stage.run #fig { max-width: min(380px, 36vh); } #stage[hidden] { display: none; } #where { min-height: 1.5em; margin: 0; } .fg { width: 100%; height: auto; display: block; direction: ltr; } #fig { max-width: min(380px, 44vh); margin-inline: auto; } .fg polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; } .fg .floor { stroke: var(--border); stroke-width: 2; } .fg .to { stroke: var(--primary); stroke-width: 15; } .fg .nk { stroke: #b8733f; stroke-width: 7; } .fg .hd { fill: #b8733f; } .fg .ar { stroke: #b8733f; stroke-width: 7; } .fg .lg-r { stroke: #1d6fa5; stroke-width: 10; } .fg .lg-l { stroke: #7fb2d3; stroke-width: 10; }
+    #ballbox { height: min(230px, 32vh); display: grid; place-items: center; } #ballbox[hidden] { display: none; } #ball { width: min(210px, 30vh); height: min(210px, 30vh); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8fd3f4, #1d6fa5); transform: scale(.42); } #ball.work { background: radial-gradient(circle at 35% 30%, #ffc48a, #c2410c); } #ball.rest, #ball.ready { background: radial-gradient(circle at 35% 30%, #c7d2da, #64748b); }
+    #big { font-size: clamp(1.7rem, 8vw, 2.6rem); font-weight: 700; line-height: 1.25; margin: 6px 0 0; } #sub { font-size: 1.2rem; font-weight: 600; margin: 4px 0 0; min-height: 1.5em; } #small { margin: 4px 0 0; } #stage.sun #small { min-height: 4.6em; } #stage:not(.run) #small, #stage:not(.run) #where { display: none; } #num { font-size: clamp(1.9rem, 6vh, 2.6rem); font-weight: 700; line-height: 1.1; color: var(--primary); } #num[hidden] { display: none; } #prog { height: 8px; border-radius: 8px; background: var(--surface-3); overflow: hidden; margin: 10px 0 6px; } #prog[hidden] { display: none; } #bar { height: 100%; width: 0; background: var(--primary); }
+    .go { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; } .go .btn { min-height: 54px; min-width: 130px; font-size: 1.1rem; } .go .btn[hidden] { display: none; } .go.run { position: sticky; bottom: 0; z-index: 5; padding: 8px 0; background: var(--bg); } #setup { display: grid; gap: 14px; } #setup[hidden] { display: none; } .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; align-items: end; } .two[hidden], .two + p[hidden] { display: none; } .nm { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; } .nm input { text-align: center; font-size: 1.15rem; min-width: 0; } .nm .btn { min-height: 48px; padding: 0; justify-content: center; font-size: 1.3rem; } .chk { display: flex; gap: 10px; align-items: center; min-height: 44px; } .chk input { width: 22px; height: 22px; }
+    .steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; } .steps li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; } .steps p { margin: 4px 0 0; } .steps b { display: block; } .br { display: inline-block; margin-top: 4px; padding: 1px 10px; border-radius: 20px; font-size: .9rem; font-weight: 600; background: var(--surface-3); } .br.in { background: #cfe8f7; color: #0b3c5d; } .br.out { background: #ffe0c2; color: #6b2a05; }
+    .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; margin-top: 10px; } .day { text-align: center; font-size: .74rem; min-width: 0; white-space: nowrap; } .day i { display: block; background: var(--primary); border-radius: 4px 4px 0 0; margin: 2px auto; width: 70%; } .day b { min-height: 1.3em; display: block; } .day span { color: var(--muted); } .care ul { margin: 8px 0 0; padding-inline-start: 1.2em; } .care li + li { margin-top: 6px; } .card h2 { margin-top: 0; font-size: 1.15rem; }
+    .help { margin-top: 18px; }
+    .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; }
+    .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
+    .tips li + li { margin-top: 6px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <link rel="canonical" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/yoga-timer/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/yoga-timer/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/yoga-timer/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/yoga-timer/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/yoga-timer/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/yoga-timer/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/yoga-timer/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/yoga-timer/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/yoga-timer/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
+  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/yoga-timer/","hi":"https://apnipathshala.ai/hi/apps/yoga-timer/","bn":"https://apnipathshala.ai/bn/apps/yoga-timer/","mr":"https://apnipathshala.ai/mr/apps/yoga-timer/","gu":"https://apnipathshala.ai/gu/apps/yoga-timer/","pa":"https://apnipathshala.ai/pa/apps/yoga-timer/","or":"https://apnipathshala.ai/or/apps/yoga-timer/","ta":"https://apnipathshala.ai/ta/apps/yoga-timer/","te":"https://apnipathshala.ai/te/apps/yoga-timer/","kn":"https://apnipathshala.ai/kn/apps/yoga-timer/","ml":"https://apnipathshala.ai/ml/apps/yoga-timer/","ur":"https://apnipathshala.ai/ur/apps/yoga-timer/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta property="og:title" content="Yoga &amp; Breathing Timer: Free online tool | AI Pathshala">
+  <meta property="og:description" content="Surya Namaskar counter with moving pictures and voice, slow breathing, anulom vilom and an exercise timer. No ads, works offline. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yoga &amp; Breathing Timer: Free online tool | AI Pathshala">
+  <meta name="twitter:description" content="Surya Namaskar counter with moving pictures and voice, slow breathing, anulom vilom and an exercise timer. No ads, works offline. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Yoga & Breathing Timer","alternateName":"योग और साँस टाइमर","url":"https://apnipathshala.ai/apps/yoga-timer/","description":"Surya Namaskar counter with moving pictures and voice, slow breathing, anulom vilom and an exercise timer. No ads, works offline.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Everyday tools","item":"https://apnipathshala.ai/free/everyday-tools/"},{"@type":"ListItem","position":3,"name":"Yoga & Breathing Timer","item":"https://apnipathshala.ai/apps/yoga-timer/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Yoga &amp; Breathing Timer</h1>
+    <p class="edu-intro" data-i18n="intro">Put the phone down and follow the voice: Surya Namaskar step by step, slow breathing, or exercise and rest.</p>
+    <div class="wrap">
+      <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">Surya Namaskar</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">Breathing</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">Exercise and rest</button></div>
+      <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
+        <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <section class="card" id="setup">
+        <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">Rounds</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">Seconds for each step</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
+        <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">Way of breathing</label><select id="pattern"><option value="equal" data-i18n="br_equal">Even: 5 in, 5 out</option><option value="long" data-i18n="br_long">Longer out: 4 in, 6 out</option><option value="alt" data-i18n="br_alt">Anulom vilom: one nostril at a time</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">Minutes</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
+        <div data-for="breath"><p class="callout" id="alt-how" data-i18n="alt_how" style="margin:0">Sit straight. Close the right nostril with your thumb and breathe in through the left. Then close the left with your ring finger and breathe out through the right. Go back the same way. Breathe softly, without a sound.</p></div>
+        <div class="two" data-for="int"><div class="field"><label for="work" data-i18n="work">Exercise (seconds)</label><div class="nm"><button class="btn" type="button" data-of="work" data-step="-5" aria-hidden="true" tabindex="-1">−</button><input id="work" type="number" inputmode="numeric"><button class="btn" type="button" data-of="work" data-step="5" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="rest" data-i18n="rest">Rest (seconds)</label><div class="nm"><button class="btn" type="button" data-of="rest" data-step="-5" aria-hidden="true" tabindex="-1">−</button><input id="rest" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rest" data-step="5" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="sets" data-i18n="sets">Sets</label><div class="nm"><button class="btn" type="button" data-of="sets" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="sets" type="number" inputmode="numeric"><button class="btn" type="button" data-of="sets" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
+        <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">Speak aloud</span></label><span class="muted" id="takes"></span></div>
+        <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>This device has no voice for this language, so you will hear tones: rising for in, falling for out.</p>
+      </section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">Finish</button></div>
+      <section class="card care"><h2 data-i18n="safe_h">Take care</h2><ul><li data-i18n="safe_1">Practise on an empty stomach and slowly. Go only as far as is comfortable.</li><li data-i18n="safe_2">With back, joint, heart, lung or blood pressure trouble, in pregnancy or after an operation, ask a doctor or a yoga teacher first.</li><li data-i18n="safe_3">Stop and rest if something hurts, or if you feel dizzy or short of breath. You never have to hold your breath here.</li></ul></section>
+      <section class="card"><h2 data-i18n="log_h">Your practice</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
+      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">All 12 steps with pictures</strong></summary><ol class="steps" id="steps"></ol></details>
+    </div>
+    <details class="card help">
+      <summary><strong data-i18n="how_h">How to use and tips</strong></summary>
+      <ul class="tips"><li data-i18n="tip1">New to it? Open the 12 pictures first, then do 1 round with 10 seconds for each step.</li><li data-i18n="tip2">The first round starts with the right leg, the next with the left, so both sides get the same work.</li><li data-i18n="tip3">Teachers differ on the breath in the plank. That is why this timer says easy breath there.</li><li data-i18n="tip4">Lay the phone where you can hear it. The screen stays on while the timer runs.</li><li data-i18n="tip5">Exercise and rest also works for skipping, planks, stretching or physiotherapy at home.</li></ul>
+    </details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Yoga &amp; Breathing Timer</h2>
+    <p>Surya Namaskar counter with moving pictures and voice, slow breathing, anulom vilom and an exercise timer. No ads, works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Yoga &amp; Breathing Timer free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../class-timer/"><span class="ic i3d" aria-hidden="true" data-emoji="⏳"><img src="../../shared/img/app3d/class-timer.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Classroom Timer</span></a></li>
+      <li><a href="../age-date-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🎂"><img src="../../shared/img/app3d/age-date-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Age &amp; Date Calculator</span></a></li>
+      <li><a href="../weekly-menu/"><span class="ic i3d" aria-hidden="true" data-emoji="🍛"><img src="../../shared/img/app3d/weekly-menu.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Weekly Menu Maker</span></a></li>
+      <li><a href="../guitar-chords/"><span class="ic i3d" aria-hidden="true" data-emoji="🎸"><img src="../../shared/img/app3d/guitar-chords.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Guitar &amp; Ukulele Chords</span></a></li>
+      <li><a href="../health-calculators/"><span class="ic i3d" aria-hidden="true" data-emoji="🩺"><img src="../../shared/img/app3d/health-calculators.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Health Calculators</span></a></li>
+      <li><a href="../photo-collage-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🖼️"><img src="../../shared/img/app3d/photo-collage-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Photo Collage Maker</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/everyday-tools/"><span aria-hidden="true">🧰</span> Everyday tools</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

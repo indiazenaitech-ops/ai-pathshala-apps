@@ -1,0 +1,17 @@
+/* Interaction test for the Paint, Tile & Cement Calculator (run by tools/verify.js in en and hi). */
+module.exports = async function ({ page, expect, t }) {
+  const text = async (s) => (await page.textContent(s)).trim(), T = (f, a) => page.evaluate(f, a), n = async (s) => (await page.$$(s)).length, row = (k) => text(`[data-k="${k}"] b`);
+  /* room 12 x 10 x 10 ft, one door, one window: 440 - 21 - 16 = 403 sq ft, at 130 a litre = 3.1, so 3.5 litres; with the ceiling 523 and 4.5 */
+  expect((await row('paint')) === t('q_l', { n: '3.5' }) && (await text('#area')) === t('area', { a: '403', b: '37.4' }), 'paint'); await page.check('#f-ceil'); expect((await row('paint')) === t('q_l', { n: '4.5' }), 'ceiling'); await page.fill('[data-p="paint"]', '400'); expect((await text('#cost')).includes('₹1,800'), 'cost');
+  await page.fill('#name', 'Room <b>1'); await page.click('#add button'); expect((await text('#list b')) === 'Room <b>1 · ' + t('j_paint') && (await n('#list b b')) === 0, 'in the list');
+  /* tiles: 120 sq ft, 600 x 600, 10% more = 35 tiles, 9 boxes; own size; metres */
+  await page.click('[data-j="tiles"]'); expect((await row('tiles')) === t('q_p', { n: '35' }) && (await row('boxes')) === t('q_x', { n: '9' }) && (await n('[data-p="tiles"]')) === 0, 'tiles'); await page.selectOption('#f-size', 'own'); await page.fill('#f-tl', '300'); await page.fill('#f-tw', '300'); expect((await row('tiles')) === t('q_p', { n: '137' }), 'own size'); await page.fill('#f-tl', ''); expect(await page.isVisible('#bad') && !await page.isVisible('#need'), 'size missing'); await page.fill('#f-tl', '300');
+  await page.selectOption('#f-unit', 'm'); expect((await page.inputValue('#f-l')) === '3.66' && (await page.inputValue('#f-w')) === '3.05', 'feet to metres');
+  /* thick wall of 5 x 2 m in modular bricks 1:6 = 2 cubic metres: 1000 bricks and 5% more, 3 bags */
+  await page.click('[data-j="wall"]'); await page.fill('#f-l', '5'); await page.fill('#f-h', '2'); await page.fill('#f-doors', '0'); await page.fill('#f-wins', '0'); await page.selectOption('#f-full', 'true'); expect((await row('bricks')) === t('q_p', { n: '1,050' }) && (await row('cement')) === t('q_b', { n: '3' }), 'wall ' + await row('bricks'));
+  await page.fill('[data-p="cement"]', '400'); await page.click('#add button'); await page.click('[data-j="plaster"]'); await page.fill('#f-l', '50'); await page.check('#f-both'); expect((await row('cement')) === t('q_b', { n: '16' }), 'plaster 200 sq m'); await page.click('#add button');
+  await page.click('[data-j="slab"]'); await page.fill('#f-l', '10'); await page.fill('#f-w', '1'); expect((await row('cement')) === t('q_b', { n: '9' }) && (await row('chips')).includes('0.88'), 'slab M20, 5% more'); expect((await text('#note')) === t('n_slab'), 'no steel');
+  /* cement of the wall 2.53 and the plaster 15.76 = 18.3: 19 bags */
+  expect((await n('#list li')) === 3 && (await text('#all')).includes(t('q_b', { n: '19' })) && (await text('#all-c')).includes('₹9,400'), 'everything together: ' + await text('#all-c')); expect(decodeURIComponent((await page.getAttribute('#btn-wa', 'href')).split('text=')[1]).includes(t('all_h')), 'message');
+  await page.reload(); await page.waitForFunction(() => window.__appTest); expect((await n('#list li')) === 3 && (await T(() => window.__appTest.p().job)) === 'slab', 'kept'); await page.click('#list li button'); await page.click('#list li button'); await page.click('#list li button'); expect(!await page.isVisible('#mine'), 'list empty');
+};
