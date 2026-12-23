@@ -11,6 +11,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = require('./structure.js');
+const LET = require('./letters.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const G = path.join(ROOT, 'guides');
 const argv = process.argv.slice(2);
@@ -127,8 +128,8 @@ const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replac
 const ORG = { '@type': 'Organization', '@id': S.SITE + '#org', name: 'AI Pathshala (AI की पाठशाला)', url: S.SITE, logo: { '@type': 'ImageObject', url: S.SITE + 'shared/img/icon-192.png' }, sameAs: ['https://www.youtube.com/@Apni_Pathshala_AI'] };
 
 /* a guide may carry its own date (structure.js: date); the index shows the newest one */
-const dateOf = id => { const gd = id && S.GUIDES.find(x => x.id === id); return gd && gd.date ? { pub: gd.date, mod: gd.date } : { pub: S.PUBLISHED, mod: S.UPDATED }; };
-const NEWEST = S.GUIDES.reduce((m, x) => (x.date && x.date > m ? x.date : m), S.UPDATED);
+const dateOf = id => { const gd = id && S.GUIDES.find(x => x.id === id); return gd && gd.date ? { pub: gd.date, mod: gd.mod || gd.date } : { pub: S.PUBLISHED, mod: S.UPDATED }; };
+const NEWEST = S.GUIDES.reduce((m, x) => ((x.mod || x.date || '') > m ? (x.mod || x.date) : m), S.UPDATED);
 
 function head(id, L, P, title, desc, og, jsonld) {
   const alts = LANGS.map(x => `  <link rel="alternate" hreflang="${x}" href="${S.pageUrl(id, x)}">`).join('\n') +
@@ -224,6 +225,32 @@ function shareBlock(id, L, P) {
 `;
 }
 
+/* ready letters to copy or print (letters.js). They are only in the page's own language, so they are not in the string
+   bundle: when someone switches language on the page, guides.js takes this section from that language's page. */
+function lettersBlock(gd, L, P) {
+  const w = LET.T[L], list = LET.lettersOf(L), pdf = 'guides/pdf/' + LET.pdfName(L);
+  if (!fs.existsSync(path.join(ROOT, pdf))) problems.push(`${pdf} missing: run node guides/_build/pdf.js`);
+  const print = LAB[L].al_print;
+  return `    <section class="g-sec g-letters" id="letters" aria-labelledby="g-let-h" data-letters="${L}">
+      <h2 id="g-let-h">${esc(w.h)}</h2>
+      <p class="g-let-p">${esc(w.p)}</p>
+      <ol class="g-let-toc">${list.map(l => `<li><a href="#letter-${l.n}">${esc(l.title)}</a></li>`).join('')}</ol>
+      <p class="g-btns"><a class="btn" href="${P.up}${pdf}" download><span aria-hidden="true">📄</span> ${esc(w.pdf)}</a></p>
+      <div class="g-let-grid">${list.map(l => `
+        <article class="card g-letter" id="letter-${l.n}">
+          <h3>${esc(l.title)}</h3>
+          <div class="g-paper" lang="${L}">${esc(l.text)}</div>
+          <div class="g-btns">
+            <button type="button" class="btn btn-primary" data-let="copy">${esc(COMMON[L].copy)}</button>
+            <button type="button" class="btn" data-let="print">${esc(print)}</button>
+            <a class="btn" href="${esc(P.up + 'apps/application-letter-writer/?' + (L === 'en' ? '' : 'lang=' + L + '&') + 'type=' + l.type)}">${esc(w.app)}</a>
+          </div>
+        </article>`).join('')}
+      </div>
+    </section>
+`;
+}
+
 function guidePage(gd, L) {
   const id = gd.id, P = paths(id, L), og = ogImage(id, L);
   const title = txt(L, id + '_doc'), desc = txt(L, id + '_desc');
@@ -264,10 +291,10 @@ function guidePage(gd, L) {
         ${ctaApp
       ? `<a class="btn btn-primary btn-lg" data-app="${ctaApp}" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
       : `<a class="btn btn-primary btn-lg" data-home="" data-for="${gd.cta.home}" href="${esc(homeHref(P, L, '', gd.cta.home))}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
-        <a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>
+        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span data-letters-see="">${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
       </div>
     </header>
-    <section class="card g-quick" aria-labelledby="g-quick-h">
+${gd.letters ? lettersBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
       ${g('h2', L, 'g_quick_h', 'id="g-quick-h"')}
       ${g('p', L, id + '_quick')}
     </section>

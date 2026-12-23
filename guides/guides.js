@@ -89,6 +89,43 @@
     if (d) d.setAttribute('content', plain(text(DESC_KEY)));
   }
 
+  /* ---------- ready letters (leave application guide) ---------- */
+  function letterOf(btn) { return btn.closest('.g-letter'); }
+  main.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-let]') : null;
+    if (!btn) return;
+    var card = letterOf(btn);
+    if (btn.getAttribute('data-let') === 'copy') { EDU.copy(card.querySelector('.g-paper').textContent); return; }
+    card.classList.add('is-print');
+    document.documentElement.classList.add('g-print-one');
+    var done = function () {
+      card.classList.remove('is-print'); document.documentElement.classList.remove('g-print-one');
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+  /* the letters are only on the page in its own language: after a switch, take them from that language's page */
+  function swapLetters() {
+    var box = document.getElementById('letters'), lang = EDU.lang;
+    if (!box || box.getAttribute('data-letters') === lang || FILE || !window.fetch) return;
+    fetch(guideHref(GID, lang)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      if (!html || EDU.lang !== lang) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html'), fresh = doc.getElementById('letters');
+      var see = doc.querySelector('[data-letters-see]'), mine = document.querySelector('[data-letters-see]');
+      if (!fresh) return;
+      /* links are relative to the other page's folder: make them whole before they move here */
+      [].forEach.call(fresh.querySelectorAll('a[href]'), function (a) {
+        var h = a.getAttribute('href');
+        if (h.charAt(0) !== '#') a.setAttribute('href', new URL(h, new URL(guideHref(GID, lang), location.href)).href);
+      });
+      var now = document.getElementById('letters');
+      now.parentNode.replaceChild(document.importNode(fresh, true), now);
+      if (see && mine) mine.textContent = see.textContent;
+    }).catch(function () { });
+  }
+
   EDU.onLang(render);
+  EDU.onLang(swapLetters);
   render();
 })();
