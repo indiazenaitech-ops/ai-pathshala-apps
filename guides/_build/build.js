@@ -9,7 +9,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = require('./structure.js');
-const LET = require('./letters.js');
+const LET = require('./letters.js'); const FILES = require('./files.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const G = path.join(ROOT, 'guides');
 const argv = process.argv.slice(2);
@@ -252,6 +252,34 @@ function lettersBlock(gd, L, P) {
 `;
 }
 
+/* ready A4 sheets with a picture of the first page (files.js, printed by files_pdf.js) */
+const PAGES = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'files.json'), 'utf8')); } catch (e) { return {}; } })();
+function sheetsOf(gd, L) {
+  const w = FILES.T[gd.id][L];
+  return FILES.SETS[gd.id].files(L).map(f => {
+    for (const x of ['.pdf', '.webp']) if (!fs.existsSync(path.join(ROOT, 'guides', 'pdf', f.name + x))) problems.push(`guides/pdf/${f.name}${x} missing: run node guides/_build/files_pdf.js`);
+    if (!w.n[f.id]) problems.push(`${L}/${gd.id}: files.js has no name for "${f.id}"`);
+    return { ...f, title: w.n[f.id], pages: PAGES[f.name], url: `${S.SITE}guides/pdf/${f.name}.pdf` };
+  });
+}
+function filesBlock(gd, L, P) {
+  const w = FILES.T[gd.id][L], at = f => `${P.gbase}pdf/${f.name}`;
+  return `    <section class="g-sec g-files" id="files" aria-labelledby="g-files-h">
+      <h2 id="g-files-h">${esc(w.h)}</h2>
+      <p class="g-let-p">${esc(w.p)}</p>
+      <ul class="g-file-grid">${sheetsOf(gd, L).map(f => `
+        <li class="card g-file">
+          <a class="g-file-pic" href="${at(f)}.pdf"><img src="${at(f)}.webp" width="480" height="679" loading="lazy" decoding="async" alt="${esc(f.title)}"></a>
+          <h3>${esc(f.title)}</h3>
+          <p class="small muted"><bdi>PDF · A4 × ${f.pages}</bdi></p>
+          <a class="btn btn-primary" href="${at(f)}.pdf" download><span aria-hidden="true">⬇️</span> ${esc(w.dl)}</a>
+        </li>`).join('')}
+      </ul>
+      <p class="g-btns"><a class="btn" href="${esc(appHref(P, FILES.SETS[gd.id].app, L))}"><span aria-hidden="true">${icon(FILES.SETS[gd.id].app)}</span> ${esc(w.app)}</a></p>
+    </section>
+`;
+}
+
 function guidePage(gd, L) {
   const id = gd.id, P = paths(id, L), og = ogImage(id, L);
   const title = txt(L, id + '_doc'), desc = txt(L, id + '_desc');
@@ -270,9 +298,10 @@ function guidePage(gd, L) {
   const jsonld = {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'Article', '@id': P.url + '#article', headline: txt(L, id + '_h1').slice(0, 110), description: desc, inLanguage: L, url: P.url, mainEntityOfPage: P.url,
-        datePublished: dateOf(id).pub, dateModified: dateOf(id).mod, image: [og.url], author: { '@id': S.SITE + '#org' }, publisher: ORG, isAccessibleForFree: true },
+        datePublished: dateOf(id).pub, dateModified: dateOf(id).mod, image: [og.url], author: { '@id': S.SITE + '#org' }, publisher: ORG, isAccessibleForFree: true,
+        ...(gd.files ? { associatedMedia: sheetsOf(gd, L).map(f => ({ '@type': 'MediaObject', name: f.title, contentUrl: f.url, encodingFormat: 'application/pdf' })) } : {}) },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: txt(L, 'g_crumb_home'), item: S.SITE },
+        { '@type': 'ListItem', position: 1, name: txt(L, 'g_crumb_home'), item: S.SITE + (L === 'en' ? '' : L + '/') },
         { '@type': 'ListItem', position: 2, name: txt(L, 'g_crumb_guides'), item: S.pageUrl(null, L) },
         { '@type': 'ListItem', position: 3, name: txt(L, id + '_short'), item: P.url }] },
       { '@type': 'HowTo', name: txt(L, id + '_h1'), description: txt(L, id + '_quick'), inLanguage: L, step: steps,
@@ -292,10 +321,10 @@ function guidePage(gd, L) {
         ${ctaApp
       ? `<a class="btn btn-primary btn-lg" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
       : `<a class="btn btn-primary btn-lg" href="${esc(`${P.up}${L === 'en' ? '' : L + '/'}free/${gd.cta.home}/`)}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
-        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
+        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : gd.files ? `<a class="btn btn-lg" href="#files"><span>${esc(FILES.T[id][L].see)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
       </div>
     </header>
-${gd.letters ? lettersBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
+${gd.letters ? lettersBlock(gd, L, P) : ''}${gd.files ? filesBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
       ${g('h2', L, 'g_quick_h', 'id="g-quick-h"')}
       ${g('p', L, id + '_quick')}
     </section>
@@ -362,7 +391,7 @@ function indexPage(L) {
         isPartOf: { '@type': 'WebSite', '@id': S.SITE + '#website', url: S.SITE, name: 'AI Pathshala' }, publisher: ORG,
         mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: S.pageUrl(id, L), name: txt(L, id + '_h1') })) } },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: txt(L, 'g_crumb_home'), item: S.SITE },
+        { '@type': 'ListItem', position: 1, name: txt(L, 'g_crumb_home'), item: S.SITE + (L === 'en' ? '' : L + '/') },
         { '@type': 'ListItem', position: 2, name: txt(L, 'g_crumb_guides'), item: P.url }] }
     ]
   };

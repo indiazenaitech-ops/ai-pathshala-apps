@@ -690,7 +690,7 @@
     var brand = el('a', { class: 'edu-brand', href: pageHref('index.html') },
       el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }),
       el('span', { class: 'edu-brand-txt', 'data-i18n': 'brand', text: t('brand') }));
-    var back = isHome || opts.nav ? null : el('a', { class: 'edu-back', href: ROOT + 'index.html', id: 'edu-back' }, el('span', { class: 'edu-back-arrow', 'aria-hidden': 'true', text: '← ' }), el('span', { 'data-i18n': 'library', text: t('library') }));
+    var back = isHome || opts.nav ? null : el('a', { class: 'edu-back', href: pageHref('index.html'), id: 'edu-back' }, el('span', { class: 'edu-back-arrow', 'aria-hidden': 'true', text: '← ' }), el('span', { 'data-i18n': 'library', text: t('library') }));
     var title = el('h1', { class: 'edu-title', id: 'edu-title' });
 
     /* "Share on WhatsApp": a plain wa.me link (works on file:// and without JS share APIs); the
@@ -762,10 +762,12 @@
     }
     if (opts.nav) {
       var col = function (key) { var ul = el('ul'); Array.prototype.slice.call(arguments, 1).forEach(function (a) { ul.appendChild(el('li', null, a)); }); return el('div', { class: 'edu-foot-col' }, el('h2', { 'data-i18n': key, text: t(key) }), ul); };
+      var footBrand = el('a', { class: 'edu-brand', href: pageHref('index.html') }, el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }), el('span', { 'data-i18n': 'brand', text: t('brand') }));
+      langLinks.push([footBrand, 'index.html']);
       foot = el('footer', { class: 'edu-foot edu-foot-site' },
         el('div', { class: 'edu-foot-in' },
           el('div', { class: 'edu-foot-col edu-foot-about' },
-            el('a', { class: 'edu-brand', href: ROOT + 'index.html' }, el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }), el('span', { 'data-i18n': 'brand', text: t('brand') })),
+            footBrand,
             el('p', { 'data-i18n': 'foot_tagline', text: t('foot_tagline') }),
             el('p', { class: 'edu-foot-free', 'data-i18n': 'footer_free', text: t('footer_free') })),
           col('foot_col_explore', pageLink('index.html', 'library'), pageLink('schools.html', 'shell_schools', { id: 'edu-foot-schools' }),

@@ -160,6 +160,7 @@ code, kbd, pre, .mono { font-family: var(--mono); }
 }
 @media (max-width: 560px) { .edu-site .edu-brand .edu-brand-txt { display: inline; font-size: .9rem; } }
 @media (max-width: 380px) { .edu-site .edu-brand .edu-brand-txt { display: none; } }
+@media (max-width: 410px) { .edu-site .edu-brand .edu-brand-txt:lang(ta) { display: none; } }   /* the Tamil name is too long for one row */
 .edu-foot-site { margin-top: 24px; position: relative; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--primary) 5%, transparent)); }
 .edu-foot-site::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent); opacity: .55; }
 .edu-foot-site .edu-foot-in { display: grid; grid-template-columns: minmax(200px, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 24px 32px; align-items: start; padding: 32px 16px 28px; }
@@ -411,6 +412,10 @@ kbd { background: var(--surface-2); border: 1px solid var(--border); border-bott
   .edu-has-fav .edu-title { flex-basis: calc(100% - 90px); }
   .edu-has-fav .edu-fav { order: 4; width: 36px; height: 36px; }
   body:not(.edu-site) .edu-top-in > .edu-acct { order: 5; }
+  /* two rows at most in every language: a long "all tools" link shortens instead of pushing the buttons down, and on
+     pages without a star (guides, legal) the account button shares the title's row */
+  .edu-back { flex: 1 1 0; min-width: 3.5rem; overflow: hidden; text-overflow: ellipsis; }
+  body:not(.edu-site) .edu-top:not(.edu-has-fav) .edu-title { flex-basis: calc(100% - 46px); }
 }
 .edu-fullscreen-on .edu-related { display: none !important; }
 body:has(.present, .presenting) .edu-related { display: none !important; }
@@ -429,7 +434,7 @@ body:has(.present, .presenting) .edu-related { display: none !important; }
 .edu-related-all { display: inline-block; margin-top: 12px; font-weight: 700; text-decoration: none; }
 .edu-related-all:hover { text-decoration: underline; }
 :root[lang="ur"] .edu-related li a { line-height: 2; }
-@media (max-width: 560px) { .edu-related ul { grid-template-columns: 1fr 1fr; gap: 8px; } .edu-related li a { padding: 8px 9px; gap: 7px; font-size: .86rem; } .edu-related .ic { font-size: 1.15rem; } }
+@media (max-width: 560px) { .edu-related ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .edu-related li a { overflow-wrap: anywhere; padding: 8px 9px; gap: 7px; font-size: .86rem; } .edu-related .ic { font-size: 1.15rem; } }
 @media print { .edu-related, .edu-acct, .edu-fav { display: none !important; } }
 /* "About <tool>" under every app and the static <h1> before scripts run (tools/seo.js, December 2026) */
 .edu-static-title { font-size: 1.3rem; margin: 6px 0 10px; }

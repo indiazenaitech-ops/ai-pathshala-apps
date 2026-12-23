@@ -1,5 +1,5 @@
 /* Layout in all 12 languages: no page may be wider than the screen, and on the navigation home the floating icons
-   must not cover the headline. Measures several pages at once (about a minute).   node tools/tests/_layout.check.js */
+   must not cover the headline; on phones the sticky header takes two rows at most. Measures several pages at once (about a minute).   node tools/tests/_layout.check.js */
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -20,12 +20,13 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
     for (const u of ['about.html', 'free/pdf-tools/']) for (const w of [360, 800, 1100, 1280]) jobs.push([l + u, w, false]);
   }
   for (const u of ['', 'hi/']) for (const w of [360, 800, 1100, 1280]) jobs.push([u, w, false]);
+  for (const l of LANGS) for (const w of [360, 390]) for (const u of [`guides/${l}leave-application-format/`, l + 'apps/age-date-calculator/', l + 'schools.html', 'legal/privacy.html?lang=' + (l.slice(0, 2) || 'en')]) jobs.push([u, w, false]);
   const n = jobs.length, bad = [], b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
   const worker = async () => {
     for (let j; (j = jobs.shift());) {
       const [u, w, isHome] = j, c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
       try {
-        await p.goto(B + u); await p.waitForTimeout(1300);
+        await p.goto(B + u); await p.waitForFunction(() => window.EDU_READY || document.querySelector('#stage, canvas'), null, { timeout: 9000 }).catch(() => { }); await p.waitForTimeout(isHome || /^(hi\/)?$/.test(u) ? 1300 : 250);
         const r = await p.evaluate(isHome => {
           const over = document.documentElement.scrollWidth - document.documentElement.clientWidth; let hit = [];
           const h = isHome && document.querySelector('.lib-hero h1');
@@ -33,16 +34,19 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
             const g = document.createRange(); g.selectNodeContents(h); const R = [...g.getClientRects()].filter(r => r.width > 1);
             hit = [...document.querySelectorAll('.orb')].map((o, i) => { const q = o.getBoundingClientRect(); return q.width && R.some(r => r.left < q.right - 6 && r.right > q.left + 6 && r.top < q.bottom - 6 && r.bottom > q.top + 6) ? i + 1 : 0; }).filter(Boolean);
           }
-          return { over, hit, empty: !document.body.innerText.trim(), noHead: isHome && !h };
+          let rows = 0, last = -99; const top = innerWidth < 400 && document.querySelector('.edu-top-in');
+          if (top) [...top.children].filter(e => e.offsetHeight && getComputedStyle(e).position !== 'absolute').map(e => { const q = e.getBoundingClientRect(); return (q.top + q.bottom) / 2; }).sort((x, y) => x - y).forEach(y => { if (y - last > 14) rows++; last = y; });
+          return { over, hit, rows, empty: !document.body.innerText.trim(), noHead: isHome && !h };
         }, isHome);
         if (r.over > 0) bad.push(`${u || '/'} at ${w} px is ${r.over} px too wide`);
         if (r.hit.length) bad.push(`${u || '/'} at ${w} px: icons ${r.hit} cover the headline`);
+        if (r.rows > 2) bad.push(`${u || '/'} at ${w} px: the header takes ${r.rows} rows`);
         if (r.empty || r.noHead) bad.push(`${u || '/'} at ${w} px did not load`);
       } catch (e) { bad.push(`${u || '/'} at ${w} px: ${e.message.split('\n')[0]}`); }
       await c.close();
     }
   };
-  await Promise.all(Array.from({ length: 6 }, worker));
+  await Promise.all(Array.from({ length: 10 }, worker));
   await b.close(); srv.close();
   bad.sort().forEach(x => console.log('FAIL  ' + x));
   console.log(`=== layout: ${bad.length ? 'FAIL' : 'PASS'} (${n} pages measured, ${bad.length} problems) ===`);

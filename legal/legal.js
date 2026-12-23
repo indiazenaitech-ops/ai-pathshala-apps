@@ -38,7 +38,7 @@
 
   function render() {
     var L = EDU.lang;
-    $$('a.other-page').forEach(function (a) { a.href = other + '.html?lang=' + L; });
+    $$('a.other-page').forEach(function (a) { a.href = EDU.pageHref('legal/' + other + '.html'); });
 
     var mail = contactEmail();
     $('#contact-ok').hidden = !mail;

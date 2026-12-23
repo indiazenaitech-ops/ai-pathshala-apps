@@ -30,8 +30,10 @@
   var store = EDU.store('home');
   var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var FILE = location.protocol === 'file:';
-  /* the assistant (the home page in English and Hindi) needs a web server: not offered in a downloaded copy of the site */
-  if (FILE && document.getElementById('ask-ai')) document.getElementById('ask-ai').hidden = true;
+  /* the talking assistant: Hindi for the Hindi page, English for the others (?lang=en stops the home page from sending
+     a phone in another language back here); added by script, so search engines see one address.
+     It needs a web server: not offered in a downloaded copy of the site */
+  (function () { var a = document.getElementById('ask-ai'); if (!a) return; if (FILE) a.hidden = true; else if (EDU.lang !== 'hi') a.href = EDU.ROOT + '?lang=en'; })();
   /* the language the HTML was written in: /<lang>/ pages are fixed to theirs, index.html is English */
   var STATIC_LANG = window.EDU_PAGE_LANG || 'en';
   /* The home page has no app title, so the shell's header <h1> stays empty; the hero heading is the page's h1. */

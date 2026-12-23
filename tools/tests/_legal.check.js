@@ -188,7 +188,7 @@ function analyze() {
     ok(a.email === contact, `${where}: e-mail shown "${a.email}", expected "${contact}"`);
     ok(a.emailHref.indexOf('mailto:' + contact + '?subject=') === 0 && a.mailBtn === a.emailHref, `${where}: mailto link wrong: ${a.emailHref.slice(0, 80)}`);
     const other = pg === 'terms' ? 'privacy' : 'terms';
-    ok(a.otherLinks.length >= 2 && a.otherLinks.every(h => h === other + '.html?lang=' + L), `${where}: links to the ${other} page: ${a.otherLinks.join(', ')}`);
+    ok(a.otherLinks.length >= 2 && a.otherLinks.every(h => h.endsWith('/legal/' + other + '.html' + (L === 'en' ? '' : '?lang=' + L))), `${where}: links to the ${other} page: ${a.otherLinks.join(', ')}`);
     ok(/NOT LEGAL ADVICE/.test(a.comment) && !/legal advice|lawyer/i.test(a.bodyText), `${where}: the "not legal advice" note must be an HTML comment only`);
     ok(a.bodyText.indexOf(T.effective) >= 0, `${where}: effective date not shown`);
   }

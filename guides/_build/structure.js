@@ -95,7 +95,7 @@ const GUIDES = [
     cta: { app: 'id-card-maker' }, shots: { 2: 1, 5: 2 },
     apps: ['id-card-maker', 'fee-receipt-maker', 'form-photo-resizer', 'certificate-maker'],
     related: ['fee', 'qp', 'fpr'] },
-  { id: 'hw', slug: 'handwriting-practice-worksheets', icon: '✏️', steps: 5, extras: 4, faq: 5, mins: 4, date: '2026-11-14',
+  { id: 'hw', slug: 'handwriting-practice-worksheets', icon: '✏️', steps: 5, extras: 4, faq: 5, mins: 4, date: '2026-11-14', mod: '2026-12-24', files: true,   /* ready sheets: guides/_build/files.js + files_pdf.js */
     cta: { app: 'handwriting-practice-sheets' }, shots: { 2: 1, 5: 2 },
     apps: ['handwriting-practice-sheets', 'text-to-handwriting', 'worksheet-generator'],
     related: ['t2h', 'qp', 'tch'] },
