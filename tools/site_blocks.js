@@ -85,11 +85,12 @@ function homeNav(apps, l, img) {
       </div>
     </section>`;
   const all = H.BY_ID['all-tools'], C = require('./charts');
-  /* the printable charts (tools/charts.js); their names are in the page's language, like the page */
+  /* language pages (tools/learn.js) and printable charts (tools/charts.js) */
+  const small = (href, attr, color, icon, key) => `<a class="nav-tile" href="${href}" ${attr} style="--cat: var(${color})"><span class="nt-ic" aria-hidden="true">${icon}</span><span class="nt-tx"><b data-i18n="${key}">${esc(hs(l, key))}</b></span></a>`;
   const charts = `<section class="nav-sec" id="charts" aria-labelledby="charts-h">
-      <h2 id="charts-h"><a href="charts/" data-chart="" data-i18n="charts_h">${esc(hs(l, 'charts_h'))}</a></h2>
+      <h2 id="charts-h" data-i18n="learn_print_h">${esc(hs(l, 'learn_print_h'))}</h2>
       <div class="nav-tiles nt-task">
-        ${C.CHARTS.map(c => `<a class="nav-tile" href="charts/${c.id}/" data-chart="${c.id}" style="--cat: var(${c.color})"><span class="nt-ic" aria-hidden="true">${c.icon}</span><span class="nt-tx"><b data-i18n="chart_${c.id}">${esc(hs(l, 'chart_' + c.id))}</b></span></a>`).join('\n        ')}
+        ${[small('learn/' + (l === 'en' ? 'hindi' : 'english') + '/', 'data-learn="top"', '--c7', '💬', 'learn_top'), small('learn/', 'data-learn=""', '--c2', '🗣️', 'learn_h')].concat(C.CHARTS.map(c => small(`charts/${c.id}/`, `data-chart="${c.id}"`, c.color, c.icon, 'chart_' + c.id))).join('\n        ')}
       </div>
     </section>`;
   return [

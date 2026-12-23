@@ -129,9 +129,15 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `tools/chart-strings.js`, pages `tools/build_charts.js` (part of `build_all.js`; never edit `charts/` by hand), PDFs and pictures
   `node tools/charts_pdf.js [--only ids --lang codes]` (run it after a change in the data or words, then `build_charts.js`). Linked from
   the home pages, the topic pages in `ON_HUBS`, the tools named in each chart, and the assistant ("7 ka pahada" opens that table).
+- **"Learn a language" pages** (24 Dec): `learn/<language>/` and `<lang>/learn/<language>/`: every language through every other one
+  (132 pairs, 456 lines each with pronunciation, plus one page with all languages per language) and a PDF for each pair. The words are
+  those of the phrasebook tool (`apps/indian-languages-phrasebook/content.js`): correct a phrase there. Data `tools/learn.js`, words
+  `tools/learn-strings.js`, pages `tools/build_learn.js` (part of `build_all.js`), PDFs `node tools/learn_pdf.js [--lang hi] [--learn ta]`
+  (print only the pairs that changed: all of them are 66 MB in git). The page that teaches Tamil has no Tamil version: its language
+  link goes to `/ta/learn/` (`EDU_HUB.none`). Charts and lessons share one page frame, `tools/page_shell.js`.
 - **Ready practice sheets** (24 Dec): the handwriting guide starts with PDF sheets: `guides/_build/files.js` + `files_pdf.js` +
   `files_shrink.py` (makes the PDFs small), list in `guides/_build/files.json`.
-- **IndexNow**: `node tools/indexnow.js --only charts/` sends some pages, `--all` sends everything, `--dry-run` sends nothing. Without
+- **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
 ## Checking your work
@@ -147,6 +153,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
+node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (60 pages, tables' sums, PDFs exist)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)

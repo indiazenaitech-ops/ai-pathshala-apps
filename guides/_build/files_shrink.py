@@ -31,7 +31,12 @@ for png in (a for a in sys.argv[1:] if not a.startswith('--')):
     pdf = png[:-4] + '.pdf'
     before = os.path.getsize(pdf)
     shrink(pdf)
-    im = Image.open(png).convert('RGB')
+    if png == pdf:      # a PDF of many pages (tools/learn_pdf.js): the picture is its first page
+        d = pymupdf.open(pdf); x = d[0].get_pixmap(dpi=150); d.close()
+        im = Image.frombytes('RGB', (x.width, x.height), x.samples)
+    else:
+        im = Image.open(png).convert('RGB')
     im.resize((WIDTH, round(WIDTH * im.height / im.width)), Image.LANCZOS).save(png[:-4] + '.webp', quality=72, method=6)
-    os.remove(png)
+    if png != pdf:
+        os.remove(png)
     print(os.path.basename(pdf), before // 1024, '->', os.path.getsize(pdf) // 1024, 'KB, picture', os.path.getsize(png[:-4] + '.webp') // 1024, 'KB')

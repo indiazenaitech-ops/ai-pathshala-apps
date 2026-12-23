@@ -9,16 +9,16 @@
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
-const H = require('./hubs'), C = require('./charts'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const H = require('./hubs'), C = require('./charts'), D = require('./learn'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
 const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
 const PAGES_L = ['en', 'hi'];
 /* the topic pages, in three groups, with the names the site uses */
-/* items: [address, name, picture]; the last group is the printable charts */
+/* items: [address, name, picture]; the last two groups are the language pages and the printable charts */
 const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]) }))
-  .concat({ h: C.T[l].crumb, items: C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic]) });
+  .concat({ h: D.T[l].crumb, items: D.targets(l).map(x => ['learn/' + D.SLUG[x] + '/', D.card(l, x), 'app3d/indian-languages-phrasebook']) }, { h: C.T[l].crumb, items: C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic]) });
 const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
 
 /* ---------- the pages behind "More" ---------- */

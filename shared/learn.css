@@ -1,0 +1,33 @@
+/* "Learn a language" pages (/learn/<language>/). Loaded after edu.css, hub.css and chart.css. Logical properties only (Urdu mirrors by itself). */
+.ln-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+.ln-jump a { padding: 6px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+.ln-jump a:hover { border-color: var(--cat); }
+.ln-topics { margin-top: 16px; columns: 2; column-gap: 14px; }
+.ln-topics section { break-inside: avoid; margin: 0 0 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; scroll-margin-top: 90px; }
+.ln-topics section:target { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat); }
+.ln-topics h2 { font-size: 1.05rem; margin: 0; padding: 10px 14px; background: color-mix(in srgb, var(--cat) 14%, var(--surface)); }
+.ln-topics ul { list-style: none; margin: 0; padding: 0; }
+.ln-topics li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px; padding: 8px 14px; border-top: 1px solid var(--border); line-height: 1.4; }
+.ln-topics li > span { overflow-wrap: anywhere; }
+.ln-topics li > span:first-child { color: var(--muted); }
+.ln-w b { font-size: 1.08rem; font-weight: 700; }
+.ln-w i { font-style: normal; font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif; line-height: 1.45; display: inline-block; font-size: .88rem; color: var(--cat-text, var(--muted)); }
+.ln-w b[lang="ur"] { line-height: 2; }
+:root[lang="ur"] .ln-topics li, :root[lang="ur"] .ln-topics h2, :root[lang="ur"] .ln-jump a { line-height: 2; }
+.ln-topics li.ch-tap:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.learn-page .hub-ic span { font-weight: 700; line-height: 1; }
+
+.ln-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.ln-all { margin-top: 18px; }
+.ln-card { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; }
+.ln-card:hover { border-color: var(--cat); }
+.ln-l { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; font-size: 1.7rem; line-height: 1; background: color-mix(in srgb, var(--cat) 18%, var(--surface)); }
+.ln-card span { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; line-height: 1.35; }
+.ln-card small { color: var(--muted); font-size: .9rem; }
+:root[lang="ur"] .ln-card span, .ln-card small[lang="ur"] { line-height: 1.9; }
+
+@media (max-width: 760px) {
+  .ln-topics { columns: 1; }
+  .ln-jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 8px; }
+}
+@media (max-width: 420px) { .ln-topics li { padding: 8px 12px; gap: 10px; } .ln-cards { grid-template-columns: 1fr; } }

@@ -398,6 +398,7 @@
     }
     /* the tiles and rows written into the HTML: point them at the pages of the language on screen */
     $$('[data-hub]').forEach(function (a) { a.setAttribute('href', hubHref(a.getAttribute('data-hub'))); });
+    $$('[data-learn]').forEach(function (a) { a.setAttribute('href', base() + 'learn/' + (a.getAttribute('data-learn') ? (EDU.lang === 'en' ? 'hindi/' : 'english/') : '') + tail()); });
     $$('[data-chart]').forEach(function (a) { var id = a.getAttribute('data-chart'); a.setAttribute('href', base() + 'charts/' + (id ? id + '/' : '') + tail()); });
     $$('#browse [data-app]').forEach(function (a) { a.setAttribute('href', appHref(a.getAttribute('data-app'))); });
     var all = $('#all-link-txt'); if (all) all.textContent = t('all_tools_btn', { n: EDU.fmt(TOTAL) });

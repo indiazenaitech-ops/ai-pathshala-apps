@@ -167,8 +167,8 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     if (!s) return { say: L.empty, items: [] };
 
     if (is(/^(stop|quiet|cancel|bas|chup|ruko|रुको|बस|चुप)( now| please)?$/)) return { say: '', items: [], action: { stop: true } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
 
     /* following up on the cards on screen */
     if (last.length) {
@@ -196,6 +196,13 @@ export function createBrain({ apps, videos, popular = [], strings }) {
       ['signin', /^(sign ?in|log ?in|my account|साइन इन|लॉग ?इन)$/], ['schools', /^for (schools?|principals)$|^(स्कूलों|स्कूल) के लिए$/], ['business', /^for (business|businesses|teams)$|^(बिजनेस|व्यापार) के लिए$/]].find(p => p[1].test(ps));
     if (page) return { say: L.opening, items: [], action: { go: page[0] } };
 
+    /* "English sentences with Hindi meaning", "tamil ke vakya": the page with 456 lines in that language (/learn/) */
+    if (is(/\b(sentences?|vaky?a|phrases)\b|वाक्य/) && !is(/\b(quiz|game|maker?|write|correct|grammar)\b|बनाओ/)) {
+      const who = { english: 'english|angrezi|angreji|अंग्रेजी|इंग्लिश', hindi: 'hindi|हिंदी|हिन्दी', tamil: 'tamil|तमिल', telugu: 'telugu|तेलुगु|तेलुगू', kannada: 'kannada|कन्नड', malayalam: 'malayalam|मलयालम', marathi: 'marathi|मराठी', bengali: 'bengali|bangla|बांग्ला|बंगाली|बंगला', gujarati: 'gujarati|गुजराती', punjabi: 'punjabi|पंजाबी', odia: 'odia|oriya|ओडिया|उडिया', urdu: 'urdu|उर्दू' };
+      const own = lang === 'hi' ? 'hindi' : 'english', x = Object.keys(who).filter(k => new RegExp('(^| )(' + who[k].split('|').map(fold).join('|') + ')( |$)').test(s)), to = x.find(k => k !== own && !(k === 'hindi' && x.includes('english')));
+      if (to) return { say: L.opening, items: [], action: { href: 'learn/' + to + '/', label: 'learn' } };
+      if (x.length > 1) return { say: L.opening, items: [], action: { href: 'learn/hindi/', label: 'learn' } };
+    }
     /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
     if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
       const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3]);

@@ -1,5 +1,6 @@
 /* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js) and the printable charts
-   (/charts/, tools/build_charts.js: EDU_HUB.dir = 'charts/', and the page with all charts has no id).
+   (/charts/, tools/build_charts.js) and language pages (/learn/, tools/build_learn.js): EDU_HUB.dir = 'charts/' or 'learn/',
+   and their first page, with everything on it, has no id.
    The page is already complete as plain HTML in ONE language. This script only adds:
    - the site header and footer (EDU.init), the WhatsApp share text;
    - the language switch: every language has its own page, so choosing a language opens that page
@@ -12,10 +13,11 @@
   var FILE = location.protocol === 'file:';
   var up = (pageLang === 'en' ? '../' : '../../') + (H.id ? '../' : '');
   var DIR = (H.dir || 'free/') + (H.id ? H.id + '/' : '');
-  function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + DIR + (FILE ? 'index.html' : ''); }
+  /* H.none: the one language this page does not exist in (a page that teaches Tamil has no Tamil version) */
+  function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + (code === H.none ? H.dir : DIR) + (FILE ? 'index.html' : ''); }
 
   var strings = {}; strings.en = H.s || {}; strings[pageLang] = H.s || {};
-  EDU.init({ slug: 'hub-' + (H.id || 'charts'), title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + DIR });
+  EDU.init({ slug: 'hub-' + (H.id || (H.dir || 'charts/').slice(0, -1)), title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + DIR });
   var $ = EDU.$, $$ = EDU.$$;
   /* the page's own <h1> is the heading: the shell's empty one goes */
   var shellH1 = document.getElementById('edu-title');

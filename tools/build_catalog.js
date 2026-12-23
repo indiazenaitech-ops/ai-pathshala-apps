@@ -205,6 +205,9 @@ for (const l of OTHER) {
     if (fs.existsSync(path.join(ROOT, l, pg))) add(`${l}/${pg}`, '0.6', pg, 'shared/' + pg.replace('.html', '-strings.js'));
   for (const a of apps) if (fs.existsSync(path.join(ROOT, l, 'apps', a.slug, 'index.html'))) add(`${l}/apps/${a.slug}/`, '0.7', `apps/${a.slug}/`);
 }
+/* "learn a language" pages (tools/build_learn.js) */
+{ const D = require('./learn'), files = ['tools/learn.js', 'tools/learn-strings.js', 'apps/indian-languages-phrasebook/content.js'];
+  for (const l of LANGS) for (const x of [null, ...D.targets(l)]) if (fs.existsSync(path.join(ROOT, D.pathOf(l, x), 'index.html'))) add(D.pathOf(l, x), l === 'en' || x === 'en' ? '0.9' : '0.8', ...files); }
 /* printable charts (tools/build_charts.js) */
 { const C = require('./charts'), files = ['tools/charts.js', 'tools/chart-strings.js', 'charts/pdf/'];
   for (const l of LANGS) for (const id of ['', ...C.CHARTS.map(c => c.id)]) if (fs.existsSync(path.join(ROOT, C.pathOf(id, l), 'index.html'))) add(C.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }

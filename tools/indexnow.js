@@ -53,7 +53,7 @@ async function get(url) {
   const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
   let urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => decode(m[1]));
   urls = [...new Set(urls)].filter(u => { try { return new URL(u).host === HOST; } catch (e) { return false; } });
-  if (ONLY) urls = urls.filter(u => u.slice(SITE.length).startsWith(ONLY));
+  if (ONLY) urls = urls.filter(u => u.slice(SITE.length).startsWith(ONLY) || u.slice(SITE.length).replace(/^(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\//, '').startsWith(ONLY));      /* the page in every language */
   if (!urls.length) { console.error('No URLs to submit.'); process.exit(1); }
   if (urls.length > 10000) urls = urls.slice(0, 10000);
 
