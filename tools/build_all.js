@@ -11,6 +11,7 @@ const CHECK = process.argv.includes('--check');
 const steps = [
   ['build_catalog.js'],                 /* catalog.js, catalog/<lang>.js, APPS.md, index.html blocks */
   ['build_hubs.js'],                    /* free/<id>/ and <lang>/free/<id>/ */
+  ['build_charts.js'],                  /* charts/<id>/ and <lang>/charts/<id>/ (their PDFs: charts_pdf.js, only after a change) */
   ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
   ['build_lang_pages.js'],              /* <lang>/ home, apps and site pages */
   ['build_ai.js'],                      /* ai/ and hi/ai/ */

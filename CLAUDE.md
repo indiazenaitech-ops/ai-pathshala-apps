@@ -124,6 +124,16 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   (`guides/_build/letters.js`; PDFs in `guides/pdf/` from `node guides/_build/pdf.js`). Why: Search Console showed this guide about
   3,700 times in 11 weeks with under 1% clicks: people search for a letter, not for a tool. Put the finished thing on the page first.
 
+- **Printable charts** (24 Dec): `charts/` and `charts/<id>/` in 12 languages (numbers 1 to 100 in words, tables 1 to 20, alphabet,
+  barakhadi): the whole chart is on the page as text, with a one-page A4 PDF and a picture. Data `tools/charts.js`, words
+  `tools/chart-strings.js`, pages `tools/build_charts.js` (part of `build_all.js`; never edit `charts/` by hand), PDFs and pictures
+  `node tools/charts_pdf.js [--only ids --lang codes]` (run it after a change in the data or words, then `build_charts.js`). Linked from
+  the home pages, the topic pages in `ON_HUBS`, the tools named in each chart, and the assistant ("7 ka pahada" opens that table).
+- **Ready practice sheets** (24 Dec): the handwriting guide starts with PDF sheets: `guides/_build/files.js` + `files_pdf.js` +
+  `files_shrink.py` (makes the PDFs small), list in `guides/_build/files.json`.
+- **IndexNow**: `node tools/indexnow.js --only charts/` sends some pages, `--all` sends everything, `--dry-run` sends nothing. Without
+  an option, or with one it does not know, it only prints how to use it.
+
 ## Checking your work
 ```bash
 cd tools && npm ci && cd ..                 # playwright-core
@@ -137,6 +147,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
+node tools/tests/_charts.check.js            # the printable charts (60 pages, tables' sums, PDFs exist)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)
 ```

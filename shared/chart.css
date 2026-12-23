@@ -1,0 +1,84 @@
+/* Printable charts (/charts/<id>/). Loaded after edu.css and hub.css. Logical properties only (Urdu mirrors by itself). */
+.ch-act { margin: 12px 0 0; }
+.ch-act:empty { display: none; }
+.ch-hear { margin: 16px 0 0; color: var(--muted); font-size: .92rem; }
+.ch-grid, .ch-row, .ch-tables ul, .ch-cards { list-style: none; margin: 0; padding: 0; }
+.ch-grid { display: grid; gap: 8px; margin-top: 14px; }
+.ch-grid > li, .ch-row > li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; min-width: 0; }
+.ch-tap { cursor: pointer; }
+.ch-tap:hover { border-color: var(--cat); }
+.ch-tap:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ch-tap.on { background: color-mix(in srgb, var(--cat) 22%, var(--surface)); border-color: var(--cat); }
+
+/* numbers: the figure on one side, the words on the other */
+.ch-num { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ch-num > li { display: grid; grid-template-columns: 2.7em 1fr; column-gap: 8px; align-items: center; padding: 8px 10px; }
+.ch-num b { font-size: 1.35rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ch-num i { font-style: normal; color: var(--muted); font-size: .92rem; line-height: 1.2; grid-column: 1; }
+.ch-num span { grid-column: 2; grid-row: 1; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.ch-num small { grid-column: 2; grid-row: 2; color: var(--muted); font-size: .8rem; line-height: 1.3; }
+
+/* multiplication tables */
+.ch-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+.ch-jump a { min-width: 40px; padding: 7px 4px; text-align: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
+.ch-jump a:hover { border-color: var(--cat); }
+.ch-tables { display: grid; gap: 10px; margin-top: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ch-tables section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; scroll-margin-top: 90px; }
+.ch-tables section:target { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat); }
+.ch-tables h2 { font-size: 1rem; margin: 0 0 6px; }
+.ch-tables li { font-size: 1.05rem; line-height: 1.65; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* alphabet */
+.ch-sec h2 { font-size: 1.1rem; margin: 22px 0 0; }
+.ch-sec h2 span { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.ch-sec .ch-grid { margin-top: 8px; }
+.ch-abc { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
+.ch-abc > li { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 10px 4px; text-align: center; }
+.ch-abc b { font-size: 2.1rem; line-height: 1.45; font-weight: 700; white-space: nowrap; }
+.ch-abc i { font-style: normal; font-size: 1.5rem; line-height: 1.3; }
+.ch-abc span { font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; max-width: 100%; }
+
+/* letters with vowel signs: one row per consonant, on a phone each row folds into two or three lines */
+.ch-signs { margin-top: 14px; display: grid; gap: 8px; }
+.ch-row { display: grid; gap: 4px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.ch-row > li { text-align: center; padding: 6px 1px; border-radius: 9px; }
+.ch-row b { font-size: 1.3rem; line-height: 1.5; font-weight: 600; white-space: nowrap; }
+.ch-row > li:first-child { background: color-mix(in srgb, var(--cat) 16%, var(--surface)); }
+.ch-head > li, .ch-head > li:first-child { background: color-mix(in srgb, var(--cat) 30%, var(--surface)); }
+.ch-row small { display: block; color: var(--muted); font-size: .76rem; line-height: 1.2; }
+.ch-note { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
+
+/* the PDF and the other charts */
+.ch-pdf { display: flex; gap: 18px; align-items: center; margin: 26px 0 0; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.ch-pdf img, .ch-card img { display: block; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+.ch-pdf img { width: 180px; }
+.ch-pdf figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ch-pdf figcaption b { font-size: 1.15rem; }
+.ch-pdf figcaption span:not([aria-hidden]) { color: var(--muted); }
+.ch-tools, .ch-more { margin-top: 26px; }
+.ch-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.ch-all { margin-top: 18px; }
+.ch-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; }
+.ch-card:hover { border-color: var(--cat); }
+.ch-card img { width: 100%; }
+.ch-ic { font-size: 3rem; text-align: center; }
+:root[lang="ur"] .ch-num span, :root[lang="ur"] .ch-abc span { line-height: 2; }
+:root[lang="ur"] .ch-abc b, :root[lang="ur"] .ch-row b { line-height: 2.1; }
+/* Tamil and Malayalam have the widest letters: a little smaller while the whole row stays on one line */
+@media (max-width: 1080px) { :root[lang="ta"] .ch-row b, :root[lang="ml"] .ch-row b { font-size: 1.05rem; } }
+@media (max-width: 760px) {
+  :root[lang="ta"] .ch-row b { font-size: 1.3rem; }
+  .ch-row { grid-template-columns: repeat(var(--m, 6), minmax(0, 1fr)); }
+  .ch-head { display: none; }
+  .ch-signs { gap: 14px; }
+}
+@media (max-width: 420px) {
+  .ch-num { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ch-num > li { padding: 7px 8px; column-gap: 5px; grid-template-columns: 2.3em 1fr; }
+  .ch-tables { grid-template-columns: 1fr 1fr; }
+  .ch-abc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root[lang="ml"] .ch-row b { font-size: 1.12rem; }
+  .ch-cards { grid-template-columns: 1fr 1fr; }
+  .ch-pdf { flex-direction: column; align-items: stretch; }
+  .ch-pdf img { width: 100%; }
+}

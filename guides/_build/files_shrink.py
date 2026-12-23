@@ -26,11 +26,12 @@ def shrink(pdf):
     d.close()
     os.replace(tmp, pdf)
 
-for png in sys.argv[1:]:
+WIDTH = next((int(a[8:]) for a in sys.argv if a.startswith('--width=')), 480)
+for png in (a for a in sys.argv[1:] if not a.startswith('--')):
     pdf = png[:-4] + '.pdf'
     before = os.path.getsize(pdf)
     shrink(pdf)
     im = Image.open(png).convert('RGB')
-    im.resize((480, round(480 * im.height / im.width)), Image.LANCZOS).save(png[:-4] + '.webp', quality=72, method=6)
+    im.resize((WIDTH, round(WIDTH * im.height / im.width)), Image.LANCZOS).save(png[:-4] + '.webp', quality=72, method=6)
     os.remove(png)
     print(os.path.basename(pdf), before // 1024, '->', os.path.getsize(pdf) // 1024, 'KB, picture', os.path.getsize(png[:-4] + '.webp') // 1024, 'KB')

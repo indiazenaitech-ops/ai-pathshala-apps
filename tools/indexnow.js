@@ -4,7 +4,7 @@
  * published with the site by tools/publish.sh. Google does not use IndexNow (use Search Console for Google).
  *
  *   node tools/indexnow.js --dry-run            list what would be sent, send nothing
- *   node tools/indexnow.js                      submit every <loc> of the LIVE sitemap (https://apnipathshala.ai/sitemap.xml)
+ *   node tools/indexnow.js --all                submit every <loc> of the LIVE sitemap (https://apnipathshala.ai/sitemap.xml)
  *   node tools/indexnow.js --local              use the local sitemap.xml instead of the live one
  *   node tools/indexnow.js --only guides/       submit only sitemap URLs whose path starts with guides/
  *
@@ -18,6 +18,9 @@ const SITE = 'https://apnipathshala.ai/';
 const HOST = 'apnipathshala.ai';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const argv = process.argv.slice(2);
+/* anything it does not know (also --help) sends nothing: a typing mistake must not submit the whole site */
+const odd = argv.filter((a, i) => !['--dry-run', '--local', '--only', '--all'].includes(a) && argv[i - 1] !== '--only');
+if (odd.length || !argv.length) { console.log('usage: node tools/indexnow.js --all | --only path/ [--local] [--dry-run]   (nothing sent' + (odd.length ? '; unknown: ' + odd.join(' ') : '') + ')'); process.exit(odd.includes('--help') ? 0 : 2); }
 const DRY = argv.includes('--dry-run');
 const LOCAL = argv.includes('--local');
 const oi = argv.indexOf('--only');

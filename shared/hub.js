@@ -1,4 +1,5 @@
-/* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js).
+/* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js) and the printable charts
+   (/charts/, tools/build_charts.js: EDU_HUB.dir = 'charts/', and the page with all charts has no id).
    The page is already complete as plain HTML in ONE language. This script only adds:
    - the site header and footer (EDU.init), the WhatsApp share text;
    - the language switch: every language has its own page, so choosing a language opens that page
@@ -9,11 +10,12 @@
   'use strict';
   var H = window.EDU_HUB || {}, pageLang = H.lang || 'en';
   var FILE = location.protocol === 'file:';
-  var up = pageLang === 'en' ? '../../' : '../../../';
-  function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + 'free/' + H.id + '/' + (FILE ? 'index.html' : ''); }
+  var up = (pageLang === 'en' ? '../' : '../../') + (H.id ? '../' : '');
+  var DIR = (H.dir || 'free/') + (H.id ? H.id + '/' : '');
+  function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + DIR + (FILE ? 'index.html' : ''); }
 
   var strings = {}; strings.en = H.s || {}; strings[pageLang] = H.s || {};
-  EDU.init({ slug: 'hub-' + H.id, title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + 'free/' + H.id + '/' });
+  EDU.init({ slug: 'hub-' + (H.id || 'charts'), title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + DIR });
   var $ = EDU.$, $$ = EDU.$$;
   /* the page's own <h1> is the heading: the shell's empty one goes */
   var shellH1 = document.getElementById('edu-title');
@@ -21,7 +23,7 @@
 
   /* another language was asked for (saved choice, ?lang=, or the picker): open that language's page */
   function follow(code) {
-    if (code === pageLang || !H.id) return false;
+    if (code === pageLang || !H.lang) return false;
     try { location.replace(pageIn(code) + (code === 'en' ? '?lang=en' : '')); } catch (e) { return false; }
     return true;
   }

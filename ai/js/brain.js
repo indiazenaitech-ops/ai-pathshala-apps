@@ -167,8 +167,8 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     if (!s) return { say: L.empty, items: [] };
 
     if (is(/^(stop|quiet|cancel|bas|chup|ruko|रुको|बस|चुप)( now| please)?$/)) return { say: '', items: [], action: { stop: true } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
 
     /* following up on the cards on screen */
     if (last.length) {
@@ -195,6 +195,17 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     const page = [['contact', /^(contact|contact us|contact you|support|email address)$|how (do|can) (i|we) (contact|reach|email|write to) (you|u)|^(संपर्क|संपर्क करना है)$|(आपसे|तुमसे) संपर्क/], ['about', /^(about|about us|about you)$|who (made|built|runs) (this|you)|हमारे बारे में|आपके बारे में|किसने बनाया/], ['privacy', /^privacy( policy)?$|is my data safe|^(गोपनीयता|प्राइवेसी)$/], ['terms', /^terms( of use| and conditions)?$/],
       ['signin', /^(sign ?in|log ?in|my account|साइन इन|लॉग ?इन)$/], ['schools', /^for (schools?|principals)$|^(स्कूलों|स्कूल) के लिए$/], ['business', /^for (business|businesses|teams)$|^(बिजनेस|व्यापार) के लिए$/]].find(p => p[1].test(ps));
     if (page) return { say: L.opening, items: [], action: { go: page[0] } };
+
+    /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
+    if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
+      const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3]);
+      const chart = is(/\b(pahad[ae]|pahar[ae]|times tables?|multiplication (tables?|chart)|tables? (of )?\d+ (to|se) \d+|\d+ (to|se) \d+ (tak )?(ke |ki |ka )?tables?|tables? of \d{1,2}|tables chart)\b|पहाडे|पहाडा/) ? 'tables-1-to-20/' + (n >= 1 && n <= 20 ? '#t' + n : '')
+        : is(/\b(bara?a?h?khadi|barakhari|kagunitha?|gunintham|guninthalu)\b|बारहखडी|बाराखडी/) ? 'barakhadi/'
+        : is(/\b(varnamala|varnmala|(alphabets?|abcd?|a to z) chart|chart of (the )?(alphabets?|letters))\b|वर्णमाला/) ? 'alphabet/'
+        : is(/\b(ginti|(number|counting) (names?|chart|spellings?)|(numbers?|counting) (from )?1 (to|se) 100|1 (to|se) 100( tak)?( ki| ke)?( hindi)? (numbers?|counting|spellings?|names?))\b|गिनती/) ? 'numbers-1-to-100/'
+        : is(/^(show |open |see )?(me )?(the )?(printable )?(wall )?charts?$|^चार्ट( दिखाओ)?$/) ? '' : null;
+      if (chart !== null) return { say: L.opening, items: [], action: { href: 'charts/' + chart, label: 'chart' } };
+    }
 
     /* moving around the site */
     const nav = /\b(show|see|open|browse|go to|take me|all|list|explore|dikhao|kholo)\b|दिखाओ|खोलो|देखना|सभी/.test(s) || W.length <= 3;

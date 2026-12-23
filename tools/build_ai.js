@@ -9,14 +9,16 @@
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
-const H = require('./hubs'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const H = require('./hubs'), C = require('./charts'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
 const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
 const PAGES_L = ['en', 'hi'];
 /* the topic pages, in three groups, with the names the site uses */
-const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => [h.id, B.hubName(h, l)]) }));
+/* items: [address, name, picture]; the last group is the printable charts */
+const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]) }))
+  .concat({ h: C.T[l].crumb, items: C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic]) });
 const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
 
 /* ---------- the pages behind "More" ---------- */
@@ -124,7 +126,7 @@ function morePages() {
     const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
     const fill = { lang: l, n, head, up, ai, router: router(l), h1: esc(h1), h1_en: esc(home.en.h1), h1_hi: esc(home.hi.h1), title_en: esc(home.en.title), title_hi: esc(home.hi.title), first: esc(ui.gate_h),
-      topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([id, name]) => `<li><a href="free/${id}/"><img src="${up}shared/img/hub3d/${id}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
+      topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([to, name, pic]) => `<li><a href="${to}"><img src="${up}shared/img/${pic}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
       langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });
     h = h.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, k, close) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return open + esc(put(ui[k])) + close; });

@@ -84,13 +84,21 @@ function homeNav(apps, l, img) {
           ${homeShelf(apps, l, id)}
       </div>
     </section>`;
-  const all = H.BY_ID['all-tools'];
+  const all = H.BY_ID['all-tools'], C = require('./charts');
+  /* the printable charts (tools/charts.js); their names are in the page's language, like the page */
+  const charts = `<section class="nav-sec" id="charts" aria-labelledby="charts-h">
+      <h2 id="charts-h"><a href="charts/" data-chart="" data-i18n="charts_h">${esc(hs(l, 'charts_h'))}</a></h2>
+      <div class="nav-tiles nt-task">
+        ${C.CHARTS.map(c => `<a class="nav-tile" href="charts/${c.id}/" data-chart="${c.id}" style="--cat: var(${c.color})"><span class="nt-ic" aria-hidden="true">${c.icon}</span><span class="nt-tx"><b data-i18n="chart_${c.id}">${esc(hs(l, 'chart_' + c.id))}</b></span></a>`).join('\n        ')}
+      </div>
+    </section>`;
   return [
     sec('who', 'who_h', 'who', 'nt-who'),
     shelf('pop', '🔥', 'shelf_pop'),
     sec('tasks', 'task_h', 'task', 'nt-task'),
     shelf('new', '🆕', 'shelf_new'),
-    sec('cats', 'cat_h', 'cat', 'nt-cat').replace(/<\/section>$/, `  <p class="nav-all"><a class="btn btn-primary" id="all-link" data-hub="${all.id}" href="${href(all)}"><span id="all-link-txt">${esc(hs(l, 'all_tools_btn', { n: apps.length }))}</span> <span aria-hidden="true" class="arrow">→</span></a></p>\n    </section>`)
+    sec('cats', 'cat_h', 'cat', 'nt-cat').replace(/<\/section>$/, `  <p class="nav-all"><a class="btn btn-primary" id="all-link" data-hub="${all.id}" href="${href(all)}"><span id="all-link-txt">${esc(hs(l, 'all_tools_btn', { n: apps.length }))}</span> <span aria-hidden="true" class="arrow">→</span></a></p>\n    </section>`),
+    charts
   ].join('\n      ');
 }
 /* the "Popular" and "New" rows as plain links (shared/home.js redraws them, with "My tools", when its data arrives) */
