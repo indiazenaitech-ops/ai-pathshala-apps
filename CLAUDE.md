@@ -127,6 +127,7 @@ node tools/tests/_ai.check.js               # the home page in English and Hindi
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
+node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)

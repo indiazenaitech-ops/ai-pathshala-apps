@@ -1,0 +1,50 @@
+/* Layout in all 12 languages: no page may be wider than the screen, and on the navigation home the floating icons
+   must not cover the headline. Measures several pages at once (about a minute).   node tools/tests/_layout.check.js */
+'use strict';
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const { chromium } = require('../node_modules/playwright-core');
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
+const srv = http.createServer((q, r) => {
+  let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html';
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d || ''); });
+});
+const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/', 'ml/', 'ur/'];
+
+(async () => {
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+  const B = 'http://127.0.0.1:' + srv.address().port + '/', jobs = [];
+  for (const l of LANGS) {
+    const home = l === '' || l === 'hi/' ? l + 'library.html' : l;
+    for (const w of [360, 800, 1100, 1280, 1440, 1920]) jobs.push([home, w, true]);
+    for (const u of ['about.html', 'free/pdf-tools/']) for (const w of [360, 800, 1100, 1280]) jobs.push([l + u, w, false]);
+  }
+  for (const u of ['', 'hi/']) for (const w of [360, 800, 1100, 1280]) jobs.push([u, w, false]);
+  const n = jobs.length, bad = [], b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
+  const worker = async () => {
+    for (let j; (j = jobs.shift());) {
+      const [u, w, isHome] = j, c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
+      try {
+        await p.goto(B + u); await p.waitForTimeout(1300);
+        const r = await p.evaluate(isHome => {
+          const over = document.documentElement.scrollWidth - document.documentElement.clientWidth; let hit = [];
+          const h = isHome && document.querySelector('.lib-hero h1');
+          if (h) {
+            const g = document.createRange(); g.selectNodeContents(h); const R = [...g.getClientRects()].filter(r => r.width > 1);
+            hit = [...document.querySelectorAll('.orb')].map((o, i) => { const q = o.getBoundingClientRect(); return q.width && R.some(r => r.left < q.right - 6 && r.right > q.left + 6 && r.top < q.bottom - 6 && r.bottom > q.top + 6) ? i + 1 : 0; }).filter(Boolean);
+          }
+          return { over, hit, empty: !document.body.innerText.trim(), noHead: isHome && !h };
+        }, isHome);
+        if (r.over > 0) bad.push(`${u || '/'} at ${w} px is ${r.over} px too wide`);
+        if (r.hit.length) bad.push(`${u || '/'} at ${w} px: icons ${r.hit} cover the headline`);
+        if (r.empty || r.noHead) bad.push(`${u || '/'} at ${w} px did not load`);
+      } catch (e) { bad.push(`${u || '/'} at ${w} px: ${e.message.split('\n')[0]}`); }
+      await c.close();
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  await b.close(); srv.close();
+  bad.sort().forEach(x => console.log('FAIL  ' + x));
+  console.log(`=== layout: ${bad.length ? 'FAIL' : 'PASS'} (${n} pages measured, ${bad.length} problems) ===`);
+  process.exit(bad.length ? 1 : 0);
+})();
