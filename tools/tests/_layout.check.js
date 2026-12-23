@@ -27,6 +27,8 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
       const [u, w, isHome] = j, c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
       try {
         await p.goto(B + u); await p.waitForFunction(() => window.EDU_READY || document.querySelector('#stage, canvas'), null, { timeout: 9000 }).catch(() => { }); await p.waitForTimeout(isHome || /^(hi\/)?$/.test(u) ? 1300 : 250);
+        /* measure the page as people see it: with its own letters, not the stand-in font of the first moment */
+        await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))])); await p.waitForTimeout(120);
         const r = await p.evaluate(isHome => {
           const over = document.documentElement.scrollWidth - document.documentElement.clientWidth; let hit = [];
           const h = isHome && document.querySelector('.lib-hero h1');
