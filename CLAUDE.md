@@ -122,7 +122,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   language each (no text bundles any more); picking a language opens that language's page.
 - **Ready letters** (24 Dec): the leave application guide starts with 7 letters to copy, print or download
   (`guides/_build/letters.js`; PDFs in `guides/pdf/` from `node guides/_build/pdf.js`). Why: Search Console showed this guide about
-  3,900 times in 11 weeks with under 1% clicks: people search for a letter, not for a tool. Put the finished thing on the page first.
+  3,700 times in 11 weeks with under 1% clicks: people search for a letter, not for a tool. Put the finished thing on the page first.
 
 ## Checking your work
 ```bash
