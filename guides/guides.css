@@ -79,3 +79,23 @@
 .g-langs .no-i18n { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .g-langs a { color: var(--primary); }
 .g-langs [aria-current] { font-weight: 700; color: var(--text); }
+
+/* ready letters to copy or print (leave application guide) */
+.g-letters { scroll-margin-top: 80px; }
+.g-let-p { margin: 0 0 12px; color: var(--muted); max-width: 70ch; }
+.g-let-toc { margin: 0 0 14px; padding-inline-start: 1.5em; display: grid; gap: 6px; }
+.g-let-toc a { color: var(--primary); }
+.g-let-grid { display: grid; gap: 14px; margin-top: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.g-letter { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 80px; min-width: 0; }
+.g-letter h3 { margin: 0; font-size: 1.1rem; }
+.g-paper { white-space: pre-line; overflow-wrap: anywhere; background: #fffdf8; color: #22201c; border: 1px solid var(--border); border-radius: 10px; padding: 16px; flex: 1; line-height: 1.7; }
+.g-paper[lang="ur"] { line-height: 2.1; }
+:root[lang="ur"] .g-letter h3, :root[lang="ur"] .g-let-toc { line-height: 2; }
+@media print {
+  .g-letter .g-btns, .g-letters > .g-btns, .g-let-toc { display: none !important; }
+  .g-letter { break-inside: avoid; }
+  .g-print-one body > *:not(main), .g-print-one main > *:not(.g-letters), .g-print-one .g-letters > *:not(.g-let-grid), .g-print-one .g-letter:not(.is-print), .g-print-one .g-letter h3 { display: none !important; }
+  .g-print-one .g-let-grid { display: block; }
+  .g-print-one .g-letter { border: 0; box-shadow: none; padding: 0; background: none; }
+  .g-print-one .g-paper { border: 0; padding: 0; background: none; font-size: 14pt; line-height: 1.8; }
+}

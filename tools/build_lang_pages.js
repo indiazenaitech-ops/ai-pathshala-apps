@@ -205,6 +205,8 @@ for (const [file, global, strFile] of SITE_PAGES) {
     let h = prefill(localize(src.replace(re, ''), l, '../', head, title), S);
     /* links to topic pages stay inside /<lang>/ (they exist in every language) */
     h = h.replace(/(\shref=")\.\.\/(free\/)/g, '$1$2');
+    /* so do the links between the site pages; "all tools" is this language's home, the guides have their own folder per language */
+    h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html)/g, '$1$2').replace(/(\shref=")\.\.\/(?:index\.html)?(["#])/g, '$1./$2').replace(/(\shref=")\.\.\/guides\/(?:index\.html)?"/g, `$1../guides/${l}/"`);
     if (file === 'course.html') h = h.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic(l, S, T.en) + '\n      ' + b);
     h = SEO.withStaticTitle(h, h1Of(S));
     written += writeFile(`${l}/${file}`, h); pages++;

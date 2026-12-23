@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>/* this page is in ml: show it in ml unless the link asks for another language */(function(){try{var u=new URL(location.href);if(!u.searchParams.get('lang')){u.searchParams.set('lang','ml');history.replaceState(history.state,'',u.toString());}}catch(e){}})();</script>
+  <script>window.EDU_PAGE_LANG = 'ml'; window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/guides/gst-invoice-format/","hi":"https://apnipathshala.ai/guides/hi/gst-invoice-format/","bn":"https://apnipathshala.ai/guides/bn/gst-invoice-format/","mr":"https://apnipathshala.ai/guides/mr/gst-invoice-format/","gu":"https://apnipathshala.ai/guides/gu/gst-invoice-format/","pa":"https://apnipathshala.ai/guides/pa/gst-invoice-format/","or":"https://apnipathshala.ai/guides/or/gst-invoice-format/","ta":"https://apnipathshala.ai/guides/ta/gst-invoice-format/","te":"https://apnipathshala.ai/guides/te/gst-invoice-format/","kn":"https://apnipathshala.ai/guides/kn/gst-invoice-format/","ml":"https://apnipathshala.ai/guides/ml/gst-invoice-format/","ur":"https://apnipathshala.ai/guides/ur/gst-invoice-format/"};
+  /* old links with ?lang=: open that language's own page */
+  (function () { try { var u = new URL(location.href), q = u.searchParams.get('lang'), to = window.EDU_LANG_URLS[q]; if (!q || location.protocol === 'file:') return; if (to && q !== 'ml') return location.replace(new URL(to).pathname + location.hash); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.toString()); } catch (e) { } })();</script>
   <title>GST ഇൻവോയ്സ് ഫോർമാറ്റ്: GST ബിൽ സൗജന്യമായി തയ്യാറാക്കുക (CGST, SGST, IGST)</title>
   <meta name="description" content="GST ടാക്സ് ഇൻവോയ്സിൽ എന്തൊക്കെ വേണം, ഫോണിലോ കമ്പ്യൂട്ടറിലോ അത് സൗജന്യമായി എങ്ങനെ തയ്യാറാക്കാം: CGST + SGST അല്ലെങ്കിൽ IGST സ്വയം, HSN സംഗ്രഹം, UPI QR, PDF. ലോഗിൻ ഇല്ല.">
+  <meta name="edu-title-lang" content="ml">
   <link rel="canonical" href="https://apnipathshala.ai/guides/ml/gst-invoice-format/">
   <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/guides/gst-invoice-format/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/guides/hi/gst-invoice-format/">
@@ -48,105 +51,104 @@
 </head>
 <body>
   <main id="app" class="g-page" data-guide="gst" data-page-lang="ml">
-  <nav class="g-crumbs" data-g-aria="g_crumb_guides" aria-label="ഗൈഡുകൾ"><a data-home="" href="../../../?lang=ml"><span data-g="g_crumb_home">ഹോം</span></a><span class="sep" aria-hidden="true">/</span><a data-guide="" href="../../../guides/ml/"><span data-g="g_crumb_guides">ഗൈഡുകൾ</span></a><span class="sep" aria-hidden="true">/</span><span data-g="gst_short">GST ഇൻവോയ്സ് ഫോർമാറ്റ്</span></nav>
+  <nav class="g-crumbs" aria-label="ഗൈഡുകൾ"><a href="../../../ml/"><span>ഹോം</span></a><span class="sep" aria-hidden="true">/</span><a href="../../../guides/ml/"><span>ഗൈഡുകൾ</span></a><span class="sep" aria-hidden="true">/</span><span>GST ഇൻവോയ്സ് ഫോർമാറ്റ്</span></nav>
     <header class="g-hero">
-      <span class="g-kicker" data-g="g_kicker">സൗജന്യ, എളുപ്പ ഗൈഡ്</span>
-      <h1 data-g="gst_h1">GST ഇൻവോയ്സ് ഫോർമാറ്റ്: GST ബിൽ സൗജന്യമായി എങ്ങനെ തയ്യാറാക്കാം</h1>
-      <p class="g-lead" data-g="gst_lead">GST ടാക്സ് ഇൻവോയ്സിൽ ചില നിർബന്ധിത വിവരങ്ങൾ വേണം; നികുതി വിഭജനം വാങ്ങുന്നയാൾ എവിടെയാണ് എന്നതിനെ ആശ്രയിച്ചിരിക്കുന്നു. എന്തൊക്കെ ചേർക്കണം, അക്കൗണ്ടിംഗ് സോഫ്റ്റ്‌വെയർ ഇല്ലാതെ ഏതാനും മിനിറ്റുകളിൽ ശരിയായ ഇൻവോയ്സ് എങ്ങനെ തയ്യാറാക്കാം എന്നിവ ഇവിടെ കാണുക.</p>
-      <p class="g-meta small muted" data-g="g_meta" data-gv="{&quot;date&quot;:&quot;2026-10-04&quot;,&quot;min&quot;:6}">അപ്‌ഡേറ്റ്: 4 ഒക്ടോബർ 2026 · വായിക്കാൻ 6 മിനിറ്റ്</p>
+      <span class="g-kicker">സൗജന്യ, എളുപ്പ ഗൈഡ്</span>
+      <h1>GST ഇൻവോയ്സ് ഫോർമാറ്റ്: GST ബിൽ സൗജന്യമായി എങ്ങനെ തയ്യാറാക്കാം</h1>
+      <p class="g-lead">GST ടാക്സ് ഇൻവോയ്സിൽ ചില നിർബന്ധിത വിവരങ്ങൾ വേണം; നികുതി വിഭജനം വാങ്ങുന്നയാൾ എവിടെയാണ് എന്നതിനെ ആശ്രയിച്ചിരിക്കുന്നു. എന്തൊക്കെ ചേർക്കണം, അക്കൗണ്ടിംഗ് സോഫ്റ്റ്‌വെയർ ഇല്ലാതെ ഏതാനും മിനിറ്റുകളിൽ ശരിയായ ഇൻവോയ്സ് എങ്ങനെ തയ്യാറാക്കാം എന്നിവ ഇവിടെ കാണുക.</p>
+      <p class="g-meta small muted">അപ്‌ഡേറ്റ്: 4 ഒക്ടോബർ 2026 · വായിക്കാൻ 6 മിനിറ്റ്</p>
       <div class="g-cta">
-        <a class="btn btn-primary btn-lg" data-app="gst-invoice-maker" href="../../../apps/gst-invoice-maker/?lang=ml"><span aria-hidden="true">🧾</span> <span data-g="g_open" data-gv="{&quot;app&quot;:&quot;@app_gst_invoice_maker&quot;}">GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ തുറക്കുക (സൗജന്യം)</span></a>
-        <a class="btn btn-lg" href="#steps"><span data-g="g_see_steps">ഘട്ടങ്ങൾ കാണുക</span> <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-primary btn-lg" href="../../../ml/apps/gst-invoice-maker/"><span aria-hidden="true">🧾</span> <span>GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ തുറക്കുക (സൗജന്യം)</span></a>
+        <a class="btn btn-lg" href="#steps"><span>ഘട്ടങ്ങൾ കാണുക</span> <span aria-hidden="true">↓</span></a>
       </div>
     </header>
     <section class="card g-quick" aria-labelledby="g-quick-h">
-      <h2 id="g-quick-h" data-g="g_quick_h">ചുരുക്കത്തിൽ ഉത്തരം</h2>
-      <p data-g="gst_quick">GST ടാക്സ് ഇൻവോയ്സിൽ നിങ്ങളുടെ പേര്, വിലാസം, GSTIN, പ്രത്യേക ഇൻവോയ്സ് നമ്പർ, തീയതി, വാങ്ങുന്നയാളുടെ വിവരങ്ങൾ (B2B-യിൽ അവരുടെ GSTIN), വിതരണ സ്ഥലം, ഓരോ ഇനത്തിന്റെയും HSN അല്ലെങ്കിൽ SAC കോഡ്, അളവ്, വില, നികുതി ബാധകമായ മൂല്യം, GST (ഒരേ സംസ്ഥാനത്ത് CGST + SGST, മറ്റൊരു സംസ്ഥാനത്ത് IGST), ആകെ തുക, ഒപ്പ് എന്നിവ ഉണ്ടാകും. GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ നികുതി വിഭജനം നിങ്ങൾക്കായി സ്വയം കണക്കാക്കുന്നു.</p>
+      <h2 id="g-quick-h">ചുരുക്കത്തിൽ ഉത്തരം</h2>
+      <p>GST ടാക്സ് ഇൻവോയ്സിൽ നിങ്ങളുടെ പേര്, വിലാസം, GSTIN, പ്രത്യേക ഇൻവോയ്സ് നമ്പർ, തീയതി, വാങ്ങുന്നയാളുടെ വിവരങ്ങൾ (B2B-യിൽ അവരുടെ GSTIN), വിതരണ സ്ഥലം, ഓരോ ഇനത്തിന്റെയും HSN അല്ലെങ്കിൽ SAC കോഡ്, അളവ്, വില, നികുതി ബാധകമായ മൂല്യം, GST (ഒരേ സംസ്ഥാനത്ത് CGST + SGST, മറ്റൊരു സംസ്ഥാനത്ത് IGST), ആകെ തുക, ഒപ്പ് എന്നിവ ഉണ്ടാകും. GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ നികുതി വിഭജനം നിങ്ങൾക്കായി സ്വയം കണക്കാക്കുന്നു.</p>
     </section>
     <section class="g-sec" id="steps" aria-labelledby="g-steps-h">
-      <h2 id="g-steps-h" data-g="gst_steps_h">6 ഘട്ടങ്ങളിൽ GST ഇൻവോയ്സ് തയ്യാറാക്കുക</h2>
+      <h2 id="g-steps-h">6 ഘട്ടങ്ങളിൽ GST ഇൻവോയ്സ് തയ്യാറാക്കുക</h2>
       <ol class="g-steps">
         <li class="card g-step" id="step-1">
-          <div><h3 data-g="gst_s1_t">നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ ഒരിക്കൽ പൂരിപ്പിക്കുക</h3><p data-g="gst_s1">GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ തുറന്ന് “എന്റെ ബിസിനസ്” പൂരിപ്പിക്കുക: ബിസിനസിന്റെ പേര്, വിലാസം, GSTIN, ബാങ്ക് അക്കൗണ്ട്, UPI ID, ലോഗോ, ഒപ്പ്. ഓരോ ഇൻവോയ്സിലും ഇവ സ്വയം വരും.</p></div>
+          <div><h3>നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ ഒരിക്കൽ പൂരിപ്പിക്കുക</h3><p>GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ തുറന്ന് “എന്റെ ബിസിനസ്” പൂരിപ്പിക്കുക: ബിസിനസിന്റെ പേര്, വിലാസം, GSTIN, ബാങ്ക് അക്കൗണ്ട്, UPI ID, ലോഗോ, ഒപ്പ്. ഓരോ ഇൻവോയ്സിലും ഇവ സ്വയം വരും.</p></div>
         </li>
         <li class="card g-step" id="step-2">
-          <div><h3 data-g="gst_s2_t">രേഖയുടെ തരം തിരഞ്ഞെടുക്കുക</h3><p data-g="gst_s2">“ടാക്സ് ഇൻവോയ്സ്”, “ക്വട്ടേഷൻ”, “ബിൽ ഓഫ് സപ്ലൈ”, ഡെലിവറി ചലാൻ അല്ലെങ്കിൽ പേയ്‌മെന്റ് രസീത് തിരഞ്ഞെടുക്കുക. ഓരോ സാമ്പത്തിക വർഷത്തിനും ഇൻവോയ്സ് നമ്പറുകൾ ക്രമത്തിൽ വരും.</p></div>
+          <div><h3>രേഖയുടെ തരം തിരഞ്ഞെടുക്കുക</h3><p>“ടാക്സ് ഇൻവോയ്സ്”, “ക്വട്ടേഷൻ”, “ബിൽ ഓഫ് സപ്ലൈ”, ഡെലിവറി ചലാൻ അല്ലെങ്കിൽ പേയ്‌മെന്റ് രസീത് തിരഞ്ഞെടുക്കുക. ഓരോ സാമ്പത്തിക വർഷത്തിനും ഇൻവോയ്സ് നമ്പറുകൾ ക്രമത്തിൽ വരും.</p></div>
         </li>
         <li class="card g-step" id="step-3">
-          <div><h3 data-g="gst_s3_t">ഉപഭോക്താവിനെ ചേർക്കുക</h3><p data-g="gst_s3">ഉപഭോക്താവിന്റെ GSTIN എഴുതുക, അല്ലെങ്കിൽ അവരുടെ സംസ്ഥാനം തിരഞ്ഞെടുക്കുക. ഒരേ സംസ്ഥാനമെങ്കിൽ CGST + SGST, മറ്റൊരു സംസ്ഥാനമെങ്കിൽ IGST എന്ന് ആപ്പ് സ്വയം തിരഞ്ഞെടുക്കും.</p></div>
+          <div><h3>ഉപഭോക്താവിനെ ചേർക്കുക</h3><p>ഉപഭോക്താവിന്റെ GSTIN എഴുതുക, അല്ലെങ്കിൽ അവരുടെ സംസ്ഥാനം തിരഞ്ഞെടുക്കുക. ഒരേ സംസ്ഥാനമെങ്കിൽ CGST + SGST, മറ്റൊരു സംസ്ഥാനമെങ്കിൽ IGST എന്ന് ആപ്പ് സ്വയം തിരഞ്ഞെടുക്കും.</p></div>
         </li>
         <li class="card g-step has-shot is-wide" id="step-4">
-          <div><h3 data-g="gst_s4_t">ഇനങ്ങൾ ചേർക്കുക</h3><p data-g="gst_s4">ഓരോ ഇനത്തിനും HSN അല്ലെങ്കിൽ SAC കോഡ്, അളവ്, യൂണിറ്റ്, വില, GST നിരക്ക് (0, 0.25, 3, 5, 18 അല്ലെങ്കിൽ 40%) എഴുതുക. സേവ് ചെയ്ത ഇനങ്ങൾ അടുത്ത തവണ സ്വയം പൂരിപ്പിക്കപ്പെടും.</p></div>
-          <figure class="g-shot"><img data-shot="gst-invoice-format-1" src="../../../guides/img/gst-invoice-format-1-en.webp" width="1200" height="546" loading="lazy" decoding="async" alt="HSN കോഡ്, അളവ്, വില, GST എന്നിവയോടെ ഇനങ്ങൾ ചേർക്കുക." data-g-alt="gst_shot1"><figcaption data-g="gst_shot1">HSN കോഡ്, അളവ്, വില, GST എന്നിവയോടെ ഇനങ്ങൾ ചേർക്കുക.</figcaption></figure>
+          <div><h3>ഇനങ്ങൾ ചേർക്കുക</h3><p>ഓരോ ഇനത്തിനും HSN അല്ലെങ്കിൽ SAC കോഡ്, അളവ്, യൂണിറ്റ്, വില, GST നിരക്ക് (0, 0.25, 3, 5, 18 അല്ലെങ്കിൽ 40%) എഴുതുക. സേവ് ചെയ്ത ഇനങ്ങൾ അടുത്ത തവണ സ്വയം പൂരിപ്പിക്കപ്പെടും.</p></div>
+          <figure class="g-shot"><img src="../../../guides/img/gst-invoice-format-1-en.webp" width="1200" height="546" loading="lazy" decoding="async" alt="HSN കോഡ്, അളവ്, വില, GST എന്നിവയോടെ ഇനങ്ങൾ ചേർക്കുക."><figcaption>HSN കോഡ്, അളവ്, വില, GST എന്നിവയോടെ ഇനങ്ങൾ ചേർക്കുക.</figcaption></figure>
         </li>
         <li class="card g-step" id="step-5">
-          <div><h3 data-g="gst_s5_t">ആകെ തുക പരിശോധിക്കുക</h3><p data-g="gst_s5">ഇൻവോയ്സിൽ നികുതി ബാധകമായ മൂല്യം, ഓരോ നിരക്കിലെയും നികുതി, HSN സംഗ്രഹം, അക്ഷരത്തിൽ ആകെ തുക എന്നിവ കാണാം. ഉപഭോക്താവ് കൃത്യമായ തുക അടയ്ക്കാൻ UPI QR ഓണാക്കുക.</p></div>
+          <div><h3>ആകെ തുക പരിശോധിക്കുക</h3><p>ഇൻവോയ്സിൽ നികുതി ബാധകമായ മൂല്യം, ഓരോ നിരക്കിലെയും നികുതി, HSN സംഗ്രഹം, അക്ഷരത്തിൽ ആകെ തുക എന്നിവ കാണാം. ഉപഭോക്താവ് കൃത്യമായ തുക അടയ്ക്കാൻ UPI QR ഓണാക്കുക.</p></div>
         </li>
         <li class="card g-step has-shot is-wide" id="step-6">
-          <div><h3 data-g="gst_s6_t">പ്രിന്റ് ചെയ്യുക അല്ലെങ്കിൽ PDF ആയി സേവ് ചെയ്യുക</h3><p data-g="gst_s6">“പ്രിന്റ് / PDF” അമർത്തി Save as PDF തിരഞ്ഞെടുത്ത് ഇമെയിലിലോ WhatsApp-ലോ അയയ്ക്കുക. മാസാവസാനം നിങ്ങളുടെ അക്കൗണ്ടന്റിനായി ഇൻവോയ്സ് രജിസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക.</p></div>
-          <figure class="g-shot"><img data-shot="gst-invoice-format-2" src="../../../guides/img/gst-invoice-format-2-en.webp" width="1200" height="978" loading="lazy" decoding="async" alt="നികുതി വിഭജനവും ആകെ തുകയുമുള്ള തയ്യാറായ ടാക്സ് ഇൻവോയ്സ്." data-g-alt="gst_shot2"><figcaption data-g="gst_shot2">നികുതി വിഭജനവും ആകെ തുകയുമുള്ള തയ്യാറായ ടാക്സ് ഇൻവോയ്സ്.</figcaption></figure>
+          <div><h3>പ്രിന്റ് ചെയ്യുക അല്ലെങ്കിൽ PDF ആയി സേവ് ചെയ്യുക</h3><p>“പ്രിന്റ് / PDF” അമർത്തി Save as PDF തിരഞ്ഞെടുത്ത് ഇമെയിലിലോ WhatsApp-ലോ അയയ്ക്കുക. മാസാവസാനം നിങ്ങളുടെ അക്കൗണ്ടന്റിനായി ഇൻവോയ്സ് രജിസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക.</p></div>
+          <figure class="g-shot"><img src="../../../guides/img/gst-invoice-format-2-en.webp" width="1200" height="978" loading="lazy" decoding="async" alt="നികുതി വിഭജനവും ആകെ തുകയുമുള്ള തയ്യാറായ ടാക്സ് ഇൻവോയ്സ്."><figcaption>നികുതി വിഭജനവും ആകെ തുകയുമുള്ള തയ്യാറായ ടാക്സ് ഇൻവോയ്സ്.</figcaption></figure>
         </li>
       </ol>
     </section>
     <section class="g-sec card" aria-labelledby="g-x-h">
-      <h2 id="g-x-h" data-g="gst_x_h">GST ടാക്സ് ഇൻവോയ്സിലെ നിർബന്ധിത വിവരങ്ങൾ</h2>
+      <h2 id="g-x-h">GST ടാക്സ് ഇൻവോയ്സിലെ നിർബന്ധിത വിവരങ്ങൾ</h2>
       <ul class="g-list">
-        <li><span data-g="gst_x1">നിങ്ങളുടെ പേര്, വിലാസം, GSTIN, തീയതിയോടെ പ്രത്യേക ഇൻവോയ്സ് നമ്പർ (16 അക്ഷരങ്ങൾ വരെ).</span></li>
-        <li><span data-g="gst_x2">വാങ്ങുന്നയാളുടെ പേരും വിലാസവും, B2B വിൽപ്പനയിൽ അവരുടെ GSTIN, സംസ്ഥാനത്തിന്റെ പേരോടെ വിതരണ സ്ഥലം.</span></li>
-        <li><span data-g="gst_x3">ഓരോ ഇനത്തിനും: HSN അല്ലെങ്കിൽ SAC കോഡ്, വിവരണം, അളവ്, വില, നികുതി ബാധകമായ മൂല്യം, GST നിരക്ക്, CGST, SGST അല്ലെങ്കിൽ IGST തുക.</span></li>
-        <li><span data-g="gst_x4">നികുതി റിവേഴ്സ് ചാർജിൽ അടയ്ക്കേണ്ടതാണോ എന്നത്, വിതരണക്കാരന്റെയോ അധികാരപ്പെട്ട വ്യക്തിയുടെയോ ഒപ്പ്.</span></li>
-        <li><span data-g="gst_x5">HSN അക്കങ്ങൾ: ₹5 കോടി വരെ വിറ്റുവരവുണ്ടെങ്കിൽ B2B ഇൻവോയ്സുകളിൽ 4 അക്കം, ₹5 കോടിക്ക് മുകളിലെങ്കിൽ 6 അക്കം.</span></li>
+        <li><span>നിങ്ങളുടെ പേര്, വിലാസം, GSTIN, തീയതിയോടെ പ്രത്യേക ഇൻവോയ്സ് നമ്പർ (16 അക്ഷരങ്ങൾ വരെ).</span></li>
+        <li><span>വാങ്ങുന്നയാളുടെ പേരും വിലാസവും, B2B വിൽപ്പനയിൽ അവരുടെ GSTIN, സംസ്ഥാനത്തിന്റെ പേരോടെ വിതരണ സ്ഥലം.</span></li>
+        <li><span>ഓരോ ഇനത്തിനും: HSN അല്ലെങ്കിൽ SAC കോഡ്, വിവരണം, അളവ്, വില, നികുതി ബാധകമായ മൂല്യം, GST നിരക്ക്, CGST, SGST അല്ലെങ്കിൽ IGST തുക.</span></li>
+        <li><span>നികുതി റിവേഴ്സ് ചാർജിൽ അടയ്ക്കേണ്ടതാണോ എന്നത്, വിതരണക്കാരന്റെയോ അധികാരപ്പെട്ട വ്യക്തിയുടെയോ ഒപ്പ്.</span></li>
+        <li><span>HSN അക്കങ്ങൾ: ₹5 കോടി വരെ വിറ്റുവരവുണ്ടെങ്കിൽ B2B ഇൻവോയ്സുകളിൽ 4 അക്കം, ₹5 കോടിക്ക് മുകളിലെങ്കിൽ 6 അക്കം.</span></li>
       </ul>
-      <p class="callout warning small g-note" data-g="g_note_tax">ഈ ഗൈഡ് പൊതുവായ വിവരം മാത്രമാണ്, നികുതി അല്ലെങ്കിൽ നിയമ ഉപദേശമല്ല. നിങ്ങളുടെ കാര്യത്തിന് ഒരു നികുതി വിദഗ്ധനോട് ചോദിക്കുക.</p>
+      <p class="callout warning small g-note">ഈ ഗൈഡ് പൊതുവായ വിവരം മാത്രമാണ്, നികുതി അല്ലെങ്കിൽ നിയമ ഉപദേശമല്ല. നിങ്ങളുടെ കാര്യത്തിന് ഒരു നികുതി വിദഗ്ധനോട് ചോദിക്കുക.</p>
     </section>
     <section class="g-sec g-end">
       <div class="card g-su">
-        <h2 data-g="g_su_h">പുതിയ സൗജന്യ ടൂളുകളും ഹിന്ദിയിൽ AI പാഠങ്ങളും നേടൂ</h2>
-        <p data-g="g_su_text">ഞങ്ങളുടെ ഇമെയിൽ ലിസ്റ്റിൽ ചേരൂ: പുതിയ സൗജന്യ ആപ്പുകൾ, പുതിയ ഗൈഡുകൾ, AI-യെക്കുറിച്ചുള്ള ഹിന്ദി വീഡിയോ പാഠങ്ങൾ എന്നിവയുടെ വിവരം നിങ്ങൾക്ക് ലഭിക്കും. സ്പാം ഇല്ല.</p>
-        <div class="g-btns"><a class="btn btn-accent btn-lg" data-home="#updates" href="../../../?lang=ml#updates"><span aria-hidden="true">✉️</span> <span data-g="g_su_btn">സൗജന്യ ഇമെയിൽ ലിസ്റ്റിൽ ചേരുക</span></a></div>
-        <p class="small muted" data-g="g_su_note">മുതിർന്നവർക്ക് (18+) മാത്രം. എപ്പോൾ വേണമെങ്കിലും പേര് ഒഴിവാക്കാം.</p>
+        <h2>പുതിയ സൗജന്യ ടൂളുകളും ഹിന്ദിയിൽ AI പാഠങ്ങളും നേടൂ</h2>
+        <p>ഞങ്ങളുടെ ഇമെയിൽ ലിസ്റ്റിൽ ചേരൂ: പുതിയ സൗജന്യ ആപ്പുകൾ, പുതിയ ഗൈഡുകൾ, AI-യെക്കുറിച്ചുള്ള ഹിന്ദി വീഡിയോ പാഠങ്ങൾ എന്നിവയുടെ വിവരം നിങ്ങൾക്ക് ലഭിക്കും. സ്പാം ഇല്ല.</p>
+        <div class="g-btns"><a class="btn btn-accent btn-lg" href="../../../ml/#updates"><span aria-hidden="true">✉️</span> <span>സൗജന്യ ഇമെയിൽ ലിസ്റ്റിൽ ചേരുക</span></a></div>
+        <p class="small muted">മുതിർന്നവർക്ക് (18+) മാത്രം. എപ്പോൾ വേണമെങ്കിലും പേര് ഒഴിവാക്കാം.</p>
       </div>
       <div class="card g-why">
-        <h2 data-g="g_why_h">ഈ ടൂളുകൾ ഞങ്ങൾ എന്തുകൊണ്ട് നിർദ്ദേശിക്കുന്നു</h2>
-        <ul class="g-list"><li><span data-g="g_why_1">എല്ലാവർക്കും സൗജന്യം: പരസ്യമില്ല, സൈൻ-അപ്പില്ല, പണമടച്ചുള്ള പ്ലാനില്ല.</span></li><li><span data-g="g_why_2">സ്വകാര്യം: നിങ്ങളുടെ ഫയലുകളും വിവരങ്ങളും നിങ്ങളുടെ സ്വന്തം ഉപകരണത്തിൽ മാത്രം.</span></li><li><span data-g="g_why_3">ഫോൺ, ലാപ്‌ടോപ്പ്, സ്മാർട്ട്‌ബോർഡ് എന്നിവയിൽ പ്രവർത്തിക്കും, ഒരിക്കൽ തുറന്നാൽ ഇന്റർനെറ്റ് ഇല്ലാതെയും.</span></li><li><span data-g="g_why_4">മലയാളവും ഹിന്ദിയും ഉൾപ്പെടെ 12 ഭാഷകളിൽ.</span></li></ul>
-        <p data-g="g_yt_text">വീഡിയോയിലൂടെ പഠിക്കാൻ ഇഷ്ടമാണോ? ഞങ്ങളുടെ YouTube ചാനലിൽ AI-യും സൗജന്യ ടൂളുകളും സംബന്ധിച്ച ഹിന്ദി പാഠങ്ങൾ കാണുക.</p>
-        <div class="g-btns"><a class="btn btn-yt" href="https://www.youtube.com/@Apni_Pathshala_AI?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span data-g="g_yt_btn">YouTube-ൽ സബ്‌സ്‌ക്രൈബ് ചെയ്യുക</span></a></div>
+        <h2>ഈ ടൂളുകൾ ഞങ്ങൾ എന്തുകൊണ്ട് നിർദ്ദേശിക്കുന്നു</h2>
+        <ul class="g-list"><li><span>എല്ലാവർക്കും സൗജന്യം: പരസ്യമില്ല, സൈൻ-അപ്പില്ല, പണമടച്ചുള്ള പ്ലാനില്ല.</span></li><li><span>സ്വകാര്യം: നിങ്ങളുടെ ഫയലുകളും വിവരങ്ങളും നിങ്ങളുടെ സ്വന്തം ഉപകരണത്തിൽ മാത്രം.</span></li><li><span>ഫോൺ, ലാപ്‌ടോപ്പ്, സ്മാർട്ട്‌ബോർഡ് എന്നിവയിൽ പ്രവർത്തിക്കും, ഒരിക്കൽ തുറന്നാൽ ഇന്റർനെറ്റ് ഇല്ലാതെയും.</span></li><li><span>മലയാളവും ഹിന്ദിയും ഉൾപ്പെടെ 12 ഭാഷകളിൽ.</span></li></ul>
+        <p>വീഡിയോയിലൂടെ പഠിക്കാൻ ഇഷ്ടമാണോ? ഞങ്ങളുടെ YouTube ചാനലിൽ AI-യും സൗജന്യ ടൂളുകളും സംബന്ധിച്ച ഹിന്ദി പാഠങ്ങൾ കാണുക.</p>
+        <div class="g-btns"><a class="btn btn-yt" href="https://www.youtube.com/@Apni_Pathshala_AI?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> <span>YouTube-ൽ സബ്‌സ്‌ക്രൈബ് ചെയ്യുക</span></a></div>
       </div>
     </section>
     <section class="g-sec" id="faq" aria-labelledby="g-faq-h">
-      <h2 id="g-faq-h" data-g="g_faq_h">പതിവ് ചോദ്യങ്ങൾ</h2>
-      <details class="card faq-item" open><summary data-g="gst_q1">CGST, SGST, IGST എന്നിവ തമ്മിലുള്ള വ്യത്യാസം എന്ത്?</summary><p data-g="gst_a1">വിൽക്കുന്നയാളും വാങ്ങുന്നയാളും ഒരേ സംസ്ഥാനത്താണെങ്കിൽ GST പകുതി-പകുതിയായി CGST, SGST എന്നിങ്ങനെ വിഭജിക്കും. വ്യത്യസ്ത സംസ്ഥാനങ്ങളിലാണെങ്കിൽ മുഴുവൻ GST-യും IGST ആണ്. ഇത് ആപ്പ് വിതരണ സ്ഥലത്തിൽ നിന്ന് തീരുമാനിക്കുന്നു.</p></details>
-      <details class="card faq-item"><summary data-g="gst_q2">ടാക്സ് ഇൻവോയ്സിന് പകരം ബിൽ ഓഫ് സപ്ലൈ എപ്പോൾ നൽകണം?</summary><p data-g="gst_a2">കോമ്പോസിഷൻ ഡീലർമാരും GST ഇളവുള്ള സാധനങ്ങളോ സേവനങ്ങളോ വിൽക്കുന്നവരും GST കാണിക്കാത്ത ബിൽ ഓഫ് സപ്ലൈ നൽകുന്നു. ഉറപ്പില്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ടന്റിനോട് ചോദിക്കുക.</p></details>
-      <details class="card faq-item"><summary data-g="gst_q3">ഇതിലൂടെ ഇ-ഇൻവോയ്സ് (IRN) അല്ലെങ്കിൽ ഇ-വേ ബിൽ ഉണ്ടാകുമോ?</summary><p data-g="gst_a3">ഇല്ല. ഇത് ഫോർമാറ്റ് തയ്യാറാക്കാൻ സഹായിക്കുന്നു. IRN ഉള്ള ഇ-ഇൻവോയ്സ് ₹5 കോടിക്ക് മുകളിൽ വിറ്റുവരവിന് ആവശ്യമാണ്; ഇ-വേ ബിൽ സർക്കാർ പോർട്ടലിൽ ഉണ്ടാക്കുന്നു.</p></details>
-      <details class="card faq-item"><summary data-g="gst_q4">എന്റെ ഉപഭോക്താക്കളുടെയും വിലകളുടെയും വിവരങ്ങൾ സുരക്ഷിതമാണോ?</summary><p data-g="gst_a4">അതെ. ബിസിനസ് വിവരങ്ങൾ, ഉപഭോക്താക്കൾ, ഇൻവോയ്സുകൾ എന്നിവ നിങ്ങളുടെ ഉപകരണത്തിലെ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്യപ്പെടുന്നു. ഒരു പകർപ്പ് സൂക്ഷിക്കാൻ ബാക്കപ്പ് ഫയൽ ഉണ്ടാക്കുക.</p></details>
-      <details class="card faq-item"><summary data-g="gst_q5">ഏതൊക്കെ GST നിരക്കുകൾ ഉപയോഗിക്കാം?</summary><p data-g="gst_a5">2025 സെപ്റ്റംബർ 22 മുതൽ GST നിരക്കുകൾ 0, 0.25, 3, 5, 18, 40% ആണ്; 12%, 28% സ്ലാബുകൾ അന്നുതന്നെ അവസാനിച്ചു. നിങ്ങളുടെ സാധനങ്ങളുടെ ശരിയായ നിരക്കും HSN കോഡും അക്കൗണ്ടന്റുമായി ഉറപ്പാക്കുക.</p></details>
+      <h2 id="g-faq-h">പതിവ് ചോദ്യങ്ങൾ</h2>
+      <details class="card faq-item" open><summary>CGST, SGST, IGST എന്നിവ തമ്മിലുള്ള വ്യത്യാസം എന്ത്?</summary><p>വിൽക്കുന്നയാളും വാങ്ങുന്നയാളും ഒരേ സംസ്ഥാനത്താണെങ്കിൽ GST പകുതി-പകുതിയായി CGST, SGST എന്നിങ്ങനെ വിഭജിക്കും. വ്യത്യസ്ത സംസ്ഥാനങ്ങളിലാണെങ്കിൽ മുഴുവൻ GST-യും IGST ആണ്. ഇത് ആപ്പ് വിതരണ സ്ഥലത്തിൽ നിന്ന് തീരുമാനിക്കുന്നു.</p></details>
+      <details class="card faq-item"><summary>ടാക്സ് ഇൻവോയ്സിന് പകരം ബിൽ ഓഫ് സപ്ലൈ എപ്പോൾ നൽകണം?</summary><p>കോമ്പോസിഷൻ ഡീലർമാരും GST ഇളവുള്ള സാധനങ്ങളോ സേവനങ്ങളോ വിൽക്കുന്നവരും GST കാണിക്കാത്ത ബിൽ ഓഫ് സപ്ലൈ നൽകുന്നു. ഉറപ്പില്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ടന്റിനോട് ചോദിക്കുക.</p></details>
+      <details class="card faq-item"><summary>ഇതിലൂടെ ഇ-ഇൻവോയ്സ് (IRN) അല്ലെങ്കിൽ ഇ-വേ ബിൽ ഉണ്ടാകുമോ?</summary><p>ഇല്ല. ഇത് ഫോർമാറ്റ് തയ്യാറാക്കാൻ സഹായിക്കുന്നു. IRN ഉള്ള ഇ-ഇൻവോയ്സ് ₹5 കോടിക്ക് മുകളിൽ വിറ്റുവരവിന് ആവശ്യമാണ്; ഇ-വേ ബിൽ സർക്കാർ പോർട്ടലിൽ ഉണ്ടാക്കുന്നു.</p></details>
+      <details class="card faq-item"><summary>എന്റെ ഉപഭോക്താക്കളുടെയും വിലകളുടെയും വിവരങ്ങൾ സുരക്ഷിതമാണോ?</summary><p>അതെ. ബിസിനസ് വിവരങ്ങൾ, ഉപഭോക്താക്കൾ, ഇൻവോയ്സുകൾ എന്നിവ നിങ്ങളുടെ ഉപകരണത്തിലെ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്യപ്പെടുന്നു. ഒരു പകർപ്പ് സൂക്ഷിക്കാൻ ബാക്കപ്പ് ഫയൽ ഉണ്ടാക്കുക.</p></details>
+      <details class="card faq-item"><summary>ഏതൊക്കെ GST നിരക്കുകൾ ഉപയോഗിക്കാം?</summary><p>2025 സെപ്റ്റംബർ 22 മുതൽ GST നിരക്കുകൾ 0, 0.25, 3, 5, 18, 40% ആണ്; 12%, 28% സ്ലാബുകൾ അന്നുതന്നെ അവസാനിച്ചു. നിങ്ങളുടെ സാധനങ്ങളുടെ ശരിയായ നിരക്കും HSN കോഡും അക്കൗണ്ടന്റുമായി ഉറപ്പാക്കുക.</p></details>
     </section>
     <section class="g-sec g-related" aria-labelledby="g-apps-h">
-      <h2 id="g-apps-h" data-g="g_apps_h">ഈ ഗൈഡിലെ സൗജന്യ ആപ്പുകൾ</h2>
+      <h2 id="g-apps-h">ഈ ഗൈഡിലെ സൗജന്യ ആപ്പുകൾ</h2>
       <div class="g-chips">
-        <a class="chip" data-app="gst-invoice-maker" href="../../../apps/gst-invoice-maker/?lang=ml"><span aria-hidden="true">🧾</span> <span data-g="@app_gst_invoice_maker">GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ</span></a>
-        <a class="chip" data-app="gst-calculator" href="../../../apps/gst-calculator/?lang=ml"><span aria-hidden="true">🧾</span> <span data-g="@app_gst_calculator">GST കാൽക്കുലേറ്ററും GSTIN പരിശോധനയും</span></a>
-        <a class="chip" data-app="upi-qr-standee" href="../../../apps/upi-qr-standee/?lang=ml"><span aria-hidden="true">💳</span> <span data-g="@app_upi_qr_standee">UPI QR &amp; പേയ്‌മെന്റ് സ്റ്റാൻഡി</span></a>
+        <a class="chip" href="../../../ml/apps/gst-invoice-maker/"><span aria-hidden="true">🧾</span> <span>GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ</span></a>
+        <a class="chip" href="../../../ml/apps/gst-calculator/"><span aria-hidden="true">🧾</span> <span>GST കാൽക്കുലേറ്ററും GSTIN പരിശോധനയും</span></a>
+        <a class="chip" href="../../../ml/apps/upi-qr-standee/"><span aria-hidden="true">💳</span> <span>UPI QR &amp; പേയ്‌മെന്റ് സ്റ്റാൻഡി</span></a>
       </div>
     </section>
     <section class="g-sec g-related" aria-labelledby="g-more-h">
-      <h2 id="g-more-h" data-g="g_more_h">കൂടുതൽ സൗജന്യ ഗൈഡുകൾ</h2>
+      <h2 id="g-more-h">കൂടുതൽ സൗജന്യ ഗൈഡുകൾ</h2>
       <div class="g-cards">
-        <a class="card g-card" data-guide="upi" href="../../../guides/ml/upi-qr-code-for-shop/"><span class="g-ic" aria-hidden="true">💳</span><h3 data-g="upi_short">കടയ്ക്കുള്ള UPI QR</h3><p data-g="upi_card">നിങ്ങളുടെ UPI ID-യിൽ നിന്ന് പ്രിന്റ് ചെയ്യാവുന്ന “Scan &amp; Pay” സ്റ്റാൻഡി അല്ലെങ്കിൽ സ്റ്റിക്കറുകൾ, സൗജന്യമായി.</p><span class="g-go"><span data-g="g_read">ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
-        <a class="card g-card" data-guide="sal" href="../../../guides/ml/in-hand-salary-calculator/"><span class="g-ic" aria-hidden="true">💰</span><h3 data-g="sal_short">കൈയിൽ കിട്ടുന്ന ശമ്പള കാൽക്കുലേറ്റർ</h3><p data-g="sal_card">CTC-യിൽ നിന്ന് മാസം കൈയിൽ കിട്ടുന്ന ശമ്പളം, 2026-27-ലെ പുതിയതും പഴയതുമായ സമ്പ്രദായങ്ങളുടെ താരതമ്യം.</p><span class="g-go"><span data-g="g_read">ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
-        <a class="card g-card" data-guide="pdfm" href="../../../guides/ml/merge-pdf-without-upload/"><span class="g-ic" aria-hidden="true">📑</span><h3 data-g="pdfm_short">PDF ഫയലുകൾ ചേർക്കുക</h3><p data-g="pdfm_card">PDF-കളും ഫോട്ടോകളും നിങ്ങളുടെ ബ്രൗസറിൽത്തന്നെ ഒരു ഫയലാക്കുക. ഒന്നും അപ്‌ലോഡ് ചെയ്യപ്പെടുന്നില്ല.</p><span class="g-go"><span data-g="g_read">ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
+        <a class="card g-card" href="../../../guides/ml/upi-qr-code-for-shop/"><span class="g-ic" aria-hidden="true">💳</span><h3>കടയ്ക്കുള്ള UPI QR</h3><p>നിങ്ങളുടെ UPI ID-യിൽ നിന്ന് പ്രിന്റ് ചെയ്യാവുന്ന “Scan &amp; Pay” സ്റ്റാൻഡി അല്ലെങ്കിൽ സ്റ്റിക്കറുകൾ, സൗജന്യമായി.</p><span class="g-go"><span>ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
+        <a class="card g-card" href="../../../guides/ml/in-hand-salary-calculator/"><span class="g-ic" aria-hidden="true">💰</span><h3>കൈയിൽ കിട്ടുന്ന ശമ്പള കാൽക്കുലേറ്റർ</h3><p>CTC-യിൽ നിന്ന് മാസം കൈയിൽ കിട്ടുന്ന ശമ്പളം, 2026-27-ലെ പുതിയതും പഴയതുമായ സമ്പ്രദായങ്ങളുടെ താരതമ്യം.</p><span class="g-go"><span>ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
+        <a class="card g-card" href="../../../guides/ml/merge-pdf-without-upload/"><span class="g-ic" aria-hidden="true">📑</span><h3>PDF ഫയലുകൾ ചേർക്കുക</h3><p>PDF-കളും ഫോട്ടോകളും നിങ്ങളുടെ ബ്രൗസറിൽത്തന്നെ ഒരു ഫയലാക്കുക. ഒന്നും അപ്‌ലോഡ് ചെയ്യപ്പെടുന്നില്ല.</p><span class="g-go"><span>ഗൈഡ് വായിക്കുക</span><span class="g-arr" aria-hidden="true"></span></span></a>
       </div>
-      <p class="g-all"><a data-guide="" href="../../../guides/ml/"><span data-g="g_all">എല്ലാ ഗൈഡുകളും</span><span class="g-arr" aria-hidden="true"></span></a></p>
+      <p class="g-all"><a href="../../../guides/ml/"><span>എല്ലാ ഗൈഡുകളും</span><span class="g-arr" aria-hidden="true"></span></a></p>
     </section>
     <section class="g-sec card g-share">
-      <div><h2 data-g="g_share_h">ഉപകാരപ്പെട്ടോ?</h2><p data-g="g_share_text">ഒരു സുഹൃത്തിനോ സഹപ്രവർത്തകർക്കോ നിങ്ങളുടെ സ്കൂളിന്റെ WhatsApp ഗ്രൂപ്പിലേക്കോ അയയ്ക്കുക.</p></div>
-      <a class="btn btn-wa" id="g-wa" href="https://wa.me/?text=GST%20%E0%B4%87%E0%B5%BB%E0%B4%B5%E0%B5%8B%E0%B4%AF%E0%B5%8D%E0%B4%B8%E0%B5%8D%20%E0%B4%AB%E0%B5%8B%E0%B5%BC%E0%B4%AE%E0%B4%BE%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%8D%3A%20AI%20%E0%B4%AA%E0%B4%BE%E0%B4%A0%E0%B4%B6%E0%B4%BE%E0%B4%B2%E0%B4%AF%E0%B5%81%E0%B4%9F%E0%B5%86%20%E0%B4%B8%E0%B5%97%E0%B4%9C%E0%B4%A8%E0%B5%8D%E0%B4%AF%2C%20%E0%B4%8E%E0%B4%B3%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%20%E0%B4%97%E0%B5%88%E0%B4%A1%E0%B5%8D.%20https%3A%2F%2Fapnipathshala.ai%2Fguides%2Fml%2Fgst-invoice-format%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2z"/></svg> <span data-i18n="shell_wa">WhatsApp-ൽ പങ്കിടുക</span></a>
+      <div><h2>ഉപകാരപ്പെട്ടോ?</h2><p>ഒരു സുഹൃത്തിനോ സഹപ്രവർത്തകർക്കോ നിങ്ങളുടെ സ്കൂളിന്റെ WhatsApp ഗ്രൂപ്പിലേക്കോ അയയ്ക്കുക.</p></div>
+      <a class="btn btn-wa" id="g-wa" href="https://wa.me/?text=GST%20%E0%B4%87%E0%B5%BB%E0%B4%B5%E0%B5%8B%E0%B4%AF%E0%B5%8D%E0%B4%B8%E0%B5%8D%20%E0%B4%AB%E0%B5%8B%E0%B5%BC%E0%B4%AE%E0%B4%BE%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%8D%3A%20AI%20%E0%B4%AA%E0%B4%BE%E0%B4%A0%E0%B4%B6%E0%B4%BE%E0%B4%B2%E0%B4%AF%E0%B5%81%E0%B4%9F%E0%B5%86%20%E0%B4%B8%E0%B5%97%E0%B4%9C%E0%B4%A8%E0%B5%8D%E0%B4%AF%2C%20%E0%B4%8E%E0%B4%B3%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%20%E0%B4%97%E0%B5%88%E0%B4%A1%E0%B5%8D.%20https%3A%2F%2Fapnipathshala.ai%2Fguides%2Fml%2Fgst-invoice-format%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2z"/></svg> <span>WhatsApp-ൽ പങ്കിടുക</span></a>
     </section>
-    <nav class="g-langs" aria-label="ഈ പേജ് മറ്റ് ഭാഷകളിലും:" data-g-aria="g_langs"><span class="g-langs-t" data-g="g_langs">ഈ പേജ് മറ്റ് ഭാഷകളിലും:</span><span class="no-i18n"><a lang="en" hreflang="en" data-guide="gst" data-glang="en" href="../../../guides/gst-invoice-format/">English</a><a lang="hi" hreflang="hi" data-guide="gst" data-glang="hi" href="../../../guides/hi/gst-invoice-format/">हिन्दी</a><a lang="bn" hreflang="bn" data-guide="gst" data-glang="bn" href="../../../guides/bn/gst-invoice-format/">বাংলা</a><a lang="mr" hreflang="mr" data-guide="gst" data-glang="mr" href="../../../guides/mr/gst-invoice-format/">मराठी</a><a lang="gu" hreflang="gu" data-guide="gst" data-glang="gu" href="../../../guides/gu/gst-invoice-format/">ગુજરાતી</a><a lang="pa" hreflang="pa" data-guide="gst" data-glang="pa" href="../../../guides/pa/gst-invoice-format/">ਪੰਜਾਬੀ</a><a lang="or" hreflang="or" data-guide="gst" data-glang="or" href="../../../guides/or/gst-invoice-format/">ଓଡ଼ିଆ</a><a lang="ta" hreflang="ta" data-guide="gst" data-glang="ta" href="../../../guides/ta/gst-invoice-format/">தமிழ்</a><a lang="te" hreflang="te" data-guide="gst" data-glang="te" href="../../../guides/te/gst-invoice-format/">తెలుగు</a><a lang="kn" hreflang="kn" data-guide="gst" data-glang="kn" href="../../../guides/kn/gst-invoice-format/">ಕನ್ನಡ</a><span lang="ml" aria-current="page">മലയാളം</span><a lang="ur" hreflang="ur" data-guide="gst" data-glang="ur" href="../../../guides/ur/gst-invoice-format/">اردو</a></span></nav>
+    <nav class="g-langs" aria-label="ഈ പേജ് മറ്റ് ഭാഷകളിലും:"><span class="g-langs-t">ഈ പേജ് മറ്റ് ഭാഷകളിലും:</span><span class="no-i18n"><a lang="en" hreflang="en" href="../../../guides/gst-invoice-format/">English</a><a lang="hi" hreflang="hi" href="../../../guides/hi/gst-invoice-format/">हिन्दी</a><a lang="bn" hreflang="bn" href="../../../guides/bn/gst-invoice-format/">বাংলা</a><a lang="mr" hreflang="mr" href="../../../guides/mr/gst-invoice-format/">मराठी</a><a lang="gu" hreflang="gu" href="../../../guides/gu/gst-invoice-format/">ગુજરાતી</a><a lang="pa" hreflang="pa" href="../../../guides/pa/gst-invoice-format/">ਪੰਜਾਬੀ</a><a lang="or" hreflang="or" href="../../../guides/or/gst-invoice-format/">ଓଡ଼ିଆ</a><a lang="ta" hreflang="ta" href="../../../guides/ta/gst-invoice-format/">தமிழ்</a><a lang="te" hreflang="te" href="../../../guides/te/gst-invoice-format/">తెలుగు</a><a lang="kn" hreflang="kn" href="../../../guides/kn/gst-invoice-format/">ಕನ್ನಡ</a><span lang="ml" aria-current="page">മലയാളം</span><a lang="ur" hreflang="ur" href="../../../guides/ur/gst-invoice-format/">اردو</a></span></nav>
   </main>
   <script src="../../../shared/edu.js"></script>
-  <script src="../../../guides/i18n/gst-invoice-format.js"></script>
-  <script src="../../../guides/labels.js"></script>
+  <script>window.GUIDE = {"id":"gst","slug":"gst-invoice-format","s":{"g_title":"GST ഇൻവോയ്സ് ഫോർമാറ്റ്","g_wa":"{title}: AI പാഠശാലയുടെ സൗജന്യ, എളുപ്പ ഗൈഡ്. {url}"}};</script>
   <script src="../../../guides/guides.js"></script>
 </body>
 </html>

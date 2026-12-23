@@ -36,7 +36,7 @@ window.EDU_COURSE = [
   }
   function appHref(slug) {
     if (window.EDU_PAGE_LANG) return 'apps/' + slug + '/index.html';
-    return EDU.ROOT + (EDU.lang === 'en' ? '' : EDU.lang + '/') + 'apps/' + slug + '/index.html' + (EDU.lang === 'en' ? '?lang=en' : '');
+    return EDU.pageHref('apps/' + slug + '/');
   }
   function setHref(sel, href) { var e = $(sel); if (e) e.href = href; }
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }
@@ -80,7 +80,7 @@ window.EDU_COURSE = [
     $('#hero-lead').textContent = t('hero_lead', nums());
     $('#start-txt').textContent = !done.length ? t('start_btn') : complete ? t('cert_title') : t('continue_btn', { lesson: loc(BY[next].title) });
     setHref('#start', complete ? '#cert-sec' : next ? '#lesson-' + next : '#modules');
-    setHref('#videos', EDU.ROOT + 'videos.html?lang=' + EDU.lang);
+    setHref('#videos', EDU.pageHref('videos.html'));
 
     /* certificate */
     var name = String(store.get('name', '') || '');

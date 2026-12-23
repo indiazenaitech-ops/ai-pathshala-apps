@@ -291,7 +291,7 @@
     }
     function refreshLinks() {
       var c = contact(), href = mailto();
-      privacyLink.href = (EDU.ROOT || '') + 'legal/privacy.html?lang=' + EDU.lang + '#updates';
+      privacyLink.href = EDU.pageHref('legal/privacy.html', '#updates');
       addr.textContent = c;
       addr.href = href;
       mailLine.hidden = !c;

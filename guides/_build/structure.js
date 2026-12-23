@@ -17,7 +17,7 @@ const PUBLISHED = '2026-10-04';
 
 const GUIDES = [
   { id: 'tch', slug: 'ai-tools-for-teachers', icon: '🧑‍🏫', steps: 6, extras: 4, faq: 5, mins: 6,
-    cta: { home: 'schools' }, shots: { 1: 1, 2: 2 },
+    cta: { home: 'for-teachers' }, shots: { 1: 1, 2: 2 },
     apps: ['prompt-builder', 'worksheet-generator', 'quiz-maker', 'marks-report-card', 'certificate-maker', 'attendance-register'],
     related: ['quiz', 'ai10', 'pdfc'] },
   { id: 'quiz', slug: 'quiz-maker-for-teachers', icon: '❓', steps: 6, extras: 4, faq: 5, mins: 5,
@@ -82,7 +82,8 @@ const GUIDES = [
     apps: ['resume-builder', 'biodata-maker', 'pdf-compress-convert'],
     related: ['bio', 'vtt', 'pdfc'] },
   /* added 14 Nov 2026, second batch: letters, school office and handwriting */
-  { id: 'lv', slug: 'leave-application-format', icon: '✉️', steps: 5, extras: 4, faq: 5, mins: 4, date: '2026-11-14',
+  { id: 'lv', slug: 'leave-application-format', icon: '✉️', steps: 5, extras: 4, faq: 5, mins: 4, date: '2026-11-14', mod: '2026-12-24',
+    letters: true,   /* the 7 ready letters: guides/_build/letters.js, PDFs: guides/_build/pdf.js */
     cta: { app: 'application-letter-writer' }, shots: { 1: 1, 5: 2 },
     apps: ['application-letter-writer', 'resume-builder', 'voice-to-text'],
     related: ['res', 't2h', 'vtt'] },

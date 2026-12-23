@@ -60,6 +60,9 @@
   /* ---------------- state ---------------- */
   var state = store.get('state', null);
   if (!state || typeof state !== 'object') state = {};
+  /* ?type=leave_office opens that letter (links from the leave application guide) */
+  var asked = (/[?&]type=([a-z_]+)/.exec(location.search) || [])[1];
+  if (asked && TYPES.hasOwnProperty(asked)) state.type = asked;
   if (!TYPES[state.type]) state.type = 'leave_school';
   if (state.ll !== 'auto' && !C[state.ll]) state.ll = 'auto';
   if (!state.v || typeof state.v !== 'object') state.v = {};

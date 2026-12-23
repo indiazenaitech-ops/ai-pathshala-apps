@@ -25,14 +25,20 @@
   [dir="rtl"] .orb::after { transform: translateX(50%) translateY(-4px); }
   .orb:hover::after { opacity: 1; transform: translateX(-50%); }
   [dir="rtl"] .orb:hover::after { transform: translateX(50%); }
+  /* long names open towards the middle of the page: centred, they made the page wider than the screen */
+  .orb:nth-child(n)::after { inset-inline-start: 0; transform: translateY(-4px); }
+  .orb:nth-child(n+5)::after { inset-inline: auto 0; }
+  .orb:nth-child(n):hover::after { transform: none; }
+  /* the headline keeps clear of the icons: narrower than the outer two, below the inner two */
+  .lib-hero h1#home-title { max-width: calc(98% - 210px); }
   .orb:nth-child(1) { inset-inline-start: 1%; top: 10%; animation-delay: .05s, -1s; }
   .orb:nth-child(2) { inset-inline-start: 7.5%; top: 47%; animation-delay: .15s, -3s; animation-duration: .6s, 7.5s; }
   .orb:nth-child(3) { inset-inline-start: 0; top: 80%; animation-delay: .25s, -2s; animation-duration: .6s, 5.5s; }
-  .orb:nth-child(4) { inset-inline-start: 13%; top: 14%; animation-delay: .35s, -4s; animation-duration: .6s, 8s; }
+  .orb:nth-child(4) { inset-inline-start: 13%; top: 14px; animation-delay: .35s, -4s; animation-duration: .6s, 8s; }
   .orb:nth-child(5) { inset-inline-end: 1%; top: 12%; animation-delay: .1s, -2.5s; animation-duration: .6s, 7s; }
   .orb:nth-child(6) { inset-inline-end: 7.5%; top: 50%; animation-delay: .2s, -.5s; }
   .orb:nth-child(7) { inset-inline-end: 0; top: 82%; animation-delay: .3s, -3.5s; animation-duration: .6s, 8.5s; }
-  .orb:nth-child(8) { inset-inline-end: 13%; top: 16%; animation-delay: .4s, -1.5s; animation-duration: .6s, 5s; }
+  .orb:nth-child(8) { inset-inline-end: 13%; top: 16px; animation-delay: .4s, -1.5s; animation-duration: .6s, 5s; }
 }
 @keyframes orb-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
 @keyframes orb-float { from { translate: 0 -7px; rotate: -4deg; } to { translate: 0 8px; rotate: 5deg; } }

@@ -49,11 +49,11 @@ function ctaState() {
   return {
     present: !!c, visible: vis, inHeader: !!c && !!c.closest('.edu-top'), inRow: !!c && !!c.closest('#edu-cta-row'),
     /* the footer comes next; only the "more tools like this" links (shared/edu.css .edu-related) may sit in between */
-    rowBeforeFoot: (() => { const row = document.getElementById('edu-cta-row'); if (!row || !foot) return false; for (let n = row.nextElementSibling; n && n !== foot; n = n.nextElementSibling) if (!n.classList.contains('edu-related') && n.getBoundingClientRect().height > 0) return false; return !!(row.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
-    rowAfterMain: (() => {      /* only invisible things (scripts) between the app's <main> and the bar */
+    rowBeforeFoot: (() => { const row = document.getElementById('edu-cta-row'); if (!row || !foot) return false; for (let n = row.nextElementSibling; n && n !== foot; n = n.nextElementSibling) if (!n.matches('.edu-related, .edu-about') && n.getBoundingClientRect().height > 0) return false; return !!(row.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
+    rowAfterMain: (() => {      /* only the "About" and "More tools" texts, or invisible things (scripts), between the app's <main> and the bar */
       const row = document.getElementById('edu-cta-row');
       if (!row || !main || main.parentNode !== row.parentNode) return false;
-      for (let e = main.nextElementSibling; e && e !== row; e = e.nextElementSibling) if (e.getBoundingClientRect().height > 0) return false;
+      for (let e = main.nextElementSibling; e && e !== row; e = e.nextElementSibling) if (!e.matches('.edu-related, .edu-about') && e.getBoundingClientRect().height > 0) return false;
       return !!(main.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING);
     })(),
     position: c ? getComputedStyle(c.closest('#edu-cta-row') || c).position : null,
@@ -149,7 +149,7 @@ function ctaState() {
         ok(s.inRow && s.rowAfterMain && s.rowBeforeFoot && s.position === 'static', `${where}: a bar in the page flow between the app and the footer (${JSON.stringify({ inRow: s.inRow, a: s.rowAfterMain, b: s.rowBeforeFoot, pos: s.position })})`);
         ok(s.cta.y >= s.main.b - 1 && s.cta.b <= s.foot.y + 1, `${where}: does not overlap the app or the footer`);
         ok(s.text === '📩' + C[L].shell_cta || s.text === '📩 ' + C[L].shell_cta || s.text.replace(/\s+/g, '') === ('📩' + C[L].shell_cta).replace(/\s+/g, ''), `${where}: text "${s.text}"`);
-        ok(s.href === base + 'index.html?lang=' + L + '#updates', `${where}: link ${s.href}`);
+        ok(s.href === base + (L === 'en' ? '' : L + '/') + '#updates', `${where}: link ${s.href}`);
         ok(s.xLabel === C[L].shell_cta_hide && s.xTitle === C[L].shell_cta_hide, `${where}: ✕ label "${s.xLabel}"`);
         ok(s.x.w >= 40 && s.x.h >= 40 && s.link.h >= 40, `${where}: touch targets ≥ 40 px (${Math.round(s.x.w)}×${Math.round(s.x.h)}, link ${Math.round(s.link.h)})`);
         ok(s.overflow <= 1, `${where}: horizontal overflow ${s.overflow}px`);
@@ -222,9 +222,11 @@ function ctaState() {
       await h.page.clock.runFor(7000);
       ok((await st(h.page)).present, 'after 31 days it comes back');
       /* following the link: lands on the home page's form, hidden for 7 days */
-      await Promise.all([h.page.waitForURL(/index\.html\?lang=en#updates$/), h.page.click('#edu-cta-link')]);
+      await Promise.all([h.page.waitForURL(/:\d+\/#updates$/), h.page.click('#edu-cta-link')]);
       await h.page.clock.runFor(1500);
-      const land = await h.page.evaluate(() => { const u = document.getElementById('updates'); const r = u && u.getBoundingClientRect(); return { has: !!u && !!document.getElementById('su-form'), top: r ? r.top : null, h: innerHeight }; });
+      /* the home page is the AI assistant: #updates opens its Stay updated page */
+      await h.page.waitForFunction(() => document.querySelector('.join[data-at] form'), null, { timeout: 15000 }).catch(() => { });
+      const land = await h.page.evaluate(() => { const u = document.querySelector('.join[data-at]'); const r = u && u.getBoundingClientRect(); return { has: !!u && !!u.querySelector('form'), top: r ? r.top : null, h: innerHeight }; });
       ok(land.has && land.top !== null && land.top < land.h && land.top > -400, `the link lands on the home page with the form in view (top ${land.top})`);
       s = await st(h.page);
       ok(!s.present, 'no reminder on the home page itself');
@@ -262,7 +264,7 @@ function ctaState() {
       /* live language switch */
       await h.page.selectOption('#edu-lang', 'te');
       s = await st(h.page);
-      ok(s.text.indexOf(C.te.shell_cta) >= 0 && s.href === base + 'index.html?lang=te#updates' && s.xLabel === C.te.shell_cta_hide, `language switch re-translates it (${s.text} ${s.href})`);
+      ok(s.text.indexOf(C.te.shell_cta) >= 0 && s.href === base + 'te/#updates' && s.xLabel === C.te.shell_cta_hide, `language switch re-translates it (${s.text} ${s.href})`);
       await finish('present/lang', h);
     }
     for (const [rel, label] of [['index.html', 'home'], ['schools.html', 'schools'], ['business.html', 'business'], ['apps/live-quiz/index.html', 'live-quiz'], ['apps/quiz-join/index.html', 'quiz-join'], ['legal/privacy.html', 'privacy']]) {

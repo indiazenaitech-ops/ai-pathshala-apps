@@ -4,8 +4,11 @@
 'use strict';
 const path = require('path'), T = path.join(__dirname, '..'), fs = require('fs'), { chromium } = require(path.join(T, 'node_modules', 'playwright-core'));
 let exe = require(path.join(T, 'chrome-path.js')); exe = typeof exe === 'function' ? exe() : exe.find ? exe.find() : exe.chromePath ? exe.chromePath() : exe.path || exe;
-const PORT = 8793, URL = 'http://localhost:' + PORT + '/', SHOTS = path.join(T, 'shots', 'ai'); fs.mkdirSync(SHOTS, { recursive: true });
+/* a free port each time: with a fixed one, two copies of the site checked at once would test each other's pages */
+const PORT = Number(require('child_process').execFileSync(process.execPath, ['-e', "const s=require('net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})"]));
+const URL = 'http://localhost:' + PORT + '/', SHOTS = path.join(T, 'shots', 'ai'); fs.mkdirSync(SHOTS, { recursive: true });
 const server = require('child_process').spawn(process.execPath, [path.join(T, 'serve.js'), String(PORT)], { stdio: 'ignore' }); process.on('exit', () => server.kill());
+server.on('exit', c => { if (c) { console.error('FAIL  the test server on port ' + PORT + ' stopped'); process.exit(1); } });
 const bad = [], ok = (c, m) => { console.log((c ? 'ok    ' : 'FAIL  ') + m); if (!c) bad.push(m); };
 /* a stand-in microphone and voice: the page hears what we queue and "speaks" for half a second */
 const fake = () => { const play = HTMLMediaElement.prototype.play; let touched = false; addEventListener('pointerdown', () => { touched = true; }, true); HTMLMediaElement.prototype.play = function () { return touched ? play.call(this) : Promise.reject(new DOMException('touch first', 'NotAllowedError')); };      /* the phone rule: no sound before a touch */

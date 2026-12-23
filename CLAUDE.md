@@ -116,6 +116,14 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   single file may hold the page up.
   Checks: `node tools/tests/_ai_brain.check.mjs` (questions) and `node tools/tests/_ai.check.js` (browser).
 
+- **One address per page and language** (24 Dec): online, links never carry `?lang=` or `index.html` (search engines listed them as
+  copies). In scripts use `EDU.pageHref('schools.html')` / `EDU.pageHref('apps/x/')` / `EDU.pageHref('legal/privacy.html', '#account')`
+  and `EDU.shareUrl()`; a downloaded copy (file://) still gets the file name and `?lang=`. Guides are complete pages in one
+  language each (no text bundles any more); picking a language opens that language's page.
+- **Ready letters** (24 Dec): the leave application guide starts with 7 letters to copy, print or download
+  (`guides/_build/letters.js`; PDFs in `guides/pdf/` from `node guides/_build/pdf.js`). Why: Search Console showed this guide about
+  3,700 times in 11 weeks with under 1% clicks: people search for a letter, not for a tool. Put the finished thing on the page first.
+
 ## Checking your work
 ```bash
 cd tools && npm ci && cd ..                 # playwright-core
@@ -127,6 +135,7 @@ node tools/tests/_ai.check.js               # the home page in English and Hindi
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
+node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)

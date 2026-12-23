@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 /* Builds the guide pages from guides/strings.js + guides/_build/structure.js:
- *   guides/labels.js                    app titles + button names in 12 languages (from apps/<slug>/strings.js, meta.json
- *                                       and EDU.COMMON), screenshot sizes, guide slugs
  *   guides/index.html                   all guides (English)      guides/<lang>/index.html   (other languages)
  *   guides/<slug>/index.html            one guide (English)       guides/<lang>/<slug>/index.html
  * Every page is complete static HTML in its own language (title, meta, canonical, hreflang, Open Graph, JSON-LD:
- * Article + BreadcrumbList + HowTo + FAQPage), and guides/guides.js switches language live with the EDU shell.
+ * Article + BreadcrumbList + HowTo + FAQPage); picking another language opens that language's page.
  *   node guides/_build/build.js [--langs en,hi]
  * Then: node guides/_build/verify.js */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = require('./structure.js');
+const LET = require('./letters.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const G = path.join(ROOT, 'guides');
 const argv = process.argv.slice(2);
@@ -99,17 +98,16 @@ function t(L, key, vars) {
   const all = Object.assign({}, LAB[L], vars || {});
   return String(v).replace(/\{(\w+)\}/g, (m, k) => { if (all[k] === undefined) { problems.push(`${L}.${key}: unknown placeholder ${m}`); return m; } return all[k]; });
 }
-/* the same values guides.js computes from data-gv */
+/* placeholder values: "@label" = a label, "date" = yyyy-mm-dd shown in the page language */
 function gvVars(L, gv) {
   const o = {};
   for (const [k, v] of Object.entries(gv || {})) o[k] = typeof v === 'string' && v[0] === '@' ? LAB[L][v.slice(1)] : k === 'date' ? fmtDate(L, v) : String(v);
   return o;
 }
-/* <tag data-g="key">text</tag> */
+/* <tag>text</tag>; "@label" = an app title or button name */
 function g(tag, L, key, attrs, gv) {
-  const a = attrs ? ' ' + attrs : '';
   const val = key[0] === '@' ? LAB[L][key.slice(1)] : t(L, key, gvVars(L, gv));
-  return `<${tag}${a} data-g="${esc(key)}"${gv ? ` data-gv="${esc(JSON.stringify(gv))}"` : ''}>${mini(val)}</${tag}>`;
+  return `<${tag}${attrs ? ' ' + attrs : ''}>${mini(val)}</${tag}>`;
 }
 const txt = (L, key, gv) => plain(t(L, key, gvVars(L, gv)));
 
@@ -127,8 +125,8 @@ const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replac
 const ORG = { '@type': 'Organization', '@id': S.SITE + '#org', name: 'AI Pathshala (AI की पाठशाला)', url: S.SITE, logo: { '@type': 'ImageObject', url: S.SITE + 'shared/img/icon-192.png' }, sameAs: ['https://www.youtube.com/@Apni_Pathshala_AI'] };
 
 /* a guide may carry its own date (structure.js: date); the index shows the newest one */
-const dateOf = id => { const gd = id && S.GUIDES.find(x => x.id === id); return gd && gd.date ? { pub: gd.date, mod: gd.date } : { pub: S.PUBLISHED, mod: S.UPDATED }; };
-const NEWEST = S.GUIDES.reduce((m, x) => (x.date && x.date > m ? x.date : m), S.UPDATED);
+const dateOf = id => { const gd = id && S.GUIDES.find(x => x.id === id); return gd && gd.date ? { pub: gd.date, mod: gd.mod || gd.date } : { pub: S.PUBLISHED, mod: S.UPDATED }; };
+const NEWEST = S.GUIDES.reduce((m, x) => ((x.mod || x.date || '') > m ? (x.mod || x.date) : m), S.UPDATED);
 
 function head(id, L, P, title, desc, og, jsonld) {
   const alts = LANGS.map(x => `  <link rel="alternate" hreflang="${x}" href="${S.pageUrl(id, x)}">`).join('\n') +
@@ -138,9 +136,12 @@ function head(id, L, P, title, desc, og, jsonld) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>/* this page is in ${L}: show it in ${L} unless the link asks for another language */(function(){try{var u=new URL(location.href);if(!u.searchParams.get('lang')){u.searchParams.set('lang','${L}');history.replaceState(history.state,'',u.toString());}}catch(e){}})();</script>
+  <script>window.EDU_PAGE_LANG = '${L}'; window.EDU_LANG_URLS = ${JSON.stringify(Object.fromEntries(LANGS.map(x => [x, S.pageUrl(id, x)])))};
+  /* old links with ?lang=: open that language's own page */
+  (function () { try { var u = new URL(location.href), q = u.searchParams.get('lang'), to = window.EDU_LANG_URLS[q]; if (!q || location.protocol === 'file:') return; if (to && q !== '${L}') return location.replace(new URL(to).pathname + location.hash); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.toString()); } catch (e) { } })();</script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
+  <meta name="edu-title-lang" content="${L}">
   <link rel="canonical" href="${P.url}">
 ${alts}
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -170,24 +171,26 @@ ${alts}
 <body>
 `;
 }
-function foot(P, bundle) {
+/* the page is complete without scripts; guides.js only needs the words of the header and the share message */
+function foot(P, id, L) {
+  const s = { g_title: txt(L, id ? id + '_short' : 'g_ix_short'), g_wa: t(L, 'g_wa', { title: '{title}', url: '{url}' }) };
   return `  <script src="${P.up}shared/edu.js"></script>
-  <script src="${P.gbase}i18n/${bundle}.js"></script>
-  <script src="${P.gbase}labels.js"></script>
+  <script>window.GUIDE = ${JSON.stringify({ id: id || '', slug: id ? SLUGS[id] : '', s }).replace(/</g, '\\u003c')};</script>
   <script src="${P.gbase}guides.js"></script>
 </body>
 </html>
 `;
 }
-const appHref = (P, slug, L) => `${P.up}apps/${slug}/${L === 'en' ? '' : '?lang=' + L}`;
+/* every page has one address per language: /apps/<slug>/ and /<lang>/apps/<slug>/, / and /<lang>/ */
+const appHref = (P, slug, L) => `${P.up}${L === 'en' ? '' : L + '/'}apps/${slug}/`;
 const guideHref = (P, id, L) => `${P.gbase}${L === 'en' ? '' : L + '/'}${id ? SLUGS[id] + '/' : ''}`;
-const homeHref = (P, L, hash, aud) => `${P.up}?${aud ? 'for=' + aud + '&' : ''}lang=${L}${hash || ''}`;
+const homeHref = (P, L, hash) => `${P.up}${L === 'en' ? '' : L + '/'}${hash || ''}`;
 const icon = slug => app(slug).meta.icon;
 
 function crumbs(id, L, P) {
-  return `  <nav class="g-crumbs" data-g-aria="g_crumb_guides" aria-label="${esc(txt(L, 'g_crumb_guides'))}">` +
-    `<a data-home="" href="${esc(homeHref(P, L))}">${g('span', L, 'g_crumb_home')}</a><span class="sep" aria-hidden="true">/</span>` +
-    (id ? `<a data-guide="" href="${esc(guideHref(P, null, L))}">${g('span', L, 'g_crumb_guides')}</a><span class="sep" aria-hidden="true">/</span>${g('span', L, id + '_short')}`
+  return `  <nav class="g-crumbs" aria-label="${esc(txt(L, 'g_crumb_guides'))}">` +
+    `<a href="${esc(homeHref(P, L))}">${g('span', L, 'g_crumb_home')}</a><span class="sep" aria-hidden="true">/</span>` +
+    (id ? `<a href="${esc(guideHref(P, null, L))}">${g('span', L, 'g_crumb_guides')}</a><span class="sep" aria-hidden="true">/</span>${g('span', L, id + '_short')}`
       : g('span', L, 'g_crumb_guides')) + `</nav>\n`;
 }
 function endBlocks(L, P) {
@@ -195,7 +198,7 @@ function endBlocks(L, P) {
       <div class="card g-su">
         ${g('h2', L, 'g_su_h')}
         ${g('p', L, 'g_su_text')}
-        <div class="g-btns"><a class="btn btn-accent btn-lg" data-home="#updates" href="${esc(homeHref(P, L, '#updates'))}"><span aria-hidden="true">✉️</span> ${g('span', L, 'g_su_btn')}</a></div>
+        <div class="g-btns"><a class="btn btn-accent btn-lg" href="${esc(homeHref(P, L, '#updates'))}"><span aria-hidden="true">✉️</span> ${g('span', L, 'g_su_btn')}</a></div>
         ${g('p', L, 'g_su_note', 'class="small muted"')}
       </div>
       <div class="card g-why">
@@ -210,8 +213,8 @@ function endBlocks(L, P) {
 const NATIVE = { en: 'English', hi: 'हिन्दी', bn: 'বাংলা', mr: 'मराठी', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ', or: 'ଓଡ଼ିଆ', ta: 'தமிழ்', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', ur: 'اردو' };
 /* the same page in every language (plain links for people and search engines; names stay in their own script) */
 function langLinks(id, L, P) {
-  return `    <nav class="g-langs" aria-label="${esc(txt(L, 'g_langs'))}" data-g-aria="g_langs">${g('span', L, 'g_langs', 'class="g-langs-t"')}<span class="no-i18n">` +
-    LANGS.map(x => x === L ? `<span lang="${x}" aria-current="page">${NATIVE[x]}</span>` : `<a lang="${x}" hreflang="${x}" data-guide="${id || ''}" data-glang="${x}" href="${esc(guideHref(P, id, x))}">${NATIVE[x]}</a>`).join('') + `</span></nav>
+  return `    <nav class="g-langs" aria-label="${esc(txt(L, 'g_langs'))}">${g('span', L, 'g_langs', 'class="g-langs-t"')}<span class="no-i18n">` +
+    LANGS.map(x => x === L ? `<span lang="${x}" aria-current="page">${NATIVE[x]}</span>` : `<a lang="${x}" hreflang="${x}" href="${esc(guideHref(P, id, x))}">${NATIVE[x]}</a>`).join('') + `</span></nav>
 `;
 }
 function shareBlock(id, L, P) {
@@ -219,7 +222,32 @@ function shareBlock(id, L, P) {
   const msg = t(L, 'g_wa', { title, url: P.url });
   return `    <section class="g-sec card g-share">
       <div>${g('h2', L, 'g_share_h')}${g('p', L, 'g_share_text')}</div>
-      <a class="btn btn-wa" id="g-wa" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}" target="_blank" rel="noopener">${WA_SVG} <span data-i18n="shell_wa">${esc(COMMON[L].shell_wa)}</span></a>
+      <a class="btn btn-wa" id="g-wa" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}" target="_blank" rel="noopener">${WA_SVG} <span>${esc(COMMON[L].shell_wa)}</span></a>
+    </section>
+`;
+}
+
+/* ready letters to copy or print (letters.js) */
+function lettersBlock(gd, L, P) {
+  const w = LET.T[L], list = LET.lettersOf(L), pdf = 'guides/pdf/' + LET.pdfName(L);
+  if (!fs.existsSync(path.join(ROOT, pdf))) problems.push(`${pdf} missing: run node guides/_build/pdf.js`);
+  const print = LAB[L].al_print;
+  return `    <section class="g-sec g-letters" id="letters" aria-labelledby="g-let-h">
+      <h2 id="g-let-h">${esc(w.h)}</h2>
+      <p class="g-let-p">${esc(w.p)}</p>
+      <ol class="g-let-toc">${list.map(l => `<li><a href="#letter-${l.n}">${esc(l.title)}</a></li>`).join('')}</ol>
+      <p class="g-btns"><a class="btn" href="${P.up}${pdf}" download><span aria-hidden="true">📄</span> ${esc(w.pdf)}</a></p>
+      <div class="g-let-grid">${list.map(l => `
+        <article class="card g-letter" id="letter-${l.n}">
+          <h3>${esc(l.title)}</h3>
+          <div class="g-paper" lang="${L}">${esc(l.text)}</div>
+          <div class="g-btns">
+            <button type="button" class="btn btn-primary" data-let="copy">${esc(COMMON[L].copy)}</button>
+            <button type="button" class="btn" data-let="print">${esc(print)}</button>
+            <a class="btn" href="${esc(appHref(P, 'application-letter-writer', L) + '?type=' + l.type)}">${esc(w.app)}</a>
+          </div>
+        </article>`).join('')}
+      </div>
     </section>
 `;
 }
@@ -262,12 +290,12 @@ function guidePage(gd, L) {
       ${g('p', L, 'g_meta', 'class="g-meta small muted"', { date: dateOf(id).mod, min: gd.mins })}
       <div class="g-cta">
         ${ctaApp
-      ? `<a class="btn btn-primary btn-lg" data-app="${ctaApp}" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
-      : `<a class="btn btn-primary btn-lg" data-home="" data-for="${gd.cta.home}" href="${esc(homeHref(P, L, '', gd.cta.home))}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
-        <a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>
+      ? `<a class="btn btn-primary btn-lg" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
+      : `<a class="btn btn-primary btn-lg" href="${esc(`${P.up}${L === 'en' ? '' : L + '/'}free/${gd.cta.home}/`)}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
+        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
       </div>
     </header>
-    <section class="card g-quick" aria-labelledby="g-quick-h">
+${gd.letters ? lettersBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
       ${g('h2', L, 'g_quick_h', 'id="g-quick-h"')}
       ${g('p', L, id + '_quick')}
     </section>
@@ -283,7 +311,7 @@ function guidePage(gd, L) {
       if (!im.size) problems.push(`${L}/${id}: screenshot ${im.nm}.webp missing`);
       const wh = im.size ? ` width="${im.size[0]}" height="${im.size[1]}"` : '';
       wide = !!(im.size && im.size[0] > im.size[1]);   /* desktop screenshots: full width under the text */
-      fig = `\n          <figure class="g-shot"><img data-shot="${shotName(n)}" src="${im.src}"${wh} loading="lazy" decoding="async" alt="${esc(txt(L, `${id}_shot${n}`))}" data-g-alt="${id}_shot${n}">${g('figcaption', L, `${id}_shot${n}`)}</figure>`;
+      fig = `\n          <figure class="g-shot"><img src="${im.src}"${wh} loading="lazy" decoding="async" alt="${esc(txt(L, `${id}_shot${n}`))}">${g('figcaption', L, `${id}_shot${n}`)}</figure>`;
     }
     h += `        <li class="card g-step${n ? ' has-shot' : ''}${wide ? ' is-wide' : ''}" id="step-${i}">
           <div>${g('h3', L, `${id}_s${i}_t`)}${g('p', L, `${id}_s${i}`)}</div>${fig}
@@ -306,23 +334,23 @@ function guidePage(gd, L) {
   h += `    </section>
     <section class="g-sec g-related" aria-labelledby="g-apps-h">
       ${g('h2', L, 'g_apps_h', 'id="g-apps-h"')}
-      <div class="g-chips">${gd.apps.map(s => `\n        <a class="chip" data-app="${s}" href="${esc(appHref(P, s, L))}"><span aria-hidden="true">${icon(s)}</span> ${g('span', L, '@' + appKey(s))}</a>`).join('')}
+      <div class="g-chips">${gd.apps.map(s => `\n        <a class="chip" href="${esc(appHref(P, s, L))}"><span aria-hidden="true">${icon(s)}</span> ${g('span', L, '@' + appKey(s))}</a>`).join('')}
       </div>
     </section>
     <section class="g-sec g-related" aria-labelledby="g-more-h">
       ${g('h2', L, 'g_more_h', 'id="g-more-h"')}
       <div class="g-cards">${gd.related.map(r => card(r, L, P)).join('')}
       </div>
-      <p class="g-all"><a data-guide="" href="${esc(guideHref(P, null, L))}">${g('span', L, 'g_all')}<span class="g-arr" aria-hidden="true"></span></a></p>
+      <p class="g-all"><a href="${esc(guideHref(P, null, L))}">${g('span', L, 'g_all')}<span class="g-arr" aria-hidden="true"></span></a></p>
     </section>
 `;
   h += shareBlock(id, L, P) + langLinks(id, L, P);
-  h += `  </main>\n` + foot(P, SLUGS[id]);
+  h += `  </main>\n` + foot(P, id, L);
   return { file: P.file, html: h };
 }
 function card(id, L, P) {
   const gd = S.GUIDES.find(x => x.id === id);
-  return `\n        <a class="card g-card" data-guide="${id}" href="${esc(guideHref(P, id, L))}"><span class="g-ic" aria-hidden="true">${gd.icon}</span>${g('h3', L, id + '_short')}${g('p', L, id + '_card')}<span class="g-go">${g('span', L, 'g_read')}<span class="g-arr" aria-hidden="true"></span></span></a>`;
+  return `\n        <a class="card g-card" href="${esc(guideHref(P, id, L))}"><span class="g-ic" aria-hidden="true">${gd.icon}</span>${g('h3', L, id + '_short')}${g('p', L, id + '_card')}<span class="g-go">${g('span', L, 'g_read')}<span class="g-arr" aria-hidden="true"></span></span></a>`;
 }
 function indexPage(L) {
   const P = paths(null, L), og = ogImage(null, L);
@@ -339,7 +367,7 @@ function indexPage(L) {
     ]
   };
   let h = head(null, L, P, title, desc, og, jsonld);
-  h += `  <main id="app" class="g-page g-index" data-guide="" data-page-lang="${L}">\n`;
+  h += `  <main id="app" class="g-page g-index" data-page-lang="${L}">\n`;
   h += crumbs(null, L, P);
   h += `    <header class="g-hero">
       ${g('span', L, 'g_ix_kicker', 'class="g-kicker"')}
@@ -356,7 +384,7 @@ function indexPage(L) {
 `;
   });
   h += endBlocks(L, P) + shareBlock(null, L, P) + langLinks(null, L, P);
-  h += `  </main>\n` + foot(P, 'index');
+  h += `  </main>\n` + foot(P, null, L);
   return { file: P.file, html: h };
 }
 
@@ -369,24 +397,6 @@ function writeIfChanged(rel, content) {
   return true;
 }
 let changed = 0, pages = 0;
-const labelsJs = '/* generated by guides/_build/build.js from apps/<slug>/meta.json + strings.js and EDU.COMMON: do not edit */\n' +
-  'window.GUIDES_SLUGS = ' + JSON.stringify(SLUGS) + ';\n' +
-  'window.GUIDES_IMG = ' + JSON.stringify(IMG) + ';\n' +
-  'window.GUIDES_LABELS = {\n' + S.LANGS.map(L => '  ' + L + ': ' + JSON.stringify(LAB[L])).join(',\n') + '\n};\n';
-if (writeIfChanged('guides/labels.js', labelsJs)) changed++;
-/* per-page string bundles: only the keys a page shows (all 12 languages, for the live language switch),
-   so a phone downloads about a tenth of guides/strings.js */
-function bundle(name, keys) {
-  const pick = {};
-  for (const L of S.LANGS) if (STR[L]) pick[L] = Object.fromEntries(keys.filter(k => STR[L][k] !== undefined).map(k => [k, STR[L][k]]));
-  const NL = String.fromCharCode(10);
-  const js = '/* generated by guides/_build/build.js from guides/strings.js (edit that file, then rebuild): do not edit */' + NL +
-    'window.GUIDES_STRINGS = {' + NL + Object.entries(pick).map(([L, o]) => '  ' + L + ': ' + JSON.stringify(o)).join(',' + NL) + NL + '};' + NL;
-  if (writeIfChanged('guides/i18n/' + name + '.js', js)) changed++;
-}
-const cardKeys = id => [id + '_short', id + '_card'];
-for (const gd of S.GUIDES) bundle(gd.slug, [...S.COMMON_KEYS, ...S.guideKeys(gd), ...gd.related.flatMap(cardKeys)]);
-bundle('index', [...S.COMMON_KEYS, ...S.GUIDES.flatMap(g => cardKeys(g.id))]);
 for (const L of LANGS) {
   for (const p of [indexPage(L), ...S.GUIDES.map(gd => guidePage(gd, L))]) { pages++; if (writeIfChanged(p.file, p.html)) changed++; }
 }
