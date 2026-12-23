@@ -1,5 +1,7 @@
 /* The printable charts (/charts/<id>/ and /<lang>/charts/<id>/): what is on each one, in every language.
  *   n  numbers-1-to-100   t  tables-1-to-20   a  alphabet   b  barakhadi (letters with vowel signs)
+ *   w  words with pictures (fruits, animals, days and months ...): words tools/chart-words.js, texts tools/chart-word-strings.js,
+ *      pictures tools/word-pics.js.  home = has its own tile on the navigation home
  * The letters, example words and vowel signs come from apps/alphabet-explorer/data.js, the number words from
  * apps/fee-receipt-maker/words.js, so a correction there reaches the charts too. Texts: tools/chart-strings.js.
  * Used by tools/build_charts.js (the pages), tools/charts_pdf.js (the PDFs and pictures), tools/build_catalog.js
@@ -8,7 +10,7 @@
 const path = require('path'), fs = require('fs'), ROOT = path.resolve(__dirname, '..');
 const load = f => { const window = {}; new Function('window', fs.readFileSync(path.join(ROOT, f), 'utf8'))(window); return window; };
 const AE = load('apps/alphabet-explorer/data.js').AE_DATA, WORDS = load('apps/fee-receipt-maker/words.js').FEE_WORDS, AS = load('apps/alphabet-explorer/strings.js').APP_STRINGS;
-const T = require('./chart-strings');
+const T = require('./chart-strings'), WD = require('./chart-words'), WS = require('./chart-word-strings');
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
 const SCRIPT = { en: 'latn', hi: 'deva', mr: 'deva', bn: 'beng', gu: 'gujr', pa: 'guru', or: 'orya', ta: 'taml', te: 'telu', kn: 'knda', ml: 'mlym', ur: 'arab' };
 
@@ -17,13 +19,26 @@ const CHARTS = [
   { id: 'tables-1-to-20', k: 't', icon: '✖️', pic: 'worksheet-generator', color: '--c7', tools: ['math-practice', 'worksheet-generator', 'flashcards', 'percentage-calculator'] },
   { id: 'alphabet', k: 'a', icon: '🔤', pic: 'alphabet-explorer', color: '--c6', tools: ['alphabet-explorer', 'handwriting-practice-sheets', 'word-search', 'memory-match'] },
   { id: 'barakhadi', k: 'b', icon: '📝', pic: 'handwriting-practice-sheets', color: '--c2', tools: ['alphabet-explorer', 'handwriting-practice-sheets', 'indian-typing', 'read-aloud'] }
-];
+].map(c => Object.assign(c, { home: 1, body: c.k }));
+for (const [id, icon, pic, color, tools] of [
+  ['fruits', '🥭', 'grocery-list', '--c3', ['grocery-list', 'kirana-shelves', 'word-search', 'memory-match']],
+  ['vegetables', '🥕', 'kirana-shelves', '--c4', ['grocery-list', 'kirana-shelves', 'word-search', 'four-baskets']],
+  ['animals', '🐘', 'tile-pairs', '--c5', ['tile-pairs', 'memory-match', 'word-search', 'four-baskets']],
+  ['birds', '🦚', 'memory-match', '--c7', ['memory-match', 'word-search', 'four-baskets', 'tile-pairs']],
+  ['body-parts', '👂', 'word-search', '--c2', ['word-search', 'four-baskets', 'flashcards', 'indian-languages-phrasebook']],
+  ['colours', '🎨', 'colour-palette-tool', '--c6', ['colour-palette-tool', 'rangoli-maker', 'word-search', 'indian-languages-phrasebook']],
+  ['days-and-months', '🗓️', 'printable-calendar-maker', '--c1', ['printable-calendar-maker', 'age-date-calculator', 'indian-languages-phrasebook', 'flashcards']]
+]) CHARTS.push({ id, k: id, body: 'w', icon, pic, color, tools });
 const BY_ID = Object.fromEntries(CHARTS.map(c => [c.id, c]));
 /* where the charts are linked from: topic pages (tools/hubs.js ids) and tools */
 const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'maths-tools', 'language-learning', 'teacher-tools', 'study-tools', 'everyday-tools', 'all-tools'];
 const ofApp = slug => CHARTS.filter(c => c.tools.includes(slug));
 const pathOf = (id, l) => (l === 'en' ? '' : l + '/') + 'charts/' + (id ? id + '/' : '');
 const name = (c, l) => T[l][c.k][0];
+
+/* ---------- words with pictures ---------- */
+const words = (id, l) => WD.words(id, l, WS.S[l].m), wordCount = id => words(id, 'en').reduce((n, g) => n + g.items.length, 0);
+for (const id of WS.IDS) for (const l of LANGS) T[l][id] = WS.texts(id, l, wordCount(id));
 
 /* ---------- numbers ---------- */
 const DIGITS = { hi: '०१२३४५६७८९', mr: '०१२३४५६७८९', bn: '০১২৩৪৫৬৭৮৯', gu: '૦૧૨૩૪૫૬૭૮૯', pa: '੦੧੨੩੪੫੬੭੮੯', or: '୦୧୨୩୪୫୬୭୮୯', te: '౦౧౨౩౪౫౬౭౮౯', kn: '೦೧೨೩೪೫೬೭೮೯', ur: '۰۱۲۳۴۵۶۷۸۹' };
@@ -81,4 +96,4 @@ function signs(l) {
   return { dl, head: keep.map(i => head[i]), rows: bases.map(c => ({ c, cells: keep.map((i, j) => ({ t: all[i] === '-' ? c : c + all[i], r: l === 'en' ? cons(c) + EN_V[j] : '' })) })) };
 }
 const NOTE = { en: { b: 'In the English spelling, a capital T, D or N is said with the tongue curled back: ट Ta, त ta.' } };
-module.exports = { CHARTS, BY_ID, ON_HUBS, ofApp, pathOf, name, T, LANGS, NOTE, numbers, alphabet, signs, SCRIPT };
+module.exports = { CHARTS, BY_ID, ON_HUBS, ofApp, pathOf, name, T, LANGS, NOTE, numbers, alphabet, signs, words, SCRIPT };

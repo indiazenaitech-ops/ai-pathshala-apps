@@ -167,8 +167,8 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     if (!s) return { say: L.empty, items: [] };
 
     if (is(/^(stop|quiet|cancel|bas|chup|ruko|रुको|बस|चुप)( now| please)?$/)) return { say: '', items: [], action: { stop: true } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
+    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
 
     /* following up on the cards on screen */
     if (last.length) {
@@ -210,7 +210,11 @@ export function createBrain({ apps, videos, popular = [], strings }) {
         : is(/\b(bara?a?h?khadi|barakhari|kagunitha?|gunintham|guninthalu)\b|बारहखडी|बाराखडी/) ? 'barakhadi/'
         : is(/\b(varnamala|varnmala|(alphabets?|abcd?|a to z) chart|chart of (the )?(alphabets?|letters))\b|वर्णमाला/) ? 'alphabet/'
         : is(/\b(ginti|(number|counting) (names?|chart|spellings?)|(numbers?|counting) (from )?1 (to|se) 100|1 (to|se) 100( tak)?( ki| ke)?( hindi)? (numbers?|counting|spellings?|names?))\b|गिनती/) ? 'numbers-1-to-100/'
-        : is(/^(show |open |see )?(me )?(the )?(printable )?(wall )?charts?$|^चार्ट( दिखाओ)?$/) ? '' : null;
+        : is(/^(show |open |see )?(me )?(the )?(printable )?(wall )?charts?$|^चार्ट( दिखाओ)?$/) ? ''
+        /* "fruits name in hindi", "फलों के नाम", "body parts chart" */
+        : is(/\b(names?|naam|chart|in (hindi|english)|with pictures?)\b|नाम|चार्ट/) && !is(/\b(make|maker|list|bill|price|picker|badge|slips?|domain|file|business|my|your|baby)\b|बनाओ|मेरा|आपका|तुम्हारा/) ? ([
+          ['fruits/', /\b(fruits?|phal(on)?)\b|फल(ों)?( |$)/], ['vegetables/', /\b(vegetables?|veg|sab[jz]i(y[ao]n?|on)?)\b|सब्जि?यों|सब्जी|सब्जियां/], ['animals/', /\b(animals?|jaa?nwar(on)?)\b|जानवर(ों)?/], ['birds/', /\b(birds?|pakshi(yon)?|chidiya)\b|पक्षि?यों|पक्षी|चिडि?या/],
+          ['body-parts/', /\bbody parts?\b|\bparts? of (the )?body\b|शरीर के (अंग|भाग)/], ['colours/', /\b(colou?rs?|rang(on)?)\b|रंग(ों)?( |$)/], ['days-and-months/', /\b(days|weekdays|months?|mahin[oae]n?)\b|महीनों|महीने|दिनों/]].find(x => x[1].test(s)) || [null])[0] : null;
       if (chart !== null) return { say: L.opening, items: [], action: { href: 'charts/' + chart, label: 'chart' } };
     }
 

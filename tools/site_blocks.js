@@ -90,7 +90,7 @@ function homeNav(apps, l, img) {
   const charts = `<section class="nav-sec" id="charts" aria-labelledby="charts-h">
       <h2 id="charts-h" data-i18n="learn_print_h">${esc(hs(l, 'learn_print_h'))}</h2>
       <div class="nav-tiles nt-task">
-        ${[small('learn/' + (l === 'en' ? 'hindi' : 'english') + '/', 'data-learn="top"', '--c7', '💬', 'learn_top'), small('learn/', 'data-learn=""', '--c2', '🗣️', 'learn_h')].concat(C.CHARTS.map(c => small(`charts/${c.id}/`, `data-chart="${c.id}"`, c.color, c.icon, 'chart_' + c.id))).join('\n        ')}
+        ${[small('learn/' + (l === 'en' ? 'hindi' : 'english') + '/', 'data-learn="top"', '--c7', '💬', 'learn_top'), small('learn/', 'data-learn=""', '--c2', '🗣️', 'learn_h')].concat(C.CHARTS.filter(c => c.home).map(c => small(`charts/${c.id}/`, `data-chart="${c.id}"`, c.color, c.icon, 'chart_' + c.id)), small('charts/', 'data-chart=""', '--c5', '🖨️', 'charts_h')).join('\n        ')}
       </div>
     </section>`;
   return [

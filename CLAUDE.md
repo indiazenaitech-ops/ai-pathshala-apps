@@ -129,6 +129,10 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `tools/chart-strings.js`, pages `tools/build_charts.js` (part of `build_all.js`; never edit `charts/` by hand), PDFs and pictures
   `node tools/charts_pdf.js [--only ids --lang codes]` (run it after a change in the data or words, then `build_charts.js`). Linked from
   the home pages, the topic pages in `ON_HUBS`, the tools named in each chart, and the assistant ("7 ka pahada" opens that table).
+- **Picture charts of words** (24 Dec): fruits, vegetables, animals, birds, body parts, colours, days and months: `charts/<id>/` like the
+  other charts. Words in 12 languages `tools/chart-words.js` (a line with only the English name takes the word from the apps' own lists),
+  texts `tools/chart-word-strings.js`, pictures `tools/word-pics.js` (Noto emoji or our own drawings; run it after adding a word: it writes
+  `shared/img/words/`). Then `charts_pdf.js --only <id>` and `build_all.js`. A new list = `LISTS` + `IDS`/`names` + one line in `tools/charts.js`.
 - **"Learn a language" pages** (24 Dec): `learn/<language>/` and `<lang>/learn/<language>/`: every language through every other one
   (132 pairs, 456 lines each with pronunciation, plus one page with all languages per language) and a PDF for each pair. The words are
   those of the phrasebook tool (`apps/indian-languages-phrasebook/content.js`): correct a phrase there. Data `tools/learn.js`, words
@@ -147,14 +151,14 @@ cd tools && npm ci && cd ..                 # playwright-core
 (cd tools && npx playwright-core install --with-deps chromium)
 node tools/verify.js <slug>                 # one app: 12 languages at 390 px, interaction test, file://, screenshots
 node tools/verify.js home                   # library.html, the navigation home
-node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant)
+node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
-node tools/tests/_charts.check.js            # the printable charts (60 pages, tables' sums, PDFs exist)
+node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)
 ```

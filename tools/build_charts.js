@@ -7,7 +7,7 @@
  * shared/hub.js. Generated files: never edit by hand. */
 'use strict';
 const fs = require('fs'), path = require('path');
-const C = require('./charts'), B = require('./site_blocks'), P = require('./page_shell');
+const C = require('./charts'), B = require('./site_blocks'), P = require('./page_shell'), PICS = require('./word-pics');
 const { ROOT, SITE, LANGS, NATIVE, LOCALE, esc, json, brandOf } = B, T = C.T;
 const apps = B.load('catalog.js', 'EDU_CATALOG'), bySlug = Object.fromEntries(apps.map(a => [a.slug, a]));
 
@@ -17,7 +17,7 @@ const apps = B.load('catalog.js', 'EDU_CATALOG'), bySlug = Object.fromEntries(ap
     if (!/\{n\}/.test(T[l].of)) bad.push(l + '.of has no {n}');
     /* the navigation home has its own copy of the names (shared/home-strings.js) */
     if (B.hs(l, 'charts_h') !== T[l].crumb) bad.push(l + ': charts_h in home-strings.js differs from crumb');
-    for (const c of C.CHARTS) if (B.hs(l, 'chart_' + c.id) !== C.name(c, l)) bad.push(l + ': chart_' + c.id + ' in home-strings.js differs'); }
+    for (const c of C.CHARTS) if (c.home && B.hs(l, 'chart_' + c.id) !== C.name(c, l)) bad.push(l + ': chart_' + c.id + ' in home-strings.js differs'); }
   if (bad.length) { console.error('chart-strings.js: ' + bad.join(', ')); process.exit(1); } }
 
 const say = (s, lang) => ` data-s="${esc(s)}"${lang ? ` data-l="${lang}"` : ''}`;
@@ -26,6 +26,7 @@ const body = {
   n: l => `<ol class="ch-grid ch-num">\n${C.numbers(l).map(x => `<li${say(x.w)}><b>${x.n}</b>${x.d ? `<i>${x.d}</i>` : ''}<span>${esc(x.w)}</span>${en(l, x.el, x.e)}</li>`).join('\n')}\n</ol>`,
   t: l => { const all = Array.from({ length: 20 }, (_, i) => i + 1);
     return `<nav class="ch-jump no-print" aria-label="${esc(T[l].t[0])}">${all.map(n => `<a href="#t${n}">${n}</a>`).join('')}</nav>\n<div class="ch-tables">\n${all.map(n => `<section id="t${n}"><h2>${esc(T[l].of.replace('{n}', n))}</h2><ul dir="ltr">${all.slice(0, 10).map(k => `<li>${n} × ${k} = <b>${n * k}</b></li>`).join('')}</ul></section>`).join('\n')}\n</div>`; },
+  w: (l, id, up) => C.words(id, l).map(g => `<section class="ch-sec">${g.h ? `<h2>${esc(g.h)} <span>${g.items.length}</span></h2>` : ''}\n<ul class="ch-grid ch-words${g.items[0].k ? ' ch-plain' : ''}">\n${g.items.map(x => `<li${say(x.w)}>${x.k ? `<i>${x.k}</i>` : x.p[0] === '#' ? `<i class="ch-sw" style="background: ${x.p}"></i>` : `<img src="${up}shared/img/words/${PICS.file(x.p)}.webp" width="128" height="128" alt="" loading="lazy" decoding="async">`}<b>${esc(x.w)}</b>${x.e || x.r ? `<small>${x.e ? `<span${x.el !== l ? ` lang="${x.el}"` : ''}${l === 'ur' ? ' dir="ltr"' : ''}>${esc(x.e)}</span>` : ''}${x.r ? ` <em>${esc(x.r)}</em>` : ''}</small>` : ''}</li>`).join('\n')}\n</ul></section>`).join('\n'),
   a: l => C.alphabet(l).map(g => `<section class="ch-sec">${g.h ? `<h2>${esc(g.h)} <span>${g.items.length}</span></h2>` : ''}\n<ul class="ch-grid ch-abc">\n${g.items.map(x => `<li${say(x.s)}><b>${esc(x.c)}</b>${x.e ? `<i aria-hidden="true">${x.e}</i>` : ''}<span>${esc(x.w)}</span></li>`).join('\n')}\n</ul></section>`).join('\n'),
   b: l => { const S = C.signs(l), la = S.dl !== l ? ` lang="${S.dl}"` : '';
     return `<div class="ch-signs${l === 'en' ? ' ch-en' : ''}" style="--n: ${S.head.length}; --m: ${l === 'ta' ? 4 : S.head.length > 13 ? 5 : S.head.length > 12 || S.head.length < 8 ? 7 : 6}">\n<ul class="ch-row ch-head"${la}>${S.head.map(h => `<li><b>${esc(h)}</b></li>`).join('')}</ul>\n${S.rows.map(r => `<ul class="ch-row"${la}>${r.cells.map(c => `<li${say(c.t, S.dl !== l ? S.dl : '')}><b>${esc(c.t)}</b>${c.r ? `<small lang="en">${esc(c.r)}</small>` : ''}</li>`).join('')}</ul>`).join('\n')}\n</div>`; }
@@ -46,7 +47,7 @@ function page(c, l) {
   const note = c && C.NOTE[l] && C.NOTE[l][c.k];
   return P.shell({ l, url, L, up, root, by: 'build_charts.js', title, desc, og, ld, conf: { id, dir: 'charts/', lang: l, s: { wa_hub: title + ' {url}' } }, color: c ? c.color : '--c6', cls: 'chart-page',
     css: ['edu.css', 'hub.css', 'chart.css'], js: ['edu.js', 'hub.js', 'chart.js'], icon: c ? c.icon : '🖨️', crumbs: c ? [[S.crumb, '../'], [X[0]]] : [[S.crumb]], intro, act: c ? `<p class="ch-act no-print">${dl}</p>` : '', langs: LANGS,
-    body: c ? `${c.k === 't' ? '' : `<p class="ch-hear no-print" id="ch-hear" hidden><span aria-hidden="true">🔊</span> ${esc(S.hear)}</p>\n    `}${body[c.k](l)}${note ? `\n    <p class="ch-note">${esc(note)}</p>` : ''}
+    body: c ? `${c.k === 't' ? '' : `<p class="ch-hear no-print" id="ch-hear" hidden><span aria-hidden="true">🔊</span> ${esc(S.hear)}</p>\n    `}${body[c.body](l, c.id, up)}${note ? `\n    <p class="ch-note">${esc(note)}</p>` : ''}
     ${pdf ? `<figure class="ch-pdf no-print"><a href="${up + pdf}" download><img src="${pic(c)}" width="900" height="1273" alt="${esc(X[0] + ' · ' + S.kicker)}" loading="lazy" decoding="async"></a><figcaption><b>${esc(X[0])}</b><span>${esc(S.kicker)}</span>${dl}</figcaption></figure>` : ''}
     ${tools.length ? `<section class="ch-tools no-print" aria-labelledby="ch-tools-h">
       <h2 class="hub-h" id="ch-tools-h">${esc(S.tools)}</h2>
