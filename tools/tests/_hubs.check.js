@@ -153,7 +153,7 @@ const exists = (base, href) => {
     const { ctx, page } = await open('hi/library.html');
     await page.evaluate(() => EDU.setLang('ta')); await page.waitForTimeout(900);
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('#browse .nav-tile, #browse .mini')].map(a => a.href));
-    check(hrefs.length > 30 && hrefs.every(u => /^ta\/(free|apps|charts|learn|forms)\//.test(u.slice(base.length)) && exists(base, u)), 'home hi/ switched to Tamil: links do not open the Tamil pages: ' + hrefs.find(u => !/^ta\//.test(u.slice(base.length))));
+    check(hrefs.length > 30 && hrefs.every(u => /^ta\/(free|apps|charts|learn|forms|calendar-2027)\//.test(u.slice(base.length)) && exists(base, u)), 'home hi/ switched to Tamil: links do not open the Tamil pages: ' + hrefs.find(u => !/^ta\//.test(u.slice(base.length))));
     await ctx.close();
   }
   { /* desktop screenshots for a human to look at */

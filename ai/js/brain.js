@@ -203,6 +203,8 @@ export function createBrain({ apps, videos, popular = [], strings }) {
       if (to) return { say: L.opening, items: [], action: { href: 'learn/' + to + '/', label: 'learn' } };
       if (x.length > 1) return { say: L.opening, items: [], action: { href: 'learn/hindi/', label: 'learn' } };
     }
+    /* "calendar 2027", "2027 ka calendar pdf", "holiday list 2027" */
+    if (is(/\b(calend[ae]r|kalender|holidays? list|list of holidays|chutti(yon)? (ki )?list)\b|कैलेंडर|कैलेण्डर|छुट्टियों की (सूची|लिस्ट)/) && is(/2027|\bnew year\b|नया साल|नए साल/) && !is(/\b(make|maker|create|own|custom|leave|birthday)\b|बनाओ|बनाना/)) return { say: L.opening, items: [], action: { href: 'calendar-2027/', label: 'calendar' } };
     /* the blank forms (/forms/): "salary slip format pdf", "blank attendance sheet"; without such a word the tool that fills the form wins */
     if (is(/\b(blank|format|pdf|excel|xlsx?|printable|print|sample|template|khali)\b|फॉर्मेट|फार्मेट|खाली|नमूना|पीडीएफ|एक्सेल/)) {
       const form = [['attendance-sheet', /\b(attendance|hajiri|haziri|hajari|upasthiti)\b|हाजिरी|हाजरी|उपस्थिति/], ['fee-receipt', /\bfees? (receipt|rasid|raseed|slip)\b|फीस (की )?रसीद/], ['salary-slip', /\b(salary|pay|payment|vetan) ?slip\b|\bpayslip\b|सैलरी स्लिप|वेतन पर्ची/],

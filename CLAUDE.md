@@ -138,6 +138,10 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   (`apps/<slug>/strings.js`). Data and layout `tools/forms.js`, texts `tools/form-strings.js`, pages `tools/build_forms.js` (part of
   `build_all.js`), files `node tools/forms_pdf.js [--only ids --lang codes]` (Excel: `tools/forms_xlsx.py`). The assistant opens them for
   "salary slip format", "blank attendance sheet"; "salary slip" alone still opens the tool.
+- **Calendar 2027** (24 Dec): `calendar-2027/` in 12 languages: months and holidays as text, the year on one A4 page and 12 month sheets as
+  PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
+  `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July
+  2027), update the planner first, then `YEAR`, the texts and the `calendar-2027` links (`git grep calendar-2027`); keep the 2027 page.
 - **"Learn a language" pages** (24 Dec): `learn/<language>/` and `<lang>/learn/<language>/`: every language through every other one
   (132 pairs, 456 lines each with pronunciation, plus one page with all languages per language) and a PDF for each pair. The words are
   those of the phrasebook tool (`apps/indian-languages-phrasebook/content.js`): correct a phrase there. Data `tools/learn.js`, words
@@ -165,6 +169,7 @@ node tools/tests/_hubs.check.js             # home navigation + topic pages (fre
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)
 node tools/tests/_forms.check.js             # the blank forms (72 pages, PDF and Excel files, links)
+node tools/tests/_calendar.check.js          # the 2027 calendar (from disk: 365 days, 49 holidays, 12 languages, PDFs)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)
 ```
