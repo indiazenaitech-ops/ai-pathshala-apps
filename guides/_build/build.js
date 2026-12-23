@@ -280,6 +280,25 @@ function filesBlock(gd, L, P) {
 `;
 }
 
+/* blank forms that belong to a guide (tools/forms.js; their pages and files are in /forms/) */
+const FORMS = require('../../tools/forms'), GUIDE_FORMS = { fee: ['fee-receipt', 'rent-receipt'], sal: ['salary-slip'], tch: ['attendance-sheet', 'class-timetable', 'fee-receipt'] };
+function formsBlock(gd, L, P) {
+  const w = FORMS.T[L], root = P.up + (L === 'en' ? '' : L + '/'), at = f => `${P.up}forms/files/${f.id}-${L}`;
+  return `    <section class="g-sec g-files" id="forms" aria-labelledby="g-forms-h">
+      <h2 id="g-forms-h"><a href="${root}forms/">${esc(w.crumb)}</a></h2>
+      <p class="g-let-p">${esc(w.idx_intro)}</p>
+      <ul class="g-file-grid">${GUIDE_FORMS[gd.id].map(id => FORMS.BY_ID[id]).map(f => `
+        <li class="card g-file">
+          <a class="g-file-pic" href="${root}forms/${f.id}/"><img src="${at(f)}.webp" width="${f.wide ? 1200 : 900}" height="${f.wide ? 849 : 1273}" loading="lazy" decoding="async" alt="${esc(FORMS.name(f, L))}"></a>
+          <h3><a href="${root}forms/${f.id}/">${esc(FORMS.name(f, L))}</a></h3>
+          <a class="btn btn-primary" href="${at(f)}.pdf" download><span aria-hidden="true">⬇️</span> ${esc(w.dl)}</a>${f.xl ? `
+          <a class="btn" href="${at(f)}.xlsx" download><span aria-hidden="true">📊</span> ${esc(w.xl)}</a>` : ''}
+        </li>`).join('')}
+      </ul>
+    </section>
+`;
+}
+
 function guidePage(gd, L) {
   const id = gd.id, P = paths(id, L), og = ogImage(id, L);
   const title = txt(L, id + '_doc'), desc = txt(L, id + '_desc');
@@ -321,10 +340,10 @@ function guidePage(gd, L) {
         ${ctaApp
       ? `<a class="btn btn-primary btn-lg" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
       : `<a class="btn btn-primary btn-lg" href="${esc(`${P.up}${L === 'en' ? '' : L + '/'}free/${gd.cta.home}/`)}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
-        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : gd.files ? `<a class="btn btn-lg" href="#files"><span>${esc(FILES.T[id][L].see)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
+        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : gd.files ? `<a class="btn btn-lg" href="#files"><span>${esc(FILES.T[id][L].see)}</span> <span aria-hidden="true">↓</span></a>` : GUIDE_FORMS[id] ? `<a class="btn btn-lg" href="#forms"><span>${esc(FORMS.T[L].crumb)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
       </div>
     </header>
-${gd.letters ? lettersBlock(gd, L, P) : ''}${gd.files ? filesBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
+${gd.letters ? lettersBlock(gd, L, P) : ''}${gd.files ? filesBlock(gd, L, P) : ''}${GUIDE_FORMS[id] ? formsBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
       ${g('h2', L, 'g_quick_h', 'id="g-quick-h"')}
       ${g('p', L, id + '_quick')}
     </section>
