@@ -162,6 +162,10 @@
       var q = new URLSearchParams(location.search).get('lang');
       if (q && CODES.indexOf(q) >= 0) return q;
     } catch (e) { }
+    return usualLang();
+  }
+  /* the language a page opens in when its address does not name one */
+  function usualLang() {
     var saved = lsGet('edu.lang');
     if (saved && CODES.indexOf(saved) >= 0) return saved;
     var navs = (navigator.languages || [navigator.language || 'en']);
@@ -170,6 +174,25 @@
       if (CODES.indexOf(c) >= 0) return c;
     }
     return 'en';
+  }
+
+  /* ---------- one clean address per page and language ----------
+     Online every page has its own address in each language (/hi/schools.html, /hi/apps/x/, /hi/free/x/, /guides/hi/x/), so
+     links never say index.html or ?lang= there: search engines counted every such link as one more copy of the page.
+     A downloaded copy (file://) needs the file name, and keeps ?lang=. The legal pages have one address for all languages. */
+  var LANG_DIR = new RegExp('^(' + CODES.filter(function (c) { return c !== 'en'; }).join('|') + ')/');
+  function ownPath(file, lang) {
+    var f = file.replace(/(^|\/)index\.html$/, '$1').replace(LANG_DIR, ''), to = lang === 'en' ? '' : lang + '/';
+    if (/^guides\//.test(f)) return 'guides/' + to + f.slice(7).replace(LANG_DIR, '');
+    return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free)\//.test(f) ? to + f : null;
+  }
+  function pageHref(file, hash) {
+    var lang = state.lang;
+    if (location.protocol === 'file:') return ROOT + file + (/\/$/.test(file) ? 'index.html' : '') + '?lang=' + lang + (hash || '');
+    var own = ownPath(file, lang);
+    /* English pages have no language in their address: say it only for someone whose phone would show another one */
+    var ask = lang === 'en' ? usualLang() !== 'en' : own === null;
+    return ROOT + (own === null ? file : own) + (ask ? '?lang=' + lang : '') + (hash || '');
   }
 
   var state = { lang: detectLang(), strings: null, listeners: [], titleKey: 'app_title', slug: '', warned: {} };
@@ -239,7 +262,10 @@
     applyLangAttrs();
     try {
       var u = new URL(location.href);
-      if (!PAGE_LANG && u.searchParams.get('lang') !== code) { u.searchParams.set('lang', code); history.replaceState(history.state, '', u.toString()); }
+      if (!PAGE_LANG && u.searchParams.get('lang') !== code) {
+        if (code === 'en' && usualLang() === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+        if (u.toString() !== location.href) history.replaceState(history.state, '', u.toString());
+      }
     } catch (e) { }
     apply(document);
     refreshShell();
@@ -661,7 +687,7 @@
     updateThemeIcon();
 
     var isHome = !!opts.home;
-    var brand = el('a', { class: 'edu-brand', href: ROOT + 'index.html' + (state.lang ? '?lang=' + state.lang : '') },
+    var brand = el('a', { class: 'edu-brand', href: pageHref('index.html') },
       el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }),
       el('span', { class: 'edu-brand-txt', 'data-i18n': 'brand', text: t('brand') }));
     var back = isHome || opts.nav ? null : el('a', { class: 'edu-back', href: ROOT + 'index.html', id: 'edu-back' }, el('span', { class: 'edu-back-arrow', 'aria-hidden': 'true', text: '← ' }), el('span', { 'data-i18n': 'library', text: t('library') }));
@@ -770,8 +796,9 @@
     if (/^[a-z][a-z0-9+.-]*:\/\//i.test(ROOT) && here.indexOf(ROOT) === 0) rel = here.slice(ROOT.length);
     if (rel === null) rel = state.home ? '' : (state.sharePath || (state.slug ? 'apps/' + state.slug + '/' : ''));
     rel = rel.replace(/(^|\/)index\.html$/, '$1');
-    lang = lang === undefined ? state.lang : lang;
-    return SITE.url + rel + (lang && lang !== 'en' ? '?lang=' + lang : '');
+    lang = (lang === undefined ? state.lang : lang) || 'en';
+    var own = ownPath(rel, lang);
+    return SITE.url + (own === null ? rel + (lang !== 'en' ? '?lang=' + lang : '') : own);
   }
   function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
   function refreshWa() {
@@ -791,18 +818,12 @@
     shell.themeBtn.title = t('theme');
     var titleText = state.titleKey ? t(state.titleKey) : '';
     shell.title.textContent = titleText;
-    /* the library home in this language: /<lang>/ on the live site (language pages), else index.html?lang= (ZIP, tests) */
-    var homeHref = state.lang !== 'en' && location.hostname === 'apnipathshala.ai' ? ROOT + state.lang + '/' : ROOT + 'index.html?lang=' + state.lang;
+    var homeHref = pageHref('index.html');
     shell.brand.href = homeHref;
     if (shell.back) shell.back.href = homeHref;
-    if (shell.schoolsLink) shell.schoolsLink.href = ROOT + 'schools.html?lang=' + state.lang;
-    if (shell.businessLink) shell.businessLink.href = ROOT + 'business.html?lang=' + state.lang;
-    /* site pages that exist per language (tools/build_lang_pages.js): on the live site link to /<lang>/<page> */
-    var LOCALIZED = { 'index.html': '', 'schools.html': 'schools.html', 'business.html': 'business.html', 'about.html': 'about.html', 'contact.html': 'contact.html', 'videos.html': 'videos.html', 'course.html': 'course.html', 'login.html': 'login.html' };
-    var live = state.lang !== 'en' && location.hostname === 'apnipathshala.ai';
-    (shell.langLinks || []).forEach(function (p) {
-      p[0].href = live && LOCALIZED.hasOwnProperty(p[1]) ? ROOT + state.lang + '/' + LOCALIZED[p[1]] : ROOT + p[1] + '?lang=' + state.lang;
-    });
+    if (shell.schoolsLink) shell.schoolsLink.href = pageHref('schools.html');
+    if (shell.businessLink) shell.businessLink.href = pageHref('business.html');
+    (shell.langLinks || []).forEach(function (p) { p[0].href = pageHref(p[1]); });
     /* topic pages exist per language at <lang>/free/<id>/ (tools/build_hubs.js), also on a local copy */
     (shell.popLinks || []).forEach(function (p) {
       var HS = window.HOME_STRINGS || {}, S = HS[state.lang] || HS.en || {};
@@ -888,7 +909,7 @@
   function ctaRefresh() {
     if (!cta.el) return;
     var a = cta.el.querySelector('.edu-cta-link');
-    if (a) { a.href = ROOT + 'index.html?lang=' + state.lang + '#updates'; a.title = t('shell_cta'); }
+    if (a) { a.href = pageHref('index.html', '#updates'); a.title = t('shell_cta'); }
   }
   function ctaHide(days) {
     var st = store('cta');
@@ -979,7 +1000,7 @@
   }
 
   window.EDU = {
-    LANGS: LANGS, COMMON: COMMON, ROOT: ROOT, ic3d: ic3d, YOUTUBE: YOUTUBE, SITE: SITE, shareUrl: shareUrl, waLink: waLink,
+    LANGS: LANGS, COMMON: COMMON, ROOT: ROOT, ic3d: ic3d, YOUTUBE: YOUTUBE, SITE: SITE, shareUrl: shareUrl, pageHref: pageHref, waLink: waLink,
     init: init, t: t, has: has, apply: apply, setLang: setLang, onLang: onLang,
     get lang() { return state.lang; },
     langInfo: langInfo,

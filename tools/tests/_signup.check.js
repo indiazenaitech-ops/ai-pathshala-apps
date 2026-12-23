@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Check the "Stay updated" sign-up form (shared/signup.js + shared/signup-strings.js) on index.html, schools.html and
+/* Check the "Stay updated" sign-up form (shared/signup.js + shared/signup-strings.js) on library.html (the navigation home), schools.html and
  * business.html, in Demo mode (local server, so nothing reaches Firebase).
  *
  *   node tools/tests/_signup.check.js          (from the project root; exit code 0 = PASS)
@@ -21,7 +21,7 @@ const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
-const PAGES = { home: 'index.html', schools: 'schools.html', business: 'business.html' };
+const PAGES = { home: 'library.html', schools: 'schools.html', business: 'business.html' };
 const SCRIPTS = { deva: /[\u0900-\u0963\u0966-\u097F]/, beng: /[\u0980-\u09FF]/, guru: /[\u0A00-\u0A7F]/, gujr: /[\u0A80-\u0AFF]/, orya: /[\u0B00-\u0B7F]/, taml: /[\u0B80-\u0BFF]/, telu: /[\u0C00-\u0C7F]/, knda: /[\u0C80-\u0CFF]/, mlym: /[\u0D00-\u0D7F]/, arab: /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/ };
 const LANG_SCRIPT = { hi: 'deva', mr: 'deva', bn: 'beng', pa: 'guru', gu: 'gujr', or: 'orya', ta: 'taml', te: 'telu', kn: 'knda', ml: 'mlym', ur: 'arab' };
 const CHROME = require('../chrome-path')();
@@ -161,7 +161,7 @@ function formState() {
       if (L !== 'en') ok(!st.labels.some(x => x && Object.values(T.en).includes(x) && !Object.values(S).includes(x)), `${where}: English label left`);
       ok(st.prefLang === L, `${where}: email language should default to ${L}, is ${st.prefLang}`);
       ok(st.formVisible && st.demoNote && !st.doneVisible && !st.fileVisible, `${where}: form + demo note expected`);
-      ok(/(^|\/)legal\/privacy\.html\?lang=(\w+)#updates$/.test(st.privacy) && st.privacy.endsWith('?lang=' + L + '#updates'), `${where}: privacy link ${st.privacy}`);
+      ok(st.privacy.endsWith('legal/privacy.html' + (L === 'en' ? '' : '?lang=' + L) + '#updates'), `${where}: privacy link ${st.privacy}`);
       ok(st.addr === contact && st.addrHref.indexOf('mailto:' + contact + '?subject=') === 0, `${where}: contact email line`);
       ok(st.overflow <= 1, `${where}: horizontal overflow ${st.overflow}px`);
       ok(!st.hpVisible, `${where}: honeypot field is visible`);

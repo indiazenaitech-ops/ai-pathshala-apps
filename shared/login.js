@@ -10,13 +10,13 @@
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }
 
   function render() {
-    var L = '?lang=' + EDU.lang, online = EDU.account.online(), who = EDU.account.hint();
+    var online = EDU.account.online(), who = EDU.account.hint();
     $('#signin-txt').textContent = t(who ? 'account_btn' : 'signin_btn');
     $('#signin').hidden = !online;
     $('#offline-note').hidden = online;
     $('#a1').textContent = t('a1', { n: EDU.fmt(N) });
-    setHref('#browse', 'index.html' + L);
-    setHref('#privacy', EDU.ROOT + 'legal/privacy.html' + L + '#account');
+    setHref('#browse', EDU.pageHref('index.html'));
+    setHref('#privacy', EDU.pageHref('legal/privacy.html', '#account'));
     document.title = t('doc_title');
     setMeta('description', t('doc_desc'));
   }

@@ -23,7 +23,7 @@
   ];
 
   function loc(obj) { return (obj && (obj[EDU.lang] || obj.en)) || ''; }
-  function appHref(slug) { return 'apps/' + slug + '/index.html?lang=' + EDU.lang; }
+  function appHref(slug) { return EDU.pageHref('apps/' + slug + '/'); }
   /* topic pages have one address per language: free/<id>/ for English, <lang>/free/<id>/ otherwise (from /<lang>/business.html the relative one is right) */
   function hubHref(id) { return (window.EDU_PAGE_LANG || EDU.lang === 'en' ? '' : EDU.lang + '/') + 'free/' + id + '/' + (location.protocol === 'file:' ? 'index.html' : ''); }
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }

@@ -90,7 +90,7 @@
     }, function () { S.busy = false; note(tr('upd_fail'), true); });
   }
 
-  function pageLink(file, hash) { return EDU.ROOT + file + '?lang=' + EDU.lang + (hash || ''); }
+  function pageLink(file, hash) { return EDU.pageHref(file, hash); }
   function goUpdatesForm(e) {
     var form = document.getElementById('updates');
     if (!form) return;                      /* another page: the link itself goes to the home page form */
@@ -113,8 +113,8 @@
       S.note ? el('p', { class: 'acct-note' + (S.noteBad ? ' bad' : ''), role: 'status', text: S.note }) : null,
       c && c.isDemo ? el('p', { class: 'acct-demo', text: tr('demo') }) : null,
       el('p', { class: 'acct-small' }, tr('adult'), ' ',
-        el('a', { href: EDU.ROOT + 'legal/terms.html?lang=' + EDU.lang, text: EDU.t('shell_terms') }), ' · ',
-        el('a', { href: EDU.ROOT + 'legal/privacy.html?lang=' + EDU.lang + '#account', text: EDU.t('shell_privacy') })),
+        el('a', { href: EDU.pageHref('legal/terms.html'), text: EDU.t('shell_terms') }), ' · ',
+        el('a', { href: EDU.pageHref('legal/privacy.html', '#account'), text: EDU.t('shell_privacy') })),
       el('p', { class: 'acct-alt' }, el('a', { href: pageLink('index.html', '#updates'), id: 'acct-email-instead', onclick: goUpdatesForm, text: tr('or_email') }))
     ];
   }
@@ -145,7 +145,7 @@
       el('div', { class: 'acct-links' },
         el('a', { class: 'btn', href: pageLink('index.html', '#shelves') }, el('span', { 'aria-hidden': 'true', text: '⭐ ' }), EDU.t('my_tools')),
         el('a', { class: 'btn', href: pageLink('course.html') }, el('span', { 'aria-hidden': 'true', text: '🎓 ' }), EDU.t('nav_course')),
-        el('a', { class: 'btn', href: EDU.ROOT + 'apps/live-quiz/index.html?lang=' + EDU.lang }, el('span', { 'aria-hidden': 'true', text: '🧑‍🏫 ' }), tr('quiz_link'))),
+        el('a', { class: 'btn', href: EDU.pageHref('apps/live-quiz/') }, el('span', { 'aria-hidden': 'true', text: '🧑‍🏫 ' }), tr('quiz_link'))),
       c && c.isDemo ? el('p', { class: 'acct-demo', text: tr('demo') }) : null,
       el('div', { class: 'acct-foot' },
         el('button', { class: 'btn', type: 'button', id: 'acct-out', onclick: signOut, text: tr('signout') }),

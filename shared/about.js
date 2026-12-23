@@ -10,13 +10,12 @@
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }
 
   function render() {
-    var L = '?lang=' + EDU.lang;
     $('#hero-lead').textContent = t('hero_lead', { n: EDU.fmt(N) });
     $('#w-apps-t').textContent = t('w_apps_t', { n: EDU.fmt(N) });
     $('#v4').textContent = t('v4', { langs: EDU.LANGS.map(function (l) { return l.native; }).join(', ') });
-    ['#browse', '#browse-2'].forEach(function (s) { setHref(s, 'index.html' + L); });
-    ['#contact', '#contact-2'].forEach(function (s) { setHref(s, 'contact.html' + L); });
-    setHref('#guides', EDU.ROOT + 'guides/index.html' + L);
+    ['#browse', '#browse-2'].forEach(function (s) { setHref(s, EDU.pageHref('index.html')); });
+    ['#contact', '#contact-2'].forEach(function (s) { setHref(s, EDU.pageHref('contact.html')); });
+    setHref('#guides', EDU.pageHref('guides/index.html'));
     setHref('#yt', CONF.youtube || EDU.YOUTUBE);
     document.title = t('doc_title');
     setMeta('description', t('doc_desc'));

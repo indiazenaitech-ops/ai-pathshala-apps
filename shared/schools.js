@@ -60,8 +60,8 @@
 
   function loc(obj) { return (obj && (obj[EDU.lang] || obj.en)) || ''; }
   function appTitle(slug) { return BY[slug] ? loc(BY[slug].title) : slug; }
-  function appHref(slug) { return 'apps/' + slug + '/index.html?lang=' + EDU.lang; }
-  function libUrl() { return CONF.url + (EDU.lang !== 'en' ? '?lang=' + EDU.lang : ''); }
+  function appHref(slug) { return EDU.pageHref('apps/' + slug + '/'); }
+  function libUrl() { return CONF.url + (EDU.lang !== 'en' ? EDU.lang + '/' : ''); }
   function setMeta(name, value) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', value); }
 
   function renderAlign() {
@@ -110,7 +110,7 @@
     var n = EDU.fmt(APPS.length);
     $('#hero-lead').textContent = t('hero_lead', { n: n });
     $('#stat-apps').textContent = n;
-    $('#open-lib').href = 'index.html?lang=' + EDU.lang;
+    $('#open-lib').href = EDU.pageHref('index.html');
     $('#wa-page').href = EDU.waLink(t('wa_schools', { url: EDU.shareUrl() }));
     $('#wa-page-2').href = $('#wa-page').href;
     $('#day-1').textContent = t('day_1', { timer: appTitle('class-timer'), picker: appTitle('name-picker') });

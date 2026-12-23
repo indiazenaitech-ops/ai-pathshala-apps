@@ -136,7 +136,7 @@ if (argv.includes('--static')) return finish();
     page.on('pageerror', e => log.push('pageerror: ' + String(e).slice(0, 300)));
     page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) log.push(r.status() + ' ' + r.url()); });
     await page.goto(opts.file ? 'file:///' + path.join(ROOT, rel).replace(/\\/g, '/') : base + rel.replace(/index\.html$/, '') + (opts.q || ''), { waitUntil: 'load' });
-    await page.waitForTimeout(500);
+    await page.waitForFunction(() => window.EDU_READY, null, { timeout: 8000 }).catch(() => { }); await page.waitForTimeout(150);
     return { ctx, page, log };
   }
   /* lazy screenshots: load and decode them all (scroll through the page), so checks and full-page screenshots see them */
@@ -160,7 +160,8 @@ if (argv.includes('--static')) return finish();
     return out;
   };
   const list = sel;
-  for (let i = 0; i < list.length; i += 6) await Promise.all(list.slice(i, i + 6).map(async p => {
+  const queue = [...list], many = n => fn => Promise.all(Array.from({ length: n }, async () => { while (queue.length) await fn(queue.shift()); }));
+  await many(12)(async p => {
     const rel = S.pageFile(p.id, p.L), where = rel.replace(/index\.html$/, '');
     const { ctx, page, log } = await open(rel, { width: 390, height: 844 });
     try {
@@ -177,7 +178,7 @@ if (argv.includes('--static')) return finish();
       /* the static text (JavaScript off) must equal the rendered text */
       const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
       const p2 = await ctx2.newPage();
-      await p2.goto(base + rel.replace(/index\.html$/, ''), { waitUntil: 'domcontentloaded' });
+      await p2.goto(base + rel.replace(/index\.html$/, ''), { waitUntil: 'load' });
       const st = await p2.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' ').trim());
       await ctx2.close();
       if (st !== a.text) {
@@ -188,22 +189,24 @@ if (argv.includes('--static')) return finish();
       if (['hi', 'ta', 'ur', 'bn'].includes(p.L)) await page.screenshot({ path: path.join(shotsDir, `${slug}-${p.L}-mobile.png`), fullPage: true });
     } catch (e) { err(`${where}: ${e.message}`); }
     await ctx.close();
-  }));
+  });
   /* desktop + dark + live switch, per page (English) */
-  for (const p of list.filter(x => x.L === 'en')) {
+  queue.push(...list.filter(x => x.L === 'en'));
+  await many(8)(async p => {
     const rel = S.pageFile(p.id, 'en'), where = rel.replace(/index\.html$/, ''), slug = p.id ? S.slugOf(p.id) : 'index';
     {
       const { ctx, page, log } = await open(rel, { width: 1280, height: 800 });
       await loadAll(page);
       await page.screenshot({ path: path.join(shotsDir, `${slug}-en-desktop.png`), fullPage: true });
-      await page.selectOption('#edu-lang', 'ta'); await page.waitForTimeout(500);
+      await Promise.all([page.waitForURL(/\/guides\/ta\//), page.selectOption('#edu-lang', 'ta')]); await page.waitForTimeout(500);
       const a = await page.evaluate(analyze, [...keys]);
       if (a.lang !== 'ta') err(`${where}: language switch to ta failed`);
       if (a.rawKeys.length) err(`${where} (switched to ta): raw keys ${a.rawKeys.slice(0, 5).join(' | ')}`);
       const taTitle = String(STR.ta && STR.ta[(p.id || 'g_ix') + '_doc'] || '').replace(/<\/?(b|i)>/g, '');
       if (STR.ta && a.title !== taTitle) err(`${where} (switched to ta): title "${a.title}"`);
-      const href = await page.getAttribute('a[data-app], a[data-guide]', 'href');
-      if (STR.ta && href && !/lang=ta|\/guides\/ta\//.test(href)) err(`${where} (switched to ta): links still in en (${href})`);
+      const other = await page.$$eval('main a[href]', as => as.map(x => x.href).filter(h => h.startsWith(location.origin) && !/\/ta\/|\/pdf\//.test(h) && !/hreflang/.test(h)));
+      const langs = await page.$$eval('.g-langs a', as => as.length);
+      if (other.length !== langs) err(`${where} (switched to ta): links not in ta ${other.slice(0, 14).join(' ')}`);
       for (const l of log) err(`${where} (desktop/switch): ${l}`);
       await ctx.close();
     }
@@ -217,12 +220,12 @@ if (argv.includes('--static')) return finish();
     {
       const { ctx, page, log } = await open(rel, { width: 1280, height: 800 }, { file: true });
       if (!(await page.evaluate(() => !!window.EDU_READY))) err(`${where}: file:// did not start`);
-      const href = await page.getAttribute('a[data-app], a[data-guide]', 'href');
+      const href = await page.$eval('main .g-crumbs a', a => a.href);
       if (href && !/^file:.*index\.html/.test(href)) err(`${where}: file:// link ${href}`);
       for (const l of log) if (/pageerror/.test(l)) err(`${where} (file://): ${l}`);
       await ctx.close();
     }
-  }
+  });
   await browser.close(); srv.close();
   finish();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -17,7 +17,7 @@ const PUBLISHED = '2026-10-04';
 
 const GUIDES = [
   { id: 'tch', slug: 'ai-tools-for-teachers', icon: '🧑‍🏫', steps: 6, extras: 4, faq: 5, mins: 6,
-    cta: { home: 'schools' }, shots: { 1: 1, 2: 2 },
+    cta: { home: 'for-teachers' }, shots: { 1: 1, 2: 2 },
     apps: ['prompt-builder', 'worksheet-generator', 'quiz-maker', 'marks-report-card', 'certificate-maker', 'attendance-register'],
     related: ['quiz', 'ai10', 'pdfc'] },
   { id: 'quiz', slug: 'quiz-maker-for-teachers', icon: '❓', steps: 6, extras: 4, faq: 5, mins: 5,
