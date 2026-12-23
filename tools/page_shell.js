@@ -1,4 +1,4 @@
-/* The frame around a built page in one language (charts/, learn/): head, share tags, crumbs, language links, scripts.
+/* The frame around a built page in one language (charts/, learn/, forms/): head, share tags, crumbs, language links, scripts.
    Used by tools/build_charts.js and tools/build_learn.js. The look is shared/hub.css + shared/chart.css. */
 'use strict';
 const fs = require('fs'), path = require('path');

@@ -1,5 +1,5 @@
 /* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js) and the printable charts
-   (/charts/, tools/build_charts.js) and language pages (/learn/, tools/build_learn.js): EDU_HUB.dir = 'charts/' or 'learn/',
+   (/charts/, tools/build_charts.js) and language pages (/learn/, tools/build_learn.js): EDU_HUB.dir = 'charts/', 'forms/' or 'learn/',
    and their first page, with everything on it, has no id.
    The page is already complete as plain HTML in ONE language. This script only adds:
    - the site header and footer (EDU.init), the WhatsApp share text;

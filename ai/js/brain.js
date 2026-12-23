@@ -203,6 +203,13 @@ export function createBrain({ apps, videos, popular = [], strings }) {
       if (to) return { say: L.opening, items: [], action: { href: 'learn/' + to + '/', label: 'learn' } };
       if (x.length > 1) return { say: L.opening, items: [], action: { href: 'learn/hindi/', label: 'learn' } };
     }
+    /* the blank forms (/forms/): "salary slip format pdf", "blank attendance sheet"; without such a word the tool that fills the form wins */
+    if (is(/\b(blank|format|pdf|excel|xlsx?|printable|print|sample|template|khali)\b|फॉर्मेट|फार्मेट|खाली|नमूना|पीडीएफ|एक्सेल/)) {
+      const form = [['attendance-sheet', /\b(attendance|hajiri|haziri|hajari|upasthiti)\b|हाजिरी|हाजरी|उपस्थिति/], ['fee-receipt', /\bfees? (receipt|rasid|raseed|slip)\b|फीस (की )?रसीद/], ['salary-slip', /\b(salary|pay|payment|vetan) ?slip\b|\bpayslip\b|सैलरी स्लिप|वेतन पर्ची/],
+        ['rent-receipt', /\b(rent|house rent|hra|kiraya) (receipt|rasid|raseed|slip)\b|किराय[ाे] (की )?रसीद/], ['class-timetable', /\btime ?table\b|टाइम ?टेबल|समय सारणी/]].find(x => x[1].test(s));
+      if (form) return { say: L.opening, items: [], action: { href: 'forms/' + form[0] + '/', label: 'form' } };
+      if (is(/\bblank forms?\b|खाली फॉर्म/)) return { say: L.opening, items: [], action: { href: 'forms/', label: 'form' } };
+    }
     /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
     if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
       const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3]);

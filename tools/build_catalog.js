@@ -211,6 +211,9 @@ for (const l of OTHER) {
 /* printable charts (tools/build_charts.js) */
 { const C = require('./charts'), files = ['tools/charts.js', 'tools/chart-strings.js', 'charts/pdf/'];
   for (const l of LANGS) for (const id of ['', ...C.CHARTS.map(c => c.id)]) if (fs.existsSync(path.join(ROOT, C.pathOf(id, l), 'index.html'))) add(C.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
+/* blank forms (tools/build_forms.js) */
+{ const F = require('./forms'), files = ['tools/forms.js', 'tools/form-strings.js', 'forms/files/'];
+  for (const l of LANGS) for (const id of ['', ...F.IDS]) if (fs.existsSync(path.join(ROOT, F.pathOf(id, l), 'index.html'))) add(F.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
 /* free how-to guides, one static page per language (guides/index.html, guides/<slug>/, guides/<lang>/, guides/<lang>/<slug>/;
    built by guides/_build/build.js). Folders starting with _ and the img/ i18n/ assets are skipped. */
 const guidesDir = path.join(ROOT, 'guides');

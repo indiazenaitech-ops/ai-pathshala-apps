@@ -400,6 +400,7 @@
     $$('[data-hub]').forEach(function (a) { a.setAttribute('href', hubHref(a.getAttribute('data-hub'))); });
     $$('[data-learn]').forEach(function (a) { a.setAttribute('href', base() + 'learn/' + (a.getAttribute('data-learn') ? (EDU.lang === 'en' ? 'hindi/' : 'english/') : '') + tail()); });
     $$('[data-chart]').forEach(function (a) { var id = a.getAttribute('data-chart'); a.setAttribute('href', base() + 'charts/' + (id ? id + '/' : '') + tail()); });
+    $$('[data-forms]').forEach(function (a) { a.setAttribute('href', base() + 'forms/' + tail()); });
     $$('#browse [data-app]').forEach(function (a) { a.setAttribute('href', appHref(a.getAttribute('data-app'))); });
     var all = $('#all-link-txt'); if (all) all.textContent = t('all_tools_btn', { n: EDU.fmt(TOTAL) });
     $$('#site-langs a[hreflang]').forEach(function (a) { if (a.getAttribute('hreflang') === EDU.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
