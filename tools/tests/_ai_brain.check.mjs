@@ -33,6 +33,7 @@ T('fruits name in hindi', chart('fruits/')); T('फलों के नाम', 
 T('name picker', r => !r.action?.href); T('grocery list', r => !r.action?.href); T('business name ideas', r => !r.action?.href); T('animal quiz', r => !r.action?.href);
 { const form = p => r => r.action?.href === 'forms/' + p; T('salary slip format pdf', form('salary-slip/')); T('blank attendance sheet', form('attendance-sheet/')); T('हाज़िरी रजिस्टर फ़ॉर्मेट', form('attendance-sheet/')); T('fee receipt format', form('fee-receipt/')); T('rent receipt pdf', form('rent-receipt/')); T('time table format in excel', form('class-timetable/')); T('blank forms', form('')); }
 { const cal = r => r.action?.href === 'calendar-2027/'; T('calendar 2027', cal); T('2027 calendar with holidays pdf', cal); T('कैलेंडर 2027', cal); T('holiday list 2027', cal); T('printable calendar maker', r => !cal(r)); T('make my own calendar 2027', r => !cal(r)); }
+{ const qp = r => r.action?.href === 'forms/question-paper/'; T('question paper format', qp); T('blank question paper word file', qp); T('प्रश्न पत्र फॉर्मेट', qp); T('question paper maker', r => !r.action?.href); T('word counter', r => !r.action?.href); }
 T('salary slip', r => !r.action?.href); T('rent receipt', r => !r.action?.href); T('merge pdf', r => !r.action?.href);
 T('chart maker', r => !r.action?.href); T('timetable maker', r => !r.action?.href); T('pivot table', r => !r.action?.href); T('periodic table', r => !r.action?.href);
 const learn = to => r => r.action?.href === 'learn/' + to + '/';

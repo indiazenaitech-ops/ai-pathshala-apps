@@ -24,8 +24,8 @@ srv.listen(0, async () => {
       for (const [, h] of html.matchAll(/(?:href|src)="(\.\.?\/[^"#]*)"/g)) { const at = path.join(ROOT, rel, h); t(fs.existsSync(at) && (!h.endsWith('/') || fs.existsSync(path.join(at, 'index.html'))), `${rel}: no such file ${h}`); }
       if (f) {
         const one = x => fs.readFileSync(path.join(ROOT, 'forms', 'files', `${f.id}-${l}.${x}`));
-        t(PAGES[`${f.id}-${l}.pdf`] === (f.id === 'attendance-sheet' ? 2 : 1), rel + ': PDF pages'); if (f.xl) t(one('xlsx').slice(0, 2).toString() === 'PK', rel + ': Excel file');
-        t(html.includes(`forms/files/${f.id}-${l}.pdf" download`) && (l === 'en' || html.includes(`forms/files/${f.id}-en.pdf" download`)) && (!f.xl || html.includes(`forms/files/${f.id}-${l}.xlsx" download`)), rel + ': download buttons');
+        t(PAGES[`${f.id}-${l}.pdf`] === (['attendance-sheet', 'question-paper'].includes(f.id) ? 2 : 1), rel + ': PDF pages'); const O = F.office(f); if (O) t(one(O.ext).slice(0, 2).toString() === 'PK', rel + ': ' + O.name + ' file');
+        t(html.includes(`forms/files/${f.id}-${l}.pdf" download`) && (l === 'en' || html.includes(`forms/files/${f.id}-en.pdf" download`)) && (!O || html.includes(`forms/files/${f.id}-${l}.${O.ext}" download`)), rel + ': download buttons');
         t((/<section class="fo-has"[\s\S]*?<\/section>/.exec(html) || [''])[0].split(' · ').length > 12, rel + ': words of the form');
       } else t((html.match(/class="ch-card fo-card/g) || []).length === F.FORMS.length, rel + ': cards');
       await p.setViewportSize({ width: 360, height: 800 }); await p.goto(base + rel, { waitUntil: 'load' });

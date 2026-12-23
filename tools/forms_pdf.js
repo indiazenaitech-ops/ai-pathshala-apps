@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Prints the blank forms of tools/forms.js: forms/files/<id>-<lang>.pdf (A4), .webp (picture of page 1), .jpg (1200 x 630 for shares), and runs
- * tools/forms_xlsx.py for the Excel files. Then run tools/build_forms.js. Needs the network (Google Fonts: Noto) and python (pymupdf, pillow, openpyxl).
+ * tools/forms_xlsx.py for the Excel files and tools/forms_docx.py for the Word files. Then run tools/build_forms.js. Needs the network (Google Fonts: Noto) and python (pymupdf, pillow, openpyxl).
  *   node tools/forms_pdf.js [--only salary-slip] [--lang hi,ta]
  * Labels that do not fit get smaller letters; what still does not fit, a wrong number of pages or a missing font = exit 1. */
 'use strict';
@@ -36,6 +36,7 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed } th, td { b
 .pay { font-size: 9pt; flex: 2 } .bx { white-space: nowrap; margin-inline-start: 2.5mm } .bx::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: .3mm solid #333; margin-inline-end: 1mm; vertical-align: -.3mm }
 .lft { flex: 2.2; min-width: 0 } .stamp { width: 21mm; height: 21mm; border: .3mm dashed #555; font-size: 7.5pt; color: #555; display: grid; place-items: center; text-align: center; line-height: ${ur ? 1.6 : 1.2}; padding: 1mm }
 .net { border: .5mm solid #111; border-radius: 2mm; display: flex; align-items: center; gap: 4mm; padding: 2mm 4mm; font-size: 13pt } .net i { flex: 1; border-inline-start: .3mm solid #999; padding-inline-start: 4mm; min-height: 9mm; line-height: 9mm; direction: ltr } .sal { gap: 4mm } .sal h1 { margin-top: 2mm } .sg { padding-top: 14mm }
+.qp { gap: 1.8mm; padding: 10mm 14mm 7mm } .qp .g2 { gap: .5mm 8mm } .ins { border: .3mm solid #555; border-radius: 1.5mm; padding: 1.5mm 3mm; font-size: 9.5pt } .ins ul { padding-inline-start: 5mm } .sec { padding-top: 2mm } .sec h2 { text-align: center; font-size: 12.5pt; line-height: ${ur ? 1.7 : 1.35} } .sec p { display: flex; justify-content: space-between; gap: 6mm } .sec p b:last-child { white-space: nowrap } .q { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly } .q p { display: flex; align-items: flex-end; gap: 2mm } .q p b { width: 7mm } .q p i { flex: 1; border-bottom: .3mm dotted #333; height: 4.5mm } .q .op, .q .l2 { padding-inline-start: 9mm } .q .l2 { padding-inline-end: 9mm } .or { text-align: center; font-weight: 700 } .p2 { gap: 2.4mm }
 </style></head><body>${F.pages(f, l).join('')}</body></html>`;
 }
 const TINT = '#e8f3f1', DARK = '#0b4f5c', esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -44,7 +45,7 @@ const share = (f, l, png) => `<!doctype html><html lang="${l}" dir="${l === 'ur'
 div { position: absolute; inset-inline-start: 60px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; gap: 24px }
 h1 { font-size: 60px; line-height: ${l === 'ur' ? 1.9 : 1.25}; color: ${DARK} } p { font-size: 29px; line-height: ${l === 'ur' ? 1.9 : 1.4} } b { font-size: 28px; color: ${DARK} }
 img { position: absolute; inset-inline-end: ${f.wide ? 30 : 90}px; top: ${f.wide ? 120 : 34}px; width: ${f.wide ? 590 : 480}px; border-radius: 8px; box-shadow: 0 18px 50px rgba(0,0,0,.25); transform: rotate(${l === 'ur' ? -3 : 3}deg) }</style></head>
-<body><div><h1>${esc(F.name(f, l))}</h1><p>${esc(F.T[l].kicker + (f.xl ? ' + Excel' : ''))}</p><b dir="ltr">apnipathshala.ai</b></div><img src="data:image/png;base64,${png}"></body></html>`;
+<body><div><h1>${esc(F.name(f, l))}</h1><p>${esc(F.T[l].kicker + (F.office(f) ? ' + ' + F.office(f).name : ''))}</p><b dir="ltr">apnipathshala.ai</b></div><img src="data:image/png;base64,${png}"></body></html>`;
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -60,7 +61,7 @@ img { position: absolute; inset-inline-end: ${f.wide ? 30 : 90}px; top: ${f.wide
         const r = await p.evaluate(() => {
           const over = e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2, cut = []; let min = 1;
           for (const e of document.querySelectorAll('.ln')) { let s = 1; while (over(e) && s > .62) { s -= .04; e.style.setProperty('--f', s); } if (e.scrollWidth > e.clientWidth + 1) cut.push(e.textContent); min = Math.min(min, s); }
-          for (const e of document.querySelectorAll('.page, .rc, th, td, .stamp, .keys, .pay, .rc header')) if (over(e)) cut.push(e.className + ' ' + e.tagName + ' ' + e.textContent.slice(0, 30));
+          for (const e of document.querySelectorAll('.page, .rc, .sec p, .q, th, td, .stamp, .keys, .pay, .rc header')) if (over(e)) cut.push(e.className + ' ' + e.tagName + ' ' + e.textContent.slice(0, 30));
           return { min, cut, n: document.querySelectorAll('.page').length, fonts: [...document.fonts].filter(x => x.status === 'error').length };
         });
         await p.pdf({ path: o + '.pdf', preferCSSPageSize: true, printBackground: true });
@@ -77,5 +78,6 @@ img { position: absolute; inset-inline-end: ${f.wide ? 30 : 90}px; top: ${f.wide
   await Promise.all(Array.from({ length: 5 }, work)); await b.close();
   for (const [wide, list] of Object.entries(made)) if (list.length) { const o = cp.spawnSync('python', [path.join(ROOT, 'guides', '_build', 'files_shrink.py'), '--width=' + (+wide ? 1200 : 900), ...list], { encoding: 'utf8' }); if (o.status) { bad++; console.log((o.stdout + o.stderr).trim()); } }
   const x = cp.spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'forms_xlsx.py'), OUT], { input: cp.execFileSync(process.execPath, [path.join(__dirname, 'forms.js'), '--json']), encoding: 'utf8' }); console.log((x.stdout + x.stderr).trim()); if (x.status) bad++;
+  const y = cp.spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'forms_docx.py'), OUT], { input: cp.execFileSync(process.execPath, [path.join(__dirname, 'forms.js'), '--json-word']), encoding: 'utf8' }); console.log((y.stdout + y.stderr).trim()); if (y.status) bad++;
   process.exit(bad ? 1 : 0);
 })();

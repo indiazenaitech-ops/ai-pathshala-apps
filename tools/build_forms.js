@@ -12,7 +12,7 @@ const apps = B.load('catalog.js', 'EDU_CATALOG'), bySlug = Object.fromEntries(ap
   for (const l of LANGS) { if (!T[l]) { bad.push(l + ' is missing'); continue; }
     for (const k of Object.keys(T.en)) if (!T[l][k] || (k === 'f' && T[l].f.filter(x => x[0] && x[1]).length !== F.FORMS.length)) bad.push(l + '.' + k);
     if (B.hs(l, 'forms_h') !== T[l].crumb) bad.push(l + ': forms_h in home-strings.js differs from crumb');
-    for (const f of F.FORMS) for (const x of ['pdf', 'webp', 'jpg'].concat(f.xl ? 'xlsx' : [])) if (!P.has(`forms/files/${f.id}-${l}.${x}`)) bad.push(`forms/files/${f.id}-${l}.${x} (run tools/forms_pdf.js)`); }
+    for (const f of F.FORMS) for (const x of ['pdf', 'webp', 'jpg'].concat(F.office(f) ? F.office(f).ext : [])) if (!P.has(`forms/files/${f.id}-${l}.${x}`)) bad.push(`forms/files/${f.id}-${l}.${x} (run tools/forms_pdf.js)`); }
   for (const f of F.FORMS) for (const s of [f.app, ...f.more]) if (!bySlug[s]) bad.push('no tool ' + s);
   if (bad.length) { console.error('forms: ' + bad.slice(0, 20).join(', ')); process.exit(1); } }
 
@@ -22,12 +22,12 @@ function page(f, l) {
   const url = L.url(l), up = (l === 'en' ? '../' : '../../') + (f ? '../' : ''), root = up + (l === 'en' ? '' : l + '/'), home = SITE + (l === 'en' ? '' : l + '/');
   const title = f ? X.title : S.idx_title, names = F.FORMS.map(x => F.name(x, l)), desc = f ? X.desc : `${names.join(', ')}. ${S.idx_intro}`;
   const file = (x, ext, lang) => `forms/files/${x.id}-${lang || l}.${ext}`;
-  const files = f ? [['pdf', 'application/pdf']].concat(f.xl ? [['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']] : []) : [];
+  const files = f ? [['pdf', 'application/pdf']].concat(F.office(f) ? [[F.office(f).ext, F.office(f).type]] : []) : [];
   const ld = P.ld({ l, url, title, desc, type: f ? 'WebPage' : 'CollectionPage', crumbs: [[brandOf[l], home], [S.crumb, home + 'forms/']].concat(f ? [[X.name, url]] : []),
-    more: f ? { associatedMedia: files.map(([x, t]) => ({ '@type': 'MediaObject', name: `${X.name} (${x === 'pdf' ? 'PDF' : 'Excel'})`, contentUrl: SITE + file(f, x), encodingFormat: t })), primaryImageOfPage: { '@type': 'ImageObject', contentUrl: SITE + file(f, 'webp'), width: size(f)[0], height: size(f)[1] } }
+    more: f ? { associatedMedia: files.map(([x, t]) => ({ '@type': 'MediaObject', name: `${X.name} (${x === 'pdf' ? 'PDF' : F.office(f).name})`, contentUrl: SITE + file(f, x), encodingFormat: t })), primaryImageOfPage: { '@type': 'ImageObject', contentUrl: SITE + file(f, 'webp'), width: size(f)[0], height: size(f)[1] } }
       : { mainEntity: { '@type': 'ItemList', numberOfItems: F.FORMS.length, itemListElement: F.FORMS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: F.name(x, l), url: SITE + F.pathOf(x.id, l) })) } } });
-  const btn = (x, text, cls, lang) => `<a class="btn ${cls}" href="${up + file(f, x, lang)}" download>${x === 'xlsx' ? '<span aria-hidden="true">📊</span>' : '<span aria-hidden="true">⬇</span>'} ${esc(text)}</a>`;
-  const act = f ? `<p class="ch-act no-print">${btn('pdf', S.dl, 'btn-primary')}${f.xl ? ' ' + btn('xlsx', S.xl, '') : ''}${l === 'en' ? '' : ' ' + btn('pdf', S.en_pdf, 'btn-ghost', 'en')}</p>` : '';
+  const btn = (x, text, cls, lang) => `<a class="btn ${cls}" href="${up + file(f, x, lang)}" download>${x === 'xlsx' ? '<span aria-hidden="true">📊</span>' : x === 'docx' ? '<span aria-hidden="true">📝</span>' : '<span aria-hidden="true">⬇</span>'} ${esc(text)}</a>`;
+  const act = f ? `<p class="ch-act no-print">${btn('pdf', S.dl, 'btn-primary')}${F.office(f) ? ' ' + btn(F.office(f).ext, F.officeText(f, l), '') : ''}${l === 'en' ? '' : ' ' + btn('pdf', S.en_pdf, 'btn-ghost', 'en')}</p>` : '';
   const img = (x, lazy, alt) => `<img src="${up + file(x, 'webp')}" width="${size(x)[0]}" height="${size(x)[1]}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
   const card = x => `<li><a class="ch-card fo-card${x.wide ? ' fo-wide' : ''}" href="${f ? '../' : ''}${x.id}/">${img(x, true, '')}<b>${esc(F.name(x, l))}</b></a></li>`;
   const guide = f && f.guide ? `guides/${l === 'en' ? '' : l + '/'}${f.guide}/` : '';
@@ -36,7 +36,7 @@ function page(f, l) {
     body: f ? `<p class="fo-pic${f.wide ? ' fo-wide' : ''}"><a href="${up + file(f, 'pdf')}">${img(f, false, X.name + ' · ' + S.kicker)}</a></p>
     <section class="fo-has" aria-labelledby="fo-has-h">
       <h2 class="hub-h" id="fo-has-h">${esc(S.has)}</h2>
-      <ul>${F.parts(f.id, l).map(g => `<li>${g.map(esc).join(' · ')}</li>`).join('')}</ul>${f.xl ? `\n      <p class="ch-note">${esc(S.xnote)}</p>` : ''}
+      <ul>${F.parts(f.id, l).map(g => `<li>${g.map(esc).join(' · ')}</li>`).join('')}</ul>${F.office(f) ? `\n      <p class="ch-note">${esc(f.xl ? S.xnote : S.wnote)}</p>` : ''}
     </section>
     <section class="ch-tools no-print" aria-labelledby="ch-tools-h">
       <h2 class="hub-h" id="ch-tools-h">${esc(S.fill)}</h2>

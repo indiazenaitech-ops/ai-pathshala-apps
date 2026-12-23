@@ -134,9 +134,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   texts `tools/chart-word-strings.js`, pictures `tools/word-pics.js` (Noto emoji or our own drawings; run it after adding a word: it writes
   `shared/img/words/`). Then `charts_pdf.js --only <id>` and `build_all.js`. A new list = `LISTS` + `IDS`/`names` + one line in `tools/charts.js`.
 - **Blank forms** (24 Dec): `forms/` and `forms/<id>/` in 12 languages: attendance sheet, fee receipt, salary slip, rent receipt, class
-  timetable, each as an A4 PDF, three of them as Excel files with working totals. The labels come from the tool that fills the same form
+  timetable, question paper, each as an A4 PDF, three of them as Excel files with working totals, the question paper as a Word file. The labels come from the tool that fills the same form
   (`apps/<slug>/strings.js`). Data and layout `tools/forms.js`, texts `tools/form-strings.js`, pages `tools/build_forms.js` (part of
-  `build_all.js`), files `node tools/forms_pdf.js [--only ids --lang codes]` (Excel: `tools/forms_xlsx.py`). The assistant opens them for
+  `build_all.js`), files `node tools/forms_pdf.js [--only ids --lang codes]` (Excel: `tools/forms_xlsx.py`, Word: `tools/forms_docx.py`). The assistant opens them for
   "salary slip format", "blank attendance sheet"; "salary slip" alone still opens the tool.
 - **Calendar 2027** (24 Dec): `calendar-2027/` in 12 languages: months and holidays as text, the year on one A4 page and 12 month sheets as
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
