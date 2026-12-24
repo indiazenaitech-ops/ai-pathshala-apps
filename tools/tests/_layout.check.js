@@ -21,14 +21,19 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
   }
   for (const u of ['', 'hi/']) for (const w of [360, 800, 1100, 1280]) jobs.push([u, w, false]);
   for (const l of LANGS) for (const w of [360, 390]) for (const u of [`guides/${l}leave-application-format/`, l + 'apps/age-date-calculator/', l + 'schools.html', 'legal/privacy.html?lang=' + (l.slice(0, 2) || 'en')]) jobs.push([u, w, false]);
-  const n = jobs.length, bad = [], b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
+  /* pages without an animated start are opened once and then measured at each width; phones (under 400) always get their own fresh page */
+  const n = jobs.length, groups = [], byUrl = {};
+  for (const [u, w, isHome] of jobs) if (isHome || w < 400 || /^(hi\/)?$/.test(u)) groups.push([u, [w], isHome]); else (byUrl[u] = byUrl[u] || (groups.push([u, [], false]), groups[groups.length - 1]))[1].push(w);
+  let measured = 0; const bad = [], b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
   const worker = async () => {
-    for (let j; (j = jobs.shift());) {
-      const [u, w, isHome] = j, c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
+    for (let j; (j = groups.shift());) {
+      const [u, widths, isHome] = j; let w = widths[0]; const c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
       try {
         await p.goto(B + u); await p.waitForFunction(() => window.EDU_READY || document.querySelector('#stage, canvas'), null, { timeout: 9000 }).catch(() => { }); await p.waitForTimeout(isHome || /^(hi\/)?$/.test(u) ? 1300 : 250);
         /* measure the page as people see it: with its own letters, not the stand-in font of the first moment */
         await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))])); await p.waitForTimeout(120);
+        for (w of widths) {
+        if (w !== widths[0]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(150); }
         const r = await p.evaluate(isHome => {
           const over = document.documentElement.scrollWidth - document.documentElement.clientWidth; let hit = [];
           const h = isHome && document.querySelector('.lib-hero h1');
@@ -43,7 +48,8 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
         if (r.over > 0) bad.push(`${u || '/'} at ${w} px is ${r.over} px too wide`);
         if (r.hit.length) bad.push(`${u || '/'} at ${w} px: icons ${r.hit} cover the headline`);
         if (r.rows > 2) bad.push(`${u || '/'} at ${w} px: the header takes ${r.rows} rows`);
-        if (r.empty || r.noHead) bad.push(`${u || '/'} at ${w} px did not load`);
+        if (r.empty || r.noHead) bad.push(`${u || '/'} at ${w} px did not load`); measured++;
+        }
       } catch (e) { bad.push(`${u || '/'} at ${w} px: ${e.message.split('\n')[0]}`); }
       await c.close();
     }
@@ -51,6 +57,6 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
   await Promise.all(Array.from({ length: 10 }, worker));
   await b.close(); srv.close();
   bad.sort().forEach(x => console.log('FAIL  ' + x));
-  console.log(`=== layout: ${bad.length ? 'FAIL' : 'PASS'} (${n} pages measured, ${bad.length} problems) ===`);
-  process.exit(bad.length ? 1 : 0);
+  console.log(`=== layout: ${bad.length ? 'FAIL' : 'PASS'} (${measured} of ${n} pages measured, ${bad.length} problems) ===`);
+  process.exit(bad.length || measured !== n ? 1 : 0);
 })();

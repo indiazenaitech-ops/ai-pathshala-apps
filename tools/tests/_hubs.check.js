@@ -51,9 +51,11 @@ const exists = (base, href) => {
     return { ctx, page, errs };
   };
 
+  /* several pages at the same time; each has its own browser context, so they do not touch each other */
+  const pool = async (jobs, fn) => { await Promise.all(Array.from({ length: 6 }, async () => { for (let j; (j = jobs.shift());) await fn(...j); })); };
+
   /* ---------- topic pages ---------- */
-  for (const l of LANGS) for (const h of H.HUBS) {
-    if (!ALL && !FULL.includes(l) && !SAMPLE.includes(h.id)) continue;
+  await pool(LANGS.flatMap(l => H.HUBS.filter(h => ALL || FULL.includes(l) || SAMPLE.includes(h.id)).map(h => [l, h])), async (l, h) => {
     const rel = H.path(h.id, l), where = rel;
     const staticTitle = ((fs.readFileSync(path.join(ROOT, rel, 'index.html'), 'utf8').match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
     const { ctx, page, errs } = await open(rel + (l === 'en' ? '?lang=en' : ''));
@@ -75,7 +77,7 @@ const exists = (base, href) => {
     check(!dead.length, `${where}: ${dead.length} links lead nowhere: ${dead.slice(0, 3).join(' ')}`);
     if (['pdf-tools', 'for-students', 'all-tools'].includes(h.id) && FULL.includes(l)) await page.screenshot({ path: path.join(SHOTS, `${h.id}-${l}-mobile.png`), fullPage: h.id !== 'all-tools' });
     await ctx.close();
-  }
+  });
 
   /* ---------- "search in this list" + language switch ---------- */
   {
@@ -109,7 +111,7 @@ const exists = (base, href) => {
   }
 
   /* ---------- home page ---------- */
-  for (const l of FULL) for (const rel of [`library.html?lang=${l}`].concat(l === 'en' ? [] : [l === 'hi' ? 'hi/library.html' : l + '/'])) {
+  await pool(FULL.flatMap(l => [`library.html?lang=${l}`].concat(l === 'en' ? [] : [l === 'hi' ? 'hi/library.html' : l + '/']).map(rel => [l, rel])), async (l, rel) => {
     const where = 'home ' + rel;
     const { ctx, page, errs } = await open(rel);
     await page.waitForFunction(() => !!window.EDU_CAT && window.EDU_CAT.lang === document.documentElement.lang, null, { timeout: 8000 }).catch(() => errors.push(where + ': the search data (catalog/<lang>.js) did not load'));
@@ -143,7 +145,7 @@ const exists = (base, href) => {
     check(!c.browse && c.results && c.q === '', `${where}: clearing the search does not bring the navigation back`);
     if (rel.startsWith('library')) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(SHOTS, `home-${l}-mobile.png`), fullPage: true }); }
     await ctx.close();
-  }
+  });
   for (const [rel, want] of [['index.html?cat=math', 'free/maths-tools/'], ['hi/?cat=everyday', 'hi/free/everyday-tools/'], ['index.html?for=business', 'free/business-tools/']]) {
     const { ctx, page } = await open(rel); await page.waitForTimeout(600);
     check(page.url().slice(base.length).split('?')[0] === want, `old link ${rel} should open ${want}, opened ${page.url().slice(base.length)}`);
