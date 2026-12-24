@@ -143,6 +143,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   as PDF and Word. The wording comes from the Application & Letter Writer (`apps/application-letter-writer/content.js`), so page and tool say the same. Which letters:
   `tools/letters.js`, texts `tools/letter-strings.js`, pages `tools/build_letters.js` (part of `build_all.js`), files `node tools/letters_pdf.js [--lang codes]`
   (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters stay in their guide.
+- **Ready speeches** (24 Dec): `speeches/republic-day-speech/` in 12 languages: 10 lines, a 1-minute and a 2 to 3 minute speech to copy, print or download (PDF, Word).
+  Texts `tools/speech-strings.js`, data `tools/speeches.js` (set `YEAR` to the next year after each 26 January), pages `tools/build_speeches.js` (part of `build_all.js`),
+  files `node tools/letters_pdf.js --set speeches`. A new speech (15 August, Teachers' Day ...) = texts + one entry in `PAGES`. Check: `tools/tests/_letters.check.js`.
 - **Calendar 2027** (24 Dec): `calendar-2027/` in 12 languages: months and holidays as text, the year on one A4 page and 12 month sheets as
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
   `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July

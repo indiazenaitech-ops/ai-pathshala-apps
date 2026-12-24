@@ -4,17 +4,10 @@
  * Which letters: tools/letters.js; texts: tools/letter-strings.js; the files in letters/files/: tools/letters_pdf.js.
  * Page frame: tools/page_shell.js, look: shared/chart.css, copy and print buttons: shared/hub.js. Generated files: never edit by hand. */
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const COMMON = require('./common_words');
 const X = require('./letters'), F = require('./forms'), B = require('./site_blocks'), P = require('./page_shell');
 const { SITE, LANGS, esc, brandOf } = B, T = X.T;
 const bySlug = Object.fromEntries(B.load('catalog.js', 'EDU_CATALOG').map(a => [a.slug, a]));
-/* "Copy" as the whole site says it (shared/edu.js) */
-const COMMON = (() => {
-  const no = () => { }, el = { setAttribute: no, getAttribute: () => null, removeAttribute: no, style: { setProperty: no }, appendChild: no, classList: { add: no } };
-  const sb = { document: { currentScript: null, documentElement: el, createElement: () => el, addEventListener: no, head: el, body: el, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null },
-    navigator: { languages: ['en'] }, location: { search: '', href: 'http://localhost/', protocol: 'http:' }, localStorage: { getItem: () => null, setItem: no, removeItem: no }, URLSearchParams, console };
-  sb.window = sb.self = sb; vm.runInNewContext(fs.readFileSync(path.join(B.ROOT, 'shared', 'edu.js'), 'utf8'), sb); return sb.EDU.COMMON;
-})();
 const WORD = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', LEAVE_DIR = 'leave-application-format/';
 
 { const bad = [];
