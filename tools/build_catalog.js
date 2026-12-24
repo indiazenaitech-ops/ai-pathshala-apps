@@ -214,6 +214,9 @@ for (const l of OTHER) {
 /* blank forms (tools/build_forms.js) */
 { const F = require('./forms'), files = ['tools/forms.js', 'tools/form-strings.js', 'forms/files/'];
   for (const l of LANGS) for (const id of ['', ...F.IDS]) if (fs.existsSync(path.join(ROOT, F.pathOf(id, l), 'index.html'))) add(F.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
+/* ready letters (tools/build_letters.js) */
+{ const X = require('./letters'), files = ['tools/letters.js', 'tools/letter-strings.js', 'letters/files/', 'apps/application-letter-writer/content.js'];
+  for (const l of LANGS) for (const id of ['', ...X.IDS]) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
 /* the calendar (tools/build_calendar.js) */
 { const K = require('./calendar'), files = ['tools/calendar.js', K.DIR + 'files/']; for (const l of LANGS) if (fs.existsSync(path.join(ROOT, K.pathOf(l), 'index.html'))) add(K.pathOf(l), '0.9', ...files); }
 /* free how-to guides, one static page per language (guides/index.html, guides/<slug>/, guides/<lang>/, guides/<lang>/<slug>/;

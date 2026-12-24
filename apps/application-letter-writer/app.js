@@ -18,8 +18,8 @@
      close: which closing line of the language to use */
   var GROUPS = [
     ['g_leave', ['leave_school', 'leave_college', 'leave_office', 'sick_leave']],
-    ['g_bank', ['bank_passbook', 'bank_address', 'bank_close']],
-    ['g_school', ['tc_request', 'fee_concession']],
+    ['g_bank', ['bank_passbook', 'bank_mobile', 'bank_address', 'bank_close']],
+    ['g_school', ['tc_request', 'bonafide', 'fee_concession']],
     ['g_complaint', ['complaint_electricity', 'complaint_municipal']],
     ['g_job', ['job_application', 'resignation', 'experience_certificate']]
   ];
@@ -29,9 +29,11 @@
     leave_office: { org: 'company', f: ['desig', 'from', 'todate', 'reason'] },
     sick_leave: { org: 'company', f: ['from', 'todate', 'illness'] },
     bank_passbook: { org: 'bank', f: ['acc', 'item', 'reason'] },
+    bank_mobile: { org: 'bank', f: ['acc', 'newmob'] },
     bank_address: { org: 'bank', f: ['acc', 'newaddr'] },
     bank_close: { org: 'bank', f: ['acc', 'reason'] },
     tc_request: { org: 'school', close: 'close_st', f: ['cls', 'roll', 'reason'] },
+    bonafide: { org: 'school', close: 'close_st', f: ['cls', 'roll', 'reason'] },
     fee_concession: { org: 'school', close: 'close_st', f: ['cls', 'roll', 'reason'] },
     complaint_electricity: { org: 'elec', f: ['cons', 'addr', 'since', 'problem'] },
     complaint_municipal: { org: 'muni', f: ['addr', 'since', 'problem'] },
@@ -51,7 +53,7 @@
     from: { kind: 'date', half: true }, todate: { kind: 'date', half: true },
     since: { kind: 'date' }, lastday: { kind: 'date' }, wfrom: { kind: 'date', half: true }, wto: { kind: 'date', half: true },
     reason: { kind: 'text', perType: true }, illness: { kind: 'text', perType: true }, problem: { kind: 'area', perType: true },
-    acc: { kind: 'text' }, item: { kind: 'item' }, newaddr: { kind: 'area' }, addr: { kind: 'area' }, cons: { kind: 'text' },
+    acc: { kind: 'text' }, item: { kind: 'item' }, newmob: { kind: 'text' }, newaddr: { kind: 'area' }, addr: { kind: 'area' }, cons: { kind: 'text' },
     post: { kind: 'text' }, qual: { kind: 'text' }, exp: { kind: 'text' },
     mobile: { kind: 'text' }
   };
@@ -66,6 +68,9 @@
   if (!TYPES[state.type]) state.type = 'leave_school';
   if (state.ll !== 'auto' && !C[state.ll]) state.ll = 'auto';
   if (!state.v || typeof state.v !== 'object') state.v = {};
+  /* &item=atm: the passbook letter, for an ATM card (links from /letters/) */
+  var item = (/[?&]item=(atm|passbook)\b/.exec(location.search) || [])[1];
+  if (item) state.v.item = item;
   function save() { store.set('state', state); }
 
   function letterLang() { return state.ll === 'auto' ? (C[EDU.lang] ? EDU.lang : 'en') : state.ll; }
@@ -125,6 +130,7 @@
       case 'desig': return c.s_desig;
       case 'reason': case 'illness': case 'problem': return tt.s.reason || '';
       case 'acc': return '00000000000';
+      case 'newmob': return '0000000000';
       case 'cons': return '000000';
       case 'addr': case 'newaddr': return c.s_addr;
       case 'post': case 'qual': case 'exp': return tt.s[key] || '';
@@ -159,6 +165,7 @@
     if (has.acc) map.acc = val('acc');
     if (has.cons) map.cons = val('cons');
     if (has.addr) map.addr = val('addr');
+    if (has.newmob) map.mob = val('newmob');
     if (has.newaddr) map.addr = val('newaddr');
     if (has.item) map.item = c[raw('item')];
     ['post', 'qual', 'exp'].forEach(function (k) { if (has[k]) map[k] = val(k); });

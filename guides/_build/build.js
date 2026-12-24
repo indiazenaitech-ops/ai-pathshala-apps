@@ -236,7 +236,7 @@ function lettersBlock(gd, L, P) {
       <h2 id="g-let-h">${esc(w.h)}</h2>
       <p class="g-let-p">${esc(w.p)}</p>
       <ol class="g-let-toc">${list.map(l => `<li><a href="#letter-${l.n}">${esc(l.title)}</a></li>`).join('')}</ol>
-      <p class="g-btns"><a class="btn" href="${P.up}${pdf}" download><span aria-hidden="true">📄</span> ${esc(w.pdf)}</a></p>
+      <p class="g-btns"><a class="btn" href="${P.up}${pdf}" download><span aria-hidden="true">📄</span> ${esc(w.pdf)}</a> <a class="btn" href="${P.up}${L === 'en' ? '' : L + '/'}letters/"><span aria-hidden="true">✉️</span> ${esc(require('../../tools/letter-strings').T[L].more)}</a></p>
       <div class="g-let-grid">${list.map(l => `
         <article class="card g-letter" id="letter-${l.n}">
           <h3>${esc(l.title)}</h3>

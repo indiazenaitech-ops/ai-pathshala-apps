@@ -9,16 +9,16 @@
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
-const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F0 = require('./forms'), K0 = require('./calendar'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F0 = require('./forms'), X0 = require('./letters'), K0 = require('./calendar'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
 const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
 const PAGES_L = ['en', 'hi'];
 /* the topic pages, in three groups, with the names the site uses */
-/* items: [address, name, picture]; the last three groups are the language pages, the printable charts and the blank forms */
+/* items: [address, name, picture]; the last four groups are the language pages, the printable charts, the blank forms and the ready letters */
 const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]) }))
-  .concat({ h: D.T[l].crumb, items: D.targets(l).map(x => ['learn/' + D.SLUG[x] + '/', D.card(l, x), 'app3d/indian-languages-phrasebook']) }, { h: C.T[l].crumb, items: [[K0.DIR, K0.T[l].name, 'app3d/holiday-planner']].concat(C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic])) }, { h: F0.T[l].crumb, items: F0.FORMS.map(f => ['forms/' + f.id + '/', F0.name(f, l), 'app3d/' + f.app]) });
+  .concat({ h: D.T[l].crumb, items: D.targets(l).map(x => ['learn/' + D.SLUG[x] + '/', D.card(l, x), 'app3d/indian-languages-phrasebook']) }, { h: C.T[l].crumb, items: [[K0.DIR, K0.T[l].name, 'app3d/holiday-planner']].concat(C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic])) }, { h: F0.T[l].crumb, items: F0.FORMS.map(f => ['forms/' + f.id + '/', F0.name(f, l), 'app3d/' + f.app]) }, { h: X0.T[l].crumb, items: X0.PAGES.map(p => ['letters/' + p.id + '/', X0.name(p, l), 'app3d/' + (p.id === 'job-application' || p.id === 'resignation-letter' ? p.more[0] : X0.APP)]) });
 const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
 
 /* ---------- the pages behind "More" ---------- */

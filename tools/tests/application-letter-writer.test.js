@@ -11,7 +11,7 @@ module.exports = async function ({ page, lang, expect }) {
   expect(await ds('sample') === '1', 'starts in sample mode');
   expect(!(await hidden('#sampleBanner')), 'sample banner is shown');
   expect(await ds('lang') === lang, 'letter language follows the app language at first, got ' + await ds('lang'));
-  expect((await page.$$eval('#type option', (o) => o.length)) === 14, '14 letter types');
+  expect((await page.$$eval('#type option', (o) => o.length)) === 16, '16 letter types');
   expect((await page.$$eval('#letterLang option', (o) => o.length)) === 13, 'same-as-app + 12 letter languages');
   const sample = await text();
   expect(!/[{}]|undefined|__________/.test(sample), 'sample letter has no gaps: ' + sample.slice(0, 80));

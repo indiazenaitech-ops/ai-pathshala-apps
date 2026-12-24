@@ -7778,6 +7778,8 @@ window.EDU_CATALOG = [
    "prarthana patra",
    "bank application",
    "passbook",
+   "mobile number change",
+   "bonafide certificate",
    "atm card",
    "address change",
    "account closure",

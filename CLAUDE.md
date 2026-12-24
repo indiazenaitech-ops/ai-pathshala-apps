@@ -139,6 +139,10 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   (`apps/<slug>/strings.js`). Data and layout `tools/forms.js`, texts `tools/form-strings.js`, pages `tools/build_forms.js` (part of
   `build_all.js`), files `node tools/forms_pdf.js [--only ids --lang codes]` (Excel: `tools/forms_xlsx.py`, Word: `tools/forms_docx.py`). The assistant opens them for
   "salary slip format", "blank attendance sheet"; "salary slip" alone still opens the tool.
+- **Ready letters** (24 Dec): `letters/` and `letters/<id>/` in 12 languages: bank, school, job, resignation, complaint; 16 letters to copy or print, each page also
+  as PDF and Word. The wording comes from the Application & Letter Writer (`apps/application-letter-writer/content.js`), so page and tool say the same. Which letters:
+  `tools/letters.js`, texts `tools/letter-strings.js`, pages `tools/build_letters.js` (part of `build_all.js`), files `node tools/letters_pdf.js [--lang codes]`
+  (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters stay in their guide.
 - **Calendar 2027** (24 Dec): `calendar-2027/` in 12 languages: months and holidays as text, the year on one A4 page and 12 month sheets as
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
   `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July

@@ -17,7 +17,7 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
   for (const l of LANGS) {
     const home = l === '' || l === 'hi/' ? l + 'library.html' : l;
     for (const w of [360, 800, 1100, 1280, 1440, 1920]) jobs.push([home, w, true]);
-    for (const u of ['about.html', 'free/pdf-tools/', 'charts/barakhadi/', 'calendar-2027/', 'forms/attendance-sheet/', l === 'ta/' ? 'learn/malayalam/' : 'learn/tamil/']) for (const w of [360, 800, 1100, 1280]) jobs.push([l + u, w, false]);
+    for (const u of ['about.html', 'free/pdf-tools/', 'charts/barakhadi/', 'letters/', 'letters/bank-application/', 'calendar-2027/', 'forms/attendance-sheet/', l === 'ta/' ? 'learn/malayalam/' : 'learn/tamil/']) for (const w of [360, 800, 1100, 1280]) jobs.push([l + u, w, false]);
   }
   for (const u of ['', 'hi/']) for (const w of [360, 800, 1100, 1280]) jobs.push([u, w, false]);
   for (const l of LANGS) for (const w of [360, 390]) for (const u of [`guides/${l}leave-application-format/`, l + 'apps/age-date-calculator/', l + 'schools.html', 'legal/privacy.html?lang=' + (l.slice(0, 2) || 'en')]) jobs.push([u, w, false]);

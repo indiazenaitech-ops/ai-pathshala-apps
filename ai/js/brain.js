@@ -167,8 +167,10 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     if (!s) return { say: L.empty, items: [] };
 
     if (is(/^(stop|quiet|cancel|bas|chup|ruko|रुको|बस|चुप)( now| please)?$/)) return { say: '', items: [], action: { stop: true } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$|^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
-    if (is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$|^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
+    /* "can you speak in hindi" changes the language; "bank application in hindi" is a search: every other word must be about talking */
+    const onlyTalk = s.split(' ').every(w => /^(in|to|speak|speaking|switch|change|talk|talking|reply|answer|continue|chat|say|hindi|english|language|the|it|me|with|you|u|we|i|can|could|will|would|want|like|let|lets|us|s|do|please|pls|now|only|this|site|website|page|everything|all|again|back|show|see|open|use|ok|okay|hey|hi|hello|from)$/.test(w));
+    if ((onlyTalk && is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$/) || is(/^hindi$|^hindi (me|mein) (bolo|baat karo)|^हिंदी|^हिन्दी|हिंदी में (बोलो|बात)/)) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
+    if ((onlyTalk && is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$/) || is(/^english$|अंग्रेजी में (बोलो|बात)|^अंग्रेजी$/)) && W.length <= 6 && !is(/typ|translat|convert|voice|letter|phrase|sentence|meaning|words?|vaky|वाक्य|khadi|varnamala|alphabet|number|counting|ginti|chart|names?\b|naam|fruit|vegetable|animal|bird|colou?r|months?\b|days?\b|नाम|बारहखडी|बाराखडी|वर्णमाला|गिनती|पहाडे|पहाडा|चार्ट/)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
 
     /* following up on the cards on screen */
     if (last.length) {
@@ -214,6 +216,14 @@ export function createBrain({ apps, videos, popular = [], strings }) {
       if (form) return { say: L.opening, items: [], action: { href: 'forms/' + form[0] + '/', label: 'form' } };
       if (is(/\bblank forms?\b|खाली फॉर्म/)) return { say: L.opening, items: [], action: { href: 'forms/', label: 'form' } };
     }
+    /* the ready letters (/letters/): "bank application in hindi", "TC application", "resignation letter format"; "write / make" and leave letters stay with the tool */
+    if (!is(/\b(maker?|writer?|create|generat\w*|banao|bana[no]a?|leave|chh?utti|loan|form|jobs?|naukri)\b|बनाओ|बनाना|बनानी|छुट्टी|अवकाश|लोन|नौकरी/) && is(/\b(applications?|letters?|format|sample|aa?vedan|prarth?na|patra|arzi|arji|request)\b|एप्लीकेशन|एप्लिकेशन|आवेदन|प्रार्थना|पत्र|अर्जी|लेटर|फॉर्मेट/)) {
+      const letter = [['bank-application', /\b(bank|passbook|atm|branch manager)\b|बैंक|पासबुक|एटीएम|शाखा प्रबंधक/], ['school-application', /\b(tc|transfer certificate|bona ?fide|fees? (concession|maa?fi))\b|टीसी|स्थानांतरण|बोनाफाइड|फीस (माफी|में छूट)/],
+        ['resignation-letter', /\b(resign(ation|ing)?|istifa|isteefa|tyag ?patra|experience certificate)\b|इस्तीफा|त्यागपत्र|त्याग पत्र|अनुभव प्रमाण/], ['complaint-letter', /\b(complaint|complain|shikayat|shikayati)\b|शिकायत/]].find(f => is(f[1]));
+      if (letter) return { say: L.opening, items: [], action: { href: 'letters/' + letter[0] + '/', label: 'form' } };
+    }
+    if (is(/^(?!.*\b(maker?|writer?|create|generat\w*|banao|bana[no]a?)\b).*(\b(job|naukri) (application|ke liye (application|aa?vedan))\b.*\b(format|sample|pdf|word|letter|fresher)\b|\b(job|naukri) application letter\b|नौकरी के लिए (आवेदन|प्रार्थना) पत्र)/)) return { say: L.opening, items: [], action: { href: 'letters/job-application/', label: 'form' } };
+    if (is(/^(show |open )?(ready|sample) (letters?|applications?)$|^तैयार पत्र$/)) return { say: L.opening, items: [], action: { href: 'letters/', label: 'form' } };
     /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
     if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
       const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3]);

@@ -220,9 +220,24 @@ def resume(lang, d):
     w.doc.save(os.path.join(OUT, f'fresher-resume-{lang}.docx'))
 
 
+def letters(lang, d, fid):      # a person's own letters: one page each, our address is not on them
+    w = Paper(lang, d, False); s = w.doc.sections[0]
+    s.left_margin = s.right_margin = Mm(22); s.top_margin, s.bottom_margin = Mm(20), Mm(14)
+    for i, text in enumerate(d['letters']):
+        for k, block in enumerate(text.split('\n\n')):
+            for j, row in enumerate(block.split('\n')):
+                p = w.text(row, 12, before=0 if j else 9, after=0)
+                p.paragraph_format.line_spacing = 1.25
+                if i and not k and not j:
+                    p.paragraph_format.page_break_before = True
+    w.doc.save(os.path.join(OUT, f'{fid}-{lang}.docx'))
+
+
 MAKE, n = {'question-paper': paper, 'marriage-biodata': biodata, 'fresher-resume': resume}, 0
 for lang, forms in DATA.items():
     for fid, d in forms.items():
+        if fid.startswith('letters:'):      # tools/letters_pdf.js
+            letters(lang, d, fid[8:]); n += 1; continue
         if fid not in MAKE:
             sys.exit('no Word layout for ' + fid)
         MAKE[fid](lang, d); n += 1

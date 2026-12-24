@@ -41,6 +41,16 @@
   /* on a test server or a downloaded copy the links to other languages are made local (the HTML has the public ones) */
   if (location.hostname !== 'apnipathshala.ai') $$('.site-langs a[hreflang]').forEach(function (a) { a.setAttribute('href', pageIn(a.getAttribute('hreflang'))); });
 
+  /* ---- ready letters (/letters/): copy one, or print just that one ---- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-let]') : null, card = btn && btn.closest('.let-card'), root = document.documentElement;
+    if (!card) return;
+    if (btn.getAttribute('data-let') === 'copy') { EDU.copy(card.querySelector('.let-paper').textContent); return; }
+    card.classList.add('is-print'); root.classList.add('let-print-one');
+    window.addEventListener('afterprint', function done() { card.classList.remove('is-print'); root.classList.remove('let-print-one'); window.removeEventListener('afterprint', done); });
+    window.print();
+  });
+
   /* ---- search in this list ---- */
   var cards = $$('.hub-apps > li'), form = $('#hub-filter'), q = $('#hub-q'), nBox = $('#hub-n'), none = $('#hub-none');
   if (form && q && cards.length >= 10) {
