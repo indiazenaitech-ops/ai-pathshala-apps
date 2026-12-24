@@ -1,17 +1,23 @@
-/* Everything the AI assistant page (/ai/, /hi/ai/) shows and says, in English and Hindi. Tool names and descriptions come
+/* Everything the home page, the AI assistant, shows and says in English and Hindi. The other ten languages: lang/<code>.js, plain
+   data with the same texts plus the words people use when they ask; addLang() loads one. Tool names and descriptions come
    from the site's catalog. {n} is the number of tools, {about} the same rounded down to a five. After a change here:
    node tools/build_ai.js (it writes these words into the page's HTML as well). */
 export const SHELVES = ['learn-ai', 'everyday', 'business', 'marketing', 'teacher-tools', 'study-skills', 'math', 'science', 'coding', 'languages', 'data', 'digital-safety', 'games'];
 const first = (d, stop = '.') => {      /* the first sentence; "incl." and the like do not end one */
-  const re = /[.।:;](?=\s|$)/g; let m, out = d;
+  const re = /[.।۔:;](?=\s|$)/g; let m, out = d;
   while ((m = re.exec(d))) { const h = d.slice(0, m.index); if (/(^|[\s(])(incl|e\.g|i\.e|etc|vs|approx|no|rs)$/i.test(h)) continue; if (h.length > 23) out = h; break; }
-  return out.replace(/[.।:;,]$/, '') + stop;
+  return out.replace(/[.।۔:;,]$/, '') + stop;
 };
 
-const end = (t, stop = '.') => /[.?!।]$/.test(t) ? t : t + stop;      /* a title may end with its own question mark */
+const end = (t, stop = '.') => /[.?!।۔؟]$/.test(t) ? t : t + stop;      /* a title may end with its own question mark */
+
+/* the typeface of each language, and the short mark on its button at the top of the page */
+export const FONTS = { en: 'Anek Latin', hi: 'Anek Devanagari', mr: 'Anek Devanagari', bn: 'Anek Bangla', gu: 'Anek Gujarati', pa: 'Anek Gurmukhi', or: 'Anek Odia', ta: 'Anek Tamil', te: 'Anek Telugu', kn: 'Anek Kannada', ml: 'Anek Malayalam', ur: 'Noto Nastaliq Urdu' };
+export const MARK = { en: 'EN', hi: 'हिं', bn: 'বাং', mr: 'मरा', gu: 'ગુજ', pa: 'ਪੰ', or: 'ଓଡ଼ି', ta: 'தமி', te: 'తెలు', kn: 'ಕನ್ನ', ml: 'മല', ur: 'اردو' };
 
 export const STR = {
   en: {
+    rupees: 'rupees', times: 'times', og: 'Just say what you need',
     ui: {
       talk: 'Talk', explore: 'Explore', learn: 'Learn', more: 'More', speak: 'Speak', placeholder: 'Ask me, or tap the mic', send: 'Send', sound_on: 'Voice replies on', sound_off: 'Voice replies off',
       listening: 'Listening', thinking: 'Looking', heard: 'You', open: 'Open', open_x: n => 'Open ' + n, clear: 'Start again', prev: 'Previous card', next: 'Next card', turn: 'Turn over', turn_back: 'Turn back', as_list: 'See as a list', as_cards: 'See as cards', back_more: 'Back to More', copied: 'Copied', page_fail: 'This page did not load. Check the internet and open it again.', list_h: n => 'All ' + n + ' tools', close: 'Close',
@@ -46,6 +52,7 @@ export const STR = {
     cats: { 'learn-ai': 'Learn AI', everyday: 'Everyday tools', business: 'Work & business', marketing: 'Marketing & creators', 'teacher-tools': 'Teacher tools', 'study-skills': 'Study skills', math: 'Maths', science: 'Science', coding: 'Coding', languages: 'Languages & reading', data: 'Data & analytics', 'digital-safety': 'Digital safety', games: 'Games & fun' }
   },
   hi: {
+    rupees: 'रुपये', times: 'गुणा', og: 'बस काम बताइए',
     ui: {
       talk: 'बात करें', explore: 'देखें', learn: 'सीखें', more: 'मेन्यू', speak: 'बोलिए', placeholder: 'पूछिए, या माइक दबाइए', send: 'भेजें', sound_on: 'आवाज़ में जवाब चालू', sound_off: 'आवाज़ में जवाब बंद',
       listening: 'सुन रहा हूँ', thinking: 'ढूँढ रहा हूँ', heard: 'आप', open: 'खोलें', open_x: n => n + ' खोलें', clear: 'फिर से शुरू', prev: 'पिछला कार्ड', next: 'अगला कार्ड', turn: 'कार्ड पलटें', turn_back: 'वापस पलटें', as_list: 'सूची में देखें', as_cards: 'कार्ड में देखें', back_more: 'मेन्यू पर वापस', copied: 'कॉपी हो गया', page_fail: 'यह पेज नहीं खुला। इंटरनेट देखकर फिर से खोलिए।', list_h: n => 'सभी ' + n + ' टूल', close: 'बंद करें',
@@ -80,3 +87,28 @@ export const STR = {
     cats: { 'learn-ai': 'AI सीखें', everyday: 'रोज़ के काम', business: 'काम और बिज़नेस', marketing: 'मार्केटिंग और क्रिएटर', 'teacher-tools': 'शिक्षकों के टूल', 'study-skills': 'पढ़ाई के तरीके', math: 'गणित', science: 'विज्ञान', coding: 'कोडिंग', languages: 'भाषा और पढ़ना', data: 'डेटा', 'digital-safety': 'डिजिटल सुरक्षा', games: 'खेल' }
   }
 };
+
+/* a language file is plain data: "{n} tools" becomes a function of n */
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+/* Urdu: numbers keep their own order (18%, ₹4,500, 200 KB) inside right-to-left text */
+export const isolate = (t, l) => (l !== 'ur' || /\u2066/.test(t) ? t : String(t).replace(/(?:₹ ?)?\d(?:[\d,.:/×-]*\d)?%?(?: ?(?:KB|MB|GB|px|mm|cm)\b)?/g, m => '\u2066' + m + '\u2069'));
+export function fromData(D, l) {
+  if (l === 'ur') { const all = (v, k) => (['words', 'ends', 'nums', 'faq', 'og', 'stop'].includes(k) ? v : typeof v === 'string' ? isolate(v, l) : Array.isArray(v) ? v.map(x => all(x)) : Object.fromEntries(Object.entries(v).map(([q, x]) => [q, all(x, q)]))); D = all(D); }
+  const put = (t, v) => { const x = fill(t, v); return l === 'ur' ? isolate(x.replace(/[\u2066\u2069]/g, ''), l) : x; };
+  const S = D.stop, pick = (a, n) => a[n === 1 ? 0 : 1], usual = g => (g ? D.usual : '');
+  /* sums stay left to right inside Urdu */
+  const ltr = t => (l === 'ur' && !/\u2066/.test(t) ? '\u2066' + t + '\u2069' : t);
+  return Object.assign({}, D, {
+    ui: Object.assign({}, D.ui, { open_x: x => put(D.ui.open_x, { x }), list_h: n => put(D.ui.list_h, { n }), of: (a, b) => put(D.ui.of, { a, b }), min: n => put(D.ui.min, { n }) }),
+    greet: h => D.greet[h < 5 ? 0 : h < 12 ? 1 : h < 17 ? 2 : 3] + ' ' + D.ask,
+    onlyN: n => put(pick(D.onlyN, n), { n }), can: () => D.can,
+    time: d => put(D.time, { part: D.parts[d.getHours() < 4 || d.getHours() > 19 ? 0 : d.getHours() < 12 ? 1 : d.getHours() < 16 ? 2 : 3], time: ltr((d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0')) }),
+    date: d => put(D.date, { day: D.days[d.getDay()], d: d.getDate(), month: D.months[d.getMonth()], y: d.getFullYear() }),
+    surprise: (t, d) => put(D.surprise, { x: end(t, S) + ' ' + first(d, S) }), explore: n => put(D.explore, { n }), category: (c, n) => put(D.category, { c, n }),
+    lesson: (t, m) => put(D.lesson[m ? 0 : 1], { t, m }), best: (t, d, n) => end(t, S) + ' ' + first(d, S) + ' ' + put(pick(D.best, n), { n }), only: (t, d) => end(t, S) + ' ' + first(d, S),
+    gstAdd: (r, a, x, t, g) => put(D.gstAdd, { r, a, x, t, usual: usual(g) }), gstOut: (r, a, b, x, g) => put(D.gstOut, { r, a, b, x, usual: usual(g) }),
+    emi: (p, r, n, e, i) => put(D.emi, { p, r, n, e, i }), outOf: (a, b, p) => put(D.outOf, { a, b, p }), pctOf: (p, a, r) => put(D.pctOf, { p, a, r }), age: (y, m, d) => put(D.age, { y, m, d }),
+    sum: (e, v) => ltr(e + ' = ' + v)
+  });
+}
+export async function addLang(l) { if (!STR[l]) STR[l] = fromData((await import('./lang/' + l + '.js')).default, l); return STR[l]; }

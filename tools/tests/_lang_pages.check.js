@@ -26,7 +26,7 @@ const srv = http.createServer((q, r) => {
     const errs = []; pg.on('pageerror', e => errs.push(e.message));
     pg.on('requestfailed', q => { if (q.url().startsWith(base)) errs.push('failed ' + q.url()); });
     pg.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
-    await pg.goto(base + l + '/' + (l === 'hi' && !page ? 'library.html' : page),      /* the Hindi home page is the assistant: _ai.check.js */
+    await pg.goto(base + l + '/' + (page || 'library.html'),      /* the home page is the assistant: _ai.check.js, _ai_langs.check.js */
       { waitUntil: 'load' }); await pg.waitForTimeout(600);
     const s = await pg.evaluate(() => ({ lang: window.EDU && EDU.lang, html: document.documentElement.lang, dir: document.documentElement.dir,
       h: ((document.getElementById('edu-title') || {}).textContent || (document.getElementById('home-title') || {}).textContent || '').trim(),

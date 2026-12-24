@@ -105,7 +105,7 @@ for (const rel of indexable) {
   if (!hl.length) stat.noHreflang++;
   else {
     const teaches = (/^(?:\w\w\/)?learn\/([a-z]+)\/index\.html$/.exec(rel) || [])[1], SLUG = require('./learn').SLUG;      /* a page that teaches Tamil has no Tamil version */
-    const own = /^(hi\/)?ai\/index\.html$/.test(rel) ? ['en', 'hi'] : teaches ? LANGS.filter(l => SLUG[l] !== teaches) : LANGS;      /* the AI assistant page exists in English and Hindi */
+    const own = /^(hi\/)?ai\/index\.html$/.test(rel) ? ['en', 'hi'] : teaches ? LANGS.filter(l => SLUG[l] !== teaches) : LANGS;      /* the AI assistant page has its old address in English and Hindi */
     if (own.some(l => !p.hreflang[l]) || !p.hreflang['x-default']) { stat.hreflangIncomplete++; warn(rel, 'hreflang set is incomplete: ' + hl.join(' ')); }
     if (p.hreflang[p.lang] !== p.url) { stat.hreflangBroken++; err(rel, `hreflang ${p.lang} is not this page: ${p.hreflang[p.lang]}`); }
     for (const l of hl) {

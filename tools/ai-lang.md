@@ -1,0 +1,82 @@
+# A language file of the AI assistant: `ai/js/lang/<code>.js`
+
+The home page of apnipathshala.ai is a small talking assistant that runs in the browser (no AI model): it matches words to the
+site's more than 200 free tools, does sums and opens pages. English and Hindi are in `ai/js/strings.js`. Each of the other ten languages is
+one file of plain data: `export default { ... };`. No functions, no imports. UTF-8 without BOM, LF line ends.
+Check: `node tools/tests/_ai_lang.check.mjs <code>`; one question: `node tools/tests/_ai_lang.check.mjs <code> --ask "..."`.
+
+## 1. The texts
+Same keys as `STR.en` in `ai/js/strings.js`, same meaning. Read BOTH the English and the Hindi there. Where English has a function,
+the file has a text with {places}:
+
+    stop            the full stop of the language: '।' for bn, or, pa; '.' for mr, gu, ta, te, kn, ml; '۔' for ur
+    rupees, times   the word for rupees, and "times" as said in "12 times 8" (both are only read aloud)
+    og              "Just say what you need", for the share picture (short)
+    ui              every key of STR.en.ui except heard, thinking, close, no3d, page_desc (not used). open_x: '... {x} ...',
+                    list_h: '... {n} ...', of: '{a} of {b}', min: '{n} min'. more_p and visits keep {n}.
+                    app_name: the brand as this language's site writes it (COMMON.<code>.brand in shared/edu.js) + "assistant"
+    faq             5 pairs [question, answer]; the first answer keeps {n}. In "Which languages does it understand?" say: this
+                    language and English, typed or spoken, and that the tools work in 12 Indian languages
+    greet           4 greetings: after midnight, morning, afternoon, evening. ask: 'What do you need to get done?'
+    try             5 example questions, short (they are buttons, at most 30 characters): make a GST bill; 18% GST on 4,500;
+                    make a PDF smaller; how does UPI work; show me anything. Each MUST work when it is asked
+    micBlocked micNone micNet notHeard empty switched ("Now we speak <language>. What do you need?") opening more noMore hello thanks
+    who can learn course menu unknown divZero explore ({n})
+    onlyN           [for one card, for {n} cards]        best   ['One other fits too.', '{n} others fit too.'], said after the tool
+    time            'It is {part} {time}.' {time} is 6:05   parts  4 words that make sense before or after it: night, morning, afternoon, evening
+    date            {day} {d} {month} {y}                days   7, from Sunday     months  12, from January
+    surprise        'Try {x}' ({x} is the tool and what it does, it ends with its own full stop)      category '{c}: {n} tools. ...'
+    lesson          ['There is a {m} minute lesson on that: {t}', 'There is a short video on that: {t}'] ({t}: the title, English or Hindi)
+    gstAdd          {a} + {r}% GST: tax {x}, total {t}. {usual} stands where `usual` goes; it is empty when the person named a rate
+    gstOut          {a} includes {r}% GST: base {b}, tax {x}, {usual}         usual  e.g. ' (usual rate)' with its leading space
+    emi             loan {p}, {r}% interest, {n} months, EMI {e}, interest in all {i}
+    outOf {a} {b} {p}: "{a} out of {b} is {p}%."       pctOf {p} {a} {r}: "{p}% of {a} is {r}."        age {y} {m} {d}
+    cats            13 names. Use the names the site already has: cat_* / hub names in shared/home-strings.js (keep them short)
+
+How to write: the way a friendly, educated person talks to anyone: everyday words, short sentences, polite form. Words people really
+use (GST, PDF, EMI, UPI, photo, resume, tool as the site writes it in that language) rather than pure dictionary words. Translate the
+sense, not word by word. Digits 0-9 always. No dashes as punctuation. The assistant is a helper, not a person: avoid forms that give
+it a gender where the language allows it. Look how `catalog/<code>.js` and `shared/home-strings.js` say things and stay with the same terms.
+Never promise what the English does not say.
+
+## 2. The words people use: `words` and `ends`
+The rules in `ai/js/brain.js` know English, Hindi and romanised Hindi (Hinglish). `words` says which of THOSE words each word or phrase
+of this language stands for; the question is rewritten with them, in the order it was said, and then the same rules answer it:
+
+    words: {
+      _: 'words with no meaning here (please, I, want, one, for ...)|...',
+      'bill': 'বিল|বিলের',  'rent receipt': 'ভাড়ার রসিদ|...',  'kholo': 'খোলো|খুলুন|...',
+      'ka': 'এর|র',  'me se': 'এর মধ্যে|মধ্যে|থেকে'
+    },
+    ends: 'টা|টি|গুলো|এর|র|কে|তে'
+
+- The key is what the rules look for (read brain.js: the regular expressions in `ask` and `sums`, SYN, CAT_WORDS, STOP; tool names, tags
+  and descriptions in `catalog/en.js` are searched too). Several keys may be the same idea; one phrase may stand under one key only.
+- Longest phrase wins. A word that is not in the list stays as it is and is still looked for in the tools' names in this language.
+- `ends`: endings that may be taken off a word before it is looked up (case endings, plurals, emphasis), at most two, one after another.
+  Only regular ones; at least two letters of the word must remain. A star at the end of a word means any ending: 'ரசீத*'. At least 3 letters before
+  a star, and make sure no other common word begins that way.
+- Indian word order is the Hindi one, so use the Hinglish pattern words: "4500 ka 18%" (ka), "60 me se 45" (me se), "7 ka pahada",
+  "upi kaise kaam karta hai", "gst hatao" (remove), "9% 5 saal" (saal, mahine), numbers "lakh", "crore", "hazar", "sau", rupees "rupaye", "%": 'pratishat',
+  born 'janm', age 'umar', months 'january' ... 'december', sums 'plus', 'minus', 'guna', 'divided by', "how much is it" 'kitna hota hai'.
+- Digits of the script are turned into 0-9 by themselves; '₹', '%' and Latin words (PDF, GST) stay.
+- Put in: everyday spellings and spelling variants, spoken forms, polite and familiar verb forms, borrowed English words in this script
+  (কোয়েশ্চেন, ফটো, রেজ্যুমে ...), and the most common ways to type the language in Latin letters when they cannot be mistaken for an English or
+  Hindi word that means something else (e.g. 'venum' in Tamil).
+- Cover the whole site, not only the listed questions: go through every tool in `catalog/<code>.js` and ask yourself how somebody would ask
+  for it. A good file has 300 to 600 keys or more, with several ways each.
+- Names of the 12 languages: 'english', 'hindi', 'tamil', 'telugu', 'kannada', 'malayalam', 'marathi', 'bengali', 'gujarati', 'punjabi', 'odia', 'urdu'.
+  "Speak in Hindi" must become 'hindi mein bolo'.
+
+## 3. The questions: `tools/tests/ai-questions/<code>.json`
+`{ "<intent>": ["way 1", "way 2", "way 3"], ... }` for every intent in `tools/tests/ai-intents.json` ("en" is the question in English, the rest is
+what has to happen). Write them FIRST, the way real people say or type them, different from each other (not the same words reordered), at
+least one spoken/colloquial. Then make the words fit the questions, never the questions the words.
+Plus `"_tools"`: at least 40 pairs `["question", "slug"]` for tools all over the catalog (3 or more from every category), the slug that has to come
+first; `"slug|slug"` when two are just as right.
+
+## Added on 25 December
+- `nums`: a number of two words ("ఇరవై ఐదు") is found too. A number in words counts before a unit (lakh, percent, years), after the percent word, and in a sum of two numbers ("fifteen plus five"). No phrases such as 'rs 21' are needed for that.
+- "4 hazar 500" is 4,500; "15 pratishat 2000 ka", "2000 se 15 pratishat" and "1000 par 18 pratishat" are sums. "25 me se 10 reduce" is a minus; "reduce" alone stays a job for a photo or a PDF.
+- The key `something` stands for things the site does not do (songs, tickets, phone numbers): the answer is then "no tool yet" and not a card that only looks like it.
+- `_tools` in the questions file may have a third part: what the answer must say, e.g. `["...", "percentage-calculator", "300"]`.

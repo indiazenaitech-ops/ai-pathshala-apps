@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/* The home page in English (/) and Hindi (/hi/): the talking AI assistant, made from tools/ai-page.html, ai/js/strings.js
- * and the site's own texts. (The home page of the other ten languages is made from library.html by build_lang_pages.js.) Run by tools/build_all.js, so a new tool, video or changed text reaches it by itself.
+/* The home page in 12 languages (/, /hi/, /ta/ ...): the talking AI assistant, made from tools/ai-page.html, ai/js/strings.js
+ * (English, Hindi), ai/js/lang/<code>.js (the other ten) and the site's own texts. Run by tools/build_all.js, so a new tool, video or changed text reaches it by itself.
  *   node tools/build_ai.js
- * Writes: index.html, hi/index.html            the page, with its words, every tool, topic and lesson in plain HTML
+ * Writes: index.html, <language>/index.html    the page, with its words, every tool, topic and lesson in plain HTML
  *         ai/index.html, hi/ai/index.html      its first address (22 December 2026): these only lead to the home page
  *         ai/data/videos.json                  the lessons, from shared/videos.js
- *         ai/data/pages-en.json, pages-hi.json the pages behind "More", from shared/*-strings.js and legal/
+ *         ai/data/pages-<language>.json        the pages behind "More", from shared/*-strings.js and legal/
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
@@ -14,7 +14,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
 const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\\s\\S]*?\\n\\s*\\]);').exec(read(file)); if (!m) throw new Error(name + ' not found in ' + file); return new Function('return ' + m[1])(); };
-const PAGES_L = ['en', 'hi'];
+const ONLY = process.argv.slice(2).filter(a => /^[a-z]{2}$/.test(a)), PAGES_L = B.LANGS.filter(l => l === 'en' || !ONLY.length || ONLY.includes(l));      /* node tools/build_ai.js ta ur : only these (and English) */
 /* the topic pages, in three groups, with the names the site uses */
 /* items: [address, name, picture]; the last four groups are the language pages, the printable charts, the blank forms and the ready letters */
 const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]) }))
@@ -85,7 +85,9 @@ function morePages() {
 
 /* ---------- the page itself ---------- */
 (async () => {
-  const { STR, SHELVES } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href);
+  const { STR, SHELVES, FONTS, MARK, addLang } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href);
+  for (const l of PAGES_L) await addLang(l);
+  const RECORDED = ['en', 'hi'];      /* as in ai/js/voice.js: these open with a Start button */
   const apps = load('catalog.js', 'EDU_CATALOG'), n = apps.length, about = roundCount(n);
   const videos = listIn('shared/videos.js', 'VIDEOS').map(v => ({ id: v.id, lang: v.lang, cat: v.cat, title: v.title, min: v.min || 0, app: v.app || '', from: v.from || '' }));
   write('ai/data/videos.json', '[\n' + videos.map(v => JSON.stringify(v)).join(',\n') + '\n]\n');
@@ -94,8 +96,8 @@ function morePages() {
 
   const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/');
   const home = Object.fromEntries(PAGES_L.map(l => [l, { title: B.hs(l, 'doc_title', { n: about }), desc: B.hs(l, 'doc_desc', { n: about }), h1: B.hs(l, 'lib_title', { n }) }]));
-  /* Runs before anything is drawn. The page itself speaks English and Hindi: people who chose (or whose phone uses) one of
-     the other ten languages go to that language's home page, as before. A downloaded copy (file://) cannot run modules,
+  /* Runs before anything is drawn. On the English page: people who chose (or whose phone uses) another of our languages go to
+     that language's home page. A downloaded copy (file://) cannot run modules,
      and old links to a category or to "My tools" belong to library.html. */
   const router = me => `(function () {
     var L = location, q = new URLSearchParams(L.search), codes = ${JSON.stringify(B.LANGS)}, me = '${me}', want = q.get('lang'), get = function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } };
@@ -125,14 +127,17 @@ function morePages() {
     const list = shelves.map(([c, as]) => `      <section data-cat="${c}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
     const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
-    const fill = { lang: l, n, head, up, ai, router: router(l), h1: esc(h1), h1_en: esc(home.en.h1), h1_hi: esc(home.hi.h1), title_en: esc(home.en.title), title_hi: esc(home.hi.title), first: esc(ui.gate_h),
+    const own = l === 'en' ? 'hi' : l;        /* the page changes between English and this one without loading (PAIR in ai/js/main.js) */
+    const fill = { lang: l, dir: l === 'ur' ? 'rtl' : 'ltr', n, head, up, ai, router: router(l), h1: esc(h1), h1_en: esc(home.en.h1), h1_own: esc(home[own].h1), title_en: esc(home.en.title), title_own: esc(home[own].title), first: esc(RECORDED.includes(l) ? ui.gate_h : S.hello),
+      own, own_name: B.NATIVE[own], own_mark: MARK[own], font: FONTS[own].replace(/ /g, '+'), words: own === 'hi' ? '' : `<link rel="modulepreload" href="${ai}js/lang/${own}.js">`, langs_h: esc(ui.langs_h), talk: esc(ui.talk), explore: esc(ui.explore), ask: esc(ui.placeholder),
       topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([to, name, pic]) => `<li><a href="${to}"><img src="${up}shared/img/${pic}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
       langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });
     h = h.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, k, close) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return open + esc(put(ui[k])) + close; });
     write((l === 'en' ? '' : l + '/') + 'index.html', h);
+    if (l !== 'en' && l !== 'hi') continue;
     const to = l === 'en' ? '/' : '/' + l + '/';
     write(to.slice(1) + 'ai/index.html', `<!doctype html>\n<html lang="${l}">\n<!-- made by tools/build_ai.js: the assistant is the home page now -->\n<head>\n  <meta charset="utf-8">\n  <title>${esc(title)}</title>\n  <link rel="canonical" href="${url(l)}">\n  <script>location.replace('${to}' + location.search + location.hash);</script>\n  <meta http-equiv="refresh" content="0; url=${to}">\n</head>\n<body><p><a href="${to}">${esc(title)}</a></p></body>\n</html>\n`);
   }
-  console.log(`home page: ${n} tools, ${videos.filter(v => v.min).length} full lessons, English and Hindi`);
+  console.log(`home page: ${n} tools, ${videos.filter(v => v.min).length} full lessons, ${PAGES_L.length} languages`);
 })().catch(e => { console.error(e); process.exit(1); });

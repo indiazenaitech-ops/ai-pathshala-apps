@@ -80,7 +80,10 @@ export function createScene(canvas, opt) {
   const TW = small ? 400 : 444, TH = Math.round(TW / ASPECT), aniso = renderer.capabilities.getMaxAnisotropy();
   const sideMats = {}, imgs = new Map();
   const sideMat = c => sideMats[c] || (sideMats[c] = new THREE.MeshStandardMaterial({ color: new THREE.Color(CAT_LOOK[c][0]).multiplyScalar(.62), roughness: .45 }));
-  const FONT = () => (opt.lang() === 'hi' ? '"Anek Devanagari","Anek Latin"' : '"Anek Latin","Anek Devanagari"') + ',"Nirmala UI",system-ui,sans-serif';
+  const FONT = () => (rtl() ? '"Anek Latin","' + opt.font() + '",' : '"' + opt.font() + '","Anek Latin",') + '"Anek Devanagari","Nirmala UI",system-ui,sans-serif';
+  /* line heights: Indian letters are taller than Latin ones, and Urdu's Nastaliq is far taller and smaller */
+  const tight = (en, other, ur) => (opt.lang() === 'en' ? en : opt.lang() === 'ur' ? ur : other), rtl = () => opt.lang() === 'ur';
+  const print = (x, t, y) => { if (rtl()) { x.direction = 'rtl'; x.textAlign = 'right'; x.fillText(t, 412, y); } else x.fillText(t, 32, y); };
 
   function wrap(x, text, width) { const out = []; let line = ''; text.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width <= width || !line) line = t; else { out.push(line); line = w; } }); if (line) out.push(line); return out; }
   function fit(x, text, width, maxLines, size, weight, min) { for (let s = size; ; s -= 2) { x.font = weight + ' ' + s + 'px ' + FONT(); const l = wrap(x, text, width); if ((l.length <= maxLines && l.every(t => x.measureText(t).width <= width)) || s <= min) { if (l.length > maxLines) { l.length = maxLines; l[maxLines - 1] = l[maxLines - 1].replace(/.{1,2}$/, '') + '…'; } return { l, s }; } } }
@@ -93,8 +96,8 @@ export function createScene(canvas, opt) {
     x.fillStyle = bg; x.fillRect(0, 0, 444, 600);
     x.save(); x.globalAlpha = .13; x.fillStyle = ink; x.beginPath(); x.arc(330, 470, 214, 0, 7); x.fill(); x.restore();
     x.fillStyle = ink; x.textBaseline = 'alphabetic';
-    const big = d.type === 'video' ? 46 : 60, f = fit(x, d.title, 380, d.type === 'video' ? 6 : 4, big, 700, 32), lh = f.s * (opt.lang() === 'hi' ? 1.2 : 1.04);
-    f.l.forEach((t, i) => x.fillText(t, 32, 40 + f.s * .82 + i * lh));
+    const big = d.type === 'video' ? 46 : tight(60, 60, 46), f = fit(x, d.title, 380, d.type === 'video' ? 6 : tight(4, 4, 3), big, 700, tight(32, 32, 28)), lh = f.s * tight(1.04, 1.2, 1.95);
+    f.l.forEach((t, i) => d.type === 'video' ? x.fillText(t, 32, 40 + f.s * .82 + i * f.s * 1.2) : print(x, t, 40 + f.s * tight(.82, .82, 1.2) + i * lh));
     if (d.type === 'video') { x.fillStyle = '#d8241b'; x.beginPath(); x.roundRect(32, 468, 140, 96, 26); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(84, 490); x.lineTo(84, 542); x.lineTo(128, 516); x.fill(); x.fillStyle = ink; x.font = '600 34px ' + FONT(); if (d.note) x.fillText(d.note, 194, 528); }
     else image(d.icon, im => { x.save(); x.imageSmoothingQuality = 'high'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 26; x.shadowOffsetY = 14; x.drawImage(im, 204, 356, 212, 212); x.restore(); tex.needsUpdate = true; });
     return tex;
@@ -102,8 +105,8 @@ export function createScene(canvas, opt) {
   function drawBack(card) {
     const d = card.info, [bg] = CAT_LOOK[d.cat], [c, x] = sheet();
     x.fillStyle = '#f4f0e7'; x.fillRect(0, 0, 444, 600); x.fillStyle = d.type === 'video' ? '#d8241b' : bg; x.fillRect(0, 0, 444, 22);
-    x.fillStyle = '#15120d'; const f = fit(x, d.title, 380, 3, 40, 700, 26), k = opt.lang() === 'hi' ? 1.25 : 1.1; f.l.forEach((t, i) => x.fillText(t, 32, 78 + i * f.s * k));
-    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = '#4b453a'; const g = fit(x, d.desc, 380, 11, 32, 450, 22); g.l.forEach((t, i) => x.fillText(t, 32, y + g.s + i * g.s * 1.32));
+    x.fillStyle = '#15120d'; const f = fit(x, d.title, 380, 3, 40, 700, 26), k = tight(1.1, 1.25, 1.95); f.l.forEach((t, i) => print(x, t, 78 + i * f.s * k));
+    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = '#4b453a'; const g = fit(x, d.desc, 380, tight(11, 10, 7), tight(32, 32, 26), 450, tight(22, 22, 20)); g.l.forEach((t, i) => print(x, t, y + g.s + i * g.s * tight(1.32, 1.36, 2)));
     return texture(c);
   }
   /* what every other card shows from behind: the letters, printed on teal */

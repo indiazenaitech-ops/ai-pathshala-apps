@@ -839,8 +839,8 @@
     refreshFav();
     refreshRelated();
     var relAll = document.querySelector('.edu-related-all');
-    /* in English and Hindi the home page is the assistant: open it at its list of all tools */
-    if (relAll) relAll.href = homeHref + (location.protocol !== 'file:' && (state.lang === 'en' || state.lang === 'hi') ? '#list' : '');
+    /* the home page is the assistant: open it at its list of all tools */
+    if (relAll) relAll.href = homeHref + (location.protocol !== 'file:' ? '#list' : '');
     /* A page whose static <title> was written for search engines in this language (<meta name="edu-title-lang">)
        keeps it; in any other language the title is "<app title> · <brand>" as before. */
     document.title = state.seoTitle && state.seoLang === state.lang ? state.seoTitle : (titleText ? titleText + ' · ' : '') + t('brand');

@@ -1,7 +1,7 @@
-/* The home page in English (/) and Hindi (/hi/): the AI assistant (see CLAUDE.md). Puts it together: loads the site's own catalog, listens, asks the brain, moves the 3D world, speaks. */
+/* The home page in 12 languages (/, /hi/, /ta/ ...): the AI assistant (see CLAUDE.md). Puts it together: loads the site's own catalog, listens, asks the brain, moves the 3D world, speaks. */
 import { createBrain } from './brain.js';
-import { STR, SHELVES } from './strings.js';
-import { createVoice } from './voice.js';
+import { STR, SHELVES, FONTS, addLang, isolate } from './strings.js';
+import { createVoice, RECORDED } from './voice.js';
 import { createPages, PAGES } from './pages.js';
 /* the same places on the device as shared/edu.js: the chosen language, and "My tools" */
 const edu = { get(k) { try { return localStorage.getItem('edu.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('edu.' + k, v); } catch (e) { } }, list(k) { try { const a = JSON.parse(edu.get('my.' + k)); return Array.isArray(a) ? a : []; } catch (e) { return []; } } };
@@ -11,8 +11,11 @@ const keep = { get(k, d) { try { return localStorage.getItem('aip.agent.' + k) ?
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const HERE = new URL('../', import.meta.url);        /* the ai/ folder */
-let lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';        /* each language has its own address */
-let loud = keep.get('sound', '1') === '1', gated = false, introOn = false, hot = null, view = 'talk', state = 'idle', last = [], shown = [], lastQuery = '', talking = false, job = 0;
+let lang = document.documentElement.lang || 'en';        /* each language has its own address */
+/* the two languages this page changes between in place: English and its own (Hindi on the English page). Any other one is a page to open */
+const PAIR = ['en', lang === 'en' ? 'hi' : lang], OWN = PAIR[1];
+const speak = l => { edu.set('lang', l); if (PAIR.includes(l)) return false; location.href = '/' + l + '/'; return true; };
+let loud = keep.get('sound', '1') === '1', gated = false, introOn = false, hot = null, view = 'talk', state = 'idle', last = [], shown = [], lastQuery = '', lastSaid = null, talking = false, job = 0;
 let scene = null, brain = null, apps = [], videos = [], bySlug = new Map(), byVid = new Map(), shelves = [], centre = null, floorNow = 0, turned = false;
 const L = () => STR[lang], base = () => (lang === 'en' ? '/' : '/' + lang + '/');
 const href = it => it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/';
@@ -24,8 +27,8 @@ const within = (p, ms, instead) => Promise.race([p, new Promise((ok, no) => setT
 const twice = get => within(get(), 12000).catch(() => new Promise(r => setTimeout(r, 1200)).then(() => within(get(), 30000)));
 function catalog(l) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/catalog/' + l + '.js'; s.onload = () => ok(window.EDU_CAT); s.onerror = no; document.head.append(s); }); }
 async function load() {
-  const [en, hi, list] = await Promise.all([twice(() => catalog('en')), twice(() => catalog('hi')), twice(() => fetch(new URL('data/videos.json', HERE)).then(r => r.json())).catch(() => [])]), H = new Map(hi.apps.map(a => [a.s, a]));       /* both catalogs fill the same variable; each is read the moment its own script has run */
-  apps = en.apps.map(a => { const h = H.get(a.s) || a; return { slug: a.s, cat: a.c, title: { en: a.t, hi: h.t }, desc: { en: a.d, hi: h.d }, tags: a.k + ' ' + h.k }; });
+  const [en, own, list] = await Promise.all([twice(() => catalog('en')), twice(() => catalog(OWN)), twice(() => fetch(new URL('data/videos.json', HERE)).then(r => r.json())).catch(() => [])]), H = new Map(own.apps.map(a => [a.s, a]));       /* both catalogs fill the same variable; each is read the moment its own script has run */
+  apps = en.apps.map(a => { const h = H.get(a.s) || a; return { slug: a.s, cat: a.c, title: { en: a.t, [OWN]: isolate(h.t, OWN) }, desc: { en: a.d, [OWN]: isolate(h.d, OWN) }, tags: a.k + ' ' + h.k }; });
   bySlug = new Map(apps.map(a => [a.slug, a]));
   videos = list.filter(v => !v.from || Date.parse(v.from) <= Date.now()); byVid = new Map(videos.map(v => [v.id, v]));
   shelves = SHELVES.map(c => ({ cat: c, items: apps.filter(a => a.cat === c).map(a => ({ type: 'tool', slug: a.slug })) })).filter(s => s.items.length);
@@ -99,7 +102,7 @@ function begin(sound) { ungate(); loud = sound; keep.set('sound', sound ? '1' : 
 function introduce(key) {
   const clip = voice.take(lang, key); if (!clip) { home(); return Promise.resolve(false); }
   job++; voice.stopListening(); const id = job, all = clip.t.split(' '), parts = []; let cur = [];
-  all.forEach((w, i) => { cur.push(i); if (/[.!?।]$/.test(w) && cur.map(k => all[k]).join(' ').length > 15) { parts.push(cur); cur = []; } }); if (cur.length) parts.push(cur);
+  all.forEach((w, i) => { cur.push(i); if (/[.!?।۔؟]$/.test(w) && cur.map(k => all[k]).join(' ').length > 15) { parts.push(cur); cur = []; } }); if (cur.length) parts.push(cur);
   let at = -1; const show = k => { if (id !== job) return; k = Math.min(k, all.length - 1); if (k < 0) return; const p = parts.findIndex(x => x.includes(k)); if (p !== at) { at = p; write(parts[p].map(i => all[i]).join(' '), true); } reveal(k - parts[p][0]); };
   return voice.play(clip, { word: show, done: () => { if (id !== job) return; endIntro(); setState('idle'); } }).then(ok => {
     if (!ok || id !== job) return ok; heard.push(clip.key); if (gated) ungate(); keep.set('met', '1'); introOn = true; $('#you').hidden = true; if (scene) scene.results([]); last = []; setState('speaking'); tries(false);
@@ -112,10 +115,10 @@ function ask(text, spoken) {
   const you = $('#you'); you.hidden = false; you.textContent = text; setState('thinking');
   if (view !== 'talk') go('talk');
   setTimeout(() => {
-    if (id !== job) return; const r = brain.ask(text, { lang, last, shown, query: lastQuery, max: 5 }), a = r.action || {};
+    if (id !== job) return; const r = brain.ask(text, { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 }), a = r.action || {};
     if (a.stop) return home();
-    if (a.lang) setLang(a.lang, true);
-    if (r.query) { shown = r.query === lastQuery ? shown.concat(r.items) : r.items; lastQuery = r.query; }
+    if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
+    if (r.query) { shown = r.query === lastQuery ? shown.concat(r.items) : r.items; lastQuery = r.query; lastSaid = r.said; }
     const named = (spoken || loud) && /^(found|one|surprise)$/.test(r.cue || '') ? toolClip(r.items[0]) : null, clip = named || (spoken || loud ? voice.take(lang, r.cue || r.say) : null), held = !!clip && (!!named || !r.cue); if (held) r.say = clip.t;
     if (a.go) { last = []; present({ say: L().greet(new Date().getHours()), items: [] }); go(a.go, a.cat); reply(r.say, spoken, null, clip); return; }
     present(r, text, held);
@@ -138,7 +141,7 @@ function mic() {
 
 /* ---------- views ---------- */
 let ready = Promise.resolve(), listing = false, page = '', back = false;       /* back: arriving by the browser's Back button or an address, not by a tap */
-const titleNow = () => body.dataset[lang === 'hi' ? 'titleHi' : 'titleEn'], still = () => document.hidden || listing || view === 'page';
+const titleNow = () => body.dataset['title' + lang[0].toUpperCase() + lang[1]], still = () => document.hidden || listing || view === 'page';
 const pages = createPages({ box: $('#v-page'), L, lang: () => lang, base, apps: () => apps, title: s => bySlug.get(s).title[lang], href: s => base() + 'apps/' + s + '/', go: (v, x) => go(v, x) });
 function showPage(o) { const id = page; pages.show(id, o).then(t => { if (t && page === id) document.title = t + ' | AI Pathshala'; }); }
 function arrive() { back = true; go(location.hash.slice(1) || 'talk'); back = false; }
@@ -193,7 +196,7 @@ function measure() {
 function onCentre(f, i, it, alone) {        /* alone: the ring is turning by itself, so a screen reader is not told about every card */
   $('#x-t').setAttribute('aria-live', alone ? 'off' : 'polite');
   const s = shelves[f], a = bySlug.get(it.slug); centre = it;
-  $('#x-n').textContent = L().cats[s.cat] + ', ' + L().ui.of(i + 1, s.items.length); $('#x-t').textContent = a.title[lang]; $('#x-d').textContent = a.desc[lang];
+  $('#x-n').textContent = L().cats[s.cat] + (lang === 'ur' ? '، ' : ', ') + L().ui.of(i + 1, s.items.length); $('#x-t').textContent = a.title[lang]; $('#x-d').textContent = a.desc[lang];
   $('#x-open').href = href(it); $('#x-open').textContent = L().ui.open; $('#x-turn').textContent = turned ? L().ui.turn_back : L().ui.turn;
   if (!listing) pressShelf(f);
   $('#x-up').disabled = f === 0; $('#x-down').disabled = f === shelves.length - 1; if (!listing) floorNow = f;
@@ -216,13 +219,13 @@ function onTap(it, role) {
 /* ---------- language ---------- */
 const count = () => apps.length || Number(body.dataset.n);
 function setLang(l, silent) {
-  if (l !== lang) edu.set('lang', l); lang = l; voice.loadTools(l); if (!page) document.title = titleNow(); $('#site-h').textContent = $('#site-h').dataset[l]; topics(); mine(); seen();
+  if (l !== lang) edu.set('lang', l); lang = l; if (RECORDED.includes(l)) voice.loadClips(); voice.loadTools(l); $('#replay').parentNode.hidden = !RECORDED.includes(l); document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr'; if (!page) document.title = titleNow(); $('#site-h').textContent = $('#site-h').dataset[l]; topics(); mine(); seen();
   if (location.pathname !== base()) history.replaceState(history.state, '', base() + location.search + location.hash); document.documentElement.lang = l; $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $$('[data-t]').forEach(e => { e.textContent = L().ui[e.dataset.t].replace('{n}', count()); }); [...$('#faq').children].forEach((d, i) => { d.children[0].textContent = L().faq[i][0]; d.children[1].textContent = L().faq[i][1].replace('{n}', count()); }); $$('[data-page]').forEach(a => { a.href = base() + a.dataset.page; }); $('#guides').href = '/guides/' + (l === 'en' ? '' : l + '/');
   $('#send').setAttribute('aria-label', L().ui.send); $('#x-prev').setAttribute('aria-label', L().ui.prev); $('#x-next').setAttribute('aria-label', L().ui.next); $('#x-up').setAttribute('aria-label', L().ui.up); $('#x-down').setAttribute('aria-label', L().ui.down); $('#stage-explore').setAttribute('aria-label', L().ui.explore);
-  soundLabel(); setState(state);
+  $('#q').setAttribute('aria-label', L().ui.placeholder); soundLabel(); setState(state);
   const box = $('#shelves'); box.textContent = ''; shelves.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = L().cats[s.cat]; b.style.setProperty('--c', (looks[s.cat] || ['#888'])[0]); b.setAttribute('aria-pressed', String(i === floorNow)); b.onclick = () => listing ? toShelf(i) : scene ? scene.setFloor(i) : onCentre(i, 0, s.items[0]); box.append(b); });
-  const ol = $('#lessons'); ol.textContent = ''; videos.filter(v => v.min).sort((a, b) => (b.lang === l) - (a.lang === l)).forEach(v => { const li = document.createElement('li'), a = link({ type: 'video', id: v.id }, ''), th = document.createElement('span'), im = document.createElement('img'), m = document.createElement('i'), t = document.createElement('b'); th.className = 'th'; im.loading = 'lazy'; im.width = 320; im.height = 180; im.alt = ''; im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; m.textContent = L().ui.min(v.min); t.textContent = v.title; t.lang = v.lang; th.append(im, m); a.append(th, t); li.append(a); ol.append(li); });
+  const ol = $('#lessons'); ol.textContent = ''; videos.filter(v => v.min).sort((a, b) => (b.lang === l) - (a.lang === l)).forEach(v => { const li = document.createElement('li'), a = link({ type: 'video', id: v.id }, ''), th = document.createElement('span'), im = document.createElement('img'), m = document.createElement('i'), t = document.createElement('b'); th.className = 'th'; im.loading = 'lazy'; im.width = 320; im.height = 180; im.alt = ''; im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; m.textContent = L().ui.min(v.min); t.textContent = v.title; t.lang = v.lang; t.dir = 'auto'; th.append(im, m); a.append(th, t); li.append(a); ol.append(li); });
   if (scene) scene.relabel(); if (centre) { const s = shelves.findIndex(x => x.items.some(i => i.slug === centre.slug)); onCentre(s, shelves[s].items.findIndex(i => i.slug === centre.slug), centre); }
   if (listing) { const c = shelves[floorNow]; showList(c && c.cat); }
   if (page) showPage({ keep: true });
@@ -234,7 +237,7 @@ function sendable() { $('#send').hidden = !$('#q').value.trim(); }
 /* ---------- the site around the page ---------- */
 /* the public visitor number (shared/visits.js: one number, nothing about the visitor), after everything else */
 let visits = 0;
-function seen() { const p = $('#visits'); p.hidden = !visits; p.textContent = visits ? L().ui.visits.replace('{n}', visits.toLocaleString(lang + '-IN')) : ''; }
+function seen() { const p = $('#visits'); p.hidden = !visits; p.textContent = visits ? L().ui.visits.replace('{n}', visits.toLocaleString('en-IN')) : ''; }
 function countVisit() {
   if (location.hostname !== 'apnipathshala.ai') return;
   document.addEventListener('edu:visits', e => { visits = e.detail; seen(); });
@@ -250,6 +253,7 @@ function offline() {
 /* ---------- start ---------- */
 let looks = {};
 (async function start() {
+  try { await twice(() => addLang(OWN)); } catch (e) { console.error(e); location.replace('library.html'); return; }        /* its words did not come: the simple page works without them */
   $('#ask').addEventListener('submit', e => { e.preventDefault(); const v = $('#q').value; $('#q').blur(); ask(v); });
   $('#q').addEventListener('input', () => { sendable(); if (state === 'listening') { voice.stopListening(); setState('idle'); } if (scene) scene.pulse(.12); });
   $('#q').addEventListener('focus', () => { body.classList.add('typing'); measure(); }); $('#q').addEventListener('blur', () => setTimeout(() => { body.classList.remove('typing'); measure(); }, 120));
@@ -275,17 +279,17 @@ let looks = {};
   });
   let pop = []; const asked = new URLSearchParams(location.search), question = (asked.get('q') || '').slice(0, 200).trim();
   if (asked.has('q') || asked.has('lang') || location.pathname !== base()) { asked.delete('q'); asked.delete('lang'); const s = asked.toString(); history.replaceState(null, '', base() + (s ? '?' + s : '') + location.hash); }
-  $$('#m-langs a').forEach(a => a.addEventListener('click', e => { const l = a.hreflang; if (e.ctrlKey || e.metaKey || e.shiftKey) return; edu.set('lang', l); try { sessionStorage.removeItem('aip.home'); } catch (x) { } e.preventDefault(); if (l === 'en' || l === 'hi') { if (l !== lang) setLang(l, true); } else location.href = '/' + l + '/'; }));
+  $$('#m-langs a').forEach(a => a.addEventListener('click', e => { const l = a.hreflang; if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.removeItem('aip.home'); } catch (x) { } e.preventDefault(); if (!speak(l) && l !== lang) setLang(l, true); }));
   $('#more-langs').addEventListener('click', e => { e.preventDefault(); go('languages'); });
-  const fontsIn = Promise.race([Promise.all(['700 40px "Anek Latin"', '450 32px "Anek Latin"', '700 40px "Anek Devanagari"', '450 32px "Anek Devanagari"'].map(f => document.fonts.load(f, 'Aअ'))), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
-  const greeting = within(voice.loadClips(), 5000, 0), clipsIn = within(Promise.all([greeting, voice.loadTools(lang)]), 8000, 0), data = load(); ready = data.catch(() => { });
+  const fontsIn = Promise.race([Promise.all(PAIR.flatMap(l => ['700 40px', '450 32px'].map(f => document.fonts.load(f + ' "' + FONTS[l] + '"', STR[l].ui.start)))), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
+  const greeting = RECORDED.includes(lang) ? within(voice.loadClips(), 5000, 0) : Promise.resolve(), clipsIn = within(Promise.all([greeting, voice.loadTools(lang)]), 8000, 0), data = load(); ready = data.catch(() => { });
   /* the first screen does not wait for the tools or the 3D world: as soon as there is a voice to greet with, there is a Start button */
   await greeting; const first = (location.hash.slice(1) || 'talk') === 'talk' && loud && !question && !met.now && !!voice.take(lang, 'back'), early = first && view === 'talk' && state === 'idle' && !job; if (early) { setState('idle'); gate(); }
   try { pop = await data; } catch (e) { console.error(e); $('#reply').textContent = L().ui.load_fail; return; }
   await fontsIn;
   try {
     const m = await within(import('./scene.js'), 25000); looks = m.CAT_LOOK;
-    scene = m.createScene($('#world'), { calm, lang: () => lang, info, onTap, onCentre, onTurn, onFront }); scene.setOrbit(orbitList(pop)); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; if (last.length) scene.results(last); scene.setState(state);
+    scene = m.createScene($('#world'), { calm, lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onTurn, onFront }); scene.setOrbit(orbitList(pop)); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; if (last.length) scene.results(last); scene.setState(state);
   } catch (e) { console.error(e); body.classList.add('no3d'); }
   await clipsIn; const waiting = early && gated;      /* or has someone started already? then nothing they see is changed */
   setLang(lang, early || !!job); arrive(); if (question) ask(question); else if (waiting) introduce(introKey()); else voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'notHeard']);      /* where the browser allows it, it simply starts talking */

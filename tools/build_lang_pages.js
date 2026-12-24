@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Language pages for search engines: one static address per language for the home page and every published app.
- *   node tools/build_lang_pages.js          writes <lang>/index.html and <lang>/apps/<slug>/index.html for the 11 non-English languages
+ *   node tools/build_lang_pages.js          writes <lang>/library.html and <lang>/apps/<slug>/index.html for the 11 non-English languages
  *   node tools/build_lang_pages.js --clean  removes the generated folders first
  * Each page is a copy of the English page with: <html lang/dir>, a title and description in that language (meta.json /
  * HOME_STRINGS), canonical = itself, hreflang links to all 12 versions (+ x-default = English), localized Open Graph and
@@ -116,31 +116,30 @@ for (const a of apps) {
 
 /* ---------- home ---------- */
 {
-  const src = fs.readFileSync(path.join(ROOT, 'library.html'), 'utf8');      /* the home page of ten languages; Hindi has the assistant (tools/build_ai.js) and keeps this page as hi/library.html */
-  const L = langLinks(''), MAP = { ...L.map, hi: SITE + 'hi/library.html', en: SITE + 'library.html' };
+  const src = fs.readFileSync(path.join(ROOT, 'library.html'), 'utf8');      /* the navigation page. The home page of every language is the assistant (tools/build_ai.js) */
+  const L = langLinks(''), MAP = Object.fromEntries(Object.entries(L.map).map(([l, u]) => [l, u + 'library.html']));
   for (const l of OTHER) {
     const S = HOME[l] || HOME.en, n = B.roundCount(apps.length), title = B.hs(l, 'doc_title', { n }), desc = B.hs(l, 'doc_desc', { n });
     const head = [
       `<meta name="description" content="${esc(desc)}">`,
-      ...(l === 'hi' ? [`<link rel="canonical" href="${MAP.hi}">`] : [`<link rel="canonical" href="${L.url(l)}">`, ...L.tags]),
+      `<link rel="canonical" href="${MAP[l]}">`,
       `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(brandOf[l])}">`,
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:image" content="${SITE}shared/img/og-everyone-en.png">`,
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,
-      ...(l === 'hi' ? [] : [`<script type="application/ld+json">${json(B.homeLd(apps, l))}</script>`]),
-      `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(l === 'hi' ? MAP : L.map)};</script>`
+      `<script>window.EDU_PAGE_LANG = ${json(l)}; window.EDU_LANG_URLS = ${json(MAP)};</script>`
     ];
     let h = localize(src, l, '../', head, title);
     /* links to the site pages that exist in this language stay inside /<lang>/ */
     h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html")/g, '$1$2');
-    if (l === 'hi') h = h.replace(/(id="ask-ai" href=")[^"]*/, '$1./'); else h = h.replace('<meta name="robots" content="noindex, follow">', '<meta name="robots" content="index, follow, max-image-preview:large">');
+    h = h.replace(/(id="ask-ai" href=")[^"]*/, '$1./');
     /* the navigation tiles and the "Popular" / "New" rows in this language (their links stay relative: /<lang>/free/...,
        /<lang>/apps/...), then every other text that carries data-i18n, the heading and the numbers */
     h = h.replace(/(<!-- build:home-nav[^>]*-->)[\s\S]*?(<!-- \/build:home-nav -->)/, (m, a, b) => a + '\n      ' + B.homeNav(apps, l, '../shared/img/hub3d/') + '\n      ' + b);
     h = h.replace(/(id="guides-link" href=")[^"]*(")/, (m, a, b) => a + '../guides/' + l + '/' + b);
     h = prefill(h, B.homeTable(l), { n: apps.length });
     h = h.replace(/(<h1 id="home-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(B.hs(l, 'lib_title', { n: apps.length })) + b);
-    written += writeFile(l === 'hi' ? 'hi/library.html' : `${l}/index.html`, h); pages++;
+    written += writeFile(`${l}/library.html`, h); pages++;
   }
 }
 /* ---------- site pages: schools, business, about, contact, videos ---------- */

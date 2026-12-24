@@ -255,7 +255,7 @@ try {
   };
   const n = B.roundCount(apps.length), esc = B.esc;
   const title = B.hs('en', 'doc_title', { n }), desc = B.hs('en', 'doc_desc', { n }), img = SITE_URL + 'shared/img/og-everyone-en.png';
-  const L = B.langLinks(''), self = { ...L.map, en: SITE_URL + 'library.html', hi: SITE_URL + 'hi/library.html' };      /* English and Hindi have the assistant as their home page (tools/build_ai.js); this page stays beside it, out of search results */
+  const L = B.langLinks(''), self = Object.fromEntries(Object.entries(L.map).map(([l, u]) => [l, u + 'library.html']));      /* every language has the assistant as their home page (tools/build_ai.js); this page stays beside it, out of search results */
   html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
   block('home-head', [
     `<meta name="description" content="${esc(desc)}">`,

@@ -111,7 +111,7 @@ const exists = (base, href) => {
   }
 
   /* ---------- home page ---------- */
-  await pool(FULL.flatMap(l => [`library.html?lang=${l}`].concat(l === 'en' ? [] : [l === 'hi' ? 'hi/library.html' : l + '/']).map(rel => [l, rel])), async (l, rel) => {
+  await pool(FULL.flatMap(l => [`library.html?lang=${l}`].concat(l === 'en' ? [] : [l + '/library.html']).map(rel => [l, rel])), async (l, rel) => {
     const where = 'home ' + rel;
     const { ctx, page, errs } = await open(rel);
     await page.waitForFunction(() => !!window.EDU_CAT && window.EDU_CAT.lang === document.documentElement.lang, null, { timeout: 8000 }).catch(() => errors.push(where + ': the search data (catalog/<lang>.js) did not load'));
