@@ -47,5 +47,5 @@ done
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 git commit -q -m "${1:-Update app library}"
 git pull -q --rebase --autostash origin main || { git rebase --abort 2>/dev/null; echo "pull failed"; exit 1; }
-git push -q origin main
+git push -q origin HEAD:main   # the work may sit on another branch than the local main; never forced
 git log --oneline -1
