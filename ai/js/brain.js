@@ -218,6 +218,7 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     }
     /* "26 january speech", "गणतंत्र दिवस पर भाषण" (/speeches/) */
     if (is(/\b(republic day|gan?tantra?(ta)? di(va|wa)s|26 (jan|january|janvari|janwari)|26th (jan|january))\b|गणतंत्र दिवस|26 जनवरी/) && is(/\b(speech|bhasha?n|lines?|essay|nibandh|paragraph|speak|say|about|par)\b|भाषण|लाइन|निबंध|पंक्ति|बोल/) && !is(/\b(poster|card|image|photo|holiday|quiz)\b|पोस्टर|कार्ड/)) return { say: L.opening, items: [], action: { href: 'speeches/republic-day-speech/', label: 'form' } };
+    if (is(/\b(farewell|vida+i|bidaa?i)\b|विदाई|बिदाई/) && is(/\b(speech|bhasha?n|lines?|speak|say|script|anchoring)\b|भाषण|लाइन|बोल/)) return { say: L.opening, items: [], action: { href: 'speeches/farewell-speech/', label: 'form' } };
     /* the ready letters (/letters/): "bank application in hindi", "TC application", "resignation letter format"; "write / make" and leave letters stay with the tool */
     if (!is(/\b(maker?|writer?|create|generat\w*|banao|bana[no]a?|leave|chh?utti|loan|form|jobs?|naukri)\b|बनाओ|बनाना|बनानी|छुट्टी|अवकाश|लोन|नौकरी/) && is(/\b(applications?|letters?|format|sample|aa?vedan|prarth?na|patra|arzi|arji|request)\b|एप्लीकेशन|एप्लिकेशन|आवेदन|प्रार्थना|पत्र|अर्जी|लेटर|फॉर्मेट/)) {
       const letter = [['bank-application', /\b(bank|passbook|atm|branch manager)\b|बैंक|पासबुक|एटीएम|शाखा प्रबंधक/], ['school-application', /\b(tc|transfer certificate|bona ?fide|fees? (concession|maa?fi))\b|टीसी|स्थानांतरण|बोनाफाइड|फीस (माफी|में छूट)/],
