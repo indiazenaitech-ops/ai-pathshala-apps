@@ -15,21 +15,21 @@ const LANGS = ['', 'hi/', 'bn/', 'mr/', 'gu/', 'pa/', 'or/', 'ta/', 'te/', 'kn/'
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const B = 'http://127.0.0.1:' + srv.address().port + '/', jobs = [];
   for (const l of LANGS) {
-    const home = l === '' || l === 'hi/' ? l + 'library.html' : l;
+    const home = l + 'library.html';
     for (const w of [360, 800, 1100, 1280, 1440, 1920]) jobs.push([home, w, true]);
     for (const u of ['about.html', 'free/pdf-tools/', 'charts/barakhadi/', 'letters/', 'letters/bank-application/', 'speeches/republic-day-speech/', 'calendar-2027/', 'forms/attendance-sheet/', l === 'ta/' ? 'learn/malayalam/' : 'learn/tamil/']) for (const w of [360, 800, 1100, 1280]) jobs.push([l + u, w, false]);
   }
-  for (const u of ['', 'hi/']) for (const w of [360, 800, 1100, 1280]) jobs.push([u, w, false]);
+  for (const u of LANGS) for (const w of u === '' || u === 'hi/' ? [360, 800, 1100, 1280] : [360, 1100]) jobs.push([u, w, false]);      /* the assistant */
   for (const l of LANGS) for (const w of [360, 390]) for (const u of [`guides/${l}leave-application-format/`, l + 'apps/age-date-calculator/', l + 'schools.html', 'legal/privacy.html?lang=' + (l.slice(0, 2) || 'en')]) jobs.push([u, w, false]);
   /* pages without an animated start are opened once and then measured at each width; phones (under 400) always get their own fresh page */
   const n = jobs.length, groups = [], byUrl = {};
-  for (const [u, w, isHome] of jobs) if (isHome || w < 400 || /^(hi\/)?$/.test(u)) groups.push([u, [w], isHome]); else (byUrl[u] = byUrl[u] || (groups.push([u, [], false]), groups[groups.length - 1]))[1].push(w);
+  for (const [u, w, isHome] of jobs) if (isHome || w < 400 || /^([a-z]{2}\/)?$/.test(u)) groups.push([u, [w], isHome]); else (byUrl[u] = byUrl[u] || (groups.push([u, [], false]), groups[groups.length - 1]))[1].push(w);
   let measured = 0; const bad = [], b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
   const worker = async () => {
     for (let j; (j = groups.shift());) {
       const [u, widths, isHome] = j; let w = widths[0]; const c = await b.newContext({ viewport: { width: w, height: 900 } }), p = await c.newPage();
       try {
-        await p.goto(B + u); await p.waitForFunction(() => window.EDU_READY || document.querySelector('#stage, canvas'), null, { timeout: 9000 }).catch(() => { }); await p.waitForTimeout(isHome || /^(hi\/)?$/.test(u) ? 1300 : 250);
+        await p.goto(B + u); await p.waitForFunction(() => window.EDU_READY || document.querySelector('#stage, canvas'), null, { timeout: 9000 }).catch(() => { }); await p.waitForTimeout(isHome || /^([a-z]{2}\/)?$/.test(u) ? 1300 : 250);
         /* measure the page as people see it: with its own letters, not the stand-in font of the first moment */
         await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))])); await p.waitForTimeout(120);
         for (w of widths) {

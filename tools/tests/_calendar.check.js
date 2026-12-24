@@ -17,7 +17,7 @@ for (const l of C.LANGS) {
   is(days === 365, `${l}: ${days} days`); is(hol === 49, `${l}: ${hol} holidays`);
   is(pages(`${C.DIR}files/year-${l}.pdf`) === 1 && pages(`${C.DIR}files/months-${l}.pdf`) === 12, l + ': pages of the PDFs');
   for (const k of ['year', 'months']) is(h.includes(`files/${k}-${l}.pdf" download`), `${l}: link to ${k}`);
-  is(read(l === 'en' ? 'library.html' : l === 'hi' ? 'hi/library.html' : l + '/index.html').includes(C.T[l].name), l + ': on the home page');
+  is(read((l === 'en' ? '' : l + '/') + 'library.html').includes(C.T[l].name), l + ': on the home page');
   for (const x of C.ON_HUBS) is(read(`${l === 'en' ? '' : l + '/'}free/${x}/index.html`).split(`../../${C.DIR}"`).length === 2, `${l}: once on ${x}`); is(read(`${l === 'en' ? '' : l + '/'}apps/holiday-planner/index.html`).includes(`../../${C.DIR}`), l + ': on the planner');
 }
 is(['en', 'hi'].every(l => read(`ai/data/pages-${l}.json`).length === 0 || read(`ai/data/pages-${l}.json`).includes(C.DIR) || fs.readdirSync(path.join(ROOT, 'ai/data')).some(f => read('ai/data/' + f).includes(C.DIR))), 'in the assistant');
