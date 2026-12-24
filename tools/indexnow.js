@@ -6,6 +6,7 @@
  *   node tools/indexnow.js --dry-run            list what would be sent, send nothing
  *   node tools/indexnow.js --all                submit every <loc> of the LIVE sitemap (https://apnipathshala.ai/sitemap.xml)
  *   node tools/indexnow.js --local              use the local sitemap.xml instead of the live one
+ *   node tools/indexnow.js --only home          the 12 home pages
  *   node tools/indexnow.js --only guides/       submit only sitemap URLs whose path starts with guides/
  *
  * Safety: it submits only URLs on apnipathshala.ai that are in the sitemap, checks first that the key file is live,
@@ -53,7 +54,8 @@ async function get(url) {
   const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
   let urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => decode(m[1]));
   urls = [...new Set(urls)].filter(u => { try { return new URL(u).host === HOST; } catch (e) { return false; } });
-  if (ONLY) urls = urls.filter(u => u.slice(SITE.length).startsWith(ONLY) || u.slice(SITE.length).replace(/^(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\//, '').startsWith(ONLY));      /* the page in every language */
+  if (ONLY === 'home') urls = urls.filter(u => /^((hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\/)?$/.test(u.slice(SITE.length)));      /* the home page in every language */
+  else if (ONLY) urls = urls.filter(u => u.slice(SITE.length).startsWith(ONLY) || u.slice(SITE.length).replace(/^(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\//, '').startsWith(ONLY));      /* the page in every language */
   if (!urls.length) { console.error('No URLs to submit.'); process.exit(1); }
   if (urls.length > 10000) urls = urls.slice(0, 10000);
 
