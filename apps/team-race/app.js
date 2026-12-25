@@ -1,10 +1,12 @@
 /* Team Race (apps/team-race): the pages. The host makes a link (#r=...), every player's device works out the same questions from the
-   seed in it (engine.js), and results come back as one line of text in the call chat. Nothing is sent anywhere. */
+   seed in it (engine.js), and results come back as one line of text in the call chat. Nothing is sent anywhere.
+   Live (shared/live.js, only after "Play live" or on a link with #room=<code>): the host starts the race for everybody, each phone sends the number of
+   right answers after each round, and the host decides who sees the scores. */
 (function () {
   'use strict';
   var R = window.RACE, store = EDU.store('team-race'), t = EDU.t, el = EDU.el, fmt = function (n) { return EDU.fmt(n); };
   var view = document.getElementById('view'), $ = function (id) { return document.getElementById(id); };
-  var ICONS = ['🐯', '🦅', '🐬', '🐧', '🚀', '🐴'], MEDAL = ['🥇', '🥈', '🥉'], now = function () { return Date.now(); };
+  var ICONS = ['🐯', '🦅', '🐬', '🐧', '🚀', '🐴'], MEDAL = ['🥇', '🥈', '🥉'], now = function () { return live ? window.EDUCloud.now() : Date.now(); }, live = null;
   EDU.init({ slug: 'team-race', title: 'app_title', waKey: 'wa_game' });
 
   function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
@@ -153,16 +155,24 @@
 
   /* ================= the host ================= */
   var s0 = obj(store.get('host', null)), set0 = obj(s0.set), H = { set: { n: R.ROUNDS.indexOf(set0.n) >= 0 ? set0.n : 5, lv: [0, 1, 2].indexOf(set0.lv) >= 0 ? set0.lv : 1, mask: set0.mask > 0 && set0.mask < 256 ? set0.mask | 0 : 255, tn: set0.tn >= 2 && set0.tn <= 6 ? set0.tn | 0 : 3, solo: set0.solo === true, names: [0, 1, 2, 3, 4, 5].map(function (i) { return R.clean((set0.names || [])[i], 20); }), at: [0, 2, 5].indexOf(set0.at) >= 0 ? set0.at : 0 },
-    races: [], chat: typeof s0.chat === 'string' ? s0.chat.slice(0, 400000) : '', by: ['avg', 'sum', 'three'].indexOf(s0.by) >= 0 ? s0.by : 'avg', all: s0.all === true, page: s0.page === 'race' ? 'race' : 'set' };
+    races: [], live: s0.page === 'live', chat: typeof s0.chat === 'string' ? s0.chat.slice(0, 400000) : '', by: ['avg', 'sum', 'three'].indexOf(s0.by) >= 0 ? s0.by : 'avg', all: s0.all === true, page: s0.page === 'race' ? 'race' : 'set' };
   (Array.isArray(s0.races) ? s0.races : []).slice(0, 40).forEach(function (r) {
     r = obj(r); var g = R.fromLink(String(r.g || '')); if (!g) return;
     H.races.push({ g: g, go: Number(r.go) || 0, over: obj(r.over), got: (Array.isArray(r.got) ? r.got : []).slice(0, 1000).map(function (x) { var e = Array.isArray(x) ? R.readCode(g, x[0], x[1]) : null; if (e) { e.name = R.clean(x[1], 24) || '?'; e.seed = g.seed; } return e; }).filter(Boolean) });
   });
+  H.liveRaces = (Array.isArray(s0.liveRaces) ? s0.liveRaces : []).slice(0, 40).map(obj).filter(function (r) { return R.fromLink(String(r.g || '')); });
   if (!H.races.length) H.page = 'set';
-  function save() { store.set('host', { set: H.set, chat: H.chat.slice(0, 200000), by: H.by, all: H.all, page: H.page, races: H.races.map(function (r) { return { g: R.toLink(r.g), go: r.go, over: r.over, got: r.got.map(function (e) { return [e.code, e.name]; }) }; }) }); }
+  function save() { store.set('host', { set: H.set, liveRaces: H.liveRaces, chat: H.chat.slice(0, 200000), by: H.by, all: H.all, page: H.live ? 'live' : H.page, races: H.races.map(function (r) { return { g: R.toLink(r.g), go: r.go, over: r.over, got: r.got.map(function (e) { return [e.code, e.name]; }) }; }) }); }
   function last() { return H.races[H.races.length - 1]; }
   function link(g) { return EDU.shareUrl('en') + '#r=' + R.toLink(g); }   /* the address without a language: it opens in the language of each phone */
   function minutes(n) { return Math.ceil(n * (R.PLAY + R.BREAK) / 60000) + 3; }
+
+  function kindBoxes(then) {
+    var s = H.set; return el('div', { class: 'kinds' }, R.KINDS.map(function (k, i) {
+      return el('label', null, el('input', { type: 'checkbox', checked: s.mask & (1 << i) ? true : null, dataset: { kind: String(i) }, onchange: function (e) { s.mask = e.target.checked ? s.mask | (1 << i) : s.mask & ~(1 << i); if (s.mask) save(); then(); } }), emo(k.icon), el('span', { text: t('k' + i + '_n') }));
+    }));
+  }
+  function newSeed(used) { var seed; do { seed = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296); } while (used.some(function (g) { return R.raceId(g.seed) === R.raceId(seed); })); return seed; }
 
   function setPage() {
     var s = H.set, going = H.races.length > 0, old = going ? last().g : null;
@@ -172,6 +182,7 @@
     var hero = el('section', { class: 'card hero' }, el('div', { class: 'strip em', 'aria-hidden': 'true' }, ['🍎', '7+8', '🔺', '🎁', '🔢', '🔄'].map(function (x) { return el('span', { style: x === '7+8' ? { fontSize: '1.2rem', fontWeight: '800', fontFamily: 'var(--font)' } : {}, text: x }); })),
       facts, btn('btn-primary btn-lg', going ? t('make_n', { n: fmt(H.races.length + 1) }) : t('make'), make, { id: 'make' }), err, el('p', { class: 'muted', text: t('make_p') }),
       btn('', t('try_one'), function () { openTry({ seed: 1, n: 8, lv: s.lv, mask: s.mask || 255, teams: [] }); }, { id: 'sample' }),
+      EDULive.button(function () { H.live = true; save(); render(true); }),
       going ? btn('', t('back_race', { n: fmt(H.races.length) }), function () { H.page = 'race'; save(); render(true); }, { id: 'back-race' }) : null);
     var names = el('div', { class: 'names' });
     function drawNames() {
@@ -184,9 +195,7 @@
     var teamPart = going ? group(t('who_l'), el('p', { class: 'mb0', id: 'locked' }, old.teams.length ? old.teams.map(function (_, i) { return [i ? ' · ' : '', teamTag(old, i)]; }) : t('who_s')), el('p', { class: 'muted small', style: { margin: '6px 0 0' }, text: t('team_same') }))
       : group(t('who_l'), seg(t('who_l'), [[0, t('who_t')], [1, t('who_s')]], s.solo ? 1 : 0, function (v) { s.solo = !!v; drawNames(); save(); }, 'solo'),
         el('div', { id: 'tn', hidden: s.solo, style: { marginTop: '10px' } }, seg(t('team_count'), [2, 3, 4, 5, 6].map(function (n) { return [n, fmt(n)]; }), s.tn, function (v) { s.tn = v; drawNames(); save(); }, 'team-n')), names);
-    var kinds = el('div', { class: 'kinds' }, R.KINDS.map(function (k, i) {
-      return el('label', null, el('input', { type: 'checkbox', checked: s.mask & (1 << i) ? true : null, dataset: { kind: String(i) }, onchange: function (e) { s.mask = e.target.checked ? s.mask | (1 << i) : s.mask & ~(1 << i); if (s.mask) save(); err.textContent = ''; } }), emo(k.icon), el('span', { text: t('k' + i + '_n') }));
-    }));
+    var kinds = kindBoxes(function () { err.textContent = ''; });
     var settings = el('section', { class: 'card set', id: 'settings' }, el('h2', { text: t('settings') }), teamPart,
       group(t('len_l'), seg(t('len_l'), R.ROUNDS.map(function (n) { return [n, fmt(n)]; }), s.n, function (v) { s.n = v; mins(); save(); }, 'len')),
       group(t('lev_l'), seg(t('lev_l'), [0, 1, 2].map(function (n) { return [n, t('lev_' + n)]; }), s.lv, function (v) { s.lv = v; save(); }, 'lev')),
@@ -194,8 +203,7 @@
     var note = el('p', { class: 'muted small', style: { margin: '6px 0 0' }, hidden: !s.at, text: t('clock_note') }); settings.children[4].append(note);
     function make() {
       if (!s.mask) { err.textContent = t('kinds_need'); return; }
-      var seed; do { seed = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296); } while (H.races.some(function (r) { return R.raceId(r.g.seed) === R.raceId(seed); }));
-      var g = { seed: seed, n: s.n, lv: s.lv, mask: s.mask, teams: going ? old.teams.slice() : s.solo ? [] : s.names.slice(0, s.tn), at: s.at ? Math.floor(now() / 1000) + s.at * 60 : 0, no: H.races.length + 1 };
+      var g = { seed: newSeed(H.races.map(function (r) { return r.g; })), n: s.n, lv: s.lv, mask: s.mask, teams: going ? old.teams.slice() : s.solo ? [] : s.names.slice(0, s.tn), at: s.at ? Math.floor(now() / 1000) + s.at * 60 : 0, no: H.races.length + 1 };
       H.races.push({ g: g, go: g.at * 1000, over: {}, got: [] }); H.chat = ''; H.all = false; H.page = 'race'; save(); render(true);
     }
     view.replaceChildren(el('div', { class: 'two' }, hero, settings));
@@ -343,10 +351,10 @@
   }
   function readyPage(T, r) {
     var k = R.plan(G)[r], big = el('div', { class: 'mid big-number num no-i18n', id: 'count' }), pts = R.points(G, T.c), f = function () { big.textContent = String(Math.ceil(R.phase(G.n, T.t0, now()).left / 1000) || 0); }; f();
-    view.replaceChildren(card(r ? el('p', { class: 'mid callout success', text: '✓ ' + t('last_got', { n: fmt(pts[r - 1]) }) + ' ' + t('br_' + (r - 1) % 4) }) : who(T), el('p', { class: 'mid mb0', style: { fontWeight: 700 }, text: t('round_of', { a: fmt(r + 1), b: fmt(G.n) }) }), el('div', { class: 'mid huge em', 'aria-hidden': 'true', text: R.KINDS[k].icon }), el('h2', { class: 'mid', text: t('k' + k + '_n') }), el('p', { class: 'mid', style: { fontSize: '1.1rem' }, text: t('k' + k + '_h') }), el('p', { class: 'mid muted', text: t('pts_each', { n: fmt(R.KINDS[k].pts) }) }), big)); return f;
+    view.replaceChildren(card(r && !hush() ? el('p', { class: 'mid callout success', text: '✓ ' + t('last_got', { n: fmt(pts[r - 1]) }) + ' ' + t('br_' + (r - 1) % 4) }) : who(T), el('p', { class: 'mid mb0', style: { fontWeight: 700 }, text: t('round_of', { a: fmt(r + 1), b: fmt(G.n) }) }), el('div', { class: 'mid huge em', 'aria-hidden': 'true', text: R.KINDS[k].icon }), el('h2', { class: 'mid', text: t('k' + k + '_n') }), el('p', { class: 'mid', style: { fontSize: '1.1rem' }, text: t('k' + k + '_h') }), el('p', { class: 'mid muted', text: t('pts_each', { n: fmt(R.KINDS[k].pts) }) }), big)); return f;
   }
   function playPage(T, r) {
-    var plan = R.plan(G), sec = el('span', { class: 't num no-i18n', id: 'sec', role: 'timer' }), score = el('span', { id: 'score' }), fill = el('i'), box = el('div'), pts = function () { score.textContent = t('pts_n', { n: fmt(R.add(R.points(G, T.c))) }); };
+    var plan = R.plan(G), sec = el('span', { class: 't num no-i18n', id: 'sec', role: 'timer' }), score = el('span', { id: 'score' }), fill = el('i'), box = el('div'), pts = function () { score.textContent = hush() ? '' : t('pts_n', { n: fmt(R.add(R.points(G, T.c))) }); };
     function live() { var p = R.phase(G.n, T.t0, now()); return p.p === 'play' && p.r === r ? p : null; }
     function f() { var p = live(); if (!p) return; sec.textContent = String(Math.ceil(p.left / 1000)); fill.style.width = p.left / R.PLAY * 100 + '%'; }
     function ask() {
@@ -379,15 +387,95 @@
     };
   }
 
+  /* ================= live: one room, the host starts, scores arrive by themselves ================= */
+  function hush() { return !!live && live.show === 'none'; }                         /* only the host sees scores: the phone keeps quiet about them too */
+  function step(g, r) { return 'r' + g.no + 'x' + r; }
+  function leaveLive() { if (live) live.ui.stop(); live = null; }
+  function outOfLive() { leaveLive(); H.live = false; save(); render(true); }
+  function liveHost() {
+    var place = el('div'), ui = window.EDURoomUI, s = H.set, state = null, api = null, drawn = '', clock = el('div', { class: 'clock', id: 'clock' }), score = el('div'), ctl = el('div'), by = H.by === 'sum' ? 'sum' : 'avg', all = true;
+    function names() { return s.solo ? null : [0, 1, 2, 3, 4, 5].slice(0, s.tn).map(function (i) { return ICONS[i] + ' ' + (s.names[i] || t('team_' + i)); }); }
+    function races() { return H.liveRaces.map(function (r) { return { g: R.fromLink(r.g), go: r.go }; }); }
+    function cur() { var x = races(); return x[x.length - 1] || null; }
+    function go() {
+      if (!s.mask) return; var g = { seed: newSeed(races().map(function (r) { return r.g; })), n: s.n, lv: s.lv, mask: s.mask, teams: [], at: 0, no: races().length + 1 }, at = now() + 8000, pub = { teams: state.room.pub.teams, g: R.toLink(g), go: at }, ask = [];
+      for (var i = 0; i < g.n; i++) ask.push(step(g, i));
+      H.liveRaces.push({ g: pub.g, go: at }); save(); drawn = ''; api.set({ pub: pub, ask: ask }); draw();
+    }
+    function rows() {
+      var list = all ? races() : races().slice(-1), got = {};
+      state.sent.forEach(function (x) { got[x.id + '|' + x.k] = x.v; });
+      return state.people.map(function (p) { var sum = 0; list.forEach(function (r) { var c = []; for (var i = 0; i < r.g.n; i++) { var v = got[p.id + '|' + step(r.g, i)]; c.push(Number.isInteger(v) && v > 0 ? Math.min(R.MAXQ, v) : 0); } sum += R.add(R.points(r.g, c)); }); return { id: p.id, name: p.name, team: p.team, score: sum }; });
+    }
+    function drawClock() {
+      if (!state) return; var r = cur(), p = r ? R.phase(r.g.n, r.go, now()) : { p: 'off' }, k = p.p + (p.r === undefined ? '' : p.r) + state.room.live + (r ? r.g.no : 0);
+      if (k !== drawn) {
+        drawn = k; var idle = p.p === 'off' || p.p === 'done', kind = p.r === undefined ? -1 : R.plan(r.g)[p.r];
+        clock.replaceChildren(idle ? el('p', { id: 'live-idle', text: r ? '🏁 ' + t('live_over') : t('live_ready') }) : el('p', { text: p.p === 'wait' ? t('starts_in') : t('round_of', { a: fmt(p.r + 1), b: fmt(r.g.n) }) + (p.p === 'ready' ? ', ' + t('get_ready') : '') }), idle ? '' : el('div', { class: 'big-number num no-i18n' }), kind < 0 ? '' : el('p', null, emo(R.KINDS[kind].icon), ' ' + t('k' + kind + '_n')));
+        ctl.replaceChildren(); if (idle && state.room.live) ctl.append(el('div', { class: 'set', id: 'live-set' }, group(t('len_l'), seg(t('len_l'), R.ROUNDS.map(function (n) { return [n, fmt(n)]; }), s.n, function (v) { s.n = v; save(); }, 'len')), group(t('lev_l'), seg(t('lev_l'), [0, 1, 2].map(function (n) { return [n, t('lev_' + n)]; }), s.lv, function (v) { s.lv = v; save(); }, 'lev')), el('details', null, el('summary', { text: t('kinds_l') }), kindBoxes(function () { $('live-go').disabled = !s.mask; }))),
+          btn('btn-accent btn-lg w100', t('live_go', { n: fmt((r ? r.g.no : 0) + 1) }), go, { id: 'live-go', disabled: s.mask ? null : true, style: { marginTop: '14px' } }));
+      }
+      var b = clock.querySelector('.big-number'); if (b) b.textContent = p.p === 'wait' ? clockText(p.left) : String(Math.ceil(p.left / 1000));
+    }
+    function draw() {
+      var nm = state.room.pub.teams, list = rows(); api.publish(list, nm, by); drawClock();
+      var top = []; if (races().length > 1) top.push(seg(t('result'), [[1, t('all_races')], [0, t('this_race')]], all ? 1 : 0, function (v) { all = !!v; draw(); }, 'all')); if (nm) top.push(seg(t('by_l'), [['avg', t('by_avg')], ['sum', t('by_sum')]], by, function (v) { by = H.by = v; save(); draw(); }, 'by'));
+      score.replaceChildren(el('div', { class: 'row', style: { margin: '0 0 12px' } }, top, btn('btn-sm', '⛶ ' + t('fullscreen'), function () { EDU.fullscreen(score); }, { id: 'full' })), state.hidden ? el('p', { class: 'callout', id: 'live-hidden', text: ui.tr('hidden_mine') }) : list.length ? ui.table(list, nm, by) : el('p', { class: 'callout', text: ui.tr('none_yet') }));
+    }
+    live = { show: 'all', again: function () { drawn = ''; } };
+    view.replaceChildren(EDULive.head(outOfLive), place);
+    live.ui = ui.host(place, {
+      slug: 'team-race', title: function () { return t('app_title'); }, teams: function () { return state ? state.room.pub.teams : names(); },
+      make: function () { H.liveRaces = []; save(); return { pub: { teams: names() }, ask: [] }; }, onClose: function () { state = null; drawn = ''; H.liveRaces = []; save(); },
+      onState: function (x, a, box) { state = x; api = a; if (!box.contains(clock)) box.replaceChildren(el('div', { class: 'two board-on' }, el('section', { class: 'card' }, clock, ctl), score)); draw(); }
+    });
+    tick = drawClock;
+  }
+  function livePlayer() {
+    var place = el('div'), out = view, area = el('div'), score = el('div'), key = null, state = null, api = null, busy = {};
+    live = { show: 'all', again: function () { key = null; } }; out.replaceChildren(place);
+    /* one number per finished round; a round that did not get through is sent again a little later or after a reload */
+    function send() {
+      if (!G || !A.a || !state.room.live) return; var p = R.phase(G.n, A.a.t0, now());
+      for (var i = 0; i < G.n; i++) (function (i) {
+        var k = step(G, i), over = p.p === 'done' || (p.r !== undefined && p.r > i); if (!over || !A.a.q[i] || k in state.sent || busy[k] || state.room.ask.indexOf(k) < 0) return;
+        busy[k] = 1; api.send(k, A.a.c[i]).then(function () { delete busy[k]; }, function () { setTimeout(function () { delete busy[k]; }, 3000); });
+      })(i);
+    }
+    function lobby() { G = null; A = {}; area.replaceChildren(card(el('p', { class: 'mid huge em', 'aria-hidden': 'true', text: '🏁' }), el('p', { class: 'mid', id: 'live-wait', style: { fontSize: '1.15rem', fontWeight: 700 }, text: t('live_wait') }), el('p', { class: 'mid muted', text: t('rule1') }), btn('w100', t('try_one'), function () { openTry({ seed: 1, n: 8, lv: 1, mask: 255, teams: [] }); }, { id: 'try' }))); }
+    function over() { var pts = R.points(G, A.a.c); area.replaceChildren(card(el('h2', { class: 'mid', text: '🎉 ' + t('end_h', { name: state.me.name }) }), hush() ? '' : el('div', { class: 'mid big-number num no-i18n', id: 'total', text: fmt(R.add(pts)) }), el('p', { class: 'mid', id: 'live-wait', text: t('live_wait') }))); }
+    function draw(force) {
+      if (!state) return; var pub = obj(state.room.pub), g = typeof pub.g === 'string' ? R.fromLink(pub.g) : null, p = g && pub.go > 0 ? R.phase(g.n, pub.go, now()) : null, k;
+      if (g && (!G || G.seed !== g.seed)) { G = g; loadTries(); if (!A.a || A.a.t0 !== pub.go) { A.a = blank(state.me.name, null, pub.go); A.show = 'a'; keepTries(); } }
+      k = p ? G.seed + p.p + (p.r === undefined ? '' : p.r) : 'lobby';
+      if (k !== key || force) {
+        key = k; if (stopShow) stopShow(); stopShow = null; live.f = null; if (shut && p && p.p !== 'done') { shut(); shut = null; }
+        document.body.classList.toggle('tr-run', !!p && (p.p === 'ready' || p.p === 'play')); view = area;
+        try { if (!p) lobby(); else if (p.p === 'wait') { live.f = waitLive(p); } else if (p.p === 'ready') live.f = readyPage(A.a, p.r); else if (p.p === 'play') live.f = playPage(A.a, p.r); else over(); } finally { view = out; }
+        score.hidden = !!p && p.p === 'play'; window.scrollTo(0, 0);
+      } else if (live.f) live.f();
+    }
+    function waitLive() { var big = el('div', { class: 'mid big-number num no-i18n', id: 'count' }), f = function () { big.textContent = clockText(A.a.t0 - now()); }; f(); area.replaceChildren(card(el('p', { class: 'mid', text: t('starts_in') }), big, el('p', { class: 'mid', text: t('auto_p') }))); return f; }
+    live.ui = window.EDURoomUI.player(place, { slug: 'team-race', title: function () { return t('app_title'); }, onState: function (x, a, box) {
+      var was = live.show; state = x; api = a; live.show = x.room.show; if (!box.contains(area)) { box.replaceChildren(area, score); key = null; }
+      if (x.room.board || typeof x.own === 'number' || x.room.show === 'none') score.replaceChildren(window.EDURoomUI.scores(x.room, x.me, x.own)); else score.replaceChildren();
+      draw(was !== live.show && key && !/play/.test(key)); send();
+    } });
+    tick = function () { if (!state || !state.me) return; draw(); send(); };
+  }
+
   /* ================= which page ================= */
   var guest = false;
-  function route() { var h = location.hash; guest = /^#r/.test(h); G = guest ? R.fromLink(h.slice(3)) : null; if (G) loadTries(); if (shut) { shut(); shut = null; } render(true); }
+  function route() { var h = location.hash; guest = /^#r(?!oom)/.test(h); G = guest ? R.fromLink(h.slice(3)) : null; if (G) loadTries(); if (shut) { shut(); shut = null; } render(true); }
   function render(top) {
-    halt(); document.body.classList.toggle('tr-guest', guest); if (!guest) document.body.classList.remove('tr-run');
+    if (EDULive.code() || (H.live && !guest && EDULive.on)) {
+      if (live && top !== true) return; halt(); leaveLive(); document.body.classList.toggle('tr-guest', EDULive.code()); EDULive.open(view, function () { if (EDULive.code()) livePlayer(); else if (H.live) liveHost(); }, EDULive.code() ? null : outOfLive); if (top === true) window.scrollTo(0, 0); return;
+    }
+    leaveLive(); halt(); document.body.classList.toggle('tr-guest', guest); if (!guest) document.body.classList.remove('tr-run');
     if (guest) { if (G) playerPage(); else { document.body.classList.remove('tr-run'); badPage(); } } else if (H.page === 'race' && H.races.length) racePage(); else setPage();
     if (top === true) window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', route); window.addEventListener('popstate', function () { if (/^#r/.test(location.hash) !== guest) route(); });
-  EDU.onLang(function () { if (shut) { shut(); shut = null; } render(); });
+  window.addEventListener('hashchange', route); window.addEventListener('popstate', function () { if (/^#r=/.test(location.hash) !== guest) route(); });
+  EDU.onLang(function () { if (shut) { shut(); shut = null; } if (live && live.again) live.again(); else render(); });      /* room-ui.js draws again after this */
   route();
 })();

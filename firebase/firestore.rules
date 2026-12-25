@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// AI Pathshala Apps: Firestore security rules for the optional teacher accounts + Live Class Quiz.
+// AI Pathshala Apps: Firestore security rules for the optional teacher accounts + Live Class Quiz + live rooms.
 //
 // Data model: LIVE_SPEC.md. The only client is shared/cloud.js. Tests: firebase/tests/rules.test.js.
 // Security review (threats, fixes, costs): firebase/SECURITY_REVIEW.md.
@@ -351,6 +351,169 @@ service cloud.firestore {
         allow delete: if isSessionOwner(code)
           || (signedIn() && resource != null && existing().uid == request.auth.uid
               && (!exists(sessionPath(code)) || sessionData(code).state == 'ended'));
+      }
+    }
+
+    // ------------------------------------------------------------------ rooms/{code}
+    // Live rooms: the team games (Team Race, Team Bingo, Secret Words, Find the Spy) and Live Survey. Client: shared/room.js.
+    // rooms/{code} = what EVERYBODY in the room may see. The host's page writes it, so the host decides what is in it:
+    //   {owner, app, title, anon, state 'open'|'ended', locked, ask[], show, pub, board, gone[], createdAt, closeAt, expireAt}
+    //   pub = the game or the questions (JSON text), board = the scores or results the host shows right now (JSON text),
+    //   show = who sees scores: 'all' | 'teams' | 'own' | 'none'; ask = the step keys that take an answer now.
+    // people/{uid}: who joined (host + the person). sent/{uid}_{k}: one answer per person and step (host + the person).
+    // cards/{uid}: written by the host for ONE person (secret word, key, own score): only that person and the host read it.
+    // slips/{hash}_{k}: ANONYMOUS answers of a survey (anon == true). No uid, no name, no time in them. The id is a one-way hash of
+    //   the device's random number AND the room code, so a device answers a step once, and nobody can tell from it who that was.
+    //   A room is anonymous for good: in it people/ and sent/ are closed, so a host cannot ask for names later.
+    function roomPath(code) {
+      return /databases/$(database)/documents/rooms/$(code);
+    }
+    function personPath(code, uid) {
+      return /databases/$(database)/documents/rooms/$(code)/people/$(uid);
+    }
+    function roomData(code) {
+      return get(roomPath(code)).data;
+    }
+    function isRoomOwner(code) {
+      return isTeacher() && roomData(code).owner == request.auth.uid;
+    }
+    function roomLive(r) {
+      return r.state == 'open' && request.time < r.closeAt;
+    }
+    function validStep(k) {
+      return k is string && k.matches('[a-z0-9]{1,16}');
+    }
+    function validRoom(r) {
+      return r.keys().hasOnly(['owner', 'app', 'title', 'anon', 'state', 'locked', 'ask', 'show', 'pub', 'board', 'gone',
+                               'createdAt', 'closeAt', 'expireAt'])
+        && r.keys().hasAll(['owner', 'app', 'title', 'anon', 'state', 'locked', 'ask', 'show', 'pub', 'board', 'gone',
+                            'createdAt', 'closeAt', 'expireAt'])
+        && r.app is string && r.app.matches('[a-z-]{3,30}')
+        && r.title is string && r.title.size() <= 150
+        && r.anon is bool && r.locked is bool
+        && r.state in ['open', 'ended']
+        && r.show in ['all', 'teams', 'own', 'none']
+        && r.ask is list && r.ask.size() <= 10
+        && r.gone is list && r.gone.size() <= 200
+        && r.pub is string && r.pub.size() <= 100000
+        && r.board is string && r.board.size() <= 100000;
+    }
+    // The name of an anonymous answer: SHA-256 of the writer's own random id and the room code.
+    function slipId(code, k) {
+      return hashing.sha256(request.auth.uid + code).toHexString().lower() + '_' + k;
+    }
+
+    match /rooms/{code} {
+      // Read one: anyone signed in who knows the code while the room is live; later only the host and the people in it.
+      allow get: if signedIn() && (resource == null || roomLive(existing())
+        || existing().owner == request.auth.uid
+        || exists(personPath(code, request.auth.uid)));
+
+      // List: only a host's query for their OWN rooms; nobody can list all codes.
+      allow list: if isTeacher() && existing().owner == request.auth.uid;
+
+      // Create: a host with a real account, a 6-digit code, server time, open for at most 15 days.
+      allow create: if isTeacher()
+        && code.matches('[0-9]{6}')
+        && validRoom(incoming())
+        && incoming().owner == request.auth.uid
+        && incoming().state == 'open'
+        && incoming().gone.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().closeAt is timestamp
+        && incoming().closeAt > request.time
+        && incoming().closeAt < request.time + duration.value(15, 'd')
+        && validExpire(incoming().expireAt);
+
+      // Update: only the host. Who owns it, whether it is anonymous and its dates never change; an ended room stays ended.
+      allow update: if isTeacher() && existing().owner == request.auth.uid
+        && validRoom(incoming())
+        && !incoming().diff(existing()).affectedKeys().hasAny(['owner', 'app', 'anon', 'createdAt', 'closeAt', 'expireAt'])
+        && (existing().state == 'open' || incoming().state == 'ended');
+
+      allow delete: if isTeacher() && existing().owner == request.auth.uid;
+
+      match /people/{uid} {
+        allow get: if (signedIn() && request.auth.uid == uid) || isRoomOwner(code);
+        allow list: if isRoomOwner(code);
+
+        // Join: only yourself, a valid nickname, a team number, in a live, unlocked room that is not anonymous.
+        allow create: if signedIn() && request.auth.uid == uid
+          && incoming().keys().hasOnly(['name', 'team', 'joinedAt', 'expireAt'])
+          && incoming().keys().hasAll(['name', 'team', 'joinedAt', 'expireAt'])
+          && validName(incoming().name)
+          && incoming().team is int && incoming().team >= 0 && incoming().team <= 9
+          && incoming().joinedAt == request.time
+          && incoming().expireAt == roomData(code).expireAt
+          && roomData(code).anon == false
+          && roomLive(roomData(code))
+          && roomData(code).locked == false
+          && !(request.auth.uid in roomData(code).gone);
+
+        // Change: only the host, and only the team or the name (two people with one name, a rude name).
+        allow update: if isRoomOwner(code)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['team', 'name'])
+          && validName(incoming().name)
+          && incoming().team is int && incoming().team >= 0 && incoming().team <= 9;
+
+        allow delete: if (signedIn() && request.auth.uid == uid) || isRoomOwner(code);
+      }
+
+      match /sent/{id} {
+        allow get: if (signedIn() && id.matches(request.auth.uid + '_[a-z0-9]+')) || isRoomOwner(code);
+        allow list: if isRoomOwner(code);
+
+        // One answer per person and step, only while the host's page asks for that step. Never changed afterwards.
+        allow create: if signedIn()
+          && incoming().keys().hasOnly(['uid', 'k', 'v', 'at', 'expireAt'])
+          && incoming().keys().hasAll(['uid', 'k', 'v', 'at', 'expireAt'])
+          && incoming().uid == request.auth.uid
+          && validStep(incoming().k)
+          && id == request.auth.uid + '_' + incoming().k
+          && incoming().v is string && incoming().v.size() >= 1 && incoming().v.size() <= 2000
+          && incoming().at == request.time
+          && incoming().expireAt == roomData(code).expireAt
+          && roomData(code).anon == false
+          && roomLive(roomData(code))
+          && incoming().k in roomData(code).ask
+          && exists(personPath(code, request.auth.uid));
+
+        // The host, or the person themself once the room is over ("Remove me").
+        allow delete: if isRoomOwner(code)
+          || (signedIn() && resource != null && existing().uid == request.auth.uid
+              && (!exists(roomPath(code)) || !roomLive(roomData(code))));
+      }
+
+      match /cards/{uid} {
+        allow get: if (signedIn() && request.auth.uid == uid) || isRoomOwner(code);
+        allow list: if isRoomOwner(code);
+        allow create, update: if isRoomOwner(code)
+          && incoming().keys().hasOnly(['v', 'expireAt'])
+          && incoming().keys().hasAll(['v', 'expireAt'])
+          && incoming().v is string && incoming().v.size() <= 8000
+          && incoming().expireAt == roomData(code).expireAt;
+        allow delete: if (signedIn() && request.auth.uid == uid) || isRoomOwner(code);
+      }
+
+      match /slips/{id} {
+        // The host reads all of them; the device that wrote one can see that it did.
+        allow get: if (signedIn() && id.matches(slipId(code, '[a-z0-9]+'))) || isRoomOwner(code);
+        allow list: if isRoomOwner(code);
+
+        // One per device and step. Nothing in it says who or when: k = the step, v = the answer, expireAt = the room's own.
+        allow create: if signedIn()
+          && incoming().keys().hasOnly(['k', 'v', 'expireAt'])
+          && incoming().keys().hasAll(['k', 'v', 'expireAt'])
+          && validStep(incoming().k)
+          && id == slipId(code, incoming().k)
+          && incoming().v is string && incoming().v.size() >= 1 && incoming().v.size() <= 20000
+          && incoming().expireAt == roomData(code).expireAt
+          && roomData(code).anon == true
+          && roomLive(roomData(code))
+          && roomData(code).locked == false
+          && incoming().k in roomData(code).ask;
+
+        allow delete: if isRoomOwner(code);
       }
     }
 

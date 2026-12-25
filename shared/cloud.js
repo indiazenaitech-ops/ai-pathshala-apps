@@ -31,6 +31,7 @@
   var SDK_BASE = 'https://cdn.jsdelivr.net/npm/firebase@' + SDK_VERSION + '/';
   var STUDENT_APP = 'edu-student';
   var INTEREST_APP = 'edu-interest';
+  var SURVEY_APP = 'edu-survey';
   var PENDING_DELETE = 'edu.cloud.pendingDelete';
   var CLOCK_KEY = 'edu.cloud.clock';
   var COUNT_KEY = 'edu.cloud.signups';     /* sessionStorage: {n, at} = the last sign-up count read in this tab */
@@ -448,6 +449,23 @@
         return timeout(b.commit());
       }).then(function () { delete S.host[code]; });
     }
+    /* a live room (shared/room.js) with everything in it */
+    function deleteRoomDeep(db, code) {
+      var ref = db.collection('rooms').doc(code);
+      return Promise.all(['people', 'sent', 'cards', 'slips'].map(function (c) { return timeout(ref.collection(c).get()); })).then(function (snaps) {
+        var ops = [];
+        snaps.forEach(function (qs) { qs.docs.forEach(function (d) { ops.push(function (b) { b.delete(d.ref); }); }); });
+        return commitOps(db, ops);
+      }).then(function () { return timeout(ref.delete()); });
+    }
+    function deleteRooms(db, uid) {
+      return timeout(db.collection('rooms').where('owner', '==', uid).get()).then(function (qs) {
+        return qs.docs.reduce(function (p, d) { return p.then(function () { return deleteRoomDeep(db, d.id); }); }, Promise.resolve());
+      }, function (e) {
+        if (mapError(e).code === 'permission-denied') return;      /* a project whose rules have no rooms yet: nothing to delete */
+        throw e;
+      });
+    }
     function deleteAllData(uid) {
       var db = S.db;
       return timeout(db.collection('quizzes').where('owner', '==', uid).get()).then(function (qs) {
@@ -456,6 +474,8 @@
         return timeout(db.collection('sessions').where('owner', '==', uid).get());
       }).then(function (qs) {
         return qs.docs.reduce(function (p, d) { return p.then(function () { return deleteSessionDeep(db, d.id); }); }, Promise.resolve());
+      }).then(function () {
+        return deleteRooms(db, uid);
       }).then(function () {
         return timeout(db.collection('teachers').doc(uid).delete());
       }).then(function () { S.host = {}; });
@@ -918,6 +938,25 @@
         return timeout(S.sAuth.signInAnonymously()).then(function (cred) { return cred.user; });
       }).catch(rethrow);
     }
+    /* for shared/room.js. A survey has its own anonymous user in its own app: it never has a nickname anywhere, so the id a game host
+       sees for a player can never be matched to an answer in a survey. */
+    function surveyUser() {
+      if (S.svP) return S.svP;
+      S.svP = ready().then(function () {
+        var app = findApp(S.fb, SURVEY_APP) || S.fb.initializeApp(cfgCopy(), SURVEY_APP), x = setupApp(app);
+        return new Promise(function (resolve, reject) {
+          var off = x.auth.onAuthStateChanged(function (u) { if (off) { off(); off = null; } resolve(u); }, reject);
+        }).then(function (u) {
+          return u || timeout(x.auth.signInAnonymously()).then(function (cred) { return cred.user; });
+        }).then(function (u) { return { db: x.db, uid: u.uid }; });
+      }).catch(function (e) { S.svP = null; throw mapError(e); });
+      return S.svP;
+    }
+    var ROOM = {
+      host: function () { return ready().then(function () { return { db: S.db, uid: teacherOrThrow().uid }; }).catch(rethrow); },
+      guest: function () { return student().then(function (u) { return { db: S.sDb, uid: u.uid }; }); },
+      survey: surveyUser, clock: syncClockFromPage, ST: ST, TS: TS, ms: ms, now: now, timeout: timeout, mapError: mapError, commitOps: commitOps, deleteRoom: deleteRoomDeep
+    };
     /* what the student page knows about session c: session (null = missing), me (my player doc or null),
        fresh = a playerWatch() listener is delivering both right now, hidden = the session is ended or a day
        old and I am not one of its players, so firestore.rules does not let me read it (it looks ended) */
@@ -1344,7 +1383,7 @@
         }
         : FB[name];
     });
-    if (MODE === 'firebase') api._mapError = mapError;      /* for tests */
+    if (MODE === 'firebase') { api._mapError = mapError;      /* for tests */ api._room = ROOM;      /* only for shared/room.js */ }
     return api;
   }
 })();
