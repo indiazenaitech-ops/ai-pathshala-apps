@@ -97,6 +97,18 @@ plus `npx firebase emulators:exec --project demo-apni-pathshala --only firestore
 - A page that a visitor's browser cached from before this change still saves sign-ups, just without the +1. So the
   counter can lag behind the list for a day or two; it never runs ahead of it.
 
+### 4d. Re-paste the rules for the live rooms (December 2026, owner action)
+
+`firestore.rules` has a new block, `match /rooms/{code}`: the live rooms of the team games and of Live Survey. Until it is published, those
+buttons stay hidden on the website (`var LIVE = false` in `shared/live.js`). Nothing else in the file changed.
+
+1. Open `https://github.com/indiazenaitech-ops/ai-pathshala-apps/blob/main/firebase/firestore.rules` → **Raw**, select all, copy.
+2. Firebase console: Firestore Database → **Rules** → select all the old text → paste → **Publish**.
+3. Set `var LIVE = true` in `shared/live.js`, publish the website, then open a room in Team Race with two devices: join, answer, close, delete.
+4. Optional, like step 5: automatic deletion on the field `expireAt` for `rooms`, `people`, `sent`, `cards` and `slips`.
+
+To go back: set `LIVE` to `false` and publish the website. The rules can stay.
+
 ### 4c. Working with the updates list (only you, in the console)
 
 The console ignores the security rules, so you see everything. Treat the list as private: never share a screenshot.

@@ -146,6 +146,10 @@ Apps in `games`:
 Apps in `team`: the rules for `games`, and
 - There is no server. The host shares the screen; everyone else opens ONE link. The link (after `#`, never sent to any server) carries a seed, so each
   device works out the same board, card or round, in its own language; a result travels back as a short line pasted in the call chat. Never call it "live".
+- Live rooms are an extra on top (`shared/live.js`, example `apps/team-race`): a button "Play live" opens a room with a code, answers arrive by themselves and the host
+  decides who sees the scores. The game without a room must keep working. Only a room is called "live"; mark what does not belong in a room with class `no-room`.
+  Never send a hidden score or a secret to the room "and just not show it": use `cards` for one person, `board` for what everyone may see.
+  Checks: `tools/tests/_room.check.js`, `tools/tests/_live_<slug>.check.js`. How the data is kept: `firebase/API.md`, 10b.
 - Same seed = same result on every device and in every language: own seeded generator, indexes instead of words, a version number in the link.
 - Content that is right at work: nothing about body, religion, caste, politics, age, salary, drinking or relationships; nobody has to reveal something private.
 

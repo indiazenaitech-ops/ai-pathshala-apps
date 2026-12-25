@@ -30,7 +30,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   The menu/footer come from `EDU.init({ nav: '<page id>' })` in `shared/edu.js`; the shared calm look is the
   "One calm look for every site page" block in `shared/edu.css` (scoped to `body.edu-site`, so apps are unaffected).
 - `apps/<slug>/`: one folder per app (see AGENTS.md). `guides/`: static how-to articles. `legal/`: privacy + terms.
-- Live Class Quiz (`apps/live-quiz`, `/teacher/`, `/join/`) is the only online feature (Firebase, rules in `firebase/`).
+- Live Class Quiz (`apps/live-quiz`, `/teacher/`, `/join/`) is the only online feature (Firebase, rules in `firebase/`) besides the live rooms (below).
 
 ## Added in November 2026 (interactive home, sign-in, AI course, search work)
 - **Home** (`index.html`, `shared/home.js`, `shared/home-fx.css`): animated hero with floating tool icons, quick-search
@@ -170,6 +170,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `tools/hubs.js` adds tools of other categories to a category's page (live quiz, live poll, party games, tambola ...).
   A new category needs a line in: `verify.js`, `build_catalog.js`, `hubs.js`, `hub-strings.json`, `home.js`, `home-strings.js`, a `hub3d` icon, `HUB` in
   `ai/js/main.js`, `CAT_LOOK` in `scene.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
+- **Live rooms** (25 Dec): team games with a room code, and `live-survey` (anonymous answers): `shared/live.js`, `room.js`, `room-ui.js`, `room-strings.js`. The switch is `var LIVE`
+  in `shared/live.js`: it stays `false` until the owner has published `firebase/firestore.rules` (steps: `firebase/SETUP.md`, 4d). Data and costs: `firebase/API.md`, 10b.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 

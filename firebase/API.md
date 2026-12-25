@@ -250,6 +250,26 @@ const n = await EDUCloud.signupCount();   // → whole number ≥ 0, or null whe
   (real SDK + real rules in the emulator: batch, count, form, fallback), `firebase/tests/firebase_mode.sim.js` (part G),
   `node tools/tests/_signup.check.js` (Demo mode, 12 languages, social proof, Starter Pack links).
 
+## 10b. Live rooms (team games, Live Survey)
+
+Apps do not call EDUCloud for these. They load `shared/live.js` (`EDULive`), which loads `shared/room.js` (`EDURoom`: data) and
+`shared/room-ui.js` (`EDURoomUI`: sign-in, code, QR, people, "Who sees the scores?") when somebody opens a room. The top comment of each file is its manual;
+`apps/team-race/app.js` is the example. Data in Firestore, everything with the room's own `expireAt` (30 days):
+
+| Path | What | Who reads |
+|---|---|---|
+| `rooms/{code}` | host's account id, app, settings, the game (`pub`), the scores the others may see (`board`), the steps open now (`ask`) | anyone with the code while it is open; later the host and its people |
+| `people/{uid}` | name, team | the person, the host |
+| `sent/{uid}_{step}` | one answer per person and step | the person, the host |
+| `cards/{uid}` | what the host deals to one person (a secret word) | that person, the host |
+| `slips/{hash}_{step}` | anonymous answers, only in rooms made with `anon: true`: step and answer, nothing else | the host |
+
+- Scores the host hides are never written to the room, so they cannot be found in the browser's tools either. `board` holds only what others may see.
+- The hash of a slip is SHA-256 of the device's random id, the room code and the step: one answer per device and question, and two answers of one device do
+  not look alike. Do not add a time, a name or a counter to slips.
+- Cost, an estimate and not a measurement: a 10-round game with 20 people is roughly 2,500 reads and 300 writes, because each change of the room is read once by every
+  person in it. About 20 such games a day fit the free plan, which the Live Quiz shares. At the limit both stop until the next day; games without a room go on.
+
 ## 11. Testing
 
 - `node tools/tests/_cloud_mock.e2e.js` runs the whole Demo-mode flow (host + 2 students in one browser, rule checks,

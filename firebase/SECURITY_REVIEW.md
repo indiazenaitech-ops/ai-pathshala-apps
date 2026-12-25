@@ -326,6 +326,19 @@ suite; every one made at least one counter test fail: no `!exists` (a second +1 
 (+1 without a sign-up), "any bigger number", "any change", "any start value", extra fields allowed, every `stats/`
 document readable and listable, and delete allowed.
 
+## 7d. Addendum (25 Dec 2026): `rooms/{code}`, the live rooms
+
+Cases for every allow and deny are in `tests/rules.test.js` ("rooms/{code}"). **They had not been run against the emulator when this was written** (it needs Java);
+run `npm run test:emulator` before publishing the rules, and correct this line afterwards.
+
+- Only a signed-in host with a real account opens a room; only that host changes it. Owner, app, `anon` and the dates can never change, so an anonymous room cannot be
+  turned into one with names.
+- People read their own answers and cards only. One answer per person and step, while the host has that step open; no change, no delete and retry.
+- Anonymous answers: the document holds the step and the answer. Its id is a hash that the rules check, so a device cannot answer twice or for another one.
+- Left over: a person can clear the browser's data and answer a survey again; a host can guess the writer in a tiny group or from the wording; Google's own records hold
+  the time and IP address. The privacy page says the last two. The rules of a room do not stop a rude nickname: the host renames or removes the person.
+- A code is six digits. Someone who guesses a code can join while the room is open; the host can lock it and take people out.
+
 ## 8. Changes made in this review
 
 - `firebase/firestore.rules`: `nameKey()`, a stricter `validName()`, `isLive()`, session `get` for live sessions or the
