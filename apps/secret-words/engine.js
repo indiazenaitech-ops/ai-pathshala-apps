@@ -18,12 +18,16 @@
     return mix(all, 'b' + seed + '.' + turn).slice(at * SIZE, at * SIZE + SIZE);
   }
   /* owner of each place: 0 and 1 the teams, 2 plain, 3 trap; the team that starts has 9 words, the other 8 */
-  function key(seed, first) { var a = [], i; for (i = 0; i < SIZE; i++) a.push(i < 9 ? first : i < 17 ? 1 - first : i < 24 ? 2 : 3); return mix(a, 'k' + seed); }
+  function key(seed, first) { if (/^[0-3]{25}$/.test(seed)) return seed.split('').map(Number); var a = [], i; for (i = 0; i < SIZE; i++) a.push(i < 9 ? first : i < 17 ? 1 - first : i < 24 ? 2 : 3); return mix(a, 'k' + seed); }
+
+  /* for a live room: the whole key as 25 digits, mixed with the browser's real random numbers. Nothing the room can see (the seed of the words,
+     the opened places) leads to it. */
+  function secret(first) { var a = key('x', first), r = crypto.getRandomValues(new Uint32Array(SIZE)), i, j, x; for (i = SIZE - 1; i > 0; i--) { j = Math.floor(r[i] / 4294967296 * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; } return a.join(''); }
 
   /* ---------- a round ---------- */
   function left(K, open) { var n = [0, 0]; K.forEach(function (o, i) { if (o < 2 && !open.some(function (x) { return x[0] === i; })) n[o]++; }); return n; }
   function entry(g) { var e = g.log[g.log.length - 1]; if (!e || e.done) { e = { t: g.turn, w: '', n: 0, o: [] }; g.log.push(e); } return e; }
-  function pass(g) { if (g.log.length) g.log[g.log.length - 1].done = 1; g.turn = 1 - g.turn; g.clue = null; g.used = 0; }
+  function pass(g) { if (g.log.length) g.log[g.log.length - 1].done = 1; g.turn = 1 - g.turn; g.clue = null; g.used = 0; g.tn = (g.tn || 0) + 1; }
   /* g: { first, turn, clue: {w, n}|null, used, open: [[place, team]], log, win: null|{t, why}, score }. Returns what happened. */
   function reveal(g, K, i) {
     if (g.win || !(i >= 0 && i < SIZE) || g.open.some(function (x) { return x[0] === i; })) return null;
@@ -88,5 +92,5 @@
     return g;
   }
 
-  window.SECRET = { SIZE: SIZE, NAME_MAX: NAME_MAX, WORD_MAX: WORD_MAX, KINDS: KINDS, hash: hash, newSeed: newSeed, board: board, key: key, left: left, pass: pass, reveal: reveal, setClue: setClue, text: text, words: words, link: link, read: read };
+  window.SECRET = { SIZE: SIZE, NAME_MAX: NAME_MAX, WORD_MAX: WORD_MAX, KINDS: KINDS, hash: hash, newSeed: newSeed, board: board, key: key, secret: secret, left: left, pass: pass, reveal: reveal, setClue: setClue, text: text, words: words, link: link, read: read };
 })();

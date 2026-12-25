@@ -57,8 +57,10 @@
   function host(mount, o) {
     document.body.classList.add('room-on');                    /* hides what is only about playing without a room (class no-room) */
     var store = EDU.store(o.slug), code = null, stopWatch = null, dead = false, st = null, hidden = !!store.get('roomHide', false), rows = null, names = null, by = 'sum', due = 0, sentBoard = '', dealt = {}, sentCard = {}, want = null, box = null, panel = null, chain = Promise.resolve();
-    function fail(e) { if (!dead && panel) note(panel, errText(e), true); }
-    function queue(fn) { chain = chain.then(fn).catch(fail); return chain; }      /* one write after the other, so an old board never lands on top of a new one */
+    var failed = false;
+    function fail(e) { failed = true; if (!dead && panel) note(panel, errText(e), true); }
+    function well(x) { if (failed) { failed = false; var n = panel && panel.querySelector('.room-note.bad'); if (n) n.remove(); } return x; }      /* the next write arrived: the old message is no longer true */
+    function queue(fn) { chain = chain.then(fn).then(well, fail); return chain; }      /* one write after the other, so an old board never lands on top of a new one */
     /* cards and boards: a write that is lost is not marked as sent, and is tried again by itself (5 times, then with the host's next step) */
     var tries = 0;
     function sure(fn, undo) { return queue(function () { return fn().then(function () { tries = 0; }, function (e) { undo(); if (tries++ < 5) setTimeout(function () { if (!dead && st) board(); }, 4000); throw e; }); }); }
