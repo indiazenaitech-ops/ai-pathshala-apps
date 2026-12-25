@@ -10,6 +10,9 @@ module.exports = async ({ page, lang, expect, t, log, base, shotsDir }) => {
   expect(await page.isVisible('#setErr'), 'too few own lines are refused');
   expect((await page.textContent('#ownN')).includes('3'), 'equal lines count once');
 
+  /* the door to the live rooms is on the start page (tools/tests/_live_team-bingo.check.js plays them) */
+  expect(await page.isVisible('#live') && !(await page.isVisible('#liveBox')), 'the live button is there, no room is open');
+
   /* meeting pack, 3 x 3, one line */
   await page.click('.pk[data-p="meet"]'); await page.click('#size [data-v="3"]'); await page.click('#goal [data-v="line"]'); await page.click('#start');
   await page.waitForSelector('#host:not([hidden])');

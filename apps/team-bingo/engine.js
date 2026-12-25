@@ -89,5 +89,20 @@
   /* people needed when one colleague may fill two squares, plus the player */
   const players = (z, goal) => { const n = z * z - (z % 2); return Math.ceil((goal === 'line' ? z : goal === 'two' ? 2 * z : goal === 'corners' ? 4 : n) / 2) + 1; };
 
-  root.BINGO = { PACKS, SIZES, GOALS, NEED, CORNERS, FULL, MAX_OWN, OWN_LEN, V1_LINES, clean, cleanName, key, ownLines, newSeed, make, check, bare, card, cells, claims, squares, reached, missing, code, find, read, players };
+  /* live rooms: the card belongs to the person's id in the room, so a reload or a new name does not change it */
+  const PLACE = [5, 3, 2], points = (place) => PLACE[place] || 1, MAX_TRY = 10;
+  const cardFor = (g, id) => card(g, 'live:' + id);
+  /* what a phone sent: { m: ticked squares, w: the name in each of them } */
+  function claim(g, x) {
+    const out = { m: [], w: {} }, n = g.z * g.z, m = x && Array.isArray(x.m) ? x.m : [], w = x && Array.isArray(x.w) ? x.w : [];
+    m.slice(0, n).forEach((i, k) => { if (Number.isInteger(i) && i >= 0 && i < n && !out.m.includes(i)) { out.m.push(i); out.w[i] = clean(w[k], 20); } });
+    return out;
+  }
+  /* the best full goal among the ticked squares: { ids, miss: its lines that are not in known }; known = null: nothing to compare with; null = no goal is full */
+  function best(g, cells, ticked, known) {
+    let b = null; claims(g).forEach((ids) => { const q = squares(g.z, ids); if (!q.every((i) => ticked.includes(i))) return; const miss = known ? q.map((i) => cells[i]).filter((n) => !known.includes(n)) : []; if (!b || miss.length < b.miss.length) b = { ids, miss }; });
+    return b;
+  }
+
+  root.BINGO = { PACKS, SIZES, GOALS, NEED, CORNERS, FULL, MAX_OWN, OWN_LEN, V1_LINES, clean, cleanName, key, ownLines, newSeed, make, check, bare, card, cells, claims, squares, reached, missing, code, find, read, players, points, MAX_TRY, cardFor, claim, best };
 })(typeof window === 'undefined' ? globalThis : window);
