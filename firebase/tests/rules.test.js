@@ -953,3 +953,149 @@ describe('clicks/{key} (outreach A/B click counters)', () => {
     assert.deepStrictEqual(await stored(), { count: 10 });
   });
 });
+
+/* ================================================================== rooms/{code}: live rooms (team games, Live Survey) */
+describe('rooms/{code} (live rooms: shared/room.js)', () => {
+  const crypto = require('node:crypto');
+  const R = '100200', S = '100300', in12h = () => Timestamp.fromMillis(Date.now() + DAY / 2);
+  const slip = (uid, code, k) => crypto.createHash('sha256').update(uid + code + k).digest('hex') + '_' + k;
+  const room = (over) => Object.assign({ owner: 'tA', app: 'team-race', title: 'Team Race', anon: false, state: 'open', locked: false, ask: ['q1'], show: 'all', pub: '{}', board: 'null', gone: [], createdAt: serverTimestamp(), closeAt: in12h(), expireAt: in30d() }, over || {});
+  let keep;                                                                             /* the room's own expireAt: everything in it carries the same */
+  const person = (over) => Object.assign({ name: 'Asha', team: 0, joinedAt: serverTimestamp(), expireAt: keep }, over || {});
+  const sent = (uid, k, over) => Object.assign({ uid, k, v: '5', at: serverTimestamp(), expireAt: keep }, over || {});
+  const change = (code, x) => env.withSecurityRulesDisabled((ctx) => updateDoc(doc(ctx.firestore(), 'rooms/' + code), x));
+  beforeEach(async () => {
+    keep = in30d();
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore(), now = Timestamp.now();
+      await setDoc(doc(db, 'rooms/' + R), room({ createdAt: now, expireAt: keep, gone: ['bad1'] }));
+      await setDoc(doc(db, 'rooms/' + S), room({ createdAt: now, expireAt: keep, app: 'live-survey', anon: true }));
+      await setDoc(doc(db, `rooms/${R}/people/p1`), { name: 'Asha', team: 0, joinedAt: now, expireAt: keep });
+      await setDoc(doc(db, `rooms/${R}/people/p2`), { name: 'Ravi', team: 1, joinedAt: now, expireAt: keep });
+      await setDoc(doc(db, `rooms/${R}/sent/p2_q1`), { uid: 'p2', k: 'q1', v: '9', at: now, expireAt: keep });
+      await setDoc(doc(db, `rooms/${R}/cards/p2`), { v: '"spy"', expireAt: keep });
+      await setDoc(doc(db, `rooms/${S}/slips/${slip('x2', S, 'q1')}`), { k: 'q1', v: '"too long meetings"', expireAt: keep });
+    });
+  });
+
+  test('host: opens, changes, ends, lists and deletes the own rooms', async () => {
+    const db = teacher('tA');
+    await assertSucceeds(setDoc(doc(db, 'rooms/555666'), room()));
+    await assertSucceeds(updateDoc(doc(db, 'rooms/555666'), { pub: '{"a":1}', ask: ['q2', 'q3'], show: 'none', locked: true, board: '{}' }));
+    await assertSucceeds(getDocs(query(collection(db, 'rooms'), where('owner', '==', 'tA'))));
+    await assertSucceeds(updateDoc(doc(db, 'rooms/555666'), { state: 'ended' }));
+    await assertFails(updateDoc(doc(db, 'rooms/555666'), { state: 'open' }));
+    await assertSucceeds(deleteDoc(doc(db, 'rooms/555666')));
+  });
+  test('opening: only with a real account, a 6-digit code, the right shape and dates', async () => {
+    const db = teacher('tA'), at = doc(db, 'rooms/555777'), far = (d) => Timestamp.fromMillis(Date.now() + d * DAY);
+    await assertFails(setDoc(doc(student('s1'), 'rooms/555777'), room({ owner: 's1' })));
+    await assertFails(setDoc(doc(nobody(), 'rooms/555777'), room()));
+    await assertFails(setDoc(at, room({ owner: 'tB' })));
+    await assertFails(setDoc(doc(db, 'rooms/12345'), room()));
+    await assertFails(setDoc(doc(db, 'rooms/abcdef'), room()));
+    for (const over of [{ extra: 1 }, { state: 'ended' }, { show: 'everyone' }, { ask: Array(11).fill('a') }, { gone: ['x'] }, { app: 'X<script>' }, { title: 'x'.repeat(151) }, { anon: 'no' }, { pub: { a: 1 } }, { pub: 'x'.repeat(100001) },
+      { closeAt: far(16) }, { closeAt: far(-1) }, { expireAt: far(90) }, { expireAt: far(1) }, { createdAt: far(-3) }]) await assertFails(setDoc(at, room(over)));
+    await assertSucceeds(setDoc(at, room({ closeAt: far(14) })));
+    await assertFails(setDoc(doc(teacher('tB'), 'rooms/555777'), room({ owner: 'tB' })));          /* a code in use cannot be taken over */
+  });
+  test('ATTACK: nobody but the host changes a room, and nobody changes its owner, kind or dates', async () => {
+    for (const db of [teacher('tB'), student('p1'), nobody()]) { await assertFails(updateDoc(doc(db, 'rooms/' + R), { board: '{"rows":[]}' })); await assertFails(deleteDoc(doc(db, 'rooms/' + R))); }
+    const db = teacher('tA'), far = Timestamp.fromMillis(Date.now() + 10 * DAY);
+    for (const x of [{ owner: 'tB' }, { anon: true }, { app: 'other-app' }, { closeAt: far }, { expireAt: far }, { createdAt: far }]) await assertFails(updateDoc(doc(db, 'rooms/' + R), x));
+    await assertFails(updateDoc(doc(db, 'rooms/' + S), { anon: false }));                          /* an anonymous room can never be turned into one with names */
+  });
+  test('reading a room: with the code while it is live; later only its people and the host; never a list', async () => {
+    await assertSucceeds(getDoc(doc(student('new1'), 'rooms/' + R)));
+    await assertFails(getDoc(doc(nobody(), 'rooms/' + R)));
+    await assertFails(getDocs(collection(student('p1'), 'rooms')));
+    await assertFails(getDocs(collection(teacher('tB'), 'rooms')));
+    await assertFails(getDocs(query(collection(teacher('tB'), 'rooms'), where('owner', '==', 'tA'))));
+    await change(R, { state: 'ended' });
+    await assertFails(getDoc(doc(student('new1'), 'rooms/' + R)));
+    await assertSucceeds(getDoc(doc(student('p1'), 'rooms/' + R)));
+    await assertSucceeds(getDoc(doc(teacher('tA'), 'rooms/' + R)));
+  });
+  test('joining: yourself, once, with a proper name and team, while the room is open and unlocked', async () => {
+    const at = (uid, w) => doc(student(uid), `rooms/${R}/people/${w || uid}`);
+    await assertSucceeds(setDoc(at('p3'), person({ name: 'Meena', team: 9 })));
+    await assertFails(setDoc(at('p4', 'p5'), person()));
+    await assertFails(setDoc(doc(nobody(), `rooms/${R}/people/p6`), person()));
+    for (const over of [{ name: '' }, { name: 'x'.repeat(21) }, { team: 10 }, { team: -1 }, { team: '1' }, { score: 5 }, { expireAt: in12h() }, { joinedAt: Timestamp.fromMillis(1) }]) await assertFails(setDoc(at('p7'), person(over)));
+    await assertFails(setDoc(at('bad1'), person()));                                              /* taken out by the host */
+    await assertFails(setDoc(doc(student('p8'), `rooms/${S}/people/p8`), person()));               /* no names in an anonymous room */
+    await change(R, { locked: true }); await assertFails(setDoc(at('p9'), person()));
+    await change(R, { locked: false, closeAt: Timestamp.fromMillis(Date.now() - 1000) }); await assertFails(setDoc(at('p9'), person()));
+  });
+  test('people: they see themselves, not the others; only the host lists, moves and renames; leaving works', async () => {
+    await assertSucceeds(getDoc(doc(student('p1'), `rooms/${R}/people/p1`)));
+    await assertFails(getDoc(doc(student('p1'), `rooms/${R}/people/p2`)));
+    await assertFails(getDocs(collection(student('p1'), `rooms/${R}/people`)));
+    await assertFails(getDocs(collection(teacher('tB'), `rooms/${R}/people`)));
+    await assertSucceeds(getDocs(collection(teacher('tA'), `rooms/${R}/people`)));
+    await assertFails(updateDoc(doc(student('p1'), `rooms/${R}/people/p1`), { team: 1 }));
+    await assertSucceeds(updateDoc(doc(teacher('tA'), `rooms/${R}/people/p1`), { team: 1, name: 'Asha 2' }));
+    await assertFails(updateDoc(doc(teacher('tA'), `rooms/${R}/people/p1`), { team: 12 }));
+    await assertFails(updateDoc(doc(teacher('tA'), `rooms/${R}/people/p1`), { note: 'x' }));
+    await assertFails(deleteDoc(doc(student('p1'), `rooms/${R}/people/p2`)));
+    await assertSucceeds(deleteDoc(doc(student('p1'), `rooms/${R}/people/p1`)));
+  });
+  test('answers: one per step, only an open step, only by people in the room, read by the host and the writer', async () => {
+    const at = (uid, id) => doc(student(uid), `rooms/${R}/sent/${id}`);
+    await assertSucceeds(setDoc(at('p1', 'p1_q1'), sent('p1', 'q1')));
+    await assertFails(setDoc(at('p1', 'p1_q1'), sent('p1', 'q1', { v: '99' })));                    /* no second answer, no change */
+    await assertFails(updateDoc(at('p1', 'p1_q1'), { v: '99' }));
+    await assertFails(deleteDoc(at('p1', 'p1_q1')));                                               /* no delete and answer again while it is live */
+    await assertFails(setDoc(at('p1', 'p1_q2'), sent('p1', 'q2')));                                 /* the host has not asked for q2 */
+    await assertFails(setDoc(at('out', 'out_q1'), sent('out', 'q1')));                              /* not in the room */
+    await assertFails(setDoc(at('p1', 'p2_q1'), sent('p2', 'q1')));                                 /* for somebody else */
+    await change(R, { ask: ['q2'] });
+    for (const over of [{ v: '' }, { v: 'x'.repeat(2001) }, { v: 5 }, { more: 1 }, { at: Timestamp.fromMillis(1) }, { expireAt: in12h() }, { uid: 'p2' }]) await assertFails(setDoc(at('p1', 'p1_q2'), sent('p1', 'q2', over)));
+    await assertSucceeds(getDoc(at('p1', 'p1_q1')));
+    await assertFails(getDoc(at('p1', 'p2_q1')));
+    await assertFails(getDocs(collection(student('p1'), `rooms/${R}/sent`)));
+    await assertFails(getDocs(collection(teacher('tB'), `rooms/${R}/sent`)));
+    await assertSucceeds(getDocs(collection(teacher('tA'), `rooms/${R}/sent`)));
+    await change(R, { state: 'ended' });
+    await assertFails(setDoc(at('p1', 'p1_q2'), sent('p1', 'q2')));
+    await assertSucceeds(deleteDoc(at('p1', 'p1_q1')));                                            /* after the end a person may delete their own */
+    await assertFails(deleteDoc(at('p1', 'p2_q1')));
+  });
+  test('cards: written by the host, read by one person only', async () => {
+    await assertSucceeds(setDoc(doc(teacher('tA'), `rooms/${R}/cards/p1`), { v: '"mango"', expireAt: keep }));
+    await assertSucceeds(getDoc(doc(student('p1'), `rooms/${R}/cards/p1`)));
+    await assertFails(getDoc(doc(student('p1'), `rooms/${R}/cards/p2`)));
+    await assertFails(getDocs(collection(student('p1'), `rooms/${R}/cards`)));
+    await assertFails(getDoc(doc(teacher('tB'), `rooms/${R}/cards/p2`)));
+    await assertFails(setDoc(doc(student('p1'), `rooms/${R}/cards/p1`), { v: '"captain"', expireAt: keep }));
+    await assertFails(setDoc(doc(teacher('tB'), `rooms/${R}/cards/p1`), { v: '1', expireAt: keep }));
+    await assertFails(setDoc(doc(teacher('tA'), `rooms/${R}/cards/p1`), { v: 'x'.repeat(8001), expireAt: keep }));
+    await assertFails(setDoc(doc(teacher('tA'), `rooms/${R}/cards/p1`), { v: '1', expireAt: keep, to: 'p2' }));
+  });
+  test('anonymous answers: one per device and step, nothing about the writer in them, only the host reads them', async () => {
+    const at = (uid, id) => doc(student(uid), `rooms/${S}/slips/${id}`), one = (over) => Object.assign({ k: 'q1', v: '"more breaks"', expireAt: keep }, over || {}), mine = slip('x1', S, 'q1');
+    await assertSucceeds(getDoc(at('x1', mine)));                                                  /* "not answered yet" */
+    for (const over of [{ uid: 'x1' }, { name: 'Asha' }, { at: serverTimestamp() }, { v: '' }, { v: 'x'.repeat(20001) }, { expireAt: in12h() }, { k: 'q2' }]) await assertFails(setDoc(at('x1', mine), one(over)));
+    await assertSucceeds(setDoc(at('x1', mine), one()));
+    await assertFails(setDoc(at('x1', mine), one({ v: '"again"' })));
+    await assertFails(deleteDoc(at('x1', mine)));
+    await assertFails(setDoc(at('x1', 'x1_q1'), one()));                                           /* the id must not show who it was */
+    await assertFails(setDoc(at('x1', slip('x3', S, 'q1')), one()));                                /* nor stand for another device */
+    await assertFails(setDoc(at('x1', crypto.randomBytes(32).toString('hex') + '_q1'), one()));      /* nor be made up to answer many times */
+    await assertSucceeds(getDoc(at('x1', mine)));
+    await assertFails(getDoc(at('x1', slip('x2', S, 'q1'))));
+    await assertFails(getDocs(collection(student('x1'), `rooms/${S}/slips`)));
+    await assertFails(getDocs(collection(teacher('tB'), `rooms/${S}/slips`)));
+    const all = await assertSucceeds(getDocs(collection(teacher('tA'), `rooms/${S}/slips`)));
+    all.docs.forEach((d) => assert.deepStrictEqual(Object.keys(d.data()).sort(), ['expireAt', 'k', 'v']));
+    assert.ok(!all.docs.some((d) => /x1|x2/.test(d.id.slice(64))));
+    await assertFails(setDoc(doc(student('x1'), `rooms/${R}/slips/${slip('x1', R, 'q1')}`), one()));   /* not in a room with names */
+    await change(S, { ask: ['q2'] });
+    await assertFails(setDoc(at('x4', slip('x4', S, 'q1')), one()));
+    const q2 = slip('x1', S, 'q2'); assert.notStrictEqual(q2.slice(0, 64), mine.slice(0, 64));       /* two answers of one device do not look alike */
+    await assertSucceeds(setDoc(at('x1', q2), one({ k: 'q2' })));
+    await change(S, { state: 'ended' });
+    await assertFails(setDoc(at('x5', slip('x5', S, 'q2')), one({ k: 'q2' })));
+    await assertSucceeds(deleteDoc(doc(teacher('tA'), `rooms/${S}/slips/${mine}`)));
+  });
+});

@@ -78,7 +78,7 @@
       return x[2] === 'sent' ? mine && !r.anon && !!me && id === uid + '_' + d.k : !!hash && r.anon && !r.locked && id === hash + '_' + d.k;
     }
     function no() { return err('permission-denied', 'Not allowed.'); }
-    function hashOf(side, p) { return side === 'survey' && p.indexOf('/slips/') > 0 ? sha(uidOf(side) + p.split('/')[1]) : Promise.resolve(null); }
+    function hashOf(side, p) { return side === 'survey' && p.indexOf('/slips/') > 0 ? sha(uidOf(side) + p.split('/')[1] + p.slice(p.lastIndexOf('_') + 1)) : Promise.resolve(null); }
     var later = function (fn) { return new Promise(function (res) { setTimeout(res, 5); }).then(fn); };
     return {
       user: function (side) { return later(function () { return uidOf(side); }); },
@@ -284,7 +284,7 @@
   }
 
   /* ---------------------------------------------------------------- anonymous answers */
-  function slip(c, k) { return D.user('survey').then(function (uid) { return sha(uid + c); }).then(function (h) { return 'rooms/' + c + '/slips/' + h + '_' + k; }); }
+  function slip(c, k) { return D.user('survey').then(function (uid) { return sha(uid + c + k); }).then(function (h) { return 'rooms/' + c + '/slips/' + h + '_' + k; }); }
   var anon = {
     watch: function (code, cb, onError) {
       var c = codeOk(code), room, done = {}, seen = {}, off = function () { }, off2, dead = false;

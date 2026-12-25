@@ -398,9 +398,10 @@ service cloud.firestore {
         && r.pub is string && r.pub.size() <= 100000
         && r.board is string && r.board.size() <= 100000;
     }
-    // The name of an anonymous answer: SHA-256 of the writer's own random id and the room code.
+    // The name of an anonymous answer: SHA-256 of the writer's own random id, the room code and the step. The step is part of it, so
+    // that two answers of one device do not look alike: nobody can put the answers of one person together, not even the host.
     function slipId(code, k) {
-      return hashing.sha256(request.auth.uid + code).toHexString().lower() + '_' + k;
+      return hashing.sha256(request.auth.uid + code + k).toHexString().lower() + '_' + k;
     }
 
     match /rooms/{code} {
@@ -496,8 +497,8 @@ service cloud.firestore {
       }
 
       match /slips/{id} {
-        // The host reads all of them; the device that wrote one can see that it did.
-        allow get: if (signedIn() && id.matches(slipId(code, '[a-z0-9]+'))) || isRoomOwner(code);
+        // The host reads all of them; the device that wrote one can see that it did (or that it has not yet: a name with nothing under it).
+        allow get: if (signedIn() && (resource == null || id == slipId(code, existing().k))) || isRoomOwner(code);
         allow list: if isRoomOwner(code);
 
         // One per device and step. Nothing in it says who or when: k = the step, v = the answer, expireAt = the room's own.
