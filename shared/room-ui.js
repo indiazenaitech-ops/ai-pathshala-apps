@@ -59,6 +59,9 @@
     var store = EDU.store(o.slug), code = null, stopWatch = null, dead = false, st = null, hidden = !!store.get('roomHide', false), rows = null, names = null, by = 'sum', due = 0, sentBoard = '', dealt = {}, sentCard = {}, want = null, box = null, panel = null, chain = Promise.resolve();
     function fail(e) { if (!dead && panel) note(panel, errText(e), true); }
     function queue(fn) { chain = chain.then(fn).catch(fail); return chain; }      /* one write after the other, so an old board never lands on top of a new one */
+    /* cards and boards: a write that is lost is not marked as sent, and is tried again by itself (5 times, then with the host's next step) */
+    var tries = 0;
+    function sure(fn, undo) { return queue(function () { return fn().then(function () { tries = 0; }, function (e) { undo(); if (tries++ < 5) setTimeout(function () { if (!dead && st) board(); }, 4000); throw e; }); }); }
 
     function first() {
       var c = store.get('room', null); if (c) return enter(c);
@@ -97,11 +100,11 @@
     function own(id) { if (!rows || st.room.show === 'none') return null; var r = rows.filter(function (x) { return x.id === id; })[0]; return st.room.show === 'own' && r ? r.score : null; }
     function cards() {
       var map = {}; st.people.forEach(function (p) { var v = { g: dealt[p.id] === undefined ? null : dealt[p.id], own: own(p.id) }, j = JSON.stringify(v); if (sentCard[p.id] === j || (sentCard[p.id] === undefined && v.g === null && v.own === null && !store.get('roomOwn', false))) return; sentCard[p.id] = j; if (v.own !== null) store.set('roomOwn', true); map[p.id] = v; });
-      return Object.keys(map).length ? queue(function () { return R.host.cards(code, map); }) : chain;
+      return Object.keys(map).length ? sure(function () { return R.host.cards(code, map); }, function () { Object.keys(map).forEach(function (id) { if (sentCard[id] === JSON.stringify(map[id])) sentCard[id] = ''; }); }) : chain;
     }
     function board() {
-      if (!rows || !st) return chain; var b = R.board(st.room.show, rows, names, by), j = JSON.stringify(b);
-      if (j !== sentBoard) { sentBoard = j; queue(function () { return R.host.set(code, { board: b }); }); }
+      if (!st) return chain; if (!rows) return cards(); var b = R.board(st.room.show, rows, names, by), j = JSON.stringify(b);
+      if (j !== sentBoard) { sentBoard = j; sure(function () { return R.host.set(code, { board: b }); }, function () { if (sentBoard === j) sentBoard = ''; }); }
       return cards();
     }
     function setShow(v) { if (v === st.room.show) return; st.room.show = want = v; var b = rows ? R.board(v, rows, names, by) : { show: v }; sentBoard = JSON.stringify(b); queue(function () { return R.host.set(code, { show: v, board: b }); }); cards(); draw(); }

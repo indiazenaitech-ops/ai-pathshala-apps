@@ -3,7 +3,7 @@
 .room-in .row, .room-panel .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .room-note { padding: 10px 14px; border-radius: 10px; background: var(--surface-2); margin: 0 0 10px; }
 .room-note.bad { border-inline-start: 5px solid var(--danger, #b91c1c); }
-.room-panel { display: grid; gap: 14px; margin-bottom: 16px; }
+.room-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 16px; }
 .room-top { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .room-qr { width: 168px; flex: none; } .room-qr svg { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--border); }
 .room-code { flex: 1 1 240px; min-width: 0; } .room-code p { margin: 0 0 6px; }
@@ -23,7 +23,7 @@ body.room-on .no-room { display: none; } .room-in input[type=text], #room-name {
 .room-own { font-size: 1.4rem; font-weight: 800; margin: 0; }
 .room-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .room-rows li { display: grid; grid-template-columns: 2em minmax(0, 1.4fr) auto minmax(40px, 1fr) auto; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); }
-.room-rows li b { overflow-wrap: anywhere; } .room-rows .tm { font-size: .85em; opacity: .85; grid-column: 3; } .room-rows .bar { grid-column: 4; height: 10px; border-radius: 9px; background: var(--border); overflow: hidden; } .room-rows .bar i { display: block; height: 100%; background: var(--primary); border-radius: 9px; }
+.room-rows li b { overflow-wrap: anywhere; text-align: left; } [dir=rtl] .room-rows li b { text-align: right; } .room-rows .tm { font-size: .85em; opacity: .85; grid-column: 3; } .room-rows .bar { grid-column: 4; height: 10px; border-radius: 9px; background: var(--border); overflow: hidden; } .room-rows .bar i { display: block; height: 100%; background: var(--primary); border-radius: 9px; }
 .room-rows .sc { grid-column: 5; font-weight: 800; font-variant-numeric: tabular-nums; } .room-rows .mine { outline: 2px solid var(--primary); }
 @media (max-width: 480px) { .room-qr { width: 128px; } .room-rows li { grid-template-columns: 1.6em minmax(0, 1fr) auto auto; } .room-rows .bar { display: none; } .room-rows .sc { grid-column: 4; } }
 .is-busy { opacity: .6; }
