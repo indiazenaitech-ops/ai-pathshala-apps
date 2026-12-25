@@ -4,7 +4,7 @@
 var CACHE = 'edu-apps-v1';
 /* Cache name stays the same on purpose: bumping it would wipe every app a school already opened offline.
    Network-first means updates arrive anyway; sw.js changing is enough to re-run install for new CORE files. */
-var CORE = ['./', './index.html', './library.html', './ai/app.css', './ai/js/main.js', './ai/js/brain.js', './ai/js/strings.js', './ai/js/voice.js', './ai/js/pages.js', './ai/data/videos.json', './catalog/en.js', './catalog/hi.js', './shared/edu.css', './shared/hub.css', './shared/edu.js', './shared/home.js', './shared/home-fx.css', './shared/home-strings.js', './shared/hub.js', './free/all-tools/',
+var CORE = ['./', './index.html', './library.html', './ai/app.css', './ai/js/main.js', './ai/js/brain.js', './ai/js/strings.js', './ai/js/voice.js', './ai/js/pages.js', './ai/js/place.js', './ai/data/videos.json', './catalog/en.js', './catalog/hi.js', './shared/edu.css', './shared/hub.css', './shared/edu.js', './shared/home.js', './shared/home-fx.css', './shared/home-strings.js', './shared/hub.js', './free/all-tools/',
   './schools.html', './shared/schools.js', './shared/schools-strings.js', './shared/img/icon-96.png', './shared/img/icon-192.png'];
 var CDN = /(^|\.)(cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 

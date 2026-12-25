@@ -91,22 +91,33 @@ export function createScene(canvas, opt) {
   function texture(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; }
   function image(src, then) { let e = imgs.get(src); if (!e) { e = { im: new Image(), wait: [] }; imgs.set(src, e); e.im.onload = () => { e.ok = true; e.wait.forEach(f => f(e.im)); e.wait = []; }; e.im.src = src; } if (e.ok) then(e.im); else e.wait.push(then); }
 
-  function drawFront(card) {
+  /* the button on a card: across its foot, in the card's own two colours the other way round */
+  function button(x, d, bg, ink) {
+    x.save(); x.fillStyle = bg; x.beginPath(); x.roundRect(32, 490, 380, 80, 24); x.fill(); x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle'; if (rtl()) x.direction = 'rtl';
+    let z = tight(40, 40, 32); do x.font = '700 ' + z + 'px ' + FONT(); while (x.measureText(d.open).width > 340 && (z -= 2) > 22); x.fillText(d.open, 222, tight(533, 535, 540)); x.restore();
+  }
+  function drawFront(card, open) {
     const d = card.info, [bg, ink] = CAT_LOOK[d.cat], [c, x] = sheet(), tex = texture(c);
     x.fillStyle = bg; x.fillRect(0, 0, 444, 600);
     x.save(); x.globalAlpha = .13; x.fillStyle = ink; x.beginPath(); x.arc(330, 470, 214, 0, 7); x.fill(); x.restore();
     x.fillStyle = ink; x.textBaseline = 'alphabetic';
-    const big = d.type === 'video' ? 46 : tight(60, 60, 46), f = fit(x, d.title, 380, d.type === 'video' ? 6 : tight(4, 4, 3), big, 700, tight(32, 32, 28)), lh = f.s * tight(1.04, 1.2, 1.95);
+    const big = d.type === 'video' ? 46 : tight(60, 60, 46), f = fit(x, d.title, 380, d.type === 'video' ? (open ? 5 : 6) : open ? tight(3, 3, 2) : tight(4, 4, 3), big, 700, tight(32, 32, 26)), lh = f.s * tight(1.04, 1.2, 1.95);
     f.l.forEach((t, i) => d.type === 'video' ? x.fillText(t, 32, 40 + f.s * .82 + i * f.s * 1.2) : print(x, t, 40 + f.s * tight(.82, .82, 1.2) + i * lh));
-    if (d.type === 'video') { x.fillStyle = '#d8241b'; x.beginPath(); x.roundRect(32, 468, 140, 96, 26); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(84, 490); x.lineTo(84, 542); x.lineTo(128, 516); x.fill(); x.fillStyle = ink; x.font = '600 34px ' + FONT(); if (d.note) x.fillText(d.note, 194, 528); }
-    else image(d.icon, im => { x.save(); x.imageSmoothingQuality = 'high'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 26; x.shadowOffsetY = 14; x.drawImage(im, 204, 356, 212, 212); x.restore(); tex.needsUpdate = true; });
+    if (d.type === 'cat') { x.font = '500 34px ' + FONT(); print(x, d.note, 40 + f.s * tight(.82, .82, 1.2) + (f.l.length - 1) * lh + tight(56, 62, 84)); }
+    if (open) button(x, d, d.type === 'video' ? '#d8241b' : ink, d.type === 'video' ? '#ffffff' : bg);
+    if (d.type === 'video' && open) { x.font = '600 34px ' + FONT(); if (d.note) { x.direction = rtl() ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.fillText(d.note, 32, 458); } }
+    else if (d.type === 'video') { x.fillStyle = '#d8241b'; x.beginPath(); x.roundRect(32, 468, 140, 96, 26); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(84, 490); x.lineTo(84, 542); x.lineTo(128, 516); x.fill(); x.fillStyle = ink; x.font = '600 34px ' + FONT(); if (d.note) { x.direction = rtl() ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.fillText(d.note, 194, 528); } }
+    else image(d.icon, im => { x.save(); x.imageSmoothingQuality = 'high'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 26; x.shadowOffsetY = 14; const z = open ? 172 : 212; x.drawImage(im, 416 - z, open ? 300 : 356, z, z); x.restore(); tex.needsUpdate = true; });
     return tex;
   }
   function drawBack(card) {
-    const d = card.info, [bg] = CAT_LOOK[d.cat], [c, x] = sheet();
+    const d = card.info, [bg, ink] = CAT_LOOK[d.cat], [c, x] = sheet();
     x.fillStyle = '#f4f0e7'; x.fillRect(0, 0, 444, 600); x.fillStyle = d.type === 'video' ? '#d8241b' : bg; x.fillRect(0, 0, 444, 22);
     x.fillStyle = '#15120d'; const f = fit(x, d.title, 380, 3, 40, 700, 26), k = tight(1.1, 1.25, 1.95); f.l.forEach((t, i) => print(x, t, 78 + i * f.s * k));
-    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = '#4b453a'; const g = fit(x, d.desc, 380, tight(11, 10, 7), tight(32, 32, 26), 450, tight(22, 22, 20)); g.l.forEach((t, i) => print(x, t, y + g.s + i * g.s * tight(1.32, 1.36, 2)));
+    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = '#4b453a'; const gk = tight(1.32, 1.36, 2);
+    /* as large as fits above the button */
+    let z = tight(32, 32, 26), g; for (; ; z -= 2) { x.font = '450 ' + z + 'px ' + FONT(); g = wrap(x, d.desc, 380); if (y + g.length * z * gk < 484 || z <= 18) break; } g.forEach((t, i) => print(x, t, y + z + i * z * gk));
+    if (d.open) button(x, d, bg, ink);
     return texture(c);
   }
   /* what every other card shows from behind: the letters, printed on teal */
@@ -124,7 +135,7 @@ export function createScene(canvas, opt) {
     }
     return c;
   }
-  function dress(c) { if (!c.front.material.map) { c.front.material.map = drawFront(c); c.front.material.needsUpdate = true; } }
+  function dress(c, open) { const old = c.front.material.map; c.front.material.map = drawFront(c, open); c.drawn = open; if (old) old.dispose(); else c.front.material.needsUpdate = true; }
   function showBack(c, on) { if (on && !c.backMat) { c.backMat = new THREE.MeshStandardMaterial({ map: drawBack(c), roughness: .6 }); } c.back.material = on && c.backMat ? c.backMat : plainBack; }
   function undress(c) { if (c.front.material.map) { c.front.material.map.dispose(); c.front.material.map = null; c.front.material.needsUpdate = true; } if (c.backMat) { c.back.material = plainBack; c.backMat.map.dispose(); c.backMat.dispose(); c.backMat = null; } }
 
@@ -188,12 +199,12 @@ export function createScene(canvas, opt) {
     } else {
       const has = results.length > 0; coreR = Math.min(stage.h * .30, stage.w * .29) * u;
       coreT = at(cx, cy - (has ? stage.h * .16 : 0), 0, new THREE.Vector3()); if (has) { coreT.z = -3; coreR *= .92; }
-      let R = Math.max(Math.min(stage.w * .43, stage.h * .86) * u, coreR * 1.55) * (has ? 1.25 : 1), h = Math.min(stage.h * .20, stage.w * .27) * u, low = 0;
+      let R = Math.max(Math.min(stage.w * .43, stage.h * .86) * u, coreR * 1.55) * (has ? 1.25 : 1), h = Math.min(stage.h * (has ? .20 : .33), stage.w * .27) * u, low = 0;
       if (!has) {     /* core and ring together fill the stage and sit in its middle, on any screen */
         const up = coreR * 1.2, down = coreR * .6 + R * .44 + h * .72, fitK = Math.min(1, stage.h * u * .97 / (up + down)); coreR *= fitK; R *= fitK; h *= fitK; low = -coreR * .6; coreT.y += (down - up) * fitK / 2;
       }
       const w = h * ASPECT;
-      const n = Math.min(orbit.length, Math.max(7, Math.floor(2 * Math.PI * R / (w * 1.3))));
+      const n = Math.min(orbit.length, Math.max(7, Math.floor(2 * Math.PI * R / (w * (has ? 1.3 : 1.12)))));
       results.forEach((it, i) => {
         const c = getCard(it), k = i - (results.length - 1) / 2, z = 3, uu = unit(z), many = results.length, fan = stage.w < 560 && many > 3 ? 3 : many;
         const hh = Math.min(stage.h * .74, stage.w * .96 / (fan * ASPECT * 1.1)) * uu, gap = Math.min(hh * ASPECT * 1.12, many > 1 ? (stage.w * .97 * uu - hh * ASPECT) / (many - 1) : 9);
@@ -214,7 +225,7 @@ export function createScene(canvas, opt) {
     /* move every card towards its place */
     const age = (performance.now() - changed) / 1000, soft = calm ? 40 : 3.2 + 11 * clamp(age / 1.3, 0, 1);
     let i = 0; cards.forEach(c => {
-      if (c.role) { if (!c.front.material.map) { if (budget > 0) { budget--; dress(c); } else c.ts = 0; } if (c.fresh || c.s < .002) { c.g.position.copy(corePos); c.g.quaternion.copy(c.tq); c.fresh = false; } c.seen = now; }
+      if (c.role) { const open = c.role === 'result', bare = !c.front.material.map; if (bare || c.drawn !== open) { if (budget > 0) { budget--; dress(c, open); } else if (bare) c.ts = 0; } if (c.fresh || c.s < .002) { c.g.position.copy(corePos); c.g.quaternion.copy(c.tq); c.fresh = false; } c.seen = now; }
       const l = c.role === 'result' ? soft * (1 - Math.min(.45, results.indexOf(c.item) * .1)) : soft, k = damp(l, dt);
       if (c.role) { c.g.position.lerp(c.tp, k); c.g.quaternion.slerp(c.tq, k); }
       c.s += (c.ts - c.s) * damp(c.role ? l * .8 : 9, dt); c.g.scale.setScalar(Math.max(c.s, .0001)); c.g.visible = c.s > .004;
@@ -281,6 +292,7 @@ export function createScene(canvas, opt) {
     setState(s) { state = s; }, pulse(k) { kick = Math.min(.8, kick + k); },
     relabel() { cards.forEach(c => { c.info = opt.info(c.item); undress(c); }); },
     pause(on) { if (on) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
+    where(id) { const c = cards.get(id); if (!c || !c.g.visible) return null; V.copy(c.g.position).project(camera); return { x: (V.x + 1) * W / 2, y: (1 - V.y) * H / 2, button: c.drawn }; },      /* where a card is on the screen, for the checks */
     debug: () => ({ fps: Math.round(fps), dpr: renderer.getPixelRatio(), mode, floor, turned, results: results.length, row: +row.pos.toFixed(2), loop: +loop.pos.toFixed(2), ring: floors[floor] ? +floors[floor].pos.toFixed(2) : 0, spin: +spin.toFixed(2), card: Math.round(geometry().w / geometry().u), calls: renderer.info.render.calls, textures: renderer.info.memory.textures, roles: [...cards.values()].reduce((o, c) => (o[c.role || 'none'] = (o[c.role || 'none'] || 0) + 1, o), {}) })
   };
   raf = requestAnimationFrame(frame);

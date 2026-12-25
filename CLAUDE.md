@@ -113,10 +113,15 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   in `build_ai.js`) sends people to their own language's home, and old links to `library.html`.
   Voices are recorded clips in `ai/voice/`, English and Hindi only (`RECORDED` in `voice.js`); the ten others speak with the device's own voice (lines in `tools/ai-lines.mjs`; recorded only on the owner's PC; a new tool
   without a clip is read by the device's own voice). A new catalog category needs a place in `SHELVES` in `strings.js`.
+  Cards (25 Dec): the ring on the talking screen shows the 13 categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
+  the card (`button()` in `scene.js`), never below it: on a category or an answer in front, and on the back of a tool card in Explore (first touch turns
+  it over, second opens it). The same links exist for keyboards and screen readers (`#hits`, `.peek`).
+  Language by location: `ai/js/place.js` finds the language from a list of towns on the device. It runs only when someone presses the button (opening screen
+  on a first visit, More > languages) or has already allowed it; never ask by itself, and never look a visitor's address up with an outside service (privacy rule).
   Share pictures: `node tools/make_og_ai.js`. Speed: the Start button must not wait for the tools or the 3D world, and no
   single file may hold the page up.
   Checks: `node tools/tests/_ai_brain.check.mjs` (questions, English + Hindi), `node tools/tests/_ai_lang.check.mjs [codes]` (texts and questions of the
-  ten; `ta --ask "..."` tries one), `node tools/tests/_ai.check.js` and `node tools/tests/_ai_langs.check.js [codes]` (browser).
+  ten; `ta --ask "..."` tries one), `node tools/tests/_place.check.mjs` (towns and their language), `node tools/tests/_ai.check.js` and `node tools/tests/_ai_langs.check.js [codes]` (browser).
 
 - **One address per page and language** (24 Dec): online, links never carry `?lang=` or `index.html` (search engines listed them as
   copies). In scripts use `EDU.pageHref('schools.html')` / `EDU.pageHref('apps/x/')` / `EDU.pageHref('legal/privacy.html', '#account')`

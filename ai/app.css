@@ -18,6 +18,9 @@ a { color: inherit; } button, input { font: inherit; color: inherit; } button { 
 svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the button to open a tool is drawn on its 3D card; the same as a link, seen when the keyboard reaches it */
+.peek:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+#hits:focus-within { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } #hits li:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #world { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 
 /* ---- header ---- */
@@ -88,6 +91,9 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .cap { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 196px; background: linear-gradient(rgba(8, 9, 11, 0), var(--bg) 46px); padding: 44px var(--pad) max(24px, env(safe-area-inset-bottom)); text-align: center; }
 .cap-n { color: var(--muted); font-variant-numeric: tabular-nums; } .cap h2 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.2; text-wrap: balance; } .cap-d { max-width: 62ch; text-wrap: balance; color: var(--muted); } .cap .acts { margin-top: 8px; }
 
+.cap-tap { color: var(--saffron); font-weight: 550; }
+#loc-note { margin: 10px 0 14px; } #loc-note:empty { display: block; margin: 0 0 14px; } .loc { color: var(--teal) !important; }
+
 /* ---- learn, more ---- */
 .sheet { pointer-events: auto; overflow-y: auto; background: rgba(8, 9, 11, .975); } .sheet-in { width: min(820px, 100%); margin: 0 auto; padding: clamp(20px, 6vh, 64px) var(--pad) 48px; }
 .sheet h2 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); font-weight: 600; line-height: 1.1; font-stretch: 106%; text-wrap: balance; } :not(:lang(en)) .sheet h2 { line-height: 1.32; } .lead { margin: 12px 0 28px; max-width: 58ch; color: var(--muted); font-size: 1.1rem; }
@@ -136,7 +142,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 @media (max-height: 640px) { .say { min-height: 96px; } .try { display: none; } .cap { min-height: 150px; } .cap-d { display: none; } }
 
 /* no WebGL: the answers become ordinary links */
-.no3d #world, .no3d .arrow { display: none; } .no3d #hits { position: static; width: auto; height: auto; clip-path: none; display: grid; gap: 8px; } .no3d #hits a { pointer-events: auto; }
+.no3d #world, .no3d .arrow { display: none; } .no3d #hits li { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; } .no3d #hits { position: static; width: auto; height: auto; clip-path: none; display: grid; gap: 8px; } .no3d #hits a { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { #reply i { animation: none; opacity: 1; } .mic { animation: none !important; } }
 
 /* the hint in the question box is one line: smaller where the words are long */
