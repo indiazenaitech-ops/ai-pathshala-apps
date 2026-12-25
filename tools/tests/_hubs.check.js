@@ -123,7 +123,7 @@ const exists = (base, href) => {
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, height: document.documentElement.scrollHeight, names: [...document.querySelectorAll('#browse .nt-tx b')].map(e => e.textContent.trim()) }));
     errs.forEach(e => errors.push(where + ': ' + e));
     check(s.lang === l, `${where}: language is ${s.lang}`);
-    check(s.who === 6 && s.tasks === 8 && s.cats === 13, `${where}: tiles ${s.who}/${s.tasks}/${s.cats}, expected 6/8/13`);
+    check(s.who === 6 && s.tasks === 8 && s.cats === 14, `${where}: tiles ${s.who}/${s.tasks}/${s.cats}, expected 6/8/14`);
     check(s.cardsOnPage === 0, `${where}: ${s.cardsOnPage} tool cards on the page before any search (it should be navigation only)`);
     check(s.pop >= 6 && s.neu >= 4, `${where}: rows have ${s.pop} popular and ${s.neu} new tools`);
     check(s.sw <= s.cw + 1, `${where}: scrolls sideways at 390 px`);

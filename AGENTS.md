@@ -124,6 +124,7 @@ Categories. School library: `learn-ai` (Learn AI), `teacher-tools`, `math`, `sci
 - `everyday`: Everyday tools (PDFs, images, text, calculators, privacy-safe utilities)
 - `data`: Data & analytics (CSV, charts, pivots, statistics for work and study)
 - `games`: Games & fun (Indian board games, puzzles, brain games, party and family games, creative toys)
+- `team`: Team games (for a team at work on a Zoom, Meet or Teams call, a class or a family far apart)
 
 The home page shows the categories as tiles; each category has its own topic page (`free/<id>/`, see `tools/hubs.js`),
 and a published app appears on its category's page by itself. Whether an app is also listed on a task page (PDF tools,
@@ -141,6 +142,12 @@ Apps in `games`:
 - Same quality bar: correct rules (state which regional variant you follow and offer the common house-rule toggles),
   sound effects off by default or easy to mute, `prefers-reduced-motion` respected, game state saved in `EDU.store`. A new category id must be added in `tools/verify.js`, `tools/build_catalog.js`, `tools/hubs.js` (its topic page),
 `shared/home.js` and `cat_<id>` in `shared/home-strings.js`.
+
+Apps in `team`: the rules for `games`, and
+- There is no server. The host shares the screen; everyone else opens ONE link. The link (after `#`, never sent to any server) carries a seed, so each
+  device works out the same board, card or round, in its own language; a result travels back as a short line pasted in the call chat. Never call it "live".
+- Same seed = same result on every device and in every language: own seeded generator, indexes instead of words, a version number in the link.
+- Content that is right at work: nothing about body, religion, caste, politics, age, salary, drinking or relationships; nobody has to reveal something private.
 
 Apps in `business`, `marketing` and `everyday`:
 - `"grades": "all"` (the home card then shows "For everyone" instead of a class) and `"audience": ["teacher"]` for

@@ -28,7 +28,7 @@ const FREE_GAME = { en: 'Free online game', hi: 'मुफ़्त ऑनला
 function title(app, lang, brand) {
   const name = (app.title && app.title[lang]) || app.title.en;
   const custom = DATA.titles && DATA.titles[app.slug] && DATA.titles[app.slug][lang];
-  const free = app.category === 'games' ? (FREE_GAME[lang] || FREE_GAME.en) : (DATA.free_tool && (DATA.free_tool[lang] || DATA.free_tool.en)) || 'Free online tool';
+  const free = app.category === 'games' || app.category === 'team' ? (FREE_GAME[lang] || FREE_GAME.en) : (DATA.free_tool && (DATA.free_tool[lang] || DATA.free_tool.en)) || 'Free online tool';
   const len = x => Array.from(x).length, fits = x => len(x) <= MAX_TITLE, withBrand = x => `${x} | ${brand}`;
   /* in order of preference: with the brand, without it, and for a long tool name the name alone */
   const tries = custom ? [withBrand(custom), custom] : [withBrand(`${name}: ${free}`), `${name}: ${free}`, withBrand(name), name];

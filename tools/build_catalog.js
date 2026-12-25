@@ -29,7 +29,7 @@ const argv = process.argv.slice(2);
 const zipIdx = argv.indexOf('--zip');
 const zip = (zipIdx >= 0 ? argv[zipIdx + 1] : '') || DEFAULT_ZIP;
 const onlyPassing = argv.includes('--only-passing');
-const CATS = ['learn-ai', 'teacher-tools', 'math', 'science', 'coding', 'languages', 'study-skills', 'digital-safety', 'business', 'marketing', 'everyday', 'data', 'games'];
+const CATS = ['learn-ai', 'teacher-tools', 'math', 'science', 'coding', 'languages', 'study-skills', 'digital-safety', 'business', 'marketing', 'everyday', 'data', 'games', 'team'];
 /* categories for work and everyday use (not school subjects): no class level in the JSON-LD */
 const WORK_CATS = { business: 'BusinessApplication', marketing: 'BusinessApplication', everyday: 'UtilitiesApplication', data: 'BusinessApplication', games: 'GameApplication' };
 

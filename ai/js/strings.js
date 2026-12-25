@@ -2,7 +2,7 @@
    data with the same texts plus the words people use when they ask; addLang() loads one. Tool names and descriptions come
    from the site's catalog. {n} is the number of tools, {about} the same rounded down to a five. After a change here:
    node tools/build_ai.js (it writes these words into the page's HTML as well). */
-export const SHELVES = ['learn-ai', 'everyday', 'business', 'marketing', 'teacher-tools', 'study-skills', 'math', 'science', 'coding', 'languages', 'data', 'digital-safety', 'games'];
+export const SHELVES = ['learn-ai', 'everyday', 'business', 'marketing', 'teacher-tools', 'study-skills', 'math', 'science', 'coding', 'languages', 'data', 'digital-safety', 'games', 'team'];
 const first = (d, stop = '.') => {      /* the first sentence; "incl." and the like do not end one */
   const re = /[.।۔:;](?=\s|$)/g; let m, out = d;
   while ((m = re.exec(d))) { const h = d.slice(0, m.index); if (/(^|[\s(])(incl|e\.g|i\.e|etc|vs|approx|no|rs)$/i.test(h)) continue; if (h.length > 23) out = h; break; }
@@ -49,7 +49,7 @@ export const STR = {
     gstAdd: (r, a, x, t, g) => (g ? 'At 18%, the usual rate, GST on ' : r + '% GST on ') + a + ' is ' + x + '. The total is ' + t + '.', gstOut: (r, a, b, x, g) => a + ' with ' + r + '% GST inside' + (g ? ', the usual rate,' : '') + ' is ' + b + ' plus ' + x + ' tax.',
     emi: (p, r, n, e, i) => 'For ' + p + ' at ' + r + '% over ' + n + ' months, the EMI is ' + e + '. You pay ' + i + ' in interest.', outOf: (a, b, p) => a + ' out of ' + b + ' is ' + p + '%.', pctOf: (p, a, r) => p + '% of ' + a + ' is ' + r + '.',
     age: (y, m, d) => 'That makes the age ' + y + ' years, ' + m + ' months and ' + d + ' days today.', sum: (e, v) => e + ' = ' + v, divZero: 'That divides by zero, so there is no answer.',
-    cats: { 'learn-ai': 'Learn AI', everyday: 'Everyday tools', business: 'Work & business', marketing: 'Marketing & creators', 'teacher-tools': 'Teacher tools', 'study-skills': 'Study skills', math: 'Maths', science: 'Science', coding: 'Coding', languages: 'Languages & reading', data: 'Data & analytics', 'digital-safety': 'Digital safety', games: 'Games & fun' }
+    cats: { 'learn-ai': 'Learn AI', everyday: 'Everyday tools', business: 'Work & business', marketing: 'Marketing & creators', 'teacher-tools': 'Teacher tools', 'study-skills': 'Study skills', math: 'Maths', science: 'Science', coding: 'Coding', languages: 'Languages & reading', data: 'Data & analytics', 'digital-safety': 'Digital safety', games: 'Games & fun', team: 'Team games' }
   },
   hi: {
     rupees: 'रुपये', times: 'गुणा', og: 'बस काम बताइए',
@@ -84,7 +84,7 @@ export const STR = {
     gstAdd: (r, a, x, t, g) => a + ' पर ' + r + '% GST' + (g ? ' (आम दर)' : '') + ' ' + x + ' है। कुल ' + t + '।', gstOut: (r, a, b, x, g) => a + ' में ' + r + '% GST' + (g ? ' (आम दर)' : '') + ' शामिल है: मूल रकम ' + b + ' और टैक्स ' + x + '।',
     emi: (p, r, n, e, i) => p + ' पर ' + r + '% ब्याज, ' + n + ' महीने: EMI ' + e + ' होगी। कुल ब्याज ' + i + '।', outOf: (a, b, p) => b + ' में से ' + a + ' यानी ' + p + '%।', pctOf: (p, a, r) => a + ' का ' + p + '% होता है ' + r + '।',
     age: (y, m, d) => 'आज उम्र हुई ' + y + ' साल, ' + m + ' महीने और ' + d + ' दिन।', sum: (e, v) => e + ' = ' + v, divZero: 'शून्य से भाग नहीं हो सकता।',
-    cats: { 'learn-ai': 'AI सीखें', everyday: 'रोज़ के काम', business: 'काम और बिज़नेस', marketing: 'मार्केटिंग और क्रिएटर', 'teacher-tools': 'शिक्षकों के टूल', 'study-skills': 'पढ़ाई के तरीके', math: 'गणित', science: 'विज्ञान', coding: 'कोडिंग', languages: 'भाषा और पढ़ना', data: 'डेटा', 'digital-safety': 'डिजिटल सुरक्षा', games: 'खेल' }
+    cats: { 'learn-ai': 'AI सीखें', everyday: 'रोज़ के काम', business: 'काम और बिज़नेस', marketing: 'मार्केटिंग और क्रिएटर', 'teacher-tools': 'शिक्षकों के टूल', 'study-skills': 'पढ़ाई के तरीके', math: 'गणित', science: 'विज्ञान', coding: 'कोडिंग', languages: 'भाषा और पढ़ना', data: 'डेटा', 'digital-safety': 'डिजिटल सुरक्षा', games: 'खेल', team: 'टीम गेम' }
   }
 };
 

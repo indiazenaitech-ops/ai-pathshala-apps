@@ -88,7 +88,7 @@ function page(h, l) {
   /* the body of the list: categories as sections on the "all tools" page, one list everywhere else */
   let body;
   if (h.kind === 'all') {
-    const cats = H.HUBS.filter(x => x.kind === 'cat').map(c => ({ c, list: H.appsOf(c, apps) })).filter(x => x.list.length);
+    const cats = H.HUBS.filter(x => x.kind === 'cat').map(c => ({ c, list: H.appsOf({ ...c, also: [] }, apps) })).filter(x => x.list.length);
     body = `<nav class="hub-jump no-print" aria-label="${esc(name)}">${cats.map(x => `<a class="chip" href="#c-${x.c.id}">${x.c.icon} ${esc(B.hubName(x.c, l))} <span class="tiny">${x.list.length}</span></a>`).join(' ')}</nav>\n      ` +
       cats.map(x => `<section class="hub-group" id="c-${x.c.id}" style="--cat: var(${x.c.color})">
       <h2><span aria-hidden="true">${x.c.icon}</span> <a href="${sibling(x.c.id)}">${esc(B.hubName(x.c, l))}</a> <span class="hub-count">${x.list.length}</span></h2>

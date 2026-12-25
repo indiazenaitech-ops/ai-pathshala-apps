@@ -10,7 +10,7 @@ import * as THREE from '../vendor/three.module.min.js';
 export const CAT_LOOK = {   /* card colour, ink on it */
   'learn-ai': ['#ff8a3d', '#1b0c00'], everyday: ['#f6c62f', '#1d1500'], business: ['#0f7c8c', '#ffffff'], marketing: ['#f58ab0', '#2a0514'], 'teacher-tools': ['#d8411b', '#ffffff'],
   'study-skills': ['#8ccbf2', '#04192a'], math: ['#3656c9', '#ffffff'], science: ['#2c8f4b', '#ffffff'], coding: ['#33406b', '#ffffff'], languages: ['#c22d63', '#ffffff'],
-  data: ['#35c08f', '#02211a'], 'digital-safety': ['#e9e2d2', '#1a1712'], games: ['#8b3fc0', '#ffffff'], video: ['#f3efe6', '#17130c']
+  data: ['#35c08f', '#02211a'], 'digital-safety': ['#e9e2d2', '#1a1712'], games: ['#8b3fc0', '#ffffff'], team: ['#b9d63f', '#151b02'], video: ['#f3efe6', '#17130c']
 };
 const BG = 0x08090b, FOV = 32, CAMZ = 14, ASPECT = .74, THICK = .042;
 const GLYPHS = ['अ', 'A', 'আ', 'ਅ', 'અ', 'ଅ', 'அ', 'అ', 'ಅ', 'അ', 'ا', 'म', 'क', 'ப', 'క', '?'];

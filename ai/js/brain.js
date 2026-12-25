@@ -231,6 +231,7 @@ function indexOf(docs) {
       });
       if (!sc) return null;
       if (uniq.length > 1) { if (d.text.indexOf(phrase) >= 0) sc *= 1.6; else for (let i = 0; i < uniq.length - 1; i++) if (d.text.indexOf(uniq[i] + ' ' + uniq[i + 1]) >= 0) sc *= 1.2; }
+      if (d.name && (' ' + phrase + ' ').indexOf(' ' + d.name + ' ') >= 0) sc *= 1.25;      /* the tool's whole name was said: "secret words game" */
       return { d, sc: sc * (.35 + .65 * got / uniq.length) * (d.boost || 1), cover: got / uniq.length };
     }).filter(Boolean).sort((a, b) => b.sc - a.sc);
   };
@@ -243,7 +244,7 @@ const FULL = { en: 'english', hi: 'hindi', ta: 'tamil', te: 'telugu', kn: 'kanna
 export function createBrain({ apps, videos, popular = [], strings }) {
   const bySlug = new Map(apps.map(a => [a.slug, a]));
   const mk = (ref, title, tags, desc, boost) => { const w = s => new Set(words(s).map(stem)); return { ref, title: w(title), tags: w(tags), desc: w(desc), text: words(title + ' ' + tags).map(stem).join(' '), boost }; };
-  const tools = indexOf(apps.map(a => mk({ type: 'tool', slug: a.slug }, Object.values(a.title).join(' ') + ' ' + a.slug.replace(/-/g, ' '), a.tags, Object.values(a.desc).join(' '), popular.includes(a.slug) ? 1.15 : 1)));
+  const tools = indexOf(apps.map(a => mk({ type: 'tool', slug: a.slug }, Object.values(a.title).join(' ') + ' ' + a.slug.replace(/-/g, ' '), a.tags, Object.values(a.desc).join(' '), popular.includes(a.slug) ? 1.15 : 1)).map((d, i) => Object.assign(d, { name: words(apps[i].slug.replace(/-/g, ' ')).filter(w => !STOP.has(w)).map(stem).join(' ') })));
   const vids = indexOf(videos.map(v => mk({ type: 'video', id: v.id }, v.title, '', '', v.min ? 1.5 : 1)));
 
   function pick(hits, max) { if (!hits.length) return []; const top = hits[0].sc; return hits.filter(h => h.sc >= top * .5).slice(0, max).map(h => h.d.ref); }
@@ -347,6 +348,12 @@ export function createBrain({ apps, videos, popular = [], strings }) {
           ['fruits/', /\b(fruits?|phal(on)?)\b|फल(ों)?( |$)/], ['vegetables/', /\b(vegetables?|veg|sab[jz]i(y[ao]n?|on)?)\b|सब्जि?यों|सब्जी|सब्जियां/], ['animals/', /\b(animals?|jaa?nwar(on)?)\b|जानवर(ों)?/], ['birds/', /\b(birds?|pakshi(yon)?|chidiya)\b|पक्षि?यों|पक्षी|चिडि?या/],
           ['body-parts/', /\bbody parts?\b|\bparts? of (the )?body\b|शरीर के (अंग|भाग)/], ['colours/', /\b(colou?rs?|rang(on)?)\b|रंग(ों)?( |$)/], ['days-and-months/', /\b(days|weekdays|months?|mahin[oae]n?)\b|महीनों|महीने|दिनों/]].find(x => x[1].test(s)) || [null])[0] : null;
       if (chart !== null) return { say: L.opening, items: [], action: { href: 'charts/' + chart, label: 'chart' } };
+    }
+
+    /* games for a team at work, on a call or in the office: the whole shelf (a game asked for by name is found further down) */
+    if (!is(/\b(bingo|spy|race|secret|clue|quiz|poll|ludo|chess|carrom|sudoku|cricket|tambola|housie|score|charades|antakshari|drill|picker|names?)\b|बिंगो|जासूस|क्विज|लूडो|शतरंज|तंबोला|अंताक्षरी/)
+      && is(/\b(team|office|corporate|employees?|colleagues?|staff|zoom|google meet|virtual|remote)\b.*\bgames?\b|\bgames?\b.*\b(team|office|corporate|employees?|colleagues?|staff|zoom|google meet|virtual|remote)\b|\bteam ?building\b|^ice ?breakers?$|(टीम|ऑफिस|दफ्तर|कर्मचारियों).*(गेम|खेल)|(गेम|खेल).*(टीम|ऑफिस|दफ्तर|कर्मचारियों)/)) {
+      const n = apps.filter(a => a.cat === 'team').length; if (n) return { cue: 'shelf', say: L.category(L.cats.team, n), items: [], action: { go: 'explore', cat: 'team' } };
     }
 
     /* moving around the site */

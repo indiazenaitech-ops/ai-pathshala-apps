@@ -10,7 +10,7 @@
  * page title, description and intro: tools/hub-strings.json. A slug that is not published is skipped, so a hub
  * never links to a missing app. Adding a hub = one entry here + its strings in all 12 languages. */
 'use strict';
-const C = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5' };
+const C = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5', team: '--c6' };
 
 const HUBS = [
   /* ---- who are you? ---- */
@@ -24,8 +24,8 @@ const HUBS = [
     more: ['teacher-tools', 'quiz-exam-tools', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
   { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
-      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill'],
-    more: ['pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'business-tools', 'data-tools', 'online-safety'] },
+      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'team-bingo', 'secret-words'],
+    more: ['pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'business-tools', 'data-tools', 'team-games', 'online-safety'] },
   { id: 'for-shops', kind: 'who', icon: '🏪', color: '--c7',
     pick: ['gst-invoice-maker', 'gst-calculator', 'quotation-maker', 'upi-qr-standee', 'udhaar-khata', 'stock-register', 'barcode-label-maker', 'cash-counter', 'menu-card-maker', 'visiting-card-maker',
       'whatsapp-business-kit', 'festival-poster-maker', 'salary-slip-maker', 'shopping-calculator', 'image-compressor', 'background-remover', 'qr-code-maker', 'logo-maker'],
@@ -87,7 +87,9 @@ const HUBS = [
   { id: 'study-tools', kind: 'cat', cat: 'study-skills', icon: '📚', more: ['quiz-exam-tools', 'language-learning', 'calculators', 'for-students'] },
   { id: 'data-tools', kind: 'cat', cat: 'data', icon: '📊', more: ['business-tools', 'coding-practice', 'calculators', 'for-office'] },
   { id: 'online-safety', kind: 'cat', cat: 'digital-safety', icon: '🛡️', more: ['learn-ai', 'everyday-tools', 'for-home', 'for-office'] },
-  { id: 'games', kind: 'cat', cat: 'games', icon: '🎮', more: ['quiz-exam-tools', 'maths-tools', 'for-home', 'for-students'] },
+  { id: 'games', kind: 'cat', cat: 'games', icon: '🎮', more: ['team-games', 'quiz-exam-tools', 'maths-tools', 'for-home', 'for-students'] },
+  /* also: tools of other categories that are shown after the category's own */
+  { id: 'team-games', kind: 'cat', cat: 'team', icon: '🤝', also: ['live-quiz', 'live-poll', 'party-games', 'tambola-housie', 'gift-draw', 'workplace-scam-drill', 'name-picker'], more: ['games', 'for-office', 'business-tools', 'quiz-exam-tools'], needs: ['secret-words', 'find-the-spy', 'team-bingo', 'team-race'] },
 
   /* ---- everything ---- */
   { id: 'all-tools', kind: 'all', icon: '🗂️', color: '--c1', more: [] }
@@ -127,7 +129,7 @@ const CAT_ORDER = HUBS.filter(h => h.kind === 'cat').map(h => h.cat);
 /* the published apps of a hub, in display order */
 function appsOf(hub, apps) {
   const by = Object.fromEntries(apps.map(a => [a.slug, a]));
-  if (hub.kind === 'cat') return apps.filter(a => a.category === hub.cat).sort((a, b) => (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en));
+  if (hub.kind === 'cat') return apps.filter(a => a.category === hub.cat).sort((a, b) => (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en)).concat((hub.also || []).map(s => by[s]).filter(Boolean));
   if (hub.kind === 'all') return apps.slice().sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category) || (a.order || 999) - (b.order || 999) || a.title.en.localeCompare(b.title.en));
   return (hub.pick || []).map(s => by[s]).filter(Boolean);
 }

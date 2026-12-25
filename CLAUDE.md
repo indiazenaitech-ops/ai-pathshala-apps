@@ -113,7 +113,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   in `build_ai.js`) sends people to their own language's home, and old links to `library.html`.
   Voices are recorded clips in `ai/voice/`, English and Hindi only (`RECORDED` in `voice.js`); the ten others speak with the device's own voice (lines in `tools/ai-lines.mjs`; recorded only on the owner's PC; a new tool
   without a clip is read by the device's own voice). A new catalog category needs a place in `SHELVES` in `strings.js`.
-  Cards (25 Dec): the ring on the talking screen shows the 13 categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
+  Cards (25 Dec): the ring on the talking screen shows the categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
   the card (`button()` in `scene.js`), never below it: on a category or an answer in front, and on the back of a tool card in Explore (first touch turns
   it over, second opens it). The same links exist for keyboards and screen readers (`#hits`, `.peek`).
   Language by location: `ai/js/place.js` finds the language from a list of towns on the device. It runs only when someone presses the button (opening screen
@@ -165,6 +165,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   link goes to `/ta/learn/` (`EDU_HUB.none`). Charts and lessons share one page frame, `tools/page_shell.js`.
 - **Ready practice sheets** (24 Dec): the handwriting guide starts with PDF sheets: `guides/_build/files.js` + `files_pdf.js` +
   `files_shrink.py` (makes the PDFs small), list in `guides/_build/files.json`.
+- **Team games** (25 Dec): the category `team` (page `free/team-games/`), made for companies' online calls: `secret-words`, `find-the-spy`, `team-bingo`,
+  `team-race`. No server: one link carries the game, results come back through the call chat (rules in AGENTS.md, "Apps in `team`"). `also` in
+  `tools/hubs.js` adds tools of other categories to a category's page (live quiz, live poll, party games, tambola ...).
+  A new category needs a line in: `verify.js`, `build_catalog.js`, `hubs.js`, `hub-strings.json`, `home.js`, `home-strings.js`, a `hub3d` icon, `HUB` in
+  `ai/js/main.js`, `CAT_LOOK` in `scene.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 

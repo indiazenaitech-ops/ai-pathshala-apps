@@ -18,7 +18,7 @@
   var CAT_HUB = window.EDU_CAT_HUB || {};
   var FOR_HUB = { schools: 'for-teachers', business: 'business-tools', marketing: 'marketing-tools' };
   var SCHOOL_CATS = ['learn-ai', 'data', 'teacher-tools', 'math', 'science', 'coding', 'languages', 'study-skills', 'digital-safety'];
-  var CAT_COLOR = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5' };
+  var CAT_COLOR = { 'learn-ai': '--c3', data: '--c6', everyday: '--c4', games: '--c2', business: '--c1', marketing: '--c5', 'teacher-tools': '--c2', math: '--c7', science: '--c4', coding: '--c3', languages: '--c6', 'study-skills': '--c1', 'digital-safety': '--c5', team: '--c6' };
   /* Quick-search chips under the search box: [string key of the label, English term that the tags are searched for]. */
   var QUICK = [['pop_pdf', 'pdf'], ['pop_resume', 'resume'], ['pop_photo', 'photo'], ['pop_quiz', 'quiz'], ['pop_gst', 'gst'], ['pop_letter', 'letter'], ['pop_calc', 'calculator'], ['pop_typing', 'typing']];
   /* Floating icons around the hero on wide screens (colourful ones read best). */
