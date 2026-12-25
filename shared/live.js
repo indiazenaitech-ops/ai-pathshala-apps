@@ -9,7 +9,7 @@
  *   EDULive.code()  true when the address is that of a room · EDULive.load() → Promise (window.EDURoomUI is there) */
 (function () {
   'use strict';
-  var LIVE = false;
+  var LIVE = false, TRIAL = /[?&]live=1(&|$)/.test(location.search);       /* ?live=1: real rooms for a test before the button is shown to everybody */
   var KEYS = ['live_h', 'live_p', 'live_back', 'live_off', 'live_retry'], WORDS = {
     en: ["Play live", "Everyone joins with a code. Answers and scores arrive by themselves, and you decide who sees what.", "Play without a room", "The live part did not load. Please check the internet connection.", "Try again"],
     hi: ["लाइव खेलें", "सब लोग एक कोड से जुड़ते हैं। जवाब और अंक अपने आप आते हैं, और किसे क्या दिखे यह आप तय करते हैं।", "बिना रूम के खेलें", "लाइव वाला हिस्सा नहीं खुला। इंटरनेट जाँचें।", "दोबारा कोशिश करें"],
@@ -29,9 +29,9 @@
   function script(f) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = base + f + '.js'; s.onload = ok; s.onerror = function () { s.remove(); no(new Error('offline')); }; document.head.appendChild(s); }); }
   function word(k) { return (WORDS[window.EDU && EDU.lang] || WORDS.en)[KEYS.indexOf(k)] || ''; }
   function btn(id, k, cls, fn, pre) { return EDU.el('button', { type: 'button', class: 'btn ' + cls, id: id, text: (pre || '') + word(k), onclick: fn }); }
-  window.EDU_ROOMS = LIVE;
+  window.EDU_ROOMS = LIVE || TRIAL;
   window.EDULive = {
-    on: local || (LIVE && /^https?:$/.test(location.protocol)),
+    on: local || ((LIVE || TRIAL) && /^https?:$/.test(location.protocol)),
     word: word,
     button: function (fn) { return window.EDULive.on ? EDU.el('div', { class: 'edu-live', style: { marginTop: '14px' } }, btn('live', 'live_h', '', fn, '📡 '), EDU.el('p', { class: 'muted small', style: { margin: '8px auto 0', maxWidth: '46ch' }, text: word('live_p') })) : null; },
     open: function (box, ready, back) {
