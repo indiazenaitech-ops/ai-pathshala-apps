@@ -993,8 +993,14 @@
     kids.forEach(function (d) { if (d.tagName !== 'DETAILS' || d.getAttribute('data-edu-pane') || how.indexOf(d) >= 0) return; var k = d.querySelector('summary [data-i18n], summary[data-i18n]'); if (HELP.test(d.id) || HELP.test(d.className) || (k && HELP.test(k.getAttribute('data-i18n')))) how.push(d); });
     var intro = main.querySelector('.edu-intro'), h = sheet('how', 'help');
     if (intro) h.appendChild(intro);
+    var paper = how.filter(function (d) { return !d.closest('.no-print') && (d.tagName !== 'DETAILS' || d.open); }).map(function (d) { var m = document.createComment('how'); d.parentNode.insertBefore(m, d); return [d, m, null]; });
     how.forEach(function (d, i) { if (d.tagName === 'DETAILS' && !i) { d.open = true; var k = d.querySelector('summary [data-i18n], summary[data-i18n]'); if (k && /^h?_?(help|how)/.test(k.getAttribute('data-i18n'))) d.classList.add('edu-lone'); } h.appendChild(d); });      /* the tab's own heading says "How to use" already */
     if (!h.children.length) { pane.sheets.how.el.remove(); delete pane.sheets.how; }
+    /* on paper a help block that was in sight stands where it was written, not in its (never printed) tab */
+    if (paper.length && window.addEventListener) {
+      window.addEventListener('beforeprint', function () { paper.forEach(function (x) { if (x[2]) return; x[2] = document.createComment('print'); x[0].parentNode.insertBefore(x[2], x[0]); x[1].parentNode.insertBefore(x[0], x[1]); }); });
+      window.addEventListener('afterprint', function () { paper.forEach(function (x) { if (!x[2]) return; x[2].parentNode.insertBefore(x[0], x[2]); x[2].parentNode.removeChild(x[2]); x[2] = null; }); });
+    }
     /* settings: into their tab on a narrow screen, back to their place on a wide one */
     var sets = $$('[data-edu-pane="settings"]', main).map(function (e) { return [e, document.createComment('settings')]; });
     if (sets.length) sheet('settings', 'settings');
