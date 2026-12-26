@@ -335,6 +335,12 @@ export function createBrain({ apps, videos, popular = [], strings }) {
     }
     if (is(/^(?!.*\b(maker?|writer?|create|generat\w*|banao|bana[no]a?)\b).*(\b(job|naukri) (application|ke liye (application|aa?vedan))\b.*\b(format|sample|pdf|word|letter|fresher)\b|\b(job|naukri) application letter\b|नौकरी के लिए (आवेदन|प्रार्थना) पत्र)/)) return { say: L.opening, items: [], action: { href: 'letters/job-application/', label: 'form' } };
     if (is(/^(show |open )?(ready|sample) (letters?|applications?)$|^तैयार पत्र$/)) return { say: L.opening, items: [], action: { href: 'letters/', label: 'form' } };
+    /* the maths lessons (/vedic-maths/): "learn vedic maths", "vedic maths tricks pdf", "abacus"; "vedic maths" alone opens the tool */
+    if (!is(/\b(maker?|quiz|game|worksheets?|calculat\w*|puzzle)\b/)) {
+      const lesson = [['learn-abacus/', /\babacus\b|अबेकस|एबेकस|अबैकस|गिनतारा/], ['magic-square/', /\bmagic squares?\b|जादुई वर्ग|मैजिक स्क्वेयर/], ['divisibility-rules/', /\bdivisibilit?y\b|विभाज्यता/], ['kaprekar-6174/', /\b(6174|kaprekar)\b|कापरेकर/], ['square-root-trick/', /\bsquare root (trick|shortcut|in (my |your )?(head|mind))\b|वर्गमूल की ट्रिक/], ['cube-root-trick/', /\bcube root (trick|shortcut)\b|घनमूल की ट्रिक/],
+        ['', /^(?=.*(\b(vedic|vaidik)\b|वैदिक))(?=.*(\b(learn|lessons?|tricks?|pdf|book|course|class(es)?|teach|sikh\w*|seekh\w*|steps?)\b|सीख|ट्रिक|पाठ|सिखा|किताब|पीडीएफ))|\b(quick|fast|easy|short) (maths?|calculation|multiplication) tricks?\b|\bmaths? tricks?\b|(मैथ्स|गणित) (की |के )?ट्रिक/]].find(x => x[1].test(s));
+      if (lesson) return { say: L.opening, items: [], action: { href: 'vedic-maths/' + lesson[0], label: 'learn' } };
+    }
     /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
     if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
       const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3]);

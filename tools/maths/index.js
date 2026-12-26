@@ -24,6 +24,10 @@ const LESSONS = GROUPS.flatMap(([g, , color, list]) => list.map(([id, slug, icon
 const BY = Object.fromEntries(LESSONS.map(x => [x.id, x]));
 const pathOf = (slug, l) => (l === 'en' ? '' : l + '/') + DIR + (slug ? slug + '/' : ''), name = (id, l) => text(id, l).name;
 /* where the section is linked from: topic pages (tools/hubs.js ids) and tools */
-const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'maths-tools', 'study-tools', 'math', 'all-tools'];
+const ALL_ON = ['maths-tools', 'math', 'study-tools', 'for-students'], ON_HUBS = [...ALL_ON, 'for-teachers', 'for-home', 'all-tools'];        /* every lesson on the first four, the most wanted ones on the others */
+const TOP = ['mul11', 'nikhilam', 'sqrt', 'cuberoot', 'percentswap', 'divis', 'fingers', 'abacus', 'magic', 'weekday'];
 const APPS = { 'vedic-maths': null, 'math-practice': ['mul11', 'cross', 'fingers'], 'worksheet-generator': ['add', 'subtract'], 'percentage-calculator': ['percent', 'percentswap'], 'scientific-calculator': ['sqrt', 'cuberoot'], 'age-date-calculator': ['weekday'], 'sudoku': ['magic'], 'cash-counter': ['subtract'] };
-module.exports = { LANGS, DIR, APP, VEDIC, ENGINE, M, GROUPS, T, text, LESSONS, BY, pathOf, name, ON_HUBS, APPS };
+/* links for a tool's page: the section and the lessons that fit */
+const ofApp = slug => !(slug in APPS) ? [] : ['', ...(APPS[slug] || LESSONS.filter(x => APPTX.APP_CONTENT.en.tricks[x.id]).map(x => x.id))];
+const link = (id, l) => id ? { path: DIR + BY[id].slug + '/', icon: BY[id].icon, name: name(id, l) } : { path: DIR, icon: '🧮', name: T[l].ui.h1 };
+module.exports = { ALL_ON, TOP, ofApp, link, LANGS, DIR, APP, VEDIC, ENGINE, M, GROUPS, T, text, LESSONS, BY, pathOf, name, ON_HUBS, APPS };

@@ -221,6 +221,8 @@ for (const l of OTHER) {
 { const X = require('./speeches'); for (const l of LANGS) for (const id of X.IDS) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', 'tools/speeches.js', 'tools/speech-strings.js', 'tools/speech-farewell-strings.js', 'speeches/files/'); }
 /* the calendar (tools/build_calendar.js) */
 { const K = require('./calendar'), files = ['tools/calendar.js', K.DIR + 'files/']; for (const l of LANGS) if (fs.existsSync(path.join(ROOT, K.pathOf(l), 'index.html'))) add(K.pathOf(l), '0.9', ...files); }
+/* the maths lessons (tools/build_maths.js) */
+{ const X = require('./maths'); for (const l of LANGS) for (const s of ['', ...X.LESSONS.map(x => x.slug)]) if (fs.existsSync(path.join(ROOT, X.pathOf(s, l), 'index.html'))) add(X.pathOf(s, l), l === 'en' ? '0.9' : '0.8', 'tools/maths/', X.DIR + 'files/'); }
 /* free how-to guides, one static page per language (guides/index.html, guides/<slug>/, guides/<lang>/, guides/<lang>/<slug>/;
    built by guides/_build/build.js). Folders starting with _ and the img/ i18n/ assets are skipped. */
 const guidesDir = path.join(ROOT, 'guides');
