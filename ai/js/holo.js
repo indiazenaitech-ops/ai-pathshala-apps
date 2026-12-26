@@ -1,6 +1,6 @@
-/* The glass cards: a dark, half see-through panel with a live drawing of what the category is for (a neural net, an atom, a rising chart ...).
- * Everything is drawn by one small program on the graphics chip: no pictures, no video, nothing to download. scene.js puts the words and the icon on top.
- * `kind` = place of the category in KINDS. With "reduce motion" the time stands still and the drawings are still pictures. */
+/* The glass cards: a dark, half see-through panel with a live drawing behind the glass: of what the category is for (a neural net, an atom, a rising
+ * chart ...), drawn by this small program on the graphics chip, or a tool's own drawing (`art`, painted by shared/art.js). No pictures, no video.
+ * scene.js puts the words on top (`map`). `kind` = place of the category in KINDS. With "reduce motion" the time stands still and the drawings are still pictures. */
 export const HOLO = {   /* light colours: they have to glow on dark glass */
   'learn-ai': '#ff9a4d', everyday: '#ffd23f', business: '#35d6e8', marketing: '#ff8fbc', 'teacher-tools': '#ff7a58', 'study-skills': '#8ccbf2', math: '#7f9dff', science: '#4fe08a',
   coding: '#b3a8ff', languages: '#ff6da2', data: '#3df0b4', 'digital-safety': '#f1e6cc', games: '#c98aff', team: '#cdf04a', video: '#ff6a5e'
@@ -11,7 +11,7 @@ const VERT = `varying vec2 vP; varying vec3 vV; varying float vZ;
 void main(){ vP=position.xy; vV=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz-position; vec4 m=modelViewMatrix*vec4(position,1.); vZ=-m.z; gl_Position=projectionMatrix*m; }`;
 
 const FRAG = `precision highp float;
-uniform sampler2D map, atlas; uniform float t, seed, on, quiet, turned, hot, words, foot; uniform int kind; uniform vec3 col, back; uniform vec2 fogR;
+uniform sampler2D map, atlas, art; uniform float t, seed, on, hot, words, foot, low, more, own; uniform int kind; uniform vec3 col, back; uniform vec4 area; uniform vec2 fogR;
 varying vec2 vP; varying vec3 vV; varying float vZ;
 float AA;
 float h1(float n){ return fract(sin(n*91.345+17.13)*47453.55); }
@@ -74,19 +74,20 @@ vec2 film(vec2 q){ vec2 m=vec2(0.); float d=box(q-vec2(0.,.015),vec2(.29,.17),.0
   float x=mix(-.24,.24,fract(t*.09)); m.x+=ln(sg(q,vec2(-.24,-.118),vec2(.24,-.118)),.0022)*.6; m.y+=ln(sg(q,vec2(-.24,-.118),vec2(x,-.118)),.0034)+fill(length(q-vec2(x,-.118))-.011); return m; }
 vec2 drawing(vec2 q){ vec2 m; if(kind==0) m=net(q); else if(kind==1) m=day(q); else if(kind==2) m=chart(q); else if(kind==3) m=mega(q); else if(kind==4) m=board(q); else if(kind==5) m=book(q); else if(kind==6) m=wave(q); else if(kind==7) m=atom(q); else if(kind==8) m=code(q); else if(kind==9) m=talk(q); else if(kind==10) m=dots(q); else if(kind==11) m=shield(q); else if(kind==12) m=pong(q); else if(kind==13) m=crew(q); else m=film(q); return m; }
 void main(){
-  bool behind=!gl_FrontFacing; if(behind&&turned>.5) discard;
-  vec2 p=vP, par=clamp(vV.xy/max(abs(vV.z),.35),-1.,1.); AA=max(length(fwidth(p))*.62,.0006);
+  bool behind=!gl_FrontFacing; vec2 p=vP, par=clamp(vV.xy/max(abs(vV.z),.35),-1.,1.); AA=max(length(fwidth(p))*.62,.0006);
   float e=-box(p,vec2(.37,.5),.062);
   /* the drawing floats behind the glass: it moves against the frame when the card turns */
-  vec2 C=vec2(0.,-.045); vec2 q=(p-C-par*.075)/1.04; vec2 m=min(drawing(q),vec2(1.5))*mix(1.,.2,quiet);
-  float under=mix(.14,1.,smoothstep(foot+.015,foot-.1,p.y)); m*=mix(under,1.,quiet);
+  vec2 at=mix(area.xy,area.zw,more), d=(p-vec2(0.,at.x)-par*.075)/at.y; vec2 m=vec2(0.); vec3 pic=vec3(0.);      /* at: the middle and the half size of the drawing */
+  if(own<.999){ float A0=AA, k=at.y/.33; AA/=k; m=min(drawing(d*.33),vec2(1.5))*(1.-own); AA=A0; }
+  if(own>0.){ vec2 e2=abs(d); pic=texture2D(art,d*.5+.5).rgb*smoothstep(1.,.95,max(e2.x,e2.y))*own; }
+  float under=mix(.14,1.,smoothstep(foot+.015,foot-.1*min(1.,at.y*3.),p.y))*mix(1.,smoothstep(low-.03,low+.035,p.y)*.88+.12,more); m*=under; pic*=under;
   vec2 g=fract((p-par*.16)*19.)-.5; float grid=smoothstep(.1,.02,length(g))*.16;
   float s=fract(t*.075+seed)*1.5-.75, dy=p.y+s, sweep=exp(-max(dy,0.)*13.)*step(0.,dy)*.13+exp(-abs(dy)*170.)*.35;
   float rim=ln(abs(e-.006),.0022)*.75+exp(-max(e,0.)*24.)*.24;
   vec2 k=abs(p); float corner=step(.37-.115,k.x)*step(.5-.115,k.y)*fill(abs(e-.026)-.0024); float tick=step(k.x,.345)*step(.337,k.x)*step(k.y,.17)*step(.78,fract(p.y*26.));
-  vec3 base=mix(vec3(.018,.03,.045),col*.30,smoothstep(.62,-.62,p.y)*.62); float a=mix(.84,.60,smoothstep(.26,-.05,p.y)); a=mix(a,.88,quiet);
-  vec3 c=base*a+col*(m.x*.62+grid+sweep*(1.+.5*hot)+rim*(1.+hot)+corner*.95+tick*.5)+mix(col,vec3(1.),.62)*m.y*.92;
-  if(behind) c*=.42; else if(words>.5){ vec4 w=texture2D(map,vec2(p.x/.74+.5,p.y+.5)); c=c*(1.-w.a)+w.rgb*w.a; a+=(1.-a)*w.a; }
+  vec3 base=mix(vec3(.018,.03,.045),col*.30,smoothstep(.62,-.62,p.y)*.62); float a=mix(.84,.60,smoothstep(.26,-.05,p.y)); a=mix(a,.93,more*smoothstep(low+.06,low-.05,p.y));
+  vec3 c=base*a+col*(m.x*.62+grid+sweep*(1.+.5*hot)+rim*(1.+hot)+corner*.95+tick*.5)+mix(col,vec3(1.),.62)*m.y*.92+pic;
+  if(behind) c*=.42; else if(words>.5){ vec4 w=texture2D(map,vec2(p.x/.74+.5,p.y+.5)); if(p.y<low) w.a*=more; c=c*(1.-w.a)+w.rgb*w.a; a+=(1.-a)*w.a; }
   /* switching on: a line of light runs up the card and leaves it drawn */
   float up=mix(-.56,.62,on), wait=smoothstep(up,up-.03,p.y); c=mix(col*rim*.35,c,wait)+col*exp(-abs(p.y-up)*60.)*step(on,.995); a*=wait;
   float f=clamp((vZ-fogR.x)/(fogR.y-fogR.x),0.,1.); gl_FragColor=vec4(mix(c,back*a,f),a);
@@ -98,11 +99,13 @@ export function createHolo(THREE, { atlas, bg, near, far, calm }) {
   const tone = c => new THREE.Color().setHex(parseInt(HOLO[c].slice(1), 16), THREE.LinearSRGBColorSpace);      /* the program works in screen colours, like the canvas the words come from */
   return {
     tick(dt) { if (!calm) T.value = (T.value + dt) % 3600; },
-    material(cat, quiet) {
+    material(cat) {
       return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true, side: THREE.DoubleSide,
-        uniforms: { t: T, map: { value: none }, atlas: { value: atlas }, seed: { value: Math.random() }, on: { value: calm ? 1 : 0 }, quiet: { value: quiet ? 1 : 0 }, turned: { value: 0 }, hot: { value: 0 }, words: { value: 0 }, foot: { value: .3 }, kind: { value: Math.max(0, KINDS.indexOf(cat)) }, col: { value: tone(cat) }, back: { value: back }, fogR: { value: fogR } } });
+        uniforms: { t: T, map: { value: none }, atlas: { value: atlas }, seed: { value: Math.random() }, on: { value: calm ? 1 : 0 }, hot: { value: 0 }, words: { value: 0 }, foot: { value: .3 }, low: { value: -1 }, more: { value: 0 }, area: { value: new THREE.Vector4(-.045, .343, -.045, .343) }, art: { value: none }, own: { value: 0 }, kind: { value: Math.max(0, KINDS.indexOf(cat)) }, col: { value: tone(cat) }, back: { value: back }, fogR: { value: fogR } } });
     },
     edge: cat => rims[cat] || (rims[cat] = [hidden, new THREE.MeshBasicMaterial({ color: HOLO[cat], transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })]),
-    print(mat, tex, foot) { if (foot !== undefined) mat.uniforms.foot.value = foot; mat.uniforms.map.value = tex || none; mat.uniforms.words.value = tex ? 1 : 0; }
+    /* the words of a card and where they leave room: foot = end of the title, low = top of what is only shown on the card in the middle, area = place of the drawing without and with it */
+    print(mat, tex, at) { const u = mat.uniforms; if (at) { u.foot.value = at.foot; u.low.value = at.low; u.area.value.fromArray(at.area); } u.map.value = tex || none; u.words.value = tex ? 1 : 0; },
+    picture(mat, tex) { mat.uniforms.art.value = tex || none; if (!tex) mat.uniforms.own.value = 0; }
   };
 }

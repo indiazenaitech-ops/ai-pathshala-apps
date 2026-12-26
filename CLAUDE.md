@@ -114,8 +114,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   Voices are recorded clips in `ai/voice/`, English and Hindi only (`RECORDED` in `voice.js`); the ten others speak with the device's own voice (lines in `tools/ai-lines.mjs`; recorded only on the owner's PC; a new tool
   without a clip is read by the device's own voice). A new catalog category needs a place in `SHELVES` in `strings.js`.
   Cards (25 Dec): the ring on the talking screen shows the categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
-  the card (`button()` in `scene.js`), never below it: on a category or an answer in front, and on the back of a tool card in Explore (first touch turns
-  it over, second opens it). The same links exist for keyboards and screen readers (`#hits`, `.peek`).
+  the card (`button()` in `scene.js`), never below it. The card in front shows title, drawing, description and Open, and one touch opens it (cards no longer
+  turn over). The same links exist for keyboards and screen readers (`#hits`, `.peek`); an ordinary Open button appears only when the 3D failed or is late.
   Glass cards (26 Dec, the look for everyone: the owner said yes): see-through panels with a live drawing, `ai/js/holo.js`: one drawing per category in the ring,
   the tool's own drawing on a tool's card (`shared/art/`, below). A new category needs a drawing and a colour there (`HOLO`, `drawing()`).
   Language by location: `ai/js/place.js` finds the language from a list of towns on the device. It runs only when someone presses the button (opening screen
@@ -171,7 +171,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `team-race`. No server: one link carries the game, results come back through the call chat (rules in AGENTS.md, "Apps in `team`"). `also` in
   `tools/hubs.js` adds tools of other categories to a category's page (live quiz, live poll, party games, tambola ...).
   A new category needs a line in: `verify.js`, `build_catalog.js`, `hubs.js`, `hub-strings.json`, `home.js`, `home-strings.js`, a `hub3d` icon, `HUB` in
-  `ai/js/main.js`, `CAT_LOOK` in `scene.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
+  `ai/js/main.js`, `HOLO` + `drawing()` in `ai/js/holo.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
 - **Live rooms** (25 Dec): team games with a room code, and `live-survey` (anonymous answers): `shared/live.js`, `room.js`, `room-ui.js`, `room-strings.js`. The switch is `var LIVE`
   in `shared/live.js`: it stays `false` until the owner has published `firebase/firestore.rules` (steps: `firebase/SETUP.md`, 4d). Data and costs: `firebase/API.md`, 10b.
 - **One look for the whole site** (26 Dec): dark glass is the standard (`data-theme="dark"` in every page's HTML; a person's own choice of light is kept and set

@@ -85,14 +85,14 @@ function morePages() {
 
 /* ---------- the page itself ---------- */
 (async () => {
-  const { STR, SHELVES, FONTS, MARK, addLang } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href);
+  const { STR, SHELVES, FONTS, MARK, addLang } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href), { HOLO } = await import(pathToFileURL(path.join(ROOT, 'ai/js/holo.js')).href);      /* HOLO: the colour of each category */
   for (const l of PAGES_L) await addLang(l);
   const RECORDED = ['en', 'hi'];      /* as in ai/js/voice.js: these open with a Start button */
   const apps = load('catalog.js', 'EDU_CATALOG'), n = apps.length, about = roundCount(n);
   const videos = listIn('shared/videos.js', 'VIDEOS').map(v => ({ id: v.id, lang: v.lang, cat: v.cat, title: v.title, min: v.min || 0, app: v.app || '', from: v.from || '' }));
   write('ai/data/videos.json', '[\n' + videos.map(v => JSON.stringify(v)).join(',\n') + '\n]\n');
   morePages();
-  const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
+  const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); const plain = SHELVES.filter(c => !HOLO[c]); if (plain.length) throw new Error('no colour in HOLO (ai/js/holo.js) for ' + plain.join(', ')); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
 
   const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/');
   const home = Object.fromEntries(PAGES_L.map(l => [l, { title: B.hs(l, 'doc_title', { n: about }), desc: B.hs(l, 'doc_desc', { n: about }), h1: B.hs(l, 'lib_title', { n }) }]));
@@ -124,7 +124,7 @@ function morePages() {
       '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`, `<meta name="twitter:image" content="${img}">`,
       `<script type="application/ld+json">${json(ld)}</script>`].map(x => '  ' + x).join('\n');
     const shelves = SHELVES.map(c => [c, apps.filter(a => a.category === c)]).filter(x => x[1].length);
-    const list = shelves.map(([c, as]) => `      <section data-cat="${c}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
+    const list = shelves.map(([c, as]) => `      <section data-cat="${c}" style="--c:${HOLO[c]}"><h3>${esc(S.cats[c])} <span>${as.length}</span></h3><ul>\n` + as.map(a => `        <li><a href="apps/${a.slug}/"><img src="${up}shared/img/app3d/${a.slug}.webp" alt="" width="48" height="48" loading="lazy"><b>${esc(a.title[l] || a.title.en)}</b><span>${esc(a.desc[l] || a.desc.en)}</span></a></li>`).join('\n') + '\n      </ul></section>').join('\n');
     const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
     const own = l === 'en' ? 'hi' : l;        /* the page changes between English and this one without loading (PAIR in ai/js/main.js) */

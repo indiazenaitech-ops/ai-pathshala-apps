@@ -13,7 +13,7 @@ const SCRIPT = { bn: '\\u0980-\\u09ff', mr: '\\u0900-\\u097f', gu: '\\u0a80-\\u0
 /* {places} each text must have */
 const NEED = { 'ui.open_x': 'x', 'ui.list_h': 'n', 'ui.of': 'a b', 'ui.min': 'n', 'ui.more_p': 'n', 'ui.visits': 'n', time: 'part time', date: 'day d month y', surprise: 'x', explore: 'n', category: 'c n', 'lesson.0': 'm t', 'lesson.1': 't', 'onlyN.1': 'n', 'best.1': 'n', gstAdd: 'r a x t usual', gstOut: 'r a b x usual', emi: 'p r n e i', outOf: 'a b p', pctOf: 'p a r', age: 'y m d', 'faq.0.1': 'n' };
 /* the longest a text may be where there is little room (characters) */
-const MAX = { 'ui.talk': 13, 'ui.explore': 13, 'ui.learn': 13, 'ui.more': 13, 'ui.open': 14, 'ui.start': 18, 'ui.clear': 24, 'ui.placeholder': 38, 'ui.turn': 24, 'ui.turn_back': 24, 'ui.as_list': 26, 'ui.watch': 14, og: 32, 'try.0': 30, 'try.1': 30, 'try.2': 30, 'try.3': 30, 'try.4': 30 };
+const MAX = { 'ui.talk': 13, 'ui.explore': 13, 'ui.learn': 13, 'ui.more': 13, 'ui.open': 14, 'ui.start': 18, 'ui.clear': 24, 'ui.placeholder': 38, 'ui.hear': 30, 'ui.as_list': 26, 'ui.watch': 14, og: 32, 'try.0': 30, 'try.1': 30, 'try.2': 30, 'try.3': 30, 'try.4': 30 };
 const UNUSED = ['heard', 'thinking', 'close', 'no3d', 'page_desc'];
 let failed = 0;
 for (const l of LANGS) {
@@ -24,6 +24,7 @@ for (const l of LANGS) {
     const flat = {}, walk = (o, p) => Object.entries(o).forEach(([k, v]) => { const q = p ? p + '.' + k : k; if (q === 'words' || q === 'ends' || q === 'nums') return; if (typeof v === 'object') walk(v, q); else flat[q] = v; }); walk(D, '');
     const must = Object.keys(STR.en.ui).filter(k => !UNUSED.includes(k)).map(k => 'ui.' + k).concat(Object.keys(STR.en.cats).map(k => 'cats.' + k), ['stop', 'rupees', 'times', 'og', 'usual', 'ask', 'micBlocked', 'micNone', 'micNet', 'notHeard', 'empty', 'switched', 'opening', 'more', 'noMore', 'hello', 'thanks', 'who', 'can', 'learn', 'course', 'menu', 'unknown', 'divZero', 'lesson.0', 'lesson.1', 'onlyN.0', 'best.0'], Object.keys(NEED),
       ...[['faq', 5], ['try', 5], ['greet', 4], ['parts', 4], ['days', 7], ['months', 12]].map(([k, c]) => Array.from({ length: c }, (x, i) => k === 'faq' ? [`faq.${i}.0`, `faq.${i}.1`] : `${k}.${i}`).flat()));
+    Object.keys(D.ui).filter(k => !(k in STR.en.ui)).forEach(k => no('ui.' + k + ': not used any more'));
     new Set(must).forEach(k => { if (typeof flat[k] !== 'string' || (!flat[k].trim() && k !== 'usual')) no('text missing: ' + k); });
     const own = new RegExp('[' + SCRIPT[l] + ']'), other = new RegExp('[' + Object.entries(SCRIPT).filter(([k]) => k !== l).map(x => x[1]).join('') + ']');
     for (const [k, v] of Object.entries(flat)) {
