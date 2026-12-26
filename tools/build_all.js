@@ -17,6 +17,7 @@ const steps = [
   ['build_letters.js'],                 /* letters/<id>/ and <lang>/letters/<id>/ (their files: letters_pdf.js, only after a change) */
   ['build_speeches.js'],                /* speeches/<id>/ (their files: letters_pdf.js --set speeches) */
   ['build_calendar.js'],                /* calendar-2027/ and <lang>/calendar-2027/ (their files: calendar_pdf.js, only after a change) */
+  ['build_maths.js'],                   /* vedic-maths/ and vedic-maths/<lesson>/, shared/maths.js (their PDFs: maths_pdf.js, only after a change) */
   ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
   ['build_lang_pages.js'],              /* <lang>/library.html, apps and site pages */
   ['build_ai.js'],                      /* the home page in 12 languages, ai/ and hi/ai/ */

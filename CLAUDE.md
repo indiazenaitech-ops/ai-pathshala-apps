@@ -159,6 +159,12 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
   `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July
   2027), update the planner first, then `YEAR`, the texts and the `calendar-2027` links (`git grep calendar-2027`); keep the 2027 page.
+- **Maths lessons** (26 Dec): `vedic-maths/` and `vedic-maths/<lesson>/` in 12 languages: 26 lessons (the ten tricks of the Vedic Maths tool and 16 more: finger tables, line and
+  lattice multiplication, abacus, magic square, 6174, the weekday of a date ...), each with steps, three worked examples, why it works, own numbers and practice, and one booklet (PDF)
+  per language. Which lessons, groups, links: `tools/maths/index.js`; sums and pictures: `tools/maths/engine.js`; what the page does: `tools/maths/page.js` (both go into
+  `shared/maths.js`, generated); texts: `tools/maths/<lang>.json` (the ten of the tool: `apps/vedic-maths/content.js`); pages `tools/build_maths.js` (part of `build_all.js`), booklets and
+  share pictures `node tools/maths_pdf.js [--lang codes]` after a change in the texts. The assistant opens them for "learn vedic maths" or "abacus"; "vedic maths" alone opens the tool.
+  Checks: `node tools/tests/_maths_sums.check.js` (from disk: every sum in every step, texts of the 12 languages) and `node tools/tests/_maths.check.js` (browser; `--part 1/2` and `2/2` at once).
 - **"Learn a language" pages** (24 Dec): `learn/<language>/` and `<lang>/learn/<language>/`: every language through every other one
   (132 pairs, 456 lines each with pronunciation, plus one page with all languages per language) and a PDF for each pair. The words are
   those of the phrasebook tool (`apps/indian-languages-phrasebook/content.js`): correct a phrase there. Data `tools/learn.js`, words
@@ -182,6 +188,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     in sight move, four at a time, they rest after 20 s without a touch, and nothing moves with reduced motion or data saver).
   * **Apps fill the screen**: the tool alone, with tabs for How to use, Settings and More (`paneInit` in `edu.js`; rules in AGENTS.md, "The frame").
     Nothing leaves the HTML: the tab texts are in the page for search engines. Check: `node tools/tests/_frame.check.js [--only a,b]`.
+  * **The whole screen on a phone** (`phoneFull`, `wholeOn` in `edu.js`): Android hides the browser's bar only after a touch, so a tool opened from one of our pages does it at the
+    first touch, and the header has a button (the choice is kept: `edu.full`). Visitors from a search engine only get the button. An iPhone does not allow it: Add to Home Screen does the same there.
+    While only the page fills the screen `document.fullscreenElement` is null for a tool, so its own full screen works as before. Check: `node tools/tests/_full.check.js`.
   * **Phones**: every page has a bar at the bottom: apps their tabs, the site's pages Home, All apps, AI course, Videos, More (`.edu-dockbar`).
   * **Nothing jumps while a page loads** (Google's layout shift, limit 0.1): a tool's name stands in the header at once and the tool comes into sight when its script
     has put it together (`html.edu-shown`, `pageShow` in `edu.js`). The other pages are complete in the HTML and keep the header's place free (`--edu-top` at the end of
@@ -204,6 +213,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
 node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
+node tools/tests/_full.check.js             # the whole screen on a phone (--part use|views|header at once)
 node tools/tests/_late.check.js             # what arrives a moment later still ends up right: the cursor, Urdu letters in canvas pictures, practice sheets
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
@@ -213,6 +223,7 @@ node tools/tests/_hubs.check.js             # home navigation + topic pages (fre
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)
 node tools/tests/_forms.check.js             # the blank forms (108 pages, PDF, Excel and Word files, links)
+node tools/tests/_maths_sums.check.js        # the maths lessons from disk; in a browser: _maths.check.js (324 pages; --part 1/2 and 2/2 at once)
 node tools/tests/_calendar.check.js          # the 2027 calendar (from disk: 365 days, 49 holidays, 12 languages, PDFs)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)

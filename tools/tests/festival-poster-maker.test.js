@@ -11,6 +11,8 @@ module.exports = async function ({ page, lang, expect, t }) {
     let h = 0; for (let i = 0; i < x.length; i += 4 * 53) h = (Math.imul(h, 31) + x[i] + x[i + 1] * 3 + x[i + 2] * 7) >>> 0;
     return h;
   });
+  /* the poster is also drawn again when a font arrives, so one more drawing need not be the one with the change: wait for the picture itself */
+  const waitSig = async (s0) => { for (let i = 0; i < 100; i++) { const s = await sig(); if (s !== s0) return s; await page.waitForTimeout(100); } return s0; };
   const dims = () => page.evaluate(() => { const c = document.getElementById('poster'); return { w: +c.dataset.w, h: +c.dataset.h, cw: c.width, ch: c.height }; });
 
   await page.waitForFunction(() => +document.getElementById('poster').dataset.rev > 0, null, { timeout: 20000 });
@@ -34,7 +36,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   r = await rev();
   await page.fill('#bizName', 'Gupta Electronics, Lucknow');
   await waitRev(r);
-  const s2 = await sig();
+  const s2 = await waitSig(s1);
   expect(s1 !== s2, 'canvas pixels change after typing a business name');
 
   // 3) sizes: Facebook 1200x630, then WhatsApp status 1080x1920
@@ -65,7 +67,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   await page.fill('#upiId', 'guptaelectronics@oksbi');
   await waitRev(r);
   expect(await page.getAttribute('#qrMsg', 'data-state') === 'ok', 'good UPI id accepted');
-  expect((await sig()) !== s3, 'QR code drawn on the poster');
+  expect((await waitSig(s3)) !== s3, 'QR code drawn on the poster');
 
   // 6) make in 3 languages at once -> 3 posters
   await page.click('#multiCard summary');

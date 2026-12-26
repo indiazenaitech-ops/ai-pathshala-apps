@@ -126,7 +126,9 @@
       steps.push(i === 0 ? { k: 'first', v: { n: n, d: d[0] } } : { k: 'add', v: { prev: run[i - 1], d: d[i], s: s } });
     }
     var r = s + d[d.length - 1];
-    steps.push({ k: 'quot', v: { list: run.join(', '), q: q } });
+    // a sum of 10 or more has two digits: show what each sum is worth in its place, 700 + 150 + 20
+    if (s > 9) steps.push({ k: 'quot_c', v: { list: run.join(', '), add: run.map(function (x, j) { return x * Math.pow(10, run.length - 1 - j); }).join(' + '), q: q } });
+    else steps.push({ k: 'quot', v: { list: run.join(', '), q: q } });
     steps.push({ k: 'rem', v: { list: d.join(' + '), r: r } });
     while (r >= 9) {
       var q2 = q + 1, r2 = r - 9;
@@ -174,27 +176,28 @@
   }
 
   /* ---------- 10. digit sums (casting out nines) ---------- */
-  function rootSteps(n, steps, label) {
+  function rootSteps(n, steps) {
     var x = n;
-    while (x > 9) { var s = digitSum(x); steps.push({ k: 'sum', v: { label: label, list: digits(x).join(' + '), s: s } }); x = s; }
+    while (x > 9) { var s = digitSum(x); steps.push({ k: 'sum', v: { label: String(x), list: digits(x).join(' + '), s: s } }); x = s; }
     return x;
   }
   function solveDigitSum(p) {
     var steps = [];
     if (p.mode === 'root') {
       steps.push({ k: 'start', v: { n: p.n } });
-      var r = rootSteps(p.n, steps, String(p.n));
+      var r = rootSteps(p.n, steps);
       if (r === p.n) steps.push({ k: 'single', v: { n: p.n } });
       steps.push({ k: 'root', v: { n: p.n, r: r } });
       return { answer: r, steps: steps };
     }
     var a = p.a, b = p.b, c = p.c;
     steps.push({ k: 'check', v: { a: a, b: b, c: c } });
-    var ra = rootSteps(a, steps, String(a)), rb = rootSteps(b, steps, String(b));
+    var ra = rootSteps(a, steps), rb = rootSteps(b, steps);
     steps.push({ k: 'roots', v: { a: a, ra: ra, b: b, rb: rb } });
-    var rm = rootSteps(ra * rb, steps, ra + '×' + rb);
+    var red = [], rm = rootSteps(ra * rb, red);              // the product first, then its digits
     steps.push({ k: 'mulroot', v: { ra: ra, rb: rb, prod: ra * rb, rm: rm } });
-    var rc = rootSteps(c, steps, String(c));
+    steps = steps.concat(red);
+    var rc = rootSteps(c, steps);
     steps.push({ k: 'croot', v: { c: c, rc: rc } });
     var ok = rm === rc;
     steps.push({ k: ok ? 'match' : 'mismatch', v: { rm: rm, rc: rc, a: a, b: b, c: c } });

@@ -436,7 +436,7 @@ kbd { background: var(--surface-2); border: 1px solid var(--border); border-bott
   .edu-back { flex: 1 1 0; min-width: 3.5rem; overflow: hidden; text-overflow: ellipsis; }
   body:not(.edu-site) .edu-top:not(.edu-has-fav) .edu-title { flex-basis: calc(100% - 46px); }
 }
-.edu-fullscreen-on .edu-related { display: none !important; }
+.edu-fullscreen-on:not(.edu-fs-page) .edu-related { display: none !important; }
 body:has(.present:not([hidden]), .presenting) .edu-related { display: none !important; }
 
 .edu-related { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 4px 16px 26px; }
@@ -457,7 +457,7 @@ body:has(.present:not([hidden]), .presenting) .edu-related { display: none !impo
 @media print { .edu-related, .edu-acct, .edu-fav { display: none !important; } }
 /* "About <tool>" under every app and the static <h1> before scripts run (tools/seo.js, December 2026) */
 .edu-static-title { font-size: 1.3rem; margin: 6px 0 10px; }
-.edu-fullscreen-on .edu-about { display: none !important; }
+.edu-fullscreen-on:not(.edu-fs-page) .edu-about { display: none !important; }
 body:has(.present:not([hidden]), .presenting) .edu-about { display: none !important; }
 .edu-about { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 14px 16px 6px; color: var(--muted, var(--text)); font-size: .93rem; line-height: 1.55; }
 .edu-wide-page .edu-about { max-width: 1500px; }
@@ -632,6 +632,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .edu-app .edu-brand { flex: none; } .edu-app .edu-brand .edu-brand-txt { display: none; }
   .edu-app .edu-title, .edu-app .edu-has-fav .edu-title { order: 0; flex: 1 1 auto; white-space: normal; font-size: .98rem; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 2.5em; }
   .edu-app .edu-has-fav .edu-fav { order: 0; } .edu-app .edu-lang { max-width: 6.2rem; }
+  .edu-app .edu-top-in:has(.edu-full) { gap: 7px; } .edu-top-in:has(.edu-full) .edu-tools { gap: 6px; } .edu-app .edu-top-in:has(.edu-full) .edu-lang { max-width: clamp(4.7rem, calc(100vw - 285px), 6.2rem); padding-inline: 7px 2px; } .edu-app .edu-top-in:has(.edu-full) .edu-title { font-size: .92rem; line-height: 1.3; max-height: 2.7em; }        /* a phone with the full screen button: the tool's name keeps its room */
+  @media (max-width: 380px) { :root:is([lang="ml"], [lang="gu"]) .edu-app .edu-top-in:has(.edu-full) .edu-lang { font-size: .78rem; } }
   .edu-app .edu-main { padding: 10px 12px 16px; }
   .edu-tabs { position: fixed; z-index: 49; inset-inline: 0; bottom: 0; height: var(--edu-dock); padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 2px; border-top: 1px solid var(--glass-line); background: color-mix(in srgb, var(--holo) 4%, color-mix(in srgb, var(--bg) 86%, transparent)); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
   .edu-tab { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 0; padding: 2px; font-size: .72rem; } .edu-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.55; }

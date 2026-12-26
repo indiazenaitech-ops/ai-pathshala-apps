@@ -57,6 +57,8 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 .ask-wrap { flex: none; width: min(760px, 100%); margin: 0 auto; padding: 18px var(--pad) max(26px, env(safe-area-inset-bottom)); }
 .try { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 -60px 16px; }
+/* as wide as it takes for the same number of rows before and after a language's own font has come: nothing jumps then */
+@media (min-width: 1000px) { .try { margin-inline: -106px; } } @media (min-width: 761px) and (max-width: 999px) { :root:lang(bn) .try { margin-inline: -44px; } :root:lang(ur) .try { margin-inline: -20px; } }
 .try button { pointer-events: auto; min-height: 40px; padding: 6px 15px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8, 9, 11, .72); color: var(--text); font-weight: 500; white-space: nowrap; } .try button:hover { border-color: var(--saffron); }
 .ask { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding-block: 7px; padding-inline: 22px 7px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
 .ask:focus-within { border-color: var(--saffron); }
