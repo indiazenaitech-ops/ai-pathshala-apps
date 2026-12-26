@@ -300,8 +300,8 @@ let looks = {};
   try { await data; } catch (e) { console.error(e); $('#reply').textContent = L().ui.load_fail; return; }
   await fontsIn;
   try {
-    const m = await within(import('./scene.js'), 25000); looks = m.CAT_LOOK;
-    scene = m.createScene($('#world'), { calm, lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onTurn, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; if (last.length) { scene.results(last); $('#acts .hot')?.remove(); } scene.setState(state);
+    const glass = /[?&]cards=glass(&|$)/.test(location.search), [m, holo] = await within(Promise.all([import('./scene.js'), glass ? import('./holo.js') : null]), 25000); looks = m.CAT_LOOK;
+    scene = m.createScene($('#world'), { calm, holo, lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onTurn, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; if (last.length) { scene.results(last); $('#acts .hot')?.remove(); } scene.setState(state);
   } catch (e) { console.error(e); body.classList.add('no3d'); }
   await clipsIn; const waiting = early && gated;      /* or has someone started already? then nothing they see is changed */
   setLang(lang, early || !!job); arrive(); if (question) ask(question); else if (waiting) introduce(introKey()); else voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'notHeard']);      /* where the browser allows it, it simply starts talking */

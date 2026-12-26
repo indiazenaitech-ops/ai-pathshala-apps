@@ -70,8 +70,11 @@ export function createScene(canvas, opt) {
     gr.addColorStop(0, 'rgba(255,150,70,.55)'); gr.addColorStop(.35, 'rgba(255,120,40,.20)'); gr.addColorStop(1, 'rgba(255,110,30,0)'); y2.fillStyle = gr; y2.fillRect(0, 0, 256, 256);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(g2), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); halo.renderOrder = 1;
     const group = new THREE.Group(); group.add(pts, halo); scene.add(group);
-    return { group, pts, halo, u: mat.uniforms, r: 1 };
+    return { group, pts, halo, atlas, u: mat.uniforms, r: 1 };
   })();
+
+  /* glass cards with a moving drawing (holo.js), when the page asks for them */
+  const holo = opt.holo ? opt.holo.createHolo(THREE, { atlas: core.atlas, bg: BG, near: CAMZ + .5, far: CAMZ + 13, calm }) : null;
 
   /* ---- a card: a solid slab with a printed front and back ---- */
   const shape = (function () { const w = ASPECT / 2, h = .5, r = .062, s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; })();
@@ -88,7 +91,7 @@ export function createScene(canvas, opt) {
   function wrap(x, text, width) { const out = []; let line = ''; text.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width <= width || !line) line = t; else { out.push(line); line = w; } }); if (line) out.push(line); return out; }
   function fit(x, text, width, maxLines, size, weight, min) { for (let s = size; ; s -= 2) { x.font = weight + ' ' + s + 'px ' + FONT(); const l = wrap(x, text, width); if ((l.length <= maxLines && l.every(t => x.measureText(t).width <= width)) || s <= min) { if (l.length > maxLines) { l.length = maxLines; l[maxLines - 1] = l[maxLines - 1].replace(/.{1,2}$/, '') + '…'; } return { l, s }; } } }
   function sheet() { const c = document.createElement('canvas'); c.width = TW; c.height = TH; const x = c.getContext('2d'); x.scale(TW / 444, TW / 444); return [c, x]; }
-  function texture(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; }
+  function texture(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = holo ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = aniso; return t; }
   function image(src, then) { let e = imgs.get(src); if (!e) { e = { im: new Image(), wait: [] }; imgs.set(src, e); e.im.onload = () => { e.ok = true; e.wait.forEach(f => f(e.im)); e.wait = []; }; e.im.src = src; } if (e.ok) then(e.im); else e.wait.push(then); }
 
   /* the button on a card: across its foot, in the card's own two colours the other way round */
@@ -96,7 +99,20 @@ export function createScene(canvas, opt) {
     x.save(); x.fillStyle = bg; x.beginPath(); x.roundRect(32, 490, 380, 80, 24); x.fill(); x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle'; if (rtl()) x.direction = 'rtl';
     let z = tight(40, 40, 32); do x.font = '700 ' + z + 'px ' + FONT(); while (x.measureText(d.open).width > 340 && (z -= 2) > 22); x.fillText(d.open, 222, tight(533, 535, 540)); x.restore();
   }
+  /* on glass: white words, the icon as a small emblem on a ring of light, the button in the card's colour. The drawing behind is holo.js */
+  function glassFront(card, open) {
+    const d = card.info, col = opt.holo.HOLO[d.cat], [c, x] = sheet(), tex = texture(c), cat = d.type === 'cat', vid = d.type === 'video';
+    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(2,6,10,.95)'; x.shadowBlur = 16 * TW / 444;
+    const f = fit(x, d.title, 372, vid ? 4 : open ? tight(3, 3, 2) : tight(3, 3, 2), vid ? 42 : tight(54, 54, 42), 700, tight(30, 30, 24)), lh = f.s * tight(1.06, 1.22, 1.95), y0 = 46 + f.s * tight(.82, .82, 1.2);
+    f.l.forEach((t, i) => vid ? x.fillText(t, 36, y0 + i * f.s * 1.2) : print(x, t, y0 + i * lh));
+    card.foot = .5 - (y0 + (f.l.length - 1) * (vid ? f.s * 1.2 : lh) + (cat ? tight(56, 64, 90) : tight(10, 16, 26))) / 600;      /* where the words end: the drawing fades out below them */
+    if (d.note && !(vid && !open)) { x.font = '600 30px ' + FONT(); x.fillStyle = col; if (vid) { x.direction = rtl() ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.fillText(d.note, 36, 462); } else if (cat) print(x, d.note, y0 + (f.l.length - 1) * lh + tight(48, 54, 78)); }
+    if (open) { x.shadowBlur = 0; button(x, d, col, '#0a0d11'); }
+    if (!vid) image(d.icon, im => { const z = cat ? 116 : open ? 132 : 150, cx = 412 - z / 2 - 4, foot = open ? 470 : 566; x.save(); x.imageSmoothingQuality = 'high'; x.shadowBlur = 0; x.strokeStyle = col; x.lineWidth = 3; [1, .74].forEach((k, i) => { x.globalAlpha = i ? .45 : .9; x.beginPath(); x.ellipse(cx, foot - 8, z * .52 * k, z * .13 * k, 0, 0, 7); x.stroke(); }); x.globalAlpha = 1; x.shadowColor = col; x.shadowBlur = 26; x.drawImage(im, cx - z / 2, foot - z - 12, z, z); x.restore(); tex.needsUpdate = true; });
+    return tex;
+  }
   function drawFront(card, open) {
+    if (holo) return glassFront(card, open);
     const d = card.info, [bg, ink] = CAT_LOOK[d.cat], [c, x] = sheet(), tex = texture(c);
     x.fillStyle = bg; x.fillRect(0, 0, 444, 600);
     x.save(); x.globalAlpha = .13; x.fillStyle = ink; x.beginPath(); x.arc(330, 470, 214, 0, 7); x.fill(); x.restore();
@@ -112,12 +128,12 @@ export function createScene(canvas, opt) {
   }
   function drawBack(card) {
     const d = card.info, [bg, ink] = CAT_LOOK[d.cat], [c, x] = sheet();
-    x.fillStyle = '#f4f0e7'; x.fillRect(0, 0, 444, 600); x.fillStyle = d.type === 'video' ? '#d8241b' : bg; x.fillRect(0, 0, 444, 22);
-    x.fillStyle = '#15120d'; const f = fit(x, d.title, 380, 3, 40, 700, 26), k = tight(1.1, 1.25, 1.95); f.l.forEach((t, i) => print(x, t, 78 + i * f.s * k));
-    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = '#4b453a'; const gk = tight(1.32, 1.36, 2);
+    if (!holo) { x.fillStyle = '#f4f0e7'; x.fillRect(0, 0, 444, 600); x.fillStyle = d.type === 'video' ? '#d8241b' : bg; x.fillRect(0, 0, 444, 22); }
+    x.fillStyle = holo ? '#ffffff' : '#15120d'; const f = fit(x, d.title, 380, 3, 40, 700, 26), k = tight(1.1, 1.25, 1.95); f.l.forEach((t, i) => print(x, t, 78 + i * f.s * k));
+    const y = 78 + f.l.length * f.s * k + 14; x.fillStyle = holo ? '#dbe4ea' : '#4b453a'; const gk = tight(1.32, 1.36, 2);
     /* as large as fits above the button */
     let z = tight(32, 32, 26), g; for (; ; z -= 2) { x.font = '450 ' + z + 'px ' + FONT(); g = wrap(x, d.desc, 380); if (y + g.length * z * gk < 484 || z <= 18) break; } g.forEach((t, i) => print(x, t, y + z + i * z * gk));
-    if (d.open) button(x, d, bg, ink);
+    if (d.open) holo ? button(x, d, opt.holo.HOLO[d.cat], '#0a0d11') : button(x, d, bg, ink);
     return texture(c);
   }
   /* what every other card shows from behind: the letters, printed on teal */
@@ -127,17 +143,21 @@ export function createScene(canvas, opt) {
   function getCard(item) {
     const id = item.slug || item.id; let c = cards.get(id);
     if (!c) {
-      const info = opt.info(item), g = new THREE.Group(), body = new THREE.Mesh(slab, sideMat(info.cat)), back = new THREE.Mesh(face, plainBack); back.rotation.y = Math.PI; back.position.z = -THICK / 2 - .0075;
-      const front = new THREE.Mesh(face, new THREE.MeshStandardMaterial({ roughness: .38, metalness: 0 })); front.position.z = THICK / 2 + .0075;
+      const info = opt.info(item), g = new THREE.Group(), body = new THREE.Mesh(slab, holo ? holo.edge(info.cat) : sideMat(info.cat)), back = new THREE.Mesh(face, plainBack); if (holo) back.visible = false; back.rotation.y = Math.PI; back.position.z = -THICK / 2 - .0075;
+      const front = new THREE.Mesh(face, holo ? holo.material(info.cat) : new THREE.MeshStandardMaterial({ roughness: .38, metalness: 0 })); front.position.z = THICK / 2 + .0075;
       g.add(body, front, back); g.scale.setScalar(.0001); g.visible = false; scene.add(g);
-      c = { id, item, info, g, front, back, s: 0, tp: new THREE.Vector3(), tq: new THREE.Quaternion(), ts: 0, stiff: 14, seen: 0, fresh: true, hover: 0 };
+      c = { id, item, info, g, body, front, back, tex: null, s: 0, tp: new THREE.Vector3(), tq: new THREE.Quaternion(), ts: 0, stiff: 14, seen: 0, fresh: true, hover: 0 };
       body.userData.card = front.userData.card = back.userData.card = c; cards.set(id, c); pick.push(body);
     }
     return c;
   }
-  function dress(c, open) { const old = c.front.material.map; c.front.material.map = drawFront(c, open); c.drawn = open; if (old) old.dispose(); else c.front.material.needsUpdate = true; }
-  function showBack(c, on) { if (on && !c.backMat) { c.backMat = new THREE.MeshStandardMaterial({ map: drawBack(c), roughness: .6 }); } c.back.material = on && c.backMat ? c.backMat : plainBack; }
-  function undress(c) { if (c.front.material.map) { c.front.material.map.dispose(); c.front.material.map = null; c.front.material.needsUpdate = true; } if (c.backMat) { c.back.material = plainBack; c.backMat.map.dispose(); c.backMat.dispose(); c.backMat = null; } }
+  function print1(c, tex) { if (c.tex) c.tex.dispose(); const m = c.front.material; if (holo) holo.print(m, tex, c.foot); else { if (!c.tex !== !tex) m.needsUpdate = true; m.map = tex; } c.tex = tex; }
+  function dress(c, open) { if (holo && !c.tex && !calm) c.front.material.uniforms.on.value = 0; print1(c, drawFront(c, open)); c.drawn = open; }
+  function showBack(c, on) {
+    if (on && !c.backMat) { c.backTex = drawBack(c); if (holo) holo.print(c.backMat = holo.material(c.info.cat, true), c.backTex); else c.backMat = new THREE.MeshStandardMaterial({ map: c.backTex, roughness: .6 }); }
+    const own = on && !!c.backMat; c.back.material = own ? c.backMat : plainBack; if (holo) { c.back.visible = own; c.front.material.uniforms.turned.value = own ? 1 : 0; }
+  }
+  function undress(c) { if (c.tex) print1(c, null); if (c.backMat) { showBack(c, false); c.backTex.dispose(); c.backMat.dispose(); c.backMat = c.backTex = null; } }
 
   /* ---- state ---- */
   let W = 1, H = 1, stage = { x: 0, y: 0, w: 1, h: 1 }, mode = 'talk', orbit = [], results = [], floors = [], floor = 0, floorAt = 0, turned = null, spin = 0, spinV = calm ? 0 : 2.4, focus = null, hover = null, changed = 0;
@@ -225,11 +245,12 @@ export function createScene(canvas, opt) {
     /* move every card towards its place */
     const age = (performance.now() - changed) / 1000, soft = calm ? 40 : 3.2 + 11 * clamp(age / 1.3, 0, 1);
     let i = 0; cards.forEach(c => {
-      if (c.role) { const open = c.role === 'result', bare = !c.front.material.map; if (bare || c.drawn !== open) { if (budget > 0) { budget--; dress(c, open); } else if (bare) c.ts = 0; } if (c.fresh || c.s < .002) { c.g.position.copy(corePos); c.g.quaternion.copy(c.tq); c.fresh = false; } c.seen = now; }
+      if (c.role) { const open = c.role === 'result', bare = !c.tex; if (bare || c.drawn !== open) { if (budget > 0) { budget--; dress(c, open); } else if (bare) c.ts = 0; } if (c.fresh || c.s < .002) { c.g.position.copy(corePos); c.g.quaternion.copy(c.tq); c.fresh = false; } c.seen = now; }
       const l = c.role === 'result' ? soft * (1 - Math.min(.45, results.indexOf(c.item) * .1)) : soft, k = damp(l, dt);
       if (c.role) { c.g.position.lerp(c.tp, k); c.g.quaternion.slerp(c.tq, k); }
       c.s += (c.ts - c.s) * damp(c.role ? l * .8 : 9, dt); c.g.scale.setScalar(Math.max(c.s, .0001)); c.g.visible = c.s > .004;
-      if (!c.role && !c.g.visible && c.front.material.map && now - c.seen > 4000 && ++i) undress(c);
+      if (holo && c.g.visible) { const m = c.front.material.uniforms; c.g.children.forEach((o, j) => { o.renderOrder = c.g.position.z > corePos.z ? 3 : 0; }); if (c.tex) m.on.value = Math.min(1, m.on.value + dt * 1.1); m.hot.value += ((hover === c ? 1 : 0) - m.hot.value) * damp(8, dt); if (c.backMat) c.backMat.uniforms.on.value = 1; }
+      if (!c.role && !c.g.visible && c.tex && now - c.seen > 4000 && ++i) undress(c);
     });
   }
 
@@ -248,7 +269,7 @@ export function createScene(canvas, opt) {
     U.t.value += dt * (calm ? .15 : .6 + level * 2); U.level.value = calm ? level * .3 : level; U.listen.value += ((state === 'listening' ? 1 : 0) - U.listen.value) * tr; U.swirl.value += ((state === 'thinking' && !calm ? 1.5 : 0) - U.swirl.value) * damp(3.5, dt); U.form.value = Math.min(1, U.form.value + dt / 1.9);
     U.px.value = renderer.domElement.height / (2 * Math.tan(FOV * Math.PI / 360)) * core.r; U.dim.value += ((results.length ? .5 : 1) - U.dim.value) * tr; core.halo.material.opacity = .55 * U.dim.value + level * .35; if (!calm) core.pts.rotation.y += dt * (.12 + level * .3);
     glow.intensity = (16 + level * 60) * core.r;
-    place(dt, now); report(); renderer.render(scene, camera);
+    if (holo) holo.tick(dt); place(dt, now); report(); renderer.render(scene, camera);
   }
   let told = ''; function report() {
     if (mode === 'talk' && results.length && narrow()) { const i = clamp(Math.round(row.pos), 0, row.items.length - 1); if ('r' + i !== told) { told = 'r' + i; opt.onFront && opt.onFront(row.items[i], i); } return; }
