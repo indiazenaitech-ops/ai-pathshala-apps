@@ -187,8 +187,8 @@ ${SEO.htmlTag(l, { cat: h.kind === 'cat' ? h.cat || h.id : '' })}
   <script type="application/ld+json">${json(ld)}</script>
   <script>${l === 'en' ? '' : `window.EDU_PAGE_LANG = ${json(l)}; `}window.EDU_LANG_URLS = ${json(L.map)}; window.EDU_HUB = ${json(conf)};</script>
 </head>
-<body class="hub-page">
-  <main id="app" style="--cat: var(${h.color})">
+<body class="hub-page edu-site">
+  <main id="app" class="edu-main" style="--cat: var(${h.color})">
     <nav class="hub-crumbs" aria-label="${esc(brandOf[l])}"><a href="${up}${l === 'en' ? '' : l + '/'}" id="hub-home">${esc(ui.crumb_home)}</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(name)}</span></nav>
     <header class="hub-head">
       <span class="hub-ic" aria-hidden="true">${h.icon}</span>
@@ -197,7 +197,7 @@ ${SEO.htmlTag(l, { cat: h.kind === 'cat' ? h.cat || h.id : '' })}
         <p class="hub-intro">${esc(T.intro)}</p>
       </div>
     </header>
-    <form class="hub-filter no-print" id="hub-filter" role="search" hidden>
+    <form class="hub-filter no-print" id="hub-filter" role="search"${n >= 10 ? '' : ' hidden'}>
       <span aria-hidden="true">🔍</span>
       <input type="search" id="hub-q" placeholder="${esc(ui.filter_ph)}" aria-label="${esc(ui.filter_ph)}" autocomplete="off" enterkeyhint="search">
       <span class="hub-filter-n" id="hub-n" aria-live="polite"></span>

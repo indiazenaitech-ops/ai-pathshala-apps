@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../shared/edu.css">
   <style>
     #app { --code-size: 1rem; }
-    .sqlp-loading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sqlp-loading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: fixed; z-index: 45; inset-inline: 12px; bottom: calc(12px + var(--edu-dock, 0px)); max-width: 520px; margin: 0 auto; background: var(--surface); box-shadow: var(--shadow); }   /* over the page: nothing moves when it goes */
     .sqlp-spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--primary-soft); border-top-color: var(--primary); animation: sqlp-spin .8s linear infinite; flex: none; }
     @keyframes sqlp-spin { to { transform: rotate(360deg); } }
 
@@ -28,7 +28,7 @@
     .sqlp-run { min-width: 7.5rem; }
     .sqlp-iconbtn { font-weight: 700; }
     @media (max-width: 620px) {
-      .sqlp-actions { flex: 1 1 100%; }
+      .sqlp-actions { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
       .sqlp-run { flex: 1 1 auto; }
       .sqlp-pickers { flex-wrap: wrap; }
       .sqlp-pickers select { flex: 1 1 100%; }

@@ -296,6 +296,7 @@
     return t('node_hidden', { n: i + 1, l: l });
   }
   function buildDiagram() {
+    if (!netWrap.clientWidth && diag.key) return;   /* another part of the tool is in front: nothing to measure, the old one stays */
     var W = Math.round(netWrap.clientWidth || 400);
     var sizes = net.sizes, cols = sizes.length, maxN = Math.max.apply(null, sizes);
     /* room on the left for the input names (sin(x₁) is longer than x₁) */

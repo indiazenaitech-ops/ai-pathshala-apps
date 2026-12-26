@@ -421,7 +421,7 @@ async function run() {
         try {
           await Promise.race([
             test({ page, lang: L, expect, t, log: (...m) => info.push(`[test ${L}] ` + m.join(' ')), base, shotsDir }),
-            new Promise((_, rej) => setTimeout(() => rej(new Error('test timed out after 120 s')), 120000))
+            new Promise((_, rej) => setTimeout(() => rej(new Error(`test timed out after ${test.seconds || 120} s`)), (test.seconds || 120) * 1000))        /* a test that downloads a lot may ask for more: module.exports.seconds */
           ]);
           info.push(`interaction test (${L}) passed`);
         } catch (e) { err(`interaction test (${L}) failed: ${String(e.message || e).split('\n')[0]}`); }

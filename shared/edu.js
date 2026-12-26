@@ -234,32 +234,46 @@
     });
   }
 
-  var loadedFonts = {};
-  function loadFont(info) {
-    if (!info.font || loadedFonts[info.font]) return;
+  /* Letters. The page is written in the device's own font: phones and Windows have good ones for our scripts, and a font that arrives late would make every line
+     jump (Google counts that). Two exceptions: a tool that draws or prints with a Noto font names it itself, so its style sheet is there; and Urdu is read in
+     Nastaliq: that font is fetched, the page waits for it a moment (pageShow), and if it comes too late it is used from the next page on. */
+  var loadedFonts = {}, fontReady = null, shown = false;
+  function loadFont(info, byUser) {
+    if (!info.font) return;
+    var urdu = info.code === 'ur', use = function () { document.documentElement.style.setProperty('--font-script', '"' + info.font + '"'); };
+    if (loadedFonts[info.font]) { if (urdu && loadedFonts[info.font] === 2) use(); return; }
+    if (!urdu && !document.documentElement.hasAttribute('data-app')) return;
     loadedFonts[info.font] = 1;
     if (location.protocol === 'file:' && !navigator.onLine) return;
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=' + info.font.replace(/ /g, '+') + ':wght@400;600;700&display=swap';
+    if (urdu && document.fonts && document.fonts.load) fontReady = new Promise(function (done) {
+      l.onerror = done;
+      l.onload = function () {
+        Promise.all([400, 600, 700].map(function (w) { return document.fonts.load(w + ' 16px "' + info.font + '"', info.native + ' Aa 09'); })).then(function () {
+          loadedFonts[info.font] = 2; if ((!shown || byUser) && state.lang === 'ur') use(); done();
+        }, done);
+      };
+    });
     document.head.appendChild(l);
   }
 
-  function applyLangAttrs() {
+  function applyLangAttrs(byUser) {
     var info = langInfo(state.lang);
     var html = document.documentElement;
     html.lang = info.code;
     html.dir = info.dir;
-    loadFont(info);
-    html.style.setProperty('--font-script', info.font ? '"' + info.font + '"' : '"Noto Sans"');
+    html.style.setProperty('--font-script', '"Noto Sans"');
+    loadFont(info, byUser);
   }
 
   function setLang(code) {
     if (CODES.indexOf(code) < 0) code = 'en';
     if (state.lang && code !== state.lang && langUrl(code)) { lsSet('edu.lang', code); location.href = langUrl(code); return; }
-    state.lang = code;
+    var before = state.lang; state.lang = code;
     lsSet('edu.lang', code);
-    applyLangAttrs();
+    applyLangAttrs(!!before);
     try {
       var u = new URL(location.href);
       if (!PAGE_LANG && u.searchParams.get('lang') !== code) {
@@ -670,6 +684,14 @@
       rel.setAttribute('data-filed', '1');
       Array.prototype.forEach.call(rel.querySelectorAll('a[href$="/"]'), function (a) { a.setAttribute('href', a.getAttribute('href') + 'index.html'); });
     }
+  }
+
+  /* the tool comes into sight when its script has put it together (edu.css: html.edu-shown), not piece by piece */
+  function pageShow() {
+    var show = function () { if (!shown) { shown = true; document.documentElement.classList.add('edu-shown'); } };
+    var draw = function () { requestAnimationFrame(show); setTimeout(show, 120); };        /* a page in a background tab gets no frames */
+    var soon = function () { if (!fontReady) return draw(); fontReady.then(draw); setTimeout(show, 1200); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();
   }
 
   /* ---------------- shell ---------------- */
@@ -1135,6 +1157,7 @@
     /* back from a full-page Google sign-in (popup was blocked): load the account code so the header shows the name */
     try { if (acctOnline() && window.sessionStorage.getItem('edu.acct.pending')) acctLoad().then(function (A) { if (A && A.sync) A.sync(); }, function () { }); } catch (e) { }
     window.EDU_READY = true;
+    pageShow();
     return main;
   }
 

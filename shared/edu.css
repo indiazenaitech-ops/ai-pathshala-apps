@@ -71,6 +71,12 @@
   color-scheme: dark;
 }
 :root[lang="ur"] { --font: var(--font-script), "Noto Sans", system-ui, "Segoe UI", sans-serif; }
+/* Windows' own Malayalam and Telugu letters are wider than those of phones: a little smaller, so that words keep to their buttons */
+@font-face { font-family: "Wide Script"; src: local("Nirmala UI"); font-weight: 100 599; size-adjust: 87%; unicode-range: U+0D00-0D7F, U+200C-200D; }
+@font-face { font-family: "Wide Script"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 600 900; size-adjust: 87%; unicode-range: U+0D00-0D7F, U+200C-200D; }
+@font-face { font-family: "Wide Script"; src: local("Nirmala UI"); font-weight: 100 599; size-adjust: 84%; unicode-range: U+0C00-0C7F; }
+@font-face { font-family: "Wide Script"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 600 900; size-adjust: 84%; unicode-range: U+0C00-0C7F; }
+:root:is([lang="ml"], [lang="te"]) { --font: var(--font-script), "Wide Script", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
@@ -163,11 +169,16 @@ code, kbd, pre, .mono { font-family: var(--mono); }
   :root[lang="en"] .edu-site .edu-top-in { row-gap: 4px; } :root[lang="en"] .edu-site .edu-tools { margin-inline-start: auto; }
   :root[lang="en"] .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
 }
-/* the menu's words are longer in these languages: its own row up to a wider screen */
+/* the menu's words are longer in these languages: its own row, up to a wider screen or always */
 @media (min-width: 1061px) and (max-width: 1320px) {
-  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-top-in { flex-wrap: wrap; row-gap: 4px; }
-  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-tools { margin-inline-start: auto; }
-  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
+  :root:is([lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-top-in { flex-wrap: wrap; row-gap: 4px; }
+  :root:is([lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-tools { margin-inline-start: auto; }
+  :root:is([lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
+}
+@media (min-width: 1061px) {
+  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"]) .edu-site .edu-top-in { flex-wrap: wrap; row-gap: 4px; }
+  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"]) .edu-site .edu-tools { margin-inline-start: auto; }
+  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"]) .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
 }
 @media (max-width: 560px) { .edu-site .edu-brand .edu-brand-txt { display: inline; font-size: .9rem; } }
 @media (max-width: 380px) { .edu-site .edu-brand .edu-brand-txt { display: none; } }
@@ -573,7 +584,17 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .edu-site .edu-top, .hub-page .edu-top { border-bottom-color: var(--glass-line); }
 
 /* ---- app pages: one slim header, the tool, a bar of tabs ---- */
-@media (scripting: enabled) { html[data-app]:not(.edu-ready) body { padding-top: var(--edu-head); } html[data-app]:not(.edu-panes) :is(.edu-intro, .edu-about, .edu-related) { display: none; } }
+/* Nothing jumps while a page loads (Google's "layout shift", check: tools/tests/_shift.check.js). A tool is put together by its own script: its name stands in
+   the header's place at once, the tool itself comes into sight when it is complete (html.edu-shown, set in edu.js; after 5 s in any case). */
+@media (scripting: enabled) {
+  html[data-app]:not(.edu-ready) body { padding-top: var(--edu-head); } html[data-app]:not(.edu-panes) :is(.edu-intro, .edu-about, .edu-related) { display: none; }
+  html[data-app]:not(.edu-shown) #app { visibility: hidden; animation: edu-late 1ms 5s forwards; }
+  html[data-app]:not(.edu-shown) .edu-static-title { visibility: visible; position: fixed; z-index: 2; inset: 0 0 auto; height: var(--edu-head); margin: 0; padding: 0 16px; display: flex; align-items: center; font-size: 1.02rem; }
+}
+@keyframes edu-late { to { visibility: visible; } }
+/* Urdu waits a moment for its Nastaliq letters (loadFont in edu.js); its header is as high with them as without */
+@media (scripting: enabled) { :root[lang="ur"]:not(.edu-shown) :is(main.edu-main, .edu-top) { visibility: hidden; animation: edu-late 1ms 5s forwards; } }
+:root[lang="ur"] .edu-site .edu-top-in { min-height: 68px; }
 .edu-app .edu-top { background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom-color: var(--glass-line); }
 .edu-app .edu-top-in { flex-wrap: nowrap; min-height: calc(var(--edu-head) - 1px); padding-block: 6px; max-width: 1500px; }
 .edu-app .edu-main { padding-block: 16px 24px; }
@@ -655,4 +676,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"]) .edu-docked { --edu-dock: calc(66px + env(safe-area-inset-bottom, 0px)); } :root[lang="ur"] .edu-dockbar .edu-tab span { white-space: nowrap; line-height: 2; } .edu-dockbar .edu-tab[aria-current] { color: var(--primary); }
   .edu-docked .edu-toast-wrap, .edu-docked .to-top { bottom: calc(var(--edu-dock) + 12px); }
   :root[lang="ur"] .edu-docked { --edu-dock: calc(66px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* the site's other pages are complete in the HTML: they only keep the header's place free until edu.js has drawn it. Its height: one row or two
+   (measure again with a new menu entry) */
+.edu-site { --edu-top: 57px; } body:not(.edu-site) { --edu-top: 57px; }
+@media (max-width: 640px) { body:not(.edu-site) { --edu-top: 101px; } }
+@media (min-width: 900px) and (max-width: 1060px) { .edu-site { --edu-top: 97px; } }
+@media (min-width: 1061px) and (max-width: 1190px) { :root[lang="en"] .edu-site { --edu-top: 98px; } }
+@media (min-width: 1061px) and (max-width: 1320px) { :root:is([lang="ur"], [lang="or"], [lang="gu"]) .edu-site { --edu-top: 98px; } }
+@media (min-width: 1061px) { :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"]) .edu-site { --edu-top: 98px; } }
+@media (scripting: enabled) {
+  html:not([data-app]):not(.edu-ready) body:has(> main.edu-main) { padding-top: var(--edu-top); }
+  :root[lang="ur"]:not([data-app]):not(.edu-ready) body:has(> main.edu-main) { padding-top: calc(var(--edu-top) + 12px); }
+  html:not([data-app]) .edu-main > .edu-static-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }

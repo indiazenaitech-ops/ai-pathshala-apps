@@ -177,7 +177,7 @@ function mine() { const own = [...new Set([...edu.list('fav'), ...edu.list('rece
 let topicLang = lang;
 function topics() {
   if (topicLang === lang) return; const l = lang;
-  pages.topics().then(all => { if (l !== lang) return; topicLang = l; $('#topics').replaceChildren(...all.map(t => { const s = document.createElement('section'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = t.h; ul.className = 'chips'; ul.append(...t.items.map(([to, n, img]) => chip(base() + to, '/shared/img/' + img + '.webp', n))); s.append(h, ul); return s; })); }).catch(() => { });
+  pages.topics().then(all => { if (l !== lang) return; topicLang = l; $('#topics').replaceChildren(...all.map(t => { const s = document.createElement('section'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = t.h; ul.className = 'chips'; ul.append(...t.items.map(([to, n, img]) => chip(to[0] === '/' ? to : base() + to, '/shared/img/' + img + '.webp', n))); s.append(h, ul); return s; })); }).catch(() => { });
 }
 /* the same library as a plain list, on the same page: every shelf one below the other, the buttons above jump to a shelf */
 let listLang = '';

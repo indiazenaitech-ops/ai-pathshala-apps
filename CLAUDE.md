@@ -151,7 +151,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
 - **Ready letters** (24 Dec): `letters/` and `letters/<id>/` in 12 languages: bank, school, job, resignation, complaint; 16 letters to copy or print, each page also
   as PDF and Word. The wording comes from the Application & Letter Writer (`apps/application-letter-writer/content.js`), so page and tool say the same. Which letters:
   `tools/letters.js`, texts `tools/letter-strings.js`, pages `tools/build_letters.js` (part of `build_all.js`), files `node tools/letters_pdf.js [--lang codes]`
-  (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters stay in their guide.
+  (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters stay in their guide; the home pages (More, Ready letters) and the letter tool link to it (`leaveOf` in `tools/letters.js`).
 - **Ready speeches** (24 Dec): `speeches/republic-day-speech/` (10 lines, 1 minute, 2 to 3 minutes) and `speeches/farewell-speech/` (three speeches) in 12 languages, to copy, print or download (PDF, Word).
   Texts `tools/speech-strings.js`, data `tools/speeches.js` (set `YEAR` to the next year after each 26 January), pages `tools/build_speeches.js` (part of `build_all.js`),
   files `node tools/letters_pdf.js --set speeches`. A new speech (15 August, Teachers' Day ...) = texts + one entry in `PAGES` and `TX`. Check: `tools/tests/_letters.check.js`.
@@ -183,6 +183,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * **Apps fill the screen**: the tool alone, with tabs for How to use, Settings and More (`paneInit` in `edu.js`; rules in AGENTS.md, "The frame").
     Nothing leaves the HTML: the tab texts are in the page for search engines. Check: `node tools/tests/_frame.check.js [--only a,b]`.
   * **Phones**: every page has a bar at the bottom: apps their tabs, the site's pages Home, All apps, AI course, Videos, More (`.edu-dockbar`).
+  * **Nothing jumps while a page loads** (Google's layout shift, limit 0.1): a tool's name stands in the header at once and the tool comes into sight when its script
+    has put it together (`html.edu-shown`, `pageShow` in `edu.js`). The other pages are complete in the HTML and keep the header's place free (`--edu-top` at the end of
+    `edu.css`: measure it again after a change in the menu). A text a page's script writes by id belongs in `BY_ID` in `build_lang_pages.js`. Check: `node tools/tests/_shift.check.js`.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
@@ -200,6 +203,9 @@ node tools/verify_pages.js about            # also: contact, schools, business, 
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
+node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
+node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
+node tools/tests/_print_help.check.js       # the help prints where it was written
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)

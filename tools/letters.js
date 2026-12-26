@@ -17,6 +17,8 @@ const PAGES = [
 ];
 const BY_ID = Object.fromEntries(PAGES.map(p => [p.id, p]));
 const ON_HUBS = ['for-students', 'for-teachers', 'for-office', 'for-home', 'document-makers', 'everyday-tools', 'all-tools'];
+/* the leave letters: their guide has its own folder per language (guides/kn/...), its short name is the tool's name for that letter, without "(school)" */
+const leaveOf = l => ({ path: 'guides/' + (l === 'en' ? '' : l + '/') + 'leave-application-format/', name: S[l].ty_leave_school.replace(/\s*\(.*\)\s*$/, ''), icon: '🌴' });
 const pathOf = (id, l) => (l === 'en' ? '' : l + '/') + 'letters/' + (id ? id + '/' : '');
 const texts = (p, l) => { const [name, title, intro, ...tips] = T[l].p[IDS.indexOf(p.id)]; return { name, title, intro, tips }; };
 const name = (p, l) => texts(p, l).name;
@@ -40,7 +42,7 @@ function lettersOf(p, l) {
     return { n: i + 1, type, item: e.item, title: own === undefined ? S[l]['ty_' + type] : w.n[own], text };
   });
 }
-module.exports = { PAGES, BY_ID, IDS, T, LANGS, ON_HUBS, APP, S, LEAVE, BLANK, pathOf, texts, name, ofApp, lettersOf };
+module.exports = { PAGES, BY_ID, IDS, T, LANGS, ON_HUBS, APP, S, LEAVE, leaveOf, BLANK, pathOf, texts, name, ofApp, lettersOf };
 
 /* for tools/forms_docx.py */
 if (require.main === module && process.argv.includes('--json-word')) process.stdout.write(JSON.stringify(Object.fromEntries(LANGS.map(l => [l, Object.fromEntries(PAGES.map(p => ['letters:' + p.id, { title: name(p, l), letters: lettersOf(p, l).map(x => x.text) }]))]))));

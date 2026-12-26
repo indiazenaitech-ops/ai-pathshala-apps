@@ -1054,7 +1054,7 @@
   $('#typeSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-type]'); if (!b || b.dataset.type === draft.type) return;
     setType(b.dataset.type);
-    setTimeout(function () { EDU.pane.reveal('#typeSeg'); }, 0);     // stay on this part: another type shows another card (items or payment)
+    Promise.resolve().then(function () { EDU.pane.reveal('#typeSeg'); });     // stay on this part: another type shows another card (items or payment)
   });
   function setType(type) {
     if (isSaved()) { openDraft(convert(draft, type)); dirty = true; changed({ keepSample: true }); return; }

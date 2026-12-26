@@ -54,7 +54,7 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   expect(/\d{2,3}/.test(await page.textContent('#aiGet')), 'download button shows the size: ' + await page.textContent('#aiGet'));
   expect((await hits()).length >= 1, 'keyword results stay visible while AI search is off');
   await page.click('#aiGet');
-  await page.waitForSelector('#aiOn:not([hidden])', { timeout: 100000 });
+  await page.waitForSelector('#aiOn:not([hidden])', { timeout: 360000 });
   log('model ready');
 
   // 7) Cross-language: English notes, question in the other language (or Hindi for en).
@@ -90,3 +90,4 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   expect(r.every(x => !/iodine|chlorophyll/i.test(x.text)), 'no stale passages from the old notes');
   expect(!(await page.isVisible('#tryRow')), 'sample questions hidden once the sample is replaced');
 };
+module.exports.seconds = 480;        /* the model is 135 MB */

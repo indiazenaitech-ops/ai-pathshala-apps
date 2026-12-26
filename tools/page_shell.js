@@ -46,8 +46,8 @@ ${SEO.htmlTag(l, { cat: o.cat })}
   <script type="application/ld+json">${json(o.ld)}</script>
   <script>${l === 'en' ? '' : `window.EDU_PAGE_LANG = ${json(l)}; `}window.EDU_LANG_URLS = ${json(L.map)}; window.EDU_HUB = ${json(o.conf)};</script>
 </head>
-<body class="hub-page ${o.cls}">
-  <main id="app" style="--cat: var(${o.color})">
+<body class="hub-page edu-site ${o.cls}">
+  <main id="app" class="edu-main" style="--cat: var(${o.color})">
     <nav class="hub-crumbs" aria-label="${esc(brandOf[l])}"><a href="${o.root}" id="hub-home">${esc(UI[l].ui.crumb_home)}</a>${sep}${o.crumbs.map(([n, h], i) => i === last ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${h}">${esc(n)}</a>`).join(sep)}</nav>
     <header class="hub-head">
       <span class="hub-ic" aria-hidden="true">${o.icon}</span>

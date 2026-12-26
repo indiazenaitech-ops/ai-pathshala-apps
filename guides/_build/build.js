@@ -330,7 +330,7 @@ function guidePage(gd, L) {
     ]
   };
   let h = head(id, L, P, title, desc, og, jsonld);
-  h += `  <main id="app" class="g-page" data-guide="${id}" data-page-lang="${L}">\n`;
+  h += `  <main id="app" class="g-page edu-main" data-guide="${id}" data-page-lang="${L}">\n`;
   h += crumbs(id, L, P);
   h += `    <header class="g-hero">
       ${g('span', L, 'g_kicker', 'class="g-kicker"')}
@@ -416,7 +416,7 @@ function indexPage(L) {
     ]
   };
   let h = head(null, L, P, title, desc, og, jsonld);
-  h += `  <main id="app" class="g-page g-index" data-page-lang="${L}">\n`;
+  h += `  <main id="app" class="g-page g-index edu-main" data-page-lang="${L}">\n`;
   h += crumbs(null, L, P);
   h += `    <header class="g-hero">
       ${g('span', L, 'g_ix_kicker', 'class="g-kicker"')}

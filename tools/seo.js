@@ -74,6 +74,7 @@ function relatedBlock(app, apps, lang) {
     .concat(CHARTS.ofApp(app.slug).map(c => `<a href="../../charts/${c.id}/"><span aria-hidden="true">${c.icon}</span> ${esc(CHARTS.name(c, lang))}</a>`))
     .concat(CAL.APPS.includes(app.slug) ? [`<a href="../../${CAL.DIR}"><span aria-hidden="true">🗓️</span> ${esc(CAL.T[lang].name)}</a>`] : [])
     .concat(FORMS.ofApp(app.slug).map(f => `<a href="../../forms/${f.id}/"><span aria-hidden="true">${f.icon}</span> ${esc(FORMS.name(f, lang))} (PDF)</a>`))
+    .concat(app.slug === LETTERS.APP ? [LETTERS.leaveOf(lang)].map(g => `<a href="${lang === 'en' ? '../../' : '../../../'}${g.path}"><span aria-hidden="true">${g.icon}</span> ${esc(g.name)}</a>`) : [])
     .concat(LETTERS.ofApp(app.slug).map(p => `<a href="../../letters/${p.id}/"><span aria-hidden="true">${p.icon}</span> ${esc(LETTERS.name(p, lang))}</a>`))
     .concat(SPEECHES.ofApp(app.slug).map(p => `<a href="../../speeches/${p.id}/"><span aria-hidden="true">${p.icon}</span> ${esc(SPEECHES.name(p, lang))}</a>`))
     /* the language pages: all of them under the phrasebook, the first page under the other language tools */
@@ -126,7 +127,7 @@ function withRelated(html, block) {
   if (!block || !/<\/main>/i.test(clean)) return clean;
   return clean.replace(/(<\/main>[ \t]*\r?\n?)/i, (m) => m + block);
 }
-
+
 /* the <html> tag and the one line of script that go with it: dark glass is the standard look, light for people who picked it (no flash of the
    other one). cat = the colour of the page (shared/edu.css, --holo); app = an app page (shared/edu.js, "the tool fills the screen") */
 function htmlTag(l, o) { o = o || {}; return `<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}" data-theme="dark"${o.cat ? ` data-cat="${o.cat}"` : ''}${o.app ? ' data-app' : ''}>`; }

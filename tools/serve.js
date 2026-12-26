@@ -22,7 +22,9 @@ http.createServer((req, res) => {
       if (e) {   /* like GitHub Pages: a missing page gets /404.html (with status 404) when it exists */
         return fs.readFile(path.join(ROOT, '404.html'), (e2, page) => { res.writeHead(404, { 'Content-Type': e2 ? 'text/plain; charset=utf-8' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(e2 ? 'not found' : page); });
       }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      const type = MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream';
+      if (process.env.PACKED && /text|javascript|json|svg/.test(type)) { res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store', 'Content-Encoding': 'gzip' }); return res.end(require('zlib').gzipSync(data)); }      /* PACKED=1: as small as GitHub Pages sends it, for tests on a slowed-down line */
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
       res.end(data);
     });
   });

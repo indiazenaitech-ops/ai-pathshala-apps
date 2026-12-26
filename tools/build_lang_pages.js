@@ -161,6 +161,12 @@ function courseStatic(l, S, en) {
 const COURSE_RE = /(<!-- build:course-static[^>]*-->)[\s\S]*?(<!-- \/build:course-static -->)/;
 /* numbers in the page texts ({m} modules, {n} activities, {n} tools) are filled in the static copy too */
 const courseNums = COURSE ? { m: COURSE.filter(m => m.apps.some(s => bySlug[s])).length, n: COURSE.reduce((t, m) => t + m.apps.filter(s => bySlug[s]).length, 0) } : {};
+/* the texts with a number in them, which the page's script writes by id: they stand in the HTML too */
+const BY_ID = { 'hero-lead': 'hero_lead', 'w-apps-t': 'w_apps_t', a1: 'a1', 'stat-tools': '#', 'stat-apps': '#' };
+const fillIds = (h, S, file) => h.replace(/(<(p|b|h3) id="([\w-]+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, id, close) => {
+  const k = BY_ID[id], v = k === '#' ? String(apps.length) : k && S[k] ? fillNums(S[k], file) : '';
+  return v && !/[{}]/.test(v) ? open + esc(v) + close : m;
+});
 const fillNums = (s, file) => String(s).replace(/\{(m|n)\}/g, (x, k) => file === 'course.html' && courseNums[k] !== undefined ? courseNums[k] : (k === 'n' ? apps.length : x));
 const LANG_START = '<!-- lang-links:start (tools/build_lang_pages.js) -->', LANG_END = '<!-- lang-links:end -->';
 for (const [file, global, strFile] of SITE_PAGES) {
@@ -187,7 +193,7 @@ for (const [file, global, strFile] of SITE_PAGES) {
   if (file === 'course.html' && COURSE_RE.test(enOut)) enOut = enOut.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic('en', T.en, T.en) + '\n      ' + b);
   /* a static h1 for search engines (shared/edu.js removes it when it draws the page) */
   const h1Of = S => fillNums((S && (S.page_title || S.doc_title)) || T.en.page_title || T.en.doc_title, file);
-  enOut = SEO.withStaticTitle(enOut, h1Of(T.en));
+  enOut = SEO.withStaticTitle(fillIds(prefill(enOut, T.en), T.en, file), h1Of(T.en));        /* the English texts stand in the page too: nothing grows when the script comes */
   written += writeFile(file, enOut); src = enOut;
   for (const l of OTHER) {
     const S = T[l] || T.en, title = fillNums(S.doc_title || T.en.doc_title, file), desc = fillNums(S.doc_desc || T.en.doc_desc, file);
@@ -207,7 +213,7 @@ for (const [file, global, strFile] of SITE_PAGES) {
     /* so do the links between the site pages; "all tools" is this language's home, the guides have their own folder per language */
     h = h.replace(/(\shref=")\.\.\/((?:schools|business|course|about|contact|videos|login)\.html)/g, '$1$2').replace(/(\shref=")\.\.\/(?:index\.html)?(["#])/g, '$1./$2').replace(/(\shref=")\.\.\/guides\/(?:index\.html)?"/g, `$1../guides/${l}/"`);
     if (file === 'course.html') h = h.replace(COURSE_RE, (m, a, b) => a + '\n      ' + courseStatic(l, S, T.en) + '\n      ' + b);
-    h = SEO.withStaticTitle(h, h1Of(S));
+    h = SEO.withStaticTitle(fillIds(h, S, file), h1Of(S));
     written += writeFile(`${l}/${file}`, h); pages++;
   }
 }
@@ -215,8 +221,8 @@ for (const [file, global, strFile] of SITE_PAGES) {
 for (const [file, global, strFile, key] of [['press/index.html', 'PRESS_STRINGS', 'press/strings.js', 'press_title'],
   ['legal/privacy.html', 'APP_STRINGS', 'legal/privacy-strings.js', 'privacy_title'], ['legal/terms.html', 'APP_STRINGS', 'legal/terms-strings.js', 'terms_title']]) {
   if (!fs.existsSync(path.join(ROOT, file))) continue;
-  const name = (load(strFile, global).en || {})[key];
+  const texts = load(strFile, global).en || {}, name = texts[key];
   if (!name) continue;
   const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  written += writeFile(file, SEO.withStaticTitle(src, name));
+  written += writeFile(file, SEO.withStaticTitle(prefill(src, texts), name));
 }console.log(`language pages: ${pages} (${written} changed) in ${OTHER.join(' ')}`);
