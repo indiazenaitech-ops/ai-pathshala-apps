@@ -1,4 +1,4 @@
-# App list (225)
+# App list (229)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -141,6 +141,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📄 | [Document Scanner: Photo to PDF](https://apnipathshala.ai/apps/document-scanner/) | everyday | all | Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded. |
 | 🗓️ | [Duty Roster Maker](https://apnipathshala.ai/apps/duty-roster/) | everyday | all | Free duty roster maker: morning, evening, night shifts or home chores shared fairly, with weekly offs, leave, print and message. |
 | 💡 | [Electricity Bill Calculator](https://apnipathshala.ai/apps/electricity-bill-calculator/) | everyday | all | Appliance energy audit in units, slab-wise bill estimate for 12 states, savings coach, meter and solar check, and a Class 10 science corner. |
+| 🚑 | [Emergency Card & Helplines](https://apnipathshala.ai/apps/emergency-card/) | everyday | all | Emergency card with blood group, allergies and family numbers for the wallet and lock screen, and national helplines to call with one touch. |
 | 🧮 | [EMI, SIP & FD Calculator](https://apnipathshala.ai/apps/emi-savings-calculator/) | everyday | all | Loan EMI with schedule, prepayment, rate change, APR and flat-rate checks, plus SIP, FD, RD and PPF calculators. Private, works offline. |
 | 🪪 | [Form Photo & Signature Resizer](https://apnipathshala.ai/apps/form-photo-resizer/) | everyday | all | Resize photo, signature or thumb to the exact px, cm and KB for SSC, UPSC, IBPS, NEET or PAN forms. Nothing is uploaded. |
 | 🪙 | [Gold & Silver Price Calculator](https://apnipathshala.ai/apps/gold-silver-calculator/) | everyday | all | Check a jewellery bill: making, wastage, 3% GST and price per gram. Value old gold, compare shops, convert tola and 22K rates. |
@@ -152,6 +153,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🏖️ | [Holiday & Leave Planner 2027](https://apnipathshala.ai/apps/holiday-planner/) | everyday | all | All holidays of 2027 and the best days to take leave: long weekends, festival dates, year calendar, print. Free, in 12 languages. |
 | 🪙 | [Interest (Byaj) Calculator](https://apnipathshala.ai/apps/byaj-calculator/) | everyday | all | Date to date interest calculator: rate per 100 each month or per year, simple or compound, with part payments. Free, private, works offline. |
 | 💌 | [Invitation Card Maker](https://apnipathshala.ai/apps/invitation-card-maker/) | everyday | all | Wedding, birthday, griha pravesh, pooja and shop invitations with Indian motifs, for WhatsApp or A5 print. Details stay on your device. |
+| 📿 | [Japa & Tasbih Counter](https://apnipathshala.ai/apps/japa-counter/) | everyday | all | Count japa, tasbih, simran, zikr or anything else with one touch. Bead ring, rounds, past days, quiet mode. No ads, works offline. |
 | 🥣 | [Kitchen Cups to Grams](https://apnipathshala.ai/apps/kitchen-measures/) | everyday | all | Cups, katoris and spoons to grams for maida, atta, sugar, butter and more. Change a recipe for more people and convert oven heat. |
 | 🍳 | [Kitchen Recipe Finder](https://apnipathshala.ai/apps/recipe-finder/) | everyday | all | Tap what you have at home and get Indian home recipes ranked by match, with missing items, substitutes and a shopping list. |
 | 🌾 | [Land Area Converter & Calculator](https://apnipathshala.ai/apps/land-area-converter/) | everyday | all | Bigha, katha, guntha, cent, kanal, acre, hectare and sq ft with state-wise values, plot area from sides, and land price per unit. |
@@ -174,6 +176,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📷 | [QR & Barcode Scanner](https://apnipathshala.ai/apps/qr-barcode-scanner/) | everyday | all | Scan QR codes and barcodes with the camera or from a picture, on your device. See the full link before you open it. Nothing is uploaded. |
 | 🔔 | [Renewal Reminder](https://apnipathshala.ai/apps/renewal-reminder/) | everyday | all | Track free trials, subscriptions, warranties and expiry dates, see the cost in a year, and add reminders to your calendar. |
 | 📄 | [Resume & CV Builder](https://apnipathshala.ai/apps/resume-builder/) | everyday | all | Make a job-ready resume with a live A4 preview, ATS-safe and Govt/PSU templates, and a free PDF. Your details stay on your device. |
+| 💍 | [Ring, Bangle & Shoe Size Finder](https://apnipathshala.ai/apps/size-finder/) | everyday | all | Find Indian ring, bangle and shoe sizes at home with a strip, a tape or your screen, with US, UK and EU sizes and a true-size ruler. |
 | 🎁 | [Secret Santa Gift Draw](https://apnipathshala.ai/apps/gift-draw/) | everyday | all | Secret Santa name draw for office, class or family: private WhatsApp links or pass the phone, pairs kept apart, budget and date. |
 | 🎁 | [Shagun Register: Gift Book](https://apnipathshala.ai/apps/shagun-register/) | everyday | all | Private gift register for weddings and functions: shagun envelopes, gold, silver, totals by side, who gave what. Stays on your device. |
 | 🛒 | [Shopping Calculator](https://apnipathshala.ai/apps/shopping-calculator/) | everyday | all | Price after discount, which pack is cheaper per kg or litre, what an offer is really worth, and the fuel cost of a trip. Works offline. |
@@ -206,6 +209,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
+| 🖍️ | [Colouring Book for Kids](https://apnipathshala.ai/apps/colouring-book/) | games | all | Free online colouring book with 24 pictures: touch to colour, colour by number, save the picture or print empty pages. Works offline. |
 | 🧺 | [Four Baskets](https://apnipathshala.ai/apps/four-baskets/) | games | all | Daily word game in 12 languages: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline. |
 | 🍉 | [Fruit Merge](https://apnipathshala.ai/apps/fruit-merge/) | games | all | Drop fruits, join two equal ones and grow from a jamun to a watermelon. No ads, works offline, fruit names in 12 languages. |
 | 🧩 | [Hidden Picture (Nonogram)](https://apnipathshala.ai/apps/picture-logic/) | games | all | Nonogram picture puzzles without ads: use the number clues to find hidden pictures and rangoli patterns. New daily puzzle, works offline. |
