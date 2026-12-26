@@ -558,7 +558,7 @@
     whole.on = true; whole.app = false; root.classList.add('edu-fs-page');
     var p = root.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () { if (!fsReal()) whole.on = false; });
   }
-  function wholeOff() { whole.on = whole.app = false; if (fsReal()) { var p = whole.out.call(document); if (p && p.catch) p.catch(function () { }); } }
+  function wholeOff() { whole.on = whole.app = false; if (fsReal()) { var p = (whole.out || document.exitFullscreen).call(document); if (p && p.catch) p.catch(function () { }); } }
   function isPhone() { return !!(document.fullscreenEnabled && window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600); }
   /* 'edu.full': '1' = pressed the button once (every tool does it), '0' = does not want it, nothing yet = only tools opened from our own pages */
   function phoneFull(btn) {
@@ -566,15 +566,18 @@
     btn.onclick = function () { if (fsReal()) { lsSet('edu.full', '0'); wholeOff(); } else { lsSet('edu.full', '1'); wholeOn(); } armed = false; };
     var want = lsGet('edu.full'), armed = want === '1' || (want !== '0' && !!document.referrer && document.referrer.indexOf(location.origin + '/') === 0);
     try { if (matchMedia('(display-mode: standalone)').matches) armed = false; } catch (e) { }        /* the installed app has no browser bar */
+    /* a question box, the file picker or another app also ends the full screen, but nobody asked for that: the next touch brings it back */
+    var asked = 0, last = null, ask = window.confirm; window.confirm = function (m) { var r = ask.call(window, m); asked = Date.now(); return r; };
+    document.addEventListener('click', function (e) { if (e.target.matches && e.target.matches('input[type="file"]')) asked = Date.now(); }, true);
+    document.addEventListener('visibilitychange', function () { asked = Date.now(); });
     document.addEventListener('fullscreenchange', function () {
-      look(); if (fsReal()) { armed = false; return; } if (!whole.on) return;
-      /* left with the phone's own Back or a swipe: who stays on the page wanted the bar back; who goes on to another page did not mean it */
-      whole.on = whole.app = false; armed = false; var away = document.hidden; ['blur', 'pagehide'].forEach(function (ev) { window.addEventListener(ev, function () { away = true; }); });
-      setTimeout(function () { if (!away && !fsReal()) lsSet('edu.full', '0'); }, 6000);
+      var now = fsReal(), was = last; last = now; look(); if (now) { armed = false; return; } if (!whole.on) return;
+      whole.on = whole.app = false; if (document.hidden || Date.now() - asked < 3000) { armed = true; return; }
+      /* left with the phone's own Back or a swipe: who stays on the page wanted the bar back; who goes on to another page, or only closed a tool's own view, did not mean it */
+      if (was !== document.documentElement) return; var from = Date.now(); setTimeout(function () { if (asked < from && !document.hidden && !fsReal()) lsSet('edu.full', '0'); }, 6000);
     });
-    if (!armed) return;
     window.addEventListener('click', function (e) {
-      var x = e.target; if (!armed || !e.isTrusted || !x.closest || btn.contains(x) || x.closest('a[href], input, select, textarea, label, [contenteditable]')) return;
+      var x = e.target; if (!armed || !e.isTrusted || !x.closest || btn.contains(x) || x.closest('a[href], input, select, textarea, label, [contenteditable], [id*="share" i], .btn-wa')) return;
       /* a button may need the touch itself (choose a file, share, a new window): it goes first, and takes it */
       setTimeout(function () {
         var a = document.activeElement, u = navigator.userActivation;
@@ -974,7 +977,7 @@
     var d = document;
     if (d.fullscreenElement || d.webkitFullscreenElement || d.documentElement.classList.contains('edu-fullscreen-on')) return true;
     if (d.querySelector('.present:not([hidden]), .presenting')) return true;
-    try { if (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('print').matches)) return true; } catch (e) { }
+    try { if (window.matchMedia && ((matchMedia('(display-mode: fullscreen)').matches && !(whole.on && !whole.app)) || matchMedia('print').matches)) return true; } catch (e) { }
     return false;
   }
   function ctaBlocked(st) {

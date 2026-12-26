@@ -30,6 +30,10 @@ const B = 'http://localhost:' + PORT + '/', LANGS = ['', 'hi/', 'bn/', 'mr/', 'g
 
   if (PART('views')) { const p = await phone(); await go(p, 'apps/emi-savings-calculator/', true); const inp = p.locator('#app input:visible').first(); if (await inp.count()) { await inp.tap(); await is(p, '', '', 'a touch on a box to type in changes nothing'); } else say(false, 'no input found'); await p.context().close(); }
 
+  /* a tool that takes the whole page itself: the header's button closes it; a question box ends the full screen, the next touch brings it back */
+  if (PART('views')) { const p = await phone(); await go(p, 'apps/logic-gates/'); await p.evaluate(() => document.addEventListener('click', function f() { document.removeEventListener('click', f); EDU.fullscreen(); })); await p.tap('.edu-title'); await is(p, 'HTML', 'HTML', 'a tool fills the page itself'); await p.tap('#edu-full'); await is(p, '', '', 'the button in the header closes it'); say(!p.errs.length, 'no page errors ' + p.errs.join(' | ')); await p.context().close(); }
+  if (PART('views')) { const p = await phone(); p.on('dialog', d => d.accept()); await go(p, 'apps/chess/', true); await p.tap('.edu-title'); await is(p, 'HTML', '', 'full'); await p.evaluate(() => { confirm('new game?'); }); await out(p).catch(() => {}); await is(p, '', '', 'a question box ended it'); await p.tap('.edu-title'); const s = await is(p, 'HTML', '', 'the next touch brings it back'); say(s.pref !== '0', 'and nothing is switched off'); await p.context().close(); }
+
   /* tools with a projector view of the whole page */
   if (PART('views')) for (const [slug, sel] of [['vedic-maths', '#present'], ['secret-words', '#full']]) { const p = await phone(); await go(p, 'apps/' + slug + '/', true); await p.tap('.edu-title'); await is(p, 'HTML', '', slug + ': first touch');
     const shown = await p.evaluate(s => { const e = document.querySelector(s); if (e) EDU.pane.reveal && EDU.pane.reveal(e); return !!e && !!e.offsetParent; }, sel); if (!shown) { console.log('     (its button is not in sight before a game)'); await p.context().close(); continue; }
