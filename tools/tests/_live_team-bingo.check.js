@@ -13,7 +13,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   const tab = async (l, h, w) => { const p = await x.newPage(); if (w) await p.setViewportSize({ width: w, height: 844 }); p.on('pageerror', (e) => errs.push(l + ' ' + e.message)); p.on('dialog', (d) => d.accept());
     /* everything the room gives to this tab is kept, to search it for what this person must not get */
     await p.addInitScript(() => { window.__got = []; let R; Object.defineProperty(window, 'EDURoom', { configurable: true, get: () => R, set: (v) => { const w = v.watch; v.watch = (c, cb, e) => w(c, (s) => { window.__got.push(JSON.stringify(s)); cb(s); }, e); R = v; } }); });
-    await p.goto(B + '/apps/team-bingo/?lang=' + l + (h || '')); return p; };
+    await p.goto(B + '/apps/team-bingo/?lang=' + l + (h || '')); await p.waitForSelector('html.edu-shown', { state: 'attached', timeout: 3000 }); return p; };
   const ok = (p, f, a) => p.waitForFunction(f, a, { polling: 80, timeout: 6000 }).then(() => true, () => false), shot = async (p, n) => { await p.bringToFront(); await p.waitForTimeout(80); await p.screenshot({ path: path.join(DIR, n + '.png'), fullPage: true }); };
   /* a click without waiting for frames: tabs in the background draw only about once a second */
   const click = (p, sel) => p.waitForSelector(sel, { state: 'attached' }).then(() => p.$eval(sel, (e) => { if (e.disabled || !e.getClientRects().length) throw Error('cannot be clicked: ' + e.outerHTML.slice(0, 90)); e.click(); }));
