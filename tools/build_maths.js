@@ -13,6 +13,8 @@ const pdf = l => X.DIR + 'files/vedic-maths-tricks-' + l + '.pdf', og = l => SIT
 const pdfBtn = (l, up, main) => `<a class="btn${main ? ' btn-primary' : ''}" href="${up + pdf(l)}" download><span aria-hidden="true">⬇</span> ${esc(T[l].ui.b_pdf)}</a>`;
 /* numbers run from left to right; a sample with Urdu words runs from right to left, its arrow too */
 const sample = s => /[؀-ۿ]/.test(s) ? `<bdi class="mx-n rt">${esc(s).replace(/→/g, '←')}</bdi>` : `<bdi class="mx-n">${esc(s)}</bdi>`;
+/* the same in a text without markup (search results, WhatsApp): signs that keep a sum from left to right in an Urdu line */
+const inText = (s, l) => l === 'ur' && !/[؀-ۿ]/.test(s) ? '\u2066' + s + '\u2069' : s;
 const tools = (l, up, list) => P.toolCards(list.map(s => bySlug[s]), l, up, a => `${(l === 'en' ? up : up.slice(3))}apps/${a.slug}/`);
 /* a worked example: the question, the picture if there is one, the steps */
 function example(x, l, p) {
@@ -21,7 +23,7 @@ function example(x, l, p) {
 }
 function lesson(x, l) {
   const tx = text(x.id, l), u = T[l].ui, L = M.L[x.id], at = X.pathOf(x.slug, ''), links = B.langLinks(X.DIR + x.slug + '/'), url = links.url(l), up = l === 'en' ? '../../' : '../../../', root = up + (l === 'en' ? '' : l + '/'), home = SITE + (l === 'en' ? '' : l + '/'), rtl = l === 'ur', pl = s => M.plain(s, rtl);
-  const i = LESSONS.indexOf(x), prev = LESSONS[i - 1], next = LESSONS[i + 1], title = fill(u.title_l, { name: tx.name }), desc = cut(fill(u.desc_l, { tagline: tx.tagline, sample: tx.sample }), 175);
+  const i = LESSONS.indexOf(x), prev = LESSONS[i - 1], next = LESSONS[i + 1], title = fill(u.title_l, { name: tx.name }), desc = cut(fill(u.desc_l, { tagline: tx.tagline, sample: inText(tx.sample, l) }), 175);
   const ld = P.ld({ l, url, title, desc, type: ['WebPage', 'LearningResource'], crumbs: [[brandOf[l], home], [u.crumb, home + X.DIR], [tx.name, url]], more: { learningResourceType: 'lesson', teaches: tx.name, isPartOf: { '@type': 'Course', '@id': home + X.DIR + '#course', name: u.h1, url: home + X.DIR, description: u.intro, inLanguage: l, provider: { '@type': 'Organization', name: 'AI Pathshala', url: SITE } } } });
   const step = (y, cls, label) => y ? `<a class="mx-go ${cls}" href="../${y.slug}/"><small>${esc(label)}</small><b>${esc(X.name(y.id, l))}</b></a>` : '<span></span>';
   const body = `<div class="mx-cols">
@@ -38,7 +40,7 @@ function lesson(x, l) {
       ${tools(l, up, ['vedic-maths'].concat(Object.keys(X.APPS).filter(s => s !== 'vedic-maths' && X.APPS[s].includes(x.id))).concat(['math-practice', 'worksheet-generator', 'brain-puzzles']).filter((s, k, a) => a.indexOf(s) === k).slice(0, 4))}
     </section>`;
   const conf = { id: x.id, tx: { q: tx.q, q_check: tx.q_check, steps: tx.steps }, ui: Object.fromEntries(Object.entries(u).filter(([k]) => /^(b_show|b_check|b_next|your_|right|wrong|score|yes|no$|remainder|f_|bad|abacus)/.test(k))), days: x.id === 'weekday' ? days(l) : undefined };
-  return P.shell({ l, url, L: links, up, root, by: 'build_maths.js', title, desc, og: og(l), ld, conf: { id: x.slug, dir: X.DIR, lang: l, s: { wa_hub: tx.name + ': ' + tx.sample + ' {url}' }, m: conf }, color: x.color, cat: 'math', cls: 'chart-page maths-page', css: ['edu.css', 'hub.css', 'chart.css', 'maths.css'], js: ['edu.js', 'hub.js', 'maths.js'], icon: x.icon,
+  return P.shell({ l, url, L: links, up, root, by: 'build_maths.js', title, desc, og: og(l), ld, conf: { id: x.slug, dir: X.DIR, lang: l, s: { wa_hub: tx.name + ': ' + inText(tx.sample, l) + ' {url}' }, m: conf }, color: x.color, cat: 'math', cls: 'chart-page maths-page', css: ['edu.css', 'hub.css', 'chart.css', 'maths.css'], js: ['edu.js', 'hub.js', 'maths.js'], icon: x.icon,
     crumbs: [[u.crumb, '../'], [tx.name]], h1: tx.name, intro: tx.tagline, act: `<p class="mx-sample">${sample(tx.sample)}</p>`, body, langs: LANGS });
 }
 function index(l) {

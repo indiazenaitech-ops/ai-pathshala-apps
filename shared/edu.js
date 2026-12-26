@@ -184,7 +184,7 @@
   function ownPath(file, lang) {
     var f = file.replace(/(^|\/)index\.html$/, '$1').replace(LANG_DIR, ''), to = lang === 'en' ? '' : lang + '/';
     if (/^guides\//.test(f)) return 'guides/' + to + f.slice(7).replace(LANG_DIR, '');
-    return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free)\//.test(f) ? to + f : null;
+    return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free|charts|forms|letters|speeches|calendar-2027|vedic-maths|learn)\//.test(f) ? to + f : null;
   }
   function pageHref(file, hash) {
     var lang = state.lang;

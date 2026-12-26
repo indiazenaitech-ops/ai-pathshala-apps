@@ -127,7 +127,9 @@
       steps.push(i === 0 ? { k: 'first', v: { n: n, d: d[0] } } : { k: 'add', v: { prev: run[i - 1], d: d[i], s: s } });
     }
     var r = s + d[d.length - 1];
-    steps.push({ k: 'quot', v: { list: run.join(', '), q: q } });
+    // a sum of 10 or more has two digits: show what each sum is worth in its place, 700 + 150 + 20
+    if (s > 9) steps.push({ k: 'quot_c', v: { list: run.join(', '), add: run.map(function (x, j) { return x * Math.pow(10, run.length - 1 - j); }).join(' + '), q: q } });
+    else steps.push({ k: 'quot', v: { list: run.join(', '), q: q } });
     steps.push({ k: 'rem', v: { list: d.join(' + '), r: r } });
     while (r >= 9) {
       var q2 = q + 1, r2 = r - 9;
@@ -175,27 +177,28 @@
   }
 
   /* ---------- 10. digit sums (casting out nines) ---------- */
-  function rootSteps(n, steps, label) {
+  function rootSteps(n, steps) {
     var x = n;
-    while (x > 9) { var s = digitSum(x); steps.push({ k: 'sum', v: { label: label, list: digits(x).join(' + '), s: s } }); x = s; }
+    while (x > 9) { var s = digitSum(x); steps.push({ k: 'sum', v: { label: String(x), list: digits(x).join(' + '), s: s } }); x = s; }
     return x;
   }
   function solveDigitSum(p) {
     var steps = [];
     if (p.mode === 'root') {
       steps.push({ k: 'start', v: { n: p.n } });
-      var r = rootSteps(p.n, steps, String(p.n));
+      var r = rootSteps(p.n, steps);
       if (r === p.n) steps.push({ k: 'single', v: { n: p.n } });
       steps.push({ k: 'root', v: { n: p.n, r: r } });
       return { answer: r, steps: steps };
     }
     var a = p.a, b = p.b, c = p.c;
     steps.push({ k: 'check', v: { a: a, b: b, c: c } });
-    var ra = rootSteps(a, steps, String(a)), rb = rootSteps(b, steps, String(b));
+    var ra = rootSteps(a, steps), rb = rootSteps(b, steps);
     steps.push({ k: 'roots', v: { a: a, ra: ra, b: b, rb: rb } });
-    var rm = rootSteps(ra * rb, steps, ra + '×' + rb);
+    var red = [], rm = rootSteps(ra * rb, red);              // the product first, then its digits
     steps.push({ k: 'mulroot', v: { ra: ra, rb: rb, prod: ra * rb, rm: rm } });
-    var rc = rootSteps(c, steps, String(c));
+    steps = steps.concat(red);
+    var rc = rootSteps(c, steps);
     steps.push({ k: 'croot', v: { c: c, rc: rc } });
     var ok = rm === rc;
     steps.push({ k: ok ? 'match' : 'mismatch', v: { rm: rm, rc: rc, a: a, b: b, c: c } });
@@ -341,9 +344,9 @@
   }
   var OLD = {
     mul11: { fields: [['n', 'f_number', 10, 999999]], ex: [{ n: 52 }, { n: 87 }, { n: 3456 }] },
-    mul9s: { fields: [['n', 'f_first', 2, 99999], ['k', 'f_second', [[1, '9'], [2, '99'], [3, '999']]]], ex: [{ n: 47, k: 2 }, { n: 638, k: 3 }, { n: 35, k: 1 }] },
+    mul9s: { fields: [['n', 'f_first', 2, 99999], ['k', 'f_second', [[1, '9'], [2, '99'], [3, '999']]]], ex: [{ n: 47, k: 2 }, { n: 996, k: 3 }, { n: 35, k: 1 }] },
     mul5: { fields: [['n', 'f_first', 2, 999999], ['m', 'f_second', [[5, '5'], [25, '25'], [50, '50']]]], ex: [{ n: 48, m: 5 }, { n: 36, m: 25 }, { n: 74, m: 50 }] },
-    nikhilam: { fields: [['a', 'f_first', 5, 12999], ['b', 'f_second', 5, 12999]], ex: [{ a: 97, b: 96, base: 100 }, { a: 104, b: 107, base: 100 }, { a: 988, b: 1006, base: 1000 }], make: near },
+    nikhilam: { fields: [['a', 'f_first', 5, 12999], ['b', 'f_second', 5, 12999]], ex: [{ a: 97, b: 96, base: 100 }, { a: 88, b: 85, base: 100 }, { a: 988, b: 1006, base: 1000 }], make: near },
     cross: { fields: [['a', 'f_first', 10, 9999], ['b', 'f_second', 10, 999]], ex: [{ a: 23, b: 14 }, { a: 68, b: 57 }, { a: 312, b: 214 }] },
     sq5: { fields: [['n', 'f_number', 5, 9995]], ex: [{ n: 65 }, { n: 35 }, { n: 115 }], make: function (v) { return v.n % 10 === 5 ? v : 'bad_five'; } },
     cuberoot: { fields: [['r', 'f_root', 10, 99]], ex: [{ n: 17576 }, { n: 5832 }, { n: 274625 }], make: function (v) { return { n: v.r * v.r * v.r }; }, from: function (p) { return { r: Math.round(Math.cbrt(p.n)) }; } },
@@ -385,7 +388,7 @@
       var n = p.n, d = dg(n), s = sum(d), st = [], x = 0, y = 0, yes = RULES.filter(function (r) { return n % r === 0; }), m = function (r) { return n % r ? '✗' : '✓'; };
       d.forEach(function (c, i) { if (i % 2) y += c; else x += c; });
       var tail = function (k) { return String(n).slice(-k); }, val = { r2: { d: tail(1) }, r3: { list: d.join(' + '), s: s }, r4: { d: tail(2) }, r5: { d: tail(1) }, r6: {}, r8: { d: tail(3) }, r9: { s: s }, r10: { d: tail(1) }, r11: { x: x, y: y, z: Math.abs(x - y) } };
-      RULES.forEach(function (r) { if (p.k && p.k !== r) return; var v = val['r' + r]; v.m = m(r); if (p.k === 9) { st.push({ k: 'r9', v: v }); return; } st.push({ k: 'r' + r, v: v }); });
+      RULES.forEach(function (r) { if (p.k && p.k !== r && !(p.k === 6 && r < 4)) return; var v = val['r' + r]; v.m = m(r); if (p.k === 9) { st.push({ k: 'r9', v: v }); return; } st.push({ k: 'r' + r, v: v }); });
       if (p.k) return { answer: n % p.k === 0, steps: st };
       st.push(yes.length ? { k: 'ans', v: { n: n, list: yes.join(', ') } } : { k: 'none', v: { n: n } }); return { answer: yes, steps: st };
     }, sum: function (p) { return p.n + ' ÷ ' + (p.k || '2 … 11'); } };
@@ -433,7 +436,7 @@
   function magic(p) { return LO.map(function (x) { return x - 5 + p.T / 3; }); }
   L.magic = { fields: [['T', 'f_total', 15, 9999]], ex: [{ T: 15 }, { T: 30 }, { T: 72 }], make: function (v) { return v.T % 3 ? 'bad_three' : v; }, gen: function (l) { return { T: 3 * ri(5, [15, 40, 90][l - 1]), hide: ri(0, 8) }; },
     solve: function (p) { var c = magic(p), m = p.T / 3, st = [{ k: 'mid', v: { T: p.T, m: m } }, { k: 'shift', v: { m: m, s: m - 5 } }]; [0, 3, 6].forEach(function (i) { st.push({ k: 'row', v: { x: c[i], y: c[i + 1], z: c[i + 2], T: p.T } }); }); return out(p.hide === undefined ? p.T : c[p.hide], st, { T: p.T }); },
-    pic: function (p, open) { var c = magic(p); return '<svg class="mx-pic mx-magic" viewBox="0 0 186 186" role="img" aria-label="' + (open ? '3 × 3' : c.join(' ')) + '">' + c.map(function (n, i) { var x = 3 + i % 3 * 60, y = 3 + Math.floor(i / 3) * 60, q = open && i === p.hide; return '<rect class="' + (i === 4 ? 'b2' : 'b') + '" x="' + x + '" y="' + y + '" width="60" height="60"/><text class="' + (q ? 'hot' : '') + '" x="' + (x + 30) + '" y="' + (y + 38) + '">' + (q ? '?' : n) + '</text>'; }).join('') + '</svg>'; }, asks: 1, sum: function (p) { return '3 × 3 → ' + p.T; } };
+    pic: function (p, open) { var c = magic(p); return '<svg class="mx-pic mx-magic" viewBox="0 0 186 186" role="img" aria-label="' + [0, 3, 6].map(function (i) { return [0, 1, 2].map(function (j) { return open && i + j === p.hide ? '?' : c[i + j]; }).join(' '); }).join(' / ') + '">' + c.map(function (n, i) { var x = 3 + i % 3 * 60, y = 3 + Math.floor(i / 3) * 60, q = open && i === p.hide; return '<rect class="' + (i === 4 ? 'b2' : 'b') + '" x="' + x + '" y="' + y + '" width="60" height="60"/><text class="' + (q ? 'hot' : '') + '" x="' + (x + 30) + '" y="' + (y + 38) + '">' + (q ? '?' : n) + '</text>'; }).join('') + '</svg>'; }, asks: 1, sum: function (p) { return '3 × 3 → ' + p.T; } };
   function round(n) { var a = pad(n, 4).split('').sort(), s = a.join(''), b = a.reverse().join(''); return { big: b, small: s, d: b - s }; }
   L.kaprekar = { fields: [['n', 'f_number', 1000, 9999]], ex: [{ n: 3524 }, { n: 2027 }, { n: 1947 }], make: function (v) { return v.n % 1111 ? v : 'bad_same'; }, gen: function () { var n; do n = ri(1000, 9999); while (n % 1111 === 0); return { n: n, one: 1 }; },
     solve: function (p) { var n = p.n, st = [], k = 0; if (p.one) { var r1 = round(n); return { answer: r1.d, steps: [{ k: 'sub', v: { big: r1.big, small: r1.small, d: pad(r1.d, 4) } }] }; } do { var r = round(n); st.push({ k: 'sub', v: { big: r.big, small: r.small, d: pad(r.d, 4) } }); n = r.d; k++; } while (n !== 6174 && k < 9); return out(6174, st, { k: k }); }, sum: function (p) { return String(p.n); } };
@@ -496,10 +499,12 @@
 
   /* ---------- texts: values in braces, numbers and formulas always from left to right (Urdu) ---------- */
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  var ATOM = '(?:[∛√])?\\(?<bdi>[^<]*</bdi>\\)?[²³%]?|(?:[∛√])?\\d+[²³%]?', EXPR = new RegExp('(?:' + ATOM + ')(?:(?:\\s*(?:[×÷=+−≤≥≠→]|&lt;|&gt;)\\s*|\\s+(?=<bdi>[+−]))(?:' + ATOM + '))+', 'g');
-  function tpl(s, v, days) { return esc(s || '').replace(/\{(\w+)\}/g, function (m, k) { return !(k in v) ? m : v[k] && typeof v[k] === 'object' ? esc(days[v[k].day]) : '<bdi>' + esc(v[k]) + '</bdi>'; }).replace(EXPR, function (m) { return m.indexOf('<bdi>') < 0 ? m : '<span class="mx-e">' + m + '</span>'; }); }
-  var FORMULA = /[0-9a-z(∛√][0-9a-z()²³%∛√ .]*(?:\s*[×÷=+−]\s*[0-9a-z()²³%∛√ .]*[0-9a-z)²³%])+/g;
-  function plain(s, rtl) { return rtl ? esc(s).replace(FORMULA, function (m) { return '<span class="mx-e">' + m + '</span>'; }) : esc(s); }
+  var ATOM = '(?:[∛√])?\\(?<bdi>[^<]*</bdi>\\)?[²³%]?|(?:[∛√])?\\d+[²³%]?', EXPR = new RegExp('(?:' + ATOM + ')(?:(?:\\s*(?:[×÷=+−≤≥≠→]|&lt;|&gt;)\\s*|\\s+(?=<bdi>[+−]))(?:' + ATOM + '))+([.,:;?।۔؟،](?!\\d))?', 'g');
+  function tpl(s, v, days) { return esc(s || '').replace(/\{(\w+)\}/g, function (m, k) { return !(k in v) ? m : v[k] && typeof v[k] === 'object' ? esc(days[v[k].day]) : '<bdi>' + esc(v[k]) + '</bdi>'; }).replace(EXPR, function (m, dot) { return m.indexOf('<bdi>') < 0 ? m : keep(m, dot); }); }
+  /* a sum runs from left to right and stays on one line with the mark that follows it; the mark belongs to the sentence */
+  function keep(m, dot) { return '<span class="mx-e"><span>' + (dot ? m.slice(0, -1) : m) + '</span>' + (dot || '') + '</span>'; }
+  var FORMULA = /[0-9a-z(∛√][0-9a-z()²³%∛√ .]*(?:\s*[×÷=+−]\s*[0-9a-z()²³%∛√ .]*[0-9a-z)²³%])+([.,:;?।۔؟،](?!\d))?/g;
+  function plain(s, rtl) { return rtl ? esc(s).replace(FORMULA, keep) : esc(s); }
 
   Object.keys(L).forEach(function (id) { if (!L[id].q) L[id].q = function (p) { return p; }; });
   window.MATHS = { L: L, tpl: tpl, plain: plain, esc: esc, abacus: abacus,
@@ -545,7 +550,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var v = {};
       for (var k = 0; k < L.fields.length; k++) { var f = L.fields[k], i = inputs[f[0]]; if (f[2] === 'date') { v[f[0]] = i.value; continue; } v[f[0]] = num(i.value); if (!Array.isArray(f[2]) && !(v[f[0]] >= f[2] && v[f[0]] <= f[3] && v[f[0]] % 1 === 0)) return bad(fill(U.bad, { min: f[2], max: f[3] }), i); }
-      var p = L.make ? L.make(v) : v; if (typeof p === 'string') return bad(fill(U[p], v), inputs[L.fields[0][0]]);
+      var p = L.make ? L.make(v) : v; if (typeof p === 'string') return bad(fill(U[p], v), inputs[L.fields.filter(function (f) { return !Array.isArray(f[2]); })[0][0]]);
       out.innerHTML = '<div class="mx-ex">' + (L.pic ? L.pic(p) : '') + steps(p) + '</div>';
     });
     tryBox.appendChild(form); tryBox.appendChild(out);
@@ -553,7 +558,7 @@
 
   /* ---- practice: the questions get harder after five right ones ---- */
   (function () {
-    var ok = 0, n = 0, p, done, q = el('div', { class: 'mx-q' }), ans = el('div', { class: 'mx-ans' }), res = el('div', { class: 'mx-res', 'aria-live': 'polite' }), score = el('p', { class: 'muted mx-score' });
+    var ok = 0, n = 0, p, done, q = el('div', { class: 'mx-q', id: 'mx-q', tabindex: '-1' }), ans = el('div', { class: 'mx-ans' }), res = el('div', { class: 'mx-res', 'aria-live': 'polite' }), score = el('p', { class: 'muted mx-score' });
     function end(right) {
       if (done) return; done = true; n++; if (right) ok++;
       res.innerHTML = '<p class="' + (right ? 'mx-ok' : 'mx-bad') + '">' + (right ? '✓ ' : '✗ ') + M.esc(right ? U.right : U.wrong) + '</p>' + steps(p); score.textContent = fill(U.score, { r: ok, n: n });
@@ -561,12 +566,16 @@
     }
     function buttons(list, right) { list.forEach(function (x) { ans.appendChild(el('button', { type: 'button', class: 'btn', text: x[1], onclick: function () { end(x[0] === right); } })); }); }
     function next(focus) {
-      p = L.gen(ok < 5 ? 1 : ok < 10 ? 2 : 3); done = false; res.innerHTML = ''; ans.innerHTML = ''; q.innerHTML = '<p>' + M.question(C.id, C.tx, p, C.days) + '</p>' + (L.asks ? L.pic(p, true) : '');
+      var was = JSON.stringify(p), t = 0; do p = L.gen(ok < 5 ? 1 : ok < 10 ? 2 : 3); while (JSON.stringify(p) === was && t++ < 10);
+      done = false; res.innerHTML = ''; ans.innerHTML = ''; q.innerHTML = '<p>' + M.question(C.id, C.tx, p, C.days) + '</p>' + (L.asks ? L.pic(p, true) : '');
       var a = L.solve(p).answer;
-      if (L.yesno) return buttons([[true, U.yes], [false, U.no]], a); if (L.days) return buttons(C.days.map(function (d, i) { return [i, d]; }), a);
-      var two = a && typeof a === 'object', f = el('form', { class: 'mx-form', novalidate: '' }), i = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', id: 'mx-ans', maxlength: '12' }), r = two && el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', id: 'mx-rest', maxlength: '2' });
+      if (L.yesno || L.days) {
+        buttons(L.yesno ? [[true, U.yes], [false, U.no]] : C.days.map(function (d, i) { return [i, d]; }), a); ans.setAttribute('role', 'group'); ans.setAttribute('aria-labelledby', 'mx-q');
+        if (focus) q.focus({ preventScroll: true }); return;          /* the question, not the first answer: a held Enter must not answer it */
+      }
+      var two = a && typeof a === 'object', f = el('form', { class: 'mx-form', novalidate: '' }), i = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', id: 'mx-ans', 'aria-describedby': 'mx-q', maxlength: '12' }), r = two && el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', id: 'mx-rest', 'aria-describedby': 'mx-q', maxlength: '2' });
       f.appendChild(el('label', { class: 'field', for: 'mx-ans' }, el('span', { text: U.your_answer }), i)); if (two) f.appendChild(el('label', { class: 'field', for: 'mx-rest' }, el('span', { text: U.remainder }), r)); f.appendChild(el('button', { type: 'submit', class: 'btn btn-primary', text: U.b_check }));
-      f.addEventListener('submit', function (e) { e.preventDefault(); if (!i.value.trim()) { i.focus(); return; } end(two ? num(i.value) === a.q && num(r.value) === a.r : Math.abs(num(i.value) - a) < 1e-9); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); if (!i.value.trim()) { i.focus(); return; } if (two && !r.value.trim()) { r.focus(); return; } end(two ? num(i.value) === a.q && num(r.value) === a.r : Math.abs(num(i.value) - a) < 1e-9); });
       ans.appendChild(f); if (focus) i.focus();
     }
     [q, ans, res, score].forEach(function (x) { quiz.appendChild(x); }); next();

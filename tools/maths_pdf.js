@@ -17,7 +17,7 @@ ${CSS}
 * { box-sizing: border-box; margin: 0 } html { -webkit-print-color-adjust: exact } body { background: #fff; color: ${INK}; font-family: "Noto Sans", "${FONT[l]}", "Noto Sans Symbols 2", sans-serif } ${css}</style></head><body>`;
 /* the same questions for everybody */
 const QUIZ = (() => { const real = Math.random; let s = 20270126; Math.random = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
-  const o = Object.fromEntries(LESSONS.filter(x => !['abacus', 'magic'].includes(x.id)).map(x => { const seen = new Map(); for (let i = 0; seen.size < 4 && i < 200; i++) { const p = M.L[x.id].gen(i < 2 ? 1 : 2); seen.set(JSON.stringify(p), p); } return [x.id, [...seen.values()]]; })); Math.random = real; return o; })();
+  const o = Object.fromEntries(LESSONS.filter(x => !['abacus', 'magic'].includes(x.id)).map(x => { const seen = new Map(); for (let i = 0; seen.size < 4 && i < 200; i++) { const p = M.L[x.id].gen(i < 2 ? 1 : 2); if (JSON.stringify(p) !== JSON.stringify(M.L[x.id].ex[0]) && (!M.L[x.id].sum(p) || M.L[x.id].sum(p) !== M.L[x.id].sum(M.L[x.id].ex[0]))) seen.set(JSON.stringify(p), p); } return [x.id, [...seen.values()]]; })); Math.random = real; return o; })();
 const WORDS = ['divis', 'digitsum', 'kaprekar', 'weekday'];        /* these questions need their sentence */
 const ask = (id, l, p) => WORDS.includes(id) ? M.question(id, text(id, l), p, days(l)) : `<bdi class="mx-n">${esc(M.L[id].sum(p))}</bdi>`;
 const answer = (id, l, p) => { const a = M.L[id].solve(p).answer; return id === 'weekday' ? esc(days(l)[a]) : typeof a === 'boolean' ? (a ? '✓' : '✗') : a && typeof a === 'object' ? `<bdi>${a.q}</bdi> ${esc(T[l].ui.remainder)} <bdi>${a.r}</bdi>` : `<bdi>${a}</bdi>`; };
