@@ -204,6 +204,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
 node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
+node tools/tests/_late.check.js             # what arrives a moment later still ends up right: the cursor, Urdu letters in canvas pictures, practice sheets
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
 node tools/tests/_back.check.js             # Back leads out of our pages

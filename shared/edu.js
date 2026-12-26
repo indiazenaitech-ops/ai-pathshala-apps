@@ -688,7 +688,16 @@
 
   /* the tool comes into sight when its script has put it together (edu.css: html.edu-shown), not piece by piece */
   function pageShow() {
-    var show = function () { if (!shown) { shown = true; document.documentElement.classList.add('edu-shown'); } };
+    /* a hidden box cannot take the cursor: a focus() asked for while the tool is still hidden is repeated once it is in sight */
+    var want = null, foc = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function () { if (!shown) want = [this, arguments]; return foc.apply(this, arguments); };
+    var show = function () {
+      if (shown) return;
+      shown = true; document.documentElement.classList.add('edu-shown');
+      var a = document.activeElement;
+      if (want && want[0].isConnected && (!a || a === document.body)) foc.apply(want[0], want[1]);
+      want = null;
+    };
     var draw = function () { requestAnimationFrame(show); setTimeout(show, 120); };        /* a page in a background tab gets no frames */
     var soon = function () { if (!fontReady) return draw(); fontReady.then(draw); setTimeout(show, 1200); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();

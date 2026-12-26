@@ -315,4 +315,6 @@
   EDU.onLang(function () { renderControls(); render(); });
   renderControls();
   render();
+  /* the letters were measured in the device's font: once the Noto letters are there, measure and draw again so that they sit on the lines */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { mCache = {}; render(); });
 })();

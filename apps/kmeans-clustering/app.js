@@ -848,6 +848,8 @@
   EDU.onTheme(function () { readPalette(); redrawCanvases(); });
   EDU.onLang(function () { readPalette(); groupsSig = ''; renderAll(); renderQuiz(); drawThumbs(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readPalette(); redrawCanvases(); });
+  /* Urdu's Nastaliq letters can come later than fonts.ready */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { readPalette(); redrawCanvases(); });
 
   // read-only peek for the automated test
   window.KM_DEBUG = function () {

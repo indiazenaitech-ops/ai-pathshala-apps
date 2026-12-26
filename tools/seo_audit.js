@@ -76,7 +76,7 @@ for (const rel of pages) {
   }
   /* what is in the body before scripts run */
   const text = body.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
-  p.h1 = (text.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi) || []).map(h => dec(h.replace(/<[^>]+>/g, '')).trim());
+  p.h1 = (text.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi) || []).filter(h => !/^<h1[^>]*\bprint-only\b/i.test(h)).map(h => dec(h.replace(/<[^>]+>/g, '')).trim());
   p.words = dec(text.replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).length;
   p.links = [];
   for (const m of text.matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)) p.links.push(dec(m[1]));

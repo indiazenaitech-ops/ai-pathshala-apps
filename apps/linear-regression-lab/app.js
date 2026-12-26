@@ -1233,4 +1233,6 @@
     ro.observe(plot); ro.observe(lossCv);
   } else window.addEventListener('resize', function () { draw(); drawLoss(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readFont(); draw(); drawLoss(); });
+  /* Urdu's Nastaliq letters can come later than fonts.ready */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { readFont(); draw(); drawLoss(); });
 })();

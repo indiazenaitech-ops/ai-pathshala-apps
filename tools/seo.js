@@ -117,8 +117,8 @@ function aboutBlock(app, lang) {
 const H1_RE = /[ \t]*<h1 class="edu-static-title"[^>]*>[^<]*<\/h1>\r?\n?/g;
 function withStaticTitle(html, name) {
   const clean = html.replace(H1_RE, '');
-  /* an <h1> that is empty in the HTML (filled in by script, or for printing only) does not count */
-  if (/<h1(?:\s[^>]*)?>\s*[^<\s]/i.test(clean) || !/<main\b[^>]*>/i.test(clean)) return clean;
+  /* an <h1> that is empty in the HTML (filled in by script), or one that only shows on paper, does not count */
+  if (/<h1(?![^>]*\bprint-only\b)(?:\s[^>]*)?>\s*[^<\s]/i.test(clean) || !/<main\b[^>]*>/i.test(clean)) return clean;
   return clean.replace(/(<main\b[^>]*>[ \t]*\r?\n?)/i, (m) => m + `<h1 class="edu-static-title" id="edu-static-title">${esc(name)}</h1>\n`);
 }
 /* put the block right after </main> (replacing an older one) */

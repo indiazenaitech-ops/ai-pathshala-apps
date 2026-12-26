@@ -914,6 +914,8 @@
   else setMsg(function () { return t('msg_ready'); }, '');
   renderAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readPalette(); drawChart(); });
+  /* Urdu's Nastaliq letters can come later than fonts.ready */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { readPalette(); redrawAll(); });
 
   /* hook for the automated test */
   window.QL_DEBUG = function () {
