@@ -504,7 +504,8 @@
   /* a sum runs from left to right and stays on one line with the mark that follows it; the mark belongs to the sentence */
   function keep(m, dot) { return '<span class="mx-e"><span>' + (dot ? m.slice(0, -1) : m) + '</span>' + (dot || '') + '</span>'; }
   var FORMULA = /[0-9a-z(∛√][0-9a-z()²³%∛√ .]*(?:\s*[×÷=+−]\s*[0-9a-z()²³%∛√ .]*[0-9a-z)²³%])+([.,:;?।۔؟،](?!\d))?/g;
-  function plain(s, rtl) { return rtl ? esc(s).replace(FORMULA, keep) : esc(s); }
+  /* half of a formula with Urdu words in it (one bracket only) stays as it is: the browser sets such a line right by itself */
+  function plain(s, rtl) { return rtl ? esc(s).replace(FORMULA, function (m, dot) { return m.split('(').length === m.split(')').length ? keep(m, dot) : m; }) : esc(s); }
 
   Object.keys(L).forEach(function (id) { if (!L[id].q) L[id].q = function (p) { return p; }; });
   window.MATHS = { L: L, tpl: tpl, plain: plain, esc: esc, abacus: abacus,
