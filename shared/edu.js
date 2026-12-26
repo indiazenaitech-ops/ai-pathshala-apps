@@ -540,8 +540,51 @@
   }
 
   /* ---------------- fullscreen ---------------- */
+  /* On a phone the whole page can take the screen (the browser's own bar goes away). A browser allows that only after a touch, so a tool opened from one of our
+     pages does it at the first touch (phoneFull), and the button in the header does it at any time. A tool's own full screen (a board, a projector view) works
+     on top of it: while only the page fills the screen, document.fullscreenElement says null, so a tool sees no difference. */
+  var whole = { on: false, app: false, real: null, out: null };
+  function fsReal() { return whole.real ? whole.real.call(document) : document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsTell() { setTimeout(function () { document.dispatchEvent(new Event('fullscreenchange')); }, 0); }
+  function wholeOn() {
+    var d = document, root = d.documentElement, g = Object.getOwnPropertyDescriptor(Document.prototype, 'fullscreenElement');
+    if (!g || !g.get || !root.requestFullscreen) { fullscreen(); return; }
+    if (!whole.real) {
+      whole.real = g.get; whole.out = d.exitFullscreen;
+      var seen = { configurable: true, get: function () { var e = fsReal(); return whole.on && !whole.app && e === root ? null : e; } };
+      Object.defineProperty(d, 'fullscreenElement', seen); Object.defineProperty(d, 'webkitFullscreenElement', seen);
+      d.exitFullscreen = d.webkitExitFullscreen = function () { if (whole.on && whole.app && fsReal() === root) { whole.app = false; fsTell(); return Promise.resolve(); } return whole.out.call(d); };
+    }
+    whole.on = true; whole.app = false; root.classList.add('edu-fs-page');
+    var p = root.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () { if (!fsReal()) whole.on = false; });
+  }
+  function wholeOff() { whole.on = whole.app = false; if (fsReal()) { var p = whole.out.call(document); if (p && p.catch) p.catch(function () { }); } }
+  function isPhone() { return !!(document.fullscreenEnabled && window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600); }
+  /* 'edu.full': '1' = pressed the button once (every tool does it), '0' = does not want it, nothing yet = only tools opened from our own pages */
+  function phoneFull(btn) {
+    function look() { var on = !!fsReal(); btn.setAttribute('aria-pressed', String(on)); btn.innerHTML = icon(on ? 'fullx' : 'full'); }
+    btn.onclick = function () { if (fsReal()) { lsSet('edu.full', '0'); wholeOff(); } else { lsSet('edu.full', '1'); wholeOn(); } armed = false; };
+    var want = lsGet('edu.full'), armed = want === '1' || (want !== '0' && !!document.referrer && document.referrer.indexOf(location.origin + '/') === 0);
+    try { if (matchMedia('(display-mode: standalone)').matches) armed = false; } catch (e) { }        /* the installed app has no browser bar */
+    document.addEventListener('fullscreenchange', function () {
+      look(); if (fsReal()) { armed = false; return; } if (!whole.on) return;
+      /* left with the phone's own Back or a swipe: who stays on the page wanted the bar back; who goes on to another page did not mean it */
+      whole.on = whole.app = false; armed = false; var away = document.hidden; ['blur', 'pagehide'].forEach(function (ev) { window.addEventListener(ev, function () { away = true; }); });
+      setTimeout(function () { if (!away && !fsReal()) lsSet('edu.full', '0'); }, 6000);
+    });
+    if (!armed) return;
+    window.addEventListener('click', function (e) {
+      var x = e.target; if (!armed || !e.isTrusted || !x.closest || btn.contains(x) || x.closest('a[href], input, select, textarea, label, [contenteditable]')) return;
+      /* a button may need the touch itself (choose a file, share, a new window): it goes first, and takes it */
+      setTimeout(function () {
+        var a = document.activeElement, u = navigator.userActivation;
+        if (armed && !fsReal() && !document.hidden && (!u || u.isActive) && !(a && a.matches && a.matches('input, textarea, [contenteditable]'))) wholeOn();
+      }, x.closest('button, summary, [role="button"]') ? 700 : 0);
+    }, true);
+  }
   function fullscreen(target) {
     var d = document; d.documentElement.classList.toggle('edu-fs-page', !target);        /* the whole page: its header stays */
+    if (whole.on && !target && fsReal() === d.documentElement) { whole.app = !whole.app; fsTell(); return; }        /* the page has the screen already */
     if (d.fullscreenElement || d.webkitFullscreenElement) {
       var ex = (d.exitFullscreen || d.webkitExitFullscreen).call(d);
       if (ex && ex.catch) ex.catch(function () { });
@@ -1005,7 +1048,7 @@
      data-edu-pane="settings", on narrow screens only (on wide ones it stays beside the tool); "More" = related tools, about, page links.
      On a phone a tab covers the tool, which stays as it is underneath; on a wide screen it opens beside it. */
   var ICONS = { home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', tool: 'M5 5h14v14H5zM5 9.500h14M9.500 9.500V19', how: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.800v.1',
-    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 7m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0', more: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', close: 'M6 6l12 12M18 6 6 18',
+    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 7m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0', more: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', fullx: 'M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5', close: 'M6 6l12 12M18 6 6 18',
     learn: 'M3 5h18v14H3zM10 9l5 3-5 3z', course: 'M12 4 2 9l10 5 10-5zM6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500', explore: 'M8 4h8v16H8zM5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7' };
   function icon(name) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>'; }
   var HELP = /(^|[ _-])(help|how|howto|guide|tips?|rules?|learn|inside|teacher|about)/i;
@@ -1047,11 +1090,11 @@
       var b = pane.tabs[x[0]] = el('button', { type: 'button', class: 'edu-tab edu-tab-' + x[0], id: 'edu-tab-' + x[0], html: icon(x[0]), onclick: function () { paneShow(pane.now === x[0] ? 'tool' : x[0], true); } }, el('span', { 'data-i18n': x[1], text: t(x[1]) }));
       if (x[0] !== 'tool') b.setAttribute('aria-controls', 'edu-sheet-' + x[0]); bar.appendChild(b);
     });
-    var full = document.fullscreenEnabled || document.webkitFullscreenEnabled ? el('button', { type: 'button', class: 'edu-iconbtn edu-full', id: 'edu-full', 'data-i18n-aria-label': 'fullscreen', 'data-i18n-title': 'fullscreen', 'aria-label': t('fullscreen'), title: t('fullscreen'), html: icon('full'), onclick: function () { fullscreen(); } }) : null;
+    var full = document.fullscreenEnabled || document.webkitFullscreenEnabled ? el('button', { type: 'button', class: 'edu-iconbtn edu-full', id: 'edu-full', 'data-i18n-aria-label': 'fullscreen', 'data-i18n-title': 'fullscreen', 'aria-label': t('fullscreen'), title: t('fullscreen'), html: icon('full'), onclick: function () { fullscreen(); } }) : null, phone = full && isPhone(); if (phone) phoneFull(full);
     var head = shell.top.querySelector('.edu-top-in'), right = shell.top.querySelector('.edu-tools');
     function place() {
       var n = narrow.matches; if (n) document.body.appendChild(bar); else head.insertBefore(bar, shell.title.nextSibling);
-      [shell.waBtn, shell.themeBtn, full, shell.acctBtn].forEach(function (b) { if (b) (n ? tools : b === shell.acctBtn ? head : right).appendChild(b); });
+      [shell.waBtn, shell.themeBtn, full, shell.acctBtn].forEach(function (b) { if (b) (n && !(phone && b === full) ? tools : b === shell.acctBtn ? head : right).appendChild(b); });
       sets.forEach(function (x) { var e = x[0], mark = x[1]; if (n && !mark.parentNode) { e.parentNode.insertBefore(mark, e); pane.sheets.settings.body.appendChild(e); } else if (!n && mark.parentNode) { mark.parentNode.insertBefore(e, mark); mark.parentNode.removeChild(mark); } });
       if (pane.tabs.how) { var w = pane.tabs.how.lastChild; w.setAttribute('data-i18n', n ? 'pane_help' : 'help'); w.textContent = t(n ? 'pane_help' : 'help'); }
       if (pane.tabs.settings) pane.tabs.settings.hidden = !n; if (!n && pane.now === 'settings') paneShow('tool');

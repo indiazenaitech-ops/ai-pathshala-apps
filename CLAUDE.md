@@ -182,6 +182,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     in sight move, four at a time, they rest after 20 s without a touch, and nothing moves with reduced motion or data saver).
   * **Apps fill the screen**: the tool alone, with tabs for How to use, Settings and More (`paneInit` in `edu.js`; rules in AGENTS.md, "The frame").
     Nothing leaves the HTML: the tab texts are in the page for search engines. Check: `node tools/tests/_frame.check.js [--only a,b]`.
+  * **The whole screen on a phone** (`phoneFull`, `wholeOn` in `edu.js`): Android hides the browser's bar only after a touch, so a tool opened from one of our pages does it at the
+    first touch, and the header has a button (the choice is kept: `edu.full`). Visitors from a search engine only get the button. An iPhone does not allow it: Add to Home Screen does the same there.
+    While only the page fills the screen `document.fullscreenElement` is null for a tool, so its own full screen works as before. Check: `node tools/tests/_full.check.js`.
   * **Phones**: every page has a bar at the bottom: apps their tabs, the site's pages Home, All apps, AI course, Videos, More (`.edu-dockbar`).
   * **Nothing jumps while a page loads** (Google's layout shift, limit 0.1): a tool's name stands in the header at once and the tool comes into sight when its script
     has put it together (`html.edu-shown`, `pageShow` in `edu.js`). The other pages are complete in the HTML and keep the header's place free (`--edu-top` at the end of
@@ -204,6 +207,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
 node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
+node tools/tests/_full.check.js             # the whole screen on a phone (--part use|views|header at once)
 node tools/tests/_late.check.js             # what arrives a moment later still ends up right: the cursor, Urdu letters in canvas pictures, practice sheets
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
