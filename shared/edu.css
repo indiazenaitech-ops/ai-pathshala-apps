@@ -154,15 +154,20 @@ code, kbd, pre, .mono { font-family: var(--mono); }
 @media (max-width: 1060px) {
   .edu-site .edu-top-in { row-gap: 4px; }
   .edu-site .edu-tools { margin-inline-start: auto; }
-  .edu-nav { order: 5; flex-basis: 100%; margin: 0 -16px; padding: 0 12px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .edu-nav::-webkit-scrollbar { display: none; }
+  .edu-nav { order: 5; flex-basis: 100%; margin: 0 -16px; padding: 0 12px 2px; flex-wrap: wrap; }   /* a second line, never a cut word */
   .edu-nav-a { padding: 6px 10px; font-size: .9rem; }
+}
+@media (max-width: 1100px) { :root:is([lang="ta"], [lang="ml"]) .edu-nav-a { font-size: .8rem; padding: 6px 7px; } }
+/* English: the menu below, the buttons at the end of the first row, until all of it fits in one */
+@media (min-width: 1061px) and (max-width: 1190px) {
+  :root[lang="en"] .edu-site .edu-top-in { row-gap: 4px; } :root[lang="en"] .edu-site .edu-tools { margin-inline-start: auto; }
+  :root[lang="en"] .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
 }
 /* the menu's words are longer in these languages: its own row up to a wider screen */
 @media (min-width: 1061px) and (max-width: 1320px) {
   :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-top-in { flex-wrap: wrap; row-gap: 4px; }
   :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-tools { margin-inline-start: auto; }
-  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; }
+  :root:is([lang="ta"], [lang="te"], [lang="kn"], [lang="ml"], [lang="ur"], [lang="or"], [lang="gu"]) .edu-site .edu-nav { order: 5; flex-basis: 100%; margin-inline: 0; flex-wrap: wrap; }
 }
 @media (max-width: 560px) { .edu-site .edu-brand .edu-brand-txt { display: inline; font-size: .9rem; } }
 @media (max-width: 380px) { .edu-site .edu-brand .edu-brand-txt { display: none; } }
