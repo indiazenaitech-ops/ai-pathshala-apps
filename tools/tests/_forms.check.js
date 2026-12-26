@@ -19,7 +19,7 @@ srv.listen(0, async () => {
     p.on('pageerror', e => errs.push(String(e))); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
     for (let j; (j = jobs.shift());) {
       const [l, f] = j, rel = F.pathOf(f && f.id, l), html = fs.readFileSync(path.join(ROOT, rel, 'index.html'), 'utf8'); errs = [];
-      t(html.includes(`<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}">`), rel + ': wrong language'); t(!/undefined|\{[pxn]\}|null/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), rel + ': unfilled text');
+      t(new RegExp(`<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}"[ >]`).test(html), rel + ': wrong language'); t(!/undefined|\{[pxn]\}|null/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), rel + ': unfilled text');
       const title = /<title>(.*?)<\/title>/.exec(html)[1]; t(!titles.has(title), rel + ': title used twice'); titles.add(title); t([...title].length <= 70, rel + ': long title');
       for (const [, h] of html.matchAll(/(?:href|src)="(\.\.?\/[^"#]*)"/g)) { const at = path.join(ROOT, rel, h); t(fs.existsSync(at) && (!h.endsWith('/') || fs.existsSync(path.join(at, 'index.html'))), `${rel}: no such file ${h}`); }
       if (f) {

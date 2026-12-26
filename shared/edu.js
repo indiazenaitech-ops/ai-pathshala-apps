@@ -890,13 +890,12 @@
      online (http/https) only, never on pages that have the form themselves, never in the Live Class Quiz screens.
      When: on the 2nd page view of this browser (a few seconds after the page opened, never on first paint), or after
      45 s of real use on the first one. Never in full screen or projector/present mode (edu.css hides it there too).
-     Where: wide screens = a pill in the header (takes room from the title only); phones and tablets = a bar in the
-     page flow above the footer (it never covers content). ✕ hides it for 30 days; following the link for 7 days;
+     Where: in the "More" tab on every screen size, so it never covers the tool nor takes room from its name. ✕ hides it for 30 days; following the link for 7 days;
      a sign-up on this browser (shared/signup.js) for good. Everything is remembered with EDU.store('cta') on this
      device only: a page-view count and dates. Nothing is sent anywhere. */
   var CTA_SKIP = ['live-quiz', 'quiz-join'];
   var CTA_DAY = 86400000;
-  var cta = { el: null, row: null, mq: null, shown: false };
+  var cta = { el: null, row: null, shown: false };
   function ctaPresenting() {
     var d = document;
     if (d.fullscreenElement || d.webkitFullscreenElement || d.documentElement.classList.contains('edu-fullscreen-on')) return true;
@@ -911,19 +910,11 @@
   }
   function ctaPlace() {
     if (!cta.el) return;
-    var wide = !!(cta.mq && cta.mq.matches);
-    var tools = shell.top && shell.top.querySelector('.edu-tools');
-    if (shell.top) shell.top.classList.toggle('edu-cta-on', !!(wide && tools));
-    if (wide && tools) {
-      if (cta.el.parentNode !== tools.parentNode) tools.parentNode.insertBefore(cta.el, tools);
-      if (cta.row.parentNode) cta.row.parentNode.removeChild(cta.row);
-    } else {
-      if (cta.el.parentNode !== cta.row) cta.row.appendChild(cta.el);
-      /* right under the app: above the "more tools like this" links when the page has them, else above the footer */
-      var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot');
-      if (foot && foot.parentNode && cta.row.nextSibling !== foot) foot.parentNode.insertBefore(cta.row, foot);
-      else if (!foot && !cta.row.parentNode) document.body.appendChild(cta.row);
-    }
+    if (cta.el.parentNode !== cta.row) cta.row.appendChild(cta.el);
+    /* first thing in the "More" tab (above "More tools like this"); a page without tabs has it above its footer */
+    var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot');
+    if (foot && foot.parentNode && cta.row.nextSibling !== foot) foot.parentNode.insertBefore(cta.row, foot);
+    else if (!foot && !cta.row.parentNode) document.body.appendChild(cta.row);
   }
   function ctaRefresh() {
     if (!cta.el) return;
@@ -935,7 +926,6 @@
     if (days) st.set('off', Date.now() + days * CTA_DAY);
     if (cta.el && cta.el.parentNode) cta.el.parentNode.removeChild(cta.el);
     if (cta.row && cta.row.parentNode) cta.row.parentNode.removeChild(cta.row);
-    if (shell.top) shell.top.classList.remove('edu-cta-on');
     cta.el = null;
   }
   function ctaShow() {
@@ -949,8 +939,6 @@
     x.addEventListener('click', function () { ctaHide(30); });
     cta.el = el('div', { class: 'edu-cta no-print', id: 'edu-cta' }, link, x);
     cta.row = el('div', { class: 'edu-cta-row no-print', id: 'edu-cta-row' });
-    try { cta.mq = window.matchMedia ? matchMedia('(min-width: 1100px)') : null; } catch (e) { cta.mq = null; }
-    if (cta.mq && cta.mq.addEventListener) cta.mq.addEventListener('change', ctaPlace);
     ctaRefresh();
     ctaPlace();
   }

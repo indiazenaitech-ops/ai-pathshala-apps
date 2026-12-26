@@ -6,10 +6,10 @@
  * Uses Playwright's fake clock, so the 45-second and 6-second waits take no real time.
  * 1. Strings: shell_cta / shell_cta_hide in EDU.COMMON for all 12 languages.
  * 2. First page view: nothing on first paint, nothing after 60 s of no use or 30 s of use; shown after 45 s of real use.
- * 3. Second page view: shown a few seconds after the page opened (not at first paint); in all 12 languages at 390 px it is
- *    a bar in the page flow between the app and the footer (not fixed, never over the app, no sideways scroll), with
- *    the translated text, a link to <site>/index.html?lang=<lang>#updates and a translated ✕ label; Urdu is right-to-left.
- * 4. Wide screen (1280 px): a pill inside the header; the header does not grow and the app does not move.
+ * 3. Second page view: there a few seconds after the page opened (not at first paint), as the first thing in the "More" tab: not to be
+ *    seen while the tool is on the screen, whole and touchable once the tab is open; in all 12 languages at 390 px, with
+ *    the translated text, a link to the home page's #updates and a translated ✕ label; Urdu is right-to-left.
+ * 4. Wide screen (1280 px): the same tab; the header, the tool's name and the tool do not move when it comes.
  * 5. ✕ hides it (30 days, remembered in EDU.store('cta')), and it comes back after 31 days; following the link hides
  *    it for 7 days and lands on the home page's form; a sign-up on this browser hides it for good.
  * 6. Never in full screen / projector (present) mode; never on the home, schools or business pages, the Live Class
@@ -48,19 +48,17 @@ function ctaState() {
   const vis = !!c && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().height > 0;
   return {
     present: !!c, visible: vis, inHeader: !!c && !!c.closest('.edu-top'), inRow: !!c && !!c.closest('#edu-cta-row'),
-    /* the footer comes next; only the "more tools like this" links (shared/edu.css .edu-related) may sit in between */
-    rowBeforeFoot: (() => { const row = document.getElementById('edu-cta-row'); if (!row || !foot) return false; for (let n = row.nextElementSibling; n && n !== foot; n = n.nextElementSibling) if (!n.matches('.edu-related, .edu-about') && n.getBoundingClientRect().height > 0) return false; return !!(row.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
-    rowAfterMain: (() => {      /* only the "About" and "More tools" texts, or invisible things (scripts), between the app's <main> and the bar */
-      const row = document.getElementById('edu-cta-row');
-      if (!row || !main || main.parentNode !== row.parentNode) return false;
-      for (let e = main.nextElementSibling; e && e !== row; e = e.nextElementSibling) if (!e.matches('.edu-related, .edu-about') && e.getBoundingClientRect().height > 0) return false;
-      return !!(main.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING);
-    })(),
+    /* what a person can really see: drawn, inside the open "More" tab, and on top at its own middle */
+    seen: (() => { if (!vis || !c.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; const b = c.getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && c.contains(e); })(),
+    inMore: !!c && !!c.closest('#edu-sheet-more'), sheet: r(document.getElementById('edu-sheet-more')),
+    beforeRelated: (() => { const row = document.getElementById('edu-cta-row'), rel = document.querySelector('.edu-related'); return !!row && !!rel && row.nextElementSibling === rel; })(),
     position: c ? getComputedStyle(c.closest('#edu-cta-row') || c).position : null,
     text: link ? link.textContent.trim() : null, href: link ? link.getAttribute('href') : null,
     xLabel: x ? x.getAttribute('aria-label') : null, xTitle: x ? x.getAttribute('title') : null,
     cta: r(c), link: r(link), x: r(x), main: r(main), foot: r(foot), top: r(top), title: r(document.getElementById('edu-title')),
+    titleCut: (() => { const e = document.getElementById('edu-title'); return !!e && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 3); })(),
     lang: document.documentElement.lang, dir: document.documentElement.dir,
+    sy: window.scrollY,
     overflow: document.documentElement.scrollWidth - window.innerWidth,
     store: { views: localStorage.getItem('edu.cta.views'), off: localStorage.getItem('edu.cta.off'), joined: localStorage.getItem('edu.cta.joined') }
   };
@@ -98,6 +96,10 @@ function ctaState() {
   }
   const go = (page, rel, lang) => page.goto(base + rel + (lang ? (rel.includes('?') ? '&' : '?') + 'lang=' + lang : ''), { waitUntil: 'load' });
   const st = page => page.evaluate(ctaState);
+  /* the page's own short animations (coming in, fading in) run on the browser's time, not on the fake clock */
+  const settle = page => page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => { }))));
+  /* opens the "More" tab the way a person does */
+  const more = async page => { await page.click('#edu-tab-more'); await page.clock.runFor(600); await page.evaluate(() => Promise.all(document.getElementById('edu-sheet-more').getAnimations({ subtree: true }).map(a => a.finished.catch(() => { })))); };        /* the tab slides in on the browser's own time, not on the fake clock */
   /* real use: a click on a harmless spot (the intro text) every 2 s of fake time */
   async function use(page, seconds) {
     for (let s = 0; s < seconds; s += 2) {
@@ -129,7 +131,9 @@ function ctaState() {
       ok(!s.present, 'first view: 30 s of use → still nothing');
       await use(h.page, 20);
       s = await st(h.page);
-      ok(s.present && s.visible && s.inRow, 'first view: shown after 45 s of real use (bar above the footer on a phone)');
+      ok(s.present && s.inMore && !s.seen, 'first view: there after 45 s of real use, in the More tab, not over the tool');
+      await more(h.page);
+      ok((await st(h.page)).seen, 'first view: seen when More is opened');
       await finish('first view', h);
     }
 
@@ -145,9 +149,11 @@ function ctaState() {
       ok(!(await st(h.page)).present, `${where}: not at 3 s`);
       await h.page.clock.runFor(4000);
       s = await st(h.page);
-      if (ok(s.present && s.visible, `${where}: shown about 6 s after the second page view opened`)) {
-        ok(s.inRow && s.rowAfterMain && s.rowBeforeFoot && s.position === 'static', `${where}: a bar in the page flow between the app and the footer (${JSON.stringify({ inRow: s.inRow, a: s.rowAfterMain, b: s.rowBeforeFoot, pos: s.position })})`);
-        ok(s.cta.y >= s.main.b - 1 && s.cta.b <= s.foot.y + 1, `${where}: does not overlap the app or the footer`);
+      if (ok(s.present && s.inMore, `${where}: there about 6 s after the second page view opened, in the More tab`)) {
+        ok(!s.seen, `${where}: not over the tool`);
+        await more(h.page); s = await st(h.page);
+        ok(s.seen && s.beforeRelated && s.position === 'static', `${where}: seen in the More tab, above the related tools (${JSON.stringify({ seen: s.seen, rel: s.beforeRelated, pos: s.position })})`);
+        ok(s.cta.x >= s.sheet.x - 1 && s.cta.x + s.cta.w <= s.sheet.x + s.sheet.w + 1 && s.cta.y >= s.sheet.y, `${where}: inside the tab`);
         ok(s.text === '📩' + C[L].shell_cta || s.text === '📩 ' + C[L].shell_cta || s.text.replace(/\s+/g, '') === ('📩' + C[L].shell_cta).replace(/\s+/g, ''), `${where}: text "${s.text}"`);
         ok(s.href === base + (L === 'en' ? '' : L + '/') + '#updates', `${where}: link ${s.href}`);
         ok(s.xLabel === C[L].shell_cta_hide && s.xTitle === C[L].shell_cta_hide, `${where}: ✕ label "${s.xLabel}"`);
@@ -170,35 +176,37 @@ function ctaState() {
       await go(h.page, `apps/${slug}/index.html`, 'hi');
       await go(h.page, `apps/${slug}/index.html`, 'hi');
       await h.page.clock.runFor(7000);
-      const s = await st(h.page);
-      if (ok(s.present && s.visible && s.inRow && s.position === 'static', `${where}: bar shown in the page flow`)) {
-        ok(s.cta.y >= s.main.b - 1 && s.overflow <= 1, `${where}: below the app, no sideways scroll`);
+      let s = await st(h.page);
+      if (ok(s.present && s.inMore && !s.seen, `${where}: in the More tab, not over the tool`)) {
+        await more(h.page); s = await st(h.page);
+        ok(s.seen && s.overflow <= 1, `${where}: seen in the More tab, no sideways scroll`);
         await h.page.evaluate(() => document.getElementById('edu-cta').scrollIntoView({ block: 'center' }));
         await h.page.screenshot({ path: path.join(SHOTS, `${slug}-hi-mobile.png`) });
       }
       await finish(where, h);
     }
 
-    /* ---------- 4. wide screen: a pill in the header */
+    /* ---------- 4. wide screen: the More tab too, nothing moves */
     for (const slug of [APPS[0], APPS[3]]) for (const L of ['en', 'ml']) {
       const h = await fresh({ width: 1280, height: 800 });
       const where = `${slug}/${L}/1280`;
       await go(h.page, `apps/${slug}/index.html`, L);
       await go(h.page, `apps/${slug}/index.html`, L);
-      const before = await st(h.page);
+      await settle(h.page); const before = await st(h.page);
       await h.page.clock.runFor(7000);
       const s = await st(h.page);
-      if (ok(s.present && s.visible && s.inHeader, `${where}: a pill in the header`)) {
-        ok(Math.abs(s.top.h - before.top.h) <= 1 && Math.abs(s.main.y - before.main.y) <= 1, `${where}: the header does not grow and the app does not move (${before.top.h}→${s.top.h})`);
-        ok(s.title.w >= 150, `${where}: the app title keeps room (${Math.round(s.title.w)} px)`);
-        ok(s.cta.y < s.top.b && s.overflow <= 1, `${where}: inside the header, no sideways scroll`);
+      if (ok(s.present && s.inMore && !s.inHeader && !s.seen, `${where}: in the More tab, not in the header`)) {
+        ok(Math.abs(s.top.h - before.top.h) <= 1 && Math.abs(s.main.y - before.main.y) <= 1, `${where}: the header does not grow and the app does not move (header ${before.top.h}→${s.top.h}, tool ${before.main.y}→${s.main.y}, page scrolled ${before.sy}→${s.sy})`);
+        ok(Math.abs(s.title.w - before.title.w) <= 1 && !s.titleCut, `${where}: the tool's name is whole and keeps its room (${Math.round(before.title.w)}→${Math.round(s.title.w)} px, cut ${s.titleCut})`);
+        await more(h.page); const o = await st(h.page);
+        ok(o.seen && o.overflow <= 1 && o.cta.x >= o.sheet.x - 1 && o.cta.x + o.cta.w <= o.sheet.x + o.sheet.w + 1, `${where}: seen in the open tab, no sideways scroll`);
         if (L === 'en') await h.page.screenshot({ path: path.join(SHOTS, `${slug}-en-desktop.png`) });
       }
-      /* resizing to a tablet moves it into the page flow */
+      /* the same place on a tablet */
       await h.page.setViewportSize({ width: 820, height: 1000 });
       await h.page.waitForTimeout(50);
       const t2 = await st(h.page);
-      ok(t2.present && t2.inRow && !t2.inHeader, `${where}: at 820 px it moves to the bar above the footer`);
+      ok(t2.present && t2.inMore && t2.seen, `${where}: at 820 px still in the open More tab`);
       await finish(where, h);
     }
 
@@ -208,6 +216,7 @@ function ctaState() {
       const h = await fresh({ width: 390, height: 844 }, { time: T0 });
       await go(h.page, app, 'en'); await go(h.page, app, 'en');
       await h.page.clock.runFor(7000);
+      await more(h.page);
       await h.page.click('#edu-cta-x');
       let s = await st(h.page);
       const off = Number(JSON.parse(s.store.off || '0'));
@@ -221,6 +230,7 @@ function ctaState() {
       await go(h.page, app, 'en');
       await h.page.clock.runFor(7000);
       ok((await st(h.page)).present, 'after 31 days it comes back');
+      await more(h.page);
       /* following the link: lands on the home page's form, hidden for 7 days */
       await Promise.all([h.page.waitForURL(/:\d+\/#updates$/), h.page.click('#edu-cta-link')]);
       await h.page.clock.runFor(1500);
@@ -252,15 +262,16 @@ function ctaState() {
       ok(!(await st(h.page)).present, 'projector (present) mode: not shown while it is on');
       await h.page.evaluate(() => document.documentElement.classList.remove('presenting'));
       await h.page.clock.runFor(3500);
+      await more(h.page);
       let s = await st(h.page);
-      ok(s.present && s.visible, 'shown once projector mode ends');
+      ok(s.seen, 'shown once projector mode ends');
       await h.page.evaluate(() => document.documentElement.classList.add('edu-fullscreen-on'));
       ok(!(await st(h.page)).visible, 'full screen (edu-fullscreen-on): hidden');
       await h.page.evaluate(() => document.documentElement.classList.remove('edu-fullscreen-on'));
       await h.page.evaluate(() => { const d = document.createElement('div'); d.className = 'present'; d.id = 'tmp-present'; document.querySelector('main').appendChild(d); });
       ok(!(await st(h.page)).visible, 'a .present (projector) block on the page: hidden');
       await h.page.evaluate(() => document.getElementById('tmp-present').remove());
-      ok((await st(h.page)).visible, 'visible again afterwards');
+      await settle(h.page); ok((await st(h.page)).seen, 'visible again afterwards');
       /* live language switch */
       await h.page.selectOption('#edu-lang', 'te');
       s = await st(h.page);
