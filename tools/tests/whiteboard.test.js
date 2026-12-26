@@ -26,6 +26,7 @@ module.exports = async function ({ page, expect, t, log }) {
   expect(box.width > 300 && Math.abs(box.width / box.height - 1.6) < 0.02, 'wide 16:10 board fills the stage, got ' + box.width + 'x' + box.height);
 
   /* 1. pen stroke: ink appears where we drew */
+  await page.click('#wb-boards button[data-board="white"]');      /* the board starts dark, like the page around it */
   await page.click('#tool-pen');
   expect(await attr('#tool-pen', 'aria-pressed') === 'true', 'pen is selected');
   const before = await pixel(0.25, 0.3);

@@ -299,6 +299,18 @@ async function run() {
     page.on('response', r => { if (r.status() >= 400) log.failed.push(r.status() + ' ' + r.url()); });
     page.on('requestfailed', r => log.failed.push('FAILED ' + r.url() + ' ' + (r.failure() || {}).errorText));
     const url = (opts.file ? 'file:///' + path.join(ROOT, pageRel).replace(/\\/g, '/') : base + pageRel) + (lang ? `?lang=${lang}` : '');
+    if (opts.light) await page.addInitScript(() => localStorage.setItem('edu.theme', 'light'));
+    /* a test that presses something inside a tab (how to use, settings, more) opens that tab first, as a visitor does */
+    if (!isHome) for (const k of ['click', 'dblclick', 'fill', 'check', 'uncheck', 'selectOption', 'hover', 'tap', 'type', 'press', 'focus', 'setInputFiles']) {
+      const real = page[k].bind(page);
+      page[k] = async (sel, ...rest) => {
+        const done = typeof sel === 'string' && !sel.startsWith('#edu-') ? await page.evaluate(([q, k]) => {
+          let e; try { e = document.querySelector(q); } catch (x) { return false; } if (!e || !window.EDU || !EDU.pane) return false; EDU.pane.reveal(e);
+          const lone = k === 'click' && e.closest('.edu-lone > summary'); if (lone) lone.parentNode.open = true; return !!lone;
+        }, [sel, k]).catch(() => false) : false;
+        if (!done) return real(sel, ...rest);
+      };
+    }
     try { await page.goto(url, { waitUntil: 'load', timeout: 60000 }); }
     catch (e) { log.pageErrors.push('navigation: ' + e.message.split('\n')[0]); }
     await page.waitForTimeout(opts.wait || 900);
@@ -339,6 +351,14 @@ async function run() {
       let a = null;
       try { a = await page.evaluate(analyze); } catch (e) { err(`${L}/mobile: analyze failed: ${e.message.split('\n')[0]}`); }
       judge(`${L}/mobile`, log, a, { lang: L, mobile: true, width: 390 });
+      /* the tabs: each opens, is in this language and is no wider than the phone */
+      if (!isHome) for (const tab of ['how', 'settings', 'more']) {
+        const w = await page.evaluate(tab => { const s = document.getElementById('edu-sheet-' + tab); if (!s) return null; EDU.pane.show(tab); const b = s.querySelector('.edu-sheet-in'); return { over: b.scrollWidth - b.clientWidth, text: b.innerText.trim().length }; }, tab).catch(e => ({ over: 0, text: 0, bad: e.message }));
+        if (!w) { if (tab === 'more') err(`${L}/mobile: the page has no tabs`); continue; }
+        if (w.bad || w.text < 3) err(`${L}/mobile: tab "${tab}" is empty ${w.bad || ''}`); if (w.over > 2) err(`${L}/mobile: tab "${tab}" is ${w.over}px too wide`);
+        judge(`${L}/mobile tab ${tab}`, { console: [], pageErrors: [], failed: [], missing: [] }, await page.evaluate(analyze).catch(() => null), { lang: L, mobile: true, width: 390 });
+      }
+      if (!isHome) await page.evaluate(() => { EDU.pane.show('tool'); }).catch(() => { });
       if (!NO_SHOTS && ['hi', 'ta', 'ur', 'bn'].includes(L)) await page.screenshot({ path: path.join(shotsDir, `${L}-mobile.png`), fullPage: true }).catch(() => { });
       await ctx.close();
     }));
@@ -366,11 +386,11 @@ async function run() {
     await ctx.close();
   }
 
-  // 3) dark theme screenshot
+  // 3) light theme screenshot (dark is the standard)
   if (!NO_SHOTS) {
-    const { ctx, page, log } = await openPage('en', mobile, { dark: true });
-    judge('en/dark', log, null);
-    await page.screenshot({ path: path.join(shotsDir, 'en-dark-mobile.png'), fullPage: true }).catch(() => { });
+    const { ctx, page, log } = await openPage('en', mobile, { light: true });
+    judge('en/light', log, null);
+    await page.screenshot({ path: path.join(shotsDir, 'en-light-mobile.png'), fullPage: true }).catch(() => { });
     await ctx.close();
   }
 

@@ -9,7 +9,7 @@
  * "search in this list" box and the language switch. Words: tile names from shared/home-strings.js, page texts from
  * tools/hub-strings.json (both checked here: same keys, same placeholders in all 12 languages).
  * Run after tools/build_catalog.js. Generated files: never edit by hand. */
-'use strict';
+'use strict'; const SEO = require('./seo.js');
 const fs = require('fs'), path = require('path');
 const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F = require('./forms'), X = require('./letters'), Y = require('./speeches'), K = require('./calendar'), B = require('./site_blocks');
 const { ROOT, SITE, LANGS, NATIVE, LOCALE, esc, json, fill, loc, brandOf } = B;
@@ -153,8 +153,9 @@ function page(h, l) {
   const conf = { id: h.id, lang: l, n, s: { none: ui.none, tools_n: ui.tools_n, wa_hub: title + ' {url}' } };
 
   return `<!doctype html>
-<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}">
+${SEO.htmlTag(l, { cat: h.kind === 'cat' ? h.cat || h.id : '' })}
 <head>
+  ${SEO.THEME}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>

@@ -1,6 +1,6 @@
 /* The frame around a built page in one language (charts/, learn/, forms/): head, share tags, crumbs, language links, scripts.
    Used by tools/build_charts.js and tools/build_learn.js. The look is shared/hub.css + shared/chart.css. */
-'use strict';
+'use strict'; const SEO = require('./seo.js');
 const fs = require('fs'), path = require('path');
 const B = require('./site_blocks');
 const { ROOT, SITE, NATIVE, LOCALE, esc, json, brandOf } = B;
@@ -13,8 +13,9 @@ function shell(o) {
   const { l, up, url, L, title, desc, og } = o, last = o.crumbs.length - 1, sep = ' <span aria-hidden="true">›</span> ';
   const others = o.langs.filter(x => x !== l).map(x => `<a href="${L.url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${NATIVE[x]}</a>`).join(' ');
   return `<!doctype html>
-<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}">
+${SEO.htmlTag(l, { cat: o.cat })}
 <head>
+  ${SEO.THEME}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>

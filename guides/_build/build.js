@@ -6,7 +6,7 @@
  * Article + BreadcrumbList + HowTo + FAQPage); picking another language opens that language's page.
  *   node guides/_build/build.js [--langs en,hi]
  * Then: node guides/_build/verify.js */
-'use strict';
+'use strict'; const SEO = require('../../tools/seo.js');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = require('./structure.js');
 const LET = require('./letters.js'); const FILES = require('./files.js');
@@ -132,8 +132,9 @@ function head(id, L, P, title, desc, og, jsonld) {
   const alts = LANGS.map(x => `  <link rel="alternate" hreflang="${x}" href="${S.pageUrl(id, x)}">`).join('\n') +
     `\n  <link rel="alternate" hreflang="x-default" href="${S.pageUrl(id, 'en')}">`;
   return `<!doctype html>
-<html lang="${L}" dir="${L === 'ur' ? 'rtl' : 'ltr'}">
+${SEO.htmlTag(L)}
 <head>
+  ${SEO.THEME}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>window.EDU_PAGE_LANG = '${L}'; window.EDU_LANG_URLS = ${JSON.stringify(Object.fromEntries(LANGS.map(x => [x, S.pageUrl(id, x)])))};

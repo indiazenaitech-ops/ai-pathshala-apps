@@ -126,5 +126,10 @@ function withRelated(html, block) {
   if (!block || !/<\/main>/i.test(clean)) return clean;
   return clean.replace(/(<\/main>[ \t]*\r?\n?)/i, (m) => m + block);
 }
+
+/* the <html> tag and the one line of script that go with it: dark glass is the standard look, light for people who picked it (no flash of the
+   other one). cat = the colour of the page (shared/edu.css, --holo); app = an app page (shared/edu.js, "the tool fills the screen") */
+function htmlTag(l, o) { o = o || {}; return `<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}" data-theme="dark"${o.cat ? ` data-cat="${o.cat}"` : ''}${o.app ? ' data-app' : ''}>`; }
+const THEME = `<script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>`;
 
-module.exports = { title, related, relatedBlock, withRelated, withStaticTitle, aboutBlock, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };
+module.exports = { htmlTag, THEME, title, related, relatedBlock, withRelated, withStaticTitle, aboutBlock, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };

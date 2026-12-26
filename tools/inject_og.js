@@ -61,6 +61,7 @@ function block(m, html) {
   const outside = html.replace(BLOCK_RE, '');
   const lines = [
     START,
+    SEO.THEME,
     `<link rel="canonical" href="${url}">`,
     /* the static <title> is written for search engines in English: shared/edu.js keeps it while the page is in English */
     `<meta name="edu-title-lang" content="en">`,
@@ -127,6 +128,7 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   /* function replacers: a '$' in a title or description must never be read as a replacement pattern */
   let next = BLOCK_RE.test(html) ? html.replace(BLOCK_RE, () => b) : html.replace(/([ \t]*)<\/head>/i, (m0, ind) => b + ind + '</head>');
   /* the page title people see in search results, and the links to six tools of the same kind under the app */
+  next = next.replace(/<html[^>]*>/i, () => SEO.htmlTag('en', { cat: m.category, app: true }));
   next = next.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${attr(SEO.title(m, 'en', 'AI Pathshala'))}</title>`);
   next = SEO.withRelated(next, SEO.relatedBlock(m, LINKABLE, 'en'));
   /* December 2026: the English page also carries its text in the HTML (the language pages already did, see

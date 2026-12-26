@@ -50,10 +50,10 @@ function localize(html, l, prefix, headLines, title) {
     .replace(/[ \t]*<meta (?:name|property)="(?:description|og:[^"]*|twitter:[^"]*)"[^>]*>\r?\n?/g, '')
     .replace(/[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>\r?\n?/g, '')
     .replace(/[ \t]*<script>window\.EDU_LANG_URLS[\s\S]*?<\/script>\r?\n?/g, '')
-    .replace(/<html[^>]*>/i, `<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}">`)
+    .replace(/<html[^>]*>/i, m => SEO.htmlTag(l, { cat: (m.match(/data-cat="([^"]*)"/) || [])[1], app: / data-app/.test(m) })).split(SEO.THEME).join('')
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`)
     .replace(/(\s(?:src|href)=")([^"]*)(")/g, (m, a, u, b) => isRel(u) ? a + prefix + u + b : m);
-  h = h.replace(/(<title>[\s\S]*?<\/title>)/i, (m) => m + '\n  ' + GEN + '\n' + headLines.map(x => '  ' + x).join('\n'));
+  h = h.replace(/(<title>[\s\S]*?<\/title>)/i, (m) => m + '\n  ' + GEN + '\n  ' + SEO.THEME + '\n' + headLines.map(x => '  ' + x).join('\n'));
   return h;
 }
 
@@ -175,12 +175,12 @@ for (const [file, global, strFile] of SITE_PAGES) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brandOf[l], item: SITE + (l === 'en' ? '' : l + '/') }, { '@type': 'ListItem', position: 2, name: (T[l] && T[l].page_title) || T.en.page_title || title, item: L.url(l) }] }] });
   const enTitle = fillNums(T.en.doc_title, file), enDesc = fillNums(T.en.doc_desc, file);
   const ownLd = /<script type="application\/ld\+json">/.test(src.replace(/[ \t]*<!-- lang-links:start[^>]*-->[\s\S]*?<!-- lang-links:end -->/, ''));
-  const enBlock = [LANG_START, ...L.tags, `<script>window.EDU_LANG_URLS = ${json(L.map)};</script>`,
+  const enBlock = [LANG_START, SEO.THEME, ...L.tags, `<script>window.EDU_LANG_URLS = ${json(L.map)};</script>`,
     ...(ownLd ? [] : [`<script type="application/ld+json">${pageLd('en', enTitle, enDesc)}</script>`]), LANG_END].map(x => '  ' + x).join('\n');
   const re = /[ \t]*<!-- lang-links:start[^>]*-->[\s\S]*?<!-- lang-links:end -->/;
   const enNext = re.test(src) ? src.replace(re, () => enBlock) : src.replace(/([ \t]*<link rel="canonical"[^>]*>)/, (m) => m + '\n' + enBlock);
   /* the English page's own title and description always match the string table (people edit the strings, not the HTML) */
-  let enOut = enNext.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(enTitle)}</title>`)
+  let enOut = enNext.replace(/<html[^>]*>/i, () => SEO.htmlTag('en')).replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(enTitle)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/i, (m, a, b) => a + esc(enDesc) + b)
     .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/gi, (m, a, b) => a + esc(enTitle) + b)
     .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")/gi, (m, a, b) => a + esc(enDesc) + b);
