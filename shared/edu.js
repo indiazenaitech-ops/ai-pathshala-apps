@@ -993,7 +993,7 @@
     kids.forEach(function (d) { if (d.tagName !== 'DETAILS' || d.getAttribute('data-edu-pane') || how.indexOf(d) >= 0) return; var k = d.querySelector('summary [data-i18n], summary[data-i18n]'); if (HELP.test(d.id) || HELP.test(d.className) || (k && HELP.test(k.getAttribute('data-i18n')))) how.push(d); });
     var intro = main.querySelector('.edu-intro'), h = sheet('how', 'help');
     if (intro) h.appendChild(intro);
-    var paper = how.filter(function (d) { return !d.closest('.no-print') && (d.tagName !== 'DETAILS' || d.open); }).map(function (d) { var m = document.createComment('how'); d.parentNode.insertBefore(m, d); return [d, m, null]; });
+    var paper = how.filter(function (d) { return !d.closest('.no-print') && (d.tagName !== 'DETAILS' || d.open || d.hasAttribute('data-edu-print')); }).map(function (d) { var m = document.createComment('how'); d.parentNode.insertBefore(m, d); return [d, m, null]; });
     how.forEach(function (d, i) { if (d.tagName === 'DETAILS' && !i) { d.open = true; var k = d.querySelector('summary [data-i18n], summary[data-i18n]'); if (k && /^h?_?(help|how)/.test(k.getAttribute('data-i18n'))) d.classList.add('edu-lone'); } h.appendChild(d); });      /* the tab's own heading says "How to use" already */
     if (!h.children.length) { pane.sheets.how.el.remove(); delete pane.sheets.how; }
     /* on paper a help block that was in sight stands where it was written, not in its (never printed) tab */
@@ -1029,37 +1029,43 @@
     paneShow('tool');
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pane.now !== 'tool' && !e.defaultPrevented && !document.querySelector('.edu-modal, dialog[open]')) paneShow('tool', true); });
     /* a link or a script that opens the help brings its tab to the front */
-    var touched = 0; ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { touched = Date.now(); }, true); });
-    document.addEventListener('toggle', function (e) { if (e.target.open && Date.now() - touched < 500) paneReveal(e.target); }, true);
+    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { touched = Date.now(); }, true); });
+    /* a tool's own keys rest while a tab lies over it (Escape still closes the tab) */
+    document.body.addEventListener('keydown', function (e) { if (pane.now !== 'tool' && e.key !== 'Escape' && (window.innerWidth < 900 || (e.target.closest && e.target.closest('.edu-sheet')))) e.stopPropagation(); });
+    document.addEventListener('toggle', function (e) { if (e.target.open && Date.now() - touched < 500 && (pane.now !== 'tool' || e.target.closest('.edu-sheet'))) paneReveal(e.target); }, true);        /* a box a script opens elsewhere in the tool changes nothing */
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'), to = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1)); if (to) paneReveal(to); });
     document.documentElement.classList.add('edu-panes');
   }
   /* ---- parts of a long tool, one at a time on a phone: data-edu-view="string key" on two or more blocks (blocks with the same key belong together; no key =
      the block's own heading). A row of buttons stays at the top. On a wide screen nothing changes: everything is in sight. A block the script un-hides comes to
      the front by itself, and so does one it scrolls to. By hand: EDU.pane.reveal(element). */
-  var views = { list: [], now: '', bar: null };
+  var views = { list: [], now: '', bar: null, box: null }, touched = 0;
   function viewKey(e) { var k = e.getAttribute('data-edu-view'), h = !k && e.querySelector('h2[data-i18n], h3[data-i18n], h2 [data-i18n], h3 [data-i18n]'); return k || (h && h.getAttribute('data-i18n')) || ''; }
-  function viewThere(e) { return !e.hidden && e.style.display !== 'none'; }
+  function viewThere(e) { for (var p = e; p && p !== views.box; p = p.parentElement) if (p.hidden || p.style.display === 'none') return false; return true; }        /* a part inside a hidden block is not there either */
+  function viewTop() { var b = views.bar, y; b.style.position = 'static'; y = b.getBoundingClientRect().top; b.style.position = ''; return y; }        /* where the row stands when it does not stick */
   function viewShow(k, by) {
-    if (!views.bar) return; var was = views.now; views.now = k;
+    if (!views.bar) return; var was = views.now, seen = 0; views.now = k;
     views.list.forEach(function (v) { v.el.classList.toggle('edu-view-off', v.key !== k); });
     $$('button', views.bar).forEach(function (b) {
       var bk = b.getAttribute('data-view'), on = bk === k; b.setAttribute('aria-pressed', String(on));
       b.hidden = !views.list.some(function (v) { return v.key === bk && viewThere(v.el); });
+      if (!b.hidden) seen++;
       if (on && by && b.offsetParent) views.bar.scrollLeft += b.getBoundingClientRect().left - views.bar.getBoundingClientRect().left - 40;
     });
+    views.bar.hidden = seen < 2;        /* one part alone needs no row of parts */
     if (was === k || !by) return;
-    var top = views.mark.getBoundingClientRect().top, head = shell.top ? shell.top.offsetHeight : 0;
+    var top = viewTop(), head = shell.top ? shell.top.offsetHeight : 0;
     if (views.bar.offsetParent && top < head) window.scrollTo(0, window.pageYOffset + top - head);
     try { window.dispatchEvent(new Event('resize')); } catch (e) { }        /* drawings measure their place again */
   }
   function viewReveal(e) { for (var i = 0; i < views.list.length; i++) if (views.list[i].el.contains(e)) { if (views.list[i].key !== views.now) viewShow(views.list[i].key, true); return; } }
   function viewsInit(main) {
-    var list = $$('[data-edu-view]', main).filter(function (e) { return !e.closest('.edu-sheet'); }).map(function (e) { return { el: e, key: viewKey(e), on: viewThere(e) }; }).filter(function (v) { return v.key; }), keys = [];
+    var list = $$('[data-edu-view]', main).filter(function (e) { return !e.closest('.edu-sheet'); }).map(function (e) { return { el: e, key: viewKey(e), on: true }; }).filter(function (v) { return v.key; }), keys = [];
     list.forEach(function (v) { if (keys.indexOf(v.key) < 0) keys.push(v.key); });
     if (keys.length < 2) return;
     var at = list[0].el, box = at.parentNode;
     while (box !== main && !list.every(function (v) { return box.contains(v.el); })) { at = box; box = box.parentNode; }
+    views.box = box; list.forEach(function (v) { v.on = viewThere(v.el); });
     views.list = list; views.mark = el('i', { class: 'edu-views-mark', 'aria-hidden': 'true' });
     views.bar = el('div', { class: 'edu-views no-print', role: 'group', 'data-i18n-aria-label': 'pane_label', 'aria-label': t('pane_label') });
     keys.forEach(function (k) { views.bar.appendChild(el('button', { type: 'button', 'data-view': k, onclick: function () { viewShow(k, true); } }, el('span', { 'data-i18n': k, text: t(k) }))); });
@@ -1072,8 +1078,9 @@
         var come = null; list.forEach(function (v) { var on = viewThere(v.el); if (on && !v.on) come = come || v; v.on = on; });
         if (come) viewShow(come.key, true); else viewShow(list.some(function (v) { return v.key === views.now && v.on; }) ? views.now : first());
       });
-      list.forEach(function (v) { mo.observe(v.el, { attributes: true, attributeFilter: ['hidden', 'style'] }); });
+      var eyed = []; list.forEach(function (v) { for (var p = v.el; p && p !== box; p = p.parentElement) if (eyed.indexOf(p) < 0) { eyed.push(p); mo.observe(p, { attributes: true, attributeFilter: ['hidden', 'style'] }); } });
     }
+    var foc = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function () { if (Date.now() - touched < 1500) viewReveal(this); return foc.apply(this, arguments); };        /* "this field is missing": bring its part to the front first */
     var into = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { viewReveal(this); return into.apply(this, arguments); };
   }
   function paneShow(name, moveFocus) {
