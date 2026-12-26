@@ -46,6 +46,28 @@ EDU_ART.add({
     g.at(x, y, 0, s, function () { var K = [-.25, 0, .25, 0, .22, -.11, .15, -.14, .22, -.36, .19, -.6, .08, -.77, -.02, -.82, -.04, -.92, -.11, -.8, -.2, -.7, -.33, -.5, -.29, -.41, -.2, -.42, -.07, -.5, -.05, -.42, -.17, -.28, -.17, -.14, -.22, -.11];
       g.x.save(); g.x.globalCompositeOperation = 'destination-out'; g.path(K, true); g.x.globalAlpha = 1; g.x.fill(); g.x.restore(); g.poly(K, { hi: 1, w: .04, fill: .28 }).line(-.17, -.14, .15, -.14, { hi: 1, w: .03 }).disc(-.12, -.64, .028, { hi: 1 }).line(.09, -.66, .12, -.48, .1, -.32, { w: .025 }); });
   },
+  'colouring-book': function (g) {
+    var u = g.loop(9), n = Math.min(5, Math.floor(u * 7)), v = u * 7 - n, gone = Math.min(1, (1 - u) * 10), i, k, cx = .06, cy = -.2, rx = .6, ry = .4;
+    var Y = function (x) { return ry * Math.sqrt(Math.max(0, 1 - Math.pow((x - cx) / rx, 2))); };
+    var slice = function (a, b) { var p = [], j, x; for (j = 0; j <= 12; j++) { x = a + (b - a) * j / 12; p.push(x, cy - Y(x)); } for (j = 12; j >= 0; j--) { x = a + (b - a) * j / 12; p.push(x, cy + Y(x)); } return p; };
+    var PART = [
+      { p: [-.5, cy, -.86, cy - .36, -.76, cy, -.86, cy + .36], x: -.7, y: cy, c: 0 },
+      { p: slice(cx - rx, -.2), x: -.32, y: cy, c: 1 },
+      { p: slice(-.2, .16), x: -.02, y: cy + .06, c: 2 },
+      { p: slice(.16, cx + rx), x: .36, y: cy + .16, c: 1 },
+      { p: [-.24, cy - .345, -.21, -.68, -.12, -.79, 0, -.84, .1, -.85, .14, -.8, .15, -.7, .2, -.6, .3, cy - .365], x: .02, y: -.7, c: 0 }], LOOK = [{ a: .95 }, { a: .5 }, { hi: 1, a: .95 }];
+    PART.forEach(function (q, k) {                                                    /* the colour spreads from where the crayon stands */
+      var r = k < n ? 1 : k === n ? g.ease((v - .35) * 1.9) : 0; if (r <= 0) return; g.x.save(); g.path(q.p, true); g.x.clip(); g.ring(q.x, q.y, r * .9, { w: .001, fill: LOOK[q.c].a * gone, hi: LOOK[q.c].hi }); g.x.restore();
+    });
+    PART.forEach(function (q) { g.poly(q.p, { w: .04 }); });
+    g.disc(.42, -.3, .05, { hi: 1 }).arc(.47, -.12, .1, .5, 1.9, { w: .035 });
+    for (i = 0; i < 2; i++) { k = g.loop(5, i * .5); g.ring(.8 + .03 * Math.sin(k * 9), g.mix(-.3, -.82, k), .035 + .02 * k, { w: .025, a: Math.sin(k * 3.14) }); }
+    for (i = 0; i < 3; i++) { var on = n < 5 && PART[n].c === i; g.ring(-.6 + i * .46, .66, on ? .15 : .12, { w: .035, fill: LOOK[i].a, hi: LOOK[i].hi }); if (on) g.ring(-.6 + i * .46, .66, .21, { w: .025, hi: 1 }); }
+    var A = PART[Math.max(0, Math.min(4, n - 1))], B = PART[Math.min(4, n)], m = n === 0 ? 1 : g.ease(v * 3), x = g.mix(A.x, B.x, m), y = g.mix(A.y, B.y, m) + .02 * Math.sin(g.t * 7);   /* the crayon, its tip on the part */
+    if (n === 5) { m = g.ease(v * 1.4); x = g.mix(PART[4].x, .4, m); y = g.mix(PART[4].y, .3, m); }
+    if (n === 0) { m = g.ease(v * 3); x = g.mix(.4, B.x, m); y = g.mix(.3, B.y, m); }
+    g.at(x, y, -.62, 1, function () { g.poly(0, 0, -.07, .15, -.07, .52, .07, .52, .07, .15, { w: .035, hi: 1, fill: .3 }).line(-.07, .15, .07, .15, { w: .03, hi: 1 }).line(-.07, .42, .07, .42, { w: .025, hi: 1 }); });
+  },
   'four-baskets': function (g) {
     var s = g.steps(4, 1.7), f = Math.min(1, g.loop(6.8) * 14, (1 - g.loop(6.8)) * 14), i, k, P = [[-.48, -.42], [.48, -.42], [-.48, .68], [.48, .68]];
     var sign = function (n, x, y, r, o) { if (n === 0) g.ring(x, y, r, o); else if (n === 1) g.box(x, y, r * 1.8, r * 1.8, .02, o); else if (n === 2) g.poly(x, y - r * 1.1, x + r * 1.1, y + r * .8, x - r * 1.1, y + r * .8, o); else g.poly(x, y - r * 1.25, x + r * 1.05, y, x, y + r * 1.25, x - r * 1.05, y, o); };

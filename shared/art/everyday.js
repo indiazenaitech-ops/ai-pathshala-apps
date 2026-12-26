@@ -220,6 +220,28 @@
 
 /* second half: period-calendar to yoga-timer */
 EDU_ART.add({
+  'emergency-card': function (g) {
+    var u = g.loop(4.5), ring = g.loop(2.25), on = ring < .55 ? Math.sin(ring / .55 * Math.PI) : 0, shake = Math.sin(ring * 2 * Math.PI * 9) * .1 * on, i, beat = [-.62, .57, -.34, .57, -.25, .47, -.15, .7, -.04, .3, .08, .78, .17, .57, .62, .57], o = 1 - g.ease((u - .86) / .14);
+    g.box(0, .4, 1.6, .98, .13, { w: .05, fill: .08 });
+    g.line(-.8, .19, .8, .19, { a: .45, w: .03 }); g.text('SOS', -.45, .045, .24);
+    g.curve(function (k) { var a = k * 2 * Math.PI; return [.55 + Math.sin(a) * Math.pow(Math.sin(a / 2), 1.4) * .08, .045 - Math.cos(a) * .085]; }, { w: .035, fill: .5 });
+    g.trace(beat, g.ease(u / .62), { hi: 1, w: .05, a: o }); if (u < .66) g.spark(beat, g.ease(u / .62), .04);
+    g.at(0, -.52, -.35 + shake, 1, function () {
+      g.arc(0, .22, .36, -Math.PI * .84, -Math.PI * .16, { hi: 1, w: .07 });
+      g.at(-.33, .06, .28, 1, function () { g.box(0, 0, .17, .2, .05, { hi: 1, w: .03, fill: .9 }); }); g.at(.33, .06, -.28, 1, function () { g.box(0, 0, .17, .2, .05, { hi: 1, w: .03, fill: .9 }); });
+    });
+    for (i = 0; i < 2; i++) { g.arc(.1, -.52, .46 + i * .16, -.62, .12, { hi: 1, a: on * (1 - i * .35), w: .04 }); g.arc(-.1, -.46, .46 + i * .16, Math.PI - .12, Math.PI + .62, { hi: 1, a: on * (1 - i * .35), w: .04 }); }
+  },
+  'japa-counter': function (g) {
+    var n = 16, s = g.steps(n, .5), i, a, x, y, on, now = s[0], u = s[1], PI = Math.PI, press = u < .3 ? g.ease(u / .3) : 1 - g.ease((u - .3) / .5), full = now === n - 1 ? g.ease(u * 2) : 0;
+    g.ring(0, 0, .7, { a: .3, w: .025 });
+    for (i = 0; i < n; i++) {
+      a = -PI / 2 + i / n * 2 * PI; x = Math.cos(a) * .7; y = Math.sin(a) * .7; on = i < now ? 1 : i === now ? g.ease(u * 4) : now === 0 ? 1 - g.ease(u * 3) : 0;
+      if (on > 0) g.disc(x, y, (.085 + (i === now ? .035 * press : 0)) * (.5 + .5 * on), { hi: i === now || full > 0, a: on }); if (on < 1) g.ring(x, y, .085, { a: .55 * (1 - on), w: .035 });
+    }
+    g.text(String(now + 1), 0, .03, .58, { hi: 1 });
+    g.ring(0, 0, g.mix(.32, .52, u), { hi: 1, a: .5 * (1 - u) * (u > .02 ? 1 : 0), w: .03 });
+  },
   'period-calendar': function (g) {
     var i, a, u = g.loop(8.4), d, b = 1 + .1 * g.wave(2.8);
     for (i = 0; i < 28; i++) { a = i / 28 * 6.2832 - 1.5708; d = Math.abs(((u * 28 - i + 42) % 28) - 14); if (i < 5) g.disc(.78 * Math.cos(a), .78 * Math.sin(a), .075, { hi: 1 }); else g.disc(.78 * Math.cos(a), .78 * Math.sin(a), .038 + .02 * Math.max(0, 1 - d / 2), { a: .75 }); }
@@ -310,6 +332,14 @@ EDU_ART.add({
     var K = [-.62, .2, -.5, -.3, -.3, -.66, -.2, -.5, -.36, -.05, -.62, .4, -.82, .3, -.6, .1, -.3, .1, -.16, -.12, -.16, .2, -.02, .16, .06, -.1, .08, .2, .2, .16, .28, -.1, .3, .18, .42, .14, .58, -.12, .5, .22, 0, .4, -.5, .5, -.3, .58, .1, .52, .56, .44], p = [], i, j, k, v, c, u = g.loop(6.5), o = 1 - g.ease((u - .88) / .1), q, n = K.length / 2;
     for (i = 0; i < n - 1; i++) for (j = 0; j < 7; j++) { v = j / 7; for (c = 0; c < 2; c++) { k = [Math.max(i - 1, 0), i, i + 1, Math.min(i + 2, n - 1)].map(function (m) { return K[m * 2 + c]; }); p.push(k[1] + .5 * v * (k[2] - k[0] + v * (2 * k[0] - 5 * k[1] + 4 * k[2] - k[3] + v * (3 * (k[1] - k[2]) + k[3] - k[0])))); } }
     g.line(-.86, .8, .86, .8, { w: .045, a: .5 }); q = g.trace(p, g.ease(u / .62), { hi: 1, w: .06, a: o }); g.at(q[0], q[1], .5, 1, function () { g.poly(0, 0, -.1, -.22, .1, -.22, { w: .045, fill: .3, a: o * Math.min(1, u * 20) }).line(-.1, -.22, -.1, -.56, .1, -.56, .1, -.22, { w: .045, a: o * Math.min(1, u * 20) }); });
+  },
+  'size-finder': function (g) {
+    var s = g.steps(3, 3), u = s[1], R = [.34, .5, .42][s[0]], n = ['8', '20', '14'][s[0]], a = g.ease(u / .1) * g.ease((1 - u) / .08), k = g.ease((u - .12) / .46), fit = g.ease((u - .56) / .1) * a, r = g.mix(.1, R - .055, k), y = -.12, T = y - R - .07, m = -.76 + r * 3.1, i;
+    g.ring(0, y, r, { hi: 1, w: .035, fill: .22 + .3 * fit, a: a });
+    g.ring(0, y, R, { w: .045, a: a }).ring(0, y, R + .085, { w: .045, a: a }).poly(-.14, T - .09, -.08, T - .16, .08, T - .16, .14, T - .09, 0, T + .04, { w: .04, fill: .3, a: a, hi: fit > .5 ? 1 : 0 });
+    if (fit > 0) g.text(n, 0, y, .4, { hi: 1, a: fit }); else g.line(-r, y, r, y, { hi: 1, w: .03, a: a });
+    g.box(0, .73, 1.76, .32, .05, { w: .045, fill: .08 }); for (i = 0; i < 16; i++) g.line(-.76 + i * .101, .58, -.76 + i * .101, i % 5 ? .66 : .75, { w: .028, a: .75 });
+    g.line(-.76, .82, m, .82, { hi: 1, w: .035, a: a }).line(m, .55, m, .89, { hi: 1, w: .05, a: a });
   },
   'smart-summarizer': function (g) {
     var i, u, y, w, a, k; g.line(-.84, -.3, -.13, .16, -.13, .38, { w: .05 }).line(.84, -.3, .13, .16, .13, .38, { w: .05 });
