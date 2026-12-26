@@ -299,7 +299,9 @@ async function run() {
     page.on('response', r => { if (r.status() >= 400) log.failed.push(r.status() + ' ' + r.url()); });
     page.on('requestfailed', r => log.failed.push('FAILED ' + r.url() + ' ' + (r.failure() || {}).errorText));
     const url = (opts.file ? 'file:///' + path.join(ROOT, pageRel).replace(/\\/g, '/') : base + pageRel) + (lang ? `?lang=${lang}` : '');
-    if (opts.light) await page.addInitScript(() => localStorage.setItem('edu.theme', 'light'));
+    if (opts.light) await page.addInitScript(() => { if (window === window.top) localStorage.setItem('edu.theme', 'light'); });        /* not in a tool's locked preview frame, which has no storage */
+    /* a window that becomes narrow moves its settings into the Settings tab a moment later: nobody presses anything within that moment */
+    { const size = page.setViewportSize.bind(page); page.setViewportSize = async v => { await size(v); await page.waitForTimeout(250); }; }
     /* a test that presses something inside a tab (how to use, settings, more) opens that tab first, as a visitor does */
     if (!isHome) for (const k of ['click', 'dblclick', 'fill', 'check', 'uncheck', 'selectOption', 'hover', 'tap', 'type', 'press', 'focus', 'setInputFiles']) {
       const real = page[k].bind(page);
