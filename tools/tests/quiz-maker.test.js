@@ -37,6 +37,7 @@ module.exports = async function ({ page, lang, expect, t, log }) {
     const want2 = await page.evaluate((L) => window.APP_STRINGS[L].err_no_text, L2);
     expect((await page.textContent('#edMsg')).trim() === want2, 'editor error message follows a language change (it stayed in the old language)');
     await page.selectOption('#edu-lang', lang);
+    await page.evaluate(() => EDU.pane.reveal('#qList'));      /* the list is another part of the tool than the editor */
     await page.waitForSelector('#qList .qitem');
   }
   expect(await count('#qList .qitem') === 5, 'nothing added for an empty question');

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/question-paper-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/question-paper-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/question-paper-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/question-paper-maker/">
@@ -131,17 +132,24 @@
       .p-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .p-opts.one { grid-template-columns: minmax(0, 1fr); }
     }
+    @media screen and (max-width: 899px) {      /* phones: short boxes side by side, the paper closer to its buttons */
+      .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+      #actsCard { gap: 8px; } #actsCard .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #actsCard .btn > span[aria-hidden] { display: none; } #actsCard .btn { white-space: normal; overflow-wrap: anywhere; padding-inline: 8px; font-size: .92rem; line-height: 1.2; }
+    }
+    @media screen and (min-width: 900px) {      /* the buttons in two short rows above the paper */
+      #actsCard { display: flex; flex-flow: row wrap; gap: 8px; padding: 12px; } #actsCard .actions { display: contents; } #actsCard .hint { flex: 1 1 40%; margin: 0; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">வினாத்தாள் மேக்கர்</h1>
     <p class="edu-intro" data-i18n="intro">பிரிவுகள், மதிப்பெண்கள், விடைக்குறிப்பு ஆகியவற்றுடன் நேர்த்தியான வினாத்தாளை உருவாக்கி, A4-இல் அச்சிடுங்கள் அல்லது PDF ஆகச் சேமியுங்கள். எந்த மொழியிலும் வினாக்களை எழுதலாம். எதுவும் உங்கள் சாதனத்தை விட்டு வெளியே போகாது.</p>
     <p class="callout accent small" id="sampleNote" data-i18n="sample_note">இது ஒரு மாதிரி வினாத்தாள். எதையும் மாற்றலாம், அல்லது கீழே இருந்து வெற்று வினாத்தாளைத் தொடங்கலாம்.</p>
 
     <div class="qp-layout">
       <div class="stack qp-edit">
-        <section class="card stack" aria-labelledby="hHead">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hHead">
           <h2 id="hHead" data-i18n="h_head">வினாத்தாளின் தலைப்பு</h2>
           <label class="field"><b data-i18n="f_school">பள்ளியின் பெயர்</b><input type="text" id="fSchool" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
           <label class="field"><b data-i18n="f_exam">தேர்வின் பெயர்</b><input type="text" id="fExam" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
@@ -160,7 +168,7 @@
           <label class="check"><input type="checkbox" id="optName"> <span data-i18n="opt_name">மாணவர் பெயர், பதிவு எண்ணுக்கான கோடுகளைச் சேர்</span></label>
         </section>
 
-        <section class="card stack" aria-labelledby="hInstr">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hInstr">
           <h2 id="hInstr" data-i18n="h_instr">பொது அறிவுரைகள்</h2>
           <label class="check"><input type="checkbox" id="instrOn"> <span data-i18n="instr_show">அறிவுரைகளை வினாத்தாளில் அச்சிடு</span></label>
           <label class="field"><span data-i18n="instr_hint">ஒரு வரியில் ஒரு அறிவுரை எழுதுங்கள்.</span>
@@ -168,12 +176,17 @@
           </label>
         </section>
 
-        <div id="sections" class="stack"></div>
-        <button type="button" class="btn w100" id="secAdd"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">பிரிவைச் சேர்</span></button>
+        <div id="sections" class="stack" data-edu-view="q_text"></div>
+        <button type="button" class="btn w100" id="secAdd" data-edu-view="q_text"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">பிரிவைச் சேர்</span></button>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="q_text">
           <div class="callout" id="total" aria-live="polite"></div>
           <p class="callout warning small" id="warnEmpty" hidden></p>
+        </section>
+      </div>
+
+      <div class="stack qp-side" id="sideCol" data-edu-view="tab_paper">
+        <section class="card stack" id="actsCard">
           <div class="actions">
             <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">அச்சிடு அல்லது PDF ஆகச் சேமி</span></button>
             <button type="button" class="btn btn-accent" id="btnPrintKey"><span aria-hidden="true">🗝</span> <span data-i18n="btn_print_key">விடைக்குறிப்பை அச்சிடு</span></button>
@@ -189,9 +202,6 @@
           <p class="hint" data-i18n="print_tip">அச்சு சாளரத்தில் A4 தாளைத் தேர்ந்தெடுங்கள். PDF வேண்டுமென்றால் அச்சுப்பொறிக்குப் பதிலாக Save as PDF என்பதைத் தேர்ந்தெடுங்கள்.</p>
           <p class="hint" data-i18n="saved_local"></p>
         </section>
-      </div>
-
-      <div class="stack qp-side">
         <div class="seg" role="group" id="viewSeg">
           <button type="button" id="view-paper" data-view="paper" data-i18n="tab_paper">வினாத்தாள்</button>
           <button type="button" id="view-key" data-view="key" data-i18n="tab_key">விடைக்குறிப்பு</button>

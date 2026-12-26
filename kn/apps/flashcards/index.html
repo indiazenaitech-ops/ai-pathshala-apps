@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/flashcards/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/flashcards/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/flashcards/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/flashcards/">
@@ -59,14 +60,8 @@
     .fc-box-bar span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
     .fc-cap { margin: 6px 0 0; }
     @media (max-width: 520px) {
-      .fc-boxes { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-      .fc-box {
-        display: grid; grid-template-columns: minmax(4.2em, auto) minmax(0, 1fr) 2.6em; grid-template-areas: "l e n";
-        align-items: center; gap: 4px 10px; text-align: start; padding: 5px 10px; border-top: 1px solid var(--border); border-inline-start: 6px solid var(--bc);
-      }
-      .fc-box-n { grid-area: n; text-align: end; font-size: 1.1rem; }
-      .fc-box-l { grid-area: l; font-size: .85rem; }
-      .fc-box-e { grid-area: e; font-size: .8rem; }
+      .fc-boxes { gap: 5px; }
+      .fc-box-e, .fc-cap { display: none; }
       .fc-box-bar { display: none; }
       .fc-stat > span { font-size: .74rem; }
     }
@@ -257,6 +252,16 @@
       #printArea { display: block !important; color: #000; background: #fff; }
       #printArea h1 { font-size: 18pt; margin: 0 0 4pt; }
       body { background: #fff; }
+    }
+    /* phones: deck, buttons and the study card on one screen; while a round runs, the round alone */
+    @media (max-width: 620px) {
+      .fc-deckbar { gap: 8px; padding: 12px; } .fc-deckrow { flex-wrap: nowrap; gap: 8px; } .fc-deckrow .field { flex: 1 1 0; min-width: 0; } .fc-dash { gap: 8px; }
+      .fc-stat { padding: 4px; } .fc-stat b { font-size: 1.2rem; }
+      .fc-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0; } .fc-tabs button { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .84rem; } .fc-tabs button span { max-width: 100%; overflow-wrap: anywhere; }
+      /* the match board and its buttons on one screen, 4 to 8 pairs */
+      .edu-main:has(#p-match:not([hidden])) .fc-deckbar { display: none; } #matchWrap { --rows: 6; padding: 12px; } #matchWrap:has([data-v="4"][aria-pressed="true"]) { --rows: 4; } #matchWrap:has([data-v="8"][aria-pressed="true"]) { --rows: 8; }
+      #matchWrap .fc-matchbar { gap: 8px; } #matchWrap:not(:fullscreen) .fc-tile { min-height: clamp(46px, calc((var(--edu-h) - 270px) / var(--rows) - 8px), 86px); padding: 4px 8px; }
+      .edu-main:has(#studySession:not([hidden])) .fc-deckbar, .edu-main:has(#p-quiz:not([hidden]) #quizRun:not([hidden])) .fc-deckbar { display: none; }
     }
   </style>
 </head>
@@ -455,7 +460,7 @@
             <button type="button" class="edu-iconbtn" id="fsMatch" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen">⛶</button>
           </div>
         </div>
-        <p class="muted small mb0" data-i18n="match_help">ಒಂದು ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಜೋಡಿಯನ್ನು. ಎಲ್ಲಾ ಜೋಡಿಗಳನ್ನು ಸಾಧ್ಯವಾದಷ್ಟು ಬೇಗ ಹೊಂದಿಸಿ.</p>
+        <p class="muted small mb0" data-edu-pane="how" data-i18n="match_help">ಒಂದು ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಜೋಡಿಯನ್ನು. ಎಲ್ಲಾ ಜೋಡಿಗಳನ್ನು ಸಾಧ್ಯವಾದಷ್ಟು ಬೇಗ ಹೊಂದಿಸಿ.</p>
         <p class="callout" id="matchEmpty" hidden></p>
         <div id="matchDone" class="callout success" hidden role="status"></div>
         <div class="fc-tiles" id="tiles"></div>

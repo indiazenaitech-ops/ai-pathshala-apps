@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/signature-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/signature-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/signature-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/signature-maker/">
@@ -80,19 +81,20 @@
     .sm-help li + li { margin-top: 8px; }
     .sm-help summary { cursor: pointer; font-weight: 700; min-height: 32px; }
     #photoThumb { max-width: 100%; max-height: 150px; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    @media (max-width: 899px) { .sm-layout { gap: 0; } .sm-side { gap: 10px; } #makeCard, .sm-side .card { padding: 12px; } }
   </style>
 </head>
 <body>
   <main id="app" data-busy="0" data-has="0">
 <h1 class="edu-static-title" id="edu-static-title">سگنیچر میکر</h1>
     <p class="edu-intro" data-i18n="intro">فارموں اور دستاویزات کے لیے صاف دستخط کی امیج بنائیں: ہاتھ سے بنائیں، کاغذ کی تصویر سے لیں، یا اپنا نام ٹائپ کریں۔</p>
-    <div class="callout success sm-priv">
+    <div class="callout success sm-priv" data-edu-pane="how">
       <strong data-i18n="priv_title">آپ کے دستخط اسی ڈیوائس پر رہتے ہیں</strong>
       <p data-i18n="priv_text">کچھ بھی اپلوڈ نہیں ہوتا۔ یہ صفحہ آپ کے دستخط محفوظ بھی نہیں کرتا: صفحہ بند کرتے ہی وہ ہٹ جاتے ہیں۔</p>
     </div>
 
     <div class="sm-layout">
-      <section class="card stack" id="makeCard" aria-labelledby="hMake">
+      <section class="card stack" id="makeCard" data-edu-view="vw_sign" aria-labelledby="hMake">
         <h2 class="sm-h"><span class="num" aria-hidden="true">1</span> <span id="hMake" data-i18n="h_make">اپنے دستخط بنائیں</span></h2>
         <div class="seg sm-seg" id="modeSeg" role="group" aria-labelledby="hMake">
           <button type="button" id="mode-draw" data-mode="draw" data-i18n="mode_draw">ہاتھ سے بنائیں</button>
@@ -145,7 +147,7 @@
         </div>
       </section>
 
-      <div class="sm-side">
+      <div class="sm-side" data-edu-view="download">
         <section class="card stack" id="lookCard" aria-labelledby="hLook">
           <h2 class="sm-h"><span class="num" aria-hidden="true">2</span> <span id="hLook" data-i18n="h_look">رنگ اور سائز</span></h2>
           <div class="field">
@@ -187,7 +189,7 @@
           </div>
           <p class="tiny muted mb0" data-i18n="jpg_note">PNG میں پس منظر شفاف رہتا ہے۔ JPG میں پس منظر ہمیشہ سفید ہوتا ہے۔</p>
           <p class="small mb0" id="status" aria-live="polite"></p>
-          <div class="callout warning">
+          <div class="callout warning" data-edu-pane="how">
             <strong data-i18n="private_title">اپنے دستخط نجی رکھیں</strong>
             <p class="small" style="margin:2px 0 0" data-i18n="private_text">دستخط کی امیج کا غلط استعمال ہو سکتا ہے۔ اسے وہیں شیئر کریں جہاں واقعی ضرورت ہو، اور جو کاپی کام کی نہ رہے اسے مٹا دیں۔</p>
           </div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ai-dictionary/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ai-dictionary/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ai-dictionary/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/ai-dictionary/">
@@ -190,6 +191,14 @@
       #glossary { display: block !important; color: #000; }
       body { background: #fff; }
     }
+    @media (max-width: 899px) {
+      .tabs { margin-top: 0; margin-bottom: 6px; }
+      .ad-layout { grid-template-areas: none; gap: 10px; } .ad-search, .ad-detail, .ad-filters, .ad-listwrap { grid-area: auto; }
+      .ad-layout .edu-views { margin: 0; } .ad-layout > .card { padding: 12px; }
+      .ad-chips, .ad-az { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding: 2px 12px; } .ad-chips .chip, .ad-az button { flex: none; } .ad-az { margin-top: 4px; } .ad-az button { min-width: 42px; min-height: 42px; }
+      .ad-filters > .field + .field { margin-top: 8px !important; } .ad-tools .btn-sm { min-height: 40px; }
+      .ad-list { max-height: none; }
+    }
   </style>
 </head>
 <body>
@@ -206,16 +215,16 @@
     <!-- ===== Dictionary ===== -->
     <section id="p-dict" role="tabpanel" aria-labelledby="tab-dict">
       <div class="ad-layout">
-        <div class="card ad-search">
+        <div data-edu-view="v_list" class="card ad-search">
           <label class="field"><span data-i18n="search_label">শব্দ খুঁজুন</span>
             <input type="search" id="ad-search" class="no-i18n" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </label>
           <p class="small muted" id="ad-status" aria-live="polite"></p>
         </div>
 
-        <div class="card ad-detail" id="detail" aria-live="polite"></div>
+        <div data-edu-view="v_meaning" class="card ad-detail" id="detail" aria-live="polite"></div>
 
-        <div class="card ad-filters">
+        <div data-edu-view="v_list" class="card ad-filters">
           <div class="field">
             <span id="lbl-topic" data-i18n="topic_label">বিষয়</span>
             <div class="ad-chips" id="topic-chips" role="group" aria-labelledby="lbl-topic"></div>
@@ -230,7 +239,7 @@
           </div>
         </div>
 
-        <div class="card ad-listwrap">
+        <div data-edu-view="v_list" class="card ad-listwrap">
           <ul class="ad-list" id="list" data-i18n-aria-label="list_aria"></ul>
         </div>
       </div>

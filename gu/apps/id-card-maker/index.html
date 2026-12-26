@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/id-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/id-card-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/id-card-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/id-card-maker/">
@@ -37,7 +38,8 @@
   <link rel="stylesheet" href="../../../apps/id-card-maker/../../shared/edu.css">
   <style>
     .idl { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
-    @media (max-width: 860px) { .idl { grid-template-columns: minmax(0, 1fr); } .id-side { order: -1; } }
+    @media (max-width: 860px) { .idl { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 861px) { .idl > .id-side { order: 1; } }
     @media (min-width: 861px) { .id-side { position: sticky; top: 70px; } }
     .card h2 { font-size: 1.12rem; margin-bottom: 4px; }
     .field input, .field select, .field textarea { width: 100%; }
@@ -94,6 +96,8 @@
     .pg .slot { position: absolute; overflow: hidden; }
     .pg .slot img { width: 100%; height: 100%; display: block; }
     .pg .marks { position: absolute; top: 0; left: 0; width: 210mm; height: 296.5mm; pointer-events: none; }
+    /* phones: the card and its buttons on one screen */
+    @media screen and (max-width: 860px) { .stage-box { padding: 10px; } .stage-box canvas { max-height: max(230px, calc(var(--edu-h) - 420px)); width: auto; } }
   </style>
 </head>
 <body>
@@ -103,8 +107,26 @@
     <p class="callout accent small" id="sampleNote" data-i18n="sample_note">આ નમૂનાની માહિતી છે. તમારી માહિતી લખશો એટલે તે જતી રહેશે.</p>
 
     <div class="split idl">
+      <div class="stack id-side">
+        <section class="card stack" data-edu-view="h_preview" aria-labelledby="hPrev">
+          <h2 id="hPrev" data-i18n="h_preview">તમારું કાર્ડ</h2>
+          <div class="stage-box"><canvas id="card" class="portrait" role="img"></canvas></div>
+          <div class="thumbs" id="thumbs" hidden></div>
+          <p class="hint" id="moreNote" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">PNG ડાઉનલોડ કરો</span></button>
+            <label class="field copies" id="copiesBox"><span data-i18n="copies">નકલો</span>
+              <input type="number" id="copies" min="1" max="100" value="1" inputmode="numeric">
+            </label>
+            <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">A4 પર છાપો</span></button>
+          </div>
+          <p class="small muted mb0" id="sheetInfo" aria-live="polite"></p>
+          <p class="callout small mb0" data-edu-pane="how" data-i18n="print_tip">પ્રિન્ટ વિન્ડોમાં A4 કાગળ અને 100% સ્કેલ પસંદ કરો. નાની નિશાનીઓ પર કાપો.</p>
+        </section>
+      </div>
+
       <div class="stack">
-        <section class="card stack" aria-labelledby="hOrg">
+        <section class="card stack" data-edu-view="h_org" aria-labelledby="hOrg">
           <h2 id="hOrg" data-i18n="h_org">શાળા કે ઑફિસ</h2>
           <div>
             <p class="flabel" data-i18n="type_label">કાર્ડ કોના માટે છે?</p>
@@ -139,7 +161,7 @@
           </label>
         </section>
 
-        <section class="card stack" aria-labelledby="hWho">
+        <section class="card stack" data-edu-view="h_who" aria-labelledby="hWho">
           <h2 id="hWho" data-i18n="h_who">કાર્ડ કોનું છે</h2>
           <div class="seg wide" role="group" aria-labelledby="hWho">
             <button type="button" id="mode-one" data-mode="one" data-i18n="mode_one">એક કાર્ડ</button>
@@ -199,7 +221,7 @@
           </div>
         </section>
 
-        <section class="card stack" aria-labelledby="hLook">
+        <section class="card stack" data-edu-view="h_preview" aria-labelledby="hLook">
           <h2 id="hLook" data-i18n="h_look">ડિઝાઇન</h2>
           <div>
             <p class="flabel" data-i18n="orient_label">કાર્ડનો આકાર</p>
@@ -214,24 +236,6 @@
           </div>
           <label class="check"><input type="checkbox" id="qrOn"> <span data-i18n="qr_show">ID નંબરનો QR કોડ ઉમેરો</span></label>
           <p class="hint" id="qrNote" hidden></p>
-        </section>
-      </div>
-
-      <div class="stack id-side">
-        <section class="card stack" aria-labelledby="hPrev">
-          <h2 id="hPrev" data-i18n="h_preview">તમારું કાર્ડ</h2>
-          <div class="stage-box"><canvas id="card" class="portrait" role="img"></canvas></div>
-          <div class="thumbs" id="thumbs" hidden></div>
-          <p class="hint" id="moreNote" hidden></p>
-          <div class="actions">
-            <button type="button" class="btn" id="btnPng"><span aria-hidden="true">⬇</span> <span data-i18n="btn_png">PNG ડાઉનલોડ કરો</span></button>
-            <label class="field copies" id="copiesBox"><span data-i18n="copies">નકલો</span>
-              <input type="number" id="copies" min="1" max="100" value="1" inputmode="numeric">
-            </label>
-            <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">A4 પર છાપો</span></button>
-          </div>
-          <p class="small muted mb0" id="sheetInfo" aria-live="polite"></p>
-          <p class="callout small mb0" data-i18n="print_tip">પ્રિન્ટ વિન્ડોમાં A4 કાગળ અને 100% સ્કેલ પસંદ કરો. નાની નિશાનીઓ પર કાપો.</p>
         </section>
       </div>
     </div>

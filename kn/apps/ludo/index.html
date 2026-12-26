@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ludo/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ludo/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ludo/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/ludo/">
@@ -64,7 +65,7 @@
     /* ---------- layout: phone = board, then dice; laptop = board | side panel ---------- */
     .ld-game { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; --pc: var(--ld-red); }
     @media (min-width: 900px) { .ld-game { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); } }
-    .ld-boardwrap { width: 100%; max-width: max(320px, calc(100vh - 150px)); margin-inline: auto; position: relative; }
+    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px)); margin-inline: auto; position: relative; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: manipulation; user-select: none; -webkit-user-select: none;
       border-radius: 12px; box-shadow: var(--shadow); background: var(--ld-board); -webkit-tap-highlight-color: transparent; }
     .ld-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -221,6 +222,10 @@
       #board { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .tok-ring, .tok-badge, .dest { display: none !important; }
     }
+    @media (max-width: 899px) {
+      .ld-game { gap: 10px; } .ld-side { gap: 10px; } .ld-side > * { order: 3; } .ld-side > .ld-turn { order: 1; padding-block: 8px; } .ld-side > .ld-tools { order: 2; }
+      .ld-boardwrap { max-width: max(280px, calc(var(--edu-h) - 250px)); }
+    }
   </style>
 </head>
 <body>
@@ -270,9 +275,9 @@
           <button type="button" class="btn" id="autoBtn" aria-pressed="true" data-i18n-title="auto_title"><span aria-hidden="true">⚡</span><span data-i18n="auto_move">ತಾನಾಗಿ ನಡೆ</span></button>
           <button type="button" class="btn" id="fsBtn"><span aria-hidden="true">⛶</span><span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="tiny muted ld-keys"><span data-i18n="keys_hint">ಕೀಗಳು: Space = ದಾಳ, 1–4 = ಕಾಯಿ ಚಲಿಸಿ</span> · <span aria-hidden="true">🔒 </span><span data-i18n="saved_local"></span></p>
+        <p class="tiny muted ld-keys" data-edu-pane="how"><span data-i18n="keys_hint">ಕೀಗಳು: Space = ದಾಳ, 1–4 = ಕಾಯಿ ಚಲಿಸಿ</span> · <span aria-hidden="true">🔒 </span><span data-i18n="saved_local"></span></p>
 
-        <div class="card ld-rules">
+        <div class="card ld-rules" data-edu-pane="how">
           <h2 data-i18n="rules_title">ಈ ಆಟದ ನಿಯಮಗಳು</h2>
           <ul id="rulesList"></ul>
           <p class="tiny muted" data-i18n="rules_variant">ಸಾಮಾನ್ಯ ಭಾರತೀಯ ನಿಯಮಗಳು, ಹೆಚ್ಚಿನ ಫೋನ್ ಲೂಡೋಗಳಂತೆ. &quot;ಹೊಸ ಆಟ&quot;ದಲ್ಲಿ ಬದಲಿಸಿ.</p>

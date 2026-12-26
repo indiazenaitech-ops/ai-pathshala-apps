@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/worksheet-generator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/worksheet-generator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/worksheet-generator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/worksheet-generator/">
@@ -153,6 +154,18 @@
     #sheet-area:fullscreen { background: var(--bg); overflow: auto; padding: 20px; }
     #sheet-area:fullscreen .paper { font-size: 1.3em; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    /* a sheet to print is white paper on the screen too */
+    .paper { --bg: #fff; --surface: #fff; --surface-2: #f5f3ee; --surface-3: #e9e6de; --text: #121418; --muted: #55585f; --border: #c9c5bb;
+      --primary: #c2410c; --primary-ink: #fff; --primary-soft: #ffeddc; --accent: #0e6e7e; --accent-soft: #dcf0f1; --success: #15803d; --success-soft: #dcfce7; --danger: #b42318; --danger-soft: #fee4e2;
+      --warning: #a15c07; --warning-soft: #fef0c7; --info: #0b69a3; --info-soft: #e0f2fe; --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #8a6b00; --c7: #1971c2; --c8: #868e96;
+      background: #fff; color: var(--text); color-scheme: light; }
+    @media screen and (min-width: 900px) { .ws-controls { position: sticky; top: calc(var(--edu-head) + 8px); max-height: calc(var(--edu-h) - 16px); overflow-y: auto; scrollbar-width: thin; } }
+    @media screen and (max-width: 899px) {
+      .ws-layout { margin-top: 0 !important; gap: 10px; } .ws-controls { padding: 12px; } .ws-controls.stack > * + * { margin-top: 10px; } .ws-controls .hint { display: none; }
+      .actions { gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .actions .btn { flex: none; min-height: 44px; padding-inline: 12px; white-space: nowrap; }
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       .edu-intro { display: none !important; }
@@ -197,7 +210,7 @@
     </details>
 
     <div class="split ws-layout" style="margin-top:16px">
-      <aside class="card stack no-print ws-controls" aria-labelledby="set-h">
+      <aside data-edu-view="settings_h" class="card stack no-print ws-controls" aria-labelledby="set-h">
         <div class="row spread"><h2 id="set-h" data-i18n="settings_h">ನಿಮ್ಮ ವರ್ಕ್‌ಶೀಟ್ ತಯಾರಿಸಿ</h2><button type="button" class="btn btn-sm jump" id="btn-jump"><span aria-hidden="true">↓</span> <span data-i18n="jump_sheet">ವರ್ಕ್‌ಶೀಟ್‌ಗೆ ಹೋಗಿ</span></button></div>
         <div>
           <div class="flabel" data-i18n="topics_h">ವಿಷಯ</div>
@@ -255,7 +268,7 @@
             <button type="button" data-v="auto" data-i18n="cols_auto">ಸ್ವಯಂ</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button>
           </div>
         </div>
-        <hr class="divider">
+        <div class="stack" data-edu-pane="settings">
         <div class="field">
           <label for="opt-school" data-i18n="opt_school">ಶಾಲೆಯ ಹೆಸರು</label>
           <input type="text" id="opt-school" maxlength="120" autocomplete="organization" data-i18n-placeholder="school_ph">
@@ -271,13 +284,14 @@
           <input type="text" id="opt-seed" inputmode="numeric" autocomplete="off" maxlength="8" class="mono">
           <p class="hint" data-i18n="code_hint">ಅದೇ ಕೋಡ್ + ಅದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳು = ಅದೇ ವರ್ಕ್‌ಶೀಟ್. ಮತ್ತೆ ಮುದ್ರಿಸಲು ಕೋಡ್ ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ.</p>
         </div>
+        </div>
         <div class="row spread">
           <span class="tiny muted" data-i18n="saved_local"></span>
           <button type="button" class="btn btn-danger btn-sm" id="btn-reset" data-i18n="reset"></button>
         </div>
       </aside>
 
-      <section class="stack" id="sheet-area">
+      <section data-edu-view="v_sheet" class="stack" id="sheet-area">
         <div class="row actions no-print">
           <button type="button" class="btn btn-primary" id="btn-print"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
           <button type="button" class="btn btn-accent" id="btn-new"><span aria-hidden="true">↻</span> <span data-i18n="btn_new">ಹೊಸ ವರ್ಕ್‌ಶೀಟ್</span></button>
@@ -287,7 +301,7 @@
           <button type="button" class="btn btn-ghost" id="btn-share" data-i18n="btn_share">ಅಭ್ಯಾಸದ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ</button>
           <button type="button" class="btn btn-ghost" id="btn-full" data-i18n="fullscreen"></button>
         </div>
-        <p class="callout small no-print mb0" data-i18n="practice_hint">ವಿದ್ಯಾರ್ಥಿಗಳು ಚೌಕಗಳಲ್ಲಿ ಉತ್ತರ ಟೈಪ್ ಮಾಡಿ “ನನ್ನ ಉತ್ತರ ಪರಿಶೀಲಿಸಿ” ಒತ್ತಬಹುದು. ಟೈಪ್ ಮಾಡಿದ ಉತ್ತರಗಳು ಕಾಗದದಲ್ಲಿ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಶಿಕ್ಷಕರು ಖಾಲಿ ಶೀಟ್ ಮುದ್ರಿಸಬಹುದು.</p>
+        <p class="callout small no-print mb0" data-edu-pane="how" data-i18n="practice_hint">ವಿದ್ಯಾರ್ಥಿಗಳು ಚೌಕಗಳಲ್ಲಿ ಉತ್ತರ ಟೈಪ್ ಮಾಡಿ “ನನ್ನ ಉತ್ತರ ಪರಿಶೀಲಿಸಿ” ಒತ್ತಬಹುದು. ಟೈಪ್ ಮಾಡಿದ ಉತ್ತರಗಳು ಕಾಗದದಲ್ಲಿ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಶಿಕ್ಷಕರು ಖಾಲಿ ಶೀಟ್ ಮುದ್ರಿಸಬಹುದು.</p>
         <div class="no-print" aria-live="polite">
           <div id="score" class="callout" hidden>
             <div class="row spread"><strong id="score-line"></strong><span id="score-num"></span></div>

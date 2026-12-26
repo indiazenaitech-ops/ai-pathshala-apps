@@ -457,7 +457,7 @@
     var maxW = Math.max(120, stageEl.clientWidth - 2);
     var wide = window.matchMedia && window.matchMedia('(min-width: 901px)').matches;
     /* desktop: the result card is sticky, so the picture + tools must fit under the header */
-    var maxH = wide ? Math.max(260, Math.min(window.innerHeight - 330, 760)) : Math.max(240, Math.min(window.innerHeight * 0.68, 720));
+    var maxH = wide ? Math.max(260, Math.min(window.innerHeight - 330, 760)) : Math.max(240, Math.min(window.innerHeight * 0.5, 720));
     var cssW = Math.min(maxW, maxH * L.W / L.H), cssH = cssW * L.H / L.W;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var cw = Math.max(1, Math.round(cssW * dpr)), ch = Math.max(1, Math.round(cssH * dpr));

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/word-counter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/word-counter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/word-counter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/word-counter/">
@@ -192,6 +193,11 @@
       body.wc-pg .wc-guide { grid-template-columns: minmax(0, 1fr); }
       .wc-outline { border-color: #999; background: #fff; }
     }
+    @media (max-width: 899px) {
+      .wc-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } .wc-side { gap: 10px; }
+      .wc-main:has(> .edu-view-off) { display: none; }
+      .wc-layout .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -221,7 +227,7 @@
 
     <div class="wc-layout">
       <div class="wc-main">
-        <section class="card stack wc-editor" id="editor-card" aria-labelledby="h-writing">
+        <section class="card stack wc-editor" data-edu-view="h_writing" id="editor-card" aria-labelledby="h-writing">
           <div class="wc-head">
             <h2 id="h-writing" data-i18n="h_writing">আপনার লেখা</h2>
             <div class="seg" role="group" id="view-seg" data-i18n-aria-label="view_label">
@@ -279,7 +285,7 @@
         </section>
       </div>
 
-      <aside class="wc-side">
+      <aside class="wc-side" data-edu-view="stats_h">
         <section class="card" id="stats-card" aria-labelledby="h-stats">
           <h2 id="h-stats" data-i18n="stats_h">গণনা</h2>
           <div class="wc-stats" id="stats"></div>
@@ -305,7 +311,7 @@
         </section>
       </aside>
 
-      <section class="card stack wc-guides" id="guide-card" aria-labelledby="h-guides">
+      <section class="card stack wc-guides" data-edu-view="guide_h" id="guide-card" aria-labelledby="h-guides">
         <div class="wc-guide-head">
           <h2 id="h-guides" data-i18n="guide_h">ফরম্যাট গাইড</h2>
           <button type="button" class="btn btn-sm no-print" id="print-guide"><span aria-hidden="true">🖨️</span> <span data-i18n="g_print">এই গাইড প্রিন্ট করুন</span></button>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/decision-tree-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/decision-tree-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/decision-tree-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/decision-tree-builder/">
@@ -229,6 +230,10 @@
       .pcol { display: table-cell; min-width: 3cm; border: 1px solid #999; }
       .only-narrow { display: none !important; }
     }
+    @media (max-width: 899px) {
+      .topbar { gap: 6px 8px; margin-bottom: 6px; } .tabs { margin-bottom: 8px; } #pane-build .edu-views { margin-bottom: 4px; } .edu-views ~ .below { margin-top: 0; }
+      .builder { padding: 10px; } .target { font-size: 1.05rem; } .toolbar { margin-top: 8px; } .toolbar .push { margin-inline-start: 0; } .walk { min-height: 0; margin: 0; padding: 4px 0; } .lab { gap: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -252,7 +257,7 @@
 
     <!-- ================= BUILD & TEST ================= -->
     <section id="pane-build" role="tabpanel" aria-labelledby="tab-build">
-      <div class="lab">
+      <div data-edu-view="v_tree" class="lab">
         <div class="card builder">
           <div class="b-head">
             <h2 class="target" id="target"></h2>
@@ -292,7 +297,7 @@
         <aside class="card ins-card" id="ins" aria-live="polite"></aside>
       </div>
 
-      <div class="grid-2 below">
+      <div data-edu-view="v_test" class="grid-2 below">
         <section class="card" id="testcard">
           <h2 class="h-sm" id="test-h"></h2>
           <p class="muted small" data-i18n="test_p">ഈ ഉദാഹരണങ്ങൾ മാറ്റിവച്ചിരുന്നു. ട്രീ ഉണ്ടാക്കുമ്പോൾ അത് ഇവ കണ്ടിട്ടേയില്ല, ഒരു സർപ്രൈസ് ടെസ്റ്റ് പോലെ!</p>

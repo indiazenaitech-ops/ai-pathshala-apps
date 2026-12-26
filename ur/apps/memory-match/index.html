@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/memory-match/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/memory-match/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/memory-match/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/memory-match/">
@@ -41,7 +42,7 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mm-back: #2c64ad; --mm-back-2: #224f8c; --mm-edge: #e9a92a; --mm-dot: rgba(255, 255, 255, .18); } }
 
     .mm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-    @media (min-width: 960px) { :root { --mm-avail: 300px; } .mm-layout { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .mm-settings { position: sticky; top: 76px; } }
+    @media (min-width: 960px) { :root { --mm-avail: 190px; } .mm-layout { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .mm-settings { position: sticky; top: 76px; } }
     .mt { margin-top: 16px; }
     .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -87,8 +88,7 @@
     /* ---------- board + cards ---------- */
     .mm-board {
       --cols: 4; --rows: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(5px, 1.3vw, 12px);
-      width: min(100%, max(280px, calc((100vh - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
-      width: min(100%, max(280px, calc((100dvh - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
+      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
       margin: 0 auto; touch-action: manipulation;
     }
     .mm-card {
@@ -167,7 +167,7 @@
     }
 
     /* ---------- full screen (projector) ---------- */
-    #play:fullscreen { background: var(--bg); padding: 2vh 2vw; overflow: auto; --mm-avail: 130px; }
+    #play:fullscreen { background: var(--bg); padding: 2vh 2vw; overflow: auto; --mm-avail: 80px; }
     #play:fullscreen .mm-kbd { display: none; }
 
     /* ---------- best scores + help ---------- */
@@ -190,6 +190,7 @@
       #printArea h1 { font-size: 16pt; margin: 0 0 2pt; }
       #printArea p { margin: 0 0 8pt; font-size: 10pt; }
     }
+    @media (max-width: 560px) { .mm-bar { padding: 8px; gap: 6px; } .mm-stat { padding: 3px 9px; } .mm-msg { margin: 6px 2px; } }
   </style>
 </head>
 <body>
@@ -198,7 +199,7 @@
     <p class="edu-intro" data-i18n="intro">ایک وقت میں دو کارڈ پلٹیں اور ایک جیسی جوڑیاں ڈھونڈیں۔ چھوٹے بچوں کے لیے تصویری کارڈ، اور گنتی، حروف، الفاظ، شکلیں اور سوال سکھانے والے کارڈ۔ اکیلے کھیلیں یا 4 کھلاڑیوں تک مل کر۔</p>
 
     <div class="mm-layout">
-      <section class="card mm-settings no-print" aria-labelledby="setTitle">
+      <section class="card mm-settings no-print" aria-labelledby="setTitle" data-edu-pane="settings">
         <h2 id="setTitle" class="sr" data-i18n="set_title">کھیل کی ترتیبات</h2>
         <div class="mm-pick">
           <label class="field"><span data-i18n="deck">کارڈ</span><select id="deck"></select></label>

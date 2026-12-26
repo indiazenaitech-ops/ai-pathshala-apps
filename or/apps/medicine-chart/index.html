@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/medicine-chart/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/medicine-chart/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/medicine-chart/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/medicine-chart/">
@@ -42,6 +43,7 @@
     fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     legend { color: var(--muted); font-size: .84rem; padding: 0; margin-bottom: 6px; }
     .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 560px) { .fgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; } }
     .picks label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
     .picks label:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); }
     .slot h3 { margin: 16px 0 6px; }
@@ -88,9 +90,9 @@
     <p class="edu-intro" data-i18n="intro">ନିଜ ପାଇଁ କିମ୍ବା ବାପା-ମାଆଙ୍କ ପାଇଁ ଔଷଧର ସ୍ପଷ୍ଟ ସମୟସୂଚୀ ତିଆରି କରନ୍ତୁ। ପ୍ରତି ଡୋଜରେ ଟିକ୍ ଦିଅନ୍ତୁ, କେତେ ବାକି ଅଛି ଦେଖନ୍ତୁ, ଏବଂ କାନ୍ଥ ପାଇଁ ବଡ଼ ଚାର୍ଟ ପ୍ରିଣ୍ଟ କରନ୍ତୁ।</p>
     <div class="no-print">
       <p class="callout" data-i18n="safe">ଏହି ଚାର୍ଟ କେବଳ ଡାକ୍ତର ଯାହା ଲେଖିଛନ୍ତି ତାହା ଦେଖାଏ। ଡାକ୍ତରଙ୍କୁ ନପଚାରି କୌଣସି ଔଷଧ ଆରମ୍ଭ, ବନ୍ଦ କିମ୍ବା କମ୍-ବେଶୀ କରନ୍ତୁ ନାହିଁ।</p>
-      <section class="card" id="today"><div class="row spread"><h2 id="today-h"></h2><b id="count" role="status"></b></div><div id="doses"></div>
+      <section class="card" id="today" data-edu-view="today_h"><div class="row spread"><h2 id="today-h"></h2><b id="count" role="status"></b></div><div id="doses"></div>
         <h3 data-i18n="week_h" style="margin:20px 0 6px">ଗତ 7 ଦିନ</h3><div class="week" id="week"></div><p class="muted" data-i18n="week_help" style="margin:6px 0 0">ପ୍ରତି ଘରେ ଖିଆଯାଇଥିବା ଓ ଖାଇବାକୁ ଥିବା ଡୋଜ୍ ଦେଖାଯାଏ।</p></section>
-      <section class="card">
+      <section class="card" data-edu-view="add_med">
         <h2 id="form-h"></h2>
         <form id="form" class="stack" novalidate>
           <div class="fgrid">
@@ -111,7 +113,7 @@
           <div class="row"><button class="btn btn-primary" data-i18n="save"></button><button class="btn" type="button" id="btn-cancel" data-i18n="cancel" hidden></button></div>
         </form>
       </section>
-      <section class="card"><h2 data-i18n="list_h">ସବୁ ଔଷଧ</h2><p id="empty" class="muted" data-i18n="empty">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଔଷଧ ନାହିଁ। ଡାକ୍ତରଙ୍କ କାଗଜ ସାମ୍ନାରେ ରଖି ଉପରେ ପ୍ରଥମ ଔଷଧ ଯୋଡ଼ନ୍ତୁ।</p><ul id="list"></ul>
+      <section class="card" data-edu-view="list_h"><h2 data-i18n="list_h">ସବୁ ଔଷଧ</h2><p id="empty" class="muted" data-i18n="empty">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଔଷଧ ନାହିଁ। ଡାକ୍ତରଙ୍କ କାଗଜ ସାମ୍ନାରେ ରଖି ଉପରେ ପ୍ରଥମ ଔଷଧ ଯୋଡ଼ନ୍ତୁ।</p><ul id="list"></ul>
         <div id="tools"><h3 data-i18n="times_h" style="margin:16px 0 0">ମନେ ପକାଇବା ସମୟ</h3><p class="muted" data-i18n="times_help" style="margin:0 0 8px">ଏହି ସମୟଗୁଡ଼ିକ କ୍ୟାଲେଣ୍ଡର ଫାଇଲକୁ ଯାଏ।</p><div class="fgrid" id="times"></div>
         <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="btn-print" data-i18n="print_chart">ଚାର୍ଟ ପ୍ରିଣ୍ଟ କରନ୍ତୁ</button><button class="btn" id="btn-ics" data-i18n="ics_all">ସବୁ ତାରିଖ କ୍ୟାଲେଣ୍ଡର ଫାଇଲରେ</button></div></div></section>
       <div id="undo" class="callout row spread" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" data-i18n="undo">ଫେରାଇ ନିଅନ୍ତୁ</button></div>

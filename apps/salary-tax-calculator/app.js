@@ -588,11 +588,19 @@
     if (!s.ptManual && (ptReset || document.activeElement !== ptIn)) ptIn.value = String(Math.round(b.pt));
     $('#c80Hint').textContent = t('c80_hint', { pf: inr(b.eePF), cap: inr(R.oldRegime.limits.sec80C) });
   }
+  /* open the old-regime box but stay in the part the person is in (the frame shows the part of a box that opens) */
+  function openDed() {
+    var box = $('#dedBox'), on = $('.edu-views [aria-pressed="true"]');
+    if (box.open) return;
+    if (on) box.addEventListener('toggle', function () { EDU.pane.view(on.dataset.view); }, { once: true });
+    box.open = true;
+  }
   function setMode(m) {
     if (MODES.indexOf(m) < 0) return;
     s.mode = m; save();
-    if (m === 'compare') $('#dedBox').open = true;
+    if (m === 'compare') openDed();
     update();
+    if (m === 'hike' || m === 'reverse') EDU.pane.view('sec_salary');      // these two ask for one more number
   }
 
   /* ================================================================ print / copy / CSV */
@@ -678,7 +686,7 @@
   $('#inputs').addEventListener('input', onField);
   $('#inputs').addEventListener('change', function (e) { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') onField(e); });
   EDU.$$('[data-regime]').forEach(function (b) {
-    b.addEventListener('click', function () { s.regime = b.dataset.regime; if (s.regime === 'old') $('#dedBox').open = true; save(); update(); });
+    b.addEventListener('click', function () { s.regime = b.dataset.regime; if (s.regime === 'old') openDed(); save(); update(); });
   });
   EDU.$$('[data-city]').forEach(function (b) {
     b.addEventListener('click', function () {

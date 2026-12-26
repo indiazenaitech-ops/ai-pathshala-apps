@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">റെക്കമെൻഡേഷൻ ലാബ്</h1>
     <p class="edu-intro" data-i18n="intro">ഒരു വീഡിയോ ആപ്പ് എന്തുകൊണ്ടാണ് ആ വീഡിയോകൾ തന്നെ നിർദേശിക്കുന്നത്? കുറച്ച് വീഡിയോകൾക്ക് സ്റ്റാർ നൽകൂ, മൂന്ന് റെക്കമെൻഡർ സിസ്റ്റങ്ങളെ കണക്കോടെ അടുത്തടുത്ത് താരതമ്യം ചെയ്യൂ, ഫിൽട്ടർ ബബിൾ എങ്ങനെ ഉണ്ടാകുന്നു എന്ന് കാണൂ.</p>
-    <p class="callout small"><span data-i18n="fiction_note">30 വീഡിയോകളും 40 ഉപയോക്താക്കളും ഈ ലാബിനായി സങ്കൽപ്പിച്ചതാണ്. കണക്ക് മാത്രമാണ് യഥാർഥം.</span> 🔒 <span data-i18n="privacy_line">എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ നടക്കുന്നു. നിങ്ങളുടെ സ്റ്റാറുകൾ ഈ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്യും, എങ്ങോട്ടും അയയ്ക്കില്ല.</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30 വീഡിയോകളും 40 ഉപയോക്താക്കളും ഈ ലാബിനായി സങ്കൽപ്പിച്ചതാണ്. കണക്ക് മാത്രമാണ് യഥാർഥം.</span> 🔒 <span data-i18n="privacy_line">എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ നടക്കുന്നു. നിങ്ങളുടെ സ്റ്റാറുകൾ ഈ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്യും, എങ്ങോട്ടും അയയ്ക്കില്ല.</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. കുറച്ച് വീഡിയോകൾക്ക് റേറ്റിങ് നൽകൂ</h2>
       <p class="hint" data-i18n="step1_hint">സ്റ്റാറിൽ തൊടൂ: 1 = ബോറ്, 5 = വളരെ ഇഷ്ടമായി. റേറ്റിങ് മാറ്റാൻ അതേ സ്റ്റാറിൽ വീണ്ടും തൊടൂ. കുറഞ്ഞത് 3 വീഡിയോകൾ റേറ്റ് ചെയ്യൂ; 10-ഓ അതിലധികമോ ആയാൽ ഫലം നന്നാകും.</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. മൂന്ന് റെക്കമെൻഡറുകളെ താരതമ്യം ചെയ്യൂ</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ഫിൽട്ടർ ബബിൾ: ഓട്ടോപ്ലേ സിമുലേറ്റർ</h2>
       <p class="hint" data-i18n="step3_hint">നിങ്ങൾ ഒരു പുതിയ ഉപയോക്താവാണെന്ന് കരുതൂ. നിങ്ങൾ ഇവിടെ കാണുന്നത് മാത്രമേ ഈ ഫീഡിന് അറിയൂ. ഒരേ വിഷയം വീണ്ടും വീണ്ടും തൊട്ട്, വൈവിധ്യ മീറ്റർ താഴുന്നത് കാണൂ.</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">പുതിയ ഉപയോക്താവായി വീണ്ടും തുടങ്ങൂ</button></p>
-          <p class="small muted" data-i18n="feed_how">ഈ ഫീഡ് എങ്ങനെ പ്രവർത്തിക്കുന്നു: നിങ്ങൾ കാണുന്ന ഓരോ വീഡിയോയും അതിന്റെ ഓരോ ടാഗിനും കാഴ്ച പ്രൊഫൈലിൽ +3 ചേർക്കുന്നു. “അടുത്തത്” = ആ പ്രൊഫൈലുമായി ഏറ്റവും കൂടുതൽ കോസൈൻ സാമ്യമുള്ള 5 വീഡിയോകൾ (തുല്യമായാൽ ജനപ്രിയത തീരുമാനിക്കും). മുമ്പ് കണ്ട വീഡിയോകളും വീണ്ടും വരാം, യഥാർഥ ആപ്പിലെന്നപോലെ.</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">ഈ ഫീഡ് എങ്ങനെ പ്രവർത്തിക്കുന്നു: നിങ്ങൾ കാണുന്ന ഓരോ വീഡിയോയും അതിന്റെ ഓരോ ടാഗിനും കാഴ്ച പ്രൊഫൈലിൽ +3 ചേർക്കുന്നു. “അടുത്തത്” = ആ പ്രൊഫൈലുമായി ഏറ്റവും കൂടുതൽ കോസൈൻ സാമ്യമുള്ള 5 വീഡിയോകൾ (തുല്യമായാൽ ജനപ്രിയത തീരുമാനിക്കും). മുമ്പ് കണ്ട വീഡിയോകളും വീണ്ടും വരാം, യഥാർഥ ആപ്പിലെന്നപോലെ.</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">ഉള്ളിൽ എന്താണ് നടക്കുന്നത്?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">ജനപ്രിയം</h3><p data-i18n="l1">ഏറ്റവും ലളിതമായ റെക്കമെൻഡർ: ഓരോ വീഡിയോയും എത്ര പേർക്ക് ഇഷ്ടമായി എന്ന് എണ്ണി മുകളിലുള്ളവ കാണിക്കുക. എല്ലാവർക്കും ഒരേ പട്ടിക. പുതിയ ഉപയോക്താക്കൾക്ക് നല്ലത്, നിങ്ങളുടെ പ്രത്യേക താൽപര്യങ്ങൾക്ക് പ്രയോജനമില്ല.</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">ചർച്ചാ ചോദ്യങ്ങൾ: പക്ഷപാതവും സ്വകാര്യതയും</h2>
       <ol>
         <li data-i18n="q1">ജനപ്രിയ പട്ടിക എല്ലാവർക്കും ഒരേ വീഡിയോകൾ കാണിക്കുന്നു. ആരാണ് ഒരിക്കലും കാണപ്പെടാത്തത്? ഒരു പുതിയ ക്രിയേറ്റർക്കോ ചെറിയ ഭാഷയ്ക്കോ എന്ത് സംഭവിക്കും?</li><li data-i18n="q2">“നിങ്ങളെപ്പോലുള്ളവർ” 40 ഉപയോക്താക്കളിൽ നിന്ന് പഠിച്ചു. അവരിൽ 30 പേർക്ക് ക്രിക്കറ്റ് ഇഷ്ടമാണെങ്കിൽ, ഒരു സംഗീതപ്രേമി എന്ത് കാണും? അത് പക്ഷപാതമാകുന്നത് എങ്ങനെ?</li><li data-i18n="q3">യഥാർഥ പ്ലാറ്റ്ഫോം നിങ്ങൾ എത്ര നേരം കണ്ടു, എന്ത് ഒഴിവാക്കി, നിങ്ങളുടെ സ്ഥലം, ദിവസത്തിലെ സമയം എന്നിവയും സൂക്ഷിക്കുന്നു. ഇവയിൽ ഏത്, ആരുമായി നിങ്ങൾ പങ്കിടും?</li><li data-i18n="q4">ഒരു റെക്കമെൻഡറിന് “നല്ലത്” എന്നതിന്റെ അർഥം ആര് തീരുമാനിക്കുന്നു: സന്തോഷമുള്ള ഉപയോക്താക്കളോ, കൂടുതൽ മണിക്കൂർ കാഴ്ചയോ? രണ്ട് ഫീഡുകളും എങ്ങനെ വ്യത്യസ്തമാകും?</li><li data-i18n="q5">ഫിൽട്ടർ ബബിൾ ഡെമോയ്ക്ക് ശേഷം: പുതിയ കാര്യങ്ങൾ കണ്ടെത്താൻ ഒരു പ്ലാറ്റ്ഫോമിന് നിങ്ങളെ എങ്ങനെ സഹായിക്കാം? നിയമം അത് നിർബന്ധമാക്കണോ?</li>

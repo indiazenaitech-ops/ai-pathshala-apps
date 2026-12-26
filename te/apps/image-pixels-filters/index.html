@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/image-pixels-filters/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/image-pixels-filters/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/image-pixels-filters/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/image-pixels-filters/">
@@ -135,7 +136,7 @@
     .step.final .val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
     .step.final .lbl { font-size: 1rem; }
     .tool-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-    #slide-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #slide-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
     .warn-txt { color: var(--danger); font-weight: 600; font-size: .88rem; }
 
     /* ---------- CNN ---------- */
@@ -220,6 +221,17 @@
       .ws td { color: #000; }
       @page { margin: 1.2cm; }
     }
+    @media (max-width: 899px) {
+      #src-card { padding: 8px 10px; } #src-card .src-head { float: inline-end; margin: 0; } #src-card .src-head h2 { display: none; }
+      #src-card .samples { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-inline: -10px 6px; padding: 2px 0; padding-inline-start: 10px; } #src-card .sample-btn { flex: none; padding: 3px; border-radius: 10px; }
+      #src-card .sample-btn canvas { width: 44px; height: 44px; } #src-card .sample-btn > :not(canvas) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      #src-card .src-actions { margin-top: 6px; gap: 6px; } #src-card .res-field { margin-top: 6px; } #src-card .res-field .hint { display: none; } #src-card .res-field label { grid-column: 1; margin: 0; } #src-card .res-field output { grid-area: 1 / 2; } #src-card .res-field input { grid-column: 1 / -1; }
+      #workspace { margin-top: 10px; } .tab-bar { margin-bottom: 8px; } .panel-grid { gap: 10px; }
+    }
+    @media (max-width: 899px) {
+      .tab-bar .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tab-bar .tabs button { flex: none; white-space: nowrap; }
+      #panel-pixels .pic { max-width: calc(var(--edu-h) * .42); } #panel-pixels .card, #panel-filters .card, #panel-cnn .card, #g-card { padding: 12px; } .sel-top { gap: 10px; } #sel-card .swatch { width: 48px; height: 48px; }
+    }
   </style>
 </head>
 <body>
@@ -242,7 +254,7 @@
         <button class="btn" id="cam-btn" type="button"><span aria-hidden="true">📷</span> <span data-i18n="camera">కెమెరా</span></button>
         <span id="src-name" class="small" aria-live="polite"></span>
       </div>
-      <p class="tiny muted mb0" style="margin-top:8px" data-i18n="src_note">మీ ఫోటో ఈ పరికరంలోనే ఉంటుంది, ఎక్కడికీ పంపబడదు. ఫోటోను చతురస్రంగా కత్తిరిస్తాం.</p>
+      <p class="tiny muted mb0" style="margin-top:8px" data-edu-pane="how" data-i18n="src_note">మీ ఫోటో ఈ పరికరంలోనే ఉంటుంది, ఎక్కడికీ పంపబడదు. ఫోటోను చతురస్రంగా కత్తిరిస్తాం.</p>
       <div class="cam-box" id="cam-box" hidden>
         <video id="cam-video" playsinline muted autoplay></video>
         <div class="row">
@@ -325,7 +337,7 @@
           <p id="count-line"></p>
           <p class="small" data-i18n="count_fact">12 మెగాపిక్సెల్ మొబైల్ ఫోటోలో సుమారు 3.6 కోట్ల సంఖ్యలు ఉంటాయి!</p>
         </div>
-        <details class="card inside">
+        <details class="card inside" data-edu-pane="how">
           <summary data-i18n="inside_title">లోపల ఏమి జరుగుతోంది?</summary>
           <p class="mt0" data-i18n="px_inside">స్క్రీన్ ఎరుపు, ఆకుపచ్చ, నీలం కాంతులను కలిపి ప్రతి రంగును తయారు చేస్తుంది. 0 నుండి 255 వరకు ఉన్న ప్రతి సంఖ్య ఆ కాంతిని ఎంత వాడాలో చెబుతుంది: (0, 0, 0) నలుపు, (255, 255, 255) తెలుపు, (255, 0, 0) పూర్తి ఎరుపు. కంప్యూటర్ స్మైలీని లేదా మామిడిని &quot;చూడదు&quot;, దానికి ఈ పెద్ద సంఖ్యల పట్టిక మాత్రమే అందుతుంది. చిత్రాలతో పని చేసే ప్రతి AI ఈ సంఖ్యలతోనే మొదలవుతుంది.</p>
         </details>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/quiz-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/quiz-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/quiz-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/quiz-maker/">
@@ -167,10 +168,14 @@
       #printArea { display: block !important; }
       body { background: #fff; }
     }
+    @media screen and (max-width: 620px) {      /* phones: which quiz + what to do with it in two short rows */
+      .qm-bar { padding: 10px 12px; } .qm-actions { flex-wrap: nowrap; } .qm-actions .btn { flex: 1 1 auto; min-width: 0; padding-inline: 6px; font-size: .88rem; white-space: normal; line-height: 1.2; }
+      .qm-tabs { margin: 10px 0; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಕ್ವಿಜ್ ಮೇಕರ್ ಮತ್ತು ಪ್ಲೇಯರ್</h1>
     <p class="edu-intro" data-i18n="intro">ಕೆಲವೇ ನಿಮಿಷಗಳಲ್ಲಿ ನಿಮ್ಮದೇ ಕ್ವಿಜ್ ತಯಾರಿಸಿ. ಪ್ರೊಜೆಕ್ಟರ್‌ನಲ್ಲಿ ತಂಡಗಳೊಂದಿಗೆ ಆಡಿಸಿ, ಅಥವಾ ಲಿಂಕ್ ಕಳುಹಿಸಿ, ವಿದ್ಯಾರ್ಥಿಗಳು ತಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಅಭ್ಯಾಸ ಮಾಡುತ್ತಾರೆ.</p>
 
@@ -204,7 +209,7 @@
 
     <!-- ============ MAKE QUIZ ============ -->
     <section id="p-edit" role="tabpanel" aria-labelledby="tab-edit" class="stack" hidden>
-      <div class="card stack">
+      <div class="card stack" data-edu-view="questions">
         <label class="field">
           <span data-i18n="quiz_title">ಕ್ವಿಜ್ ಹೆಸರು</span>
           <input type="text" id="quizTitle" dir="auto" maxlength="120" data-i18n-placeholder="untitled">
@@ -216,7 +221,7 @@
         <div id="qList" class="stack"></div>
       </div>
 
-      <div class="card stack" id="editor">
+      <div class="card stack" id="editor" data-edu-view="add_question">
         <h2 class="mb0" id="edHead"></h2>
         <div class="seg" role="group" id="typeSeg">
           <button type="button" id="typeMcq" data-i18n="type_mcq">ಬಹು ಆಯ್ಕೆ</button>
@@ -251,7 +256,7 @@
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card stack" data-edu-view="files_title">
         <h2 class="mb0" data-i18n="files_title">ಇಂಪೋರ್ಟ್ ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್</h2>
         <p class="small muted mb0" data-i18n="import_hint">ಇದೇ ಆ್ಯಪ್‌ನ JSON ಫೈಲ್ ತೆರೆಯಿರಿ, ಅಥವಾ Excel / Google Sheets ನಿಂದ ಈ ಕಾಲಂಗಳಿರುವ CSV ಫೈಲ್: question, option1 … option6, correct (1–6), explanation.</p>
         <div class="row">

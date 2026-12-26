@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/period-calendar/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/period-calendar/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/period-calendar/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/period-calendar/">
@@ -49,6 +50,7 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { main .card { padding: 12px 14px; } #grid { margin-top: 8px; } #form { margin-top: 8px; } }
   </style>
 </head>
 <body>
@@ -64,8 +66,8 @@
       <section class="card"><div class="bar"><button class="btn" id="prev" type="button" data-i18n-aria-label="prev_month"><span>‹</span></button><h2 id="month" aria-live="polite"></h2><button class="btn" id="next" type="button" data-i18n-aria-label="next_month"><span>›</span></button></div>
         <div id="grid"></div><div class="key"><span><i></i><span data-i18n="per">মাসিক</span></span><span><i class="e"></i><span data-i18n="exp">সম্ভাব্য</span></span></div><p class="muted" data-i18n="cal_p" style="margin:10px 0 0">চিহ্ন দিতে দিনটি ছুঁয়ে দিন। সরাতে আবার ছুঁয়ে দিন।</p></section>
       <section class="card" id="hist"><h2 data-i18n="hist_h">আগের মাসিক</h2><div id="nums"></div><ul id="list"></ul><button class="btn" id="btn-copy" type="button" data-i18n="copy_d">ডাক্তারের জন্য কপি করুন</button></section>
-      <section class="card" id="doc"><h2 data-i18n="doc_h">কখন ডাক্তার দেখাবেন</h2><ul><li data-i18n="d1">আপনার দুই মাসিকের ব্যবধান প্রায়ই 21 দিনের কম বা 35 দিনের বেশি হয়। মাসিক শুরু হওয়ার প্রথম কয়েক বছর লম্বা ব্যবধান সাধারণ ব্যাপার।</li><li data-i18n="d2">রক্তপাত 7 দিনের বেশি চলে।</li><li data-i18n="d3">প্রতি 1 থেকে 2 ঘণ্টায় প্যাড বদলাতে হয়, বা প্রায় 2.5 সেমির চেয়ে বড় রক্তের দলা বেরোয়।</li><li data-i18n="d4">3 মাস মাসিক হয়নি, অথচ আপনি গর্ভবতী নন এবং বুকের দুধও খাওয়াচ্ছেন না।</li><li data-i18n="d5">দুই মাসিকের মাঝখানে রক্তপাত হয়।</li><li data-i18n="d6">ব্যথার জন্য স্কুল বা কাজে যাওয়া যায় না। ব্যথা খুব তীব্র হলে আর ওষুধে না কমলে সেদিনই যান।</li><li data-i18n="d7">15 বছর বয়সেও প্রথম মাসিক হয়নি।</li></ul><p class="muted" data-i18n="src">NHS (ব্রিটেন) ও Office on Women's Health (আমেরিকা)-র পরামর্শ অনুযায়ী। এই পাতা ডাক্তারের বিকল্প নয়।</p><p class="callout" data-i18n="fert" style="margin-bottom:0">এই ক্যালেন্ডার গর্ভধারণের সম্ভাব্য দিন দেখায় না। শুধু তারিখ দিয়ে তা ঠিকভাবে বলা যায় না, তাই গর্ভধারণ এড়াতে এটি ব্যবহার করবেন না।</p></section>
-      <section class="card"><p class="muted" data-i18n="priv" style="margin-top:0">কোনো অ্যাকাউন্ট নেই, আর আপনার তারিখ ও নোট কোথাও পাঠানো হয় না। তবে যিনি এই ফোন খুলতে পারেন, তিনি এই পাতাও খুলতে পারেন।</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">ব্যাকআপ ফাইল</button><label class="btn"><span data-i18n="restore">ফাইল থেকে ফেরান</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">সব মুছে ফেলুন</button></div></section>
+      <section class="card" id="doc" data-edu-pane="how"><h2 data-i18n="doc_h">কখন ডাক্তার দেখাবেন</h2><ul><li data-i18n="d1">আপনার দুই মাসিকের ব্যবধান প্রায়ই 21 দিনের কম বা 35 দিনের বেশি হয়। মাসিক শুরু হওয়ার প্রথম কয়েক বছর লম্বা ব্যবধান সাধারণ ব্যাপার।</li><li data-i18n="d2">রক্তপাত 7 দিনের বেশি চলে।</li><li data-i18n="d3">প্রতি 1 থেকে 2 ঘণ্টায় প্যাড বদলাতে হয়, বা প্রায় 2.5 সেমির চেয়ে বড় রক্তের দলা বেরোয়।</li><li data-i18n="d4">3 মাস মাসিক হয়নি, অথচ আপনি গর্ভবতী নন এবং বুকের দুধও খাওয়াচ্ছেন না।</li><li data-i18n="d5">দুই মাসিকের মাঝখানে রক্তপাত হয়।</li><li data-i18n="d6">ব্যথার জন্য স্কুল বা কাজে যাওয়া যায় না। ব্যথা খুব তীব্র হলে আর ওষুধে না কমলে সেদিনই যান।</li><li data-i18n="d7">15 বছর বয়সেও প্রথম মাসিক হয়নি।</li></ul><p class="muted" data-i18n="src">NHS (ব্রিটেন) ও Office on Women's Health (আমেরিকা)-র পরামর্শ অনুযায়ী। এই পাতা ডাক্তারের বিকল্প নয়।</p><p class="callout" data-i18n="fert" style="margin-bottom:0">এই ক্যালেন্ডার গর্ভধারণের সম্ভাব্য দিন দেখায় না। শুধু তারিখ দিয়ে তা ঠিকভাবে বলা যায় না, তাই গর্ভধারণ এড়াতে এটি ব্যবহার করবেন না।</p></section>
+      <section class="card" data-edu-pane="settings"><p class="muted" data-i18n="priv" style="margin-top:0">কোনো অ্যাকাউন্ট নেই, আর আপনার তারিখ ও নোট কোথাও পাঠানো হয় না। তবে যিনি এই ফোন খুলতে পারেন, তিনি এই পাতাও খুলতে পারেন।</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">ব্যাকআপ ফাইল</button><label class="btn"><span data-i18n="restore">ফাইল থেকে ফেরান</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">সব মুছে ফেলুন</button></div></section>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">কীভাবে ব্যবহার করবেন ও পরামর্শ</strong></summary>

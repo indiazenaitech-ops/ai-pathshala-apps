@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sound-waves-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sound-waves-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sound-waves-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/sound-waves-lab/">
@@ -85,7 +86,7 @@
 
     /* play button */
     .swl-play { min-height: 52px; font-size: 1.05rem; width: 100%; justify-content: center; }
-    .swl-play[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .swl-play[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: var(--surface); }
     .swl-row-top .badge { white-space: normal; max-width: 100%; text-align: start; }
     .swl-row-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
 
@@ -120,7 +121,20 @@
     #hear-now { cursor: pointer; }
     .swl-foot { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
     :root[lang="ur"] .num, :root[lang="ur"] .swl-num, :root[lang="ur"] .big-number { font-family: "Noto Sans", system-ui, "Segoe UI", sans-serif; }
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .swl-lab { gap: 10px; } .swl-pane .card { padding: 12px; } .swl-warn { padding: 6px 12px; margin-bottom: 8px; } .swl-warn p { margin: 0; }
+      #tone-stage { order: -1; } #tone-stage .cap + canvas + .cap { margin-top: 6px; } #cv-scope { height: calc(var(--edu-h) * .17); } #cv-spec { height: calc(var(--edu-h) * .12); }
+      #tone-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #tone-presets .chip { flex: none; }
+    }
+
     @media print { .swl-tabs, .swl-play, .swl-foot { display: none; } }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      .swl-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .swl-tabs button { flex: none; padding: 9px 10px; }
+      .swl-warn { font-size: .94rem; line-height: 1.4; } #pane-harm .swl-stage { order: -1; }
+    }
   </style>
 </head>
 <body>
@@ -130,7 +144,7 @@
 
     <div class="callout warning swl-warn">
       <p>🎧 <span data-i18n="headphones_warn">कमी आवाजाने सुरुवात करा. हेडफोन असतील तर आवाज कमी ठेवा आणि कोणता आवाज त्रास देत असेल तर ते काढा.</span></p>
-      <p class="small">🔒 <span data-i18n="privacy">काहीही रेकॉर्ड होत नाही किंवा कुठेही पाठवले जात नाही. मायक्रोफोन फक्त तुम्ही सुरू केल्यावरच वापरला जातो.</span></p>
+      <p class="small" data-edu-pane="how">🔒 <span data-i18n="privacy">काहीही रेकॉर्ड होत नाही किंवा कुठेही पाठवले जात नाही. मायक्रोफोन फक्त तुम्ही सुरू केल्यावरच वापरला जातो.</span></p>
     </div>
 
     <div class="tabs swl-tabs" role="tablist" aria-label="Sound lab sections" data-i18n-aria-label="tabs_label">
@@ -195,7 +209,7 @@
             <div class="swl-stat"><span class="k" data-i18n="period">आवर्तकाल T = 1 / f</span><span class="v num" id="r-period"></span></div>
             <div class="swl-stat"><span class="k" data-i18n="nearest_note">जवळचा संगीत स्वर</span><span class="v num" id="r-note"></span></div>
           </div>
-          <p class="small muted" style="margin:10px 0 0" data-i18n="pitch_hint">वारंवारता वाढवा: तारत्व वाढते आणि तरंग जवळजवळ येतात. आयाम वाढवा: तरंग उंच होतो आणि आवाज मोठा होतो, पण तारत्व तेच राहते.</p>
+          <p data-edu-pane="how" class="small muted" style="margin:10px 0 0" data-i18n="pitch_hint">वारंवारता वाढवा: तारत्व वाढते आणि तरंग जवळजवळ येतात. आयाम वाढवा: तरंग उंच होतो आणि आवाज मोठा होतो, पण तारत्व तेच राहते.</p>
         </div>
         <div class="card swl-stage" id="tone-stage">
           <div class="swl-row-top">
@@ -206,7 +220,7 @@
           <canvas id="cv-scope" width="800" height="300" role="img" aria-label="Oscilloscope" data-i18n-aria-label="scope_title"></canvas>
           <p class="cap"><b data-i18n="spectrum_title">वर्णपट (कोणत्या वारंवारता)</b><span class="muted small" data-i18n="spectrum_note">20 Hz → 20 kHz</span></p>
           <canvas id="cv-spec" width="800" height="220" role="img" aria-label="Spectrum" data-i18n-aria-label="spectrum_title"></canvas>
-          <div class="callout" style="margin-top:12px"><p class="small" style="margin:0" data-i18n="wave_facts">तारत्व वारंवारतेवर अवलंबून असते: दर सेकंदाला जास्त कंपने म्हणजे उंच तारत्व. तीव्रता आयामावर अवलंबून असते. वेग = वारंवारता × तरंगलांबी.</p></div>
+          <div data-edu-pane="how" class="callout" style="margin-top:12px"><p class="small" style="margin:0" data-i18n="wave_facts">तारत्व वारंवारतेवर अवलंबून असते: दर सेकंदाला जास्त कंपने म्हणजे उंच तारत्व. तीव्रता आयामावर अवलंबून असते. वेग = वारंवारता × तरंगलांबी.</p></div>
         </div>
       </div>
     </section>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sudoku/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sudoku/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sudoku/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/sudoku/">
@@ -140,6 +141,8 @@
       .pp-name { display: flex; gap: 10mm; font-size: 11pt; margin-bottom: 4mm; }
       .pp-name span { flex: 1; border-bottom: .8pt solid #000; min-height: 6mm; }
     }
+    @media (min-width: 861px) { .play { margin-top: 12px; grid-template-columns: minmax(0, min(560px, max(300px, calc(var(--edu-h) - 224px)))) minmax(0, 1fr); } }
+    @media (max-width: 899px) { .play { margin-top: 0; gap: 10px; } .bar { margin-bottom: 6px; } .bwrap { max-width: max(270px, calc(var(--edu-h) - 330px)); margin-inline: auto; } .lower { margin-top: 0; } }
   </style>
 </head>
 <body>
@@ -155,7 +158,7 @@
       <p class="small muted mb0" style="margin-top:10px" data-i18n="kb_tip">કીબોર્ડ: તીરથી ખસો, 1–9 થી ભરો, 0 કે Delete થી ભૂંસો, N નોંધો, Z પાછું, Y ફરી, H સંકેત, P થોભો.</p>
     </details>
 
-    <section class="card no-print" style="margin-top:14px" aria-labelledby="new-h">
+    <section class="card no-print newcard" aria-labelledby="new-h" data-edu-pane="settings">
       <h2 id="new-h" class="edu-sr" data-i18n="new_h">નવો કોયડો</h2>
       <div class="ctl">
         <div class="field">
@@ -178,7 +181,7 @@
       <p class="small muted lv-desc" id="lv-desc"></p>
     </section>
 
-    <div class="play no-print">
+    <div class="play no-print" data-edu-view="board_aria">
       <section aria-labelledby="board-h">
         <h2 id="board-h" class="edu-sr" data-i18n="board_aria">સુડોકુ બોર્ડ</h2>
         <div class="bar">
@@ -230,7 +233,7 @@
     </div>
 
     <div class="grid-2 lower no-print">
-      <section class="card" aria-labelledby="stats-h">
+      <section class="card" aria-labelledby="stats-h" data-edu-view>
         <h2 id="stats-h" data-i18n="stats_h">તમારી રમતો</h2>
         <p class="small" id="streak"></p>
         <div class="scroll-x"><table class="table stats" id="stats"></table></div>
@@ -239,7 +242,7 @@
           <button type="button" class="btn btn-danger btn-sm" id="btn-reset" data-i18n="reset_stats">આંકડા ભૂંસો</button>
         </div>
       </section>
-      <section class="card stack" aria-labelledby="print-h">
+      <section class="card stack" aria-labelledby="print-h" data-edu-view>
         <h2 id="print-h" data-i18n="print_h">કોયડા પ્રિન્ટ કરો</h2>
         <p class="small muted mb0" data-i18n="print_intro">A4 કાગળ પર નવા કોયડા: વડીલો, વિદ્યાર્થીઓ અને છાપાના કોયડાના શોખીનો માટે.</p>
         <div class="opts2">

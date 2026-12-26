@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/contact-list-vcf/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/contact-list-vcf/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/contact-list-vcf/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/contact-list-vcf/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/contact-list-vcf/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/contact-list-vcf/../../shared/edu.css">
   <style>
-    .cv-privacy { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+    .cv-privacy { display: flex; gap: 10px; align-items: flex-start; }
     .cv-privacy .cv-lock { font-size: 1.3rem; line-height: 1.3; flex: none; }
     .cv-privacy p { margin: 0; }
     .cv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
@@ -91,20 +92,21 @@
       .cv-grid { grid-template-columns: minmax(0, 1fr); }
       .cv-tablewrap { max-height: none; overflow: visible; border: 0; }
     }
+    @media (max-width: 899px) {
+      .cv-grid { gap: 0; } .cv-grid .edu-views { margin: 0 0 8px; padding: 0 0 4px; }
+      .cv-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #paste { min-height: 150px; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">Excel वरून कॉन्टॅक्ट (VCF)</h1>
     <p class="edu-intro" data-i18n="intro">Excel किंवा Google Sheets मधून ग्राहक यादी पेस्ट करा, मोबाइल नंबर दुरुस्त करा आणि कोणत्याही फोनमध्ये थेट इम्पोर्ट होणारी VCF फाइल डाउनलोड करा, किंवा Google Contacts CSV बनवा. VCF पुन्हा Excel साठी CSV मध्येही बदलता येते.</p>
-    <div class="callout success cv-privacy" role="note">
-      <span class="cv-lock" aria-hidden="true">🔒</span>
-      <p data-i18n="privacy">तुमची ग्राहक यादी या डिव्हाइसबाहेर जात नाही: काहीही अपलोड होत नाही. भारताच्या DPDP Act 2023 नुसार ग्राहकांचा वैयक्तिक डेटा सुरक्षित ठेवणे ही तुमची जबाबदारी आहे, म्हणून या फाइल फक्त गरजेच्या लोकांना द्या आणि काम झाल्यावर हटवा.</p>
-    </div>
 
     <div class="cv-grid">
       <div class="stack cv-left">
-        <section class="card stack" aria-labelledby="h-input">
+        <section class="card stack" data-edu-view="v_list" aria-labelledby="h-input">
           <h2 id="h-input" data-i18n="h_input">1. यादी पेस्ट करा किंवा उघडा</h2>
           <label class="field"><span data-i18n="paste_label">Excel, Google Sheets किंवा कोणत्याही CSV मधून इथे पेस्ट करा (एका ओळीत एक व्यक्ती)</span>
             <textarea id="paste" class="no-i18n" rows="8" spellcheck="false" dir="auto" data-i18n-placeholder="paste_ph"></textarea>
@@ -120,6 +122,7 @@
           <p class="muted small mb0" data-i18n="excel_tip">टीप: Excel किंवा Google Sheets मध्ये शीर्षक ओळीसह कॉलम निवडा, कॉपी करा आणि इथे पेस्ट करा. नंबर 9.87654E+09 असा दिसला तर आधी तो कॉलम Text फॉरमॅट करा आणि पुन्हा कॉपी करा.</p>
         </section>
 
+        <div class="stack" data-edu-view="settings">
         <section class="card stack" aria-labelledby="h-map" id="map-card" hidden>
           <h2 id="h-map" data-i18n="h_map">2. कोणता कॉलम काय आहे?</h2>
           <p class="muted small mb0" data-i18n="map_hint">तुमच्या डेटावरून अंदाज लावला आहे. चुकला असेल तर बॉक्स बदला.</p>
@@ -142,10 +145,11 @@
           </div>
           <p class="muted small mb0" data-i18n="prefix_hint">“Cust -” सारखा उपसर्ग हे कॉन्टॅक्ट फोनमध्ये एकत्र ठेवतो, त्यामुळे WhatsApp ब्रॉडकास्ट लिस्टसाठी निवडणे सोपे होते.</p>
         </section>
+        </div>
       </div>
 
       <div class="stack">
-        <section class="card stack" aria-labelledby="h-result">
+        <section class="card stack" data-edu-view="result" aria-labelledby="h-result">
           <h2 id="h-result" data-i18n="h_result">4. निकाल तपासा</h2>
           <div class="cv-tiles" id="stats" aria-live="polite"></div>
           <div class="cv-prog" id="prog" hidden><div class="progress"><span id="prog-bar" style="width:0%"></span></div><span class="small muted" id="prog-txt"></span></div>
@@ -158,7 +162,7 @@
           <div class="row"><button type="button" class="btn" id="more" hidden></button></div>
         </section>
 
-        <section class="card stack cv-export" aria-labelledby="h-export">
+        <section class="card stack cv-export" data-edu-view="download" aria-labelledby="h-export">
           <h2 id="h-export" data-i18n="h_export">5. डाउनलोड</h2>
           <label class="field cv-file"><span data-i18n="file_label">फाइलचे नाव</span><input type="text" id="fname" class="no-i18n" maxlength="40"></label>
           <div class="row">
@@ -194,6 +198,10 @@
         <li data-i18n="help_6">आधी परवानगी घ्या: DPDP Act 2023 आणि TRAI नियमांनुसार प्रचार फक्त संमती दिलेल्या ग्राहकांना पाठवा, आणि थांबवायला सांगणाऱ्यांना यादीतून काढा.</li>
       </ul>
     </details>
+    <div class="callout success cv-privacy" role="note" data-edu-pane="how">
+      <span class="cv-lock" aria-hidden="true">🔒</span>
+      <p data-i18n="privacy">तुमची ग्राहक यादी या डिव्हाइसबाहेर जात नाही: काहीही अपलोड होत नाही. भारताच्या DPDP Act 2023 नुसार ग्राहकांचा वैयक्तिक डेटा सुरक्षित ठेवणे ही तुमची जबाबदारी आहे, म्हणून या फाइल फक्त गरजेच्या लोकांना द्या आणि काम झाल्यावर हटवा.</p>
+    </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="mr" aria-labelledby="edu-about-h">

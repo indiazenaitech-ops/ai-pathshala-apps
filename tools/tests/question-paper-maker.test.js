@@ -110,7 +110,7 @@ module.exports = async function ({ page, expect, t }) {
   expect((await page.evaluate(() => window.__printed.join(','))) === 'paper,key', 'print buttons show the paper, then the key');
   await page.emulateMedia({ media: 'print' });
   const pr = await page.evaluate(() => ({ edit: getComputedStyle(document.querySelector('.qp-edit')).display, seg: getComputedStyle(document.querySelector('#viewSeg')).display,
-    key: getComputedStyle(document.querySelector('#keyView')).display, paper: getComputedStyle(document.querySelector('#paperView')).display, intro: getComputedStyle(document.querySelector('.edu-intro')).display }));
+    key: getComputedStyle(document.querySelector('#keyView')).display, paper: getComputedStyle(document.querySelector('#paperView')).display, intro: document.querySelector('.edu-intro').getClientRects().length ? 'shown' : 'none' /* it lives in the How to use tab, which does not print */ }));
   await page.emulateMedia({ media: 'screen' });
   expect(pr.edit === 'none' && pr.seg === 'none' && pr.intro === 'none' && pr.paper === 'none' && pr.key !== 'none', 'print shows only the answer key: ' + JSON.stringify(pr));
   await page.click('#view-paper');

@@ -31,6 +31,7 @@
     msg('');
     saveSrc();
     renderAll();
+    if (!keepView && window.matchMedia && matchMedia('(max-width: 899px)').matches && EDU.pane) EDU.pane.reveal('#ds-area');       /* on a phone: from "Open data" to the data */
   }
 
   function saveSrc() {

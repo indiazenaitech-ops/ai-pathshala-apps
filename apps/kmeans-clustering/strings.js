@@ -3,7 +3,7 @@
 window.APP_STRINGS = {};
 
 window.APP_STRINGS.en = {
-  app_title: 'Clustering Lab (k-means)',
+  v_board: 'Board', v_results: 'Results', app_title: 'Clustering Lab (k-means)',
   intro: 'See how a computer finds groups in data all by itself, with no labels: the k-means method, one step at a time.',
   board_title: 'Picture of the data',
   stat_round: 'Round',
@@ -120,7 +120,7 @@ window.APP_STRINGS.en = {
 };
 
 window.APP_STRINGS.hi = {
-  app_title: 'क्लस्टरिंग लैब (k-means)',
+  v_board: 'बोर्ड', v_results: 'नतीजे', app_title: 'क्लस्टरिंग लैब (k-means)',
   intro: 'देखिए, कंप्यूटर बिना किसी लेबल के ख़ुद डेटा में समूह कैसे ढूँढता है: k-means तरीका, एक-एक कदम करके।',
   board_title: 'डेटा का चित्र',
   stat_round: 'राउंड',
@@ -237,7 +237,7 @@ window.APP_STRINGS.hi = {
 };
 
 window.APP_STRINGS.bn = {
-  app_title: 'ক্লাস্টারিং ল্যাব (k-means)',
+  v_board: 'বোর্ড', v_results: 'ফলাফল', app_title: 'ক্লাস্টারিং ল্যাব (k-means)',
   intro: 'দেখুন, কোনো লেবেল ছাড়াই কম্পিউটার কীভাবে নিজে নিজে ডেটার মধ্যে দল খুঁজে বের করে: k-means পদ্ধতি, এক ধাপ এক ধাপ করে।',
   board_title: 'ডেটার ছবি',
   stat_round: 'রাউন্ড',
@@ -354,7 +354,7 @@ window.APP_STRINGS.bn = {
 };
 
 window.APP_STRINGS.mr = {
-  app_title: 'क्लस्टरिंग लॅब (k-means)',
+  v_board: 'बोर्ड', v_results: 'निकाल', app_title: 'क्लस्टरिंग लॅब (k-means)',
   intro: 'कोणतेही लेबल नसताना संगणक स्वतःहून डेटामध्ये गट कसे शोधतो ते पाहा: k-means पद्धत, एक-एक पायरी करून.',
   board_title: 'डेटाचे चित्र',
   stat_round: 'फेरी',
@@ -471,7 +471,7 @@ window.APP_STRINGS.mr = {
 };
 
 window.APP_STRINGS.gu = {
-  app_title: 'ક્લસ્ટરિંગ લૅબ (k-means)',
+  v_board: 'બોર્ડ', v_results: 'પરિણામ', app_title: 'ક્લસ્ટરિંગ લૅબ (k-means)',
   intro: 'કોઈ લેબલ વગર કમ્પ્યુટર જાતે ડેટામાં જૂથો કેવી રીતે શોધે છે તે જુઓ: k-means પદ્ધતિ, એક-એક પગલું.',
   board_title: 'ડેટાનું ચિત્ર',
   stat_round: 'રાઉન્ડ',
@@ -588,7 +588,7 @@ window.APP_STRINGS.gu = {
 };
 
 window.APP_STRINGS.pa = {
-  app_title: 'ਕਲੱਸਟਰਿੰਗ ਲੈਬ (k-means)',
+  v_board: 'ਬੋਰਡ', v_results: 'ਨਤੀਜੇ', app_title: 'ਕਲੱਸਟਰਿੰਗ ਲੈਬ (k-means)',
   intro: 'ਵੇਖੋ ਕਿ ਬਿਨਾਂ ਕਿਸੇ ਲੇਬਲ ਦੇ ਕੰਪਿਊਟਰ ਆਪਣੇ ਆਪ ਡੇਟਾ ਵਿੱਚ ਸਮੂਹ ਕਿਵੇਂ ਲੱਭਦਾ ਹੈ: k-means ਤਰੀਕਾ, ਇੱਕ-ਇੱਕ ਕਦਮ ਕਰਕੇ।',
   board_title: 'ਡੇਟਾ ਦੀ ਤਸਵੀਰ',
   stat_round: 'ਗੇੜ',
@@ -705,7 +705,7 @@ window.APP_STRINGS.pa = {
 };
 
 window.APP_STRINGS.or = {
-  app_title: 'କ୍ଲଷ୍ଟରିଂ ଲ୍ୟାବ୍ (k-means)',
+  v_board: 'ବୋର୍ଡ', v_results: 'ଫଳାଫଳ', app_title: 'କ୍ଲଷ୍ଟରିଂ ଲ୍ୟାବ୍ (k-means)',
   intro: 'କୌଣସି ଲେବେଲ୍ ବିନା କମ୍ପ୍ୟୁଟର ନିଜେ ନିଜେ ଡାଟାରେ ଦଳ କିପରି ଖୋଜେ ଦେଖନ୍ତୁ: k-means ପଦ୍ଧତି, ଗୋଟିଏ ଗୋଟିଏ ପାଦ କରି।',
   board_title: 'ଡାଟାର ଚିତ୍ର',
   stat_round: 'ରାଉଣ୍ଡ',
@@ -822,7 +822,7 @@ window.APP_STRINGS.or = {
 };
 
 window.APP_STRINGS.ta = {
-  app_title: 'கிளஸ்டரிங் ஆய்வகம் (k-means)',
+  v_board: 'பலகை', v_results: 'முடிவுகள்', app_title: 'கிளஸ்டரிங் ஆய்வகம் (k-means)',
   intro: 'எந்த லேபிளும் இல்லாமல் கணினி தானாகவே தரவில் குழுக்களை எப்படிக் கண்டுபிடிக்கிறது என்று பாருங்கள்: k-means முறை, ஒவ்வொரு படியாக.',
   board_title: 'தரவின் படம்',
   stat_round: 'சுற்று',
@@ -939,7 +939,7 @@ window.APP_STRINGS.ta = {
 };
 
 window.APP_STRINGS.te = {
-  app_title: 'క్లస్టరింగ్ ల్యాబ్ (k-means)',
+  v_board: 'బోర్డు', v_results: 'ఫలితాలు', app_title: 'క్లస్టరింగ్ ల్యాబ్ (k-means)',
   intro: 'ఏ లేబుల్ లేకుండా కంప్యూటర్ తనంతట తానే డేటాలో గుంపులను ఎలా కనుగొంటుందో చూడండి: k-means పద్ధతి, ఒక్కో అడుగుగా.',
   board_title: 'డేటా చిత్రం',
   stat_round: 'రౌండ్',
@@ -1056,7 +1056,7 @@ window.APP_STRINGS.te = {
 };
 
 window.APP_STRINGS.kn = {
-  app_title: 'ಕ್ಲಸ್ಟರಿಂಗ್ ಲ್ಯಾಬ್ (k-means)',
+  v_board: 'ಬೋರ್ಡ್', v_results: 'ಫಲಿತಾಂಶ', app_title: 'ಕ್ಲಸ್ಟರಿಂಗ್ ಲ್ಯಾಬ್ (k-means)',
   intro: 'ಯಾವುದೇ ಲೇಬಲ್ ಇಲ್ಲದೆ ಕಂಪ್ಯೂಟರ್ ತಾನಾಗಿಯೇ ಡೇಟಾದಲ್ಲಿ ಗುಂಪುಗಳನ್ನು ಹೇಗೆ ಕಂಡುಹಿಡಿಯುತ್ತದೆ ನೋಡಿ: k-means ವಿಧಾನ, ಒಂದೊಂದೇ ಹೆಜ್ಜೆಯಾಗಿ.',
   board_title: 'ಡೇಟಾದ ಚಿತ್ರ',
   stat_round: 'ಸುತ್ತು',
@@ -1173,7 +1173,7 @@ window.APP_STRINGS.kn = {
 };
 
 window.APP_STRINGS.ml = {
-  app_title: 'ക്ലസ്റ്ററിങ് ലാബ് (k-means)',
+  v_board: 'ബോർഡ്', v_results: 'ഫലങ്ങൾ', app_title: 'ക്ലസ്റ്ററിങ് ലാബ് (k-means)',
   intro: 'ഒരു ലേബലും ഇല്ലാതെ കമ്പ്യൂട്ടർ സ്വയം ഡേറ്റയിൽ കൂട്ടങ്ങളെ എങ്ങനെ കണ്ടെത്തുന്നുവെന്ന് കാണൂ: k-means രീതി, ഓരോ ചുവടായി.',
   board_title: 'ഡേറ്റയുടെ ചിത്രം',
   stat_round: 'റൗണ്ട്',
@@ -1290,7 +1290,7 @@ window.APP_STRINGS.ml = {
 };
 
 window.APP_STRINGS.ur = {
-  app_title: 'کلسٹرنگ لیب (k-means)',
+  v_board: 'بورڈ', v_results: 'نتائج', app_title: 'کلسٹرنگ لیب (k-means)',
   intro: 'دیکھیے کہ کمپیوٹر بغیر کسی لیبل کے خود ڈیٹا میں گروپ کیسے ڈھونڈتا ہے: k-means طریقہ، ایک ایک قدم کر کے۔',
   board_title: 'ڈیٹا کی تصویر',
   stat_round: 'راؤنڈ',

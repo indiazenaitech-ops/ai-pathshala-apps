@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/audio-recorder-trimmer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/audio-recorder-trimmer/">
@@ -69,6 +70,7 @@
     .ar-help li { margin-bottom: 8px; }
     :root[lang="ur"] .ar-card h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no sound yet: one part, no row of parts */
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 <h1 class="edu-static-title" id="edu-static-title">ஆடியோ ரெக்கார்டர் &amp; டிரிம்மர்</h1>
     <p class="edu-intro" data-i18n="intro">உங்கள் குரலைப் பதிவு செய்யுங்கள் அல்லது ஆடியோ கோப்பைத் திறங்கள், வேண்டிய பகுதியை வெட்டி பதிவிறக்குங்கள். எல்லாம் உங்கள் சாதனத்திலேயே நடக்கும்: எதுவும் பதிவேற்றப்படாது.</p>
 
-    <section class="card stack ar-card" id="srcCard">
+    <section class="card stack ar-card" id="srcCard" data-edu-view="src_title">
       <h2 data-i18n="src_title">படி 1: ஒலியைக் கொண்டு வாருங்கள்</h2>
       <div class="ar-btns" id="srcBtns">
         <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">மைக்ரோஃபோனில் பதிவு செய்</span></button>
@@ -104,7 +106,7 @@
       <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">உங்கள் ஒலி இந்தச் சாதனத்தை விட்டு வெளியே போகாது.</span></p>
     </section>
 
-    <section class="card stack ar-card" id="edCard" hidden>
+    <section class="card stack ar-card" id="edCard" data-edu-view="ed_title" hidden>
       <h2 data-i18n="ed_title">படி 2: பகுதியைத் தேர்ந்தெடுங்கள்</h2>
       <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">ஒலியின் படத்தில் உள்ள இரண்டு கைப்பிடிகளை இழுங்கள் அல்லது ஸ்லைடர்களை நகர்த்துங்கள்; உங்கள் பகுதி எங்கே தொடங்கி எங்கே முடிகிறது என்று குறியுங்கள்.</p>
       <div class="ar-wavewrap">
@@ -125,7 +127,7 @@
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
-    <section class="card stack ar-card" id="fxCard" hidden>
+    <section class="card stack ar-card" id="fxCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="fx_title">படி 3: இறுதி மெருகு (விருப்பம்)</h2>
       <div class="ar-fx">
         <div class="field"><label for="fadeIn" data-i18n="fade_in">மெதுவாகத் தொடங்கு (ஃபேட் இன்)</label><select id="fadeIn"></select></div>
@@ -136,7 +138,7 @@
       <p class="muted small" data-i18n="fx_note" style="margin:0">ஃபேட் மற்றும் ஒலி அளவு, கேட்கும்போதும் பதிவிறக்கும்போதும் சேரும். பதிவிறக்கத்தில் தேர்ந்த பகுதி இருக்கும்.</p>
     </section>
 
-    <section class="card stack ar-card" id="dlCard" hidden>
+    <section class="card stack ar-card" id="dlCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="dl_title">படி 4: பதிவிறக்கு</h2>
       <div class="field">
         <label for="fileName" data-i18n="file_name">கோப்பின் பெயர்</label>

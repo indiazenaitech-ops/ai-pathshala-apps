@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/equation-balancer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/equation-balancer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/equation-balancer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/equation-balancer/">
@@ -110,7 +111,7 @@
     .eb-step:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
     .eb-step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     .eb-step-h h3 { margin: 0; }
-    .eb-step-n { background: var(--accent); color: #fff; border-radius: 999px; min-width: 1.9em; height: 1.9em; display: inline-grid; place-items: center;
+    .eb-step-n { background: var(--accent); color: var(--surface); border-radius: 999px; min-width: 1.9em; height: 1.9em; display: inline-grid; place-items: center;
       font-weight: 800; font-size: .85rem; flex: none; font-family: var(--eqfont); }
     .eb-step p { margin-bottom: 8px; }
     .eb-els { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -177,6 +178,12 @@
     .eb-ws-key li { margin-bottom: 6px; }
     .eb-ws-key .eb-eq { display: inline-flex; font-size: 1.05rem; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .eb-panel .card { padding: 12px; } .eb-panel .card.stack > * + * { margin-top: 10px; } .eb-grid { gap: 10px; }
+      .eb-examples { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .eb-examples > * { flex: none; align-self: center; }
+    }
+
     @media print {
       .eb-tabbar, #in-card, #help { display: none !important; }
       body.eb-printing .edu-main > :not(#print-area) { display: none !important; }
@@ -187,10 +194,15 @@
       .eb-co, .eb-final b, .eb-var { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #pr-type-box { break-inside: avoid; }
     }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 980px) { .eb-grid:has(> .edu-view-off) { grid-template-columns: minmax(0, 1fr); } }
+    @media screen and (max-width: 899px) {
+      .eb-keys { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .eb-keys > * { flex: none; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">রাসায়নিক সমীকরণের সমতা</h1>
     <p class="edu-intro" data-i18n="intro">যেকোনো রাসায়নিক সমীকরণ ধাপে ধাপে সমতা করুন, দুই দিকের পরমাণু গুনুন, আর NCERT দশম শ্রেণির 15টি বিক্রিয়া অনুশীলন করুন।</p>
 
@@ -204,7 +216,7 @@
 
     <!-- ================= balancer ================= -->
     <section id="p-balance" class="eb-panel" role="tabpanel" aria-labelledby="tab-balance">
-      <div class="card stack" id="in-card">
+      <div class="card stack" id="in-card" data-edu-view="result_title">
         <div>
           <label class="eb-label" for="eq-in" data-i18n="eq_label">একটি রাসায়নিক সমীকরণ লিখুন</label>
           <div class="eb-inrow">
@@ -213,7 +225,7 @@
           </div>
         </div>
         <div class="row eb-keys no-i18n" id="keys" role="group" data-i18n-aria-label="keys_aria"></div>
-        <p class="small muted mb0" data-i18n="eq_hint">দুই দিকের মাঝে → (বা -&gt; বা =) আর পদার্থগুলোর মাঝে + দিন। বন্ধনী, CuSO4·5H2O-এর মতো কেলাস জলযুক্ত লবণ, (aq)-এর মতো অবস্থা আর Fe^3+ বা SO4^2- এর মতো আধানও চলবে।</p>
+        <p class="small muted mb0" data-edu-pane="how" data-i18n="eq_hint">দুই দিকের মাঝে → (বা -&gt; বা =) আর পদার্থগুলোর মাঝে + দিন। বন্ধনী, CuSO4·5H2O-এর মতো কেলাস জলযুক্ত লবণ, (aq)-এর মতো অবস্থা আর Fe^3+ বা SO4^2- এর মতো আধানও চলবে।</p>
         <p class="callout danger mb0" id="eq-msg" role="alert" hidden></p>
         <div>
           <span class="eb-label small" data-i18n="try_these">এই উদাহরণগুলো চেষ্টা করুন</span>
@@ -223,7 +235,7 @@
       </div>
 
       <section id="result" class="eb-panel" aria-live="polite" hidden>
-        <div class="card stack eb-result-card">
+        <div class="card stack eb-result-card" data-edu-view="result_title">
           <div class="row spread">
             <h2 class="mb0" data-i18n="result_title">সমতাযুক্ত সমীকরণ</h2>
             <span class="badge success" id="eb-status"></span>
@@ -237,12 +249,12 @@
           </div>
         </div>
         <div class="eb-grid">
-          <div class="card">
+          <div data-edu-view="result_title" class="card">
             <h2 data-i18n="atoms_title">দুই দিকে পরমাণুর সংখ্যা</h2>
             <div class="scroll-x" id="atoms-wrap"></div>
             <p class="small muted mb0 eb-law" data-i18n="law">ভরের সংরক্ষণ সূত্র: রাসায়নিক বিক্রিয়ায় পরমাণুগুলো শুধু নতুনভাবে সাজে। কোনো পরমাণু তৈরি বা ধ্বংস হয় না, তাই প্রতিটি মৌলের সংখ্যা দুই দিকে সমান হতে হবে।</p>
           </div>
-          <div class="card" id="steps-card">
+          <div class="card" id="steps-card" data-edu-view="v_steps">
             <h2 data-i18n="steps_title">কীভাবে সমাধান হলো (বীজগণিত পদ্ধতি)</h2>
             <div id="steps"></div>
           </div>

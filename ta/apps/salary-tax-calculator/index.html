@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/salary-tax-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/salary-tax-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/salary-tax-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/salary-tax-calculator/">
@@ -145,6 +146,13 @@
       #printArea { display: block !important; }
       body { background: #fff; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .stx-split { display: flex; flex-direction: column; } .stx-split:has(#results:not(.edu-view-off)) .stx-in { order: 2; } .stx-split:has(#results:not(.edu-view-off)) .quick { display: none; } .stx-in > .grp:not(.edu-view-off) { margin-top: 0; } }
+    @media screen and (max-width: 899px) {
+      .stx-head { padding: 6px 12px; margin-bottom: 8px; font-size: .86rem; } .stx-tabs { gap: 6px; margin-bottom: 8px; } .stx-tabs button { min-height: 44px; padding: 6px; font-size: .88rem; }
+      .stx-split { gap: 12px; } .stx-in { padding: 14px; } .stx-in .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; } .stx-in .grp[data-edu-view="sec_breakup"] + .grp[data-edu-view="sec_breakup"] { margin-top: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -154,9 +162,9 @@
 
     <div class="callout stx-head" role="note" id="hdr">
       <p class="yr" id="hdrYear"></p>
-      <p id="hdrNote"></p>
-    </div>
-    <p class="stx-priv"><span class="badge success" data-i18n="privacy">🔒 உங்கள் சம்பளமும் கோப்புகளும் இந்தச் சாதனத்தை விட்டு வெளியே போவதில்லை. உள்நுழைவு இல்லை, தொலைபேசி எண் இல்லை.</span> <span class="muted" data-i18n="scope">சம்பள வருமானத்துக்கு மட்டும் (மூலதன ஆதாயம், வாடகை அல்லது தொழில் வருமானம் இல்லை).</span></p>
+      </div>
+    <p id="hdrNote" class="callout" data-edu-pane="how"></p>
+    <p class="stx-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 உங்கள் சம்பளமும் கோப்புகளும் இந்தச் சாதனத்தை விட்டு வெளியே போவதில்லை. உள்நுழைவு இல்லை, தொலைபேசி எண் இல்லை.</span> <span class="muted" data-i18n="scope">சம்பள வருமானத்துக்கு மட்டும் (மூலதன ஆதாயம், வாடகை அல்லது தொழில் வருமானம் இல்லை).</span></p>
 
     <div class="stx-tabs no-print" role="tablist" data-i18n-aria-label="modes_label" id="tabs">
       <button type="button" role="tab" id="tab-salary" data-mode="salary" aria-controls="results"><span class="ic" aria-hidden="true">💰</span><span data-i18n="mode_salary">CTC → கைச்சம்பளம்</span></button>
@@ -167,7 +175,7 @@
 
     <div class="stx-split">
       <section class="card stx-in" id="inputs" aria-labelledby="h-your">
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_salary">
           <h2 id="h-your" data-i18n="sec_salary">உங்கள் சம்பளம்</h2>
           <label class="stx-f" id="fCtc">
             <span class="lbl" id="ctcLbl" data-i18n="ctc">ஆண்டு CTC (நிறுவனத்தின் மொத்தச் செலவு)</span>
@@ -208,7 +216,7 @@
           </label>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_breakup">
           <h2 data-i18n="sec_breakup">CTC பிரிப்பு</h2>
           <div class="stx-f">
             <label class="lbl" for="basicPct" data-i18n="basic_pct">அடிப்படைச் சம்பளம் (நிலையான CTC-யின் %)</label>
@@ -262,7 +270,7 @@
           <p class="hint" id="ptHint" data-i18n="pt_hint">உங்கள் மாநிலம், சம்பளத்தை வைத்து நிரப்பப்பட்டது. சம்பளச் சீட்டில் வேறு தொகை இருந்தால் உங்கள் தொகையை எழுதுங்கள்.</p>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_breakup">
           <details id="dedBox">
             <summary data-i18n="sec_ded">பழைய முறைக் கழிவுகள்</summary>
             <div class="inner">
@@ -299,7 +307,7 @@
           </details>
         </div>
 
-        <div class="grp stx-act no-print">
+        <div class="grp stx-act no-print" data-edu-view="sum_result">
           <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print"></span></button>
           <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_sum">சுருக்கத்தை நகலெடு</span></button>
           <button type="button" class="btn" id="csvBtn"><span aria-hidden="true">⬇️</span> <span data-i18n="csv">CSV பதிவிறக்கு</span></button>
@@ -311,7 +319,7 @@
         </div>
       </section>
 
-      <section id="results" role="tabpanel" aria-live="polite" aria-labelledby="tab-salary"></section>
+      <section id="results" data-edu-view="sum_result" role="tabpanel" aria-live="polite" aria-labelledby="tab-salary"></section>
     </div>
 
     <details class="card" style="margin-top:16px">

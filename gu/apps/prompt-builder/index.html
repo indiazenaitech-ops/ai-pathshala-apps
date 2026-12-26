@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/prompt-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/prompt-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/prompt-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/prompt-builder/">
@@ -51,7 +52,7 @@
     .tpl:hover { border-color: var(--primary); }
     .tpl[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .tpl-ico { font-size: 1.35rem; line-height: 1.2; }
-    .tpl-t { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+    .tpl-t { max-width: 100%; overflow-wrap: anywhere; font-weight: 700; font-size: .95rem; line-height: 1.3; }
     .tpl-d { font-size: .8rem; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     @media (max-width: 560px) {
@@ -117,7 +118,7 @@
     .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 12px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
     .checklist li { display: flex; align-items: center; gap: 8px; font-weight: 600; }
     .checklist .ic { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: .85rem; flex: 0 0 auto; border: 2px solid var(--border); color: var(--muted); }
-    .checklist li.ok .ic { background: var(--success); border-color: var(--success); color: #fff; }
+    .checklist li.ok .ic { background: var(--success); border-color: var(--success); color: var(--primary-ink); }
     .checklist li.half .ic { border-color: var(--warning); color: var(--warning); }
     .checklist li.miss { color: var(--muted); }
     .tips { margin: 0; padding-inline-start: 1.2em; }
@@ -144,6 +145,13 @@
       .safety-list li { background: #fff; border: 1px solid #ccc; }
       .print-head { display: block !important; margin: 0 0 8px; }
     }
+    @media (max-width: 899px) {
+      .pb-layout { margin-top: 0; } .jump-btn { display: none !important; }
+    }
+    @media (max-width: 899px) {
+      .prompt-box { max-height: calc(var(--edu-h) - 330px); min-height: 200px; overflow-y: auto; padding: 10px 12px; } .pb-layout > .card, .pb-side > .card { padding: 12px; }
+      #tpl-card { padding: 12px; } #favs-card { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -164,14 +172,14 @@
       <p class="mb0" data-i18n="inside_text">AI ચૅટબૉટ તમને, તમારા વર્ગને કે તમારા અભ્યાસક્રમને ઓળખતો નથી. તે તમારા શબ્દો વાંચે છે અને એક-એક શબ્દ કરીને સૌથી સંભવિત ઉપયોગી જવાબનું અનુમાન કરે છે. સ્પષ્ટ ભૂમિકા, કામ, સંદર્ભ અને ફૉર્મેટથી તેને સારા સંકેત મળે છે, તેથી જવાબ તમારા વિદ્યાર્થીઓને અનુકૂળ બને છે. છતાં તે ખોટો પડી શકે છે, એટલે હંમેશાં ચકાસો.</p>
     </details>
 
-    <section class="card no-print" id="tpl-card" aria-labelledby="tpl-h">
+    <section data-edu-view="v_templates" class="card no-print" id="tpl-card" aria-labelledby="tpl-h">
       <h2 id="tpl-h" data-i18n="templates_h">ટેમ્પ્લેટથી શરૂ કરો</h2>
       <p class="muted small" data-i18n="templates_hint">ટેમ્પ્લેટ પર ટૅપ કરો, ફૉર્મ આપોઆપ ભરાઈ જશે. તે નીચે પસંદ કરેલી જવાબની ભાષામાં લખાયેલો હોય છે.</p>
       <div class="tpl-grid" id="tpls"></div>
     </section>
 
     <div class="pb-layout">
-      <section class="card stack no-print" id="builder" aria-labelledby="builder-h">
+      <section data-edu-view="v_form" class="card stack no-print" id="builder" aria-labelledby="builder-h">
         <div class="row spread">
           <h2 id="builder-h" class="mb0" data-i18n="builder_h">તમારો પ્રૉમ્પ્ટ બનાવો</h2>
           <button class="btn btn-sm btn-danger" id="btn-reset" type="button" data-i18n="clear_form">ફૉર્મ ખાલી કરો</button>
@@ -265,7 +273,7 @@
         </div>
       </section>
 
-      <div class="pb-side">
+      <div data-edu-view="v_prompt" class="pb-side">
         <section class="card stack" id="preview-card" aria-labelledby="preview-h">
           <div class="row spread">
             <h2 id="preview-h" class="mb0" data-i18n="preview_h">તમારો પ્રૉમ્પ્ટ</h2>
@@ -305,7 +313,7 @@
       </div>
     </div>
 
-    <section class="card" id="safety-card" aria-labelledby="safety-h">
+    <section data-edu-pane="how" class="card" id="safety-card" aria-labelledby="safety-h">
       <h2 id="safety-h"><span aria-hidden="true">🛡️</span> <span data-i18n="safety_h">AIનો સલામત ઉપયોગ</span></h2>
       <ul class="safety-list">
         <li><span class="s-ic" aria-hidden="true">🔒</span><span data-i18n="safe1">અંગત માહિતી ક્યારેય પેસ્ટ ન કરો: ફોન નંબર, આધાર નંબર, સરનામું, કે વિદ્યાર્થીઓનાં નામ સાથે ગુણ.</span></li>
@@ -317,7 +325,7 @@
       </ul>
     </section>
 
-    <section class="card stack no-print" id="favs-card" aria-labelledby="favs-h">
+    <section data-edu-view class="card stack no-print" id="favs-card" aria-labelledby="favs-h">
       <div class="row spread">
         <h2 id="favs-h" class="mb0"><span aria-hidden="true">★</span> <span data-i18n="favs_h">મનપસંદ</span></h2>
         <span class="badge" id="favs-count"></span>

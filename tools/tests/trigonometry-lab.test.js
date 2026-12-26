@@ -133,7 +133,8 @@ module.exports = async function ({ page, expect, log }) {
   await page.selectOption('#hd-known', 'L');
   await fillNum('#hd-L', 15); await fillNum('#hd-a1', 60);
   expect((await attr('#hd-res_wall', 'data-ex')) === '15√3/2' && (await attr('#hd-res_foot', 'data-v')) === '7.5', 'case (e): 15 m ladder at 60° → 15√3/2 m up the wall, foot 7.5 m');
-  // word problems
+  // word problems (a tab of their own)
+  await page.click('#tab-problems');
   expect((await page.$$eval('#problem-list .prob', a => a.length)) === 6, 'six word problems');
   await page.click('.prob-load[data-id="mobile"]');
   await page.waitForTimeout(200);

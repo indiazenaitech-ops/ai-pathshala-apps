@@ -140,7 +140,7 @@ for (const slug of fs.readdirSync(path.join(ROOT, 'apps')).sort()) {
   next = next.replace(/(<meta\s+name=["']description["']\s+content=")([^"]*)(")/i, (m0, a, old, c) => Array.from(unesc(old)).length > 165 ? a + attr(descFor(m)) + c : m0);
   if (next === html) continue;
   stale++;
-  if (WRITE) { const tmp = ip + '.tmp'; fs.writeFileSync(tmp, next); fs.renameSync(tmp, ip); changed++; console.log(`${slug}: OG block ${BLOCK_RE.test(html) ? 'refreshed' : 'added'}`); }
+  if (WRITE) { const tmp = ip + '.tmp'; fs.writeFileSync(tmp, next); require('./swap_file.js')(tmp, ip); changed++; console.log(`${slug}: OG block ${BLOCK_RE.test(html) ? 'refreshed' : 'added'}`); }
   else console.log(`${slug}: would ${BLOCK_RE.test(html) ? 'refresh' : 'add'} OG block`);
 }
 console.log(`${seen} apps checked, ${stale} need an update` + (WRITE ? `, ${changed} written` : ' (dry run; use --write to apply)'));

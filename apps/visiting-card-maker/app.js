@@ -637,7 +637,7 @@
   }
   $('#btnSave').addEventListener('click', function () {
     var c = state.card;
-    if (c.sample) { EDU.toast(t('save_sample')); $('#fName').focus(); return; }
+    if (c.sample) { EDU.toast(t('save_sample')); EDU.pane.reveal('#fName'); $('#fName').focus(); return; }
     var copy = normCard(JSON.parse(JSON.stringify(c))), idx = -1;
     state.saved.forEach(function (x, i) { if (x.id === copy.id) idx = i; });
     if (idx >= 0) state.saved[idx] = copy;
@@ -654,7 +654,7 @@
     if (c.sample || c.bl.sample) { n.bl.biz = ''; n.bl.tag = ''; n.bl.addr = ''; }
     state.card = n; teamIdx = -1;
     saveSoon(); syncInputs(); renderSaved(); render();
-    $('#fName').focus();
+    EDU.pane.reveal('#fName'); $('#fName').focus();
   });
   $('#btnReset').addEventListener('click', function () {
     if (!confirm(t('confirm_reset'))) return;

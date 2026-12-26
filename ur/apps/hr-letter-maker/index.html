@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/hr-letter-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/hr-letter-maker/">
@@ -93,8 +94,6 @@
     .paper .lt-edit:focus { box-shadow: 0 0 0 2px rgba(11, 79, 92, .45); }
     .paper.on-screen { box-shadow: 0 2px 14px rgba(0, 0, 0, .18); }
     @media (max-width: 560px) { .paper.on-screen { padding: 16px 14px 22px; font-size: 13.5px; } .paper.on-screen .lh-name { font-size: 1.35em; } .pv-wrap { padding: 6px; } }
-    .jump-row { margin: 0 0 10px; }
-    @media (min-width: 1001px) { .jump-row { display: none; } }
     #printRoot { display: none; }
     #pngStage { position: fixed; inset-inline-start: -10000px; top: 0; width: 794px; pointer-events: none; }
     @media print {
@@ -151,22 +150,31 @@
     .paper .lt-acc-lines { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; }
     .paper .lt-fill { display: inline-block; width: 9em; border-bottom: 1px solid var(--ink); height: 1.1em; vertical-align: bottom; margin-inline-start: 4px; }
     .paper .lt-edit > p, .paper .lt-terms li { orphans: 2; widows: 2; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #coCard summary { cursor: pointer; min-height: 32px; } #coCard summary h2 { display: inline; } .hr-pv > * + * { margin-top: 10px !important; }
+    @media screen and (max-width: 899px) { .hr-form { display: flex; flex-direction: column; gap: 12px; } .hr-form > * { margin-top: 0; } }
+    @media (min-width: 1001px) { .hr-pv { top: 68px; max-height: calc(100vh - 80px); } }
+    @media screen and (max-width: 899px) { .hr-split { gap: 0; } .hr-form > .card { padding: 14px; } .grid-f > .field.half { grid-column: auto; } }
+    @media screen and (min-width: 1001px) {   /* the letter stays beside every part of the form */
+      .edu-views-wide #pvPart.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="h_preview"] { display: none; }
+      .hr-split { gap: 0 16px; } .hr-pv { top: 126px; max-height: calc(100vh - 138px); }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">آفر اور تجربہ لیٹر میکر</h1>
     <p class="edu-intro" data-i18n="intro">اپنے لیٹر ہیڈ پر آفر، تقرری، تجربہ، ریلیونگ، تنخواہ اور دیگر HR خطوط 12 زبانوں میں بنائیں۔ پرنٹ کریں، دستخط کریں اور مہر لگائیں۔</p>
-    <div class="hr-notes">
+    <div class="hr-notes" data-edu-pane="how">
       <span class="badge success" data-i18n="privacy">نجی: کمپنی اور عملے کی معلومات اسی ڈیوائس پر رہتی ہیں۔ کچھ بھی اپ لوڈ نہیں ہوتا۔</span>
-      <div class="callout warning" role="note"><p><strong data-i18n="honest">یہ نمونے صرف اپنے ادارے کے اصل خطوط کے لیے استعمال کریں۔ غلط معلومات والا خط دھوکا دہی ہے۔</strong></p><p data-i18n="legal">یہ قانونی مشورہ نہیں ہے۔ یقینی بنائیں کہ شرائط آپ کی کمپنی کی اصل پالیسی اور آپ کی ریاست کے لیبر قوانین کے مطابق ہوں۔</p></div>
+      <div class="callout warning" role="note"><p data-i18n="legal">یہ قانونی مشورہ نہیں ہے۔ یقینی بنائیں کہ شرائط آپ کی کمپنی کی اصل پالیسی اور آپ کی ریاست کے لیبر قوانین کے مطابق ہوں۔</p></div>
     </div>
 
-    <p class="jump-row"><a class="btn btn-sm" href="#hPv"><span data-i18n="h_preview">خط کا پیش منظر</span> <span aria-hidden="true">↓</span></a></p>
     <div class="hr-split">
       <div class="hr-form">
         <!-- letter type, language, layout -->
-        <section class="card stack" aria-labelledby="hLetter">
+        <section class="card stack" aria-labelledby="hLetter" data-edu-view="h_letter">
           <h2 id="hLetter" data-i18n="h_letter">خط</h2>
           <label class="field" for="type"><span data-i18n="f_type">خط کی قسم</span>
             <select id="type"></select>
@@ -194,7 +202,7 @@
         </section>
 
         <!-- reference, date, place -->
-        <section class="card stack" aria-labelledby="hRef">
+        <section class="card stack" aria-labelledby="hRef" data-edu-view="h_letter">
           <h2 id="hRef" data-i18n="h_ref">حوالہ نمبر، تاریخ اور مقام</h2>
           <div class="ref-row">
             <label class="field" for="refPrefix"><span data-i18n="f_ref_prefix">حوالہ نمبر کا ابتدائی حصہ</span><input type="text" id="refPrefix" dir="ltr" class="no-i18n" maxlength="40" autocomplete="off"></label>
@@ -210,7 +218,7 @@
         </section>
 
         <!-- employee -->
-        <section class="card stack" aria-labelledby="hEmp">
+        <section class="card stack" aria-labelledby="hEmp" data-edu-view="h_emp">
           <h2 id="hEmp" data-i18n="h_emp">ملازم</h2>
           <div class="grid-f" id="empFields">
             <label class="field half" for="eTitle"><span data-i18n="f_title">خطاب</span>
@@ -229,7 +237,7 @@
         </section>
 
         <!-- details of the chosen letter (built by app.js) -->
-        <section class="card stack" aria-labelledby="hDetails">
+        <section class="card stack" aria-labelledby="hDetails" data-edu-view="h_emp">
           <h2 id="hDetails" data-i18n="h_details">اس خط کی تفصیلات</h2>
           <div class="grid-f" id="details"></div>
           <div id="termsBox" hidden>
@@ -241,7 +249,7 @@
         </section>
 
         <!-- company profile -->
-        <details class="card" id="coCard">
+        <details class="card" id="coCard" data-edu-pane="settings">
           <summary><h2 data-i18n="h_company">کمپنی کی معلومات</h2></summary>
           <p class="hint" data-i18n="company_hint" style="margin:6px 0 10px">اسی ڈیوائس پر محفوظ رہتی ہے اور ہر خط پر لگتی ہے۔</p>
           <div class="grid-f">
@@ -264,7 +272,7 @@
         </details>
 
         <!-- batch -->
-        <details class="card" id="batchCard">
+        <details class="card" id="batchCard" data-edu-view="h_emp">
           <summary><h2 data-i18n="h_batch">ایک ساتھ کئی خطوط (CSV)</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="small" data-i18n="batch_intro" style="margin:0">کئی لوگوں کے لیے ایک جیسا خط بنائیں، جیسے پورے عملے کے تنخواہ میں اضافے کے خطوط۔ CSV کی ہر لائن سے اپنے نمبر کے ساتھ ایک خط بنتا ہے۔</p>
@@ -288,11 +296,11 @@
           </div>
         </details>
 
-        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">دوبارہ شروع کریں</button></div>
+        <div class="row" data-edu-pane="settings" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">دوبارہ شروع کریں</button></div>
       </div>
 
       <!-- preview -->
-      <section class="stack hr-pv" aria-labelledby="hPv">
+      <section class="stack hr-pv" id="pvPart" aria-labelledby="hPv" data-edu-view="h_preview">
         <h2 id="hPv" data-i18n="h_preview">خط کا پیش منظر</h2>
         <div class="callout accent" id="sampleBanner" role="note" hidden><span data-i18n="sample_banner">نمونے کی کمپنی اور ملازم بھرے ہوئے ہیں۔ انہیں اپنی معلومات سے بدلیں۔</span></div>
         <div class="callout warning" id="warnBox" role="status" hidden></div>
@@ -306,6 +314,7 @@
           <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png">PNG ڈاؤن لوڈ کریں</span></button>
           <button type="button" class="btn btn-ghost" id="resetWording"><span aria-hidden="true">↺</span> <span data-i18n="btn_reset_wording">اصل عبارت واپس لائیں</span></button>
         </div>
+        <p class="callout warning small" role="note"><strong data-i18n="honest">یہ نمونے صرف اپنے ادارے کے اصل خطوط کے لیے استعمال کریں۔ غلط معلومات والا خط دھوکا دہی ہے۔</strong></p>
         <p class="hint" data-i18n="edit_hint" style="margin:0">پرنٹ سے پہلے خط پر ٹیپ کر کے کوئی بھی لفظ بدل سکتے ہیں۔</p>
         <div class="pv-wrap"><div id="letter" class="no-i18n" aria-live="polite"></div></div>
         <p class="hint" id="blankNote" data-i18n="blank_note" hidden>__________ جیسی لائنیں خالی ہیں۔ انہیں فارم میں بھریں، یا پرنٹ کے بعد ہاتھ سے لکھیں۔</p>

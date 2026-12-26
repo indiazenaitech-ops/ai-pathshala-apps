@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/form-photo-resizer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/form-photo-resizer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/form-photo-resizer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/form-photo-resizer/">
@@ -39,6 +40,7 @@
     .fpr-privacy { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
     .fpr-privacy .ic { font-size: 1.6rem; line-height: 1; flex: none; }
     .fpr-privacy strong { display: block; font-size: 1.05rem; }
+    @media (max-width: 899px) { .fpr-privacy { margin-bottom: 0; padding: 8px 12px; } .fpr-privacy .ic { font-size: 1.1rem; } .fpr-privacy strong { font-size: .95rem; } .fpr-layout > .edu-views { margin: 0; } .fpr-layout { gap: 10px; } }
     .fpr-privacy p { margin: 2px 0 0; font-size: .92rem; }
 
     /* two columns on wide screens; one column (setup → picture → adjust → result) on phones */
@@ -127,6 +129,7 @@
       #printArea { display: block !important; }
       body { background: #fff; }
     }
+    .edu-views [data-view="step_result"] { order: 1; }        /* the last step last in the row of parts, too */
   </style>
 </head>
 <body>
@@ -136,13 +139,13 @@
 
     <div class="callout success fpr-privacy" role="note">
       <span class="ic" aria-hidden="true">🔒</span>
-      <div><strong data-i18n="privacy_head">तुमचा फोटो आणि सही या डिव्हाइसबाहेर जात नाहीत.</strong><p data-i18n="privacy_body">सगळे काम तुमच्या ब्राउझरमध्येच होते, काहीही अपलोड होत नाही. अनेक ऑनलाइन रिसाइझर तुमचा फोटो त्यांच्या सर्व्हरवर पाठवतात; हे टूल इंटरनेट बंद असतानाही चालते.</p></div>
+      <div><strong data-i18n="privacy_head">तुमचा फोटो आणि सही या डिव्हाइसबाहेर जात नाहीत.</strong><p data-i18n="privacy_body" data-edu-pane="how">सगळे काम तुमच्या ब्राउझरमध्येच होते, काहीही अपलोड होत नाही. अनेक ऑनलाइन रिसाइझर तुमचा फोटो त्यांच्या सर्व्हरवर पाठवतात; हे टूल इंटरनेट बंद असतानाही चालते.</p></div>
     </div>
 
     <div class="fpr-layout">
       <div class="fpr-col">
         <!-- 1 + 2: what and which form -->
-        <section class="card stack" id="setupCard">
+        <section class="card stack" id="setupCard" data-edu-view="step_type">
           <h2 class="fpr-step"><span class="num">1</span><span data-i18n="step_type">तुम्ही काय अपलोड करत आहात?</span></h2>
           <div class="fpr-types" role="group" id="types" data-i18n-aria-label="step_type">
             <button type="button" id="type-photo" data-type="photo"><span class="ic" aria-hidden="true">🧑</span><span data-i18n="type_photo">फोटो</span></button>
@@ -200,7 +203,7 @@
         </section>
 
         <!-- 5: result -->
-        <section class="card stack" id="resultCard">
+        <section class="card stack" id="resultCard" data-edu-view="step_result">
           <h2 class="fpr-step"><span class="num">5</span><span data-i18n="step_result">तपासा आणि डाउनलोड करा</span></h2>
           <div class="fpr-empty" id="resultEmpty" data-i18n="result_empty">तयार फाइल इथे पाहण्यासाठी चित्र जोडा.</div>
           <div id="result" class="stack" hidden>
@@ -236,7 +239,7 @@
 
       <div class="fpr-col">
         <!-- 3: picture + crop -->
-        <section class="card stack" id="editCard">
+        <section class="card stack" id="editCard" data-edu-view="step_add">
           <div class="row spread">
             <h2 class="fpr-step mb0"><span class="num">3</span><span data-i18n="step_add">तुमचे चित्र जोडा</span></h2>
             <button class="btn btn-sm" type="button" id="changePic" hidden><span aria-hidden="true">🔄</span> <span data-i18n="change_pic">चित्र बदला</span></button>
@@ -286,7 +289,7 @@
         </section>
 
         <!-- 4: adjust -->
-        <section class="card stack" id="adjustCard">
+        <section class="card stack" id="adjustCard" data-edu-view="step_result">
           <h2 class="fpr-step"><span class="num">4</span><span data-i18n="step_adjust">स्पष्ट करा</span></h2>
           <div class="grid-2">
             <div class="fpr-range">

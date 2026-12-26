@@ -63,6 +63,8 @@ module.exports = async function ({ page, lang, expect, t }) {
   await page.fill('#mapUrl', 'https://maps.app.goo.gl/AbC123xyz');
   await waitRev(r);
   expect(await page.getAttribute('#mapMsg', 'data-state') === 'ok', 'good map link accepted');
+  /* opening another part draws the card again: wait for the drawing that has the code */
+  await page.waitForFunction(() => document.getElementById('cardCanvas').getAttribute('data-qr'), null, { timeout: 20000 });
   expect((await sig()) !== s1, 'QR code changes the card pixels');
   tx = await text();
   const mapLabel = await page.evaluate((L) => window.APP_CONTENT[L].labels.map, lang);

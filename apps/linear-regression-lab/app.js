@@ -1065,8 +1065,8 @@
 
   /* ------------------------------------------------------------ experiments */
   function hideExp() { expCode = ''; $('#exp-msg').hidden = true; }
-  function showExp(code) { expCode = code; var m = $('#exp-msg'); m.textContent = EDU.t('exp_' + code + '_msg'); m.hidden = false; }
-  function toLab() { var lab = $('#lab'); if (lab.scrollIntoView) lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function showExp(code) { expCode = code; var m = $('#exp-msg'); m.textContent = EDU.t('exp_' + code + '_msg'); m.hidden = false; EDU.toast(m.textContent); }
+  function toLab() { var lab = $('#lab'); EDU.pane.reveal(lab); if (lab.scrollIntoView) lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   $('#exp-outlier').addEventListener('click', function () {
     var d = cur(), st = stats(d.pts);
     if (!st.ok) { EDU.toast(EDU.t('need_points')); return; }

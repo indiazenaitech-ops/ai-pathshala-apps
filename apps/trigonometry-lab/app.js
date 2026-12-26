@@ -6,7 +6,7 @@
   var T = window.TRIG, store = EDU.store(SLUG);
   var $ = EDU.$, $$ = EDU.$$, el = EDU.el;
   var FNS = T.FNS, MINUS = T.MINUS, RAD = T.RAD;
-  var TABS = ['circle', 'table', 'hd', 'practice'], CASES = ['a', 'b', 'c', 'd', 'e'];
+  var TABS = ['circle', 'table', 'hd', 'problems', 'practice'], CASES = ['a', 'b', 'c', 'd', 'e'];
   var QN = 10, DRILL_N = 10, WS_N = 12;
 
   EDU.init({ slug: SLUG, title: 'app_title', wide: true });
@@ -664,7 +664,7 @@
         el('h3', { text: tx.title }), el('p', { text: tx.text }),
         el('details', {}, el('summary', { text: t('show_answer') }), ans),
         el('button', { type: 'button', class: 'btn btn-primary prob-load', dataset: { id: p.id }, onclick: function () {
-          S.hd.cur = p.c; Object.assign(S.hd[p.c], p.set); save(); buildHdForm(); renderHd();
+          S.hd.cur = p.c; Object.assign(S.hd[p.c], p.set); save(); buildHdForm(); renderHd(); showTab('hd');
           EDU.toast(t('problem_loaded'));
           try { $('#hd-result').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
         } }, '📥 ', t('load_problem'))));

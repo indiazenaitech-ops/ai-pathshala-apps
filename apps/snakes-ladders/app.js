@@ -536,13 +536,13 @@
   });
   $('#startBtn').addEventListener('click', function () {
     if (game.status === 'playing' && game.moves > 0 && !confirm(t('confirm_new'))) return;
-    restart();
+    restart(); EDU.pane.reveal('#gameCard');
     try { $('#gameCard').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { }
   });
   $('#againBtn').addEventListener('click', function () { restart(); try { $('#rollBtn').focus({ preventScroll: true }); } catch (e) { } });
   $('#toSetupBtn').addEventListener('click', function () {
     if (document.fullscreenElement) EDU.fullscreen();
-    var s = $('#setupCard');
+    var s = $('#setupCard'); EDU.pane.reveal(s);
     try { s.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { }
   });
   $('#resetBtn').addEventListener('click', function () {

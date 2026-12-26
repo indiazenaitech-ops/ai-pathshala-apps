@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/vehicle-log/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/vehicle-log/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/vehicle-log/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/vehicle-log/">
@@ -63,6 +64,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { main .card { padding: 12px 14px; } form.card, .card + .card { margin-top: 12px !important; } #form .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .nums div { padding: 8px 10px; } }
+    #body > div > .card:first-child, #body > div > [hidden] + .card { margin-top: 0; } @media (min-width: 900px) { #body > div { margin-top: 16px; } }
   </style>
 </head>
 <body>
@@ -79,7 +82,7 @@
       </form>
     </section>
     <div id="body">
-      <form id="form" class="card stack" novalidate style="margin-top:16px">
+      <form id="form" class="card stack" data-edu-view="add" novalidate style="margin-top:16px">
         <h2 id="form-h"></h2>
         <div class="fgrid">
           <label class="field"><span data-i18n="type">ಬಗೆ</span><select id="f-type"></select></label>
@@ -93,11 +96,13 @@
         <p id="err" class="callout" role="alert" hidden></p>
         <div class="row"><button class="btn btn-primary" id="btn-save"></button><button class="btn" type="button" id="btn-cancel" data-i18n="cancel" hidden></button></div>
       </form>
-      <section class="card"><div class="nums" id="nums"></div>
+      <section class="card" data-edu-view="add"><div class="nums" id="nums"></div>
         <div class="vrow" style="margin-top:14px"><label class="field" style="flex:0 1 200px"><span data-i18n="every_km">ಎಷ್ಟು ಕಿಮೀಗೆ ಸರ್ವಿಸ್</span><input id="f-every" type="number" min="100" max="100000" step="100" inputmode="numeric"></label><p id="svc" style="flex:2 1 200px;margin:0 0 10px"></p><label class="field" style="flex:0 1 130px"><span data-i18n="currency">ಕರೆನ್ಸಿ</span><select id="cur" class="no-i18n"></select></label></div>
       </section>
+      <div data-edu-view="vw_list">
       <section class="card" id="chart"><h2 data-i18n="chart_h">ಪ್ರತಿ ಟ್ಯಾಂಕ್‌ನ ಮೈಲೇಜ್</h2><div id="bars"></div></section>
       <section class="card"><div class="row spread"><h2 data-i18n="list_h">ನಿಮ್ಮ ಪಟ್ಟಿ</h2><button class="btn" id="btn-csv" data-i18n="csv">CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</button></div><p id="empty" class="muted" data-i18n="empty">ಇನ್ನೂ ನಮೂದು ಇಲ್ಲ. ಮುಂದಿನ ಬಾರಿ ಇಂಧನ ತುಂಬಿಸಿದಾಗ ಮೇಲೆ ಬರೆಯಿರಿ.</p><ul id="list"></ul></section>
+      </div>
     </div>
     <div id="undo" class="callout row spread" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" data-i18n="undo">ಹಿಂದೆಗೆದುಕೊಳ್ಳಿ</button></div>
     <p class="muted" data-i18n="saved_local" style="margin-top:14px"></p>

@@ -387,7 +387,7 @@
     if (!list.length) return;
 
     var qr = curQr();
-    var avail = Math.max(240, (box.clientWidth || 600) - 26);
+    var avail = Math.max(240, (box.clientWidth || Math.min(600, window.innerWidth - 60)) - 26);
     var s = Math.min(1, avail / (g.pageW * PX_MM));
     if (g.page === 'roll' || g.id === 'roll') s = Math.min(s, 2);
     var MAX_SHOW = 3, li = 0;

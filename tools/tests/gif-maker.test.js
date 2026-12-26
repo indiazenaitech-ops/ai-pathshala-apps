@@ -89,7 +89,7 @@ module.exports = async function ({ page, lang, expect, t }) {
     const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     const d = new ImageDecoder({ data: u, type: 'image/gif' }); await d.tracks.ready; await d.completed;
     const tr = d.tracks.selectedTrack, f = await d.decode({ frameIndex: 0 });
-    return { n: tr.frameCount, rep: tr.repetitionCount === Infinity ? 'inf' : tr.repetitionCount, w: f.image.displayWidth, h: f.image.displayHeight };
+    const out = { n: tr.frameCount, rep: tr.repetitionCount === Infinity ? 'inf' : tr.repetitionCount, w: f.image.displayWidth, h: f.image.displayHeight }; f.image.close(); d.close(); return out;
   }, buf.toString('base64'));
   const pxAt = (frame, g, x, y) => { const o = (y * g.w + x) * 3; return [frame[o], frame[o + 1], frame[o + 2]]; };
 
@@ -174,7 +174,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   expect((await page.textContent('#doneMsg')).trim() === t('st_cancelled'), 'cancel message shows');
 
   /* 8) video: a 2.4 s clip made here (red, green, blue, yellow parts and a moving white box) */
-  const vb64 = await page.evaluate(async () => {
+  const record = () => page.evaluate(async () => {
     const c = document.createElement('canvas'); c.width = 320; c.height = 240; const x = c.getContext('2d');
     const s = c.captureStream(0), tr = s.getVideoTracks()[0], type = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
     const r = new MediaRecorder(s, { mimeType: type }), ch = [];
@@ -191,6 +191,22 @@ module.exports = async function ({ page, lang, expect, t }) {
     r.stop(); await done;
     const u = new Uint8Array(await new Blob(ch).arrayBuffer()); let str = ''; for (let i = 0; i < u.length; i += 0x8000) str += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(str);
   });
+  /* what the clip really shows at 0, 0.1, 0.2 ... s, read with a separate video element (recorder timestamps vary) */
+  const shows = (clip) => page.evaluate(async (b64) => {
+    const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const vv = document.createElement('video'); vv.muted = true; vv.src = URL.createObjectURL(new Blob([u], { type: 'video/webm' }));
+    await new Promise((res) => { vv.onloadeddata = res; vv.onerror = res; setTimeout(res, 10000); });
+    const c = document.createElement('canvas'); c.width = 32; c.height = 24; const x = c.getContext('2d'), out = [];
+    for (let i = 0; i < 20; i++) {
+      await new Promise((res) => { vv.onseeked = res; vv.currentTime = i / 10; setTimeout(res, 4000); });
+      x.drawImage(vv, 0, 0, 32, 24); const d = x.getImageData(1, 1, 1, 1).data; out.push([d[0], d[1], d[2]]);
+    }
+    return out;
+  }, clip);
+  /* a busy machine can record a clip that stands still: make it again (up to 3 times) */
+  const colours = (list) => new Set(list.map((c) => c.map((x) => x >> 6).join())).size;
+  let vb64 = await record(), ref = await shows(vb64);
+  for (let n = 0; n < 2 && colours(ref) < 2; n++) { vb64 = await record(); ref = await shows(vb64); }
   await page.click('#modeSeg [data-mode="video"]');
   expect(await page.$eval('#makeBtn', (b) => b.disabled), 'Make waits for a video');
   await page.setInputFiles('#videoFile', { name: 'clip.webm', mimeType: 'video/webm', buffer: Buffer.from(vb64, 'base64') });
@@ -205,22 +221,10 @@ module.exports = async function ({ page, lang, expect, t }) {
   expect(g.gct && g.loop === 0, 'one shared palette and the loop block');
   expect(g.frames.reduce((a, f) => a + f.gce.delay, 0) === 200, 'delays add up to 2 s');
   expect(g.frames.slice(1).some((f) => f.gce.transparent && f.w * f.h < 240 * 180), 'later frames store only the changed part');
-  /* what the clip really shows at 0, 0.1, 0.2 ... s, read with a separate video element (recorder timestamps vary) */
-  const ref = await page.evaluate(async (b64) => {
-    const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    const vv = document.createElement('video'); vv.muted = true; vv.src = URL.createObjectURL(new Blob([u], { type: 'video/webm' }));
-    await new Promise((res) => { vv.onloadeddata = res; vv.onerror = res; setTimeout(res, 10000); });
-    const c = document.createElement('canvas'); c.width = 32; c.height = 24; const x = c.getContext('2d'), out = [];
-    for (let i = 0; i < 20; i++) {
-      await new Promise((res) => { vv.onseeked = res; vv.currentTime = i / 10; setTimeout(res, 4000); });
-      x.drawImage(vv, 0, 0, 32, 24); const d = x.getImageData(1, 1, 1, 1).data; out.push([d[0], d[1], d[2]]);
-    }
-    return out;
-  }, vb64);
   fr = composite(g);
   const got = fr.map((f) => pxAt(f, g, 10, 10)), bad = got.map((c, i) => near(c, ref[i], 60) ? '' : i + ':' + c + '≠' + ref[i]).filter(Boolean);
   expect(!bad.length, 'every video frame has the clip\'s colour at that moment: ' + bad.slice(0, 4).join(' '));
-  expect(new Set(ref.map((c) => c.map((x) => x >> 6).join())).size >= 2, 'the clip part has at least 2 colours, so the check means something');
+  expect(colours(ref) >= 2, 'the clip part has at least 2 colours, so the check means something');
 
   /* 9) the same frames as a WebM video, where the browser can record one */
   if (await page.evaluate(() => !!GIFM.rec.webm)) {

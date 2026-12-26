@@ -3,6 +3,8 @@
    Algorithm names stay as the English terms written in each script, as Indian CS classes use them. */
 window.APP_STRINGS = {
   en: {
+    v_learn: 'Learn',
+    v_compare: 'Compare',
     app_title: 'Sorting Algorithms Visualizer',
     intro: 'See how computers put numbers in order. Watch five sorting algorithms step by step, follow their Python code line by line, and count the comparisons each one needs.',
     algo_label: 'Algorithm', algo_bubble: 'Bubble sort', algo_selection: 'Selection sort', algo_insertion: 'Insertion sort', algo_merge: 'Merge sort', algo_quick: 'Quick sort',
@@ -84,6 +86,8 @@ window.APP_STRINGS = {
     help_6: 'On a smartboard, use Full screen. Keyboard: Space = play/pause, → = step, ← = back. Print the cheat sheet for your notebook.'
   },
   hi: {
+    v_learn: 'सीखें',
+    v_compare: 'तुलना',
     app_title: 'सॉर्टिंग एल्गोरिदम विज़ुअलाइज़र',
     intro: 'देखिए कंप्यूटर संख्याओं को क्रम में कैसे लगाता है। पाँच सॉर्टिंग एल्गोरिदम को कदम-दर-कदम चलते देखें, उनका Python कोड लाइन-दर-लाइन समझें और गिनें कि हर एक को कितनी तुलनाएँ करनी पड़ती हैं।',
     algo_label: 'एल्गोरिदम', algo_bubble: 'बबल सॉर्ट', algo_selection: 'सिलेक्शन सॉर्ट', algo_insertion: 'इंसर्शन सॉर्ट', algo_merge: 'मर्ज सॉर्ट', algo_quick: 'क्विक सॉर्ट',
@@ -166,6 +170,8 @@ window.APP_STRINGS = {
   }
   ,
   bn: {
+    v_learn: 'শিখুন',
+    v_compare: 'তুলনা',
     app_title: 'সর্টিং অ্যালগরিদম ভিজ্যুয়ালাইজার',
     intro: 'দেখুন কম্পিউটার কীভাবে সংখ্যাগুলোকে ক্রমে সাজায়। পাঁচটি সর্টিং অ্যালগরিদম ধাপে ধাপে চলতে দেখুন, তাদের Python কোড লাইন ধরে বুঝুন এবং গুনে দেখুন প্রতিটির কতগুলো তুলনা লাগে।',
     algo_label: 'অ্যালগরিদম', algo_bubble: 'বাবল সর্ট', algo_selection: 'সিলেকশন সর্ট', algo_insertion: 'ইনসার্শন সর্ট', algo_merge: 'মার্জ সর্ট', algo_quick: 'কুইক সর্ট',
@@ -248,6 +254,8 @@ window.APP_STRINGS = {
   }
   ,
   mr: {
+    v_learn: 'शिका',
+    v_compare: 'तुलना',
     app_title: 'सॉर्टिंग अल्गोरिदम व्हिज्युअलायझर',
     intro: 'संगणक संख्या क्रमाने कशा लावतो ते पाहा. पाच सॉर्टिंग अल्गोरिदम टप्प्याटप्प्याने चालताना पाहा, त्यांचा Python कोड ओळीने समजून घ्या आणि प्रत्येकाला किती तुलना लागतात ते मोजा.',
     algo_label: 'अल्गोरिदम', algo_bubble: 'बबल सॉर्ट', algo_selection: 'सिलेक्शन सॉर्ट', algo_insertion: 'इन्सर्शन सॉर्ट', algo_merge: 'मर्ज सॉर्ट', algo_quick: 'क्विक सॉर्ट',
@@ -330,6 +338,8 @@ window.APP_STRINGS = {
   }
   ,
   gu: {
+    v_learn: 'શીખો',
+    v_compare: 'સરખામણી',
     app_title: 'સોર્ટિંગ અલ્ગોરિધમ વિઝ્યુઅલાઇઝર',
     intro: 'કમ્પ્યુટર સંખ્યાઓને ક્રમમાં કેવી રીતે ગોઠવે છે તે જુઓ. પાંચ સોર્ટિંગ અલ્ગોરિધમને પગલે-પગલે ચાલતા જુઓ, તેમનો Python કોડ લાઇન પ્રમાણે સમજો અને દરેકને કેટલી સરખામણી કરવી પડે છે તે ગણો.',
     algo_label: 'અલ્ગોરિધમ', algo_bubble: 'બબલ સોર્ટ', algo_selection: 'સિલેક્શન સોર્ટ', algo_insertion: 'ઇન્સર્શન સોર્ટ', algo_merge: 'મર્જ સોર્ટ', algo_quick: 'ક્વિક સોર્ટ',
@@ -412,6 +422,8 @@ window.APP_STRINGS = {
   }
   ,
   pa: {
+    v_learn: 'ਸਿੱਖੋ',
+    v_compare: 'ਤੁਲਨਾ',
     app_title: 'ਸੌਰਟਿੰਗ ਐਲਗੋਰਿਦਮ ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ',
     intro: 'ਵੇਖੋ ਕੰਪਿਊਟਰ ਅੰਕਾਂ ਨੂੰ ਤਰਤੀਬ ਵਿੱਚ ਕਿਵੇਂ ਲਾਉਂਦਾ ਹੈ। ਪੰਜ ਸੌਰਟਿੰਗ ਐਲਗੋਰਿਦਮ ਕਦਮ-ਦਰ-ਕਦਮ ਚੱਲਦੇ ਵੇਖੋ, ਉਨ੍ਹਾਂ ਦਾ Python ਕੋਡ ਲਾਈਨ-ਦਰ-ਲਾਈਨ ਸਮਝੋ ਅਤੇ ਗਿਣੋ ਕਿ ਹਰ ਇੱਕ ਨੂੰ ਕਿੰਨੀਆਂ ਤੁਲਨਾਵਾਂ ਕਰਨੀਆਂ ਪੈਂਦੀਆਂ ਹਨ।',
     algo_label: 'ਐਲਗੋਰਿਦਮ', algo_bubble: 'ਬਬਲ ਸੌਰਟ', algo_selection: 'ਸਿਲੈਕਸ਼ਨ ਸੌਰਟ', algo_insertion: 'ਇਨਸਰਸ਼ਨ ਸੌਰਟ', algo_merge: 'ਮਰਜ ਸੌਰਟ', algo_quick: 'ਕੁਇੱਕ ਸੌਰਟ',
@@ -494,6 +506,8 @@ window.APP_STRINGS = {
   }
   ,
   or: {
+    v_learn: 'ଶିଖନ୍ତୁ',
+    v_compare: 'ତୁଳନା',
     app_title: 'ସର୍ଟିଂ ଆଲଗୋରିଦମ୍ ଭିଜୁଆଲାଇଜର୍',
     intro: 'କମ୍ପ୍ୟୁଟର ସଂଖ୍ୟାଗୁଡ଼ିକୁ କିପରି କ୍ରମରେ ସଜାଏ ଦେଖନ୍ତୁ। ପାଞ୍ଚଟି ସର୍ଟିଂ ଆଲଗୋରିଦମ୍ ପାଦେ ପାଦେ ଚାଲିବା ଦେଖନ୍ତୁ, ସେମାନଙ୍କ Python କୋଡ୍ ଧାଡ଼ି ଅନୁସାରେ ବୁଝନ୍ତୁ ଏବଂ ପ୍ରତ୍ୟେକକୁ କେତୋଟି ତୁଳନା ଲାଗେ ଗଣନ୍ତୁ।',
     algo_label: 'ଆଲଗୋରିଦମ୍', algo_bubble: 'ବବଲ୍ ସର୍ଟ', algo_selection: 'ସିଲେକ୍ସନ୍ ସର୍ଟ', algo_insertion: 'ଇନସର୍ସନ୍ ସର୍ଟ', algo_merge: 'ମର୍ଜ ସର୍ଟ', algo_quick: 'କ୍ୱିକ୍ ସର୍ଟ',
@@ -576,6 +590,8 @@ window.APP_STRINGS = {
   }
   ,
   ta: {
+    v_learn: 'கற்போம்',
+    v_compare: 'ஒப்பிடு',
     app_title: 'வரிசையாக்க அல்காரிதம் காட்சி',
     intro: 'கணினி எண்களை எப்படி வரிசைப்படுத்துகிறது என்று பாருங்கள். ஐந்து வரிசையாக்க அல்காரிதங்கள் படிப்படியாக இயங்குவதைப் பாருங்கள், அவற்றின் Python குறியீட்டை வரிவரியாகப் புரிந்துகொள்ளுங்கள், ஒவ்வொன்றுக்கும் எத்தனை ஒப்பீடுகள் தேவை என்று எண்ணுங்கள்.',
     algo_label: 'அல்காரிதம்', algo_bubble: 'பபிள் சார்ட்', algo_selection: 'செலக்ஷன் சார்ட்', algo_insertion: 'இன்செர்ஷன் சார்ட்', algo_merge: 'மெர்ஜ் சார்ட்', algo_quick: 'குவிக் சார்ட்',
@@ -658,6 +674,8 @@ window.APP_STRINGS = {
   }
   ,
   te: {
+    v_learn: 'నేర్చుకోండి',
+    v_compare: 'పోలిక',
     app_title: 'సార్టింగ్ అల్గోరిథమ్ విజువలైజర్',
     intro: 'కంప్యూటర్ సంఖ్యలను క్రమంలో ఎలా పెడుతుందో చూడండి. ఐదు సార్టింగ్ అల్గోరిథమ్‌లు అడుగడుగునా పనిచేయడం చూడండి, వాటి Python కోడ్‌ను లైన్ వారీగా అర్థం చేసుకోండి, ఒక్కోదానికి ఎన్ని పోలికలు అవసరమో లెక్కించండి.',
     algo_label: 'అల్గోరిథమ్', algo_bubble: 'బబుల్ సార్ట్', algo_selection: 'సెలక్షన్ సార్ట్', algo_insertion: 'ఇన్సర్షన్ సార్ట్', algo_merge: 'మెర్జ్ సార్ట్', algo_quick: 'క్విక్ సార్ట్',
@@ -740,6 +758,8 @@ window.APP_STRINGS = {
   }
   ,
   kn: {
+    v_learn: 'ಕಲಿಯಿರಿ',
+    v_compare: 'ಹೋಲಿಕೆ',
     app_title: 'ಸಾರ್ಟಿಂಗ್ ಅಲ್ಗಾರಿದಮ್ ವಿಶುವಲೈಸರ್',
     intro: 'ಕಂಪ್ಯೂಟರ್ ಸಂಖ್ಯೆಗಳನ್ನು ಕ್ರಮವಾಗಿ ಹೇಗೆ ಜೋಡಿಸುತ್ತದೆ ನೋಡಿ. ಐದು ಸಾರ್ಟಿಂಗ್ ಅಲ್ಗಾರಿದಮ್‌ಗಳು ಹಂತ ಹಂತವಾಗಿ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನೋಡಿ, ಅವುಗಳ Python ಕೋಡ್ ಅನ್ನು ಸಾಲು ಸಾಲಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಎಷ್ಟು ಹೋಲಿಕೆಗಳು ಬೇಕು ಎಂದು ಎಣಿಸಿ.',
     algo_label: 'ಅಲ್ಗಾರಿದಮ್', algo_bubble: 'ಬಬಲ್ ಸಾರ್ಟ್', algo_selection: 'ಸೆಲೆಕ್ಷನ್ ಸಾರ್ಟ್', algo_insertion: 'ಇನ್ಸರ್ಷನ್ ಸಾರ್ಟ್', algo_merge: 'ಮರ್ಜ್ ಸಾರ್ಟ್', algo_quick: 'ಕ್ವಿಕ್ ಸಾರ್ಟ್',
@@ -822,6 +842,8 @@ window.APP_STRINGS = {
   }
   ,
   ml: {
+    v_learn: 'പഠിക്കാം',
+    v_compare: 'താരതമ്യം',
     app_title: 'സോർട്ടിങ് അൽഗോരിതം വിഷ്വലൈസർ',
     intro: 'കമ്പ്യൂട്ടർ സംഖ്യകളെ എങ്ങനെ ക്രമത്തിലാക്കുന്നു എന്ന് കാണുക. അഞ്ച് സോർട്ടിങ് അൽഗോരിതങ്ങൾ പടിപടിയായി പ്രവർത്തിക്കുന്നത് കാണുക, അവയുടെ Python കോഡ് വരിവരിയായി മനസ്സിലാക്കുക, ഓരോന്നിനും എത്ര താരതമ്യങ്ങൾ വേണം എന്ന് എണ്ണുക.',
     algo_label: 'അൽഗോരിതം', algo_bubble: 'ബബിൾ സോർട്ട്', algo_selection: 'സെലക്ഷൻ സോർട്ട്', algo_insertion: 'ഇൻസർഷൻ സോർട്ട്', algo_merge: 'മെർജ് സോർട്ട്', algo_quick: 'ക്വിക്ക് സോർട്ട്',
@@ -906,6 +928,8 @@ window.APP_STRINGS = {
   /* Urdu: comparisons are written in words, and code-like fragments sit inside LTR isolates
      (⁦ … ⁩) so symbols such as > and ( ) are not mirrored in right-to-left text. */
   ur: {
+    v_learn: 'سیکھیں',
+    v_compare: 'موازنہ',
     app_title: 'سارٹنگ الگورتھم ویژولائزر',
     intro: 'دیکھیے کمپیوٹر نمبروں کو ترتیب میں کیسے لگاتا ہے۔ پانچ سارٹنگ الگورتھم کو قدم بہ قدم چلتے دیکھیں، ان کا Python کوڈ لائن بہ لائن سمجھیں اور گنیں کہ ہر ایک کو کتنے موازنے کرنے پڑتے ہیں۔',
     algo_label: 'الگورتھم', algo_bubble: 'ببل سارٹ', algo_selection: 'سلیکشن سارٹ', algo_insertion: 'انسرشن سارٹ', algo_merge: 'مرج سارٹ', algo_quick: 'کوئک سارٹ',

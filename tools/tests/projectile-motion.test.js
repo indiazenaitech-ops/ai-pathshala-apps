@@ -117,7 +117,7 @@ module.exports = async function ({ page, expect, t, log }) {
   await page.uncheck('#slow');
 
   // 12) printing from dark mode draws the trails with the light (paper) palette
-  await page.click('#edu-theme');
+  if (await page.evaluate(() => EDU.theme()) !== 'dark') await page.click('#edu-theme');   // dark is the site's standard look now
   expect(await page.evaluate(() => EDU.theme()) === 'dark', 'dark theme on');
   const darkCol = await page.$eval('#trails li .pm-dot', (e) => e.style.getPropertyValue('--col').trim().toLowerCase());
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));

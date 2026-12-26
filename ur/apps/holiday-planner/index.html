@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/holiday-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/holiday-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/holiday-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/holiday-planner/">
@@ -36,8 +37,8 @@
   <link rel="icon" href="../../../apps/holiday-planner/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/holiday-planner/../../shared/edu.css">
   <style>
-    [hidden] { display: none !important; } main > .stack { max-width: 760px; margin-inline: auto; } .card h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    .set { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; } .set .field { min-width: 0; } .set input, .set select { width: 100%; min-height: 46px; }
+    [hidden] { display: none !important; } main > .stack { max-width: 960px; margin-inline: auto; } .card h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .set { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; } .set .field { min-width: 0; } @media (max-width: 560px) { .set { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .set > :first-child, .set > button { grid-column: 1 / -1; } .set select { padding-inline: 10px 6px; } } .set input, .set select { width: 100%; min-height: 46px; }
     .brk { list-style: none; margin: 0; padding: 0; } .brk li { padding: 12px 0; border-top: 1px solid var(--border); } .brk li:first-child { border-top: 0; } .brk p { margin: 4px 0 0; } .brk .spread { flex-wrap: nowrap; gap: 10px; } .brk b { font-size: 1.05rem; } .lv { font-weight: 600; } .pill { flex: none; max-width: 45%; font-size: .88rem; font-weight: 700; border-radius: 999px; padding: 4px 12px; background: var(--primary-soft); color: var(--text); } #used { margin: 10px 0 0; }
     .low { display: flex; flex-wrap: wrap; gap: 8px; } .year { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 18px; } .mon h3 { margin: 0 0 4px; font-size: .95rem; } .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; text-align: center; font-size: .74rem; line-height: 1.75; } .days i { font-style: normal; color: var(--muted); font-size: .9em; white-space: nowrap; overflow: hidden; } :lang(ml) .days i, :lang(ta) .days i { font-size: .72em; } .days span, .key { border-radius: 5px; }
     .w { background: var(--surface-3); } .h { background: #1b7a43; color: #fff; font-weight: 700; } .l { background: #c2410c; color: #fff; font-weight: 700; } .key { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; } .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: .9rem; }
@@ -51,19 +52,19 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">چھٹی پلانر 2027</h1>
     <p class="edu-intro" data-i18n="intro">2027 کی چھٹیاں دیکھیں اور جانیں کہ کن دنوں میں چھٹی لینے سے سب سے لمبا آرام ملے گا۔</p>
     <div class="stack">
-      <section class="card set"><label class="field"><span data-i18n="wk_label">ہفتہ وار چھٹی</span><select id="w"><option value="2" data-i18n="wk_satsun">ہفتہ + اتوار</option><option value="24" data-i18n="wk_bank">اتوار + دوسرا اور چوتھا ہفتہ</option><option value="1" data-i18n="wk_sun">صرف اتوار</option></select></label><label class="field"><span data-i18n="lv_l">کتنے دن کی چھٹی لے سکتے ہیں</span><input id="leave" type="number" inputmode="numeric" min="0" max="40"></label><label class="field"><span data-i18n="min_l">کم سے کم کتنے دن کا آرام</span><select id="min"></select></label></section>
-      <section class="card"><h2 data-i18n="best_h">چھٹی لینے کے سب سے اچھے دن</h2><ul class="brk" id="plan"></ul><p class="muted" id="none-b" data-i18n="none_b" hidden>اس سیٹنگ میں ایسا کوئی موقع نہیں ہے۔ چھٹی کے دن بڑھائیں یا آرام کے دن گھٹائیں۔</p><p class="muted" id="used" role="status" hidden></p></section>
-      <section class="card"><h2 data-i18n="free_h">چھٹی لیے بغیر لمبے ویک اینڈ</h2><ul class="brk" id="free"></ul><p class="muted" id="none-f" data-i18n="none_f" hidden>ان چھٹیوں اور ہفتہ وار چھٹی کے ساتھ کوئی نہیں۔</p></section>
-      <p class="callout" data-i18n="bank">بینک، اسکول، نجی دفتر اور ریاستوں کی اپنی فہرست ہوتی ہے۔ ٹکٹ لینے سے پہلے اپنی فہرست دیکھ لیں۔</p>
-      <div class="low"><button class="btn" id="btn-print" type="button" data-i18n="print"></button><button class="btn" id="btn-ics" type="button" data-i18n="ics_all">سب تاریخیں کیلنڈر فائل میں</button><a class="btn" id="btn-wa" target="_blank" rel="noopener" data-i18n="shell_wa"></a></div>
-      <section class="card"><h2 data-i18n="cal_h">پورا سال</h2><div class="year" id="year" aria-hidden="true"></div><p class="legend" id="legend"></p></section>
-      <section class="card"><h2 data-i18n="hol_h">آپ کو ملنے والی چھٹیاں</h2><p class="muted" style="margin-top:0"><span data-i18n="hol_n">جو چھٹیاں آپ کے دفتر یا اسکول میں ملتی ہیں ان پر نشان لگائیں۔</span> 🌙 <span data-i18n="moon">چاند کے حساب سے تاریخ بدل سکتی ہے۔</span></p><div class="hols" id="gaz"></div><details id="more"><summary data-i18n="res_h">اور تہوار</summary><div class="hols" id="res"></div></details>
+      <section class="card set" data-edu-view="best_h"><label class="field"><span data-i18n="wk_label">ہفتہ وار چھٹی</span><select id="w"><option value="2" data-i18n="wk_satsun">ہفتہ + اتوار</option><option value="24" data-i18n="wk_bank">اتوار + دوسرا اور چوتھا ہفتہ</option><option value="1" data-i18n="wk_sun">صرف اتوار</option></select></label><label class="field"><span data-i18n="lv_l">کتنے دن کی چھٹی لے سکتے ہیں</span><input id="leave" type="number" inputmode="numeric" min="0" max="40"></label><label class="field"><span data-i18n="min_l">کم سے کم کتنے دن کا آرام</span><select id="min"></select></label></section>
+      <section class="card" data-edu-view="best_h"><h2 data-i18n="best_h">چھٹی لینے کے سب سے اچھے دن</h2><ul class="brk" id="plan"></ul><p class="muted" id="none-b" data-i18n="none_b" hidden>اس سیٹنگ میں ایسا کوئی موقع نہیں ہے۔ چھٹی کے دن بڑھائیں یا آرام کے دن گھٹائیں۔</p><p class="muted" id="used" role="status" hidden></p></section>
+      <section class="card" data-edu-view="free_h"><h2 data-i18n="free_h">چھٹی لیے بغیر لمبے ویک اینڈ</h2><ul class="brk" id="free"></ul><p class="muted" id="none-f" data-i18n="none_f" hidden>ان چھٹیوں اور ہفتہ وار چھٹی کے ساتھ کوئی نہیں۔</p></section>
+      <p class="callout" data-i18n="bank" data-edu-pane="how">بینک، اسکول، نجی دفتر اور ریاستوں کی اپنی فہرست ہوتی ہے۔ ٹکٹ لینے سے پہلے اپنی فہرست دیکھ لیں۔</p>
+      <div class="low" data-edu-view="cal_h"><button class="btn" id="btn-print" type="button" data-i18n="print"></button><button class="btn" id="btn-ics" type="button" data-i18n="ics_all">سب تاریخیں کیلنڈر فائل میں</button><a class="btn" id="btn-wa" target="_blank" rel="noopener" data-i18n="shell_wa"></a></div>
+      <section class="card" data-edu-view="cal_h"><h2 data-i18n="cal_h">پورا سال</h2><div class="year" id="year" aria-hidden="true"></div><p class="legend" id="legend"></p></section>
+      <section class="card" data-edu-view="hol_h"><h2 data-i18n="hol_h">آپ کو ملنے والی چھٹیاں</h2><p class="muted" style="margin-top:0"><span data-i18n="hol_n">جو چھٹیاں آپ کے دفتر یا اسکول میں ملتی ہیں ان پر نشان لگائیں۔</span> 🌙 <span data-i18n="moon">چاند کے حساب سے تاریخ بدل سکتی ہے۔</span></p><div class="hols" id="gaz"></div><details id="more"><summary data-i18n="res_h">اور تہوار</summary><div class="hols" id="res"></div></details>
         <div class="hols" id="own"></div><form class="set" id="add" novalidate><label class="field"><span data-i18n="n_name">چھٹی کا نام</span><input id="n-name" type="text" maxlength="40" autocomplete="off"></label><label class="field"><span data-i18n="n_date">2027 میں تاریخ</span><input id="n-date" type="date" min="2027-01-01" max="2027-12-31"></label><button class="btn" data-i18n="add_h">اپنی چھٹی شامل کریں</button></form><p class="callout" id="err" role="alert" hidden></p></section>
-      <p class="muted"><span data-i18n="src">تاریخیں دہلی کے دفتروں کے لیے مرکزی حکومت کی 2027 کی چھٹیوں کی فہرست سے ہیں (16 جولائی 2026 کا حکم)۔ آپ کی ریاست میں تاریخیں الگ ہو سکتی ہیں۔</span> <a href="https://documents.doptcirculars.nic.in/D2/D02est/Holiday%20list%202027Cj0HU.PDF" target="_blank" rel="noopener" class="no-i18n" style="overflow-wrap:anywhere">documents.doptcirculars.nic.in (PDF)</a></p>
+      <p class="muted" data-edu-view="hol_h"><span data-i18n="src">تاریخیں دہلی کے دفتروں کے لیے مرکزی حکومت کی 2027 کی چھٹیوں کی فہرست سے ہیں (16 جولائی 2026 کا حکم)۔ آپ کی ریاست میں تاریخیں الگ ہو سکتی ہیں۔</span> <a href="https://documents.doptcirculars.nic.in/D2/D02est/Holiday%20list%202027Cj0HU.PDF" target="_blank" rel="noopener" class="no-i18n" style="overflow-wrap:anywhere">documents.doptcirculars.nic.in (PDF)</a></p>
     </div><div id="paper" class="no-i18n"></div>
     <details class="card help">
       <summary><strong data-i18n="how_h">استعمال کا طریقہ اور مشورے</strong></summary>

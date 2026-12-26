@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/cash-counter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/cash-counter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/cash-counter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/cash-counter/">
@@ -46,6 +47,7 @@
     .tabs button { min-height: 44px; }
     .empty-help { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .empty-help p { margin: 0; flex: 1 1 220px; }
+    .callout.empty-help { background: none; border: 0; padding: 0; margin-bottom: 6px; }
 
     /* denomination rows */
     #denList, .add-den { max-width: 620px; }
@@ -82,6 +84,17 @@
     @media (max-width: 480px) { .two.stack-sm { grid-template-columns: minmax(0, 1fr); } }
     .diff { margin: 10px 0 0; font-weight: 700; font-size: 1.05rem; }
     .actions .btn { flex: 1 1 auto; }
+    .sum .grand { margin: 0; }
+    @media (min-width: 900px) {
+      .den-cols { display: grid; gap: 0 28px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+      .den-cols > .dl { grid-row: 1 / 3; } .den { padding: 4px 0; } .grand-v { font-size: 2.6rem; }
+    }
+    @media (max-width: 899px) {
+      .den { padding: 4px 0; } .step button { min-height: 44px; } .tabs button { padding-inline: 8px; font-size: .92rem; } .tabs { margin-bottom: 10px; }
+      .den-cols > .sum { position: sticky; bottom: calc(8px + var(--edu-dock, 0px)); z-index: 5; margin-top: 10px; }
+      .sum .grand { margin: 0; padding: 8px 14px; background: color-mix(in srgb, var(--primary) 16%, var(--surface)); border: 1px solid var(--primary); display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 10px; }
+      .sum .grand-v { font-size: 1.6rem; text-align: end; } .sum .grand-w { grid-column: 1 / -1; font-size: .84rem; margin: 0; line-height: 1.35; }
+    }
 
     /* change */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -135,10 +148,11 @@
       <!-- count -->
       <div id="pCount" role="tabpanel" aria-labelledby="tabCount">
         <div class="callout empty-help" id="emptyHelp">
-          <p data-i18n="empty_help">ஒவ்வொரு வகையிலும் எத்தனை நோட்டுகள், நாணயங்கள் உள்ளன என்று எழுதுங்கள், அல்லது + மற்றும் − அழுத்துங்கள். மொத்தம் தானாகக் கூடும்.</p>
+          <p data-edu-pane="how" data-i18n="empty_help">ஒவ்வொரு வகையிலும் எத்தனை நோட்டுகள், நாணயங்கள் உள்ளன என்று எழுதுங்கள், அல்லது + மற்றும் − அழுத்துங்கள். மொத்தம் தானாகக் கூடும்.</p>
           <button class="btn btn-accent" id="btnSample" type="button" data-i18n="try_sample">எடுத்துக்காட்டு பார்</button>
         </div>
-        <div id="denList"></div>
+        <div class="den-cols">
+        <div class="dl"><div id="denList"></div>
         <details class="add-den" id="addDen">
           <summary>＋ <span data-i18n="add_denom_h" style="margin-inline-start:6px">வேறு நோட்டு அல்லது நாணயம் சேர்</span></summary>
           <p class="muted small" style="margin:0" data-i18n="add_denom_hint">எ.கா. ₹2000 நோட்டு, அல்லது உங்களிடம் உள்ள வேறு எந்த நோட்டோ நாணயமோ.</p>
@@ -152,15 +166,19 @@
           <p class="callout danger msg small" id="denErr" role="alert" style="margin:8px 0 0"></p>
         </details>
 
-        <div class="gap" aria-live="polite">
-          <div class="tiles">
-            <div class="tile"><div class="tile-l" id="nNotes"></div><div class="tile-v num" id="amtNotes"></div></div>
-            <div class="tile"><div class="tile-l" id="nCoins"></div><div class="tile-v num" id="amtCoins"></div></div>
-          </div>
+        </div>
+        <div class="sum" aria-live="polite">
           <div class="grand">
             <div class="grand-l" data-i18n="grand_total">மொத்தத் தொகை</div>
             <div class="grand-v"><span class="num" id="grand"></span></div>
             <p class="grand-w" id="grandWords"></p>
+          </div>
+        </div>
+        <div class="rest">
+        <div class="gap" aria-live="polite">
+          <div class="tiles">
+            <div class="tile"><div class="tile-l" id="nNotes"></div><div class="tile-v num" id="amtNotes"></div></div>
+            <div class="tile"><div class="tile-l" id="nCoins"></div><div class="tile-v num" id="amtCoins"></div></div>
           </div>
         </div>
 
@@ -187,6 +205,8 @@
           <button class="btn" id="btnPrint" type="button">🖨️ <span data-i18n="btn_print">சீட்டை அச்சிடு</span></button>
           <button class="btn" id="btnShare" type="button">📤 <span data-i18n="btn_share">பகிர்</span></button>
           <button class="btn btn-danger" id="btnClear" type="button" data-i18n="btn_clear">எண்ணிக்கையை அழி</button>
+        </div>
+        </div>
         </div>
       </div>
 

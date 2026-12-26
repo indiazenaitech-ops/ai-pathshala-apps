@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/resume-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/resume-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/resume-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/resume-builder/">
@@ -44,19 +45,19 @@
     .rb-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0; }
     .rb-bar .field { flex: 1 1 240px; }
     .rb-bar select { width: 100%; }
-    .rb-viewseg { display: none; width: 100%; margin-bottom: 12px; }
-    .rb-viewseg button { flex: 1 1 50%; min-height: 44px; }
 
     .rb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px; align-items: start; }
     .rb-form { min-width: 0; }
     .rb-previewcol { position: sticky; top: 64px; max-height: calc(100vh - 76px); overflow-y: auto; min-width: 0; padding-bottom: 6px; scrollbar-width: thin; }
     .rb-previewcol > * + * { margin-top: 12px; }
-    @media (max-width: 980px) {
+    @media (max-width: 899px) {
       .rb-layout { grid-template-columns: minmax(0, 1fr); }
-      .rb-viewseg { display: inline-flex; }
       .rb-previewcol { position: static; max-height: none; overflow: visible; }
-      .rb-layout[data-view="edit"] .rb-previewcol { display: none; }
-      .rb-layout[data-view="preview"] .rb-form { display: none; }
+      .rb-layout { gap: 0; }
+      .rb-form.stack { gap: 10px; }
+      .rb-sec, #sampleNote { padding: 12px; }
+      .rb-sec.collapsed .rb-sec-tools > :not(.rb-collapse) { display: none; }
+      .rb-stage { padding: 8px; }
     }
 
     /* design card */
@@ -243,7 +244,7 @@
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">રિઝ્યુમ અને CV બનાવો</h1>
     <p class="edu-intro" data-i18n="intro">લાઇવ A4 પ્રિવ્યૂ અને 5 ટેમ્પલેટ (ATS, ફ્રેશર, મોડર્ન, સરકારી/PSU) સાથે નોકરી માટે રિઝ્યુમ કે CV બનાવો અને મફતમાં PDF સેવ કરો.</p>
-    <p class="callout success rb-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">તમારું રિઝ્યુમ ક્યારેય આ ડિવાઇસની બહાર જતું નથી. ફોન, ઇમેઇલ, સરનામું અને જન્મ તારીખ ફક્ત આ બ્રાઉઝરમાં જ સેવ થાય છે. સાઇન-અપ નહીં, PDF માટે પૈસા નહીં.</span></p>
+    <p class="callout success rb-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">તમારું રિઝ્યુમ ક્યારેય આ ડિવાઇસની બહાર જતું નથી. ફોન, ઇમેઇલ, સરનામું અને જન્મ તારીખ ફક્ત આ બ્રાઉઝરમાં જ સેવ થાય છે. સાઇન-અપ નહીં, PDF માટે પૈસા નહીં.</span></p>
 
     <details class="card rb-help no-print" id="help">
       <summary data-i18n="help_title">કેવી રીતે વાપરવું / સારા રિઝ્યુમ માટે ટિપ્સ</summary>
@@ -257,7 +258,7 @@
       </ul>
     </details>
 
-    <section class="card rb-bar no-print" aria-labelledby="resumeSelLbl">
+    <section class="card rb-bar no-print" data-edu-pane="settings" aria-labelledby="resumeSelLbl">
       <label class="field">
         <span id="resumeSelLbl" data-i18n="my_resumes">મારા રિઝ્યુમ</span>
         <select id="resumeSel" class="no-i18n"></select>
@@ -269,19 +270,14 @@
       </div>
     </section>
 
-    <div class="seg rb-viewseg no-print" role="group" id="viewSeg">
-      <button type="button" id="viewEdit" aria-pressed="true"><span aria-hidden="true">✏️</span> <span data-i18n="view_edit">ભરો</span></button>
-      <button type="button" id="viewPreview" aria-pressed="false"><span aria-hidden="true">👁</span> <span data-i18n="view_preview">પ્રિવ્યૂ</span></button>
-    </div>
-
-    <div class="rb-layout" id="layout" data-view="edit">
+    <div class="rb-layout" id="layout">
       <div class="rb-form stack no-print" id="formCol">
-        <div class="callout accent stack" id="sampleNote" hidden>
+        <div class="callout accent stack" id="sampleNote" data-edu-view="vw_details" hidden>
           <p class="mb0" data-i18n="sample_note">આ એક ઉદાહરણ રિઝ્યુમ છે. તેમાં તમારી માહિતી ભરો, અથવા ખાલી રિઝ્યુમથી શરૂ કરો.</p>
           <div class="row"><button class="btn btn-sm" id="startBlank" type="button" data-i18n="start_blank">ખાલીથી શરૂ કરો</button></div>
         </div>
 
-        <section class="card stack" id="designCard">
+        <section class="card stack" id="designCard" data-edu-view="template">
           <label class="field">
             <span data-i18n="resume_label">રિઝ્યુમનું નામ (ફક્ત તમને દેખાશે)</span>
             <input type="text" id="resumeName" dir="auto" maxlength="80" autocomplete="off" data-i18n-placeholder="untitled">
@@ -305,16 +301,16 @@
           <p class="small muted mb0" id="atsPhotoNote" data-i18n="ats_photo_note" hidden>ATS ટેમ્પલેટમાં ફોટો આવતો નથી, કારણ કે ઘણાં જોબ પોર્ટલ તેને વાંચી શકતાં નથી.</p>
         </section>
 
-        <p class="small muted mb0" data-i18n="order_hint">રિઝ્યુમમાં વિભાગોનો ક્રમ બદલવા તીર દબાવો અથવા ⠿ પકડીને ખેંચો.</p>
-        <div id="sections" class="stack"></div>
+        <p class="small muted mb0" data-edu-view="vw_details" data-i18n="order_hint">રિઝ્યુમમાં વિભાગોનો ક્રમ બદલવા તીર દબાવો અથવા ⠿ પકડીને ખેંચો.</p>
+        <div id="sections" class="stack" data-edu-view="vw_details"></div>
 
-        <details class="card" id="verbsCard">
+        <details class="card" id="verbsCard" data-edu-view="vw_details">
           <summary class="rb-help"><b data-i18n="verbs_title">કામ બતાવતાં ક્રિયાપદો</b></summary>
           <p class="small muted" style="margin:8px 0 0" data-i18n="verbs_hint">છેલ્લે જે બૉક્સમાં લખ્યું હતું તેમાં ઉમેરવા ક્રિયાપદ પર ટૅપ કરો.</p>
           <div class="rb-verbs no-i18n" id="verbList"></div>
         </details>
 
-        <section class="card stack" id="filesCard">
+        <section class="card stack" id="filesCard" data-edu-pane="settings">
           <h2 class="mb0" data-i18n="files_title">બૅકઅપ અને બીજા ડિવાઇસ પર</h2>
           <p class="small muted mb0" data-i18n="files_hint">બૅકઅપ રાખવા કે બીજા ડિવાઇસ પર કામ ચાલુ રાખવા JSON ફાઇલ એક્સપોર્ટ કરો. ઇમ્પોર્ટ કરવાથી તે નવા રિઝ્યુમ તરીકે ઉમેરાય છે.</p>
           <div class="row">
@@ -330,7 +326,7 @@
         </section>
       </div>
 
-      <div class="rb-previewcol" id="previewCol">
+      <div class="rb-previewcol" id="previewCol" data-edu-view="view_preview">
         <section class="card rb-fit no-print" aria-live="polite">
           <div class="row spread">
             <span id="fitText" class="small"></span>

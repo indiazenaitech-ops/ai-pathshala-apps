@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/fee-receipt-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/fee-receipt-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/fee-receipt-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/fee-receipt-maker/">
@@ -58,6 +59,12 @@
     #sumWords { font-weight: 600; overflow-wrap: anywhere; }
     .actions .btn { min-height: 44px; }
     .prev-wrap { position: sticky; top: 76px; }
+    /* on a phone the form shows one part at a time: no line above the first group; an empty form leaves no empty card */
+    @media screen and (max-width: 899px) {
+      .form .grp[data-edu-view="sec_receipt"]:not(.edu-view-off):nth-child(1), .form .grp[data-edu-view="sec_fees"]:not(.edu-view-off) { border-top: 0; padding-top: 0; margin-top: 0; }
+      .form .grp[data-edu-view="sec_fees"] ~ .grp[data-edu-view="sec_fees"]:not(.edu-view-off) { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 16px; }
+      .form:not(:has(.grp:not(.edu-view-off))) { display: none; }
+    }
     @media (max-width: 980px) { .prev-wrap { position: static; } }
     .paper { background: #fff; color: #111; border: 1px solid #bbb; border-radius: 6px; padding: 14px; box-shadow: var(--shadow); }
 
@@ -122,7 +129,7 @@
 
     <div class="fr-split">
       <section class="card form">
-        <div class="grp">
+        <div class="grp" data-edu-pane="settings">
           <h2 data-i18n="sec_inst">ಶಾಲೆ / ತರಗತಿ ವಿವರಗಳು</h2>
           <label class="field"><span data-i18n="f_inst">ಶಾಲೆ, ಕೋಚಿಂಗ್ ಅಥವಾ ಶಿಕ್ಷಕರ ಹೆಸರು</span><input type="text" id="instName" data-i="name" maxlength="80" class="no-i18n" data-i18n-placeholder="s_inst" autocomplete="off"></label>
           <label class="field"><span data-i18n="f_addr">ವಿಳಾಸ</span><input type="text" id="instAddr" data-i="addr" maxlength="120" class="no-i18n" data-i18n-placeholder="s_addr" autocomplete="off"></label>
@@ -136,7 +143,7 @@
           </div>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_receipt">
           <h2 data-i18n="sec_receipt">ರಸೀದಿ</h2>
           <div class="two">
             <label class="field"><span data-i18n="f_no">ರಸೀದಿ ಸಂಖ್ಯೆ</span><input type="text" id="no" data-f="no" maxlength="20" class="no-i18n" autocomplete="off"></label>
@@ -145,7 +152,7 @@
           <label class="field"><span data-i18n="f_period">ಯಾವ ತಿಂಗಳು ಅಥವಾ ಅವಧಿಯ ಶುಲ್ಕ</span><input type="text" id="period" data-f="period" maxlength="40" class="no-i18n" data-i18n-placeholder="s_period" autocomplete="off"></label>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_receipt">
           <h2 data-i18n="sec_student">ವಿದ್ಯಾರ್ಥಿ</h2>
           <label class="field"><span data-i18n="f_student">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</span><input type="text" id="student" data-f="student" maxlength="60" class="no-i18n" data-i18n-placeholder="s_student" autocomplete="off"></label>
           <div class="two">
@@ -155,7 +162,7 @@
           <label class="field"><span data-i18n="f_parent">ಪೋಷಕರ ಹೆಸರು</span><input type="text" id="parent" data-f="parent" maxlength="60" class="no-i18n" data-i18n-placeholder="s_parent" autocomplete="off"></label>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_fees">
           <h2 data-i18n="sec_fees">ಶುಲ್ಕಗಳು</h2>
           <div id="heads"></div>
           <button type="button" class="btn btn-sm" id="addHead" style="min-height:42px"><span aria-hidden="true">＋</span> <span data-i18n="add_head">ಶುಲ್ಕದ ಸಾಲು ಸೇರಿಸಿ</span></button>
@@ -165,7 +172,7 @@
           </div>
         </div>
 
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_fees">
           <h2 data-i18n="sec_pay">ಪಾವತಿ</h2>
           <label class="field"><span data-i18n="f_paid">ಪಾವತಿಸಿದ ಮೊತ್ತ (₹)</span><input type="text" inputmode="numeric" id="paid" data-f="paid" maxlength="12" class="amt no-i18n" autocomplete="off"><span class="hint" data-i18n="paid_hint">ಪೂರ್ತಿ ಮೊತ್ತ ಪಾವತಿಸಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ.</span></label>
           <div class="two">
@@ -185,13 +192,15 @@
       </section>
 
       <div class="prev-wrap stack">
-        <section class="card stack">
+        <section class="card stack" data-edu-view="sec_fees">
           <div class="sums" aria-live="polite">
             <div><b id="sumTotal" class="no-i18n"></b><span data-i18n="r_total">ಒಟ್ಟು ಶುಲ್ಕ</span></div>
             <div><b id="sumPaid" class="no-i18n"></b><span data-i18n="r_paid">ಪಾವತಿಸಿದ ಮೊತ್ತ</span></div>
             <div><b id="sumBal" class="no-i18n"></b><span id="sumBalLabel"></span></div>
           </div>
           <p id="sumWords" class="small" style="margin:0"></p>
+        </section>
+        <section class="card stack" data-edu-view="sec_preview">
           <div class="row actions">
             <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="btn_print">ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ</span></button>
             <button type="button" class="btn" id="saveBtn"><span aria-hidden="true">💾</span> <span data-i18n="btn_save">ರಸೀದಿ ಉಳಿಸಿ</span></button>
@@ -200,7 +209,7 @@
           </div>
           <p class="muted small" style="margin:0" data-i18n="print_tip">ಮುದ್ರಣ ವಿಂಡೋದಲ್ಲಿ A4 ಕಾಗದ ಆಯ್ಕೆ ಮಾಡಿ. PDF ಬೇಕಿದ್ದರೆ ಪ್ರಿಂಟರ್ ಬದಲು &quot;Save as PDF&quot; ಆಯ್ಕೆ ಮಾಡಿ.</p>
         </section>
-        <section class="card">
+        <section class="card" data-edu-view="sec_preview">
           <h2 style="font-size:1.08rem" data-i18n="sec_preview">ರಸೀದಿ ಹೀಗೆ ಕಾಣುತ್ತದೆ</h2>
           <div class="paper" id="preview"></div>
           <p class="muted small" style="margin:8px 0 0" data-i18n="two_copies">ಮುದ್ರಿಸಿದ A4 ಪುಟದಲ್ಲಿ ಎರಡು ಪ್ರತಿಗಳಿರುತ್ತವೆ: ಕಚೇರಿ ಪ್ರತಿ ಮತ್ತು ಪೋಷಕರ ಪ್ರತಿ, ನಡುವೆ ಕತ್ತರಿಸುವ ಗೆರೆ.</p>
@@ -208,7 +217,7 @@
       </div>
     </div>
 
-    <section class="card stack" style="margin-top:16px">
+    <section class="card stack" data-edu-view="sec_history" style="margin-top:16px">
       <h2 style="font-size:1.08rem;margin:0" data-i18n="sec_history">ಉಳಿಸಿದ ರಸೀದಿಗಳು</h2>
       <p class="muted small" id="histCount" style="margin:0"></p>
       <div class="scroll-x" id="histWrap"></div>

@@ -919,7 +919,7 @@
 
   function drawStage(A) {
     var cv = $('#stage'), narrow = (cv.parentElement.clientWidth || 300) < 520;
-    var s = prep(cv, narrow ? 220 : 260), g = s.g, W = s.w, H = s.h, fam = fontFam();
+    var s = prep(cv, narrow ? 170 : 260), g = s.g, W = s.w, H = s.h, fam = fontFam();
     var id = S.exp, q = seqs[id];
     var raw = A ? A.raw : (q.len ? q.buf[q.len - 1] : null);
     var p = A ? A.p : 1, moving = A && p < 1;

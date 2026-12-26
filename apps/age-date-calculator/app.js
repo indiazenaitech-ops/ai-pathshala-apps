@@ -258,6 +258,7 @@
 
   function renderElig(dob) {
     var out = $('#eligOut'), cut = readDate('cutoff', 'cutoffHint');
+    $('#eligDob').textContent = dob ? t('dob') + ': ' + D.fmt(dob) : '';
     var mn = intOf(S.eligMin, 0, 150), mx = intOf(S.eligMax, 0, 150), rlRaw = intOf(S.eligRelax, 0, 50), rl = rlRaw === null ? 0 : rlRaw;
     $('#eligMin').setAttribute('aria-invalid', bad(mn) ? 'true' : 'false');
     $('#eligMax').setAttribute('aria-invalid', bad(mx) ? 'true' : 'false');

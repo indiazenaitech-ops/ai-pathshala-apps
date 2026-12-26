@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/motion-graphs-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/motion-graphs-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/motion-graphs-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/motion-graphs-lab/">
@@ -112,7 +113,7 @@
     .mg-marker .mg-hit { fill: transparent; }
     .mg-marker .mg-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
     .mg-marker:focus-visible .mg-dot { stroke: var(--text); stroke-width: 3; }
-    .mg-marker .mg-mnum { fill: #fff; font-size: 11px; font-weight: 800; pointer-events: none; }
+    .mg-marker .mg-mnum { fill: var(--surface); font-size: 11px; font-weight: 800; pointer-events: none; }
     .mg-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .88rem; margin: 6px 0 0; }
     .mg-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-inline-end: 4px; }
     .mg-legend .sw.pos { background: color-mix(in srgb, var(--c2) 30%, var(--surface)); border: 1px solid var(--c2); }
@@ -214,6 +215,13 @@
     :root[lang="ur"] .btn, :root[lang="ur"] .seg button, :root[lang="ur"] .tabs button, :root[lang="ur"] .chip { line-height: 1.8; }
     :root[lang="ur"] .mg-stat b, :root[lang="ur"] .mg-val b, :root[lang="ur"] .mg-now { font-family: "Noto Sans", system-ui, sans-serif; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .mg-top { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } .mg-stagecard { order: -1; } .mg-top .edu-views { margin: 0; }
+      #app > section .card { padding: 12px; } #app .card.stack > * + * { margin-top: 10px; } .mg-bar { flex-wrap: nowrap; gap: 6px; } .mg-bar .btn { padding-inline: 10px; } #fs span { display: none; }
+      .mg-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .mg-presets .chip { flex: none; }
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -232,6 +240,11 @@
       body.printing-lab #app > :not(#panel-lab) { display: none !important; }
       .ws-key { break-before: page; padding-top: 3mm; }
     }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
+      .mg-words { grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-columns: none; grid-template-rows: repeat(2, auto); overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; } .mg-words > * { min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -249,7 +262,7 @@
     <!-- ===================== LAB ===================== -->
     <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
       <div class="mg-top">
-        <div class="card stack mg-ctrl" id="ctrl-card">
+        <div data-edu-view="scenario_title" class="card stack mg-ctrl" id="ctrl-card">
           <h2 class="mb0" data-i18n="scenario_title">ਗਤੀ ਬਣਾਓ</h2>
           <div class="field">
             <span class="lbl" data-i18n="presets">ਤਿਆਰ ਉਦਾਹਰਨਾਂ</span>
@@ -261,7 +274,7 @@
           </div>
           <div>
             <span class="lbl" data-i18n="segments">ਗਤੀ ਦੇ ਹਿੱਸੇ</span>
-            <p class="muted small" data-i18n="segments_hint">ਹਰ ਕਤਾਰ ਇੱਕ ਹਿੱਸਾ ਹੈ: t ਸਕਿੰਟ ਤੱਕ ਇੱਕਸਾਰ ਵੇਗ ਨਾਲ ਚੱਲਣਾ, ਜਾਂ t ਸਕਿੰਟਾਂ ਵਿੱਚ ਵੇਗ ਨੂੰ u ਤੋਂ v ਤੱਕ ਇੱਕਸਾਰ ਬਦਲਣਾ। ਰਿਣਾਤਮਕ ਵੇਗ ਦਾ ਮਤਲਬ ਹੈ ਪਿੱਛੇ ਜਾਣਾ।</p>
+            <p class="muted small" data-edu-pane="how" data-i18n="segments_hint">ਹਰ ਕਤਾਰ ਇੱਕ ਹਿੱਸਾ ਹੈ: t ਸਕਿੰਟ ਤੱਕ ਇੱਕਸਾਰ ਵੇਗ ਨਾਲ ਚੱਲਣਾ, ਜਾਂ t ਸਕਿੰਟਾਂ ਵਿੱਚ ਵੇਗ ਨੂੰ u ਤੋਂ v ਤੱਕ ਇੱਕਸਾਰ ਬਦਲਣਾ। ਰਿਣਾਤਮਕ ਵੇਗ ਦਾ ਮਤਲਬ ਹੈ ਪਿੱਛੇ ਜਾਣਾ।</p>
             <div class="scroll-x">
               <table class="table mg-segs" id="seg-table">
                 <thead>
@@ -311,7 +324,7 @@
           <div class="mg-now no-i18n" id="readnow" aria-live="polite" aria-atomic="true"></div>
         </div>
 
-        <div class="card mg-readcard" id="read-card">
+        <div data-edu-view="results_title" class="card mg-readcard" id="read-card">
           <h2 data-i18n="results_title">ਪੂਰੀ ਗਤੀ ਦਾ ਹਿਸਾਬ</h2>
           <div class="mg-stats" aria-live="polite">
             <div class="mg-stat"><b id="ro-time">–</b><span data-i18n="ro_time">ਕੁੱਲ ਸਮਾਂ</span></div>
@@ -323,7 +336,7 @@
           <p class="callout small" id="ro-note" style="margin-top:10px"></p>
         </div>
 
-        <div class="card mg-graphcard" id="graph-card">
+        <div data-edu-view="v_graphs" class="card mg-graphcard" id="graph-card">
           <h3><span data-i18n="g_dt">ਦੂਰੀ–ਸਮਾਂ (d–t)</span> <span class="muted" data-i18n="g_dt_hint">ਢਲਾਣ = ਵੇਗ</span></h3>
           <svg id="svg-d" class="mg-graph" role="img" data-i18n-aria-label="g_dt"></svg>
           <h3><span data-i18n="g_vt">ਵੇਗ–ਸਮਾਂ (v–t)</span> <span class="muted" data-i18n="g_vt_hint">ਢਲਾਣ = ਪ੍ਰਵੇਗ · ਖੇਤਰਫਲ = ਵਿਸਥਾਪਨ</span></h3>
@@ -333,7 +346,7 @@
           <svg id="svg-a" class="mg-graph" role="img" data-i18n-aria-label="g_at"></svg>
         </div>
 
-        <div class="card mg-slopecard stack" id="slope-card">
+        <div data-edu-view="v_graphs" class="card mg-slopecard stack" id="slope-card">
           <div class="row spread">
             <h2 class="mb0" data-i18n="slope_title">ਢਲਾਣ ਮਾਪਕ</h2>
             <label class="check"><input type="checkbox" id="slope-on"> <span data-i18n="slope_on">ਮਾਰਕਰ ਦਿਖਾਓ</span></label>
@@ -353,7 +366,7 @@
         </div>
       </div>
 
-      <details class="card" id="inside" style="margin-top:16px">
+      <details class="card" id="inside" data-edu-pane="how" style="margin-top:16px">
         <summary><strong data-i18n="inside_title">ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ?</strong></summary>
         <ul class="stack" style="padding-inline-start:20px;margin-top:12px">
           <li data-i18n="inside_1">ਸਾਰਣੀ ਦੀ ਹਰ ਕਤਾਰ ਗਤੀ ਦਾ ਇੱਕ ਹਿੱਸਾ ਹੈ। ਇੱਕਸਾਰ ਵੇਗ ’ਤੇ ਦੂਰੀ = v × t। ਜਦੋਂ ਵੇਗ u ਤੋਂ v ਤੱਕ ਇੱਕਸਾਰ ਬਦਲਦਾ ਹੈ, ਤਾਂ ਪ੍ਰਵੇਗ a = (v − u) ÷ t ਅਤੇ ਤੈਅ ਕੀਤੀ ਦੂਰੀ = (u + v) ÷ 2 × t।</li>
@@ -369,7 +382,7 @@
       <div class="grid-2">
         <div class="card stack">
           <h2 class="mb0" data-i18n="eq_title">ਗਤੀ ਦੇ ਸਮੀਕਰਨ</h2>
-          <p class="muted small mb0" data-i18n="eq_intro">ਜਿਹੜੀਆਂ ਤਿੰਨ ਰਾਸ਼ੀਆਂ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ ਉਨ੍ਹਾਂ ’ਤੇ ਟਿੱਕ ਕਰ ਕੇ ਮੁੱਲ ਲਿਖੋ। ਬਾਕੀ ਦੋ ਕੱਢ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ, ਵਰਤੇ ਸਮੀਕਰਨ ਅਤੇ ਹਰ ਕਦਮ ਸਮੇਤ।</p>
+          <p class="muted small mb0" data-edu-pane="how" data-i18n="eq_intro">ਜਿਹੜੀਆਂ ਤਿੰਨ ਰਾਸ਼ੀਆਂ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ ਉਨ੍ਹਾਂ ’ਤੇ ਟਿੱਕ ਕਰ ਕੇ ਮੁੱਲ ਲਿਖੋ। ਬਾਕੀ ਦੋ ਕੱਢ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ, ਵਰਤੇ ਸਮੀਕਰਨ ਅਤੇ ਹਰ ਕਦਮ ਸਮੇਤ।</p>
           <ul class="mg-eqlist no-i18n" aria-hidden="true"><li>v = u + at</li><li>s = ut + ½at²</li><li>v² = u² + 2as</li><li>s = (u + v)t / 2</li></ul>
           <div class="seg" role="group" id="eq-mode" data-i18n-aria-label="eq_mode">
             <button type="button" id="mode-general" aria-pressed="true" data-i18n="mode_general">ਕੋਈ ਵੀ ਗਤੀ</button>
@@ -419,7 +432,7 @@
           </div>
           <p class="callout small mb0" data-i18n="conv_examples">ਕੰਮ ਦੇ ਮੁੱਲ: 36 km/h = 10 m/s, 72 km/h = 20 m/s, 90 km/h = 25 m/s, 108 km/h = 30 m/s।</p>
         </div>
-        <div class="card stack mg-deriv">
+        <div data-edu-pane="how" class="card stack mg-deriv">
           <h2 class="mb0" data-i18n="deriv_title">v–t ਦੇ ਹੇਠਾਂ ਦਾ ਖੇਤਰਫਲ ਵਿਸਥਾਪਨ ਕਿਉਂ ਹੈ?</h2>
           <p class="muted small mb0" data-i18n="deriv_intro">ਇੱਕਸਾਰ ਪ੍ਰਵੇਗ ਵਿੱਚ v–t ਗ੍ਰਾਫ਼ u ਤੋਂ v ਤੱਕ ਇੱਕ ਸਿੱਧੀ ਰੇਖਾ ਹੈ। ਇਸ ਦੇ ਹੇਠਾਂ ਦਾ ਖੇਤਰਫਲ = ਇੱਕ ਆਇਤ + ਇੱਕ ਤਿਕੋਣ:</p>
           <svg id="deriv-svg" role="img" data-i18n-aria-label="deriv_title"></svg>

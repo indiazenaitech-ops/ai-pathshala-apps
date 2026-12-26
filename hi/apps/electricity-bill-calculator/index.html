@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/electricity-bill-calculator/">
@@ -42,7 +43,7 @@
     .eb-big, .rk-val, .sv-v, .eb-kv dd, .sv-tile .val, .ap-u, .sc-q .ans { direction: ltr; unicode-bidi: isolate; }
     [dir="rtl"] .eb-kv dd, [dir="rtl"] .sv-tile .val, [dir="rtl"] .sv-v { text-align: start; }
     [dir="rtl"] .sc-q .ans { text-align: end; }
-    .eb-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .eb-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 8px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .eb-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -51,7 +52,7 @@
     .eb-tabs button:hover { background: var(--surface-2); }
     .eb-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
     .eb-tabs .ic { font-size: 1.15rem; }
-    @media (max-width: 700px) { .eb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .eb-tabs button:last-child { grid-column: 1 / -1; } }
+    @media (max-width: 700px) { .eb-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .eb-tabs button { grid-column: span 2; flex-direction: column; gap: 2px; font-size: .84rem; padding: 6px 4px; } .eb-tabs button:nth-child(n+4) { grid-column: span 3; } }
 
     .eb-panel > * + * { margin-top: 16px; }
     .eb-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -173,13 +174,20 @@
       #print-area .pa-small { font-size: 9pt; color: #444; }
       #print-area .pa-blank td { height: 22pt; }
     }
+    #print-btn, #reset-btn { margin-top: 12px; }
+    /* a phone: the answer first, small, and the list that changes it right below */
+    @media (max-width: 899px) {
+      .eb-audit { gap: 10px; } .eb-audit > .stack { display: contents; } .eb-audit > .edu-views-mark { order: -3; } .eb-audit > .edu-views { order: -2; margin: 0; } #audit-result { order: -1; margin: 0; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; }
+      .eb-audit > .stack > .card { margin-top: 0; }
+      #audit-result > * { margin: 0 !important; grid-column: 1; } #audit-result > .row { grid-column: 2; grid-row: 1 / 3; } #audit-result > .row .btn + .btn, #audit-result .eb-note, #audit-result .eb-kv > div:not(.big) { display: none; } #audit-result .eb-kv { grid-column: 1 / -1; } #audit-result .eb-kv > div { border: 0; padding: 4px 0 0; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">बिजली बिल कैलकुलेटर</h1>
     <p class="edu-intro" data-i18n="intro">जानिए कौन-से उपकरण सबसे ज़्यादा बिजली खाते हैं, महीने का बिल स्लैब-दर-स्लैब अनुमानित करें और देखें कि LED, BLDC पंखा या 24 °C पर AC कितना बचाएगा।</p>
-    <p class="eb-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">सारी गणना आपके डिवाइस पर होती है। कुछ भी अपलोड या कहीं और सेव नहीं होता।</span></p>
+    <p class="eb-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span><span data-i18n="privacy">सारी गणना आपके डिवाइस पर होती है। कुछ भी अपलोड या कहीं और सेव नहीं होता।</span></p>
 
     <nav class="eb-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-audit" data-tab="audit" aria-controls="p-audit"><span class="ic" aria-hidden="true">🔌</span><span data-i18n="tab_audit">उपकरण</span></button>
@@ -191,9 +199,9 @@
 
     <!-- 1. Appliance audit -->
     <section id="p-audit" role="tabpanel" aria-labelledby="tab-audit" class="eb-panel" hidden>
-      <div class="eb-two">
+      <div class="eb-two eb-audit">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="audit_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="audit_title">घर का ऊर्जा ऑडिट</h2>
               <div class="field" style="margin:0">
@@ -219,8 +227,8 @@
           </section>
         </div>
         <div class="stack">
-          <section class="card eb-result" id="audit-result" aria-live="polite"></section>
-          <section class="card">
+          <section class="card eb-result" id="audit-result" data-edu-view="audit_title" aria-live="polite"></section>
+          <section class="card" data-edu-view="rank_title">
             <h2 data-i18n="rank_title">सबसे ज़्यादा कौन खाता है?</h2>
             <div id="top3" class="top3"></div>
             <ol class="rk-list" id="rank-list"></ol>
@@ -246,7 +254,8 @@
               </div>
             </div>
             <label class="check"><input type="checkbox" id="b-use-audit"><span data-i18n="b_use_audit">उपकरण सूची का कुल उपयोग करें</span></label>
-            <p class="eb-approx" data-i18n="approx_note">घरेलू दरों के नमूने, लगभग, अक्टूबर 2026। नियम अलग हो सकते हैं (दो-मासिक बिल, सब्सिडी की शर्तें, समय के अनुसार दरें)। अपना DISCOM बिल देखें और संख्याएँ बदलें।</p>
+            <p class="eb-approx" data-edu-pane="how" data-i18n="approx_note">घरेलू दरों के नमूने, लगभग, अक्टूबर 2026। नियम अलग हो सकते हैं (दो-मासिक बिल, सब्सिडी की शर्तें, समय के अनुसार दरें)। अपना DISCOM बिल देखें और संख्याएँ बदलें।</p>
+            <div class="stack" id="tariff" data-edu-pane="settings">
             <div class="field">
               <span class="eb-lbl" id="tele-lbl" data-i18n="tele_label">स्लैब तरीका</span>
               <div class="seg eb-seg" id="b-tele" role="group" aria-labelledby="tele-lbl">
@@ -270,6 +279,7 @@
             <div class="eb-in-row">
               <div class="field"><label for="b-duty" data-i18n="b_duty">बिजली शुल्क / कर (%)</label><input id="b-duty" class="eb-num" type="number" inputmode="decimal" min="0" step="0.5"></div>
               <div class="field"><label for="b-fuel" data-i18n="b_fuel">ईंधन अधिभार (%)</label><input id="b-fuel" class="eb-num" type="number" inputmode="decimal" min="0" step="0.5"></div>
+            </div>
             </div>
             <div class="eb-in-row">
               <label class="check" style="flex:1 1 200px"><input type="checkbox" id="b-sub"><span data-i18n="b_sub">सब्सिडी / मुफ़्त यूनिट</span></label>
@@ -366,13 +376,13 @@
         <li data-i18n="tip1">फ़ोन लेकर घर में घूमें और हर उपकरण लिखें; उसके लेबल या स्टिकर से वॉट पढ़ें।</li><li data-i18n="tip2">उपकरण असल में जितने घंटे चालू रहता है वही लिखें। AC या फ्रिज का कंप्रेसर रुक-रुक कर चलता है, इसलिए &quot;प्रभावी घंटे&quot; कम होते हैं।</li><li data-i18n="tip3">अनुमान की तुलना असली बिल से करें। बहुत फ़र्क हो तो घंटे या दर तालिका ठीक करें, या कहीं रिसाव है जैसे गीज़र का खराब थर्मोस्टैट।</li><li data-i18n="tip4">दफ़्तर या दुकान: लाइट, पंखे, AC और कंप्यूटर लिखें; रात में सिर्फ़ स्टैंडबाय बंद करने से अक्सर 5–10 % बचता है।</li><li data-i18n="tip5">कक्षा: कक्षा 10 के छात्र अपने घर का ऑडिट करें, फिर पूरी कक्षा सबसे ज़्यादा खाने वाले 3 उपकरण और घर-घर की बचत की तुलना करे।</li>
       </ul>
     </details>
-    <details class="card no-print">
+    <details class="card no-print" data-edu-pane="how">
       <summary data-i18n="words_title">ज़रूरी शब्द</summary>
       <ul>
         <li data-i18n="word_unit">यूनिट (kWh): 1000 W का उपकरण एक घंटे में जितनी ऊर्जा लेता है। बिल यूनिट गिनता है।</li><li data-i18n="word_watt">वॉट (W): उपकरण कितनी तेज़ी से ऊर्जा लेता है। 1 kW = 1000 W।</li><li data-i18n="word_slab">स्लैब: यूनिट का एक खंड जिसकी अपनी प्रति यूनिट दर है, जैसे 0–100 पर ₹3।</li><li data-i18n="word_tele">टेलीस्कोपिक: हर स्लैब अलग जोड़कर कुल बनता है। नॉन-टेलीस्कोपिक: कुल से तय एक ही दर सभी यूनिट पर।</li><li data-i18n="word_load">स्वीकृत लोड: आपके कनेक्शन के लिए मंज़ूर kW; फिक्स्ड चार्ज अक्सर इसी के प्रति kW लगता है।</li><li data-i18n="word_duty">बिजली शुल्क: राज्य का कर जो शुल्कों के प्रतिशत के रूप में जुड़ता है; ईंधन अधिभार DISCOM की बदलती ईंधन लागत के लिए है।</li>
       </ul>
     </details>
-    <p class="muted small no-print" data-i18n="disclaimer">सिर्फ़ अनुमान, बिल नहीं। दरें लगभग के नमूने हैं (अक्टूबर 2026) और अक्सर बदलती हैं: हमेशा अपना DISCOM बिल देखें।</p>
+    <p class="muted small no-print" data-i18n="disclaimer" data-edu-pane="how">सिर्फ़ अनुमान, बिल नहीं। दरें लगभग के नमूने हैं (अक्टूबर 2026) और अक्सर बदलती हैं: हमेशा अपना DISCOM बिल देखें।</p>
     <div class="row no-print">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print_audit">ऑडिट शीट प्रिंट करें</span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>

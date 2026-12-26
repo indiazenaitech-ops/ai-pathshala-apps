@@ -721,3 +721,18 @@ window.APP_STRINGS = {
     how_h: "استعمال کا طریقہ اور مشورے"
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_write: 'Write', vw_cal: 'Calendar' },
+  hi: { vw_write: 'लिखें', vw_cal: 'कैलेंडर' },
+  bn: { vw_write: 'লিখুন', vw_cal: 'ক্যালেন্ডার' },
+  mr: { vw_write: 'लिहा', vw_cal: 'कॅलेंडर' },
+  gu: { vw_write: 'લખો', vw_cal: 'કૅલેન્ડર' },
+  pa: { vw_write: 'ਲਿਖੋ', vw_cal: 'ਕੈਲੰਡਰ' },
+  or: { vw_write: 'ଲେଖନ୍ତୁ', vw_cal: 'କ୍ୟାଲେଣ୍ଡର' },
+  ta: { vw_write: 'எழுதுங்கள்', vw_cal: 'நாட்காட்டி' },
+  te: { vw_write: 'రాయండి', vw_cal: 'క్యాలెండర్' },
+  kn: { vw_write: 'ಬರೆಯಿರಿ', vw_cal: 'ಕ್ಯಾಲೆಂಡರ್' },
+  ml: { vw_write: 'എഴുതുക', vw_cal: 'കലണ്ടർ' },
+  ur: { vw_write: 'لکھیں', vw_cal: 'کیلنڈر' }
+});

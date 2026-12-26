@@ -8,6 +8,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   const rowIds = () => page.$$eval('#lines .ln[data-id]', (rows) => rows.map((r) => r.dataset.id));
   const cell = async (i, k) => `#lines .ln[data-id="${(await rowIds())[i]}"] input[data-k="${k}"]`;
   const fillLine = async (i, v) => { for (const k of Object.keys(v)) await page.fill(await cell(i, k), v[k]); };
+  await page.evaluate(() => EDU.pane.reveal('#lines'));                 // the items are a part of their own
   await page.waitForSelector('#lines .ln[data-id]', { timeout: 10000 });
 
   /* 0) the sample invoice: Pune (27) -> Bengaluru (29), so IGST; it is in the page language */

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/question-paper-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/question-paper-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/question-paper-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/question-paper-maker/">
@@ -131,17 +132,24 @@
       .p-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .p-opts.one { grid-template-columns: minmax(0, 1fr); }
     }
+    @media screen and (max-width: 899px) {      /* phones: short boxes side by side, the paper closer to its buttons */
+      .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+      #actsCard { gap: 8px; } #actsCard .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #actsCard .btn > span[aria-hidden] { display: none; } #actsCard .btn { white-space: normal; overflow-wrap: anywhere; padding-inline: 8px; font-size: .92rem; line-height: 1.2; }
+    }
+    @media screen and (min-width: 900px) {      /* the buttons in two short rows above the paper */
+      #actsCard { display: flex; flex-flow: row wrap; gap: 8px; padding: 12px; } #actsCard .actions { display: contents; } #actsCard .hint { flex: 1 1 40%; margin: 0; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ప్రశ్నపత్రం మేకర్</h1>
     <p class="edu-intro" data-i18n="intro">విభాగాలు, మార్కులు, జవాబుల పట్టికతో చక్కని ప్రశ్నపత్రం తయారు చేసి, A4 పై ప్రింట్ చేయండి లేదా PDF గా సేవ్ చేయండి. ప్రశ్నలు ఏ భాషలోనైనా రాయవచ్చు. ఏదీ మీ పరికరం దాటి బయటికి వెళ్లదు.</p>
     <p class="callout accent small" id="sampleNote" data-i18n="sample_note">ఇది నమూనా ప్రశ్నపత్రం. ఏదైనా మార్చండి, లేదా కింద నుంచి ఖాళీ ప్రశ్నపత్రం మొదలుపెట్టండి.</p>
 
     <div class="qp-layout">
       <div class="stack qp-edit">
-        <section class="card stack" aria-labelledby="hHead">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hHead">
           <h2 id="hHead" data-i18n="h_head">ప్రశ్నపత్రం శీర్షిక</h2>
           <label class="field"><b data-i18n="f_school">పాఠశాల పేరు</b><input type="text" id="fSchool" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
           <label class="field"><b data-i18n="f_exam">పరీక్ష పేరు</b><input type="text" id="fExam" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
@@ -160,7 +168,7 @@
           <label class="check"><input type="checkbox" id="optName"> <span data-i18n="opt_name">విద్యార్థి పేరు, రోల్ నంబర్ కోసం గీతలు జోడించండి</span></label>
         </section>
 
-        <section class="card stack" aria-labelledby="hInstr">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hInstr">
           <h2 id="hInstr" data-i18n="h_instr">సాధారణ సూచనలు</h2>
           <label class="check"><input type="checkbox" id="instrOn"> <span data-i18n="instr_show">సూచనలను ప్రశ్నపత్రంపై ప్రింట్ చేయండి</span></label>
           <label class="field"><span data-i18n="instr_hint">ఒక్కో లైనులో ఒక సూచన రాయండి.</span>
@@ -168,12 +176,17 @@
           </label>
         </section>
 
-        <div id="sections" class="stack"></div>
-        <button type="button" class="btn w100" id="secAdd"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">విభాగం జోడించండి</span></button>
+        <div id="sections" class="stack" data-edu-view="q_text"></div>
+        <button type="button" class="btn w100" id="secAdd" data-edu-view="q_text"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">విభాగం జోడించండి</span></button>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="q_text">
           <div class="callout" id="total" aria-live="polite"></div>
           <p class="callout warning small" id="warnEmpty" hidden></p>
+        </section>
+      </div>
+
+      <div class="stack qp-side" id="sideCol" data-edu-view="tab_paper">
+        <section class="card stack" id="actsCard">
           <div class="actions">
             <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">ప్రింట్ చేయండి లేదా PDF సేవ్ చేయండి</span></button>
             <button type="button" class="btn btn-accent" id="btnPrintKey"><span aria-hidden="true">🗝</span> <span data-i18n="btn_print_key">జవాబుల పట్టిక ప్రింట్ చేయండి</span></button>
@@ -189,9 +202,6 @@
           <p class="hint" data-i18n="print_tip">ప్రింట్ విండోలో A4 కాగితం ఎంచుకోండి. PDF కావాలంటే ప్రింటర్ స్థానంలో Save as PDF ఎంచుకోండి.</p>
           <p class="hint" data-i18n="saved_local"></p>
         </section>
-      </div>
-
-      <div class="stack qp-side">
         <div class="seg" role="group" id="viewSeg">
           <button type="button" id="view-paper" data-view="paper" data-i18n="tab_paper">ప్రశ్నపత్రం</button>
           <button type="button" id="view-key" data-view="key" data-i18n="tab_key">జవాబుల పట్టిక</button>

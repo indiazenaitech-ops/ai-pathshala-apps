@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/bonafide-certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/bonafide-certificate-maker/">
@@ -38,12 +39,12 @@
   <style>
     .bcm-priv { margin: 0 0 10px; }
     .bcm-priv .badge { white-space: normal; font-size: .84rem; padding: 5px 10px; line-height: 1.4; }
-    .bcm-honest { margin: 0 0 14px; }
+    .bcm-honest { margin: 0; }
     .bcm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) {
       .bcm-split { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "form preview"; }
       .bcm-form { grid-area: form; }
-      .bcm-preview { grid-area: preview; position: sticky; top: 10px; }
+      .bcm-preview { grid-area: preview; position: sticky; top: calc(var(--edu-head) + 10px); }
       .bcm-preview .pv-wrap { max-width: min(100%, calc((100vh - 150px) * 0.707)); margin-inline: auto; }
     }
     .bcm-split h2 { font-size: 1.08rem; margin: 0; }
@@ -143,14 +144,13 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">বোনাফাইড শংসাপত্র মেকার</h1>
     <p class="edu-intro" data-i18n="intro">স্কুল বা কলেজ অফিসের জন্য: একটি ছোট ফর্ম একবার পূরণ করুন, আর আপনার প্যাডে সঠিক ভাষায় বোনাফাইড, চরিত্র, অধ্যয়ন, আচরণ, জন্মতারিখ, ফি, মাধ্যম, উপস্থিতি বা অনাপত্তি শংসাপত্র পান, যা ছাপা, সই আর সিলের জন্য তৈরি। শংসাপত্র 12টি ভাষার যেকোনোটিতে হতে পারে।</p>
     <p class="bcm-priv"><span class="badge success" data-i18n="privacy">সবকিছু এই ডিভাইসেই থাকে। কিছুই আপলোড হয় না।</span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">মনে রাখবেন:</strong> <span data-i18n="honest">শংসাপত্র তখনই বৈধ, যখন বিদ্যালয় নিজের নথি দেখে তা দেয়, সই করে এবং সিলমোহর লাগায়। এই টুল শুধু স্কুল অফিসের জন্য লেখাটা সাজিয়ে দেয়।</span></div>
 
     <div class="bcm-split">
-      <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
+      <section class="bcm-preview stack" id="previewCol" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">প্রিভিউ</h2>
         <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">নমুনা তথ্য দেখানো হচ্ছে (একটি কাল্পনিক স্কুল ও শিক্ষার্থী)। নিজের তথ্য লিখলে নমুনা সরে যাবে।</span></div>
         <div class="bcm-actions">
@@ -163,11 +163,12 @@
         <p id="blankNote" class="muted small" hidden data-i18n="blank_note">__________ এমন লাইন এখনও ফাঁকা। ফর্মে পূরণ করুন, বা ছাপার পরে হাতে লিখুন।</p>
         <p id="fitNote" class="muted small" hidden data-i18n="fit_note">সব কিছু এক পাতায় ধরাতে লেখা একটু ছোট করা হয়েছে।</p>
         <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">এই শংসাপত্র পাতায় ধরছে না। A5-এর বদলে A4 বাছুন, বা ঠিকানা, ফি-র সারি বা শ্রেণির তালিকা ছোট করুন।</span></div>
+        <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">মনে রাখবেন:</strong> <span data-i18n="honest">শংসাপত্র তখনই বৈধ, যখন বিদ্যালয় নিজের নথি দেখে তা দেয়, সই করে এবং সিলমোহর লাগায়। এই টুল শুধু স্কুল অফিসের জন্য লেখাটা সাজিয়ে দেয়।</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_cert">শংসাপত্র</h2>
           <label class="field" for="type"><span data-i18n="f_type">শংসাপত্রের ধরন</span>
             <select id="type" data-b="doc.type">
@@ -189,7 +190,7 @@
         </div>
 
         <!-- 2. the student -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_student">
           <h2 data-i18n="h_student">শিক্ষার্থী</h2>
           <div class="bcm-grid">
             <label class="field full" for="st_name"><span data-i18n="f_name">শিক্ষার্থীর নাম</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
@@ -214,7 +215,7 @@
         </div>
 
         <!-- 3. details for this kind of certificate -->
-        <div class="card stack" id="typeCard">
+        <div class="card stack" id="typeCard" data-edu-view="h_cert">
           <h2 data-i18n="h_type_details">এই শংসাপত্রের তথ্য</h2>
           <div class="bcm-grid" data-show="bonafide">
             <label class="field full" for="x_purpose"><span data-i18n="f_purpose">উদ্দেশ্য (কী কাজে লাগবে)</span>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- 4. the school (saved once) -->
-        <details class="card" id="schoolCard">
+        <details class="card" id="schoolCard" data-edu-view="kind_school" open>
           <summary><h2 data-i18n="h_school">বিদ্যালয় বা কলেজের তথ্য</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="muted small mt0" data-i18n="school_hint">এগুলি একবার পূরণ করুন। এই ডিভাইসে সেভ থাকে আর প্রতিটি শংসাপত্রে আসে।</p>
@@ -303,7 +304,7 @@
         </details>
 
         <!-- 5. number, date and page -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_layout">নম্বর, তারিখ ও পাতা</h2>
           <div class="bcm-grid">
             <label class="field" for="d_ref"><span data-i18n="f_ref">স্মারক নং</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
@@ -318,13 +319,11 @@
             <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">আপনার প্যাডের জন্য ওপরে ফাঁকা জায়গা (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
-      </section>
-    </div>
 
     <!-- batch -->
-    <section class="card stack" id="batchCard" style="margin-top:16px">
+    <section class="card stack" id="batchCard" data-edu-view="v_many">
       <h2 data-i18n="h_batch">একসঙ্গে অনেক শিক্ষার্থী (শ্রেণির তালিকা)</h2>
-      <p class="muted mt0" data-i18n="batch_intro">Excel বা Google Sheets থেকে সারি পেস্ট করুন, বা CSV ফাইল আনুন। ওপরে বাছা ধরন, ভাষা, বিদ্যালয় আর পাতার সেটিং দিয়ে প্রত্যেক শিক্ষার্থীর একটি শংসাপত্র এক প্রিন্টেই হয়। স্মারক নম্বর পরপর বসে।</p>
+      <p class="muted mt0" data-i18n="batch_intro">Excel বা Google Sheets থেকে সারি পেস্ট করুন, বা CSV ফাইল আনুন। বাছা ধরন, ভাষা, বিদ্যালয় আর পাতার সেটিং দিয়ে প্রত্যেক শিক্ষার্থীর একটি শংসাপত্র এক প্রিন্টেই হয়। স্মারক নম্বর পরপর বসে।</p>
       <div class="row">
         <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">CSV টেমপ্লেট ডাউনলোড</span></button>
         <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">CSV ফাইল আনুন</span></button>
@@ -343,7 +342,7 @@
     </section>
 
     <!-- register of issued certificates -->
-    <details class="card" id="regCard" style="margin-top:16px">
+    <details class="card" id="regCard" data-edu-view="v_many">
       <summary><strong data-i18n="h_reg">এই ডিভাইস থেকে দেওয়া শংসাপত্র</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
         <p class="muted small mt0" data-i18n="reg_hint">একটি সহজ রেজিস্টার: বিদ্যালয়ের রেজিস্টারে তুলে নিন বা CSV ডাউনলোড করুন।</p>
@@ -354,6 +353,8 @@
         </div>
       </div>
     </details>
+      </section>
+    </div>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help_title">কীভাবে ব্যবহার করবেন (স্কুল অফিসের জন্য)</strong></summary>

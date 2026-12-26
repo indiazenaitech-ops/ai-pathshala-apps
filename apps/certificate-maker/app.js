@@ -27,6 +27,11 @@
   var s = load();
   var idx = 0;
 
+  /* on a wide screen the certificate stays beside every part of the form, so the first part there is the design */
+  if (window.matchMedia && matchMedia('(min-width: 980px)').matches) {
+    document.querySelector('.cm-preview').removeAttribute('data-edu-view');
+    document.getElementById('designCard').setAttribute('data-edu-view', 'sec_design');
+  }
   EDU.init({ slug: SLUG, title: 'app_title', wide: true });
   document.head.appendChild(el('style', { id: 'cert-css', text: KIT.CSS }));
 

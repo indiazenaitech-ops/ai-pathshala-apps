@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/csv-join-merge/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/csv-join-merge/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/csv-join-merge/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/csv-join-merge/">
@@ -78,8 +79,8 @@
     #warnings p { margin: 0; }
     .cj-cols { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
     .cj-cols .chip { min-height: 36px; cursor: pointer; }
-    .cj-cols .chip.cj-ca[aria-pressed="true"] { background: var(--c1); border-color: var(--c1); color: #fff; }
-    .cj-cols .chip.cj-cb[aria-pressed="true"] { background: var(--c2); border-color: var(--c2); color: #fff; }
+    .cj-cols .chip.cj-ca[aria-pressed="true"] { background: var(--c1); border-color: var(--c1); color: var(--bg); }
+    .cj-cols .chip.cj-cb[aria-pressed="true"] { background: var(--c2); border-color: var(--c2); color: var(--bg); }
     .cj-gridwrap { max-height: 65vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     .cj-grid { font-size: .88rem; }
     .cj-grid th, .cj-grid td { padding: 6px 9px; white-space: nowrap; max-width: 20rem; overflow: hidden; text-overflow: ellipsis; }
@@ -101,10 +102,15 @@
     details.card ul { margin: 12px 0 4px; padding-inline-start: 1.3em; }
     details.card li + li { margin-top: 6px; }
     .cj-lookup code { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+    @media screen and (max-width: 899px) {
+      .cj-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cj-sec { margin-top: 10px; } #join-panel .card, #stack-panel .card { padding: 12px; }
+      .cj-vennbox { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਫ਼ਾਈਲਾਂ ਜੋੜੋ ਅਤੇ ਮਿਲਾਓ</h1>
     <p class="edu-intro" data-i18n="intro">ਦੋ CSV ਫ਼ਾਈਲਾਂ ਨੂੰ ਇੱਕ ਮਿਲਦੇ ਕਾਲਮ ਨਾਲ ਜੋੜੋ (VLOOKUP ਵਾਂਗ), ਜਾਂ ਕਈ ਮਹੀਨਿਆਂ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਇੱਕ ਦੇ ਹੇਠਾਂ ਇੱਕ ਰੱਖੋ। ਦੇਖੋ ਕੀ ਮਿਲਿਆ, ਕੀ ਨਹੀਂ, ਅਤੇ ਨਤੀਜਾ ਡਾਊਨਲੋਡ ਕਰੋ।</p>
     <div class="tabs" id="mode-tabs" role="tablist">
@@ -114,7 +120,7 @@
 
     <!-- ============ JOIN ============ -->
     <div id="join-panel">
-      <section class="card" aria-labelledby="h-files">
+      <section class="card" data-edu-view="v_files" aria-labelledby="h-files">
         <h2 class="cj-h" id="h-files" data-i18n="h_files">1. ਤੁਹਾਡੀਆਂ ਦੋ ਫ਼ਾਈਲਾਂ</h2>
         <div class="cj-samples">
           <span class="small muted" data-i18n="try_sample">ਨਮੂਨਾ ਅਜ਼ਮਾਓ:</span>
@@ -149,7 +155,7 @@
         <p class="small muted" data-i18n="drop_hint">CSV ਫ਼ਾਈਲਾਂ ਇੱਥੇ ਖਿੱਚ ਕੇ ਵੀ ਛੱਡ ਸਕਦੇ ਹੋ। Excel ਵਿੱਚ: File → Save as → CSV। ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।</p>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-match">
+      <section class="card cj-sec" data-edu-view="v_result" aria-labelledby="h-match">
         <h2 class="cj-h" id="h-match" data-i18n="h_match">2. ਕਤਾਰਾਂ ਕਿਵੇਂ ਮਿਲਾਈਏ</h2>
         <div class="cj-match">
           <div>
@@ -191,7 +197,7 @@
         </div>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-result">
+      <section class="card cj-sec" data-edu-view="v_result" aria-labelledby="h-result">
         <h2 class="cj-h" id="h-result" data-i18n="h_result">3. ਨਤੀਜਾ</h2>
         <div class="cj-stats" aria-live="polite">
           <div class="cj-stat"><span class="lbl" data-i18n="st_matched">A ਦੀਆਂ ਮਿਲੀਆਂ ਕਤਾਰਾਂ</span><span class="val" id="st-matched"></span></div>
@@ -208,7 +214,7 @@
         <div class="cj-foot"><span class="small muted" data-i18n="legend_nm">ਧਾਰੀਦਾਰ ਸੈੱਲ: ਦੂਜੀ ਫ਼ਾਈਲ ਵਿੱਚ ਮਿਲਦੀ ਕਤਾਰ ਨਹੀਂ।</span><button class="btn btn-primary" id="dl-out" type="button" data-i18n="download_csv">CSV ਡਾਊਨਲੋਡ ਕਰੋ</button></div>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-um">
+      <section class="card cj-sec" data-edu-view="v_um" aria-labelledby="h-um">
         <h2 class="cj-h" id="h-um" data-i18n="h_unmatched">4. ਜੋ ਕਤਾਰਾਂ ਨਹੀਂ ਮਿਲੀਆਂ</h2>
         <p class="small muted" data-i18n="um_note">ਨਤੀਜੇ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਦੇਖੋ। ਕੀ ਵਿੱਚ ਸ਼ਬਦ-ਜੋੜ ਦੀ ਗ਼ਲਤੀ ਜਾਂ ਇੱਕ ਵਾਧੂ 0 ਸਭ ਤੋਂ ਆਮ ਕਾਰਨ ਹੈ।</p>
         <div class="tabs no-i18n" id="um-tabs" role="tablist">
@@ -221,7 +227,7 @@
         <div class="cj-foot"><span></span><button class="btn" id="dl-um" type="button" data-i18n="download_um">ਇਹ ਕਤਾਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ</button></div>
       </section>
 
-      <section class="card cj-sec cj-lookup">
+      <section class="card cj-sec cj-lookup" data-edu-pane="how">
         <h2 class="cj-h" data-i18n="h_lookup">ਇਹੀ ਹੈ VLOOKUP / XLOOKUP</h2>
         <p data-i18n-html="lookup_1"></p>
         <p data-i18n-html="lookup_2"></p>
@@ -267,7 +273,7 @@
         <li data-i18n="tip5">ਇੱਕ ਦੇ ਹੇਠਾਂ ਇੱਕ: 12 ਮਹੀਨਿਆਂ ਦੀਆਂ ਵਿਕਰੀ ਫ਼ਾਈਲਾਂ ਮਿਲਾ ਕੇ ਸਾਲ ਦੀ ਇੱਕ ਫ਼ਾਈਲ ਬਣਾਓ, &quot;ਸਰੋਤ ਫ਼ਾਈਲ&quot; ਕਾਲਮ ਨਾਲ ਜੋ ਦੱਸੇ ਕਿ ਹਰ ਕਤਾਰ ਕਿੱਥੋਂ ਆਈ।</li>
       </ul>
     </details>
-    <details class="card cj-sec">
+    <details class="card cj-sec" data-edu-pane="how">
       <summary data-i18n="words_title">ਜ਼ਰੂਰੀ ਸ਼ਬਦ: ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ</summary>
       <ul>
         <li data-i18n-html="w_key"></li>

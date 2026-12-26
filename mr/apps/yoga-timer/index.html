@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/yoga-timer/">
@@ -48,6 +49,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 899px) { .wrap { gap: 10px; } #stage { padding: 8px 12px 12px; } #fig { max-width: min(300px, calc(var(--edu-h) * .3)); } #ballbox { height: calc(var(--edu-h) * .28); } #ball { width: calc(var(--edu-h) * .25); height: calc(var(--edu-h) * .25); } #setup { padding: 12px; } }
+    @media (max-width: 480px) { .md { padding: 4px; font-size: .88rem; } }
   </style>
 </head>
 <body>
@@ -58,6 +61,7 @@
       <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">सूर्यनमस्कार</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">श्वास</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">व्यायाम आणि विश्रांती</button></div>
       <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
         <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">संपवा</button></div>
       <section class="card" id="setup">
         <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">फेऱ्या</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">प्रत्येक पायरीचे सेकंद</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
         <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">श्वासाची पद्धत</label><select id="pattern"><option value="equal" data-i18n="br_equal">समान: 5 आत, 5 बाहेर</option><option value="long" data-i18n="br_long">सोडणे लांब: 4 आत, 6 बाहेर</option><option value="alt" data-i18n="br_alt">अनुलोम विलोम: एकेका नाकपुडीने</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">मिनिटे</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
@@ -66,10 +70,9 @@
         <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">बोलून सांगा</span></label><span class="muted" id="takes"></span></div>
         <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>या डिव्हाइसमध्ये या भाषेचा आवाज नाही, म्हणून सूर ऐकू येतील: श्वास घेताना चढता, सोडताना उतरता.</p>
       </section>
-      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">संपवा</button></div>
-      <section class="card care"><h2 data-i18n="safe_h">काळजी घ्या</h2><ul><li data-i18n="safe_1">रिकाम्या पोटी आणि हळूहळू करा. आरामात जमेल तेवढेच वाका.</li><li data-i18n="safe_2">पाठ, सांधे, हृदय, फुप्फुस किंवा रक्तदाबाचा त्रास असेल, गरोदर असाल किंवा शस्त्रक्रिया झाली असेल, तर आधी डॉक्टर किंवा योग शिक्षकांना विचारा.</li><li data-i18n="safe_3">दुखले, चक्कर आली किंवा दम लागला तर थांबून विश्रांती घ्या. इथे श्वास कधीही रोखायचा नाही.</li></ul></section>
+      <section class="card care" data-edu-pane="how"><h2 data-i18n="safe_h">काळजी घ्या</h2><ul><li data-i18n="safe_1">रिकाम्या पोटी आणि हळूहळू करा. आरामात जमेल तेवढेच वाका.</li><li data-i18n="safe_2">पाठ, सांधे, हृदय, फुप्फुस किंवा रक्तदाबाचा त्रास असेल, गरोदर असाल किंवा शस्त्रक्रिया झाली असेल, तर आधी डॉक्टर किंवा योग शिक्षकांना विचारा.</li><li data-i18n="safe_3">दुखले, चक्कर आली किंवा दम लागला तर थांबून विश्रांती घ्या. इथे श्वास कधीही रोखायचा नाही.</li></ul></section>
       <section class="card"><h2 data-i18n="log_h">तुमचा सराव</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
-      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">चित्रांसह सर्व 12 पायऱ्या</strong></summary><ol class="steps" id="steps"></ol></details>
+      <details class="card" data-for="sun" data-edu-pane="how"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">चित्रांसह सर्व 12 पायऱ्या</strong></summary><ol class="steps" id="steps"></ol></details>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">कसे वापरायचे आणि सूचना</strong></summary>

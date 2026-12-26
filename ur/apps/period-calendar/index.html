@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/period-calendar/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/period-calendar/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/period-calendar/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/period-calendar/">
@@ -49,6 +50,7 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { main .card { padding: 12px 14px; } #grid { margin-top: 8px; } #form { margin-top: 8px; } }
   </style>
 </head>
 <body>
@@ -64,8 +66,8 @@
       <section class="card"><div class="bar"><button class="btn" id="prev" type="button" data-i18n-aria-label="prev_month"><span>‹</span></button><h2 id="month" aria-live="polite"></h2><button class="btn" id="next" type="button" data-i18n-aria-label="next_month"><span>›</span></button></div>
         <div id="grid"></div><div class="key"><span><i></i><span data-i18n="per">ماہواری</span></span><span><i class="e"></i><span data-i18n="exp">اندازہ</span></span></div><p class="muted" data-i18n="cal_p" style="margin:10px 0 0">نشان لگانے کے لیے دن کو چھوئیں۔ ہٹانے کے لیے پھر چھوئیں۔</p></section>
       <section class="card" id="hist"><h2 data-i18n="hist_h">پچھلی ماہواریاں</h2><div id="nums"></div><ul id="list"></ul><button class="btn" id="btn-copy" type="button" data-i18n="copy_d">ڈاکٹر کے لیے کاپی کریں</button></section>
-      <section class="card" id="doc"><h2 data-i18n="doc_h">ڈاکٹر کو کب دکھائیں</h2><ul><li data-i18n="d1">آپ کی دو ماہواریوں کے درمیان وقفہ اکثر 21 دن سے کم یا 35 دن سے زیادہ ہوتا ہے۔ ماہواری شروع ہونے کے پہلے چند سالوں میں لمبا وقفہ عام ہے۔</li><li data-i18n="d2">خون 7 دن سے زیادہ آتا ہے۔</li><li data-i18n="d3">ہر 1 سے 2 گھنٹے میں پیڈ بدلنا پڑتا ہے، یا تقریباً 2.5 سینٹی میٹر سے بڑے لوتھڑے آتے ہیں۔</li><li data-i18n="d4">3 مہینے سے ماہواری نہیں آئی، جبکہ آپ نہ حاملہ ہیں اور نہ ہی دودھ پلا رہی ہیں۔</li><li data-i18n="d5">دو ماہواریوں کے درمیان خون آتا ہے۔</li><li data-i18n="d6">درد اتنا کہ اسکول یا کام پر نہ جا سکیں۔ درد بہت شدید ہو اور دوا سے آرام نہ آئے، تو اسی دن جائیں۔</li><li data-i18n="d7">15 سال کی عمر تک پہلی ماہواری نہیں آئی۔</li></ul><p class="muted" data-i18n="src">NHS (برطانیہ) اور Office on Women's Health (امریکہ) کے مشورے پر مبنی۔ یہ صفحہ ڈاکٹر کی جگہ نہیں لیتا۔</p><p class="callout" data-i18n="fert" style="margin-bottom:0">یہ کیلنڈر حمل ٹھہرنے والے دن نہیں دکھاتا۔ صرف تاریخوں سے وہ یقینی طور پر معلوم نہیں ہوتے، اس لیے حمل سے بچنے کے لیے اسے استعمال نہ کریں۔</p></section>
-      <section class="card"><p class="muted" data-i18n="priv" style="margin-top:0">کوئی اکاؤنٹ نہیں ہے، اور آپ کی تاریخیں اور نوٹ کہیں نہیں بھیجے جاتے۔ لیکن جو یہ فون کھول سکتا ہے، وہ یہ صفحہ بھی کھول سکتا ہے۔</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">بیک اپ فائل</button><label class="btn"><span data-i18n="restore">فائل سے واپس لائیں</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">سب کچھ مٹائیں</button></div></section>
+      <section class="card" id="doc" data-edu-pane="how"><h2 data-i18n="doc_h">ڈاکٹر کو کب دکھائیں</h2><ul><li data-i18n="d1">آپ کی دو ماہواریوں کے درمیان وقفہ اکثر 21 دن سے کم یا 35 دن سے زیادہ ہوتا ہے۔ ماہواری شروع ہونے کے پہلے چند سالوں میں لمبا وقفہ عام ہے۔</li><li data-i18n="d2">خون 7 دن سے زیادہ آتا ہے۔</li><li data-i18n="d3">ہر 1 سے 2 گھنٹے میں پیڈ بدلنا پڑتا ہے، یا تقریباً 2.5 سینٹی میٹر سے بڑے لوتھڑے آتے ہیں۔</li><li data-i18n="d4">3 مہینے سے ماہواری نہیں آئی، جبکہ آپ نہ حاملہ ہیں اور نہ ہی دودھ پلا رہی ہیں۔</li><li data-i18n="d5">دو ماہواریوں کے درمیان خون آتا ہے۔</li><li data-i18n="d6">درد اتنا کہ اسکول یا کام پر نہ جا سکیں۔ درد بہت شدید ہو اور دوا سے آرام نہ آئے، تو اسی دن جائیں۔</li><li data-i18n="d7">15 سال کی عمر تک پہلی ماہواری نہیں آئی۔</li></ul><p class="muted" data-i18n="src">NHS (برطانیہ) اور Office on Women's Health (امریکہ) کے مشورے پر مبنی۔ یہ صفحہ ڈاکٹر کی جگہ نہیں لیتا۔</p><p class="callout" data-i18n="fert" style="margin-bottom:0">یہ کیلنڈر حمل ٹھہرنے والے دن نہیں دکھاتا۔ صرف تاریخوں سے وہ یقینی طور پر معلوم نہیں ہوتے، اس لیے حمل سے بچنے کے لیے اسے استعمال نہ کریں۔</p></section>
+      <section class="card" data-edu-pane="settings"><p class="muted" data-i18n="priv" style="margin-top:0">کوئی اکاؤنٹ نہیں ہے، اور آپ کی تاریخیں اور نوٹ کہیں نہیں بھیجے جاتے۔ لیکن جو یہ فون کھول سکتا ہے، وہ یہ صفحہ بھی کھول سکتا ہے۔</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">بیک اپ فائل</button><label class="btn"><span data-i18n="restore">فائل سے واپس لائیں</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">سب کچھ مٹائیں</button></div></section>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">استعمال کا طریقہ اور مشورے</strong></summary>

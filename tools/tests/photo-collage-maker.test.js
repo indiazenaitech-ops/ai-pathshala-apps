@@ -38,7 +38,9 @@ module.exports = async function ({ page, lang, expect, t }) {
     await page.waitForTimeout(150);
   };
 
-  await page.waitForSelector('#layouts .lay-btn', { timeout: 10000 });
+  /* the layouts are in their own part of the screen: bring it to the front */
+  const layouts = async () => { await page.waitForFunction(() => window.EDU_READY); await page.evaluate(() => EDU.pane.reveal('#layouts')); await page.waitForSelector('#layouts .lay-btn', { timeout: 10000 }); };
+  await layouts();
 
   /* 0) opens with sample tiles in a 2 x 2 square, large size 2160 x 2160 */
   let s = await st();
@@ -186,7 +188,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   /* 9) settings are remembered after a reload, photos are not kept; reset goes back to the start */
   await page.click('#shapeSeg [data-shape="story"]');
   await page.reload();
-  await page.waitForSelector('#layouts .lay-btn');
+  await layouts();
   s = await st();
   expect(s.shape === 'story' && s.users === 0, 'shape remembered, photos not stored: ' + JSON.stringify(s));
   expect(await page.evaluate(() => PCM.set.bg) === '#111111', 'background colour remembered');

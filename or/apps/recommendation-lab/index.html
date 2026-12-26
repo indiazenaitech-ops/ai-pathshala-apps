@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ରେକମେଣ୍ଡେସନ୍ ଲ୍ୟାବ୍</h1>
     <p class="edu-intro" data-i18n="intro">ଭିଡିଓ ଆପ୍ ଆପଣଙ୍କୁ ସେହି ଭିଡିଓ କାହିଁକି ଦେଖାଏ? କିଛି ଭିଡିଓକୁ ଷ୍ଟାର୍ ଦିଅନ୍ତୁ, ତିନୋଟି ରେକମେଣ୍ଡର୍ ସିଷ୍ଟମ୍‌କୁ ପାଖାପାଖି ତୁଳନା କରନ୍ତୁ (ଗଣିତ ସହିତ), ଏବଂ ଫିଲ୍ଟର୍ ବବଲ୍ କିପରି ତିଆରି ହୁଏ ଦେଖନ୍ତୁ।</p>
-    <p class="callout small"><span data-i18n="fiction_note">30ଟି ଭିଡିଓ ଓ 40 ଜଣ ୟୁଜର୍ ଏହି ଲ୍ୟାବ୍ ପାଇଁ କାଳ୍ପନିକ। କେବଳ ଗଣିତ ସତ।</span> 🔒 <span data-i18n="privacy_line">ସବୁକିଛି ଏହି ଡିଭାଇସରେ ଚାଲେ। ଆପଣଙ୍କ ଷ୍ଟାର୍ କେବଳ ଏହି ବ୍ରାଉଜରରେ ସେଭ୍ ହୁଏ, କେଉଁଠିକୁ ପଠାଯାଏ ନାହିଁ।</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30ଟି ଭିଡିଓ ଓ 40 ଜଣ ୟୁଜର୍ ଏହି ଲ୍ୟାବ୍ ପାଇଁ କାଳ୍ପନିକ। କେବଳ ଗଣିତ ସତ।</span> 🔒 <span data-i18n="privacy_line">ସବୁକିଛି ଏହି ଡିଭାଇସରେ ଚାଲେ। ଆପଣଙ୍କ ଷ୍ଟାର୍ କେବଳ ଏହି ବ୍ରାଉଜରରେ ସେଭ୍ ହୁଏ, କେଉଁଠିକୁ ପଠାଯାଏ ନାହିଁ।</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. କିଛି ଭିଡିଓକୁ ରେଟିଂ ଦିଅନ୍ତୁ</h2>
       <p class="hint" data-i18n="step1_hint">ଷ୍ଟାର୍ ଉପରେ ଟାପ୍ କରନ୍ତୁ: 1 = ବିରକ୍ତିକର, 5 = ବହୁତ ଭଲ ଲାଗିଲା। ରେଟିଂ ହଟାଇବାକୁ ସେହି ଷ୍ଟାର୍ ପୁଣି ଟାପ୍ କରନ୍ତୁ। ଅତି କମରେ 3ଟି ଭିଡିଓ ରେଟ୍ କରନ୍ତୁ; 10ଟି ବା ଅଧିକ ହେଲେ ଫଳ ଭଲ ହୁଏ।</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. ତିନୋଟି ରେକମେଣ୍ଡରକୁ ତୁଳନା କରନ୍ତୁ</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ଫିଲ୍ଟର୍ ବବଲ୍: ଅଟୋପ୍ଲେ ସିମୁଲେଟର୍</h2>
       <p class="hint" data-i18n="step3_hint">ମନେକରନ୍ତୁ ଆପଣ ଜଣେ ନୂଆ ୟୁଜର୍। ଏହି ଫିଡ୍ କେବଳ ଜାଣେ ଆପଣ ଏଠାରେ କଣ ଦେଖୁଛନ୍ତି। ଗୋଟିଏ ବିଷୟକୁ ବାରମ୍ବାର ଟାପ୍ କରନ୍ତୁ ଓ ବିବିଧତା ମିଟର୍ କିପରି ଖସେ ଦେଖନ୍ତୁ।</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">ନୂଆ ୟୁଜର୍ ଭାବେ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</button></p>
-          <p class="small muted" data-i18n="feed_how">ଏହି ଫିଡ୍ କିପରି କାମ କରେ: ଆପଣ ଦେଖୁଥିବା ପ୍ରତି ଭିଡିଓ ତାର ପ୍ରତି ଟ୍ୟାଗକୁ ଦେଖିବା ପ୍ରୋଫାଇଲରେ +3 ଯୋଡ଼େ। “ପରବର୍ତ୍ତୀ” = ସେହି ପ୍ରୋଫାଇଲ୍ ସହ ସବୁଠୁ ଅଧିକ କୋସାଇନ୍ ସମାନତା ଥିବା 5ଟି ଭିଡିଓ (ସମାନ ହେଲେ ଲୋକପ୍ରିୟତା ସ୍ଥିର କରେ)। ଆଗରୁ ଦେଖିଥିବା ଭିଡିଓ ପୁଣି ଆସିପାରେ, ଠିକ୍ ଅସଲ ଆପ୍ ପରି।</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">ଏହି ଫିଡ୍ କିପରି କାମ କରେ: ଆପଣ ଦେଖୁଥିବା ପ୍ରତି ଭିଡିଓ ତାର ପ୍ରତି ଟ୍ୟାଗକୁ ଦେଖିବା ପ୍ରୋଫାଇଲରେ +3 ଯୋଡ଼େ। “ପରବର୍ତ୍ତୀ” = ସେହି ପ୍ରୋଫାଇଲ୍ ସହ ସବୁଠୁ ଅଧିକ କୋସାଇନ୍ ସମାନତା ଥିବା 5ଟି ଭିଡିଓ (ସମାନ ହେଲେ ଲୋକପ୍ରିୟତା ସ୍ଥିର କରେ)। ଆଗରୁ ଦେଖିଥିବା ଭିଡିଓ ପୁଣି ଆସିପାରେ, ଠିକ୍ ଅସଲ ଆପ୍ ପରି।</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">ଭିତରେ କଣ ହେଉଛି?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">ଲୋକପ୍ରିୟ</h3><p data-i18n="l1">ସବୁଠୁ ସରଳ ରେକମେଣ୍ଡର୍: ପ୍ରତି ଭିଡିଓକୁ କେତେ ଲୋକ ପସନ୍ଦ କଲେ ଗଣନ୍ତୁ ଓ ଉପରର ଗୁଡ଼ିକ ଦେଖାନ୍ତୁ। ସମସ୍ତେ ସମାନ ତାଲିକା ପାଆନ୍ତି। ନୂଆ ୟୁଜରଙ୍କ ପାଇଁ ଭଲ, କିନ୍ତୁ ଆପଣଙ୍କ ବିଶେଷ ରୁଚି ପାଇଁ ବେକାର।</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">ଆଲୋଚନା ପ୍ରଶ୍ନ: ପକ୍ଷପାତ ଓ ଗୋପନୀୟତା</h2>
       <ol>
         <li data-i18n="q1">ଲୋକପ୍ରିୟ ତାଲିକା ସମସ୍ତଙ୍କୁ ସମାନ ଭିଡିଓ ଦେଖାଏ। କିଏ କେବେ ଦେଖାଯାଏ ନାହିଁ? ନୂଆ କ୍ରିଏଟର୍ ବା ଛୋଟ ଭାଷାର କଣ ହୁଏ?</li><li data-i18n="q2">“ଆପଣଙ୍କ ପରି ଲୋକ” 40 ଜଣ ୟୁଜରଙ୍କଠାରୁ ଶିଖିଲା। ଯଦି ସେମାନଙ୍କ ମଧ୍ୟରୁ 30 ଜଣ କ୍ରିକେଟ୍ ଭଲ ପାଆନ୍ତି, ସଙ୍ଗୀତପ୍ରେମୀ କଣ ଦେଖିବେ? ଏହା ପକ୍ଷପାତ କିପରି?</li><li data-i18n="q3">ଅସଲ ପ୍ଲାଟଫର୍ମ ଏହା ମଧ୍ୟ ରଖେ ଆପଣ କେତେ ସମୟ ଦେଖିଲେ, କଣ ଛାଡ଼ିଲେ, ଆପଣଙ୍କ ସ୍ଥାନ ଓ ଦିନର ସମୟ। ଏଥିରୁ କେଉଁଟି ଆପଣ କାହା ସହ ବାଣ୍ଟିବେ?</li><li data-i18n="q4">ରେକମେଣ୍ଡର୍ ପାଇଁ “ଭଲ”ର ଅର୍ଥ କିଏ ସ୍ଥିର କରେ: ଅଧିକ ଖୁସି ୟୁଜର୍, ନା ଅଧିକ ଘଣ୍ଟା ଦେଖିବା? ଦୁଇଟି ଫିଡ୍ କିପରି ଭିନ୍ନ ହେବ?</li><li data-i18n="q5">ଫିଲ୍ଟର୍ ବବଲ୍ ଡେମୋ ପରେ: ପ୍ଲାଟଫର୍ମ ଆପଣଙ୍କୁ ନୂଆ ଜିନିଷ ଖୋଜିବାରେ କିପରି ସାହାଯ୍ୟ କରିପାରେ? ଆଇନ କଣ ଏହା ବାଧ୍ୟତାମୂଳକ କରିବା ଉଚିତ?</li>

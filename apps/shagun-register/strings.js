@@ -2005,3 +2005,18 @@ window.APP_STRINGS = {
     tip6: "خاندان کے لیے رجسٹر پرنٹ کریں یا CSV ڈاؤن لوڈ کریں، اور ایک بیک اپ فائل محفوظ جگہ رکھیں۔"
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_past: 'Past gifts' },
+  hi: { vw_past: 'पिछले तोहफ़े' },
+  bn: { vw_past: 'আগের উপহার' },
+  mr: { vw_past: 'आधीच्या भेटी' },
+  gu: { vw_past: 'અગાઉની ભેટ' },
+  pa: { vw_past: 'ਪਿਛਲੇ ਤੋਹਫ਼ੇ' },
+  or: { vw_past: 'ଆଗର ଉପହାର' },
+  ta: { vw_past: 'முந்தைய பரிசுகள்' },
+  te: { vw_past: 'గత బహుమతులు' },
+  kn: { vw_past: 'ಹಿಂದಿನ ಉಡುಗೊರೆಗಳು' },
+  ml: { vw_past: 'മുൻ സമ്മാനങ്ങൾ' },
+  ur: { vw_past: 'پچھلے تحفے' }
+});

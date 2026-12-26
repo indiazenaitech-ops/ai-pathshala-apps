@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/projectile-motion/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/projectile-motion/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/projectile-motion/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/projectile-motion/">
@@ -147,6 +148,13 @@
       .pm-stat .lbl { font-size: .74rem; }
     }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .pm-top, .pm-below, .pm-col { gap: 10px; } .pm-below { margin-top: 10px; } #app .pm-top .card, #app .pm-below .card { padding: 12px; } .pm-demos { margin-top: 0; }
+      .pm-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; } .pm-bar > * { flex: none; } .pm-bar .grow { display: none; }
+      .pm-actions { gap: 4px 12px; } .pm-actions .btn { min-height: 44px; padding-inline: 14px; } .pm-launch { min-width: 0; flex: 1 1 auto; } .pm-scrub { margin-top: 4px; gap: 2px 10px; }
+    }
+
     @media print {
       .pm-top, .pm-below { display: block; }
       .pm-ctrl, .pm-learn, .pm-help, .edu-intro, .pm-del { display: none !important; }
@@ -166,6 +174,11 @@
         --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #b08900; --c7: #1971c2; --c8: #868e96;
       }
       .callout { color: #000; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 1000px) {
+      /* the results across the page, the three workings side by side */
+      .pm-col { display: contents; } .pm-results { grid-column: 1 / -1; } .pm-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -213,15 +226,15 @@
         <div class="pm-actions no-print">
           <button type="button" class="btn btn-accent btn-lg pm-launch" id="launch"><span aria-hidden="true">🏏</span> <span data-i18n="launch">پھینکیں</span></button>
           <button type="button" class="btn" id="clear"><span aria-hidden="true">🧹</span> <span data-i18n="clear_trails">راستے مٹائیں</span></button>
-          <label class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors">سمتی رفتار کے تیر</span></label>
-          <label class="check"><input type="checkbox" id="slow"> <span data-i18n="slow">دھیمی حرکت</span></label>
+          <label data-edu-view="h_settings" class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors">سمتی رفتار کے تیر</span></label>
+          <label data-edu-view="h_settings" class="check"><input type="checkbox" id="slow"> <span data-i18n="slow">دھیمی حرکت</span></label>
         </div>
-        <div class="pm-scrub no-print">
+        <div data-edu-view="h_results" class="pm-scrub no-print">
           <label for="scrub" data-i18n="scrub">آخری راستے پر آگے پیچھے جائیں</label>
           <input type="range" id="scrub" dir="ltr" min="0" max="1000" step="1" value="1000">
           <div class="pm-readout no-i18n" id="readout" aria-live="off"></div>
         </div>
-        <div class="pm-stats" id="stats" aria-live="polite">
+        <div data-edu-view="h_results" class="pm-stats" id="stats" aria-live="polite">
           <div class="pm-stat"><span class="lbl" data-i18n="r_time">پرواز کا وقت (T)</span><span class="val" id="st-T">–</span></div>
           <div class="pm-stat"><span class="lbl" data-i18n="r_range">رینج (R)</span><span class="val" id="st-R">–</span></div>
           <div class="pm-stat"><span class="lbl" data-i18n="r_height">زیادہ سے زیادہ اونچائی (H)</span><span class="val" id="st-H">–</span></div>
@@ -229,7 +242,7 @@
       </section>
 
       <!-- settings -->
-      <section class="card pm-ctrl no-print" aria-labelledby="h-settings">
+      <section data-edu-view="h_settings" class="card pm-ctrl no-print" aria-labelledby="h-settings">
         <h2 id="h-settings" data-i18n="h_settings">پھینکنے کی سیٹنگ</h2>
         <div class="pm-param">
           <div class="pm-plabel"><label for="speed-num" data-i18n="speed">رفتار (u)</label><span class="pm-kmh" id="kmh"></span></div>
@@ -279,7 +292,7 @@
 
     <div class="pm-below">
       <div class="pm-col">
-        <section class="card pm-results" aria-labelledby="h-results">
+        <section data-edu-view="h_results" class="card pm-results" aria-labelledby="h-results">
           <h2 id="h-results" data-i18n="h_results">آخری پھینک کے نتائج</h2>
           <p class="muted" id="res-none" data-i18n="res_none">نتائج دیکھنے کے لیے گیند پھینکیں۔</p>
           <div id="res-wrap" hidden>
@@ -295,7 +308,7 @@
             <div class="pm-work" id="work"></div>
           </div>
         </section>
-        <section class="card pm-trails-card" aria-labelledby="h-trails">
+        <section data-edu-view="h_trails" class="card pm-trails-card" aria-labelledby="h-trails">
           <h2 id="h-trails" data-i18n="h_trails">موازنے کے لیے راستے</h2>
           <p class="small muted" id="trails-hint"></p>
           <ol class="pm-trails" id="trails"></ol>
@@ -303,13 +316,15 @@
         </section>
       </div>
       <div class="pm-col">
-        <section class="card pm-learn" aria-labelledby="h-learn">
+        <section data-edu-view="h_trails" class="card pm-learn" aria-labelledby="h-learn">
+          <div data-edu-pane="how">
           <h2 id="h-learn" data-i18n="h_learn">خیالات سمجھیں</h2>
           <div class="pm-learn-grid">
             <div class="pm-learn-item"><h3 data-i18n="learn_45_t">45° پر گیند سب سے دور کیوں جاتی ہے؟</h3><p data-i18n="learn_45">ہموار زمین پر R = u² sin 2θ / g۔ sin 2θ سب سے بڑا (= 1) تب ہوتا ہے جب 2θ = 90°، یعنی θ = 45°۔ اس لیے ایک ہی رفتار پر 45° سب سے زیادہ رینج دیتا ہے۔</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_comp_t">تکمیلی زاویے</h3><p data-i18n="learn_comp">زاویے θ اور 90° − θ (جیسے 30° اور 60°) برابر رینج دیتے ہیں، کیونکہ sin 2θ = sin (180° − 2θ)۔ زیادہ کھڑی پھینک زیادہ اونچی جاتی ہے اور ہوا میں زیادہ دیر رہتی ہے۔</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_ind_t">ایک ساتھ دو حرکتیں</h3><p data-i18n="learn_ind">افقی سمتی رفتار vx = u cosθ کبھی نہیں بدلتی (ہوا کے بغیر)۔ عمودی سمتی رفتار vy = u sinθ − gt ہر سیکنڈ g کم ہوتی ہے اور سب سے اونچے نقطے پر 0 ہو جاتی ہے۔ یہ دیکھنے کے لیے سمتی رفتار کے تیر چالو کریں۔</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_real_t">اصل زندگی میں</h3><p data-i18n="learn_real">اونچائی سے پھینکنے پر، یا ہوا ہونے پر، بہترین زاویہ 45° سے کم ہوتا ہے۔ ہوا راستے کو ایک طرف جھکا بھی دیتی ہے: گیند جتنی ڈھلان سے اوپر گئی، اس سے زیادہ کھڑی ہو کر نیچے آتی ہے۔</p></div>
+          </div>
           </div>
           <div class="pm-demos">
             <button type="button" class="btn" id="demo-45"><span aria-hidden="true">📐</span> <span data-i18n="demo_45">15°، 30°، 45°، 60°، 75° دکھائیں</span></button>

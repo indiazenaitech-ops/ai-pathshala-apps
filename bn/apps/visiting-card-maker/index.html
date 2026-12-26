@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/visiting-card-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/visiting-card-maker/">
@@ -345,18 +346,23 @@
     .vc.tight.tpl-services .vc-who { padding-block: 1cqw; }
     .vc.bk.tight { --lk: .85; --qk: .9; }
     .vc.bk.tight .vc-qr .qrtxt { display: block; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #detailsCard > .callout { margin-top: 10px; }
+    @media screen and (max-width: 899px) { .vcm-side { order: 0; } .vcm-layout > .stack { display: flex; flex-direction: column; gap: 12px; } .vcm-layout > .stack > * { margin-top: 0; } #detailsCard .two:not(:has(.hint)) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }
+    @media screen and (max-width: 899px) { .vcm-layout { gap: 0; margin-bottom: 0; } .vcm-layout .card { padding: 14px; } .vcm-layout .stack { gap: 12px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ভিজিটিং কার্ড মেকার</h1>
     <p class="edu-intro" data-i18n="intro">আপনার দোকান, ক্লিনিক, অফিস বা ফ্রিল্যান্স কাজের জন্য ভিজিটিং কার্ড বানান: সামনে ও পিছনে, QR কোড, লোগো, 10টি ডিজাইন। এক A4 শিটে 10টি কার্ড প্রিন্ট করুন বা PNG WhatsApp-এ পাঠান।</p>
-    <p class="callout success small vcm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার নাম, ফোন নম্বর ও লোগো কখনও এই ডিভাইসের বাইরে যায় না। কিছুই আপলোড হয় না।</span></p>
+    <p class="callout success small vcm-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার নাম, ফোন নম্বর ও লোগো কখনও এই ডিভাইসের বাইরে যায় না। কিছুই আপলোড হয় না।</span></p>
 
     <div class="vcm-layout">
       <div class="stack">
         <!-- ============ details ============ -->
-        <section class="card stack" id="detailsCard" aria-labelledby="hDetails">
+        <section class="card stack" id="detailsCard" data-edu-view="h_details" aria-labelledby="hDetails">
           <h2 id="hDetails" data-i18n="h_details">আপনার তথ্য</h2>
           <div class="callout accent small" id="sampleNote" data-i18n="sample_note" hidden>এটি একটি নমুনা কার্ড। নিজের তথ্য লিখলে নমুনা লেখা নিজে থেকেই সরে যাবে।</div>
           <div class="two">
@@ -391,7 +397,7 @@
         </section>
 
         <!-- ============ back + QR ============ -->
-        <section class="card stack" id="backCard" aria-labelledby="hBack">
+        <section class="card stack" id="backCard" data-edu-view="f_back" aria-labelledby="hBack">
           <h2 id="hBack" data-i18n="h_back">পিছনের দিক ও QR কোড</h2>
           <div class="field">
             <div class="lbl" id="backLbl" data-i18n="f_back">পিছনের দিক</div>
@@ -430,7 +436,7 @@
         </section>
 
         <!-- ============ saved cards ============ -->
-        <section class="card stack" id="savedCard" aria-labelledby="hSaved">
+        <section class="card stack" id="savedCard" data-edu-view="h_saved" aria-labelledby="hSaved">
           <div class="head-row">
             <h2 id="hSaved" data-i18n="h_saved">সেভ করা কার্ড</h2>
             <div class="row">
@@ -443,7 +449,7 @@
         </section>
 
         <!-- ============ team mode ============ -->
-        <details class="card team" id="teamBox">
+        <details class="card team" id="teamBox" data-edu-view="h_saved">
           <summary data-i18n="h_team">টিমের কার্ড: অনেক মানুষ, এক ডিজাইন</summary>
           <div class="stack" style="margin-top:10px">
             <p class="small muted mb0" data-i18n="team_hint">Excel থেকে তালিকা পেস্ট করুন বা CSV ফাইল বেছে নিন, যাতে কলাম থাকবে: Name, Designation, Phone, WhatsApp, Email। প্রত্যেকে এই কার্ডের ডিজাইন, লোগো, ব্যবসার তথ্য ও QR পাবে।</p>
@@ -467,7 +473,7 @@
 
       <!-- ============ preview + design ============ -->
       <aside class="vcm-side stack">
-        <section class="card stack" id="previewCard" aria-labelledby="hPreview">
+        <section class="card stack" id="previewCard" data-edu-view="h_preview" aria-labelledby="hPreview">
           <div class="head-row">
             <h2 id="hPreview" data-i18n="h_preview">প্রিভিউ</h2>
             <span class="badge no-i18n" id="sizeBadge"></span>
@@ -489,7 +495,7 @@
           </details>
         </section>
 
-        <section class="card stack" id="designCard" aria-labelledby="hDesign">
+        <section class="card stack" id="designCard" data-edu-view="h_preview" aria-labelledby="hDesign">
           <h2 id="hDesign" data-i18n="h_design">ডিজাইন</h2>
           <div class="tpls" id="tpls" role="group" aria-labelledby="hDesign"></div>
           <div class="two">
@@ -519,7 +525,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="printCard" aria-labelledby="hPrint">
+        <section class="card stack" id="printCard" data-edu-pane="settings" aria-labelledby="hPrint">
           <h2 id="hPrint" data-i18n="h_print">প্রিন্ট সেটিং</h2>
           <div class="chkrow">
             <label class="check"><input type="checkbox" id="optBacks"> <span data-i18n="f_backs">পিছনের দিকও প্রিন্ট করুন (পেজ 2)</span></label>
@@ -544,7 +550,7 @@
       </ul>
     </details>
 
-    <div class="reset-row no-print">
+    <div class="reset-row no-print" data-edu-pane="settings">
       <button type="button" class="btn btn-danger btn-sm" id="btnReset" data-i18n="reset"></button>
       <span class="tiny muted" data-i18n="saved_local"></span>
     </div>

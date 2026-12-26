@@ -43,7 +43,10 @@
   function uniqueCount(ds, c, cap) { var s = new Set(), col = ds.cols[c]; for (var i = 0; i < col.length && s.size <= cap; i++) s.add(col[i]); return s.size; }
 
   /* ---------- loading ---------- */
+  /* on a phone the table is a part of its own: it comes to the front when data is opened */
+  function toWork() { if (window.matchMedia && matchMedia('(max-width: 899px)').matches && EDU.pane) EDU.pane.reveal('#work'); }
   function setData(ds, src, cfg) {
+    if (!cfg || cfg !== S.cfg) toWork();
     S.ds = ds; S.src = src; S.cfg = cfg || guessCfg(ds); msg('');
     saveAll(); renderAll();
   }
@@ -471,6 +474,7 @@
   } else if (saved && saved.kind === 'sample' && SAMPLE_CFG[saved.id]) {
     S.ds = D.sample(saved.id, V()); S.src = saved; S.cfg = Object.assign(baseCfg(), savedCfg || SAMPLE_CFG[saved.id]); renderAll();
   } else loadSample('sales');
+  toWork();
 
   window.__pv = S;
 })();

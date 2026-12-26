@@ -316,6 +316,7 @@
     window.scrollTo(0, 0);
     $('#btnBack').focus({ preventScroll: true });
   }
+  $('#btnSee').addEventListener('click', function () { EDU.pane.reveal('#results'); window.scrollTo(0, 0); });
   function closeRecipe() {
     current = null;
     document.body.classList.remove('rf-viewing');

@@ -1054,6 +1054,7 @@
   $('#typeSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-type]'); if (!b || b.dataset.type === draft.type) return;
     setType(b.dataset.type);
+    setTimeout(function () { EDU.pane.reveal('#typeSeg'); }, 0);     // stay on this part: another type shows another card (items or payment)
   });
   function setType(type) {
     if (isSaved()) { openDraft(convert(draft, type)); dirty = true; changed({ keepSample: true }); return; }
@@ -1095,7 +1096,7 @@
   $('#newDoc').addEventListener('click', function () {
     if (dirty && !draft.sample && hasContent() && !confirm(t('new_confirm'))) return;
     dirty = false; openDraft(blankDoc(draft.type)); updateSaveState(); store.set('dirty', false);
-    var first = $('#custName'); if (first) first.focus();
+    var first = $('#custName'); if (first) goTo(first);
   });
   $('#dupDoc').addEventListener('click', function () { var d = convert(draft, draft.type); d.ref = draft.ref; dirty = true; openDraft(d); updateSaveState(); });
   $('#toInvoice').addEventListener('click', function () { dirty = true; openDraft(convert(draft, 'inv')); updateSaveState(); });
@@ -1118,6 +1119,7 @@
     });
     store.set('items', items);
   }
+  function goTo(e) { EDU.pane.reveal(e); e.focus(); }       // the field may be in another part of the form
   function saveDoc() {
     var R = calc(draft), ch = docChecks(draft, R);
     /* errors block saving (a wrong number, no date, a line that is not a number would print a wrong document);
@@ -1126,11 +1128,14 @@
     if (blocking.length) {
       var b0 = blocking[0];
       EDU.toast(b0.text, 4000);
-      $('#checksBox').open = true;
-      if (b0.k === 'no_date') F.docDate.focus();
-      else if (b0.k === 'dup_number' || b0.k === 'no_empty') F.docNo.focus();
-      else if (draft.type === 'rcpt') F.rcAmount.focus();
-      else { var bad = $('#lines input.bad') || $('#lines .ln[data-id] input[data-k="desc"]'); if (bad) bad.focus(); }
+      var cb = $('#checksBox');
+      var fix = b0.k === 'no_date' ? F.docDate : b0.k === 'dup_number' || b0.k === 'no_empty' ? F.docNo : draft.type === 'rcpt' ? F.rcAmount
+        : $('#lines input.bad') || $('#lines .ln[data-id] input[data-k="desc"]');
+      if (!cb.open) {      // the frame shows the part of a box that opens: go back to the field to correct
+        if (fix) cb.addEventListener('toggle', function () { goTo(fix); }, { once: true });
+        cb.open = true;
+      }
+      if (fix) goTo(fix);
       return false;
     }
     draft.no = String(draft.no).trim();
@@ -1411,7 +1416,7 @@
   $('#custBody').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]'); if (!b) return;
     var id = b.closest('tr').dataset.id, c = customers.filter(function (x) { return x.id === id; })[0]; if (!c) return;
-    if (b.dataset.act === 'use') { useCustomer(c); showTab('make'); $('#custName').focus(); }
+    if (b.dataset.act === 'use') { useCustomer(c); showTab('make'); goTo($('#custName')); }
     else if (b.dataset.act === 'edit') { editCust = id; Object.keys(MC).forEach(function (k) { MC[k].value = c[k] || ''; }); MC.name.focus(); }
     else if (b.dataset.act === 'del' && confirm(t('confirm_delete', { no: c.name }))) { customers = customers.filter(function (x) { return x.id !== id; }); store.set('customers', customers); refreshLists(); }
   });

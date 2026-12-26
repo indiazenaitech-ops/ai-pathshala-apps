@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/number-systems/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/number-systems/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/number-systems/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/number-systems/">
@@ -45,6 +46,7 @@
     .ns-tabbar .tabs { border-bottom: 0; margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
     .ns-tabbar .tabs button { font-size: 1rem; }
     .ns-tabbar #fs-btn { margin-bottom: 4px; flex: 0 0 auto; }
+    @media screen and (max-width: 899px) { .ns-tabbar #fs-btn { display: none; } #examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #examples > * { flex: none; } .ns-conv-grid { gap: 10px; } }   /* the frame has its own full-screen button (More) */
     .ns-panel > * + * { margin-top: 16px; }
     .ns-h { font-size: 1.15rem; margin: 0 0 10px; }
     .ns-label { display: block; font-weight: 700; margin-bottom: 6px; }
@@ -246,7 +248,7 @@
 
     <!-- ================= converter ================= -->
     <section id="p-convert" class="ns-panel" role="tabpanel" aria-labelledby="tab-convert">
-      <div class="ns-conv-grid">
+      <div class="ns-conv-grid" data-edu-view="tab_convert">
         <div class="card stack">
           <div>
             <label class="ns-label" for="num-in" data-i18n="number_in">સંખ્યા લખો</label>
@@ -272,7 +274,7 @@
         </div>
       </div>
 
-      <section class="card" id="steps-card">
+      <section class="card" data-edu-view="steps_title" id="steps-card">
         <div class="ns-steps-head">
           <h2 data-i18n="steps_title">પગલે-પગલે ઉકેલ</h2>
           <div class="ns-target">
@@ -283,7 +285,7 @@
         <div id="steps"></div>
       </section>
 
-      <details class="card" id="chart-card">
+      <details class="card" data-edu-view="steps_title" id="chart-card">
         <summary data-i18n="chart_title">ઝટપટ ચાર્ટ: 0 થી 15 ચારેય પદ્ધતિમાં</summary>
         <div class="scroll-x"><table class="table ns-chart" id="chart"></table></div>
         <p class="no-print"><button type="button" class="btn btn-sm" id="chart-print" data-i18n="print"></button></p>

@@ -389,7 +389,7 @@
   /* ---------- drawing the preview ---------- */
   var drawTimer;
   function draw() {
-    var sz = SIZES[S.size], stage = EDU.$('#stage'), pw = sz[0], ph = sz[1], sw = stage.clientWidth;
+    var sz = SIZES[S.size], stage = EDU.$('#stage'), pw = sz[0], ph = sz[1], sw = stage.clientWidth || window.innerWidth;       /* 0 while another part of the page is in front (phones) */
     if (sw && sw < 700) { ph = Math.round(ph * 760 / pw); pw = 760; }        /* small screens: bigger text in the preview */
     var res = buildSvg(pw, ph, false);
     stage.innerHTML = res.svg;

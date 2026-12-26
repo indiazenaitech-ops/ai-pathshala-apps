@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/udhaar-khata/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/udhaar-khata/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/udhaar-khata/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/udhaar-khata/">
@@ -98,7 +99,7 @@
     .prow { display: grid; grid-template-columns: 40px minmax(0, 1fr) fit-content(46%); gap: 10px; align-items: center; width: 100%; min-height: 60px; padding: 8px 10px;
       border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
     .prow:hover { border-color: var(--primary); background: var(--surface-2); }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; color: #fff; background: var(--c1); flex: none; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; color: var(--surface); background: var(--c1); flex: none; }
     .prow.sup .avatar { background: var(--c3); }
     .pinfo { min-width: 0; }
     .pname { font-weight: 700; overflow-wrap: anywhere; }
@@ -131,10 +132,10 @@
     .tool-row .btn { flex: 1 1 auto; min-width: 0; }
     @media (max-width: 520px) { .tool-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .seg.kind button { min-height: 40px; }
-    .seg.kind button[data-v="gave"][aria-pressed="true"] { background: var(--danger); color: #fff; }
-    .seg.kind button[data-v="got"][aria-pressed="true"] { background: var(--success); color: #fff; }
-    .seg.kind button[data-v="in"][aria-pressed="true"] { background: var(--success); color: #fff; }
-    .seg.kind button[data-v="out"][aria-pressed="true"] { background: var(--danger); color: #fff; }
+    .seg.kind button[data-v="gave"][aria-pressed="true"] { background: var(--danger); color: var(--surface); }
+    .seg.kind button[data-v="got"][aria-pressed="true"] { background: var(--success); color: var(--surface); }
+    .seg.kind button[data-v="in"][aria-pressed="true"] { background: var(--success); color: var(--surface); }
+    .seg.kind button[data-v="out"][aria-pressed="true"] { background: var(--danger); color: var(--surface); }
     .form-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
     .form-head h3 { margin: 0; }
     .e-form .row .btn { min-width: 0; }
@@ -245,13 +246,16 @@
       .bal-big b, .bal-big .lbl, .party-head h2, .party-head .psub, .due-line { color: #000 !important; }
       .stat { border: .5pt solid #777; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .dash { padding: 10px; margin-bottom: 10px; } .dash .tiles { gap: 6px; } .dash .stat { padding: 8px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">उधारी खाते</h1>
     <p class="edu-intro" data-i18n="intro">तुमच्या दुकानाचे खाजगी उधारी खाते: कोणाकडे किती बाकी, तुम्हाला कोणाला द्यायचे, रोजची रोकड आणि तुमच्या UPI ID सह WhatsApp आठवण. खाते नाही, OTP नाही, कर्जाच्या ऑफर नाहीत.</p>
-    <p class="callout success small privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमचे खाते या डिव्हाइसच्या बाहेर कधीही जात नाही. ते इतर कोणी पाहू शकत नाही, म्हणून दर आठवड्याला बॅकअप घ्या (बॅकअप टॅब).</span></p>
+    <p class="callout success small privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमचे खाते या डिव्हाइसच्या बाहेर कधीही जात नाही. ते इतर कोणी पाहू शकत नाही, म्हणून दर आठवड्याला बॅकअप घ्या (बॅकअप टॅब).</span></p>
 
     <div class="callout warning remind" id="bk-remind" hidden>
       <div class="row spread">

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/utm-link-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/utm-link-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/utm-link-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/utm-link-builder/">
@@ -152,13 +153,23 @@
     @media (max-width: 560px) { .hrow { grid-template-columns: minmax(0, 1fr); } .hact { justify-content: flex-end; } }
 
     .help-list li + li { margin-top: 8px; }
+    .out-row { display: flex; gap: 8px; align-items: stretch; } .out-row input { flex: 1 1 0; min-width: 0; } .out-row .btn { flex: none; }
+    /* phones: one part at a time; the finished link and its Copy button stay in sight at the bottom */
+    @media (max-width: 899px) {
+      .ub-tabs { margin-bottom: 10px; }
+      .ub-split { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .ub-split > .stack { display: contents; } .ub-split > .stack > * { margin: 0; }
+      .ub-split .card { padding: 14px; }
+      #p-single .step, #resCard .res-top { display: none; }
+      #resCard { position: sticky; bottom: var(--edu-dock); z-index: 5; padding: 8px; background: var(--surface); }
+      .ub-split .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">UTM క్యాంపెయిన్ లింక్ బిల్డర్</h1>
     <p class="edu-intro" data-i18n="intro">ఏ లింక్‌కైనా UTM ట్యాగ్‌లు జోడించండి; ఏ WhatsApp స్టేటస్, Instagram పోస్ట్, యాడ్ లేదా పోస్టర్ ప్రతి విజిటర్‌ను మీ వెబ్‌సైట్‌కు తీసుకొచ్చిందో Google Analytics (GA4) చూపిస్తుంది.</p>
-    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">మీ లింక్‌లు, క్యాంపెయిన్ పేర్లు ఈ డివైస్‌లోనే ఉంటాయి. లింక్ షార్ట్‌నర్ లేదు, ఈ టూల్ ఎవరినీ ట్రాక్ చేయదు: UTM ట్యాగ్‌లను మీ సొంత వెబ్‌సైట్ అనలిటిక్స్ మాత్రమే చదువుతుంది.</span></p>
 
     <nav class="ub-tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-single" data-tab="single" aria-controls="p-single"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tab_single">ఒక లింక్</span></button>
@@ -176,14 +187,14 @@
           <div id="urlStatus" aria-live="polite"></div>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="th_channel">
           <h2 class="ub-h mb0"><span class="step" aria-hidden="true">2</span><span data-i18n="h_channel">ఎక్కడ షేర్ చేస్తారు?</span></h2>
           <p class="small muted mb0" data-i18n="channel_hint">ఒక ఛానల్ నొక్కండి: GA4 అర్థం చేసుకునే విధంగా source, medium నింపబడతాయి. తర్వాత మార్చుకోవచ్చు.</p>
           <div class="chips" id="chips" role="group"></div>
           <p class="callout small chnote" id="chNote" hidden></p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_tags">
           <h2 class="ub-h mb0"><span class="step" aria-hidden="true">3</span><span data-i18n="h_tags">క్యాంపెయిన్ ట్యాగ్‌లు</span></h2>
           <div class="tag-grid">
             <label class="field">
@@ -284,23 +295,27 @@
       </div>
 
       <div class="stack side">
-        <div class="card stack">
+        <div class="card stack" id="resCard">
           <div class="res-top">
             <h2 class="ub-h mb0"><label for="linkOut" data-i18n="h_result">మీ ట్యాగ్ చేసిన లింక్</label></h2>
             <span class="badge" id="lenBadge" hidden></span>
           </div>
-          <input id="linkOut" type="text" readonly class="no-i18n ltr" dir="ltr">
-          <div id="resStatus" aria-live="polite"></div>
-          <div class="actions">
+          <div class="out-row">
+            <input id="linkOut" type="text" readonly class="no-i18n ltr" dir="ltr">
             <button class="btn btn-primary" id="copyLink" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_link">లింక్ కాపీ</span></button>
+          </div>
+          <div id="resStatus" aria-live="polite"></div>
+          <div class="stack" data-edu-view="h_result">
+          <div class="actions">
             <button class="btn" id="copyParams" type="button" data-i18n="copy_params">పారామీటర్లు మాత్రమే కాపీ</button>
             <a class="btn" id="openLink" target="_blank" rel="noopener" data-i18n="open_link">లింక్ తెరువు</a>
             <button class="btn btn-accent" id="saveHist" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_hist">చరిత్రలో సేవ్</span></button>
           </div>
           <p class="tiny muted mb0" data-i18n="params_hint">“పారామీటర్లు మాత్రమే” ? తర్వాతి భాగాన్నే కాపీ చేస్తుంది; Meta Ads Manager లేదా Google Ads లోని URL parameters గడి కోసం.</p>
+          </div>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_result">
           <h2 class="ub-h mb0" data-i18n="anat_title">ఈ లింక్ లోపల ఏముంది</h2>
           <div class="anat no-i18n ltr" id="anat" aria-hidden="true"></div>
           <div class="legend">
@@ -310,7 +325,7 @@
           </div>
         </div>
 
-        <details class="card sub" id="qrBox">
+        <details class="card sub" data-edu-view="h_result" id="qrBox">
           <summary data-i18n="qr_title">పోస్టర్లు, స్టాండీల కోసం QR కోడ్</summary>
           <div class="stack">
             <div class="qr-wrap">
@@ -404,6 +419,7 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <p data-edu-pane="how" class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">మీ లింక్‌లు, క్యాంపెయిన్ పేర్లు ఈ డివైస్‌లోనే ఉంటాయి. లింక్ షార్ట్‌నర్ లేదు, ఈ టూల్ ఎవరినీ ట్రాక్ చేయదు: UTM ట్యాగ్‌లను మీ సొంత వెబ్‌సైట్ అనలిటిక్స్ మాత్రమే చదువుతుంది.</span></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="te" aria-labelledby="edu-about-h">

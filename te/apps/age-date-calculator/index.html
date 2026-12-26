@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/age-date-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/age-date-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/age-date-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/age-date-calculator/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/age-date-calculator/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/age-date-calculator/../../shared/edu.css">
   <style>
-    .ad-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -6px 0 14px; }
+    .ad-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
     .ad-top .badge { font-size: .82rem; padding: 4px 10px; white-space: normal; }
 
     /* tabs */
@@ -49,8 +50,10 @@
     .ad-tabs button:hover { background: var(--surface-2); }
     .ad-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
     .ad-tabs .ic { font-size: 1.15rem; }
-    @media (max-width: 560px) { .ad-tabs { gap: 6px; } .ad-tabs button { font-size: .86rem; padding: 6px 4px; flex-basis: 30%; } }
+    @media (max-width: 560px) { .ad-tabs { gap: 6px; } .ad-tabs button { font-size: .86rem; padding: 6px 4px; flex-basis: 30%; flex-direction: column; gap: 2px; line-height: 1.25; } }
 
+    /* on a phone these settings live in their own tab, whichever part of the tool is open */
+    .edu-sheet #workCard[hidden] { display: block !important; }
     .ad-panel > * + * { margin-top: 16px; }
     .ad-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; }
     @media (max-width: 900px) { .ad-split { grid-template-columns: minmax(0, 1fr); } }
@@ -124,6 +127,8 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul { padding-inline-start: 22px; }
     @media print { .ad-tabs, .ad-actions, .ad-top { display: none !important; } }
+    .ad-panel > .edu-views-mark, .ad-panel > .edu-views, .ad-panel > .edu-views + * { margin-top: 0; }
+    @media (max-width: 899px) { .ad-panel > .edu-views { margin-bottom: 4px; } .ad-panel > .ad-form.o1, .ad-panel > .o3 { padding: 14px 16px; } }
   </style>
 </head>
 <body>
@@ -131,7 +136,7 @@
 <h1 class="edu-static-title" id="edu-static-title">వయసు &amp; తేదీ కాలిక్యులేటర్</h1>
     <p class="edu-intro" data-i18n="intro">ఏ తేదీకైనా మీ ఖచ్చితమైన వయసు తెలుసుకోండి, పరీక్ష మరియు ఉద్యోగ వయో పరిమితులు తనిఖీ చేయండి, రెండు తేదీల మధ్య రోజులు లెక్కించండి, పని దినాలు కలపండి, చివరి పని దినం కనుగొనండి, ప్రత్యేక రోజుకు కౌంట్‌డౌన్ చూడండి. ఏదీ మీ పరికరం బయటకు వెళ్ళదు.</p>
     <div class="ad-top no-print">
-      <span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">మీ తేదీలు ఈ పరికరంలోనే ఉంటాయి</span></span>
+      <span class="badge success" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">మీ తేదీలు ఈ పరికరంలోనే ఉంటాయి</span></span>
       <span class="badge"><span aria-hidden="true">📅</span> <span id="todayBadge"></span></span>
     </div>
 
@@ -147,7 +152,7 @@
     <section id="p-age" class="ad-panel" role="tabpanel" aria-labelledby="tab-age">
       <div class="ad-split ad-flow">
         <div class="ad-col">
-          <div class="card ad-form o1">
+          <div class="card ad-form o1" data-edu-view="age_title">
             <h2 data-i18n="age_title">వయసు కాలిక్యులేటర్</h2>
             <div class="field">
               <label for="dob" data-i18n="dob">పుట్టిన తేదీ</label>
@@ -175,9 +180,10 @@
             </div>
           </div>
 
-          <div class="card ad-form o3">
+          <div class="card ad-form o3" data-edu-view="elig_title">
             <h2 data-i18n="elig_title">అర్హత తనిఖీ</h2>
             <p class="muted small mb0" data-i18n="elig_help">పరీక్షలు, ఉద్యోగాలు, అడ్మిషన్లు, క్రీడలు, ఓటింగ్ కోసం: నోటిఫికేషన్‌లోని వయో పరిమితులు, కట్-ఆఫ్ తేదీ నమోదు చేయండి.</p>
+            <p class="ad-hint mb0" id="eligDob"></p>
             <div class="ad-trio">
               <div class="field"><label for="eligMin" data-i18n="min_age">కనీస వయసు (సంవత్సరాలు)</label><input type="number" class="ad-num" id="eligMin" min="0" max="150" step="1" inputmode="numeric"></div>
               <div class="field"><label for="eligMax" data-i18n="max_age">గరిష్ఠ వయసు (సంవత్సరాలు)</label><input type="number" class="ad-num" id="eligMax" min="0" max="150" step="1" inputmode="numeric"></div>
@@ -192,8 +198,8 @@
           </div>
         </div>
         <div class="ad-col">
-          <div class="card o2" id="ageRes" aria-live="polite"></div>
-          <div class="card o4">
+          <div class="card o2" data-edu-view="age_title" id="ageRes" aria-live="polite"></div>
+          <div class="card o4" data-edu-view="people_title">
             <h2 data-i18n="people_title">వ్యక్తుల జాబితా</h2>
             <p class="muted small" data-i18n="people_help">పైన ఎంచుకున్న తేదీ ప్రకారం వయసు చూపబడుతుంది. ఈ పరికరంలో మాత్రమే సేవ్ అవుతుంది.</p>
             <ul class="ad-list no-i18n" id="pList"></ul>
@@ -329,7 +335,7 @@
     </section>
 
     <!-- shared working-day settings (difference, add/subtract, notice) -->
-    <div class="card ad-form" id="workCard">
+    <div class="card ad-form" id="workCard" data-edu-pane="settings">
       <h2 data-i18n="w_title">పని దినాల సెట్టింగ్‌లు</h2>
       <div class="field">
         <span class="ad-lbl" id="wkLbl" data-i18n="wk_label">వారపు సెలవు</span>

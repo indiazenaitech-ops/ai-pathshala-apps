@@ -5,6 +5,7 @@
   'use strict';
   const { el, t, $ } = EDU, B = window.BINGO, S = EDU.store('team-bingo');
   EDU.init({ slug: 'team-bingo', title: 'app_title', waKey: 'wa_game' });
+  if (matchMedia('(max-width: 899px)').matches) document.getElementById('moreSet').open = false;   /* phone: size, goal and time are one tap away */
   const ICON = ['🤝', '💻', '🏢', '🎉', '✏️'], MEDAL = ['🥇', '🥈', '🥉'], TIMES = [10, 15, 30, 60, 0], MAX_PRINT = 60;
   const show = (id, on) => { $(id).hidden = !on; };
   const setText = (id, s) => { $(id).textContent = s; };

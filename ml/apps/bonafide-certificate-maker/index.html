@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/bonafide-certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
@@ -38,12 +39,12 @@
   <style>
     .bcm-priv { margin: 0 0 10px; }
     .bcm-priv .badge { white-space: normal; font-size: .84rem; padding: 5px 10px; line-height: 1.4; }
-    .bcm-honest { margin: 0 0 14px; }
+    .bcm-honest { margin: 0; }
     .bcm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) {
       .bcm-split { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "form preview"; }
       .bcm-form { grid-area: form; }
-      .bcm-preview { grid-area: preview; position: sticky; top: 10px; }
+      .bcm-preview { grid-area: preview; position: sticky; top: calc(var(--edu-head) + 10px); }
       .bcm-preview .pv-wrap { max-width: min(100%, calc((100vh - 150px) * 0.707)); margin-inline: auto; }
     }
     .bcm-split h2 { font-size: 1.08rem; margin: 0; }
@@ -143,14 +144,13 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ബോണഫൈഡ് സർട്ടിഫിക്കറ്റ് മേക്കർ</h1>
     <p class="edu-intro" data-i18n="intro">സ്കൂൾ അല്ലെങ്കിൽ കോളേജ് ഓഫീസിനായി: ഒരു ചെറിയ ഫോം ഒരിക്കൽ പൂരിപ്പിക്കൂ; നിങ്ങളുടെ ലെറ്റർഹെഡിൽ ശരിയായ വാക്കുകളിൽ ബോണഫൈഡ്, സ്വഭാവം, പഠനം, പെരുമാറ്റം, ജനനത്തീയതി, ഫീസ്, മാധ്യമം, ഹാജർ അല്ലെങ്കിൽ നിരാക്ഷേപ സർട്ടിഫിക്കറ്റ് നേടൂ; പ്രിന്റ് ചെയ്യാനും ഒപ്പിടാനും മുദ്ര വെക്കാനും തയ്യാർ. സർട്ടിഫിക്കറ്റ് 12 ഭാഷകളിൽ ഏതിലും ആകാം.</p>
     <p class="bcm-priv"><span class="badge success" data-i18n="privacy">എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ശ്രദ്ധിക്കുക:</strong> <span data-i18n="honest">സ്കൂൾ തന്നെ സ്വന്തം രേഖകൾ നോക്കി നൽകി, ഒപ്പിട്ട്, മുദ്ര പതിച്ചാൽ മാത്രമേ സർട്ടിഫിക്കറ്റ് സാധുവാകൂ. ഈ ടൂൾ സ്കൂൾ ഓഫീസിനായി വാക്കുകൾ ക്രമീകരിക്കുക മാത്രമാണ് ചെയ്യുന്നത്.</span></div>
 
     <div class="bcm-split">
-      <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
+      <section class="bcm-preview stack" id="previewCol" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">പ്രിവ്യൂ</h2>
         <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">സാമ്പിൾ വിവരങ്ങളാണ് കാണിക്കുന്നത് (സാങ്കൽപ്പിക സ്കൂളും വിദ്യാർത്ഥിയും). നിങ്ങളുടെ വിവരങ്ങൾ എഴുതിയാൽ സാമ്പിൾ മാറും.</span></div>
         <div class="bcm-actions">
@@ -163,11 +163,12 @@
         <p id="blankNote" class="muted small" hidden data-i18n="blank_note">__________ പോലെയുള്ള വരികൾ ഇനിയും ശൂന്യമാണ്. അവ ഫോമിൽ പൂരിപ്പിക്കുക, അല്ലെങ്കിൽ പ്രിന്റ് ചെയ്ത ശേഷം കൈകൊണ്ട് എഴുതുക.</p>
         <p id="fitNote" class="muted small" hidden data-i18n="fit_note">എല്ലാം ഒരു പേജിൽ ഒതുങ്ങാൻ അക്ഷരങ്ങൾ അൽപം ചെറുതാക്കി.</p>
         <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">ഈ സർട്ടിഫിക്കറ്റ് പേജിൽ ഒതുങ്ങുന്നില്ല. A5 ന് പകരം A4 തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ വിലാസം, ഫീസ് വരികൾ, ക്ലാസ് പട്ടിക എന്നിവ ചുരുക്കുക.</span></div>
+        <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ശ്രദ്ധിക്കുക:</strong> <span data-i18n="honest">സ്കൂൾ തന്നെ സ്വന്തം രേഖകൾ നോക്കി നൽകി, ഒപ്പിട്ട്, മുദ്ര പതിച്ചാൽ മാത്രമേ സർട്ടിഫിക്കറ്റ് സാധുവാകൂ. ഈ ടൂൾ സ്കൂൾ ഓഫീസിനായി വാക്കുകൾ ക്രമീകരിക്കുക മാത്രമാണ് ചെയ്യുന്നത്.</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_cert">സർട്ടിഫിക്കറ്റ്</h2>
           <label class="field" for="type"><span data-i18n="f_type">സർട്ടിഫിക്കറ്റിന്റെ തരം</span>
             <select id="type" data-b="doc.type">
@@ -189,7 +190,7 @@
         </div>
 
         <!-- 2. the student -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_student">
           <h2 data-i18n="h_student">വിദ്യാർത്ഥി</h2>
           <div class="bcm-grid">
             <label class="field full" for="st_name"><span data-i18n="f_name">വിദ്യാർത്ഥിയുടെ പേര്</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
@@ -214,7 +215,7 @@
         </div>
 
         <!-- 3. details for this kind of certificate -->
-        <div class="card stack" id="typeCard">
+        <div class="card stack" id="typeCard" data-edu-view="h_cert">
           <h2 data-i18n="h_type_details">ഈ സർട്ടിഫിക്കറ്റിനുള്ള വിവരങ്ങൾ</h2>
           <div class="bcm-grid" data-show="bonafide">
             <label class="field full" for="x_purpose"><span data-i18n="f_purpose">ആവശ്യം (എന്തിനാണ്)</span>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- 4. the school (saved once) -->
-        <details class="card" id="schoolCard">
+        <details class="card" id="schoolCard" data-edu-view="kind_school" open>
           <summary><h2 data-i18n="h_school">സ്കൂൾ അല്ലെങ്കിൽ കോളേജ് വിവരങ്ങൾ</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="muted small mt0" data-i18n="school_hint">ഇവ ഒരിക്കൽ പൂരിപ്പിക്കുക. ഈ ഉപകരണത്തിൽ സേവ് ആകുകയും എല്ലാ സർട്ടിഫിക്കറ്റിലും വരികയും ചെയ്യും.</p>
@@ -303,7 +304,7 @@
         </details>
 
         <!-- 5. number, date and page -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_layout">നമ്പർ, തീയതി, പേജ്</h2>
           <div class="bcm-grid">
             <label class="field" for="d_ref"><span data-i18n="f_ref">റഫറൻസ് നമ്പർ</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
@@ -318,13 +319,11 @@
             <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">നിങ്ങളുടെ ലെറ്റർഹെഡിനായി മുകളിൽ ഒഴിഞ്ഞ സ്ഥലം (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
-      </section>
-    </div>
 
     <!-- batch -->
-    <section class="card stack" id="batchCard" style="margin-top:16px">
+    <section class="card stack" id="batchCard" data-edu-view="v_many">
       <h2 data-i18n="h_batch">ഒരേസമയം പല വിദ്യാർത്ഥികൾ (ക്ലാസ് ലിസ്റ്റ്)</h2>
-      <p class="muted mt0" data-i18n="batch_intro">Excel അല്ലെങ്കിൽ Google Sheets ൽ നിന്ന് വരികൾ ഒട്ടിക്കുക, അല്ലെങ്കിൽ CSV ഫയൽ കൊണ്ടുവരിക. മുകളിൽ തിരഞ്ഞെടുത്ത തരം, ഭാഷ, സ്കൂൾ, പേജ് ക്രമീകരണങ്ങളോടെ ഓരോ വിദ്യാർത്ഥിക്കും ഒരു സർട്ടിഫിക്കറ്റ്, ഒറ്റ പ്രിന്റിൽ. റഫറൻസ് നമ്പറുകൾ ക്രമമായി വരും.</p>
+      <p class="muted mt0" data-i18n="batch_intro">Excel അല്ലെങ്കിൽ Google Sheets ൽ നിന്ന് വരികൾ ഒട്ടിക്കുക, അല്ലെങ്കിൽ CSV ഫയൽ കൊണ്ടുവരിക. തിരഞ്ഞെടുത്ത തരം, ഭാഷ, സ്കൂൾ, പേജ് ക്രമീകരണങ്ങളോടെ ഓരോ വിദ്യാർത്ഥിക്കും ഒരു സർട്ടിഫിക്കറ്റ്, ഒറ്റ പ്രിന്റിൽ. റഫറൻസ് നമ്പറുകൾ ക്രമമായി വരും.</p>
       <div class="row">
         <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">CSV മാതൃക ഡൗൺലോഡ്</span></button>
         <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">CSV ഫയൽ ചേർക്കുക</span></button>
@@ -343,7 +342,7 @@
     </section>
 
     <!-- register of issued certificates -->
-    <details class="card" id="regCard" style="margin-top:16px">
+    <details class="card" id="regCard" data-edu-view="v_many">
       <summary><strong data-i18n="h_reg">ഈ ഉപകരണത്തിൽ നിന്ന് നൽകിയ സർട്ടിഫിക്കറ്റുകൾ</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
         <p class="muted small mt0" data-i18n="reg_hint">ഒരു ലളിതമായ രജിസ്റ്റർ: സ്കൂളിന്റെ സർട്ടിഫിക്കറ്റ് രജിസ്റ്ററിൽ പകർത്തുക അല്ലെങ്കിൽ CSV ഡൗൺലോഡ് ചെയ്യുക.</p>
@@ -354,6 +353,8 @@
         </div>
       </div>
     </details>
+      </section>
+    </div>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help_title">എങ്ങനെ ഉപയോഗിക്കാം (സ്കൂൾ ഓഫീസിനായി)</strong></summary>

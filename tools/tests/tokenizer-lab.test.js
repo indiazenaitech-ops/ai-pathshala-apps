@@ -19,6 +19,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   expect((await page.textContent('#merges-val')).trim() === '300', 'slider label shows 300');
   expect((await page.textContent('#cmp-intro')).trim() === t('cmp_intro', { n: '300' }), 'chart uses the same 300 merges as the slider');
   // Hindi + English sample allows fewer than 300 merges: the note says so; English (big sample) does not need it.
+  await page.evaluate(() => EDU.pane.reveal('#input-card'));     // its part of the page
   const early = await page.isVisible('#merges-early');
   if (lang === 'hi') {
     expect(early, 'hi: note that the training text allows fewer merges');
@@ -41,6 +42,7 @@ module.exports = async function ({ page, lang, expect, t }) {
     expect(focusLang === worst, 'en: summary is about the language with the biggest gap (' + worst + '), got ' + focusLang);
   }
   // Shared vocabulary budget: the 12-language tokenizer needs more tokens for English.
+  await page.evaluate(() => EDU.pane.reveal('#cmp-card'));     // its part of the page
   expect(c.by.en.mu > c.by.en.en && await page.isVisible('#cmp-budget'), 'budget note shown when English gets more tokens from the 12-language tokenizer');
   expect(await page.isVisible('#cmp-real'), 'note that real tokenizers give different numbers');
   // Byte pieces: a token that is part of a character shows its raw bytes next to readable text.
@@ -73,6 +75,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   await page.click('#mode-bpe');
   await page.click('#src-own');
   expect(await page.getAttribute('#src-own', 'aria-pressed') === 'true', 'own text selected');
+  await page.evaluate(() => EDU.pane.reveal('#input-card'));     // its part of the page
   expect(await page.isVisible('#own-empty') && !(await page.isVisible('#merges-early')), 'empty own text: one clear message, not two');
   await page.fill('#own-text', 'abc');
   await page.waitForTimeout(350);
@@ -91,6 +94,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   const top = await page.$eval('#merge-list li.newest .mg', e => e.textContent.replace(/\s/g, ''));
   expect(top === '␣+the→␣the', 'newest merge is "␣ + the → ␣the", got ' + top);
   await setRange('#merges', 50);
+  await page.evaluate(() => EDU.pane.reveal('#input-card'));     // its part of the page
   expect(await page.isVisible('#merges-early'), 'note: this text allows only 3 merges');
   expect((await page.textContent('#vocab-size')).includes('259'), 'vocabulary = 256 + 3 = 259');
   await setRange('#merges', 0);
@@ -137,6 +141,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   // 10) Very long text is cut at 50,000 characters, without breaking an emoji in half, and the user is told.
   await page.click('#mode-char');
   await page.fill('#input', 'a'.repeat(49999) + '😊' + 'b'.repeat(500));
+  await page.evaluate(() => EDU.pane.reveal('#input-card'));     // its part of the page
   expect(await page.isVisible('#input-cut'), 'note shown for very long text');
   expect(await num('#stat-chars') === 49999 && await num('#stat-bytes') === 49999, 'cut before the emoji: 49,999 chars and bytes, got ' + await page.textContent('#stat-chars') + ' / ' + await page.textContent('#stat-bytes'));
   await page.fill('#input', 'ok');

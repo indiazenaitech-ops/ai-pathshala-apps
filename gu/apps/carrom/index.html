@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/carrom/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/carrom/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/carrom/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/carrom/">
@@ -110,6 +111,24 @@
       .cr-wrap { display: block; }
       .cr-col > .card { margin-top: 10px; }
     }
+    /* the board and the controls for a shot in one screen: below each other on a phone, side by side on a laptop */
+    @media (max-width: 979px) {
+      .cr-stage { max-width: max(230px, calc(var(--edu-h) - var(--rest, 384px))); margin-inline: auto; }
+      .cr-status { margin: 0; } .cr-msg { margin: 0 0 4px; line-height: 1.35; min-height: 2.7em; }
+      .cr-ctrl { margin-top: 4px; gap: 0 10px; } .cr-ctrl input[type="range"] { min-height: 44px; } .cr-meter { height: 6px; } .cr-acts { margin-top: 8px; }
+    }
+    @media (min-width: 980px) {
+      .cr-wrap { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); }
+      .cr-play { display: grid; gap: 0 18px; grid-template-columns: minmax(0, max(320px, calc(var(--edu-h) - 124px))) minmax(220px, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
+      .cr-play > .cr-score { grid-column: 1 / -1; }
+      .cr-play > .cr-stage { grid-column: 1; grid-row: 2 / 7; align-self: start; width: 100%; }
+      .cr-play > :not(.cr-score, .cr-stage, h2) { grid-column: 2; }
+      .cr-ctrl { grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: dense; gap: 2px 10px; } .cr-ctrl output { grid-column: 2; } .cr-ctrl input[type="range"] { grid-column: 1 / -1; grid-row: auto; } .cr-ctrl label { font-weight: 700; } .cr-meter { grid-column: 1 / -1; } .cr-meter { margin-top: 2px; } .cr-ctrl > span { display: none; }
+      .cr-strike { flex: 1 1 100%; }
+    }
+    /* longer words, taller lines: a smaller board, so Strike stays in sight */
+    :root[lang="ur"] .cr-play { --rest: 420px; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .cr-play { --rest: 452px; }
+    @media (min-width: 980px) { .cr-play:fullscreen { grid-template-columns: min(58vw, calc(100vh - 106px)) minmax(240px, 420px); justify-content: center; align-content: start; } }
   </style>
 </head>
 <body>
@@ -155,12 +174,12 @@
             <span class="grow"></span>
             <button type="button" class="btn btn-sm" id="fs"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           </div>
-          <div class="cr-acts no-print">
+          <div class="cr-acts cr-opts no-print" data-edu-pane="settings">
             <label class="check"><input type="checkbox" id="guide" checked> <span data-i18n="guide">નિશાનની લાઇન</span></label>
             <label class="check"><input type="checkbox" id="paths"> <span data-i18n="paths">રસ્તા બતાવો</span></label>
             <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">અવાજ</span></label>
           </div>
-          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint">સ્ટ્રાઇકરને તમારી લાઇન પર ખસેડો. ગલોલની જેમ પાછળ ખેંચીને છોડો. અથવા બોર્ડ પર ટૅપ કરીને નિશાન લો, જોર પસંદ કરો અને &quot;શૉટ મારો&quot; દબાવો.</p>
+          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint" data-edu-pane="how">સ્ટ્રાઇકરને તમારી લાઇન પર ખસેડો. ગલોલની જેમ પાછળ ખેંચીને છોડો. અથવા બોર્ડ પર ટૅપ કરીને નિશાન લો, જોર પસંદ કરો અને &quot;શૉટ મારો&quot; દબાવો.</p>
         </section>
 
         <section class="card cr-phys" aria-labelledby="h-phys">
@@ -171,7 +190,7 @@
       </div>
 
       <div class="cr-col">
-        <section class="card" aria-labelledby="h-game">
+        <section class="card" aria-labelledby="h-game" data-edu-pane="settings">
           <h2 id="h-game" data-i18n="h_game">રમત</h2>
           <div class="cr-set no-print">
             <div class="seg" role="group" data-i18n-aria-label="mode">
@@ -219,7 +238,7 @@
           <p class="small muted mb0" id="saved" data-i18n="saved_note">દરેક શૉટ પછી મૅચ આ જ ડિવાઇસ પર સેવ થાય છે, એટલે પેજ બંધ કરીને પછી આગળ રમી શકો.</p>
         </section>
 
-        <section class="card cr-rules" aria-labelledby="h-rules">
+        <section class="card cr-rules" aria-labelledby="h-rules" data-edu-pane="how">
           <h2 id="h-rules" data-i18n="h_rules">અમારા નિયમો</h2>
           <ol>
             <li data-i18n="r1">સફેદવાળો બ્રેક કરે છે. દરેક બોર્ડમાં બ્રેક વારાફરતી થાય છે, એટલે રંગ પણ બદલાય છે. બ્રેકમાં સ્ટ્રાઇકરે કોઈ કૂકરીને અડવું જોઈએ (3 તક).</li><li data-i18n="r2">સ્ટ્રાઇકર તમારી બેઝ લાઇન પર બે લાલ વર્તુળની વચ્ચે ગમે ત્યાં મૂકો, પણ કૂકરી પર નહીં, અને આગળની તરફ મારો.</li><li data-i18n="r3">તમારી કૂકરી પૉકેટમાં જાય તો ફરી વારો. સામેવાળાની કૂકરી જાય તો તે પૉકેટમાં જ રહે છે અને તમારો વારો પૂરો.</li><li data-i18n="r4">ક્વીન: તેને નાખ્યા પછી એ જ શૉટમાં કે પછીના શૉટમાં તમારી એક કૂકરી નાખીને તેને કવર કરો. નહીં તો ક્વીન પાછી વચ્ચે.</li>

@@ -118,7 +118,7 @@
   }
   function askNew(n, level, daily) {
     if (inProgress() && !confirm(t('confirm_new'))) return false;
-    newPuzzle(n, level, daily);
+    newPuzzle(n, level, daily); EDU.pane.reveal('#board');
     return true;
   }
 

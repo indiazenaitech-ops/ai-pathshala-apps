@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/python-playground/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/python-playground/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/python-playground/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/python-playground/">
@@ -128,7 +129,9 @@
       .pp-run { flex: 1 1 auto; }
       .pp-toolbar .pp-actions { width: 100%; }
       .pp-toolbar .pp-actions .btn { flex: 1 1 auto; }
-      .pp-editor textarea { height: 46vh; }
+      #fsBtn, #codeH { display: none; }
+      .pp-toolbar { margin-bottom: 10px; padding: 12px; } .pp-work { gap: 10px; } .pp-work > .card { padding: 12px; }
+      .pp-editor textarea { height: calc(var(--edu-h) * .42); }
       .pp-out { min-height: 180px; }
       /* on a phone the error message must be readable without swiping the output sideways */
       .pp-out .e { white-space: pre-wrap; overflow-wrap: break-word; }
@@ -164,7 +167,7 @@
       </div>
       <div class="pp-actions">
         <button type="button" id="runBtn" class="btn btn-primary btn-lg pp-run" data-i18n-title="run_title"><span class="pp-ico" aria-hidden="true">▶</span> <span data-i18n="run">ಚಲಾಯಿಸಿ</span></button>
-        <button type="button" id="restartBtn" class="btn" data-i18n-title="restart_title"><span aria-hidden="true">⟳</span> <span data-i18n="restart">Python ಮರುಪ್ರಾರಂಭಿಸಿ</span></button>
+        <button type="button" id="restartBtn" class="btn" data-edu-pane="settings" data-i18n-title="restart_title"><span aria-hidden="true">⟳</span> <span data-i18n="restart">Python ಮರುಪ್ರಾರಂಭಿಸಿ</span></button>
         <button type="button" id="fsBtn" class="btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
       </div>
     </section>
@@ -173,7 +176,7 @@
       <section class="card" aria-labelledby="codeH">
         <div class="pp-head">
           <h2 id="codeH" data-i18n="code_heading">ಕೋಡ್</h2>
-          <div class="pp-tools no-print">
+          <div class="pp-tools no-print" data-edu-pane="settings">
             <button type="button" class="btn btn-sm" dir="ltr" id="fsDown" data-i18n-title="font_smaller" data-i18n-aria-label="font_smaller">A−</button>
             <button type="button" class="btn btn-sm" dir="ltr" id="fsUp" data-i18n-title="font_bigger" data-i18n-aria-label="font_bigger">A+</button>
             <button type="button" class="btn btn-sm" id="openBtn"><span aria-hidden="true">📂</span> <span data-i18n="open_py">.py ತೆರೆಯಿರಿ</span></button>
@@ -231,7 +234,7 @@
           <p id="hintText"></p>
           <button type="button" class="btn btn-sm" id="gotoBtn" hidden></button>
         </div>
-        <div class="panel pp-guard small no-print">
+        <div class="panel pp-guard small no-print" data-edu-pane="settings">
           <label class="check"><input type="checkbox" id="guardChk"> <span id="guardLbl"></span></label>
           <p class="muted mb0" style="margin-top:6px" data-i18n="guard_note">ಎಂದೂ ನಿಲ್ಲದ ಲೂಪ್? ಪ್ರೋಗ್ರಾಂ ಚಲಿಸುವಾಗ ಈ ಪುಟ ಪ್ರತಿಕ್ರಿಯಿಸಲಾರದು, ಆದ್ದರಿಂದ ಆ್ಯಪ್ ಅದನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ ಎಂದು ಕೇಳುತ್ತದೆ. ಆದರೂ ಪುಟ ಸ್ಥಗಿತಗೊಂಡರೆ, ಟ್ಯಾಬ್ ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ. ನಿಮ್ಮ ಕೋಡ್ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</p>
         </div>

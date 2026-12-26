@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/next-word-predictor/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/next-word-predictor/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/next-word-predictor/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/next-word-predictor/">
@@ -43,7 +44,7 @@
     .peek-h { margin-top: 22px !important; }
     .peek { max-width: 820px; }
     .card h2 { display: flex; align-items: center; gap: 10px; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .train-split { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
     @media (max-width: 860px) { .train-split { grid-template-columns: minmax(0, 1fr); } }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
@@ -120,6 +121,13 @@
       #train-print { white-space: pre-wrap; font-size: .85rem; }
       details.card { display: none; }
     }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) {
+      #train-text { min-height: 0; height: 140px; } #train-card, #predict-card, #write-card { padding: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -127,7 +135,7 @@
 <h1 class="edu-static-title" id="edu-static-title">తదుపరి పదం అంచనా</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">AI చాట్‌బాట్‌లు ఎలా రాస్తాయో తెలుసుకోండి: ఒక కథతో చిన్న భాషా మోడల్‌కు నేర్పించండి, తర్వాత అది తదుపరి పదాన్ని ఎలా ఊహిస్తుందో, సొంతంగా ఎలా రాస్తుందో చూడండి.</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -135,7 +143,7 @@
     </div>
 
     <!-- 1. Train -->
-    <section class="card stack" id="train-card">
+    <section data-edu-view="v_teach" class="card stack" id="train-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">మోడల్‌కు నేర్పించండి</span></h2>
       <div class="split train-split">
         <div class="stack">
@@ -181,7 +189,7 @@
 
     <div class="grid-2 main-grid">
       <!-- 2. Predict -->
-      <section class="card stack" id="predict-card">
+      <section data-edu-view="v_predict" class="card stack" id="predict-card">
         <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">తదుపరి పదాన్ని ఊహించండి</span></h2>
         <div>
           <label for="start-input" class="lbl" data-i18n="start_label">వాక్యం మొదలు</label>
@@ -208,7 +216,7 @@
       </section>
 
       <!-- 3. Auto-write -->
-      <section class="card stack" id="write-card">
+      <section data-edu-view="v_write" class="card stack" id="write-card">
         <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">దాన్నే సొంతంగా రాయనివ్వండి</span></h2>
         <p class="muted small mb0" data-i18n="cont_hint">ఇది దశ 2 లోని మీ వాక్యాన్ని ఒక్కో పదంగా కొనసాగిస్తుంది, అవకాశాల ప్రకారం పాచిక వేస్తున్నట్టు.</p>
         <div class="no-print">
@@ -240,7 +248,7 @@
     </div>
 
     <!-- inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside">లోపల ఏం జరుగుతోంది?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="inside_1t">నేర్చుకోవడం = లెక్కపెట్టడం</span></h3><p data-i18n="inside_1">మోడల్ పాఠాన్ని చదివి, ఏ పదాల తర్వాత ఏ పదం ఎన్ని సార్లు వచ్చిందో లెక్కపెడుతుంది. ఈ లెక్కల పట్టికే మొత్తం మోడల్.</p></div>

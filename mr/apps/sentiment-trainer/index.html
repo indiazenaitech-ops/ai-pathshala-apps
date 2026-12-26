@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sentiment-trainer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sentiment-trainer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sentiment-trainer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/sentiment-trainer/">
@@ -42,7 +43,7 @@
     .card h2 { display: flex; align-items: center; gap: 10px; }
     .card h2 > span:not(.step-no) { flex: 1 1 auto; min-width: 0; }
     button.chip, .clue { font-family: inherit; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     .print-title { display: none; }
 
@@ -207,6 +208,11 @@
       #exp-card, #help, details.sub:not([open]) { display: none !important; }
       .wtok { border-bottom-width: 3px; }
     }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) { .edu-views ~ .card, .edu-views ~ .main-grid { margin-top: 0 !important; } }
   </style>
 </head>
 <body>
@@ -214,7 +220,7 @@
     <h1 class="print-title" data-i18n="app_title">मूड ओळखणारे AI शिकवा</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">फक्त शब्द मोजून संगणकाला आनंदी, दुःखी किंवा रागावलेली वाक्ये ओळखायला शिकवा, आणि मग त्याला किती सहज फसवता येते ते पाहा.</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -222,7 +228,7 @@
     </div>
 
     <!-- 1. Teach -->
-    <section class="card stack" id="data-card">
+    <section data-edu-view="v_teach" class="card stack" id="data-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">उदाहरणे देऊन शिकवा</span></h2>
       <p class="muted small mb0 no-print" data-i18n="step1_hint">प्रत्येक चौकट एक लेबल (एक मूड) आहे. त्या मूडची छोटी छोटी वाक्ये जोडा. जितकी जास्त आणि वेगवेगळी उदाहरणे, तितके हुशार मॉडेल.</p>
       <p class="callout warning small mb0 no-print" id="lang-note" hidden></p>
@@ -241,7 +247,7 @@
 
     <div class="grid-2 main-grid">
       <!-- 2. Train -->
-      <section class="card stack" id="train-card">
+      <section data-edu-view="v_test" class="card stack" id="train-card">
         <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">मॉडेलला ट्रेन करा</span></h2>
         <div class="row train-row no-print">
           <button type="button" class="btn btn-primary btn-lg" id="train-btn"><span aria-hidden="true">🧠</span><span data-i18n="train_btn">ट्रेन करा</span></button>
@@ -281,7 +287,7 @@
       </section>
 
       <!-- 3. Test -->
-      <section class="card stack" id="test-card">
+      <section data-edu-view="v_test" class="card stack" id="test-card">
         <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">चाचणी घ्या</span></h2>
         <div>
           <label for="test-input" class="lbl" data-i18n="test_label">कोणतेही वाक्य लिहा</label>
@@ -312,7 +318,7 @@
     </div>
 
     <!-- 4. Experiments -->
-    <section class="card stack" id="exp-card">
+    <section data-edu-view="v_exp" class="card stack" id="exp-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="step4">प्रयोग: त्याला फसवून पाहा</span></h2>
       <p class="muted small mb0" data-i18n="step4_hint">प्रत्येक प्रयोग उदाहरणे बदलतो, पुन्हा ट्रेन करतो आणि आधीचा व नंतरचा अंदाज दाखवतो. मागे जाण्यासाठी “प्रयोग रद्द करा” दाबा.</p>
       <div class="grid-3 exps">
@@ -357,7 +363,7 @@
     </section>
 
     <!-- inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">आत काय चालले आहे?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="in1_t">ते शब्द मोजते</span></h3><p data-i18n="in1">ट्रेनिंग म्हणजे फक्त मोजणी: प्रत्येक शब्द प्रत्येक लेबलच्या वाक्यांत किती वेळा आला. “जिंकलो” आनंदीमध्ये दिसतो, “हरलो” दुःखीमध्ये.</p></div>

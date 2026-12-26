@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/monthly-budget-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/monthly-budget-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/monthly-budget-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/monthly-budget-planner/">
@@ -69,13 +70,15 @@
       #printSum .table th, #printSum .table td { padding: 4px 8px; }
       #printSum .table th { position: static; }
     }
+    main > .card + .card, #sampleNote + .card { margin-top: 12px; }
+    @media (max-width: 560px) { .mb-month { row-gap: 6px; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">மாத பட்ஜெட் திட்டம்</h1>
     <p class="edu-intro no-print" data-i18n="intro">மாதத்துக்கான வீட்டு பட்ஜெட்டைத் திட்டமிடுங்கள்: வருமானத்தை எழுதுங்கள், ஒவ்வொரு செலவுக்கும் திட்டம் போடுங்கள், தினசரி செலவைச் சேருங்கள், மீதம் எவ்வளவு என்று பாருங்கள்.</p>
-    <p class="callout small no-print" data-i18n="privacy">நீங்கள் எழுதுவது இந்தச் சாதனத்தில் மட்டுமே இருக்கும்; எங்கும் அனுப்பப்படாது. இந்தக் கருவி உங்கள் எண்களைக் கூட்டிக் காட்டுகிறது, அவ்வளவுதான். இது பண ஆலோசனை தராது.</p>
+    <p class="callout small no-print" data-i18n="privacy" data-edu-pane="how">நீங்கள் எழுதுவது இந்தச் சாதனத்தில் மட்டுமே இருக்கும்; எங்கும் அனுப்பப்படாது. இந்தக் கருவி உங்கள் எண்களைக் கூட்டிக் காட்டுகிறது, அவ்வளவுதான். இது பண ஆலோசனை தராது.</p>
     <p class="callout accent no-print" id="sampleNote" data-i18n="sample_note" hidden>இது ஒரு கற்பனைக் குடும்பத்தின் மாதிரி மாதம்; கருவி எப்படி வேலை செய்கிறது என்று காட்ட மட்டுமே. நீங்கள் முதல் மாற்றம் செய்ததும் இது மறைந்துவிடும்.</p>
 
     <section class="card no-print">
@@ -87,7 +90,7 @@
       </div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_quick">இன்றைய செலவைச் சேர்</h3>
       <div class="mb-quick">
         <label class="field"><span data-i18n="amount">தொகை (₹)</span><input type="text" inputmode="decimal" id="qAmt" autocomplete="off" maxlength="14"></label>
@@ -99,7 +102,7 @@
       <p class="small mb-neg" id="qMsg" role="alert"></p>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_summary">இந்த மாதம்</h3>
       <div class="mb-sum" aria-live="polite">
         <div><span class="small muted" data-i18n="s_income">மொத்த வருமானம்</span><b id="sIncome"></b></div>
@@ -116,7 +119,7 @@
       </div>
     </section>
 
-    <div class="mb-cols no-print">
+    <div class="mb-cols no-print" data-edu-view="h_expenses">
       <section class="card stack">
         <h3 data-i18n="h_income">வருமானம்</h3>
         <div id="incList"></div>
@@ -129,7 +132,7 @@
       </section>
     </div>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_chart">
       <div class="row spread">
         <h3 data-i18n="h_chart" style="margin:0">வரைபடம்</h3>
         <div class="seg" role="group">
@@ -140,12 +143,12 @@
       <div id="chartWrap"><canvas id="chart" role="img" data-i18n-aria-label="h_chart"></canvas></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_entries">
       <h3 data-i18n="h_entries">செலவுப் பட்டியல்</h3>
       <div id="txList" class="mb-list"></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_data">
       <h3 data-i18n="h_data">அச்சு மற்றும் கோப்புகள்</h3>
       <div class="row">
         <button class="btn btn-primary" id="btnPrint" data-act="print" data-i18n="print_summary">மாதச் சுருக்கத்தை அச்சிடு</button>

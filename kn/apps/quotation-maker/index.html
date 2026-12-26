@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/quotation-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/quotation-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/quotation-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/quotation-maker/">
@@ -121,23 +122,26 @@
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     @page { size: A4; margin: 12mm; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .qm-form { display: flex; flex-direction: column; gap: 12px; } .qm-form > * { margin-top: 0; } }
+    @media screen and (max-width: 899px) { .qm-grid { gap: 0; } .qm-grid .card { padding: 14px; } #sampleBanner { padding: 8px 12px; font-size: .9rem; } }
+    @media screen and (min-width: 1180px) {   /* the page stays beside every part of the form */
+      .edu-views-wide .qm-side.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="preview"] { display: none; }
+      .qm-side { top: 126px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಕೊಟೇಶನ್ ಮೇಕರ್</h1>
     <p class="edu-intro" data-i18n="intro">ಗ್ರಾಹಕರಿಗೆ ಅಚ್ಚುಕಟ್ಟಾದ ಕೊಟೇಶನ್ ಅಥವಾ ಎಸ್ಟಿಮೇಟ್ ತಯಾರಿಸಿ: ವಸ್ತುಗಳು, ರಿಯಾಯಿತಿ, GST, ಒಟ್ಟು ಮೊತ್ತ ಮತ್ತು ಅಕ್ಷರಗಳಲ್ಲಿ ಮೊತ್ತ. ಪ್ರಿಂಟ್ ಮಾಡಿ ಅಥವಾ PDF ಆಗಿ ಉಳಿಸಿ.</p>
-    <p class="qm-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">ನಿಮ್ಮ ವಿವರಗಳು, ದರಗಳು ಮತ್ತು ಲೋಗೋ ಇದೇ ಸಾಧನದಲ್ಲಿ ಇರುತ್ತವೆ. ಯಾವುದೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
-    <p class="qm-disc small muted" data-i18n="disclaimer">ಈ ಟೂಲ್ ಫಾರ್ಮ್ಯಾಟ್ ತಯಾರಿಸಲು ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ತೆರಿಗೆ ಅಥವಾ ಕಾನೂನು ಸಲಹೆ ಅಲ್ಲ. GST ದರ ಮತ್ತು ನಿಯಮಗಳನ್ನು ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಬಳಿ ಕೇಳಿ.</p>
-
-    <div id="sampleBanner" class="callout accent row spread no-print" hidden style="margin-bottom:14px">
-      <span class="grow" data-i18n="sample_banner">ಇದು ಒಂದು ಕಾಲ್ಪನಿಕ ಮಾದರಿ. ಇದರ ಜಾಗದಲ್ಲಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಬರೆಯಿರಿ, ಅಥವಾ ಖಾಲಿ ಕೊಟೇಶನ್ ಶುರು ಮಾಡಿ.</span>
-      <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank">ಹೊಸ ಖಾಲಿ ಕೊಟೇಶನ್</button>
-    </div>
+    <p class="qm-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">ನಿಮ್ಮ ವಿವರಗಳು, ದರಗಳು ಮತ್ತು ಲೋಗೋ ಇದೇ ಸಾಧನದಲ್ಲಿ ಇರುತ್ತವೆ. ಯಾವುದೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
+    <p class="qm-disc small muted" data-edu-pane="how" data-i18n="disclaimer">ಈ ಟೂಲ್ ಫಾರ್ಮ್ಯಾಟ್ ತಯಾರಿಸಲು ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ತೆರಿಗೆ ಅಥವಾ ಕಾನೂನು ಸಲಹೆ ಅಲ್ಲ. GST ದರ ಮತ್ತು ನಿಯಮಗಳನ್ನು ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಬಳಿ ಕೇಳಿ.</p>
 
     <div class="qm-grid">
       <div class="qm-form stack no-print">
-        <section class="card stack">
+        <section class="card stack" data-edu-view="biz_title">
           <h2 class="h-sec" data-i18n="biz_title">ವ್ಯಾಪಾರದ ವಿವರಗಳು</h2>
           <div class="fgrid">
             <label class="field wide"><span data-i18n="biz_name">ವ್ಯಾಪಾರದ ಹೆಸರು</span><input type="text" id="bName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
@@ -155,7 +159,7 @@
           <p class="muted small" data-i18n="img_hint" style="margin:0">PNG ಅಥವಾ JPG. ಅದನ್ನು ಚಿಕ್ಕದು ಮಾಡಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇಡಲಾಗುತ್ತದೆ.</p>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <h2 class="h-sec" data-i18n="cust_title">ಗ್ರಾಹಕರ ವಿವರಗಳು</h2>
           <div class="fgrid">
             <label class="field wide"><span data-i18n="cust_name">ಗ್ರಾಹಕರ ಹೆಸರು</span><input type="text" id="cName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
@@ -165,7 +169,7 @@
           </div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <h2 class="h-sec" data-i18n="quote_title">ಕೊಟೇಶನ್ ವಿವರಗಳು</h2>
           <div class="fgrid">
             <label class="field"><span data-i18n="doc_no">ಸಂಖ್ಯೆ</span><input type="text" id="qNo" class="no-i18n" maxlength="24" autocomplete="off" dir="ltr"></label>
@@ -182,7 +186,7 @@
           <label class="check" id="enBox"><input type="checkbox" id="enLabels"> <span data-i18n="en_labels">ಶೀರ್ಷಿಕೆಗಳನ್ನು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಿ</span></label>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="items">
           <h2 class="h-sec" data-i18n="items">ಸರಕುಗಳು</h2>
           <p class="muted small" data-i18n="line_hint" style="margin:0">ರಿಯಾಯಿತಿ: 10% ಅಥವಾ ₹ ನಲ್ಲಿ ಮೊತ್ತ ಬರೆಯಿರಿ. GST ತೆಗೆದುಕೊಳ್ಳದಿದ್ದರೆ GST % ಖಾಲಿ ಬಿಡಿ. ಪ್ರಮಾಣ ಖಾಲಿ ಇದ್ದರೆ 1 ಎಂದು ಲೆಕ್ಕ.</p>
           <div id="lines"></div>
@@ -199,13 +203,17 @@
           <p class="small" id="tWords" style="margin:0"></p>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <label class="field"><span data-i18n="terms">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</span><textarea id="terms" class="no-i18n" rows="4" maxlength="1500" dir="auto"></textarea></label>
           <label class="field"><span data-i18n="notes">ಟಿಪ್ಪಣಿ</span><textarea id="notes" class="no-i18n" rows="2" maxlength="600" dir="auto"></textarea></label>
         </section>
       </div>
 
-      <div class="qm-side stack">
+      <div class="qm-side stack" data-edu-view="preview">
+        <div id="sampleBanner" class="callout accent row spread no-print" hidden style="margin-bottom:14px">
+          <span class="grow" data-i18n="sample_banner">ಇದು ಒಂದು ಕಾಲ್ಪನಿಕ ಮಾದರಿ. ಇದರ ಜಾಗದಲ್ಲಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಬರೆಯಿರಿ, ಅಥವಾ ಖಾಲಿ ಕೊಟೇಶನ್ ಶುರು ಮಾಡಿ.</span>
+          <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank">ಹೊಸ ಖಾಲಿ ಕೊಟೇಶನ್</button>
+        </div>
         <section class="card stack no-print">
           <div class="row acts">
             <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_pdf">ಮುದ್ರಣ / PDF</span></button>

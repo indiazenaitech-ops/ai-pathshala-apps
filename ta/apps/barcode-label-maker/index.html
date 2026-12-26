@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/barcode-label-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/barcode-label-maker/">
@@ -53,6 +54,14 @@
     .num-mm { max-width: 110px; }
     .stick { position: sticky; top: 70px; }
     @media (max-width: 860px) { .stick { position: static; } }
+    @media (max-width: 899px) {
+      .layout > .stack > #productCard > .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #productCard { padding: 12px 14px; } #previewCard { padding: 12px 14px; } .layout { gap: 12px; }
+      #sheetCard { margin-top: 0 !important; }
+    }
+    /* the label itself stays in sight while the lines that are the same on every label change */
+    @media screen { .layout:has(#commonCard:not(.edu-view-off)) #previewCard { display: block !important; } .layout .stack { margin: 0; } .layout .stack > * { margin-top: 0; } .layout .stack > * + #commonCard { margin-top: 14px; } .layout .edu-view-off + #commonCard { margin-top: 0 !important; } #sheetCard { margin-top: 0 !important; } }
+    @media screen and (min-width: 900px) { .stick { top: 126px; } }
 
     /* ---------- one label (physical size in mm; always black on white like paper) ---------- */
     .lbl { box-sizing: border-box; display: flex; gap: 1mm; overflow: hidden; background: #fff; color: #000; line-height: 1.18; font-family: var(--font); }
@@ -118,14 +127,14 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">பார்கோடு &amp; MRP லேபிள் மேக்கர்</h1>
     <p class="edu-intro" data-i18n="intro">உங்கள் கடை அல்லது சிறிய பிராண்டுக்கு பார்கோடு உள்ள விலை லேபிள்கள் செய்யுங்கள்: EAN-13 (சரிபார்ப்பு இலக்கம் தானாகச் சேரும்) அல்லது Code 128, கூடவே MRP, நிகர அளவு, பேட்ச், FSSAI, தயாரிப்பாளர் முகவரி. A4 லேபிள் தாள் அல்லது லேபிள் ரோலில் அச்சிடுங்கள், அல்லது PNG ஆகச் சேமியுங்கள்.</p>
-    <p class="privacy muted"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">இணையம் இல்லாமலும் இயங்கும். உங்கள் பொருட்களும் CSV கோப்புகளும் இந்த உலாவியிலேயே இருக்கும்; எதுவும் பதிவேற்றப்படாது.</span></p>
+    <p class="privacy muted" data-edu-pane="how"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">இணையம் இல்லாமலும் இயங்கும். உங்கள் பொருட்களும் CSV கோப்புகளும் இந்த உலாவியிலேயே இருக்கும்; எதுவும் பதிவேற்றப்படாது.</span></p>
 
     <div class="layout">
       <div class="stack" style="margin:0">
-        <section class="card" id="productCard">
+        <section class="card" id="productCard" data-edu-view="h_product">
           <h2>📦 <span data-i18n="h_product">1. பொருள்</span></h2>
           <div class="field">
             <span data-i18n="type_label">பார்கோடு வகை</span>
@@ -156,7 +165,7 @@
           <p class="small muted mb0" id="editNote" hidden style="margin-top:8px"></p>
         </section>
 
-        <section class="card" id="commonCard">
+        <section class="card" id="commonCard" data-edu-view="h_common">
           <h2>🏷️ <span data-i18n="h_common">2. ஒவ்வொரு லேபிளிலும் ஒன்றே</span></h2>
           <p class="small muted" data-i18n="common_hint">லேபிளில் வேண்டாத வரியின் பெட்டியைக் காலியாக விடுங்கள்.</p>
           <div class="fgrid">
@@ -180,7 +189,7 @@
         </section>
       </div>
 
-      <section class="card stick" id="previewCard">
+      <section class="card stick" id="previewCard" data-edu-view="h_product">
         <h2>👀 <span data-i18n="h_preview">லேபிள் முன்னோட்டம்</span></h2>
         <div class="lp-wrap"><div class="lp-box" id="labelPreview" aria-live="polite"></div></div>
         <p class="small muted" id="labelSize" style="margin:8px 0 0;text-align:center"></p>
@@ -191,7 +200,7 @@
       </section>
     </div>
 
-    <section class="card" id="sheetCard" style="margin-top:16px">
+    <section class="card" id="sheetCard" data-edu-view="h_sheet" style="margin-top:16px">
       <h2>🖨️ <span data-i18n="h_sheet">3. லேபிள் தாள் மற்றும் அச்சிடுதல்</span></h2>
       <div class="field">
         <span data-i18n="preset_label">லேபிள் தாள் வகை</span>
@@ -240,7 +249,7 @@
         <button type="button" class="btn btn-ghost" id="btnSampleCsv">📄 <span data-i18n="sample_csv">மாதிரி CSV</span></button>
         <button type="button" class="btn btn-ghost" id="btnClear">🗑️ <span data-i18n="clear_list">பட்டியலை அழி</span></button>
       </div>
-      <p class="small muted" data-i18n="csv_hint" style="margin-top:8px">CSV நெடுவரிசைகள்: name, code, mrp, qty (விருப்பமாக batch, copies). Excel-இல்: File → Save As → CSV.</p>
+      <p class="small muted" data-edu-pane="how" data-i18n="csv_hint">CSV நெடுவரிசைகள்: name, code, mrp, qty (விருப்பமாக batch, copies). Excel-இல்: File → Save As → CSV.</p>
 
       <div class="callout accent" style="margin-top:14px">
         <p class="tip100 mb0" data-i18n="tip_100">அச்சிடும்போது Scale 100% (அல்லது &quot;Actual size&quot;) தேர்ந்தெடுங்கள், &quot;Fit to page&quot; மற்றும் தலைப்பு/அடிக்குறிப்பை அணையுங்கள். முதலில் சாதாரண தாளில் சோதியுங்கள்: அதை லேபிள் தாளின் பின்னால் வைத்து வெளிச்சத்தில் பொருத்திப் பாருங்கள்.</p>

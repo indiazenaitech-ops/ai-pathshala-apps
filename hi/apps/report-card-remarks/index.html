@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/report-card-remarks/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/report-card-remarks/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/report-card-remarks/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/report-card-remarks/">
@@ -60,6 +61,13 @@
       .rcr-act { display: none; }
       .rcr-text { border: 0; background: none; padding: 2px 0; }
     }
+    /* cards one below the other need a gap; on a phone areas and levels slide sideways, so the remarks start on the first screen */
+    #app > .card + .card { margin-top: 14px; }
+    @media screen and (max-width: 719px) {
+      .rcr-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+      .rcr-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -4px; padding: 3px 4px; } .rcr-chips .chip { flex: none; }
+      #app > .card { padding: 12px; } .rcr-h { margin: 2px 0 0; }
+    }
   </style>
 </head>
 <body>
@@ -67,7 +75,7 @@
 <h1 class="edu-static-title" id="edu-static-title">रिपोर्ट कार्ड टिप्पणियाँ</h1>
     <p class="edu-intro" data-i18n="intro">रिपोर्ट कार्ड के लिए प्यार भरी, तैयार टिप्पणियाँ। विद्यार्थी का नाम लिखें, क्षेत्र और स्तर चुनें, फिर टिप्पणी पर टैप करें, वह कॉपी हो जाएगी।</p>
 
-    <section class="card stack rcr-noprint">
+    <section class="card stack rcr-noprint" data-edu-view="list_title">
       <div class="rcr-top">
         <label class="field"><span data-i18n="name_label">विद्यार्थी का नाम</span><input type="text" id="name" class="no-i18n" maxlength="60" autocomplete="off" data-i18n-placeholder="name_ph"></label>
         <label class="field"><span data-i18n="rlang_label">टिप्पणी की भाषा</span><select id="rlang"></select></label>
@@ -88,7 +96,7 @@
       </div>
     </section>
 
-    <section class="card stack">
+    <section class="card stack" data-edu-view="list_title">
       <div class="row spread">
         <h2 class="rcr-h" data-i18n="list_title">टिप्पणियाँ</h2>
         <span class="badge" id="count"></span>
@@ -99,7 +107,7 @@
       <p class="muted small" id="status" aria-live="polite"></p>
     </section>
 
-    <section class="card stack rcr-noprint">
+    <section class="card stack rcr-noprint" data-edu-view="combo_title">
       <h2 class="rcr-h" data-i18n="combo_title">जोड़ी गई टिप्पणी</h2>
       <p class="muted small" data-i18n="combo_hint">+ से 2 या 3 टिप्पणियाँ चुनें, वे जुड़कर एक बन जाएँगी। कॉपी करने से पहले आप शब्द बदल सकते हैं।</p>
       <div class="rcr-picks" id="picks"></div>
@@ -111,7 +119,7 @@
       </div>
     </section>
 
-    <section class="card stack rcr-noprint">
+    <section class="card stack rcr-noprint" data-edu-view="favs_title">
       <div class="row spread">
         <h2 class="rcr-h" data-i18n="favs_title">मेरी पसंदीदा</h2>
         <span class="badge" id="favCount"></span>
@@ -121,7 +129,7 @@
       <div class="row"><button class="btn btn-danger btn-sm" id="resetBtn" data-i18n="reset"></button></div>
     </section>
 
-    <div class="callout rcr-noprint" data-i18n="kind_note">यहाँ की हर टिप्पणी नरम है और अगला कदम बताती है। एक बार पढ़ लें और जो बच्चे पर ठीक न बैठे, उसे बदल दें।</div>
+    <div class="callout rcr-noprint" data-edu-pane="how" data-i18n="kind_note">यहाँ की हर टिप्पणी नरम है और अगला कदम बताती है। एक बार पढ़ लें और जो बच्चे पर ठीक न बैठे, उसे बदल दें।</div>
 
     <details class="card">
       <summary data-i18n="how_title">कैसे इस्तेमाल करें / शिक्षकों के लिए सुझाव</summary>

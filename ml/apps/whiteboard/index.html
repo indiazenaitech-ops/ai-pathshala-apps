@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/whiteboard/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/whiteboard/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/whiteboard/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/whiteboard/">
@@ -143,6 +144,8 @@
       .wb, .wb-settings, details.card, .edu-intro { display: none !important; }
       .wb-print { display: block !important; }
     }
+    @media (max-width: 760px) { .wb-thumbs { display: none; } .wb-pages { justify-content: center; } }   /* phones: ‹ page › is enough, the board gets the room */
+    .edu-sheet .wb-group { padding: 10px; gap: 10px; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -155,7 +158,7 @@
         <div class="wb-group" id="wb-tools" role="group" data-i18n-aria-label="grp_tools"></div>
         <div class="wb-group" id="wb-colors" role="group" data-i18n-aria-label="grp_colors"></div>
         <div class="wb-group" id="wb-sizes" role="group" data-i18n-aria-label="grp_size"></div>
-        <div class="wb-group" id="wb-bgs" role="group" data-i18n-aria-label="background">
+        <div class="wb-group" id="wb-bgs" data-edu-pane="settings" role="group" data-i18n-aria-label="background">
           <select id="wb-bg" class="wb-bgsel" data-i18n-aria-label="background" data-i18n-title="background"></select>
           <span id="wb-boards" class="row" style="gap:4px" role="group" data-i18n-aria-label="board_colour"></span>
         </div>
@@ -181,7 +184,7 @@
       </div>
     </section>
 
-    <section class="card wb-settings stack no-print" style="margin-top:16px">
+    <section class="card wb-settings stack no-print" data-edu-pane="settings" style="margin-top:16px">
       <h2 data-i18n="settings_title">ബോർഡും ഫയലുകളും</h2>
       <div class="row">
         <div class="field">

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/party-games/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/party-games/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/party-games/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/party-games/">
@@ -106,6 +107,7 @@
     .timebar.warn > span { background: var(--c2); }
     .wordcard { width: 100%; min-height: 210px; border-radius: 18px; border: 3px solid var(--primary); background: var(--surface); color: var(--text); font: inherit;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 14px; cursor: pointer; position: relative; overflow: hidden; }
+    .wordcard { min-height: clamp(130px, calc(var(--edu-h) - 566px), 210px); }
     .wordcard.covered { border-style: dashed; background: repeating-linear-gradient(45deg, var(--primary-soft) 0 16px, var(--surface) 16px 32px); }
     .wordcard:disabled { cursor: default; }
     .wc-hint { font-weight: 700; font-size: 1.15rem; color: var(--muted); max-width: 30ch; }
@@ -188,6 +190,13 @@
     @media print {
       .pg-tabs, .board-tools, .controls, .stage-foot, .setup, .pad-card, .st-btn, .help { display: none !important; }
     }
+    @media (max-width: 899px) {
+      .board.card, .stage.card { padding: 10px 12px; } .board { margin-bottom: 8px; } .board-head { margin-bottom: 6px; } .scores { gap: 8px; } .score-tile { padding: 5px 8px; } .st-score { font-size: 1.9rem; } .leader { margin-top: 4px; }
+      .pg-tabs { margin-bottom: 8px; } .pg-tabs button { min-height: 44px; padding: 4px 6px; } .stage { gap: 8px; } .timer { font-size: 1.9rem; } .round-stats:empty, .ak-msg:empty { display: none; }
+      .edu-sheet .board-tools { width: 100%; } .edu-sheet .team-edit { border: 0; margin: 0; padding: 0; }
+    }
+    @media (min-width: 900px) { .board { margin-bottom: 10px; } .board-head { margin-bottom: 6px; } .pg-tabs { margin-bottom: 10px; } .stage { gap: 10px; } .round-stats:empty { display: none; } }
+    @media (max-width: 560px) { .board-head { flex-wrap: nowrap; } #fsLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #fsBtn { min-width: 44px; } }
   </style>
 </head>
 <body>
@@ -201,15 +210,17 @@
         <div class="board-head">
           <h2 id="boardTitle" data-i18n="board_title">স্কোরবোর্ড</h2>
           <div class="board-tools">
+            <div class="board-tools" data-edu-pane="settings">
             <button type="button" class="btn btn-sm" id="soundBtn" aria-pressed="false"><span aria-hidden="true" id="soundIc">🔇</span><span data-i18n="sound">আওয়াজ</span></button>
             <button type="button" class="btn btn-sm fs-hide" id="teamsBtn" aria-expanded="false" aria-controls="teamEdit"><span aria-hidden="true">👥</span><span data-i18n="teams_btn">দল</span></button>
-            <button type="button" class="btn btn-sm" id="fsBtn"><span aria-hidden="true">⛶</span><span id="fsLbl" data-i18n="fullscreen"></span></button>
             <button type="button" class="btn btn-sm btn-danger fs-hide" id="newGame"><span aria-hidden="true">↺</span><span data-i18n="new_game">নতুন খেলা</span></button>
+            </div>
+            <button type="button" class="btn btn-sm" id="fsBtn"><span aria-hidden="true">⛶</span><span id="fsLbl" data-i18n="fullscreen"></span></button>
           </div>
         </div>
         <div class="scores" id="scores"></div>
         <p class="small muted mb0 leader" id="leader" aria-live="polite"></p>
-        <div class="team-edit fs-hide" id="teamEdit" hidden>
+        <div class="team-edit fs-hide" id="teamEdit" data-edu-pane="settings" hidden>
           <div class="row">
             <span class="lbl" id="teamCountLbl" data-i18n="team_count">কটা দল</span>
             <div class="stepper" role="group" aria-labelledby="teamCountLbl">
@@ -252,7 +263,7 @@
             <p class="keys tiny muted" data-i18n="keys_hint">হোস্টের বোতাম: Space শুরু / থামান · → ঠিক · ← বাদ · F পুরো স্ক্রিন</p>
           </div>
 
-          <div class="card setup stack fs-hide" id="ch-setup">
+          <div class="card setup stack fs-hide" id="ch-setup" data-edu-pane="settings">
             <div class="field">
               <span class="lbl" id="ch-cat-lbl" data-i18n="category">বিভাগ</span>
               <div class="cats" id="ch-cats" role="group" aria-labelledby="ch-cat-lbl"></div>
@@ -302,7 +313,7 @@
           </div>
 
           <div class="card setup stack fs-hide">
-            <div class="field">
+            <div class="field" id="ak-setup" data-edu-pane="settings">
               <span class="lbl" id="ak-time-lbl" data-i18n="ak_turn_time">প্রতি পালার সময়</span>
               <div class="seg" id="ak-time" role="group" aria-labelledby="ak-time-lbl"></div>
             </div>
@@ -312,7 +323,7 @@
             </div>
           </div>
         </div>
-        <details class="card rules fs-hide" id="ak-rules" style="margin-top:14px">
+        <details class="card rules fs-hide" id="ak-rules" data-edu-pane="how">
           <summary data-i18n="ak_rules_title">অন্ত্যাক্ষরী কীভাবে খেলবেন</summary>
           <ol>
             <li data-i18n="ak_rule_1">দুই বা তার বেশি দল বানান। হোস্ট শুরুর অক্ষর দেখান (প্রথমবার &quot;যেকোনো অক্ষর&quot; টিপুন)।</li>
@@ -348,7 +359,7 @@
             <p class="keys tiny muted" data-i18n="keys_hint">হোস্টের বোতাম: Space শুরু / থামান · → ঠিক · ← বাদ · F পুরো স্ক্রিন</p>
           </div>
 
-          <div class="card setup stack fs-hide" id="dw-setup">
+          <div class="card setup stack fs-hide" id="dw-setup" data-edu-pane="settings">
             <div class="field">
               <span class="lbl" id="dw-time-lbl" data-i18n="round_time">প্রতি রাউন্ডের সময়</span>
               <div class="seg" id="dw-time" role="group" aria-labelledby="dw-time-lbl"></div>

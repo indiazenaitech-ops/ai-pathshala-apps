@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/hr-letter-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/hr-letter-maker/">
@@ -93,8 +94,6 @@
     .paper .lt-edit:focus { box-shadow: 0 0 0 2px rgba(11, 79, 92, .45); }
     .paper.on-screen { box-shadow: 0 2px 14px rgba(0, 0, 0, .18); }
     @media (max-width: 560px) { .paper.on-screen { padding: 16px 14px 22px; font-size: 13.5px; } .paper.on-screen .lh-name { font-size: 1.35em; } .pv-wrap { padding: 6px; } }
-    .jump-row { margin: 0 0 10px; }
-    @media (min-width: 1001px) { .jump-row { display: none; } }
     #printRoot { display: none; }
     #pngStage { position: fixed; inset-inline-start: -10000px; top: 0; width: 794px; pointer-events: none; }
     @media print {
@@ -151,22 +150,31 @@
     .paper .lt-acc-lines { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; }
     .paper .lt-fill { display: inline-block; width: 9em; border-bottom: 1px solid var(--ink); height: 1.1em; vertical-align: bottom; margin-inline-start: 4px; }
     .paper .lt-edit > p, .paper .lt-terms li { orphans: 2; widows: 2; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #coCard summary { cursor: pointer; min-height: 32px; } #coCard summary h2 { display: inline; } .hr-pv > * + * { margin-top: 10px !important; }
+    @media screen and (max-width: 899px) { .hr-form { display: flex; flex-direction: column; gap: 12px; } .hr-form > * { margin-top: 0; } }
+    @media (min-width: 1001px) { .hr-pv { top: 68px; max-height: calc(100vh - 80px); } }
+    @media screen and (max-width: 899px) { .hr-split { gap: 0; } .hr-form > .card { padding: 14px; } .grid-f > .field.half { grid-column: auto; } }
+    @media screen and (min-width: 1001px) {   /* the letter stays beside every part of the form */
+      .edu-views-wide #pvPart.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="h_preview"] { display: none; }
+      .hr-split { gap: 0 16px; } .hr-pv { top: 126px; max-height: calc(100vh - 138px); }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">வேலை வாய்ப்பு &amp; அனுபவக் கடிதம்</h1>
     <p class="edu-intro" data-i18n="intro">உங்கள் லெட்டர்ஹெட்டில் வேலை வாய்ப்பு, நியமனம், அனுபவம், விடுவிப்பு, சம்பளம் போன்ற HR கடிதங்களை 12 மொழிகளில் தயாரியுங்கள். அச்சிட்டு, கையொப்பமிட்டு, முத்திரை இடுங்கள்.</p>
-    <div class="hr-notes">
+    <div class="hr-notes" data-edu-pane="how">
       <span class="badge success" data-i18n="privacy">தனிப்பட்டது: நிறுவன, பணியாளர் விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.</span>
-      <div class="callout warning" role="note"><p><strong data-i18n="honest">இந்த வடிவங்களை உங்கள் நிறுவனம் வழங்கும் உண்மையான கடிதங்களுக்கு மட்டும் பயன்படுத்துங்கள். பொய்யான விவரங்கள் உள்ள கடிதம் மோசடி ஆகும்.</strong></p><p data-i18n="legal">இது சட்ட ஆலோசனை அல்ல. நிபந்தனைகள் உங்கள் நிறுவனத்தின் உண்மையான கொள்கைக்கும் உங்கள் மாநிலத் தொழிலாளர் சட்டங்களுக்கும் ஏற்ப இருப்பதை உறுதி செய்யுங்கள்.</p></div>
+      <div class="callout warning" role="note"><p data-i18n="legal">இது சட்ட ஆலோசனை அல்ல. நிபந்தனைகள் உங்கள் நிறுவனத்தின் உண்மையான கொள்கைக்கும் உங்கள் மாநிலத் தொழிலாளர் சட்டங்களுக்கும் ஏற்ப இருப்பதை உறுதி செய்யுங்கள்.</p></div>
     </div>
 
-    <p class="jump-row"><a class="btn btn-sm" href="#hPv"><span data-i18n="h_preview">கடித முன்னோட்டம்</span> <span aria-hidden="true">↓</span></a></p>
     <div class="hr-split">
       <div class="hr-form">
         <!-- letter type, language, layout -->
-        <section class="card stack" aria-labelledby="hLetter">
+        <section class="card stack" aria-labelledby="hLetter" data-edu-view="h_letter">
           <h2 id="hLetter" data-i18n="h_letter">கடிதம்</h2>
           <label class="field" for="type"><span data-i18n="f_type">கடித வகை</span>
             <select id="type"></select>
@@ -194,7 +202,7 @@
         </section>
 
         <!-- reference, date, place -->
-        <section class="card stack" aria-labelledby="hRef">
+        <section class="card stack" aria-labelledby="hRef" data-edu-view="h_letter">
           <h2 id="hRef" data-i18n="h_ref">குறிப்பு எண், தேதி, இடம்</h2>
           <div class="ref-row">
             <label class="field" for="refPrefix"><span data-i18n="f_ref_prefix">குறிப்பு எண்ணின் தொடக்கம்</span><input type="text" id="refPrefix" dir="ltr" class="no-i18n" maxlength="40" autocomplete="off"></label>
@@ -210,7 +218,7 @@
         </section>
 
         <!-- employee -->
-        <section class="card stack" aria-labelledby="hEmp">
+        <section class="card stack" aria-labelledby="hEmp" data-edu-view="h_emp">
           <h2 id="hEmp" data-i18n="h_emp">பணியாளர்</h2>
           <div class="grid-f" id="empFields">
             <label class="field half" for="eTitle"><span data-i18n="f_title">விளிப்பு</span>
@@ -229,7 +237,7 @@
         </section>
 
         <!-- details of the chosen letter (built by app.js) -->
-        <section class="card stack" aria-labelledby="hDetails">
+        <section class="card stack" aria-labelledby="hDetails" data-edu-view="h_emp">
           <h2 id="hDetails" data-i18n="h_details">இந்தக் கடிதத்துக்கான விவரங்கள்</h2>
           <div class="grid-f" id="details"></div>
           <div id="termsBox" hidden>
@@ -241,7 +249,7 @@
         </section>
 
         <!-- company profile -->
-        <details class="card" id="coCard">
+        <details class="card" id="coCard" data-edu-pane="settings">
           <summary><h2 data-i18n="h_company">நிறுவன விவரம்</h2></summary>
           <p class="hint" data-i18n="company_hint" style="margin:6px 0 10px">இந்தச் சாதனத்தில் சேமிக்கப்பட்டு ஒவ்வொரு கடிதத்திலும் பயன்படும்.</p>
           <div class="grid-f">
@@ -264,7 +272,7 @@
         </details>
 
         <!-- batch -->
-        <details class="card" id="batchCard">
+        <details class="card" id="batchCard" data-edu-view="h_emp">
           <summary><h2 data-i18n="h_batch">ஒரே நேரத்தில் பல கடிதங்கள் (CSV)</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="small" data-i18n="batch_intro" style="margin:0">பலருக்கு ஒரே கடிதத்தைத் தயாரியுங்கள், எடுத்துக்காட்டாக எல்லாப் பணியாளர்களுக்கும் சம்பள உயர்வுக் கடிதம். CSV-யின் ஒவ்வொரு வரியும் தனி எண்ணுடன் ஒரு கடிதம் ஆகும்.</p>
@@ -288,11 +296,11 @@
           </div>
         </details>
 
-        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">மீண்டும் தொடங்கு</button></div>
+        <div class="row" data-edu-pane="settings" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">மீண்டும் தொடங்கு</button></div>
       </div>
 
       <!-- preview -->
-      <section class="stack hr-pv" aria-labelledby="hPv">
+      <section class="stack hr-pv" id="pvPart" aria-labelledby="hPv" data-edu-view="h_preview">
         <h2 id="hPv" data-i18n="h_preview">கடித முன்னோட்டம்</h2>
         <div class="callout accent" id="sampleBanner" role="note" hidden><span data-i18n="sample_banner">மாதிரி நிறுவனமும் பணியாளரும் நிரப்பப்பட்டுள்ளனர். அவற்றை உங்கள் விவரங்களால் மாற்றுங்கள்.</span></div>
         <div class="callout warning" id="warnBox" role="status" hidden></div>
@@ -306,6 +314,7 @@
           <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png">PNG பதிவிறக்கு</span></button>
           <button type="button" class="btn btn-ghost" id="resetWording"><span aria-hidden="true">↺</span> <span data-i18n="btn_reset_wording">மூல உரையை மீட்டெடு</span></button>
         </div>
+        <p class="callout warning small" role="note"><strong data-i18n="honest">இந்த வடிவங்களை உங்கள் நிறுவனம் வழங்கும் உண்மையான கடிதங்களுக்கு மட்டும் பயன்படுத்துங்கள். பொய்யான விவரங்கள் உள்ள கடிதம் மோசடி ஆகும்.</strong></p>
         <p class="hint" data-i18n="edit_hint" style="margin:0">அச்சிடும் முன் கடிதத்தைத் தொட்டு எந்தச் சொல்லையும் மாற்றலாம்.</p>
         <div class="pv-wrap"><div id="letter" class="no-i18n" aria-live="polite"></div></div>
         <p class="hint" id="blankNote" data-i18n="blank_note" hidden>__________ போன்ற வரிகள் காலியாக உள்ளன. படிவத்தில் நிரப்புங்கள், அல்லது அச்சிட்ட பின் கையால் எழுதுங்கள்.</p>

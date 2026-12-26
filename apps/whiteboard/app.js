@@ -210,11 +210,11 @@
       /* keep the toolbar and the whole board on one screen (below the sticky header) */
       var top = document.querySelector('.edu-top'), bar = $('#wb-bar');
       var barH = prefs.hidden || !bar ? 0 : bar.offsetHeight;
-      /* a phone's toolbar wraps into 5 rows: counting all of it would shrink the board to a stamp on a
-         small (360 x 640) phone, so reserve room for about two rows and let the rest scroll */
-      if ((window.innerWidth || 1000) < 761) barH = Math.min(barH, 100);
-      var used = (top ? top.offsetHeight : 0) + barH + 40;
-      availH = Math.max(240, (window.innerHeight || 700) - used);
+      /* the row of pages under the board and the bar of tabs of a phone are on the same screen; on a small (360 x 640)
+         phone that would leave a stamp, so the board is never lower than 340 px there and the page scrolls a little */
+      var small = (window.innerWidth || 1000) < 761, dock = (window.innerWidth || 1000) < 900 && document.getElementById('edu-tabs'), pages = $('#wb-pagebar');
+      var used = (top ? top.offsetHeight : 0) + barH + (dock ? dock.offsetHeight : 0) + (pages ? pages.offsetHeight : 0) + (small ? 48 : 52);
+      availH = Math.max(small ? 340 : 240, (window.innerHeight || 700) - used);
     }
     var w = Math.max(120, Math.floor(Math.min(availW, availH * S.w / S.h)));
     var h = Math.round(w * S.h / S.w);

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/question-paper-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/question-paper-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/question-paper-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/question-paper-maker/">
@@ -131,17 +132,24 @@
       .p-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .p-opts.one { grid-template-columns: minmax(0, 1fr); }
     }
+    @media screen and (max-width: 899px) {      /* phones: short boxes side by side, the paper closer to its buttons */
+      .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+      #actsCard { gap: 8px; } #actsCard .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #actsCard .btn > span[aria-hidden] { display: none; } #actsCard .btn { white-space: normal; overflow-wrap: anywhere; padding-inline: 8px; font-size: .92rem; line-height: 1.2; }
+    }
+    @media screen and (min-width: 900px) {      /* the buttons in two short rows above the paper */
+      #actsCard { display: flex; flex-flow: row wrap; gap: 8px; padding: 12px; } #actsCard .actions { display: contents; } #actsCard .hint { flex: 1 1 40%; margin: 0; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">प्रश्न पत्र मेकर</h1>
     <p class="edu-intro" data-i18n="intro">खंड, अंक और उत्तर कुंजी के साथ साफ़-सुथरा प्रश्न पत्र बनाएँ, फिर A4 पर छापें या PDF में सेव करें। प्रश्न किसी भी भाषा में लिखें। कुछ भी आपके डिवाइस से बाहर नहीं जाता।</p>
     <p class="callout accent small" id="sampleNote" data-i18n="sample_note">यह नमूना प्रश्न पत्र है। इसमें कुछ भी बदलें, या नीचे से ख़ाली प्रश्न पत्र शुरू करें।</p>
 
     <div class="qp-layout">
       <div class="stack qp-edit">
-        <section class="card stack" aria-labelledby="hHead">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hHead">
           <h2 id="hHead" data-i18n="h_head">प्रश्न पत्र का शीर्षक</h2>
           <label class="field"><b data-i18n="f_school">स्कूल का नाम</b><input type="text" id="fSchool" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
           <label class="field"><b data-i18n="f_exam">परीक्षा का नाम</b><input type="text" id="fExam" class="no-i18n" dir="auto" maxlength="160" autocomplete="off"></label>
@@ -160,7 +168,7 @@
           <label class="check"><input type="checkbox" id="optName"> <span data-i18n="opt_name">छात्र के नाम और रोल नंबर की लाइनें जोड़ें</span></label>
         </section>
 
-        <section class="card stack" aria-labelledby="hInstr">
+        <section class="card stack" data-edu-view="h_head" aria-labelledby="hInstr">
           <h2 id="hInstr" data-i18n="h_instr">सामान्य निर्देश</h2>
           <label class="check"><input type="checkbox" id="instrOn"> <span data-i18n="instr_show">निर्देश प्रश्न पत्र पर छापें</span></label>
           <label class="field"><span data-i18n="instr_hint">हर लाइन में एक निर्देश लिखें।</span>
@@ -168,12 +176,17 @@
           </label>
         </section>
 
-        <div id="sections" class="stack"></div>
-        <button type="button" class="btn w100" id="secAdd"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">खंड जोड़ें</span></button>
+        <div id="sections" class="stack" data-edu-view="q_text"></div>
+        <button type="button" class="btn w100" id="secAdd" data-edu-view="q_text"><span aria-hidden="true">＋</span> <span data-i18n="sec_add">खंड जोड़ें</span></button>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="q_text">
           <div class="callout" id="total" aria-live="polite"></div>
           <p class="callout warning small" id="warnEmpty" hidden></p>
+        </section>
+      </div>
+
+      <div class="stack qp-side" id="sideCol" data-edu-view="tab_paper">
+        <section class="card stack" id="actsCard">
           <div class="actions">
             <button type="button" class="btn btn-primary" id="btnPrint"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">छापें या PDF सेव करें</span></button>
             <button type="button" class="btn btn-accent" id="btnPrintKey"><span aria-hidden="true">🗝</span> <span data-i18n="btn_print_key">उत्तर कुंजी छापें</span></button>
@@ -189,9 +202,6 @@
           <p class="hint" data-i18n="print_tip">प्रिंट विंडो में A4 काग़ज़ चुनें। PDF चाहिए तो प्रिंटर की जगह Save as PDF चुनें।</p>
           <p class="hint" data-i18n="saved_local"></p>
         </section>
-      </div>
-
-      <div class="stack qp-side">
         <div class="seg" role="group" id="viewSeg">
           <button type="button" id="view-paper" data-view="paper" data-i18n="tab_paper">प्रश्न पत्र</button>
           <button type="button" id="view-key" data-view="key" data-i18n="tab_key">उत्तर कुंजी</button>

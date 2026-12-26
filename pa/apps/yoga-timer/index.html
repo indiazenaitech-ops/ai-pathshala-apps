@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/yoga-timer/">
@@ -48,6 +49,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 899px) { .wrap { gap: 10px; } #stage { padding: 8px 12px 12px; } #fig { max-width: min(300px, calc(var(--edu-h) * .3)); } #ballbox { height: calc(var(--edu-h) * .28); } #ball { width: calc(var(--edu-h) * .25); height: calc(var(--edu-h) * .25); } #setup { padding: 12px; } }
+    @media (max-width: 480px) { .md { padding: 4px; font-size: .88rem; } }
   </style>
 </head>
 <body>
@@ -58,6 +61,7 @@
       <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">ਸੂਰਜ ਨਮਸਕਾਰ</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">ਸਾਹ</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">ਕਸਰਤ ਅਤੇ ਆਰਾਮ</button></div>
       <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
         <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">ਸਮਾਪਤ ਕਰੋ</button></div>
       <section class="card" id="setup">
         <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">ਰਾਊਂਡ</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">ਹਰ ਕਦਮ ਦੇ ਸਕਿੰਟ</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
         <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">ਸਾਹ ਦਾ ਤਰੀਕਾ</label><select id="pattern"><option value="equal" data-i18n="br_equal">ਬਰਾਬਰ: 5 ਅੰਦਰ, 5 ਬਾਹਰ</option><option value="long" data-i18n="br_long">ਛੱਡਣਾ ਲੰਮਾ: 4 ਅੰਦਰ, 6 ਬਾਹਰ</option><option value="alt" data-i18n="br_alt">ਅਨੁਲੋਮ ਵਿਲੋਮ: ਇੱਕ-ਇੱਕ ਨਾਸ ਨਾਲ</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">ਮਿੰਟ</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
@@ -66,10 +70,9 @@
         <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">ਬੋਲ ਕੇ ਦੱਸੇ</span></label><span class="muted" id="takes"></span></div>
         <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਸੁਰ ਸੁਣਨਗੇ: ਸਾਹ ਲੈਣ ਉੱਤੇ ਚੜ੍ਹਦਾ, ਛੱਡਣ ਉੱਤੇ ਉਤਰਦਾ।</p>
       </section>
-      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">ਸਮਾਪਤ ਕਰੋ</button></div>
-      <section class="card care"><h2 data-i18n="safe_h">ਧਿਆਨ ਰੱਖੋ</h2><ul><li data-i18n="safe_1">ਖ਼ਾਲੀ ਪੇਟ ਅਤੇ ਹੌਲੀ-ਹੌਲੀ ਕਰੋ। ਓਨਾ ਹੀ ਝੁਕੋ ਜਿੰਨਾ ਆਰਾਮ ਨਾਲ ਹੋਵੇ।</li><li data-i18n="safe_2">ਪਿੱਠ, ਜੋੜਾਂ, ਦਿਲ, ਫੇਫੜਿਆਂ ਜਾਂ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦੀ ਤਕਲੀਫ਼ ਹੋਵੇ, ਗਰਭ ਅਵਸਥਾ ਹੋਵੇ ਜਾਂ ਓਪਰੇਸ਼ਨ ਹੋਇਆ ਹੋਵੇ, ਤਾਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਜਾਂ ਯੋਗ ਅਧਿਆਪਕ ਨੂੰ ਪੁੱਛੋ।</li><li data-i18n="safe_3">ਦਰਦ ਹੋਵੇ, ਚੱਕਰ ਆਵੇ ਜਾਂ ਸਾਹ ਚੜ੍ਹੇ ਤਾਂ ਰੁਕ ਕੇ ਆਰਾਮ ਕਰੋ। ਇੱਥੇ ਸਾਹ ਕਦੇ ਰੋਕਣਾ ਨਹੀਂ ਹੈ।</li></ul></section>
+      <section class="card care" data-edu-pane="how"><h2 data-i18n="safe_h">ਧਿਆਨ ਰੱਖੋ</h2><ul><li data-i18n="safe_1">ਖ਼ਾਲੀ ਪੇਟ ਅਤੇ ਹੌਲੀ-ਹੌਲੀ ਕਰੋ। ਓਨਾ ਹੀ ਝੁਕੋ ਜਿੰਨਾ ਆਰਾਮ ਨਾਲ ਹੋਵੇ।</li><li data-i18n="safe_2">ਪਿੱਠ, ਜੋੜਾਂ, ਦਿਲ, ਫੇਫੜਿਆਂ ਜਾਂ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦੀ ਤਕਲੀਫ਼ ਹੋਵੇ, ਗਰਭ ਅਵਸਥਾ ਹੋਵੇ ਜਾਂ ਓਪਰੇਸ਼ਨ ਹੋਇਆ ਹੋਵੇ, ਤਾਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਜਾਂ ਯੋਗ ਅਧਿਆਪਕ ਨੂੰ ਪੁੱਛੋ।</li><li data-i18n="safe_3">ਦਰਦ ਹੋਵੇ, ਚੱਕਰ ਆਵੇ ਜਾਂ ਸਾਹ ਚੜ੍ਹੇ ਤਾਂ ਰੁਕ ਕੇ ਆਰਾਮ ਕਰੋ। ਇੱਥੇ ਸਾਹ ਕਦੇ ਰੋਕਣਾ ਨਹੀਂ ਹੈ।</li></ul></section>
       <section class="card"><h2 data-i18n="log_h">ਤੁਹਾਡਾ ਅਭਿਆਸ</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
-      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ਤਸਵੀਰਾਂ ਨਾਲ ਸਾਰੇ 12 ਕਦਮ</strong></summary><ol class="steps" id="steps"></ol></details>
+      <details class="card" data-for="sun" data-edu-pane="how"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ਤਸਵੀਰਾਂ ਨਾਲ ਸਾਰੇ 12 ਕਦਮ</strong></summary><ol class="steps" id="steps"></ol></details>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">ਕਿਵੇਂ ਵਰਤੀਏ ਅਤੇ ਸੁਝਾਅ</strong></summary>

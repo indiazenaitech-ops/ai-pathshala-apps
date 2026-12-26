@@ -685,3 +685,18 @@ window.APP_STRINGS = {
     tip5: 'کام پر: ایک صاف دستخط بنا کر بل، خط اور منظوری کے لیے محفوظ فولڈر میں رکھیں۔ انجان لوگوں کو کبھی نہ بھیجیں۔'
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_sign: 'Signature' },
+  hi: { vw_sign: 'हस्ताक्षर' },
+  bn: { vw_sign: 'স্বাক্ষর' },
+  mr: { vw_sign: 'सही' },
+  gu: { vw_sign: 'સહી' },
+  pa: { vw_sign: 'ਦਸਤਖ਼ਤ' },
+  or: { vw_sign: 'ଦସ୍ତଖତ' },
+  ta: { vw_sign: 'கையொப்பம்' },
+  te: { vw_sign: 'సంతకం' },
+  kn: { vw_sign: 'ಸಹಿ' },
+  ml: { vw_sign: 'ഒപ്പ്' },
+  ur: { vw_sign: 'دستخط' }
+});

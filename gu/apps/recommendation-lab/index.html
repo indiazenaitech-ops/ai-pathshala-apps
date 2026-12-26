@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">રેકમેન્ડેશન લૅબ</h1>
     <p class="edu-intro" data-i18n="intro">વિડિયો ઍપ જે સૂચવે છે તે કેમ સૂચવે છે? થોડા વિડિયોને સ્ટાર આપો, ત્રણ રેકમેન્ડર સિસ્ટમની બાજુ-બાજુ તુલના કરો (ગણિત સાથે), અને જુઓ ફિલ્ટર બબલ કેવી રીતે બને છે.</p>
-    <p class="callout small"><span data-i18n="fiction_note">30 વિડિયો અને 40 યુઝર આ લૅબ માટે કાલ્પનિક છે. ફક્ત ગણિત સાચું છે.</span> 🔒 <span data-i18n="privacy_line">બધું આ જ ડિવાઇસ પર ચાલે છે. તમારા સ્ટાર ફક્ત આ બ્રાઉઝરમાં સેવ થાય છે અને ક્યાંય મોકલાતા નથી.</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30 વિડિયો અને 40 યુઝર આ લૅબ માટે કાલ્પનિક છે. ફક્ત ગણિત સાચું છે.</span> 🔒 <span data-i18n="privacy_line">બધું આ જ ડિવાઇસ પર ચાલે છે. તમારા સ્ટાર ફક્ત આ બ્રાઉઝરમાં સેવ થાય છે અને ક્યાંય મોકલાતા નથી.</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. થોડા વિડિયોને સ્ટાર આપો</h2>
       <p class="hint" data-i18n="step1_hint">સ્ટાર પર ટૅપ કરો: 1 = બોરિંગ, 5 = ખૂબ ગમ્યો. રેટિંગ કાઢવા એ જ સ્ટાર પર ફરી ટૅપ કરો. ઓછામાં ઓછા 3 વિડિયો રેટ કરો; 10 કે વધુથી પરિણામ સારા આવે છે.</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. ત્રણ રેકમેન્ડરની તુલના કરો</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ફિલ્ટર બબલ: ઑટોપ્લે સિમ્યુલેટર</h2>
       <p class="hint" data-i18n="step3_hint">માનો કે તમે બિલકુલ નવા યુઝર છો. આ ફીડ ફક્ત એ જાણે છે કે તમે અહીં શું જુઓ છો. એક જ વિષય પર ટૅપ કરતા રહો અને વિવિધતા મીટરને ઘટતું જુઓ.</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">નવા યુઝર તરીકે ફરી શરૂ કરો</button></p>
-          <p class="small muted" data-i18n="feed_how">આ ફીડ આમ કામ કરે છે: તમે જે વિડિયો જુઓ તેના દરેક ટૅગને વૉચ પ્રોફાઇલમાં +3 મળે છે. “આગળ” = એ પ્રોફાઇલ સાથે સૌથી વધુ કોસાઇન સમાનતા ધરાવતા 5 વિડિયો (બરાબરીમાં લોકપ્રિયતા). પહેલાં જોયેલા વિડિયો ફરી આવી શકે, સાચી ઍપ જેમ.</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">આ ફીડ આમ કામ કરે છે: તમે જે વિડિયો જુઓ તેના દરેક ટૅગને વૉચ પ્રોફાઇલમાં +3 મળે છે. “આગળ” = એ પ્રોફાઇલ સાથે સૌથી વધુ કોસાઇન સમાનતા ધરાવતા 5 વિડિયો (બરાબરીમાં લોકપ્રિયતા). પહેલાં જોયેલા વિડિયો ફરી આવી શકે, સાચી ઍપ જેમ.</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">અંદર શું થાય છે?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">લોકપ્રિય</h3><p data-i18n="l1">સૌથી સરળ રેકમેન્ડર: દરેક વિડિયો કેટલા લોકોને ગમ્યો તે ગણો અને ઉપરના બતાવો. બધાને એક જ યાદી મળે. બિલકુલ નવા યુઝર માટે સારું, તમારી ખાસ રુચિઓ માટે નકામું.</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">ચર્ચાના પ્રશ્નો: પૂર્વગ્રહ અને ગોપનીયતા</h2>
       <ol>
         <li data-i18n="q1">લોકપ્રિય યાદી બધાને એક જ વિડિયો બતાવે છે. કોણ ક્યારેય દેખાતું નથી? નવા ક્રિએટર કે નાની ભાષાનું શું થાય?</li><li data-i18n="q2">“તમારા જેવા લોકો” 40 યુઝર પરથી શીખ્યું. જો તેમાંના 30 ને ક્રિકેટ ગમે, તો સંગીતપ્રેમીને શું દેખાય? આ પૂર્વગ્રહ કેવી રીતે?</li><li data-i18n="q3">સાચું પ્લૅટફૉર્મ એ પણ સંગ્રહે છે કે તમે કેટલો સમય જોયું, શું છોડ્યું, તમારું સ્થાન અને દિવસનો સમય. આમાંથી તમે શું શેર કરશો, અને કોની સાથે?</li><li data-i18n="q4">રેકમેન્ડર માટે “સારું” એટલે શું તે કોણ નક્કી કરે: વધુ ખુશ યુઝર, કે વધુ કલાક જોવું? બંને ફીડ કેવી રીતે અલગ હશે?</li><li data-i18n="q5">ફિલ્ટર બબલ ડેમો પછી: પ્લૅટફૉર્મ તમને નવી વસ્તુઓ શોધવામાં કેવી રીતે મદદ કરી શકે? કાયદાએ તે ફરજિયાત કરવું જોઈએ?</li>

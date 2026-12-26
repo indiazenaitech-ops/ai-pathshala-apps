@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/qr-code-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/qr-code-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/qr-code-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/qr-code-maker/">
@@ -176,6 +177,12 @@
       .si-qr { max-width: none; }
       .si-text { color: #333; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
     }
+    /* phones: what the code holds and the code itself close together */
+    @media screen and (max-width: 560px) {
+      .qr-types { grid-template-columns: repeat(4, minmax(0, 1fr)); } .qr-type { min-height: 54px; font-size: .78rem; } .qr-type .ico { font-size: 1.2rem; }
+      .qr-canvas-wrap { padding: 10px; min-height: 0; } .qr-canvas-wrap canvas { max-width: 230px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .qr-type { font-size: .66rem; padding-inline: 1px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body class="pm-single">
@@ -184,7 +191,7 @@
     <p class="edu-intro" data-i18n="intro">લિંક, હોમવર્ક, Wi-Fi અને સંપર્ક માટે QR કોડ બનાવો, ઘણા કોડવાળી શીટ પ્રિન્ટ કરો અને જુઓ કે QR કોડમાં માહિતી કેવી રીતે સંગ્રહાય છે.</p>
 
     <div class="qr-layout">
-      <section class="card qr-input stack" aria-labelledby="hType">
+      <section class="card qr-input stack" data-edu-view="h_preview" aria-labelledby="hType">
         <h2 id="hType" data-i18n="h_type">કોડમાં શું રાખવું છે?</h2>
         <div class="qr-types" id="types" role="group" data-i18n-aria-label="types_aria"></div>
         <div id="fields" class="qr-fields"></div>
@@ -193,7 +200,7 @@
           <input id="f-caption" type="text" dir="auto" maxlength="80" autocomplete="off">
           <span class="hint" data-i18n="f_caption_hint">આ કોડની નીચે છપાય છે, જેથી લોકોને ખબર પડે કે કોડ શું ખોલશે. કૅપ્શન ન જોઈએ તો ખાલી રાખો.</span>
         </div>
-        <details class="qr-inside" id="insideBox" open>
+        <details class="qr-inside" id="insideBox" data-edu-pane="how" open>
           <summary data-i18n="payload_title">કોડની અંદર શું રાખેલું છે?</summary>
           <pre id="payload" dir="auto"></pre>
           <p class="small muted" data-i18n="payload_hint">ફોન બરાબર આ જ લખાણ વાંચે છે. શરૂઆત પરથી તેને ખબર પડે છે કે શું કરવું: https:// વેબસાઇટ ખોલે છે, tel: ફોન કરે છે, WIFI: નેટવર્કમાં જોડે છે, mailto: ઈમેલ લખે છે, BEGIN:VCARD સંપર્ક સેવ કરે છે.</p>
@@ -202,7 +209,7 @@
         <p class="tiny muted qr-privacy">🔒 <span data-i18n="privacy_note">કોડ આ જ ડિવાઇસ પર બને છે. તમે જે લખો છો તે ક્યાંય મોકલાતું નથી.</span></p>
       </section>
 
-      <section class="card qr-preview" aria-labelledby="hPreview">
+      <section class="card qr-preview" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">તમારો QR કોડ</h2>
         <div class="qr-canvas-wrap"><canvas id="qrCanvas" class="no-i18n" role="img" width="300" height="300"></canvas></div>
         <div class="qr-status" id="qrStatus" aria-live="polite"></div>
@@ -217,7 +224,7 @@
         </div>
       </section>
 
-      <section class="card qr-options stack" aria-labelledby="hOptions">
+      <section class="card qr-options stack" data-edu-pane="settings" aria-labelledby="hOptions">
         <h2 id="hOptions" data-i18n="h_options">દેખાવ અને માપ</h2>
         <div class="field">
           <label class="qr-range-lbl" for="o-size"><span data-i18n="o_size">ઇમેજનું માપ</span> <output id="o-size-out" class="badge" for="o-size"></output></label>
@@ -253,7 +260,7 @@
       </section>
     </div>
 
-    <section class="card stack" id="sheetCard" aria-labelledby="hSheet">
+    <section class="card stack" id="sheetCard" data-edu-view="h_sheet" aria-labelledby="hSheet">
       <div class="row spread no-print">
         <h2 id="hSheet" class="mb0" data-i18n="h_sheet">પોસ્ટર શીટ</h2>
         <span class="badge primary" id="sheetCount"></span>
@@ -282,7 +289,7 @@
         <button type="button" class="btn btn-danger" id="btnSheetClear" data-i18n="sheet_clear">શીટ ખાલી કરો</button>
       </div>
       <h2 class="sheet-h print-only no-i18n" id="sheetH" dir="auto"></h2>
-      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">હજી કોઈ કોડ નથી. ઉપર કોડ બનાવીને &quot;પોસ્ટર શીટમાં ઉમેરો&quot; દબાવો, અથવા ખજાનાની શોધનો નમૂનો અજમાવો.</p>
+      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">હજી કોઈ કોડ નથી. કોડ બનાવીને &quot;પોસ્ટર શીટમાં ઉમેરો&quot; દબાવો, અથવા ખજાનાની શોધનો નમૂનો અજમાવો.</p>
       <div class="sheet-grid" id="sheetGrid"></div>
       <p class="print-only tiny sheet-foot" data-i18n="made_with">AI પાઠશાળાના QR કોડ મેકરથી મફતમાં બનાવેલું</p>
     </section>

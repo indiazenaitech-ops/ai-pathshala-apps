@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/menu-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/menu-card-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/menu-card-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/menu-card-maker/">
@@ -49,7 +50,7 @@
     .hint { color: var(--muted); font-size: .84rem; }
     .msg:empty { display: none; }
     .mc-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; margin-bottom: 16px; }
-    @media (min-width: 980px) { .mc-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .pv-sticky { position: sticky; top: 8px; } }
+    @media (min-width: 980px) { .mc-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .pv-sticky { position: sticky; top: 72px; } }
     .two { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     @media (max-width: 480px) { .two { grid-template-columns: minmax(0, 1fr); } }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -197,35 +198,22 @@
       .m-body.cols-2 { column-fill: auto; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    .mc-layout > .msg { grid-column: 1 / -1; margin: 0; } .pv-card .export { margin: 0 0 10px; }
+    @media screen and (min-width: 980px) { .mc-layout { grid-template-rows: auto auto 1fr; } .mc-layout > .msg { grid-row: 1; } .mc-layout > [data-edu-view="lbl_menu"] { grid-column: 1; grid-row: 2; } .mc-layout > .pv-card { grid-column: 2; grid-row: 2 / 4; } .mc-saved { grid-column: 1; grid-row: 3; } }
+    @media screen and (max-width: 899px) { .mc-layout { gap: 0; margin-bottom: 0; } .mc-layout > .card { padding: 14px; } .mc-layout > .msg { margin-bottom: 10px; } .designs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cat > summary { flex-wrap: wrap; } .cat > summary input { flex: 1 1 calc(100% - 40px); min-height: 44px; } .dchip { flex-direction: column; gap: 6px; padding: 8px 4px; text-align: center; font-size: .94rem; line-height: 1.25; overflow-wrap: anywhere; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">রেস্টুরেন্ট মেনু কার্ড মেকার</h1>
     <p class="edu-intro" data-i18n="intro">আপনার রেস্টুরেন্ট, ধাবা, ক্যাফে, ক্যান্টিন, টিফিন সার্ভিস বা বেকারির জন্য ছাপানো মেনু কার্ড, WhatsApp স্ট্যাটাসের মেনু ছবি বা &quot;মেনুর জন্য স্ক্যান করুন&quot; পোস্টার বানান, FSSAI ভেজ/নন-ভেজ চিহ্ন আর UPI স্ক্যান-পে QR সহ।</p>
-    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span> <span data-i18n="privacy">সব কিছু এই ডিভাইসেই থাকে। আপনার মেনু, লোগো, ফোন নম্বর আর UPI ID কখনও আপলোড হয় না।</span></p>
-
-    <section class="card no-print" style="margin-bottom:16px" aria-labelledby="hMenus">
-      <h2 id="hMenus" data-i18n="h_menus">সেভ করা মেনু</h2>
-      <div class="toolbar">
-        <label class="field"><span data-i18n="lbl_menu">মেনু</span><select id="menuSel" class="no-i18n"></select></label>
-        <button type="button" class="btn" id="btnNewMenu"><span class="ic" aria-hidden="true">＋</span> <span data-i18n="btn_new_menu">নতুন মেনু</span></button>
-        <button type="button" class="btn" id="btnRenameMenu" data-i18n="btn_rename_menu">নাম বদলান</button>
-        <button type="button" class="btn" id="btnDupMenu" data-i18n="btn_dup_menu">কপি বানান</button>
-        <button type="button" class="btn btn-danger" id="btnDelMenu" data-i18n="btn_del_menu">মেনু মুছুন</button>
-      </div>
-      <div class="toolbar" style="margin-top:10px">
-        <button type="button" class="btn" id="btnSample"><span class="ic" aria-hidden="true">🍛</span> <span data-i18n="btn_sample">নমুনা মেনু আনুন</span></button>
-        <button type="button" class="btn" id="btnImportCsv"><span class="ic" aria-hidden="true">📥</span> <span data-i18n="btn_import_csv">CSV ইমপোর্ট</span></button>
-        <button type="button" class="btn" id="btnExportCsv"><span class="ic" aria-hidden="true">📤</span> <span data-i18n="btn_export_csv">CSV এক্সপোর্ট</span></button>
-        <button type="button" class="btn btn-danger" id="btnReset" data-i18n="reset"></button>
-      </div>
-      <p class="hint" style="margin:8px 0 0" data-i18n="csv_hint">CSV কলাম: name, category, price, veg (veg / non-veg), half price, description। Excel আর Google Sheets থেকে CSV সেভ করা যায়।</p>
-      <p class="msg callout small" id="msg" aria-live="polite" style="margin:8px 0 0"></p>
-    </section>
+    <p class="callout success small privacy no-print" data-edu-pane="how"><span class="ic" aria-hidden="true">🔒</span> <span data-i18n="privacy">সব কিছু এই ডিভাইসেই থাকে। আপনার মেনু, লোগো, ফোন নম্বর আর UPI ID কখনও আপলোড হয় না।</span></p>
 
     <div class="mc-layout">
-      <section class="card no-print" aria-label="Editor">
+      <p class="msg callout small no-print" id="msg" aria-live="polite"></p>
+      <section class="card no-print" aria-label="Editor" data-edu-view="lbl_menu">
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tab-details" aria-selected="true" aria-controls="panel-details" data-i18n="tab_details">তথ্য</button>
           <button type="button" role="tab" id="tab-items" aria-selected="false" aria-controls="panel-items" data-i18n="tab_items">আইটেম</button>
@@ -266,14 +254,11 @@
         </div>
       </section>
 
-      <section class="card pv-card pv-sticky" aria-labelledby="hPreview">
+      <section class="card pv-card pv-sticky" data-edu-view="h_preview" aria-labelledby="hPreview">
         <div class="pv-bar no-print">
           <h2 id="hPreview" style="margin:0" data-i18n="h_preview">প্রিভিউ</h2>
           <span class="muted small" id="pageInfo" aria-live="polite"></span>
         </div>
-        <div class="pv-wrap" id="pvWrap"><div class="pv-scale" id="pvScale"></div></div>
-        <div class="pv-pages" id="pvPages" hidden></div>
-        <p class="hint no-print" style="margin:8px 0 0" data-i18n="preview_hint">প্রিভিউ ছোট করে দেখানো হয়েছে। পুরো মাপের জন্য প্রিন্ট বা ডাউনলোড করুন।</p>
         <div class="export no-print">
           <button type="button" class="btn btn-primary" id="btnPrint"><span class="ic" aria-hidden="true">🖨️</span> <span data-i18n="print"></span></button>
           <button type="button" class="btn" id="btnPng"><span class="ic" aria-hidden="true">🖼️</span> <span data-i18n="btn_png">PNG ডাউনলোড</span></button>
@@ -281,7 +266,28 @@
           <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span> <span data-i18n="btn_wa_text">মেনু WhatsApp-এ পাঠান</span></a>
           <button type="button" class="btn" id="btnCopy"><span class="ic" aria-hidden="true">⧉</span> <span data-i18n="btn_copy_text">মেনুর লেখা কপি করুন</span></button>
         </div>
+        <div class="pv-wrap" id="pvWrap"><div class="pv-scale" id="pvScale"></div></div>
+        <div class="pv-pages" id="pvPages" hidden></div>
+        <p class="hint no-print" style="margin:8px 0 0" data-i18n="preview_hint">প্রিভিউ ছোট করে দেখানো হয়েছে। পুরো মাপের জন্য প্রিন্ট বা ডাউনলোড করুন।</p>
         <p class="hint no-print" style="margin:8px 0 0" data-i18n="print_hint">প্রিন্ট: এখানে দেখানো কাগজের মাপ বাছুন, মার্জিন শূন্য রাখুন, &quot;Background graphics&quot; চালু করুন। PDF-এর জন্য &quot;Save as PDF&quot; বাছুন।</p>
+      </section>
+
+      <section class="card no-print mc-saved" data-edu-view="h_menus" aria-labelledby="hMenus">
+        <h2 id="hMenus" data-i18n="h_menus">সেভ করা মেনু</h2>
+        <div class="toolbar">
+          <label class="field"><span data-i18n="lbl_menu">মেনু</span><select id="menuSel" class="no-i18n"></select></label>
+          <button type="button" class="btn" id="btnNewMenu"><span class="ic" aria-hidden="true">＋</span> <span data-i18n="btn_new_menu">নতুন মেনু</span></button>
+          <button type="button" class="btn" id="btnRenameMenu" data-i18n="btn_rename_menu">নাম বদলান</button>
+          <button type="button" class="btn" id="btnDupMenu" data-i18n="btn_dup_menu">কপি বানান</button>
+          <button type="button" class="btn btn-danger" id="btnDelMenu" data-i18n="btn_del_menu">মেনু মুছুন</button>
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button type="button" class="btn" id="btnSample"><span class="ic" aria-hidden="true">🍛</span> <span data-i18n="btn_sample">নমুনা মেনু আনুন</span></button>
+          <button type="button" class="btn" id="btnImportCsv"><span class="ic" aria-hidden="true">📥</span> <span data-i18n="btn_import_csv">CSV ইমপোর্ট</span></button>
+          <button type="button" class="btn" id="btnExportCsv"><span class="ic" aria-hidden="true">📤</span> <span data-i18n="btn_export_csv">CSV এক্সপোর্ট</span></button>
+          <button type="button" class="btn btn-danger" id="btnReset" data-i18n="reset"></button>
+        </div>
+        <p class="hint" data-edu-pane="how" data-i18n="csv_hint">CSV কলাম: name, category, price, veg (veg / non-veg), half price, description। Excel আর Google Sheets থেকে CSV সেভ করা যায়।</p>
       </section>
     </div>
 

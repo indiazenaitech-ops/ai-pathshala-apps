@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/thumbnail-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/thumbnail-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/thumbnail-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/thumbnail-maker/">
@@ -36,23 +37,25 @@
   <link rel="icon" href="../../../apps/thumbnail-maker/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/thumbnail-maker/../../shared/edu.css">
   <style>
-    .tm-privacy { margin: 0 0 16px; display: flex; gap: 8px; align-items: flex-start; max-width: 75ch; }
+    .tm-privacy { margin: 0; display: flex; gap: 8px; align-items: flex-start; max-width: 75ch; }
     .tm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tpl" "prev" "edit"; }
     .tm-tpl { grid-area: tpl; }
     .tm-prev { grid-area: prev; min-width: 0; }
     .tm-edit { grid-area: edit; min-width: 0; }
-    @media (min-width: 960px) {
-      .tm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "tpl prev" "edit prev"; align-items: start; }
-      .tm-prev { position: sticky; top: 64px; align-self: start; }
+    @media (min-width: 900px) {
+      .tm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr; grid-template-areas: "bar prev" "part prev"; align-items: start; }
+      .tm-layout > .edu-views, .tm-layout > .edu-views-mark { grid-area: bar; } .tm-layout > .edu-views { margin: 0; }
+      .tm-tpl, .tm-edit { grid-area: part; }
+      .tm-prev { position: sticky; top: calc(var(--edu-head) + 12px); align-self: start; }
+      /* the download and the small test stay in sight beside the part on a wide screen */
+      #dlBox.edu-view-off { display: grid !important; } #testCard.edu-view-off, #varCard.edu-view-off { display: block !important; }
+      .tm-layout > .edu-views button[data-view="download"] { display: none; }
     }
     .card h2 { font-size: 1.12rem; }
 
     /* templates */
     .tpl-list { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); padding: 3px; }
-    @media (max-width: 959px) {
-      .tpl-list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 136px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding-bottom: 6px; }
-      .tpl { scroll-snap-align: start; }
-    }
+    @media (max-width: 899px) { .tpl-list { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); } }
     .tpl { display: flex; flex-direction: column; gap: 6px; align-items: stretch; text-align: start; font: inherit; color: var(--text); background: var(--surface);
       border: 2px solid var(--border); border-radius: 12px; padding: 6px; cursor: pointer; position: relative; min-height: 96px; }
     .tpl:hover { border-color: var(--primary); }
@@ -120,71 +123,35 @@
     #helpBox { margin-top: 16px; }
     #helpBox ul { padding-inline-start: 20px; }
     .mb0 { margin-bottom: 0; }
+    /* phones: the picture stays in sight at the top, the parts change below it */
+    @media (max-width: 899px) {
+      .tm-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .tm-edit, .tm-prev, .tm-prev > .card:first-child { display: contents; }
+      #stageBox { order: -1; position: sticky; top: var(--edu-head); z-index: 5; padding: 8px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: var(--radius); }
+      .tm-top { flex-wrap: nowrap; } .tm-top .btn span + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #stageBox .tm-stage { padding: 6px; min-height: 120px; } #thumb { max-height: calc(var(--edu-h) * .3); }
+      .tm-edit > .card, #testCard, #varCard { margin: 0; }
+      #dlBox { margin: 0; padding: 14px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius); }
+      .tm-layout .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">YouTube தம்ப்நெயில் மேக்கர்</h1>
     <p class="edu-intro" data-i18n="intro">கிளிக் பெறும் YouTube தம்ப்நெயில் அல்லது Shorts கவர் உருவாக்குங்கள்: உங்கள் புகைப்படம், தமிழ் அல்லது எந்த இந்திய மொழியிலும் பெரிய தலைப்பு, ஒரு ஹைலைட் சொல், ஸ்டிக்கர்கள் மற்றும் சேனல் பெயர். 2 MB-க்குக் குறைவான PNG அல்லது JPG கிடைக்கும்.</p>
-    <p class="callout success small tm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">உங்கள் புகைப்படங்களும் லோகோவும் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் அப்லோடு ஆகாது.</span></p>
 
     <div class="tm-layout">
       <!-- templates -->
-      <section class="card stack tm-tpl" aria-labelledby="tplH">
+      <section class="card stack tm-tpl" data-edu-view="tpl_title" aria-labelledby="tplH">
         <h2 class="mb0" id="tplH" data-i18n="tpl_title">டெம்ப்ளேட்</h2>
         <div class="tpl-list" id="tplList" role="group" data-i18n-aria-label="tpl_title"></div>
       </section>
 
-      <!-- preview + export -->
-      <section class="tm-prev stack">
-        <div class="card stack">
-          <div class="seg size-seg" id="sizeSeg" role="group" data-i18n-aria-label="size_yt">
-            <button type="button" data-size="yt"><span data-i18n="size_yt">YouTube தம்ப்நெயில்</span><span class="sz-d">1280 × 720</span></button>
-            <button type="button" data-size="shorts"><span data-i18n="size_shorts">Shorts கவர்</span><span class="sz-d">1080 × 1920</span></button>
-          </div>
-          <div class="stage tm-stage">
-            <canvas id="thumb" width="1280" height="720" tabindex="0" role="img" data-i18n-aria-label="preview_aria" data-i18n-title="preview_aria"></canvas>
-            <div class="tm-busy" id="busy" data-i18n="making" hidden>படம் உருவாகிறது…</div>
-          </div>
-          <label class="check small"><input type="checkbox" id="guide"> <span data-i18n="guide_label">YouTube மறைக்கும் இடங்களைக் காட்டு</span></label>
-          <p class="tiny muted mb0" data-i18n="guide_note">நேர பேட்ஜ் மற்றும் Shorts தலைப்பு இடம். இங்கே மட்டும் தெரியும், கோப்பில் இல்லை.</p>
-          <div class="tm-actions">
-            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">PNG பதிவிறக்கு</span></button>
-            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg">JPG பதிவிறக்கு</button>
-            <button class="btn btn-accent" id="varSave" type="button"><span aria-hidden="true">＋</span> <span data-i18n="variant_save">இந்தப் பதிப்பைச் சேமி</span></button>
-          </div>
-          <p class="tiny muted mb0" data-i18n="shortcut">குறுக்குவழி: Ctrl + S அழுத்தினால் PNG பதிவிறக்கமாகும்.</p>
-          <p class="small mb0" id="status" aria-live="polite"></p>
-        </div>
-
-        <div class="card stack">
-          <div class="tm-checks">
-            <div class="mini-wrap">
-              <strong class="small" data-i18n="mini_title">சிறிய சோதனை (160 px அகலம்)</strong>
-              <canvas id="mini" width="160" height="90" aria-hidden="true"></canvas>
-            </div>
-            <div class="stack">
-              <p class="small mb0" id="contrast" aria-live="polite"></p>
-              <p class="small muted mb0" id="wordsHint" aria-live="polite"></p>
-              <p class="tiny muted mb0" data-i18n="mini_hint">சைடுபாரிலும் போனிலும் பெரும்பாலானோர் இந்த அளவிலேயே பார்க்கிறார்கள். இங்கே தலைப்பைப் படிக்க முடியவில்லை என்றால் அதைச் சுருக்கவும் அல்லது பெரிதாக்கவும்.</p>
-            </div>
-          </div>
-        </div>
-
-        <details class="card stack" id="varCard" open>
-          <summary><strong data-i18n="variants_title">A/B சோதனைக்காகச் சேமித்த பதிப்புகள்</strong></summary>
-          <p class="small muted" data-i18n="variants_help">வெவ்வேறு தலைப்பு அல்லது நிறங்களுடன் 2–3 பதிப்புகளைச் சேமித்து, அருகருகே ஒப்பிட்டு, எது விரைவாகப் படிக்கப்படுகிறதோ அதை அப்லோடு செய்யுங்கள். எல்லாப் பதிப்புகளிலும் தற்போதைய புகைப்படமும் லோகோவும் இருக்கும்.</p>
-          <p class="small muted mb0" id="varNone" data-i18n="variant_none">இன்னும் பதிப்புகள் சேமிக்கப்படவில்லை.</p>
-          <div class="var-list no-i18n" id="varList" aria-live="polite"></div>
-          <div class="row" id="varActs" hidden>
-            <button class="btn" id="varDlAll" type="button" data-i18n="variant_dl_all">எல்லாப் பதிப்புகளையும் பதிவிறக்கு</button>
-          </div>
-        </details>
-      </section>
 
       <!-- editor -->
       <div class="tm-edit stack">
-        <section class="card stack" aria-labelledby="textH">
+        <section class="card stack" data-edu-view="text_title" aria-labelledby="textH">
           <h2 class="mb0" id="textH" data-i18n="text_title">தலைப்பு</h2>
           <label class="field"><span data-i18n="headline_label">பெரிய தலைப்பு (3–6 சொற்கள்)</span><input type="text" id="headline" dir="auto" maxlength="120" class="no-i18n" autocomplete="off"></label>
           <div class="field"><span data-i18n="hi_label">ஒரு சொல்லை ஹைலைட் செய் (அதைத் தட்டவும்)</span><div class="row hi-chips no-i18n" id="hiChips" role="group" data-i18n-aria-label="hi_label"></div></div>
@@ -215,7 +182,7 @@
           <div class="row"><button class="btn btn-sm btn-ghost" id="textReset" type="button" hidden><span aria-hidden="true">↺</span> <span data-i18n="text_reset">மாதிரி உரையைப் பயன்படுத்து</span></button></div>
         </section>
 
-        <section class="card stack" aria-labelledby="photoH">
+        <section class="card stack" data-edu-view="photo_title" aria-labelledby="photoH">
           <h2 class="mb0" id="photoH" data-i18n="photo_title">புகைப்படம் மற்றும் அமைப்பு</h2>
           <div class="img-row">
             <div class="thumb-box" id="photoThumb"></div>
@@ -246,12 +213,12 @@
           </div>
         </section>
 
-        <section class="card stack" aria-labelledby="stH">
+        <section class="card stack" data-edu-view="stickers_title" aria-labelledby="stH">
           <h2 class="mb0" id="stH" data-i18n="stickers_title">ஸ்டிக்கர்கள்</h2>
           <div class="stack" id="stickers"></div>
         </section>
 
-        <section class="card stack" aria-labelledby="brandH">
+        <section class="card stack" data-edu-view="brand_title" aria-labelledby="brandH">
           <h2 class="mb0" id="brandH" data-i18n="brand_title">சேனல் பட்டை</h2>
           <label class="check"><input type="checkbox" id="brandOn"> <span data-i18n="brand_on">சேனல் பெயரைக் காட்டு</span></label>
           <label class="field"><span data-i18n="channel_label">சேனல் பெயர்</span><input type="text" id="channel" dir="auto" maxlength="60" class="no-i18n" autocomplete="off"></label>
@@ -274,7 +241,7 @@
           </div>
         </section>
 
-        <section class="card stack" aria-labelledby="styleH">
+        <section class="card stack" data-edu-view="style_title" aria-labelledby="styleH">
           <h2 class="mb0" id="styleH" data-i18n="style_title">நிறங்கள்</h2>
           <div class="col-grid">
             <label class="col-field"><input type="color" id="colBg"> <span data-i18n="col_bg">பின்னணி</span></label>
@@ -285,6 +252,59 @@
           <div class="row"><button class="btn btn-sm" id="colReset" type="button"><span aria-hidden="true">↺</span> <span data-i18n="col_reset">டெம்ப்ளேட் நிறங்களுக்குத் திரும்பு</span></button></div>
         </section>
       </div>
+
+      <!-- preview + export -->
+      <section class="tm-prev stack">
+        <div class="card stack">
+          <div class="stack" id="stageBox">
+          <div class="row spread tm-top">
+          <div class="seg size-seg" id="sizeSeg" role="group" data-i18n-aria-label="size_yt">
+            <button type="button" data-size="yt"><span data-i18n="size_yt">YouTube தம்ப்நெயில்</span><span class="sz-d">1280 × 720</span></button>
+            <button type="button" data-size="shorts"><span data-i18n="size_shorts">Shorts கவர்</span><span class="sz-d">1080 × 1920</span></button>
+          </div>
+            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">PNG பதிவிறக்கு</span></button>
+          </div>
+          <div class="stage tm-stage">
+            <canvas id="thumb" width="1280" height="720" tabindex="0" role="img" data-i18n-aria-label="preview_aria" data-i18n-title="preview_aria"></canvas>
+            <div class="tm-busy" id="busy" data-i18n="making" hidden>படம் உருவாகிறது…</div>
+          </div>
+          </div>
+          <div class="stack" id="dlBox" data-edu-view="download">
+          <label class="check small"><input type="checkbox" id="guide"> <span data-i18n="guide_label">YouTube மறைக்கும் இடங்களைக் காட்டு</span></label>
+          <p class="tiny muted mb0" data-i18n="guide_note">நேர பேட்ஜ் மற்றும் Shorts தலைப்பு இடம். இங்கே மட்டும் தெரியும், கோப்பில் இல்லை.</p>
+          <div class="tm-actions">
+            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg">JPG பதிவிறக்கு</button>
+            <button class="btn btn-accent" id="varSave" type="button"><span aria-hidden="true">＋</span> <span data-i18n="variant_save">இந்தப் பதிப்பைச் சேமி</span></button>
+          </div>
+          <p class="tiny muted mb0" data-i18n="shortcut">குறுக்குவழி: Ctrl + S அழுத்தினால் PNG பதிவிறக்கமாகும்.</p>
+          <p class="small mb0" id="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="card stack" id="testCard" data-edu-view="download">
+          <div class="tm-checks">
+            <div class="mini-wrap">
+              <strong class="small" data-i18n="mini_title">சிறிய சோதனை (160 px அகலம்)</strong>
+              <canvas id="mini" width="160" height="90" aria-hidden="true"></canvas>
+            </div>
+            <div class="stack">
+              <p class="small mb0" id="contrast" aria-live="polite"></p>
+              <p class="small muted mb0" id="wordsHint" aria-live="polite"></p>
+              <p class="tiny muted mb0" data-i18n="mini_hint">சைடுபாரிலும் போனிலும் பெரும்பாலானோர் இந்த அளவிலேயே பார்க்கிறார்கள். இங்கே தலைப்பைப் படிக்க முடியவில்லை என்றால் அதைச் சுருக்கவும் அல்லது பெரிதாக்கவும்.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="card stack" data-edu-view="download" id="varCard" open>
+          <summary><strong data-i18n="variants_title">A/B சோதனைக்காகச் சேமித்த பதிப்புகள்</strong></summary>
+          <p class="small muted" data-i18n="variants_help">வெவ்வேறு தலைப்பு அல்லது நிறங்களுடன் 2–3 பதிப்புகளைச் சேமித்து, அருகருகே ஒப்பிட்டு, எது விரைவாகப் படிக்கப்படுகிறதோ அதை அப்லோடு செய்யுங்கள். எல்லாப் பதிப்புகளிலும் தற்போதைய புகைப்படமும் லோகோவும் இருக்கும்.</p>
+          <p class="small muted mb0" id="varNone" data-i18n="variant_none">இன்னும் பதிப்புகள் சேமிக்கப்படவில்லை.</p>
+          <div class="var-list no-i18n" id="varList" aria-live="polite"></div>
+          <div class="row" id="varActs" hidden>
+            <button class="btn" id="varDlAll" type="button" data-i18n="variant_dl_all">எல்லாப் பதிப்புகளையும் பதிவிறக்கு</button>
+          </div>
+        </details>
+      </section>
     </div>
 
     <details class="card no-print" id="helpBox">
@@ -302,6 +322,7 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <p data-edu-pane="how" class="callout success small tm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">உங்கள் புகைப்படங்களும் லோகோவும் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் அப்லோடு ஆகாது.</span></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="ta" aria-labelledby="edu-about-h">

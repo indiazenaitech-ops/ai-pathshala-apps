@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gst-invoice-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gst-invoice-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gst-invoice-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/gst-invoice-maker/">
@@ -274,19 +275,29 @@
       body { background: #fff; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #sampleBanner { margin: 0; }
+    @media screen and (max-width: 899px) { .mk-form { display: flex; flex-direction: column; gap: 12px; } .mk-form > * { margin-top: 0; } }
+    .gi-tabs { margin-top: 0; }
+    @media screen and (max-width: 899px) {
+      .gi-tabs { gap: 6px; margin-bottom: 4px; } .gi-tabs button { min-height: 44px; padding: 6px; font-size: .9rem; }
+      #sampleBanner { padding: 8px 12px; font-size: .9rem; margin-bottom: 10px; } .mk-grid { gap: 0; }
+      .types { grid-template-columns: repeat(3, minmax(0, 1fr)); } .types button { font-size: .82rem; padding: 6px 4px; }
+      .mk-form .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-form .card, .mk-side .card { padding: 14px; }
+    }
+    @media screen and (min-width: 1100px) {   /* the total and its buttons stay beside every part */
+      .edu-views-wide #sumCard.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="grand_total"] { display: none; }
+      .mk-side { top: 72px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">GST इनव्हॉइस व कोटेशन मेकर</h1>
     <p class="edu-intro" data-i18n="intro">GST टॅक्स इनव्हॉइस, कोटेशन, प्रोफॉर्मा इनव्हॉइस, डिलिव्हरी चलन, बिल ऑफ सप्लाय आणि पेमेंट पावती बनवा. प्लेस ऑफ सप्लायवरून CGST + SGST की IGST हे आपोआप ठरते, आणि UPI QR नेमकी तेवढीच रक्कम मागतो.</p>
-    <p class="gi-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमच्या फाइल्स या डिव्हाइसबाहेर जात नाहीत. ग्राहकांची यादी, किमती आणि GSTIN फक्त याच ब्राउझरमध्ये सेव्ह होतात.</span></p>
-    <p class="gi-disc small muted" data-i18n="disclaimer">हे बिलाचा फॉरमॅट बनवायला मदत करते, कर किंवा कायदेशीर सल्ला नाही. हे ई-इनव्हॉइस IRN (₹5 कोटींपेक्षा जास्त उलाढालीवर आवश्यक) किंवा ई-वे बिल बनवत नाही. दर आणि HSN कोड तुमच्या अकाउंटंटकडून तपासून घ्या.</p>
-
-    <div id="sampleBanner" class="callout accent row spread no-print" hidden>
-      <span class="grow" data-i18n="sample_banner">या इनव्हॉइसवर विक्रेत्याचा नमुना दाखवला आहे. तुमच्या व्यवसायाची माहिती एकदा भरा, मग प्रत्येक दस्तऐवजात तीच येईल.</span>
-      <button class="btn btn-sm btn-primary" id="goProfile" type="button" data-i18n="go_profile">माझा व्यवसाय जोडा</button>
-    </div>
+    <p class="gi-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमच्या फाइल्स या डिव्हाइसबाहेर जात नाहीत. ग्राहकांची यादी, किमती आणि GSTIN फक्त याच ब्राउझरमध्ये सेव्ह होतात.</span></p>
+    <p class="gi-disc small muted" data-edu-pane="how" data-i18n="disclaimer">हे बिलाचा फॉरमॅट बनवायला मदत करते, कर किंवा कायदेशीर सल्ला नाही. हे ई-इनव्हॉइस IRN (₹5 कोटींपेक्षा जास्त उलाढालीवर आवश्यक) किंवा ई-वे बिल बनवत नाही. दर आणि HSN कोड तुमच्या अकाउंटंटकडून तपासून घ्या.</p>
 
     <nav class="gi-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-make" data-tab="make" aria-controls="p-make"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_make">बनवा</span></button>
@@ -299,7 +310,7 @@
     <section id="p-make" role="tabpanel" aria-labelledby="tab-make" class="stack" hidden>
       <div class="mk-grid">
         <div class="mk-form stack">
-          <section class="card stack" id="docCard">
+          <section class="card stack" id="docCard" data-edu-view="bill_to">
             <div class="types" role="group" id="typeSeg" data-i18n-aria-label="doc_type">
               <button type="button" data-type="inv" id="type-inv" data-i18n="dt_inv">टॅक्स इनव्हॉइस</button>
               <button type="button" data-type="bos" id="type-bos" data-i18n="dt_bos">बिल ऑफ सप्लाय</button>
@@ -328,7 +339,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="partyCard">
+          <section class="card stack" id="partyCard" data-edu-view="bill_to">
             <h2 class="h-sec" data-i18n="bill_to">बिल कोणाच्या नावे</h2>
             <div class="fgrid">
               <label class="field wide"><span data-i18n="cust_name">ग्राहकाचे नाव</span><input type="text" id="custName" list="custList" dir="auto" maxlength="120" autocomplete="off"></label>
@@ -347,7 +358,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="itemsCard">
+          <section class="card stack" id="itemsCard" data-edu-view="items">
             <div class="ln-tools">
               <h2 class="h-sec" data-i18n="items">वस्तू</h2>
               <div class="chkrow">
@@ -363,7 +374,7 @@
             <p class="tiny muted mb0" data-i18n="disc_hint">सूट: 10% लिहा किंवा ₹ मध्ये रक्कम. एककांचे कोड GST यादीनुसार (NOS, KGS, PCS, BOX…).</p>
           </section>
 
-          <section class="card stack" id="rcptCard" hidden>
+          <section class="card stack" id="rcptCard" data-edu-view="rc_title" hidden>
             <h2 class="h-sec" data-i18n="rc_title">मिळालेले पेमेंट</h2>
             <div class="fgrid">
               <label class="field"><span data-i18n="rc_amount">मिळालेली रक्कम ₹</span><input type="text" id="rcAmount" inputmode="decimal" dir="ltr" class="tnum" autocomplete="off"></label>
@@ -381,7 +392,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="extraCard">
+          <section class="card stack" id="extraCard" data-edu-view="notes">
             <div class="grid-2">
               <label class="field"><span data-i18n="notes">टीप</span><textarea id="docNotes" rows="2" dir="auto" maxlength="600" data-i18n-placeholder="notes_ph"></textarea></label>
               <label class="field"><span data-i18n="terms">अटी व शर्ती</span><textarea id="docTerms" rows="3" dir="auto" maxlength="1200"></textarea></label>
@@ -395,10 +406,23 @@
               </div>
             </details>
           </section>
+
+          <section class="card stack" id="pvCard" data-edu-view="preview">
+            <div id="sampleBanner" class="callout accent row spread no-print" hidden>
+              <span class="grow" data-i18n="sample_banner">या इनव्हॉइसवर विक्रेत्याचा नमुना दाखवला आहे. तुमच्या व्यवसायाची माहिती एकदा भरा, मग प्रत्येक दस्तऐवजात तीच येईल.</span>
+              <button class="btn btn-sm btn-primary" id="goProfile" type="button" data-i18n="go_profile">माझा व्यवसाय जोडा</button>
+            </div>
+            <div class="row spread">
+              <div class="row"><h2 class="h-sec" data-i18n="preview">पूर्वावलोकन</h2>
+                <button class="btn btn-sm" id="pvZoom" type="button" aria-pressed="false"><span aria-hidden="true">🔍</span> <span id="pvZoomLbl"></span></button></div>
+              <div class="copies" id="copyChecks" role="group" data-i18n-aria-label="copies"></div>
+            </div>
+            <div class="pv-wrap" id="pvWrap" dir="ltr"><div class="pages no-i18n" id="sheet"></div></div>
+          </section>
         </div>
 
         <aside class="mk-side" aria-labelledby="sumHead">
-          <section class="card stack" id="sumCard">
+          <section class="card stack" id="sumCard" data-edu-view="grand_total">
             <div class="row spread">
               <h2 class="h-sec" id="sumHead"></h2>
               <span class="savestate" id="saveState" aria-live="polite"></span>
@@ -441,14 +465,6 @@
         </aside>
       </div>
 
-      <section class="card stack" id="pvCard">
-        <div class="row spread">
-          <div class="row"><h2 class="h-sec" data-i18n="preview">पूर्वावलोकन</h2>
-            <button class="btn btn-sm" id="pvZoom" type="button" aria-pressed="false"><span aria-hidden="true">🔍</span> <span id="pvZoomLbl"></span></button></div>
-          <div class="copies" id="copyChecks" role="group" data-i18n-aria-label="copies"></div>
-        </div>
-        <div class="pv-wrap" id="pvWrap" dir="ltr"><div class="pages no-i18n" id="sheet"></div></div>
-      </section>
     </section>
 
     <!-- ================= SAVED DOCUMENTS ================= -->

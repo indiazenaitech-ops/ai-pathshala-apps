@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/trigonometry-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/trigonometry-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/trigonometry-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/trigonometry-lab/">
@@ -171,6 +172,12 @@
     .ws-table .blank { height: 30px; }
     .ws-key { break-before: page; padding-top: 3mm; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .uc-top, .tbl-grid, .hd-grid, .pr-grid { gap: 10px; } #app > section .card { padding: 12px; } #app .card.stack > * + * { margin-top: 10px; }
+      .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       .tabs, #howto, #words, #inside, .edu-intro, .no-print, .uc-hint { display: none !important; }
@@ -181,6 +188,14 @@
       body.printing-ws #app > :not(#worksheet) { display: none !important; }
       body.printing-ws #worksheet { display: block !important; }
       .ws-table tr { break-inside: avoid; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 900px) { #hd-svg { max-height: calc(var(--edu-h) * .5); } }
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
+      /* the four tables and calculators side by side to swipe, and so the word problems */
+      #panel-table .tbl-grid, #problem-list { display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; align-items: start; padding-bottom: 6px; } #panel-table .tbl-grid > .stack { display: contents; } #panel-table .tbl-grid { grid-auto-columns: min(94%, 360px); } #std-table th, #std-table td { padding: 8px 3px; font-size: .88rem; }
+      #panel-table .tbl-grid .card, #problem-list > * { min-width: 0; margin: 0; scroll-snap-align: center; }
     }
   </style>
 </head>
@@ -193,6 +208,7 @@
       <button type="button" role="tab" id="tab-circle" data-panel="panel-circle" aria-controls="panel-circle" aria-selected="true">⭕ <span data-i18n="tab_circle">একক বৃত্ত</span></button>
       <button type="button" role="tab" id="tab-table" data-panel="panel-table" aria-controls="panel-table" aria-selected="false">📋 <span data-i18n="tab_table">টেবিল ও ক্যালকুলেটর</span></button>
       <button type="button" role="tab" id="tab-hd" data-panel="panel-hd" aria-controls="panel-hd" aria-selected="false">🗼 <span data-i18n="tab_hd">উচ্চতা ও দূরত্ব</span></button>
+      <button type="button" role="tab" id="tab-problems" data-panel="panel-problems" aria-controls="panel-problems" aria-selected="false">📝 <span data-i18n="problems_title">কথায় অঙ্ক (NCERT ধাঁচে)</span></button>
       <button type="button" role="tab" id="tab-practice" data-panel="panel-practice" aria-controls="panel-practice" aria-selected="false">🧠 <span data-i18n="tab_practice">অভ্যাস</span></button>
     </div>
 
@@ -201,7 +217,7 @@
       <div class="uc-top" id="uc-top">
         <div class="card uc-stagecard">
           <div class="stage uc-stage"><canvas id="cv" dir="ltr" role="img" tabindex="0" data-i18n-aria-label="cv_aria"></canvas></div>
-          <p class="muted small uc-hint" data-i18n="uc_hint">কমলা বিন্দুটি টানো, বা অ্যারো কী চাপো (Shift = 15° করে)।</p>
+          <p class="muted small uc-hint" data-edu-pane="how" data-i18n="uc_hint">কমলা বিন্দুটি টানো, বা অ্যারো কী চাপো (Shift = 15° করে)।</p>
         </div>
 
         <div class="card stack uc-ctrl">
@@ -219,8 +235,8 @@
             <button type="button" class="btn" id="uc-snap" aria-pressed="true">🧲 <span data-i18n="snap">মানক কোণে থামো</span></button>
             <button type="button" class="btn" id="uc-next" data-i18n-aria-label="next_std" data-i18n-title="next_std"><span aria-hidden="true">▶</span></button>
           </div>
-          <label class="check"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan">স্পর্শক রেখা দেখাও (tan θ)</span></label>
-          <label class="check"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values">ছবিতে মান দেখাও</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan">স্পর্শক রেখা দেখাও (tan θ)</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values">ছবিতে মান দেখাও</span></label>
           <div class="row">
             <button type="button" class="btn" id="uc-fs">⛶ <span data-i18n="fullscreen">প্রজেক্টর (পুরো স্ক্রিন)</span></button>
           </div>
@@ -256,7 +272,7 @@
         </div>
       </div>
 
-      <details class="card" id="inside" style="margin-top:16px">
+      <details class="card" id="inside" data-edu-pane="how" style="margin-top:16px">
         <summary><strong data-i18n="inside_title">ভিতরে কী হচ্ছে</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
           <li data-i18n="inside_1">P হল 1 ব্যাসার্ধের বৃত্তের একটি বিন্দু। তার x-স্থানাঙ্ক cos θ আর y-স্থানাঙ্ক sin θ: অতিভুজ 1 এমন একটি সমকোণী ত্রিভুজ।</li>
@@ -276,11 +292,11 @@
             <div class="scroll-x"><table class="table std-table no-i18n" id="std-table"></table></div>
             <p class="small muted mb0" data-i18n="table_note">কোণটি একক বৃত্তে দেখতে কলামের শিরোনামে টোকা দাও।</p>
           </div>
-          <div class="card stack">
+          <div data-edu-pane="how" class="card stack">
             <h3 data-i18n="trick_title">মনে রাখার কৌশল: √0/2 থেকে √4/2</h3>
             <p class="mb0" data-i18n="trick_text">sin-এর জন্য 0°, 30°, 45°, 60°, 90°-এর নিচে লেখো √0/2, √1/2, √2/2, √3/2, √4/2: এগুলোই 0, 1/2, 1/√2, √3/2, 1। cos হল একই সারি উল্টো করে, আর tan = sin ÷ cos।</p>
           </div>
-          <div class="card stack">
+          <div data-edu-pane="how" class="card stack">
             <h3 data-i18n="comp_title">পূরক কোণ</h3>
             <p class="mb0" data-i18n="comp_text">sin (90° − θ) = cos θ, tan (90° − θ) = cot θ, sec (90° − θ) = cosec θ। তাই sin-এর কলাম নিচ থেকে উপরে পড়লে cos-এর কলাম পাওয়া যায়।</p>
             <div class="comp-f no-i18n ltr fx" id="comp-list"></div>
@@ -356,7 +372,11 @@
           <div class="card stack" id="hd-result" aria-live="polite"></div>
         </div>
       </div>
-      <section class="card stack" id="problems" style="margin-top:16px">
+    </section>
+
+    <!-- ===================== WORD PROBLEMS ===================== -->
+    <section id="panel-problems" role="tabpanel" aria-labelledby="tab-problems" hidden>
+      <section class="card stack" id="problems">
         <h2 data-i18n="problems_title">কথায় অঙ্ক (NCERT ধাঁচে)</h2>
         <p class="muted small" data-i18n="problems_hint">আগে প্রতিটি খাতায় করো, তারপর উত্তর খোলো বা ধাপ দেখতে সমাধানকারীতে লোড করো।</p>
         <div class="grid" id="problem-list"></div>
@@ -395,7 +415,7 @@
         <li data-i18n="how4">ক্যালকুলেটর: 150, 210 বা -45 লেখো আর দেখো রেফারেন্স কোণ মান দেয় আর পাদ চিহ্ন দেয়। রেডিয়ানের জন্য pi/6 বা 2pi/3 চেষ্টা করো।</li><li data-i18n="how5">উচ্চতা ও দূরত্ব: একটি কথায় অঙ্ক লোড করো, একটি সংখ্যা বদলাও আর দেখার আগে উত্তর আন্দাজ করো। ধাপগুলি পরীক্ষায় যেভাবে লেখা হয় সেভাবে টুকে নাও।</li><li data-i18n="how6">ক্লাসের কাজ: চাঁদা আর স্ট্র দিয়ে স্কুল বাড়ির উন্নতি কোণ মাপো, পা ফেলে দূরত্ব গোনো, আর সমাধানকারীকে উচ্চতা বের করতে দাও।</li>
       </ol>
     </details>
-    <details class="card" id="words" style="margin-top:16px">
+    <details class="card" id="words" data-edu-pane="how" style="margin-top:16px">
       <summary><strong data-i18n="words_title">জেনে রাখার শব্দ</strong></summary>
       <dl class="stack" style="margin:12px 0 0">
         <div><dt data-i18n="w1_t">একক বৃত্ত</dt><dd data-i18n="w1_d">মূলবিন্দুতে কেন্দ্র আর ব্যাসার্ধ 1 এমন বৃত্ত। এর প্রতিটি বিন্দু (cos θ, sin θ)।</dd></div>

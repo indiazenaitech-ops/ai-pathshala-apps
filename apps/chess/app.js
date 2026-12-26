@@ -730,7 +730,7 @@
     $$('[data-lv]').forEach(function (b) { b.addEventListener('click', function () { S.level = +b.dataset.lv; saveSettings(); renderSettings(); }); });
     $$('[data-col]').forEach(function (b) { b.addEventListener('click', function () { S.col = b.dataset.col; saveSettings(); renderSettings(); }); });
     $$('[data-clk]').forEach(function (b) { b.addEventListener('click', function () { S.clk = b.dataset.clk; saveSettings(); renderSettings(); }); });
-    $('#new-game').addEventListener('click', function () { newGame(false); });
+    $('#new-game').addEventListener('click', function () { newGame(false); if (!G.game.moves.length || isCpuTurn()) EDU.pane.reveal('#play-board'); });
     $('#autoflip').addEventListener('change', function (e) { S.autoflip = e.target.checked; saveSettings(); if (G.mode === 'human' && S.autoflip) { G.flipped = G.game.pos.turn === 8; saveGame(); renderPlay(); } });
     $('#showdots').addEventListener('change', function (e) { S.showdots = e.target.checked; saveSettings(); renderPlay(); });
     $('#autodraw').addEventListener('change', function (e) {

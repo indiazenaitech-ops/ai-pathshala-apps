@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/spam-classifier-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/spam-classifier-lab/">
@@ -43,7 +44,7 @@
     #app > * + * { margin-top: 16px; }
     .card h2 { display: flex; align-items: center; gap: 10px; }
     .card h2 > span:not(.step-no) { flex: 1 1 auto; min-width: 0; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     .mb0 { margin-bottom: 0; }
     .print-title { display: none; }
@@ -172,7 +173,7 @@
     .peek-tools .seg button { min-height: 40px; }
     .peek td.n, .peek th.n { text-align: end; font-variant-numeric: tabular-nums; }
     .peek td.w { font-weight: 600; white-space: nowrap; }
-    .peek td.w, .maths td.w { max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
+    .peek td.w, .maths td.w { min-width: 5.5rem; max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
     .mist-text, .msg-text, #maths-body p { overflow-wrap: anywhere; }
     .peek th { white-space: normal; vertical-align: bottom; }
     .peek .zero { color: var(--muted); opacity: .6; }
@@ -227,14 +228,22 @@
       #help, #exp, .no-print, details:not([open]) { display: none !important; }
       .msg-del { display: none; }
     }
+    .edu-views ~ .card { margin-top: 0 !important; }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) {
+      .stack.card { padding: 12px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <h1 class="print-title" data-i18n="app_title">स्पैम पहचानने वाला AI</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">कंप्यूटर को सिर्फ़ शब्द गिनकर स्पैम और असली संदेश अलग करना सिखाएँ (Naive Bayes)। गणित का हर कदम देखें, फिर उसे चकमा देकर देखें।</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="proj-btn" aria-pressed="false"><span aria-hidden="true">📽️ </span><span data-i18n="projector">प्रोजेक्टर मोड</span></button>
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -242,7 +251,7 @@
     </div>
 
     <!-- 1. Check a message -->
-    <section class="card stack" id="check-card">
+    <section data-edu-view="v_check" class="card stack" id="check-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">संदेश जाँचें</span></h2>
       <div>
         <label for="msg" class="lbl" data-i18n="msg_label">संदेश लिखें या पेस्ट करें</label>
@@ -275,7 +284,7 @@
           <span><span class="sw" style="--sc: var(--ham)"></span><span data-i18n="lbl_ham">स्पैम नहीं</span></span>
           <span><span class="sw" style="--sc: var(--border)"></span><span data-i18n="new_word">नया शब्द, छोड़ा गया</span></span>
         </div>
-        <details id="maths" open>
+        <details id="maths">
           <summary data-i18n="maths_t">कदम-दर-कदम: गणित</summary>
           <div class="stack" id="maths-body"></div>
         </details>
@@ -284,7 +293,7 @@
     </section>
 
     <!-- 2. Teach it -->
-    <section class="card stack" id="data-card">
+    <section data-edu-view="v_msgs" class="card stack" id="data-card">
       <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">सिखाएँ: ट्रेनिंग संदेश</span></h2>
       <p class="muted small mb0" data-i18n="step2_hint">फ़िल्टर सिर्फ़ इन्हीं संदेशों से सीखता है। अपने संदेश जोड़ें, कुछ हटाएँ, और ऊपर का फ़ैसला तुरंत बदलते देखें।</p>
       <div class="labs">
@@ -331,7 +340,7 @@
     </section>
 
     <!-- 3. How good is it? -->
-    <section class="card stack" id="eval-card">
+    <section data-edu-view="v_test" class="card stack" id="eval-card">
       <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">यह कितना अच्छा है? निष्पक्ष टेस्ट</span></h2>
       <label class="check no-print"><input type="checkbox" id="holdout-chk"><span data-i18n="holdout_label">नमूना संदेशों में से 25% को टेस्ट के लिए अलग रखें, जिनसे फ़िल्टर कभी नहीं सीखता</span></label>
       <div class="stats">
@@ -378,7 +387,7 @@
     </section>
 
     <!-- 4. Peek inside -->
-    <section class="card stack" id="peek-card">
+    <section data-edu-view="v_words" class="card stack" id="peek-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="peek_t">अंदर झाँकें: शब्दों की गिनती ही पूरा मॉडल है</span></h2>
       <p class="muted small mb0" data-i18n="peek_note">ट्रेनिंग सिर्फ़ गिनती है। फ़िल्टर जो कुछ जानता है, वह इसी तालिका में है।</p>
       <p class="formula" data-i18n="formula_word">P(शब्द | वर्ग) = (उस वर्ग में शब्द कितनी बार आया + 1) ÷ (उस वर्ग के कुल शब्द + V)</p>
@@ -397,7 +406,7 @@
     </section>
 
     <!-- 5. What is happening inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">अंदर क्या हो रहा है?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="in1_t">यह सिर्फ़ शब्द गिनता है</span></h3><p data-i18n="in1">ट्रेनिंग सिर्फ़ गिनती है: हर शब्द स्पैम संदेशों में कितनी बार आता है, और असली में कितनी बार? “लॉटरी” स्पैम में जमा होता है, “होमवर्क” असली में।</p></div>

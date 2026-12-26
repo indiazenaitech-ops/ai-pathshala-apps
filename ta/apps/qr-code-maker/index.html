@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/qr-code-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/qr-code-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/qr-code-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/qr-code-maker/">
@@ -176,6 +177,12 @@
       .si-qr { max-width: none; }
       .si-text { color: #333; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
     }
+    /* phones: what the code holds and the code itself close together */
+    @media screen and (max-width: 560px) {
+      .qr-types { grid-template-columns: repeat(4, minmax(0, 1fr)); } .qr-type { min-height: 54px; font-size: .78rem; } .qr-type .ico { font-size: 1.2rem; }
+      .qr-canvas-wrap { padding: 10px; min-height: 0; } .qr-canvas-wrap canvas { max-width: 230px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .qr-type { font-size: .66rem; padding-inline: 1px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body class="pm-single">
@@ -184,7 +191,7 @@
     <p class="edu-intro" data-i18n="intro">இணைப்புகள், வீட்டுப்பாடம், Wi-Fi, தொடர்புகளுக்கு QR குறியீடுகளை உருவாக்குங்கள்; பல குறியீடுகள் கொண்ட தாளை அச்சிடுங்கள்; QR குறியீட்டில் தகவல் எப்படிச் சேமிக்கப்படுகிறது என்று பாருங்கள்.</p>
 
     <div class="qr-layout">
-      <section class="card qr-input stack" aria-labelledby="hType">
+      <section class="card qr-input stack" data-edu-view="h_preview" aria-labelledby="hType">
         <h2 id="hType" data-i18n="h_type">குறியீட்டில் என்ன வைக்க வேண்டும்?</h2>
         <div class="qr-types" id="types" role="group" data-i18n-aria-label="types_aria"></div>
         <div id="fields" class="qr-fields"></div>
@@ -193,7 +200,7 @@
           <input id="f-caption" type="text" dir="auto" maxlength="80" autocomplete="off">
           <span class="hint" data-i18n="f_caption_hint">இது குறியீட்டின் கீழே அச்சாகும்; குறியீடு எதைத் திறக்கும் என்று மக்களுக்குத் தெரியும். தலைப்பு வேண்டாம் என்றால் காலியாக விடுங்கள்.</span>
         </div>
-        <details class="qr-inside" id="insideBox" open>
+        <details class="qr-inside" id="insideBox" data-edu-pane="how" open>
           <summary data-i18n="payload_title">குறியீட்டுக்குள் என்ன சேமிக்கப்பட்டுள்ளது?</summary>
           <pre id="payload" dir="auto"></pre>
           <p class="small muted" data-i18n="payload_hint">தொலைபேசி சரியாக இந்த உரையைத்தான் படிக்கிறது. தொடக்கத்தைப் பார்த்து என்ன செய்வது என்று அது அறிகிறது: https:// இணையதளத்தைத் திறக்கும், tel: அழைக்கும், WIFI: நெட்வொர்க்கில் இணைக்கும், mailto: மின்னஞ்சல் எழுதும், BEGIN:VCARD தொடர்பைச் சேமிக்கும்.</p>
@@ -202,7 +209,7 @@
         <p class="tiny muted qr-privacy">🔒 <span data-i18n="privacy_note">குறியீடுகள் இந்தச் சாதனத்திலேயே உருவாகின்றன. நீங்கள் எழுதுவது எங்கும் அனுப்பப்படுவதில்லை.</span></p>
       </section>
 
-      <section class="card qr-preview" aria-labelledby="hPreview">
+      <section class="card qr-preview" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">உங்கள் QR குறியீடு</h2>
         <div class="qr-canvas-wrap"><canvas id="qrCanvas" class="no-i18n" role="img" width="300" height="300"></canvas></div>
         <div class="qr-status" id="qrStatus" aria-live="polite"></div>
@@ -217,7 +224,7 @@
         </div>
       </section>
 
-      <section class="card qr-options stack" aria-labelledby="hOptions">
+      <section class="card qr-options stack" data-edu-pane="settings" aria-labelledby="hOptions">
         <h2 id="hOptions" data-i18n="h_options">தோற்றம், அளவு</h2>
         <div class="field">
           <label class="qr-range-lbl" for="o-size"><span data-i18n="o_size">படத்தின் அளவு</span> <output id="o-size-out" class="badge" for="o-size"></output></label>
@@ -253,7 +260,7 @@
       </section>
     </div>
 
-    <section class="card stack" id="sheetCard" aria-labelledby="hSheet">
+    <section class="card stack" id="sheetCard" data-edu-view="h_sheet" aria-labelledby="hSheet">
       <div class="row spread no-print">
         <h2 id="hSheet" class="mb0" data-i18n="h_sheet">போஸ்டர் தாள்</h2>
         <span class="badge primary" id="sheetCount"></span>
@@ -282,7 +289,7 @@
         <button type="button" class="btn btn-danger" id="btnSheetClear" data-i18n="sheet_clear">தாளை அழி</button>
       </div>
       <h2 class="sheet-h print-only no-i18n" id="sheetH" dir="auto"></h2>
-      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">இன்னும் குறியீடுகள் இல்லை. மேலே குறியீட்டை உருவாக்கி &quot;போஸ்டர் தாளில் சேர்&quot; அழுத்துங்கள், அல்லது புதையல் வேட்டை மாதிரியை முயற்சி செய்யுங்கள்.</p>
+      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">இன்னும் குறியீடுகள் இல்லை. குறியீட்டை உருவாக்கி &quot;போஸ்டர் தாளில் சேர்&quot; அழுத்துங்கள், அல்லது புதையல் வேட்டை மாதிரியை முயற்சி செய்யுங்கள்.</p>
       <div class="sheet-grid" id="sheetGrid"></div>
       <p class="print-only tiny sheet-foot" data-i18n="made_with">AI பாடசாலையின் QR குறியீடு உருவாக்கி மூலம் இலவசமாக உருவாக்கப்பட்டது</p>
     </section>

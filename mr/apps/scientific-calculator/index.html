@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/scientific-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/scientific-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/scientific-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/scientific-calculator/">
@@ -112,7 +113,7 @@
     .sc-key.ac { background: var(--danger-soft); color: var(--danger); font-weight: 800; border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
     .sc-key.mem { background: var(--surface); color: var(--accent); font-size: .92rem; font-weight: 800; }
     .sc-key.modk { color: var(--accent); font-weight: 800; }
-    .sc-key.modk[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sc-key.modk[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
     .sc-sci.shift .sc-key.trig, .sc-sci.hyp .sc-key.trig.h { color: var(--accent); }
     .sc-foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding-top: 2px; }
     .sc-foot label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--muted); }
@@ -207,6 +208,13 @@
     .edu-fullscreen-on .sc-steps .sc-math { font-size: 1.45rem; }
     .edu-fullscreen-on .sc-answer .sc-root { font-size: 2rem; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .sc-top { margin-bottom: 8px; } .sc-top .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sc-top .tabs button { flex: none; padding-inline: 10px; font-size: .95rem; }
+      .sc-calc { gap: 6px; } .sc-out { min-height: 2.6rem; } .sc-result { font-size: 2rem; } .sc-note { min-height: 0; }
+      .sc-key { min-height: clamp(38px, calc((var(--edu-h) - 275px) / 11), 46px); } .sc-key.num, .sc-num .sc-key { min-height: clamp(42px, calc((var(--edu-h) - 240px) / 11), 52px); }
+    }
+
     @media print {
       .sc-top, .sc-calc, .sc-hhead button, .sc-icon, .sc-tries, .sc-eq .seg, .sc-eq .chips, .sc-ex-h, .sc-st .row, details.card, .edu-intro { display: none !important; }
       .sc-wrap, .sc-eq-grid, .sc-st-grid { display: block; }
@@ -214,6 +222,10 @@
       .sc-hitem { break-inside: avoid; }
       .sc-eq-grid > .card, .sc-st-grid > .card { margin-bottom: 12px; }
       .sc-steps > li { break-inside: avoid; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      #eq-examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #eq-examples > * { flex: none; }
     }
   </style>
 </head>
@@ -260,7 +272,7 @@
           <div class="sc-keys sc-sci no-i18n" id="keys-sci" role="group" data-i18n-aria-label="keys_sci"></div>
           <div class="sc-keys sc-memk no-i18n" id="keys-mem" role="group" data-i18n-aria-label="keys_mem"></div>
           <div class="sc-keys sc-num no-i18n" id="keys-num" role="group" data-i18n-aria-label="keys_num"></div>
-          <div class="sc-foot">
+          <div class="sc-foot" data-edu-pane="settings">
             <label><span data-i18n="group_label">अंकांमध्ये स्वल्पविराम</span>
               <select id="group-sel">
                 <option value="in" data-i18n="grp_in">भारतीय 12,34,567</option>

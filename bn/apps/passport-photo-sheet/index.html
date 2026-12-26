@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/passport-photo-sheet/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/passport-photo-sheet/">
@@ -59,6 +60,7 @@
       #printBox { display: block !important; margin: 0; padding: 0; }
       #printBox img { display: block; margin: 0; }
     }
+    .grid-2 + .card { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -66,10 +68,10 @@
 <h1 class="edu-static-title" id="edu-static-title">পাসপোর্ট ফটো শিট মেকার</h1>
     <p class="edu-intro" data-i18n="intro">একটি ছবি থেকে পাসপোর্ট সাইজ ছবির ছাপার মতো শিট বানান। আপনার ছবি এই ডিভাইসেই থাকে, কোথাও আপলোড হয় না।</p>
 
-    <div class="callout warning" id="rulesNote" data-i18n="rules_note">প্রতিটি ফর্মের ছবির নিয়ম আলাদা (মাপ, ব্যাকগ্রাউন্ড, মুখ কত বড় হবে)। নিজের ফর্মের সরকারি বিজ্ঞপ্তি অবশ্যই পড়ুন এবং সেখানে লেখা মাপটিই বেছে নিন। এই টুল শুধু আপনার বেছে নেওয়া মাপে ছাপে।</div>
+    <div class="callout warning" id="rulesNote" data-i18n="rules_note" data-edu-pane="how">প্রতিটি ফর্মের ছবির নিয়ম আলাদা (মাপ, ব্যাকগ্রাউন্ড, মুখ কত বড় হবে)। নিজের ফর্মের সরকারি বিজ্ঞপ্তি অবশ্যই পড়ুন এবং সেখানে লেখা মাপটিই বেছে নিন। এই টুল শুধু আপনার বেছে নেওয়া মাপে ছাপে।</div>
 
     <div class="grid-2">
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_photo">
         <h2 class="pps-h" data-i18n="crop_title">1. ছবি ও ক্রপ</h2>
         <div class="row">
           <button class="btn btn-primary" id="choose" data-i18n="choose_photo">ছবি বেছে নিন</button>
@@ -86,10 +88,10 @@
           <button class="btn btn-sm btn-ghost" id="recenter" data-i18n="recenter">মাঝখানে</button>
         </div>
         <p class="muted small" data-i18n="crop_hint">ছবি টেনে সরান। জুম করতে স্লাইডার ব্যবহার করুন। মুখ ফুটকি দেওয়া গোলের ভেতরে রাখুন, মাথার ওপরে একটু জায়গা রাখুন।</p>
-        <p class="muted small" data-i18n="bg_hint">ব্যাকগ্রাউন্ড আপনার ছবিতে যেমন আছে তেমনই থাকে। সাদামাটা ব্যাকগ্রাউন্ড চাইলে আগে এই সাইটের Background Remover টুল ব্যবহার করুন, ছবি সেভ করুন, তারপর এখানে খুলুন।</p>
+        <p class="muted small" data-i18n="bg_hint" data-edu-pane="how">ব্যাকগ্রাউন্ড আপনার ছবিতে যেমন আছে তেমনই থাকে। সাদামাটা ব্যাকগ্রাউন্ড চাইলে আগে এই সাইটের Background Remover টুল ব্যবহার করুন, ছবি সেভ করুন, তারপর এখানে খুলুন।</p>
       </section>
 
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_sheet">
         <h2 class="pps-h" data-i18n="size_title">2. ছবির মাপ</h2>
         <div class="pps-opts" id="sizeOpts" role="group" data-i18n-aria-label="size_title">
           <button class="chip" data-size="35x45" data-i18n="size_35x45">35 × 45 মিমি</button>
@@ -111,11 +113,11 @@
 
         <label class="check"><input type="checkbox" id="optBorder"> <span data-i18n="opt_border">প্রতিটি ছবির চারপাশে সাদা বর্ডার</span></label>
         <label class="check"><input type="checkbox" id="optCut"> <span data-i18n="opt_cut">কাটার সরু দাগ</span></label>
-        <p class="muted small" data-i18n="privacy_note">গোপনীয়: সবকিছু আপনার ব্রাউজারের ভেতরেই তৈরি হয়। কিছুই কোথাও পাঠানো হয় না।</p>
+        <p class="muted small" data-i18n="privacy_note" data-edu-pane="how">গোপনীয়: সবকিছু আপনার ব্রাউজারের ভেতরেই তৈরি হয়। কিছুই কোথাও পাঠানো হয় না।</p>
       </section>
     </div>
 
-    <section class="card stack">
+    <section class="card stack" data-edu-view="v_sheet">
       <h2 class="pps-h" data-i18n="sheet_title">4. আপনার শিট</h2>
       <p id="countLine" aria-live="polite"><strong id="countText"></strong></p>
       <p class="muted small" id="pxLine"></p>
@@ -127,7 +129,7 @@
         <button class="btn btn-accent" id="printBtn" data-i18n="print_sheet">শিট প্রিন্ট করুন</button>
         <button class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
       </div>
-      <div class="callout" data-i18n="print_tip">প্রিন্ট করার সময় &quot;Actual size&quot; বা &quot;Scale 100%&quot; এবং একই কাগজের মাপ বেছে নিন। &quot;Fit to page&quot; বাছবেন না, তাহলে ছবির মাপ ভুল হবে। ফটোর দোকানে বলুন শিটটি না কেটে পুরো ছাপতে।</div>
+      <div class="callout" data-i18n="print_tip" data-edu-pane="how">প্রিন্ট করার সময় &quot;Actual size&quot; বা &quot;Scale 100%&quot; এবং একই কাগজের মাপ বেছে নিন। &quot;Fit to page&quot; বাছবেন না, তাহলে ছবির মাপ ভুল হবে। ফটোর দোকানে বলুন শিটটি না কেটে পুরো ছাপতে।</div>
     </section>
 
     <details class="card">

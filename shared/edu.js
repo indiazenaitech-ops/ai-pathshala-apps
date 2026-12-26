@@ -1117,6 +1117,7 @@
     main.classList.add('edu-main');
     if (opts.wide) { main.classList.add('edu-wide'); document.body.classList.add('edu-wide-page'); }
     buildShell(opts);
+    setTimeout(function () { $$('[role="tablist"]', main).forEach(function (l) { var b = l.querySelector('[aria-selected="true"]'); if (b && l.scrollWidth > l.clientWidth + 4 && l.offsetParent) l.scrollLeft += b.getBoundingClientRect().left - l.getBoundingClientRect().left - 40; }); }, 400);        /* a tool that opens on a remembered tab: that tab is in sight */
     try { paneInit(main); viewsInit(main); } catch (e) { console.error(e); }
     apply(document);
     refreshShell();

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/audio-recorder-trimmer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/audio-recorder-trimmer/">
@@ -69,6 +70,7 @@
     .ar-help li { margin-bottom: 8px; }
     :root[lang="ur"] .ar-card h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no sound yet: one part, no row of parts */
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 <h1 class="edu-static-title" id="edu-static-title">ઑડિયો રેકોર્ડર અને ટ્રિમર</h1>
     <p class="edu-intro" data-i18n="intro">તમારો અવાજ રેકોર્ડ કરો અથવા ઑડિયો ફાઇલ ખોલો, જોઈતો ભાગ કાપો અને ડાઉનલોડ કરો. બધું કામ તમારા ડિવાઇસ પર જ થાય છે: કંઈ અપલોડ થતું નથી.</p>
 
-    <section class="card stack ar-card" id="srcCard">
+    <section class="card stack ar-card" id="srcCard" data-edu-view="src_title">
       <h2 data-i18n="src_title">પગલું 1: અવાજ લાવો</h2>
       <div class="ar-btns" id="srcBtns">
         <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">માઇક્રોફોનથી રેકોર્ડ કરો</span></button>
@@ -104,7 +106,7 @@
       <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">તમારો અવાજ આ ડિવાઇસની બહાર જતો નથી.</span></p>
     </section>
 
-    <section class="card stack ar-card" id="edCard" hidden>
+    <section class="card stack ar-card" id="edCard" data-edu-view="ed_title" hidden>
       <h2 data-i18n="ed_title">પગલું 2: ભાગ પસંદ કરો</h2>
       <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">અવાજના ચિત્ર પરના બે હેન્ડલ ખેંચો અથવા સ્લાઇડર ખસેડો, અને બતાવો કે તમારો ભાગ ક્યાં શરૂ અને ક્યાં પૂરો થાય છે.</p>
       <div class="ar-wavewrap">
@@ -125,7 +127,7 @@
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
-    <section class="card stack ar-card" id="fxCard" hidden>
+    <section class="card stack ar-card" id="fxCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="fx_title">પગલું 3: છેલ્લા સુધારા (જરૂરી નથી)</h2>
       <div class="ar-fx">
         <div class="field"><label for="fadeIn" data-i18n="fade_in">ધીમેથી શરૂ (ફેડ ઇન)</label><select id="fadeIn"></select></div>
@@ -136,7 +138,7 @@
       <p class="muted small" data-i18n="fx_note" style="margin:0">ફેડ અને અવાજનું સ્તર સાંભળતી વખતે અને ડાઉનલોડ કરતી વખતે લાગુ થાય છે. ડાઉનલોડમાં પસંદ કરેલો ભાગ હોય છે.</p>
     </section>
 
-    <section class="card stack ar-card" id="dlCard" hidden>
+    <section class="card stack ar-card" id="dlCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="dl_title">પગલું 4: ડાઉનલોડ</h2>
       <div class="field">
         <label for="fileName" data-i18n="file_name">ફાઇલનું નામ</label>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/text-tools/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/text-tools/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/text-tools/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/text-tools/">
@@ -182,6 +183,8 @@
       .tt-diff { max-height: none; overflow: visible; }
       .tt-dt .d, .tt-dt .a, .tt-dt del, .tt-dt ins, .tt-tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+    @media (max-width: 899px) { .tt-layout { gap: 10px; } .tt-editor, .tt-tools, .tt-cmp { padding: 12px; } .tt-cmp { margin-top: 0; } .tt-head { margin-bottom: 8px; } .tt-text { height: calc(var(--edu-h) * .25); min-height: 150px; } .tt-counts { margin: 6px 0 8px; } .tt-actions { gap: 6px; } .tt-actions .btn { flex-direction: row; gap: 5px; min-height: 44px; } .tt-cmp textarea { height: 130px; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .tt-tabs { gap: 4px; } :root:is([lang="ta"], [lang="ml"]) .tt-tabs button { font-size: .66rem; padding-inline: 1px; gap: 3px; } :root:is([lang="ta"], [lang="ml"]) .tt-actions .btn { font-size: .72rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -189,9 +192,9 @@
 <h1 class="edu-static-title" id="edu-static-title">ٹیکسٹ ٹولز: صاف کریں اور موازنہ کریں</h1>
     <div id="print-text" class="print-only no-i18n" dir="auto"></div>
     <p class="edu-intro" data-i18n="intro">کسی بھی تحریر کو ایک ہی جگہ صاف کریں اور بدلیں: کیس بدلیں، فالتو اسپیس اور دہرائی گئی لائنیں ہٹائیں، فہرست ترتیب دیں، ڈھونڈیں اور بدلیں، ای میل اور موبائل نمبر نکالیں، اور دو تحریروں کا موازنہ کریں۔ اردو، ہندی اور ہر ہندوستانی زبان میں چلتا ہے۔</p>
-    <p class="tt-priv no-print"><span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">آپ کی تحریر اسی آلے پر رہتی ہے</span></span></p>
+    <p class="tt-priv no-print" data-edu-pane="how"><span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">آپ کی تحریر اسی آلے پر رہتی ہے</span></span></p>
 
-    <div class="tt-layout">
+    <div class="tt-layout" data-edu-view="h_text">
       <section class="card tt-editor" aria-labelledby="h-text">
         <div class="tt-head">
           <h2 id="h-text" data-i18n="h_text">آپ کی تحریر</h2>
@@ -391,7 +394,7 @@
     </div>
 
     <!-- Compare two texts -->
-    <section class="card tt-cmp" id="cmp-card" aria-labelledby="h-cmp">
+    <section class="card tt-cmp" id="cmp-card" data-edu-view="vw_compare" aria-labelledby="h-cmp">
       <div class="tt-head">
         <h2 id="h-cmp"><span aria-hidden="true">⚖️</span> <span data-i18n="h_cmp">دو تحریروں کا موازنہ</span></h2>
         <div class="row">

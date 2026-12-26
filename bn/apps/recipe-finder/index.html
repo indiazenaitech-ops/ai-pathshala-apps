@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recipe-finder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recipe-finder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recipe-finder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/recipe-finder/">
@@ -62,7 +63,7 @@
     .have-empty { color: var(--muted); font-size: .9rem; }
     .cat-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 8px; }
     .cat-tabs button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; min-height: 36px; }
-    .cat-tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .cat-tabs button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
     .assume { margin-top: 4px; font-size: .92rem; align-items: flex-start; }
     .assume input { margin-top: 3px; }
 
@@ -152,6 +153,8 @@
       .timers, .cook { display: none !important; }
       .steps .btn { display: none; }
     }
+    #btnSee { display: none; }
+    @media (max-width: 899px) { #btnSee { display: flex; width: 100%; justify-content: center; margin-top: 10px; } .rf-viewing .edu-views { display: none; } #kitchen, #results { padding: 12px; } .card-head { margin-bottom: 8px; } }
   </style>
 </head>
 <body>
@@ -162,7 +165,7 @@
 
     <div class="rf-layout" id="mainLayout">
       <!-- ---------- what is in my kitchen ---------- -->
-      <section class="card" id="kitchen" aria-labelledby="hKitchen">
+      <section class="card" id="kitchen" data-edu-view="vw_kitchen" aria-labelledby="hKitchen">
         <div class="card-head"><h2 id="hKitchen"><span aria-hidden="true">🧺</span> <span data-i18n="h_kitchen">আপনার রান্নাঘরে কী আছে?</span></h2></div>
         <div class="field search-wrap">
           <label for="ingSearch" data-i18n="lbl_search">উপকরণ লিখুন (যে কোনো ভাষায়)</label>
@@ -185,6 +188,7 @@
             <button type="button" class="btn btn-sm btn-ghost" id="btnClearHave" data-i18n="clear_all">সব মুছুন</button>
           </div>
           <div id="haveList" class="chips" aria-live="polite"></div>
+          <button type="button" class="btn btn-primary" id="btnSee"><span aria-hidden="true">🍳</span> <span data-i18n="h_recipes">আপনার জন্য রেসিপি</span></button>
         </div>
 
         <h3 data-i18n="h_tap">যা আছে তাতে ট্যাপ করুন</h3>
@@ -193,12 +197,12 @@
       </section>
 
       <!-- ---------- recipes ---------- -->
-      <section class="card" id="results" aria-labelledby="hRecipes">
+      <section class="card" id="results" data-edu-view="vw_recipes" aria-labelledby="hRecipes">
         <div class="card-head">
           <h2 id="hRecipes"><span aria-hidden="true">🍳</span> <span data-i18n="h_recipes">আপনার জন্য রেসিপি</span></h2>
           <button type="button" class="btn btn-accent" id="btnRandom"><span aria-hidden="true">🎲</span> <span data-i18n="btn_random">আজ কী রাঁধব?</span></button>
         </div>
-        <p class="how muted" data-i18n="how_match">কীভাবে কাজ করে: প্রতিটি রেসিপির মূল উপকরণের কতগুলো আপনার আছে তা গোনা হয়। প্রধান উপকরণ দু’বার গোনা হয়, বিকল্প অর্ধেক। সবচেয়ে বেশি মিল থাকা রেসিপি আগে আসে, একটা সহজ রেকমেন্ডারের মতো।</p>
+        <p class="how muted" data-edu-pane="how" data-i18n="how_match">কীভাবে কাজ করে: প্রতিটি রেসিপির মূল উপকরণের কতগুলো আপনার আছে তা গোনা হয়। প্রধান উপকরণ দু’বার গোনা হয়, বিকল্প অর্ধেক। সবচেয়ে বেশি মিল থাকা রেসিপি আগে আসে, একটা সহজ রেকমেন্ডারের মতো।</p>
         <div class="filters">
           <div class="field"><label for="fDiet" data-i18n="f_diet">খাবারের ধরন</label><select id="fDiet"></select></div>
           <div class="field"><label for="fTime" data-i18n="f_time">সময়</label><select id="fTime"></select></div>
@@ -253,7 +257,7 @@
     </section>
 
     <!-- ---------- shopping list ---------- -->
-    <section class="card no-print" id="shopCard" aria-labelledby="hShop" style="margin-bottom:16px">
+    <section class="card no-print" id="shopCard" data-edu-view="h_shop" aria-labelledby="hShop" style="margin-bottom:16px">
       <div class="card-head"><h2 id="hShop"><span aria-hidden="true">🛒</span> <span data-i18n="h_shop">বাজারের তালিকা</span></h2><span class="badge" id="shopCount"></span></div>
       <p class="muted-s" id="shopEmpty" data-i18n="shop_empty">খালি। কোনো রেসিপি খুলে যা নেই তা যোগ করুন।</p>
       <ul class="shop-list" id="shopList"></ul>

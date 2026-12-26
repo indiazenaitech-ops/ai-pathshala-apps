@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/wedding-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/wedding-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/wedding-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/wedding-planner/">
@@ -55,28 +56,28 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">വിവാഹം: അതിഥികൾ, ബജറ്റ്</h1>
     <p class="edu-intro" data-i18n="intro">ആര് ഏതു ചടങ്ങിന് വരുന്നു, എത്ര പേർ വരുന്നു, ഇനി എത്ര കൊടുക്കാനുണ്ട്. എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.</p>
     <label class="field"><span data-i18n="who_l">ആരുടെ വിവാഹം?</span><input id="who" type="text" maxlength="80" autocomplete="off"></label>
     <div class="mds"><button class="btn md" type="button" data-t="g" data-i18n="tab_g">അതിഥികൾ</button><button class="btn md" type="button" data-t="b" data-i18n="tab_b">ബജറ്റ്</button></div>
     <div class="callout" id="undo" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" type="button" data-i18n="undo">തിരിച്ചെടുക്കുക</button></div>
     <div id="p-g" class="stack">
-      <section class="card"><h2 data-i18n="h_events">ചടങ്ങുകൾ</h2><p class="muted" data-i18n="fn_p">നടത്തുന്ന ചടങ്ങുകളിൽ തൊടുക. തീയതിയും സ്ഥലവും എഴുതിയാൽ അവ ക്ഷണത്തിൽ വരും.</p><div class="opts" id="fns"></div><div id="fn-rows"></div>
+      <section class="card" data-edu-view="h_events"><h2 data-i18n="h_events">ചടങ്ങുകൾ</h2><p class="muted" data-i18n="fn_p">നടത്തുന്ന ചടങ്ങുകളിൽ തൊടുക. തീയതിയും സ്ഥലവും എഴുതിയാൽ അവ ക്ഷണത്തിൽ വരും.</p><div class="opts" id="fns"></div><div id="fn-rows"></div>
         <form class="inl" id="fn-form"><label class="field"><span data-i18n="own_fn">മറ്റൊരു ചടങ്ങ് ചേർക്കുക</span><input id="fn-new" type="text" maxlength="40" autocomplete="off"></label><button class="btn" data-i18n="add"></button></form></section>
-      <section class="card"><h2 id="form-h"></h2><form id="g-form" novalidate>
+      <section class="card" data-edu-view="add"><h2 id="form-h"></h2><form id="g-form" novalidate>
           <label class="field"><span data-i18n="g_name">അതിഥി അല്ലെങ്കിൽ കുടുംബം</span><input id="g-name" type="text" maxlength="60" autocomplete="off"></label>
           <div class="two"><label class="field"><span data-i18n="people_l">എത്ര പേർ</span><input id="g-n" type="number" min="1" max="999" inputmode="numeric"></label><label class="field"><span data-i18n="side_l">പക്ഷം</span><select id="g-side"></select></label></div>
           <fieldset id="to-box"><legend data-i18n="inv_to">എന്തിനു ക്ഷണിച്ചു</legend><div id="to"></div></fieldset><p class="callout" id="err" role="alert" hidden></p>
           <div class="row"><button class="btn btn-primary" id="btn-add"></button><button class="btn" id="btn-cancel" type="button" data-i18n="cancel" hidden></button></div></form>
         <details id="many-box" style="margin-top:14px"><summary data-i18n="many">ഒരുമിച്ച് പലരെ ചേർക്കുക</summary><label class="field"><span data-i18n="many_p">ഓരോ വരിയിലും ഒരു കുടുംബം, അവസാനം ആളുകളുടെ എണ്ണം. ഉദാ: ശർമ്മ കുടുംബം 4</span><textarea id="many" rows="5"></textarea></label><button class="btn" id="btn-many" type="button" data-i18n="add"></button></details></section>
-      <section class="card"><h2 data-i18n="tab_g">അതിഥികൾ</h2><table id="sum"></table><div id="tools"><input id="q" type="search" data-i18n-placeholder="find_l" data-i18n-aria-label="find_l" maxlength="60"><select id="f-pick" data-i18n-aria-label="h_events"></select><select id="r-pick" data-i18n-aria-label="r1"></select></div><p class="muted" id="shown" role="status" style="margin:10px 0 0"></p><p class="muted" id="empty"></p><ul id="list"></ul></section>
+      <section class="card" data-edu-view="vw_list"><h2 data-i18n="tab_g">അതിഥികൾ</h2><table id="sum"></table><div id="tools"><input id="q" type="search" data-i18n-placeholder="find_l" data-i18n-aria-label="find_l" maxlength="60"><select id="f-pick" data-i18n-aria-label="h_events"></select><select id="r-pick" data-i18n-aria-label="r1"></select></div><p class="muted" id="shown" role="status" style="margin:10px 0 0"></p><p class="muted" id="empty"></p><ul id="list"></ul></section>
     </div>
     <div id="p-b" class="stack" hidden>
       <section class="card"><label class="field"><span data-i18n="b_total">ആകെ ബജറ്റ് (₹)</span><input id="b-total" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></label><div id="b-sum" role="status"></div><p id="b-left"></p><div id="bar" aria-hidden="true"><i id="bar-p"></i><i id="bar-d"></i></div><p class="muted" data-i18n="b_note" style="margin:10px 0 0">അന്തിമ വില എഴുതുന്നതുവരെ കണക്കാക്കിയ തുകയാണ് കൂട്ടുന്നത്.</p></section>
       <section class="card"><ul id="items" style="margin-top:0"></ul><form class="inl" id="i-form"><label class="field"><span data-i18n="own_h">മറ്റൊരു ചെലവ് ചേർക്കുക</span><input id="i-new" type="text" maxlength="50" autocomplete="off"></label><button class="btn" data-i18n="add"></button></form></section>
     </div>
-    <section class="card" style="margin-top:16px"><p class="muted" data-i18n="copy_p" style="margin-top:0">എല്ലാം ഈ ഉപകരണത്തിൽ മാത്രം ഇരിക്കും. ഒന്നും നഷ്ടപ്പെടാതിരിക്കാനോ കുടുംബത്തിൽ ഒരാൾക്ക് പട്ടിക കൊടുക്കാനോ ബാക്കപ്പ് ഫയൽ സൂക്ഷിക്കുക.</p><div class="low"><button class="btn" id="btn-print" type="button" data-i18n="print"></button><button class="btn" id="btn-csv" type="button" data-i18n="csv">CSV ഡൗൺലോഡ് ചെയ്യുക</button><button class="btn" id="btn-backup" type="button" data-i18n="backup">ബാക്കപ്പ് ഫയൽ</button><label class="btn"><span data-i18n="restore">ഫയലിൽ നിന്ന് തിരികെ കൊണ്ടുവരൂ</span><input id="file" type="file" accept=".json,application/json" hidden></label></div></section>
+    <section class="card" data-edu-pane="settings" style="margin-top:16px"><p class="muted" data-i18n="copy_p" style="margin-top:0">എല്ലാം ഈ ഉപകരണത്തിൽ മാത്രം ഇരിക്കും. ഒന്നും നഷ്ടപ്പെടാതിരിക്കാനോ കുടുംബത്തിൽ ഒരാൾക്ക് പട്ടിക കൊടുക്കാനോ ബാക്കപ്പ് ഫയൽ സൂക്ഷിക്കുക.</p><div class="low"><button class="btn" id="btn-print" type="button" data-i18n="print"></button><button class="btn" id="btn-csv" type="button" data-i18n="csv">CSV ഡൗൺലോഡ് ചെയ്യുക</button><button class="btn" id="btn-backup" type="button" data-i18n="backup">ബാക്കപ്പ് ഫയൽ</button><label class="btn"><span data-i18n="restore">ഫയലിൽ നിന്ന് തിരികെ കൊണ്ടുവരൂ</span><input id="file" type="file" accept=".json,application/json" hidden></label></div></section>
     <div id="paper" class="no-i18n"></div>
     <details class="card help">
       <summary><strong data-i18n="how_h">എങ്ങനെ ഉപയോഗിക്കാം, നുറുങ്ങുകൾ</strong></summary>

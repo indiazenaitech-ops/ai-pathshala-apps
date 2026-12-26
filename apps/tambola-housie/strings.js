@@ -901,3 +901,18 @@ window.APP_STRINGS.ur = {
   help_5: 'کلاس میں: چھوٹے بچوں کے لیے نمبر پہچاننے کا کھیل۔ ایک صفحے پر 12 چھوٹے ٹکٹ چھاپیں، "ہندسے بھی بولیں" چالو کر کے آہستہ پکاریں اور بچوں کو نمبر ڈھونڈنے دیں۔',
   help_6: 'کٹی پارٹی یا دفتر کی تقریب: انعام کے نام اپنے الفاظ میں رکھیں، انعام کی رقم لکھیں اور میز کے لیے اصول کی شیٹ چھاپیں۔'
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_tickets: 'Tickets', vw_send: 'Send' },
+  hi: { vw_tickets: 'टिकट', vw_send: 'भेजें' },
+  bn: { vw_tickets: 'টিকিট', vw_send: 'পাঠান' },
+  mr: { vw_tickets: 'तिकिटे', vw_send: 'पाठवा' },
+  gu: { vw_tickets: 'ટિકિટ', vw_send: 'મોકલો' },
+  pa: { vw_tickets: 'ਟਿਕਟਾਂ', vw_send: 'ਭੇਜੋ' },
+  or: { vw_tickets: 'ଟିକେଟ', vw_send: 'ପଠାନ୍ତୁ' },
+  ta: { vw_tickets: 'டிக்கெட்டுகள்', vw_send: 'அனுப்புங்கள்' },
+  te: { vw_tickets: 'టికెట్లు', vw_send: 'పంపండి' },
+  kn: { vw_tickets: 'ಟಿಕೆಟ್‌ಗಳು', vw_send: 'ಕಳುಹಿಸಿ' },
+  ml: { vw_tickets: 'ടിക്കറ്റുകൾ', vw_send: 'അയയ്ക്കുക' },
+  ur: { vw_tickets: 'ٹکٹ', vw_send: 'بھیجیں' }
+});

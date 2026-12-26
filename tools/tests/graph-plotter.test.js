@@ -9,6 +9,8 @@ module.exports = async function ({ page, lang, expect, t, log }) {
     [...document.querySelectorAll('#points-body tr[data-kind="' + k + '"]')].some((r) =>
       Math.abs(+r.dataset.x - xv) < 1e-6 && (f === null || +r.dataset.fi === f)), [kind, x, fi === undefined ? null : fi], { timeout: 8000 });
 
+  await page.waitForFunction(() => window.EDU && EDU.pane && document.querySelector('#points-body'));
+  await page.evaluate(() => EDU.pane.reveal(document.querySelector('#points-body')));   // the points have their own part
   await page.waitForSelector('#points-body tr');
 
   // 1) default graph: f(x) = ax^2 + bx + c with a = 1, b = -2, c = -3, and g(x) = x + 1

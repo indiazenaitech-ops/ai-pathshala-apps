@@ -2,7 +2,7 @@
    Dataset names, axis names and the "Understand it" cards live in content.js. */
 window.APP_STRINGS = {
   en: {
-    app_title: 'Line of Best Fit',
+    v_graph: 'Graph', app_title: 'Line of Best Fit',
     intro: 'See how AI learns a straight line from data: errors, loss, gradient descent and predictions.',
     data_label: 'Data',
     restore: 'Restore data',
@@ -124,7 +124,7 @@ window.APP_STRINGS = {
   },
 
   hi: {
-    app_title: 'सबसे अच्छी रेखा',
+    v_graph: 'ग्राफ़', app_title: 'सबसे अच्छी रेखा',
     intro: 'देखिए AI डेटा से एक सीधी रेखा कैसे सीखता है: त्रुटि, लॉस, ग्रेडिएंट डिसेंट और अनुमान।',
     data_label: 'डेटा',
     restore: 'डेटा वापस लाएँ',
@@ -246,7 +246,7 @@ window.APP_STRINGS = {
   },
 
   bn: {
-    app_title: 'সবচেয়ে মানানসই রেখা',
+    v_graph: 'গ্রাফ', app_title: 'সবচেয়ে মানানসই রেখা',
     intro: 'দেখুন AI কীভাবে ডেটা থেকে একটি সরলরেখা শেখে: ত্রুটি, লস, গ্রেডিয়েন্ট ডিসেন্ট আর অনুমান।',
     data_label: 'ডেটা',
     restore: 'ডেটা ফিরিয়ে আনুন',
@@ -368,7 +368,7 @@ window.APP_STRINGS = {
   },
 
   mr: {
-    app_title: 'सर्वोत्तम रेषा',
+    v_graph: 'आलेख', app_title: 'सर्वोत्तम रेषा',
     intro: 'AI डेटामधून सरळ रेषा कशी शिकते ते पाहा: त्रुटी, लॉस, ग्रेडियंट डिसेंट आणि अंदाज.',
     data_label: 'डेटा',
     restore: 'डेटा परत आणा',
@@ -490,7 +490,7 @@ window.APP_STRINGS = {
   },
 
   gu: {
-    app_title: 'શ્રેષ્ઠ બંધબેસતી રેખા',
+    v_graph: 'ગ્રાફ', app_title: 'શ્રેષ્ઠ બંધબેસતી રેખા',
     intro: 'જુઓ AI ડેટામાંથી સીધી રેખા કેવી રીતે શીખે છે: ભૂલ, લૉસ, ગ્રેડિયન્ટ ડિસેન્ટ અને અનુમાન.',
     data_label: 'ડેટા',
     restore: 'ડેટા પાછો લાવો',
@@ -612,7 +612,7 @@ window.APP_STRINGS = {
   },
 
   pa: {
-    app_title: 'ਸਭ ਤੋਂ ਵਧੀਆ ਰੇਖਾ',
+    v_graph: 'ਗ੍ਰਾਫ਼', app_title: 'ਸਭ ਤੋਂ ਵਧੀਆ ਰੇਖਾ',
     intro: 'ਦੇਖੋ AI ਡਾਟਾ ਤੋਂ ਇੱਕ ਸਿੱਧੀ ਰੇਖਾ ਕਿਵੇਂ ਸਿੱਖਦਾ ਹੈ: ਗਲਤੀ, ਲੌਸ, ਗ੍ਰੇਡੀਅੰਟ ਡਿਸੈਂਟ ਅਤੇ ਅਨੁਮਾਨ।',
     data_label: 'ਡਾਟਾ',
     restore: 'ਡਾਟਾ ਵਾਪਸ ਲਿਆਓ',
@@ -734,7 +734,7 @@ window.APP_STRINGS = {
   },
 
   or: {
-    app_title: 'ସବୁଠୁ ଭଲ ରେଖା',
+    v_graph: 'ଗ୍ରାଫ୍', app_title: 'ସବୁଠୁ ଭଲ ରେଖା',
     intro: 'ଦେଖନ୍ତୁ AI କିପରି ଡାଟାରୁ ଏକ ସିଧା ରେଖା ଶିଖେ: ତ୍ରୁଟି, ଲସ୍, ଗ୍ରାଡିଏଣ୍ଟ ଡିସେଣ୍ଟ ଓ ଅନୁମାନ।',
     data_label: 'ଡାଟା',
     restore: 'ଡାଟା ଫେରାଇ ଆଣନ୍ତୁ',
@@ -856,7 +856,7 @@ window.APP_STRINGS = {
   },
 
   ta: {
-    app_title: 'சிறந்த பொருத்தக் கோடு',
+    v_graph: 'வரைபடம்', app_title: 'சிறந்த பொருத்தக் கோடு',
     intro: 'தரவிலிருந்து AI ஒரு நேர்கோட்டை எப்படிக் கற்கிறது என்று பாருங்கள்: பிழை, இழப்பு, கிரேடியன்ட் டிசென்ட், கணிப்பு.',
     data_label: 'தரவு',
     restore: 'தரவை மீட்டெடு',
@@ -978,7 +978,7 @@ window.APP_STRINGS = {
   },
 
   te: {
-    app_title: 'ఉత్తమ సరిపోలిక రేఖ',
+    v_graph: 'గ్రాఫ్', app_title: 'ఉత్తమ సరిపోలిక రేఖ',
     intro: 'డేటా నుంచి AI ఒక సరళ రేఖను ఎలా నేర్చుకుంటుందో చూడండి: దోషం, లాస్, గ్రేడియంట్ డిసెంట్, అంచనాలు.',
     data_label: 'డేటా',
     restore: 'డేటాను తిరిగి తెండి',
@@ -1100,7 +1100,7 @@ window.APP_STRINGS = {
   },
 
   kn: {
-    app_title: 'ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ ರೇಖೆ',
+    v_graph: 'ಗ್ರಾಫ್', app_title: 'ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ ರೇಖೆ',
     intro: 'ಡೇಟಾದಿಂದ AI ಒಂದು ಸರಳ ರೇಖೆಯನ್ನು ಹೇಗೆ ಕಲಿಯುತ್ತದೆ ನೋಡಿ: ದೋಷ, ಲಾಸ್, ಗ್ರೇಡಿಯಂಟ್ ಡಿಸೆಂಟ್ ಮತ್ತು ಅಂದಾಜು.',
     data_label: 'ಡೇಟಾ',
     restore: 'ಡೇಟಾ ಮರಳಿ ತನ್ನಿ',
@@ -1222,7 +1222,7 @@ window.APP_STRINGS = {
   },
 
   ml: {
-    app_title: 'ഏറ്റവും ചേരുന്ന രേഖ',
+    v_graph: 'ഗ്രാഫ്', app_title: 'ഏറ്റവും ചേരുന്ന രേഖ',
     intro: 'ഡാറ്റയിൽ നിന്ന് AI ഒരു നേർരേഖ എങ്ങനെ പഠിക്കുന്നു എന്ന് കാണൂ: പിശക്, ലോസ്, ഗ്രേഡിയന്റ് ഡിസെന്റ്, പ്രവചനം.',
     data_label: 'ഡാറ്റ',
     restore: 'ഡാറ്റ തിരികെ കൊണ്ടുവരിക',
@@ -1344,7 +1344,7 @@ window.APP_STRINGS = {
   },
 
   ur: {
-    app_title: 'بہترین فٹ لکیر',
+    v_graph: 'گراف', app_title: 'بہترین فٹ لکیر',
     intro: 'دیکھیے AI ڈیٹا سے ایک سیدھی لکیر کیسے سیکھتا ہے: غلطی، لاس، گریڈینٹ ڈیسنٹ اور اندازے۔',
     data_label: 'ڈیٹا',
     restore: 'ڈیٹا واپس لائیں',

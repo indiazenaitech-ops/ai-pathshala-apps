@@ -489,7 +489,7 @@
     store.set('draft', editor.value);
     /* On phones the editor is far above the Tables list: show what was added */
     var r = editor.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) EDU.toast('✎ ' + editor.value.slice(Math.max(0, pos - 60), pos).replace(/\s+/g, ' ').trim());
+    if (r.bottom <= 0 || r.top > window.innerHeight) EDU.toast('✎ ' + editor.value.slice(Math.max(0, pos - 60), pos).replace(/\s+/g, ' ').trim());
   }
   function renderSchema() {
     var box = $('#schema');

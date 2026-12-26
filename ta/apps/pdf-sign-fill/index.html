@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pdf-sign-fill/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pdf-sign-fill/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pdf-sign-fill/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/pdf-sign-fill/">
@@ -112,7 +113,7 @@
     .sf-item.sel .sf-h, .sf-item.sel .sf-x { display: grid; }
     .sf-h { right: -14px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); border: 2px solid #fff; cursor: nwse-resize; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
     .sf-h::after { content: ""; width: 10px; height: 10px; margin: auto; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
-    .sf-x { right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--danger); color: #fff; border: 2px solid #fff; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.4); line-height: 1; padding: 0; font-family: system-ui, sans-serif; }
+    .sf-x { right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--danger); color: var(--surface); border: 2px solid #fff; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.4); line-height: 1; padding: 0; font-family: system-ui, sans-serif; }
     body.sf-dragging, body.sf-dragging * { cursor: grabbing !important; }
     .sf-stage-hint { margin: 8px 0 0; }
 
@@ -163,6 +164,9 @@
     #helpBox { margin-top: 16px; }
     #helpBox ul { margin-top: 10px; }
     .mb0 { margin-bottom: 0; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #privacy { margin: 0 0 8px; display: block; } #privacy strong { display: inline; font-size: inherit; }
   </style>
 </head>
 <body>
@@ -170,10 +174,8 @@
 <h1 class="edu-static-title" id="edu-static-title">PDF-இல் கையொப்பமிட்டு நிரப்பு</h1>
     <p class="edu-intro" data-i18n="intro">PDF-இல் இங்கேயே கையொப்பமிடுங்கள், நிரப்புங்கள், முத்திரை வையுங்கள்: உங்கள் கையொப்பத்தை வரையுங்கள் அல்லது தட்டச்சு செய்யுங்கள், எழுத்து, தேதி, டிக், “Self attested” குறிப்பு அல்லது முத்திரை சேர்த்து, படிவக் கட்டங்களை நிரப்புங்கள். கோப்பு உங்கள் சாதனத்தை விட்டு வெளியே போகாது.</p>
 
-    <div class="callout success sf-privacy" id="privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">உங்கள் PDF இந்தச் சாதனத்தை விட்டு வெளியே போகாது.</strong><span data-i18n="privacy_body">வேலை வாய்ப்புக் கடிதம், ஒப்பந்தம், KYC நகல்கள், படிவங்கள் எல்லாம் உங்கள் உலாவிக்குள்ளேயே கையொப்பமிடப்படுகின்றன. எதுவும் பதிவேற்றப்படாது; இந்தப் பக்கத்தை மூடியதும் கோப்பு போய்விடும்.</span></p>
-    </div>
+    <p class="sf-privacy small" id="privacy"><span aria-hidden="true">🔒</span> <strong data-i18n="privacy_title">உங்கள் PDF இந்தச் சாதனத்தை விட்டு வெளியே போகாது.</strong></p>
+    <div class="card" data-edu-pane="how"><p class="mb0"><span data-i18n="privacy_body">வேலை வாய்ப்புக் கடிதம், ஒப்பந்தம், KYC நகல்கள், படிவங்கள் எல்லாம் உங்கள் உலாவிக்குள்ளேயே கையொப்பமிடப்படுகின்றன. எதுவும் பதிவேற்றப்படாது; இந்தப் பக்கத்தை மூடியதும் கோப்பு போய்விடும்.</span></p></div>
 
     <div id="engine" class="sf-engine small" role="status" aria-live="polite">
       <span class="sf-spin" id="engSpin" aria-hidden="true"></span>
@@ -395,7 +397,7 @@
       </aside>
     </div>
 
-    <div class="callout warning sf-legal" id="legal">
+    <div class="callout warning sf-legal" id="legal" data-edu-pane="how">
       <p><strong data-i18n="legal_title">கவனிக்கவும்</strong><span data-i18n="legal_body">இது உங்கள் கையொப்பத்தின் படத்தை PDF-இல் வைக்கிறது. இது IT Act-இன் கீழ் வரும் Digital Signature Certificate (DSC) அல்லது ஆதார் eSign அல்ல. அன்றாடக் காகிதங்களுக்குப் பல அலுவலகங்கள் இதை ஏற்கும், ஆனால் சில தாக்கல்களுக்கு (GST, MCA, வருமான வரி, டெண்டர்) DSC அல்லது eSign தேவை. பெறுபவருக்கு என்ன தேவை என்று கேட்டுக்கொள்ளுங்கள்.</span></p>
     </div>
 

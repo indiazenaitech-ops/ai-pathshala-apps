@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/krutidev-unicode/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/krutidev-unicode/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/krutidev-unicode/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/krutidev-unicode/">
@@ -91,7 +92,7 @@
 
     .kd-check { margin-top: 16px; display: grid; gap: 10px; }
     .kd-status { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-weight: 600; }
-    .kd-status .ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; color: #fff; background: var(--success); }
+    .kd-status .ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; color: var(--surface); background: var(--success); }
     .kd-status.warn .ic { background: var(--danger); }
     .kd-status.busy .ic { background: var(--info); }
     .kd-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); }
@@ -142,13 +143,21 @@
       #printArea pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13pt; line-height: 1.7; margin: 0; }
       #printArea pre.kd-uni { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", serif; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) {
+      .kd-bar { padding: 10px; } .kd-panes { gap: 10px; margin-top: 10px; } .kd-pane { padding: 12px; }
+      .kd-dirwrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .kd-dir button { padding-inline: 8px; font-size: .88rem; }
+      .kd-pane .kd-box { min-height: 0; height: clamp(130px, 22vh, 220px); } .kd-hint { display: none; } .kd-check { margin-top: 10px; padding: 12px; }
+      .kd-tools { gap: 6px; } .kd-tools .btn { padding-inline: 10px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ਕ੍ਰਿਤੀਦੇਵ - ਯੂਨੀਕੋਡ ਕਨਵਰਟਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਪੁਰਾਣੀ ਕ੍ਰਿਤੀਦੇਵ 010 ਟਾਈਪਿੰਗ ਨੂੰ ਯੂਨੀਕੋਡ ਹਿੰਦੀ (Mangal, Nirmala, Noto) ਵਿੱਚ ਬਦਲੋ, ਅਤੇ ਯੂਨੀਕੋਡ ਨੂੰ ਵਾਪਸ ਕ੍ਰਿਤੀਦੇਵ ਵਿੱਚ। ਹਿੰਦੀ, ਮਰਾਠੀ ਅਤੇ ਸੰਸਕ੍ਰਿਤ ਲਈ, ਟਾਈਪ ਜਾਂ ਪੇਸਟ ਕਰਦੇ ਹੀ ਨਤੀਜਾ।</p>
-    <p class="kd-priv"><span class="badge success" data-i18n="privacy">🔒 ਤੁਹਾਡਾ ਟੈਕਸਟ ਅਤੇ ਫ਼ਾਈਲਾਂ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ। ਕਾਨੂੰਨੀ ਅਤੇ ਸਰਕਾਰੀ ਖਰੜਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ।</span></p>
+    <p class="kd-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 ਤੁਹਾਡਾ ਟੈਕਸਟ ਅਤੇ ਫ਼ਾਈਲਾਂ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ। ਕਾਨੂੰਨੀ ਅਤੇ ਸਰਕਾਰੀ ਖਰੜਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ।</span></p>
 
     <section class="card kd-bar no-print" aria-labelledby="dirLabel">
       <span id="dirLabel" class="sr-label" data-i18n="dir_label" hidden>ਦਿਸ਼ਾ</span>
@@ -159,7 +168,7 @@
         </div>
         <button type="button" class="btn kd-swap" id="swap" data-i18n-title="swap_title"><span aria-hidden="true">⇄</span> <span data-i18n="swap">ਉਲਟਾਓ</span></button>
       </div>
-      <div class="kd-opts" role="group" aria-labelledby="optsTitle">
+      <div class="kd-opts" data-edu-pane="settings" role="group" aria-labelledby="optsTitle">
         <span id="optsTitle" data-i18n="opts_title" hidden>ਵਿਕਲਪ</span>
         <label class="check" id="keepOptWrap"><input type="checkbox" id="optKeep"> <span data-i18n="opt_keep">ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ, ਨੰਬਰ, ਈਮੇਲ ਅਤੇ ਲਿੰਕ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਹੀ ਰੱਖੋ</span></label>
         <label class="check" id="sanskritWrap"><input type="checkbox" id="optSanskrit"> <span data-i18n="opt_sanskrit">ਸੰਸਕ੍ਰਿਤ ਟੈਕਸਟ: ਸ਼ਬਦ ਦੇ ਅਖੀਰ ਦਾ % ਹਮੇਸ਼ਾ ਵਿਸਰਗ ਹੈ, ਕੋਲਨ ਨਹੀਂ</span></label>
@@ -219,7 +228,7 @@
       <div class="kd-legend"><span><span class="sw u" aria-hidden="true"></span><span data-i18n="legend_unk">ਲਾਲ: ਨਹੀਂ ਬਦਲਿਆ</span></span><span><span class="sw k" aria-hidden="true"></span><span data-i18n="legend_kept">ਹੇਠਾਂ ਲਕੀਰ: ਜਿਵੇਂ ਸੀ ਉਵੇਂ ਰੱਖਿਆ</span></span></div>
     </section>
 
-    <section class="card callout kd-word" id="wordHelp" style="margin-top:16px">
+    <section class="card callout kd-word" id="wordHelp" data-edu-pane="how">
       <h3 class="mt0" data-i18n="word_title">ਨਤੀਜੇ ਨੂੰ Word, PageMaker ਜਾਂ CorelDRAW ਵਿੱਚ ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ</h3>
       <ol>
         <li data-i18n="word_1">ਨਤੀਜਾ ਕਾਪੀ ਕਰੋ (ਜਾਂ .txt ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ) ਅਤੇ ਆਪਣੇ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਪੇਸਟ ਕਰੋ।</li>
@@ -229,9 +238,9 @@
       </ol>
     </section>
 
-    <p class="small muted kd-shortcuts no-print" data-i18n="shortcuts">ਕੀਬੋਰਡ: Ctrl + Enter ਨਾਲ ਨਤੀਜਾ ਕਾਪੀ ਹੁੰਦਾ ਹੈ। Ctrl + Shift + Enter ਨਾਲ ਦਿਸ਼ਾ ਉਲਟਦੀ ਹੈ।</p>
+    <p class="small muted kd-shortcuts no-print" data-edu-pane="how" data-i18n="shortcuts">ਕੀਬੋਰਡ: Ctrl + Enter ਨਾਲ ਨਤੀਜਾ ਕਾਪੀ ਹੁੰਦਾ ਹੈ। Ctrl + Shift + Enter ਨਾਲ ਦਿਸ਼ਾ ਉਲਟਦੀ ਹੈ।</p>
 
-    <details class="card" id="cheat">
+    <details class="card" id="cheat" data-edu-pane="how">
       <summary data-i18n="cheat_title">ਕ੍ਰਿਤੀਦੇਵ ਕੀ ਚਾਰਟ</summary>
       <div class="kd-cheat-top">
         <p class="muted small mb0" data-i18n="cheat_intro" style="flex:1 1 320px">ਕ੍ਰਿਤੀਦੇਵ 010 ਵਿੱਚ ਕਿਹੜੀ ਕੀ ਨਾਲ ਕਿਹੜਾ ਅੱਖਰ ਬਣਦਾ ਹੈ। ਕ੍ਰਿਤੀਦੇਵ 011, 016, 055 ਅਤੇ DevLys 010 ਵਿੱਚ ਵੀ ਇਹੀ ਕੀਆਂ ਹਨ।</p>
@@ -260,7 +269,7 @@
       <p class="mb0" data-i18n="inside_3">ਕਨਵਰਟਰ ਪਹਿਲਾਂ ਸਭ ਤੋਂ ਲੰਮੇ ਕੀ-ਸਮੂਹ (ਜੁੜੇ ਅੱਖਰ) ਬਦਲਦਾ ਹੈ, ਫਿਰ ਇੱਕ-ਇੱਕ ਕੀ। ਫਿਰ ਸਿਹਾਰੀ ਨੂੰ ਪੂਰੇ ਅੱਖਰ-ਸਮੂਹ ਤੋਂ ਬਾਅਦ ਅਤੇ ਰੇਫ਼ ਨੂੰ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਲੈ ਜਾਂਦਾ ਹੈ। ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਬਿਲਕੁਲ ਉਲਟ ਹੁੰਦਾ ਹੈ।</p>
     </details>
 
-    <div class="row no-print" style="margin-top:16px; justify-content:space-between">
+    <div class="row no-print" data-edu-pane="settings" style="margin-top:16px; justify-content:space-between">
       <span class="tiny muted" data-i18n="saved_local"></span>
       <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset"></button>
     </div>

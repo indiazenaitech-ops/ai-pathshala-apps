@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/notice-circular-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/notice-circular-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/notice-circular-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/notice-circular-maker/">
@@ -94,6 +95,10 @@
       .n-in { font-size: calc(12.5pt * var(--k)); padding: 0; min-height: 0; }
       .a4.bordered .n-in { border: 1.5pt solid #000; margin: 0; padding: 9mm 11mm; min-height: 258mm; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { #form { display: flex; flex-direction: column; gap: 12px; } #form > * { margin-top: 0; } }
+    @media screen and (max-width: 899px) { .layout { gap: 0; } .layout .card { padding: 14px; } #form { gap: 12px; } .privacy { margin: 0 0 8px; } }
   </style>
 </head>
 <body>
@@ -104,7 +109,7 @@
 
     <div class="layout">
       <div class="stack no-print" id="form">
-        <section class="card stack" id="sec-formats">
+        <section class="card stack" id="sec-formats" data-edu-view="sec_details">
           <h2 class="h-sec" data-i18n="sec_formats">तैयार प्रारूप</h2>
           <p class="hint" data-i18n="formats_hint">एक चुनें, फिर शब्द अपने हिसाब से बदल लें।</p>
           <div class="chips" id="tpl-chips"></div>
@@ -114,7 +119,7 @@
           </label>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="sec_org">
           <h2 class="h-sec" data-i18n="sec_org">संस्था</h2>
           <label class="field"><span data-i18n="lbl_org">संस्था का नाम</span><input type="text" id="f-org" maxlength="160" dir="auto" autocomplete="off"></label>
           <label class="field"><span data-i18n="lbl_addr">पता या संपर्क की लाइन (ज़रूरी नहीं)</span><input type="text" id="f-addr" maxlength="240" dir="auto" autocomplete="off"></label>
@@ -126,7 +131,7 @@
           </div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="sec_details">
           <h2 class="h-sec" data-i18n="sec_details">सूचना का विवरण</h2>
           <div class="two">
             <label class="field"><span data-i18n="lbl_ref">संदर्भ संख्या (ज़रूरी नहीं)</span><input type="text" id="f-ref" maxlength="80" dir="auto" autocomplete="off"></label>
@@ -145,7 +150,7 @@
           <label class="field"><span data-i18n="lbl_points">बिंदु (ज़रूरी नहीं, हर लाइन में एक)</span><textarea id="f-points" dir="auto"></textarea></label>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="sec_org">
           <h2 class="h-sec" data-i18n="sec_sign">हस्ताक्षर</h2>
           <div class="two">
             <label class="field"><span data-i18n="lbl_sign">नाम</span><input type="text" id="f-sign" maxlength="120" dir="auto" autocomplete="off"></label>
@@ -155,7 +160,7 @@
         </section>
       </div>
 
-      <div id="side">
+      <div id="side" data-edu-view="sec_preview">
         <section class="card stack no-print" id="sec-preview">
           <h2 class="h-sec" data-i18n="sec_preview">झलक (A4 पन्ना)</h2>
           <p class="callout small" id="sample-note" data-i18n="sample_note">यह नमूना जानकारी है। इसे अपनी जानकारी से बदल लें।</p>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/periodic-table/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/periodic-table/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/periodic-table/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/periodic-table/">
@@ -219,6 +220,9 @@
     #ws .ws-key { break-before: page; }
     #ws .ws-key .ws-table td { height: auto; padding: 3px 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) { #tabs { margin-top: 0 !important; } .pt-card, .pt-detail, #app > section .card { padding: 12px; } .pt-search-f { flex: 1 1 100%; } .pt-legend { gap: 6px; } .cbse-gap { margin-top: 10px; } }
+
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -267,14 +271,14 @@
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
-      <div class="card pt-card" id="pt-card">
+      <div class="card pt-card" id="pt-card" data-edu-view="tab_table">
         <h2 class="pt-print-title" data-i18n="app_title">ପର୍ଯ୍ୟାୟ ସାରଣୀ ଏକ୍ସପ୍ଲୋରର</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
             <label for="pt-search" data-i18n="search_label">ମୌଳିକ ଖୋଜନ୍ତୁ</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <span id="lbl-colour" data-i18n="colour_by">ରଙ୍ଗ କେଉଁ ଆଧାରରେ</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
               <button type="button" data-v="family" data-i18n="by_family">ପରିବାର</button>
@@ -282,11 +286,11 @@
               <button type="button" data-v="state" data-i18n="by_state">ଅବସ୍ଥା</button>
             </div>
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <label for="pt-hl" data-i18n="highlight">ଉଜ୍ଜ୍ୱଳ କରନ୍ତୁ</label>
             <select id="pt-hl"></select>
           </div>
-          <div class="row pt-actions">
+          <div class="row pt-actions" data-edu-pane="settings">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
             <button type="button" class="btn" id="pt-print" data-i18n="print_table">ସାରଣୀ ପ୍ରିଣ୍ଟ କରନ୍ତୁ</button>
           </div>
@@ -301,7 +305,7 @@
         <div class="pt-legend" id="pt-legend"></div>
         <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">କୌଣସି ରଙ୍ଗରେ ଟ୍ୟାପ୍ କଲେ ସେହି ଦଳ ଉଜ୍ଜ୍ୱଳ ହେବ। ପୁଣି ଟ୍ୟାପ୍ କଲେ ସବୁ ଦେଖାଯିବ।</p>
       </div>
-      <div class="card pt-detail" id="detail" aria-live="polite"></div>
+      <div data-edu-view="v_element" class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
 
     <!-- ===== Quiz ===== -->
@@ -359,7 +363,7 @@
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
-          <div class="card">
+          <div data-edu-pane="how" class="card">
             <h3 data-i18n="how_valency_title">ଯୋଜ୍ୟତା କିପରି ବାହାର କରିବେ</h3>
             <p data-i18n="how_valency">ସବୁଠୁ ବାହାର କକ୍ଷର ଇଲେକ୍ଟ୍ରନ ଗଣନ୍ତୁ। 1, 2, 3 ବା 4ଟି ହେଲେ ଯୋଜ୍ୟତା ସେହି ସଂଖ୍ୟା। 5, 6 ବା 7ଟି ହେଲେ 8ରୁ ସେହି ସଂଖ୍ୟା ବିୟୋଗ କଲେ ଯୋଜ୍ୟତା ମିଳେ। କକ୍ଷ ପୂର୍ଣ୍ଣ ହେଲେ (ହିଲିୟମରେ 2, ବାକିରେ 8) ଯୋଜ୍ୟତା 0।</p>
             <p class="callout mb0" data-i18n="valency_eg">ଉଦାହରଣ: କ୍ଲୋରିନ 2, 8, 7। ବାହାର କକ୍ଷରେ 7ଟି ଇଲେକ୍ଟ୍ରନ, ତେଣୁ ଯୋଜ୍ୟତା 8 − 7 = 1। ସୋଡିୟମ (2, 8, 1)ର ଯୋଜ୍ୟତା ମଧ୍ୟ 1, ତେଣୁ ଲୁଣ ହେଉଛି NaCl।</p>
@@ -370,12 +374,12 @@
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
-        <div class="card">
+        <div data-edu-pane="how" class="card">
           <h3 data-i18n="trends_title">ମନେ ରଖିବା ପାଇଁ ଧାରା</h3>
           <ul id="trends"></ul>
         </div>
       </div>
-      <div class="card cbse-gap">
+      <div data-edu-pane="how" class="card cbse-gap">
         <h2 data-i18n="mend_title">ମେଣ୍ଡେଲିଭଙ୍କ ସାରଣୀ ଓ ଆଧୁନିକ ପର୍ଯ୍ୟାୟ ସାରଣୀ</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>

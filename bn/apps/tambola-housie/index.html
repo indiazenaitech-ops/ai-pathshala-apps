@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/tambola-housie/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/tambola-housie/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/tambola-housie/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/tambola-housie/">
@@ -183,7 +184,7 @@
     #callerCard.presenting .board { gap: .7vh; }
     #callerCard.presenting .bc { aspect-ratio: auto; height: min(8.2vh, 5.6vw); min-height: 0; font-size: min(4.2vh, 2.5vw); border-radius: 1vh; }
     #callerCard.presenting .won .badge { font-size: clamp(.9rem, 2.2vh, 1.4rem); }
-    #callerCard.presenting .cl-settings, #callerCard.presenting #manualHint, #callerCard.presenting .order { display: none; }
+    #callerCard.presenting .cl-settings, #callerCard.presenting #newGameBtn, #callerCard.presenting #manualHint, #callerCard.presenting .order { display: none; }
     #callerCard.presenting .cl-head .badge { font-size: clamp(.9rem, 2.4vh, 1.5rem); }
     @media (orientation: portrait) {
       #callerCard.presenting .cl-main { grid-template-columns: minmax(0, 1fr); }
@@ -295,6 +296,18 @@
       #print-root .rules .r-table th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #print-root .rules .r-notes { border-inline-start-color: #000; }
     }
+    /* on a phone the ball, the Next button and the whole board fit one screen */
+    @media (max-width: 899px) {
+      .tb-tabs { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-bottom: 8px; } .tb-tabs::-webkit-scrollbar { display: none; } .tb-tabs button { flex: 1 0 auto; min-height: 44px; padding: 6px 12px; flex-direction: row; white-space: nowrap; } .tk-layout { gap: 0; } #panel-tickets .card, #callerCard { padding: 12px; }
+      #callerCard:not(.presenting) .cl-top { margin-bottom: 6px; } #callerCard:not(.presenting) .cl-title { font-size: 1.05rem; }
+      #callerCard:not(.presenting) .cl-main { gap: 8px; } #callerCard:not(.presenting) .cl-left { display: grid; grid-template-columns: minmax(0, 104px) minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+      #callerCard:not(.presenting) .cl-left > * { grid-column: 1 / -1; } #callerCard:not(.presenting) .cl-left > .cl-now { grid-column: 1; } #callerCard:not(.presenting) .cl-left > .cl-last { grid-column: 2; }
+      #callerCard:not(.presenting) .ball { width: 84px; } #callerCard:not(.presenting) .ball-num { font-size: 2.2rem; } #callerCard:not(.presenting) .cl-info { margin-top: 4px; font-size: .84rem; line-height: 1.25; }
+      #callerCard:not(.presenting) .coins { gap: 5px; } #callerCard:not(.presenting) .coin { width: 36px; height: 36px; font-size: .98rem; border-width: 2px; } #callerCard:not(.presenting) .coin:first-child { width: 42px; height: 42px; }
+      #callerCard:not(.presenting) .cl-head { flex-wrap: nowrap; } #callerCard:not(.presenting) .cl-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #callerCard:not(.presenting) .cl-head .badge { flex: none; } #fsBtn { flex: none; min-width: 44px; } #callerCard:not(.presenting) #fsLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #callerCard:not(.presenting) .cl-main, #callerCard:not(.presenting) .cl-left { row-gap: 6px; } #callerCard:not(.presenting) .cl-counts + .progress { display: none; } #callerCard:not(.presenting) .cl-counts { font-size: .88rem; } #callerCard:not(.presenting) .cl-btns .btn { font-size: .88rem; min-height: 44px; padding: 4px 6px; }
+  #callerCard:not(.presenting) .cl-next { min-height: 50px; padding-block: 6px; font-size: 1.15rem; } #callerCard:not(.presenting) .board { gap: 3px; } #callerCard:not(.presenting) .bc { aspect-ratio: auto; min-height: 0; height: max(26px, calc((var(--edu-h) - 485px) / 9)); }
+    }
   </style>
 </head>
 <body>
@@ -314,7 +327,7 @@
     <section id="panel-tickets" role="tabpanel" aria-labelledby="tab-tickets">
       <div class="tk-layout">
         <div class="stack">
-          <div class="card stack">
+          <div class="card stack" data-edu-view="vw_tickets">
             <h2 data-i18n="h_make">টিকিট বানান</h2>
             <div class="field">
               <label for="party" data-i18n="f_party">পার্টি বা অনুষ্ঠানের নাম</label>
@@ -362,7 +375,7 @@
             <p class="tiny muted mb0" data-i18n="print_tip">পরামর্শ: প্রিন্ট উইন্ডোতে A4 বাছুন, &quot;Fit to page&quot; বন্ধ রাখুন আর ড্যাশ লাইন বরাবর কাটুন। সাদা-কালোতেও টিকিট পরিষ্কার দেখায়।</p>
           </div>
 
-          <div class="card stack">
+          <div class="card stack" data-edu-view="vw_send">
             <h2 class="h-sm" data-i18n="h_send">ফোনে টিকিট পাঠান</h2>
             <p class="hint" data-i18n="send_hint">অতিথিরা নিজের ফোনে খেলতে পারেন: তাঁদের টিকিট নম্বর আর লিংক পাঠান। কিছুই আপলোড হয় না; কোড থেকে টিকিট আবার তৈরি হয়।</p>
             <div class="row send-row">
@@ -376,7 +389,7 @@
           </div>
         </div>
 
-        <div class="card stack" id="previewCard">
+        <div class="card stack" id="previewCard" data-edu-view="h_preview">
           <div class="row spread">
             <h2 class="mb0" data-i18n="h_preview">প্রিভিউ</h2>
             <div class="pg-nav">
@@ -432,7 +445,7 @@
             </details>
           </div>
         </div>
-        <div class="cl-settings" id="clSettings">
+        <div class="cl-settings" id="clSettings" data-edu-pane="settings">
           <div class="set-grid">
             <div class="field"><label for="every" data-i18n="f_every">নিজে থেকে প্রতি</label><select id="every"></select></div>
             <div class="field"><label for="vlang" data-i18n="f_vlang">কণ্ঠের ভাষা</label><select id="vlang"></select></div>
@@ -445,8 +458,8 @@
           </div>
           <p class="callout warning small mb0" id="voiceNote" hidden></p>
           <p class="tiny muted mb0" data-i18n="keys_tip">কিবোর্ড: স্পেস বা N = পরের নম্বর, A = নিজে থেকে চালু/বন্ধ, R = আবার বলুন, F = পূর্ণ পর্দা।</p>
-          <button type="button" class="btn btn-danger" id="newGameBtn"><span aria-hidden="true">🔄</span><span data-i18n="btn_new_game">নতুন গেম (ডাকা নম্বর মুছুন)</span></button>
         </div>
+        <button type="button" class="btn btn-danger" id="newGameBtn" style="margin-top:12px"><span aria-hidden="true">🔄</span><span data-i18n="btn_new_game">নতুন গেম (ডাকা নম্বর মুছুন)</span></button>
       </div>
     </section>
 

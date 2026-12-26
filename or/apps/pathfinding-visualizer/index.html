@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pathfinding-visualizer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pathfinding-visualizer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pathfinding-visualizer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/pathfinding-visualizer/">
@@ -78,7 +79,7 @@
     .pf-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pf-ctrl .chips { margin-inline-start: auto; }
     #run { min-width: 8.2rem; transition: none; }
-    #run[data-mode="run"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #run[data-mode="run"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
     .pf-ctrl2 { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
     .pf-ctrl2 .seg button { min-height: 40px; padding: 6px 12px; }
     .pf-ctrl2 .push { margin-inline-start: auto; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -152,6 +153,7 @@
 
     @media (max-width: 560px) {
       .pf-stage.card, .pf-side .card { padding: 12px; }
+      .pf-stage { gap: 9px; } .pf-msg { min-height: 0; padding-block: 8px; }
       .pf-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stat .num { font-size: 1.2rem; }
       .pf-stats .stat:last-child { grid-column: span 2; }   /* the time ("0.0075 ms") needs more room */
@@ -189,7 +191,7 @@
 
     <div class="pf" id="pf">
       <!-- ============ the board ============ -->
-      <section class="card pf-stage" id="stage" aria-labelledby="alg-lbl">
+      <section class="card pf-stage" data-edu-view="run" id="stage" aria-labelledby="alg-lbl">
         <div class="pf-top">
           <div class="chips" id="algs" role="group" aria-labelledby="alg-lbl">
             <span class="lbl" id="alg-lbl" data-i18n="alg_label">ସର୍ଚ୍ଚ:</span>
@@ -218,7 +220,7 @@
             <button type="button" class="chip" id="tool-erase" data-tool="erase"><span aria-hidden="true">🧽</span> <span data-i18n="tool_erase">ରବର</span></button>
           </div>
         </div>
-        <p class="hint mt0 no-print" id="draw-tip" data-i18n="draw_tip">ଗ୍ରିଡ୍ ଉପରେ ଟାଣି ଆଙ୍କନ୍ତୁ। ସବୁଜ ଆରମ୍ଭ ବା ଲାଲ୍ ଲକ୍ଷ୍ୟକୁ ଟାଣି ଘୁଞ୍ଚାନ୍ତୁ। ସାଧାରଣ ଘରକୁ ଯିବାର ଖର୍ଚ୍ଚ 1, କାଦୁଅର 5।</p>
+        <p class="hint mt0 no-print" data-edu-pane="how" id="draw-tip" data-i18n="draw_tip">ଗ୍ରିଡ୍ ଉପରେ ଟାଣି ଆଙ୍କନ୍ତୁ। ସବୁଜ ଆରମ୍ଭ ବା ଲାଲ୍ ଲକ୍ଷ୍ୟକୁ ଟାଣି ଘୁଞ୍ଚାନ୍ତୁ। ସାଧାରଣ ଘରକୁ ଯିବାର ଖର୍ଚ୍ଚ 1, କାଦୁଅର 5।</p>
 
         <div class="pf-ctrl2 no-print">
           <span class="lbl" id="speed-lbl" data-i18n="speed">ବେଗ</span>
@@ -258,7 +260,7 @@
 
       <!-- ============ side panel ============ -->
       <aside class="pf-side">
-        <section class="card stack" id="info-card" aria-labelledby="ai-name">
+        <section class="card stack" data-edu-view="run" id="info-card" aria-labelledby="ai-name">
           <h2 class="ai-name" id="ai-name"><span class="alg-dot" id="ai-dot" aria-hidden="true"></span><span id="ai-name-txt"></span></h2>
           <p class="ai-p" id="ai-idea"></p>
           <p class="ai-p small"><b data-i18n="how_label">ପରବର୍ତ୍ତୀ ଘର କିପରି ବାଛେ:</b> <span id="ai-pick"></span></p>
@@ -266,7 +268,7 @@
           <p class="ai-p small"><b data-i18n="used_label">କେଉଁଠି ବ୍ୟବହାର ହୁଏ:</b> <span id="ai-used"></span></p>
         </section>
 
-        <section class="card stack no-print" aria-labelledby="grid-h">
+        <section class="card stack no-print" data-edu-view="grid_h" aria-labelledby="grid-h">
           <h2 id="grid-h" data-i18n="grid_h">ଗ୍ରିଡ୍ ତିଆରି କରନ୍ତୁ</h2>
           <div class="gen-grid">
             <button type="button" class="btn" id="gen-maze"><span aria-hidden="true">🌀</span> <span data-i18n="gen_maze">ଗୋଲକଧନ୍ଦା</span></button>
@@ -292,7 +294,7 @@
     </div>
 
     <!-- ============ compare ============ -->
-    <section class="card stack page-sec" id="cmp-card" aria-labelledby="cmp-h">
+    <section class="card stack page-sec" data-edu-view="cmp_btn" id="cmp-card" aria-labelledby="cmp-h">
       <div class="cmp-head">
         <h2 id="cmp-h" class="mb0" data-i18n="cmp_h">ପାଞ୍ଚଟିଯାକର ତୁଳନା</h2>
         <div class="row no-print">
@@ -324,7 +326,7 @@
     </section>
 
     <!-- ============ learn ============ -->
-    <section class="card stack page-sec" aria-labelledby="learn-h">
+    <section class="card stack page-sec" data-edu-pane="how" aria-labelledby="learn-h">
       <h2 id="learn-h" data-i18n="learn_h">ଶିଖନ୍ତୁ: ସର୍ଚ୍ଚ କିପରି କାମ କରେ</h2>
       <p class="learn-p" data-i18n="learn_p">ପ୍ରତ୍ୟେକ ସର୍ଚ୍ଚ ଯାଞ୍ଚ କରିବାକୁ ଥିବା ଘରଗୁଡ଼ିକର ଏକ ଅପେକ୍ଷା ତାଲିକା ରଖେ (ଏହାକୁ ଫ୍ରଣ୍ଟିଅର୍ କୁହାଯାଏ)। ଏହା ତାଲିକାରୁ ଗୋଟିଏ ଘର ବାହାର କରେ, ତାକୁ ଖୋଜେ ଏବଂ ତାର ଖୋଲା ପଡ଼ୋଶୀଙ୍କୁ ତାଲିକାରେ ଯୋଡ଼େ। ଏହି ପାଞ୍ଚଟି ଆଲଗୋରିଦମ୍‌ର ପାର୍ଥକ୍ୟ କେବଳ ଏତିକି: ପରେ କେଉଁ ଘର ବାହାର କରନ୍ତି!</p>
       <h3 data-i18n="glance_h">ଏକ ନଜରରେ</h3>

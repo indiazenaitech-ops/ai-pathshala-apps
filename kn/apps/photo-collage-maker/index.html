@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/photo-collage-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/photo-collage-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/photo-collage-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/photo-collage-maker/">
@@ -39,7 +40,7 @@
     .pc-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
     @media (max-width: 900px) { .pc-split { grid-template-columns: minmax(0, 1fr); } }
     .form h2 { font-size: 1.08rem; margin: 0 0 4px; }
-    .grp + .grp { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 16px; }
+    .grp + .grp { margin-top: 16px; }
     .grp > * + * { margin-top: 10px; }
     .field input[type="text"] { width: 100%; min-height: 42px; }
     .stage-wrap { display: flex; justify-content: center; background: var(--surface-2); border-radius: 12px; padding: 8px; }
@@ -59,13 +60,14 @@
     .file-hide { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
     .tools .btn, .dl .btn { min-height: 44px; }
     #selBox[data-off="1"] .tools, #selBox[data-off="1"] .field { opacity: .5; }
+    @media (max-width: 899px) { #app .pc-split > .card { padding: 12px; } .stage-wrap { padding: 6px; } .pc-split { gap: 10px; } .form .edu-views { margin-bottom: 8px; padding: 2px 0 8px; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಫೋಟೋ ಕೊಲಾಜ್ ಮೇಕರ್</h1>
     <p class="edu-intro" data-i18n="intro">2 ರಿಂದ 9 ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ ಒಂದೇ ಚಿತ್ರ ಮಾಡಿ: WhatsApp, Instagram, ಸ್ಟೋರಿ ಅಥವಾ A4 ಮುದ್ರಣಕ್ಕೆ. ಲೇಔಟ್ ಆಯ್ಕೆ ಮಾಡಿ, ಪ್ರತಿ ಫೋಟೋವನ್ನು ಅದರ ಚೌಕದೊಳಗೆ ಸರಿಸಿ, ಶೀರ್ಷಿಕೆ ಬರೆದು, PNG ಅಥವಾ JPG ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</p>
-    <p style="margin:0 0 12px"><span class="badge success" style="white-space:normal" data-i18n="privacy">ನಿಮ್ಮ ಫೋಟೋಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಯಾವುದೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
+    <p style="margin:0" data-edu-pane="how"><span class="badge success" style="white-space:normal" data-i18n="privacy">ನಿಮ್ಮ ಫೋಟೋಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಯಾವುದೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
 
     <div class="pc-split">
       <section class="card stack">
@@ -78,6 +80,10 @@
         </div>
         <div class="callout accent small" id="note"></div>
         <div class="stage-wrap" id="stageWrap"><canvas id="cv" width="600" height="600" tabindex="0" role="img" data-i18n-aria-label="canvas_label"></canvas></div>
+      </section>
+
+      <section class="card form">
+        <div class="grp" data-edu-view="vw_photos">
         <div class="seg full" id="modeSeg" role="group" data-i18n-aria-label="mode_label">
           <button type="button" data-mode="swap"><span aria-hidden="true">🔀</span> <span data-i18n="mode_swap">ಫೋಟೋ ಜಾಗ ಬದಲಿಸಿ</span></button>
           <button type="button" data-mode="move"><span aria-hidden="true">✋</span> <span data-i18n="mode_move">ಸರಿಸಿ ಮತ್ತು ಜೂಮ್ ಮಾಡಿ</span></button>
@@ -92,10 +98,8 @@
             <button type="button" class="btn btn-sm btn-ghost" id="removeBtn" data-i18n="btn_remove">ಈ ಫೋಟೋ ತೆಗೆಯಿರಿ</button>
           </div>
         </div>
-      </section>
-
-      <section class="card form">
-        <div class="grp">
+        </div>
+        <div class="grp" data-edu-view="sec_layout">
           <h2 data-i18n="sec_layout">ಲೇಔಟ್</h2>
           <div class="lay-grid" id="layouts"></div>
           <div id="stripsWrap" hidden>
@@ -103,7 +107,7 @@
             <div class="seg wrap" id="stripsSeg" role="group" aria-labelledby="stripsLabel" style="margin-top:6px"></div>
           </div>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_layout">
           <h2 data-i18n="sec_shape">ಆಕಾರ</h2>
           <div class="seg wrap" id="shapeSeg" role="group" data-i18n-aria-label="sec_shape">
             <button type="button" data-shape="square" data-i18n="shape_square">ಚೌಕ 1:1</button>
@@ -113,7 +117,7 @@
             <button type="button" data-shape="a4" data-i18n="shape_a4">A4 ಪುಟ</button>
           </div>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="vw_design">
           <label class="field"><span data-i18n="f_gap">ಫೋಟೋಗಳ ನಡುವಿನ ಅಂತರ</span><input type="range" id="gap" min="0" max="60" step="2"></label>
           <label class="field"><span data-i18n="f_round">ದುಂಡು ಮೂಲೆಗಳು</span><input type="range" id="round" min="0" max="100" step="5"></label>
           <div>
@@ -122,7 +126,7 @@
           </div>
           <label class="field"><span data-i18n="f_caption">ಶೀರ್ಷಿಕೆ (ಬೇಕಿದ್ದರೆ)</span><input type="text" id="caption" maxlength="80" class="no-i18n" data-i18n-placeholder="caption_ph" autocomplete="off"></label>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_download">
           <h2 data-i18n="sec_download">ಡೌನ್‌ಲೋಡ್</h2>
           <div class="seg full" id="sizeSeg" role="group" data-i18n-aria-label="f_size">
             <button type="button" data-size="normal" data-i18n="size_normal">ಸಾಮಾನ್ಯ (ಹಂಚಲು)</button>

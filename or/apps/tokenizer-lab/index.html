@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/tokenizer-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/tokenizer-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/tokenizer-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/tokenizer-lab/">
@@ -44,7 +45,7 @@
     @media (min-width: 901px) and (min-height: 600px) { #result-card { position: sticky; top: 66px; max-height: calc(100vh - 80px); overflow-y: auto; } }
     #app > .card, #app > .lab + .card { margin-top: 16px; }
     .card h2 { display: flex; align-items: center; gap: 10px; }
-    .step-no { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     #input { min-height: 120px; font-size: 1.08rem; }
     #own-text { min-height: 110px; }
@@ -144,21 +145,29 @@
       #help { display: none; }
     }
     h1.print-only { font-size: 1.5rem; }
+    .edu-views ~ .card { margin-top: 0 !important; }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) {
+      .lab, .lab-left { gap: 10px; } .lab .card, #cmp-card { padding: 12px; } #input { height: 76px; min-height: 0; } #input-card label { display: none; } .lab .card.stack > * + * { margin-top: 8px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <h1 class="print-only" data-i18n="app_title">ଟୋକେନ୍ ଏକ୍ସପ୍ଲୋରର୍</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">ChatGPT ପରି AI ମଡେଲ୍ ଅକ୍ଷର ବା ଶବ୍ଦ ପଢ଼େ ନାହିଁ, ସେମାନେ ଟୋକେନ୍ ପଢ଼ନ୍ତି। ଯାହା ଇଚ୍ଛା ଲେଖନ୍ତୁ, ନିଜ ଟୋକେନାଇଜର୍‌କୁ ନିଜେ ଶିଖାନ୍ତୁ, ଏବଂ ଦେଖନ୍ତୁ କିଛି ଭାଷାକୁ କାହିଁକି ଅଧିକ ଟୋକେନ୍ ଲାଗେ।</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
       </div>
     </div>
 
-    <div class="lab">
+    <div data-edu-view="v_tokens" class="lab">
       <div class="lab-left">
         <!-- 1. Text -->
         <section class="card stack" id="input-card">
@@ -183,7 +192,7 @@
           </div>
           <p class="callout small mb0" id="mode-note"></p>
 
-          <div id="train-block" class="stack">
+          <div id="train-block" class="stack" data-edu-pane="settings">
             <h3 class="mb0" data-i18n="train_t">ଟୋକେନାଇଜର୍‌କୁ ଶିଖାନ୍ତୁ</h3>
             <div class="no-print">
               <span class="lbl" id="src-lbl" data-i18n="train_src">ତାଲିମ ଲେଖା</span>
@@ -256,7 +265,7 @@
     </div>
 
     <!-- 4. Comparison -->
-    <section class="card stack" id="cmp-card">
+    <section data-edu-view="v_compare" class="card stack" id="cmp-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="cmp_t">ଏକା ଅର୍ଥ, 12ଟି ଭାଷା</span></h2>
       <p class="mb0" id="cmp-intro"></p>
       <div class="legend">
@@ -266,7 +275,7 @@
       <div class="cmp-rows no-i18n" id="cmp-rows"></div>
       <p class="callout accent mb0" id="cmp-summary" aria-live="polite"></p>
       <p class="callout mb0 small" id="cmp-budget" hidden></p>
-      <div class="callout warning">
+      <div class="callout warning" data-edu-pane="how">
         <h3 data-i18n="cmp_why_t">ଏହା କାହିଁକି ସମାନତାର ସମସ୍ୟା?</h3>
         <ul class="mb0" style="margin:0;padding-inline-start:20px">
           <li data-i18n="cmp_why_1">ଟଙ୍କା ନେଉଥିବା AI ସେବାଗୁଡ଼ିକ ପ୍ରତି ଟୋକେନ୍ ପାଇଁ ଟଙ୍କା ନିଅନ୍ତି। ଆପଣଙ୍କ ଭାଷାକୁ 3 ଗୁଣ ଟୋକେନ୍ ଲାଗିଲେ, ସେହି ପ୍ରଶ୍ନ-ଉତ୍ତର 3 ଗୁଣ ମହଙ୍ଗା ପଡ଼େ।</li>
@@ -275,12 +284,12 @@
           <li data-i18n="cmp_why_4">ଏହାର ସମାଧାନ ହେଉଛି ଭାରତୀୟ ଭାଷାରେ ମଧ୍ୟ ଟୋକେନାଇଜର୍ ଶିଖାଇବା। ନୂଆ ମଡେଲ୍ ଏବଂ ଭାରତୀୟ AI ଦଳ ଏହା କରୁଛନ୍ତି, ଯେପରି ସେମାନଙ୍କ ଟୋକେନ୍ ଆମ ଭାଷାରେ ଭଲ ଭାବେ ଖାପ ଖାଏ।</li>
         </ul>
       </div>
-      <p class="muted small mb0" data-i18n="cmp_bytes_note">0 ମର୍ଜରେ ଏତେ ଟୋକେନ୍ କାହିଁକି? ସେତେବେଳେ ପ୍ରତ୍ୟେକ ଟୋକେନ୍ ଗୋଟିଏ ବାଇଟ୍। UTF-8ରେ ଇଂରାଜୀ ଅକ୍ଷର 1 ବାଇଟ୍, ଉର୍ଦ୍ଦୁ ଅକ୍ଷର 2 ବାଇଟ୍, ଏବଂ ଓଡ଼ିଆ, ତାମିଲ୍ ବା ଯେକୌଣସି ଭାରତୀୟ ଲିପିର ଅକ୍ଷର 3 ବାଇଟ୍ ନିଏ।</p>
+      <p class="muted small mb0" data-edu-pane="how" data-i18n="cmp_bytes_note">0 ମର୍ଜରେ ଏତେ ଟୋକେନ୍ କାହିଁକି? ସେତେବେଳେ ପ୍ରତ୍ୟେକ ଟୋକେନ୍ ଗୋଟିଏ ବାଇଟ୍। UTF-8ରେ ଇଂରାଜୀ ଅକ୍ଷର 1 ବାଇଟ୍, ଉର୍ଦ୍ଦୁ ଅକ୍ଷର 2 ବାଇଟ୍, ଏବଂ ଓଡ଼ିଆ, ତାମିଲ୍ ବା ଯେକୌଣସି ଭାରତୀୟ ଲିପିର ଅକ୍ଷର 3 ବାଇଟ୍ ନିଏ।</p>
       <p class="muted small mb0" id="cmp-real" data-i18n="cmp_real">ଏଗୁଡ଼ିକ ଶିଖାଇବା ପାଇଁ ତିଆରି ବହୁତ ଛୋଟ ଟୋକେନାଇଜର୍, ତେଣୁ ପ୍ରକୃତ AI ମଡେଲରେ ସଂଖ୍ୟା ଅଲଗା ହୁଏ। କିନ୍ତୁ ପ୍ରକୃତ ଟୋକେନାଇଜର୍ ଉପରେ ହୋଇଥିବା ଅଧ୍ୟୟନରେ ମଧ୍ୟ ଏହି ଢାଞ୍ଚା ଦେଖାଯାଇଛି: ଅନେକ ଭାରତୀୟ ଭାଷାକୁ ଇଂରାଜୀ ଅପେକ୍ଷା ଅଧିକ ଟୋକେନ୍ ଲାଗେ, ଏବଂ ଟୋକେନାଇଜର୍ ଭାରତୀୟ ଭାଷାର ଅଧିକ ଲେଖାରୁ ଶିଖିଲେ ଏହି ଫରକ କମିଯାଏ।</p>
     </section>
 
     <!-- Inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">ଭିତରେ କ’ଣ ହେଉଛି?</h2>
       <div class="grid-2 inside-grid">
         <div class="panel stack">

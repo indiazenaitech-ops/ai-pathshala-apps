@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/chart-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/chart-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/chart-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/chart-maker/">
@@ -53,7 +54,7 @@
     .cm-side, .cm-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     @media (min-width: 1000px) {
       .cm-layout { grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); }
-      .cm-main { position: sticky; top: 12px; }
+      .cm-main { position: sticky; top: calc(var(--edu-head) + 12px); }
       .cm-side { order: 0; }
     }
     .cm-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
@@ -90,6 +91,11 @@
     .cm-drop.over { outline: 3px dashed var(--primary); outline-offset: 4px; }
     .cm-sw { display: inline-flex; gap: 2px; vertical-align: middle; margin-inline-start: 6px; }
     .cm-sw i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    @media screen and (max-width: 899px) {
+      .cm-privacy { margin: 0 0 8px; font-size: .84rem; } .cm-layout, .cm-side, .cm-main { gap: 0; } .cm-helper { margin-top: 10px; }
+      .cm-main > .card, .cm-side > .card { padding: 12px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .cm-types button { font-size: .72rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -121,7 +127,7 @@
 
     <div class="cm-layout">
       <div class="cm-main">
-        <section class="card stack" aria-labelledby="h-chart">
+        <section class="card stack" data-edu-view="chart_title" aria-labelledby="h-chart">
           <h2 id="h-chart" class="sr-only" data-i18n="chart_title">چارٹ</h2>
           <div class="cm-types" id="types" role="group" data-i18n-aria-label="chart_type"></div>
           <div class="cm-stage" id="stage" role="img" aria-live="polite"></div>
@@ -135,7 +141,7 @@
             <button type="button" class="btn" id="svg" data-i18n="dl_svg">SVG ڈاؤن لوڈ</button>
           </div>
         </section>
-        <section class="card stack cm-helper" aria-labelledby="h-helper">
+        <section class="card stack cm-helper" data-edu-view="chart_title" aria-labelledby="h-helper">
           <h2 id="h-helper" class="mb0" data-i18n="helper_title">کون سا چارٹ استعمال کروں؟</h2>
           <div class="row">
             <label class="sr-only" for="goal" data-i18n="helper_title">کون سا چارٹ استعمال کروں؟</label>
@@ -153,7 +159,7 @@
       </div>
 
       <div class="cm-side">
-        <section class="card stack cm-drop" id="data-card" aria-labelledby="h-data">
+        <section class="card stack cm-drop" data-edu-view="data_title" id="data-card" aria-labelledby="h-data">
           <div class="row spread">
             <h2 id="h-data" class="mb0" data-i18n="data_title">آپ کا ڈیٹا</h2>
             <button type="button" class="btn btn-sm btn-danger" id="reset" data-i18n="reset"></button>
@@ -186,7 +192,7 @@
           </details>
         </section>
 
-        <section class="card stack" aria-labelledby="h-opts">
+        <section class="card stack" data-edu-view="opts_title" aria-labelledby="h-opts">
           <h2 id="h-opts" class="mb0" data-i18n="opts_title">لیبل اور انداز</h2>
           <div class="cm-opts">
             <div class="field wide"><label for="o-title" data-i18n="o_title">چارٹ کا عنوان</label><input id="o-title" type="text" class="no-i18n" autocomplete="off"></div>

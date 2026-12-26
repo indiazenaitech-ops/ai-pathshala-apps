@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/fraction-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/fraction-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/fraction-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/fraction-lab/">
@@ -296,6 +297,16 @@
 
     /* ---------- print ---------- */
     #worksheet { display: none; }
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .fl-toolbar { margin-bottom: 10px; } .fl-panel .card { padding: 12px; } .fl-panel > * + * { margin-top: 10px; } .fl-two { gap: 10px; }
+      #p-build .fl-two > .card:last-child { order: -1; } .fl-view { min-height: 0; padding: 0; } .fl-view-pie svg { max-width: min(250px, calc(var(--edu-h) * .34)); }
+      .fl-panel h2 { font-size: 1.1rem; } .fl-lbl { margin-bottom: 5px; }
+      .fl-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fl-presets .chip { flex: none; }
+      .fl-facts { gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .fl-fact .fl-math { font-size: 1.25rem; }
+    }
+
     @media print {
       .fl-toolbar, .fl-help, .fl-sb, .fl-modes, .fl-presets, .fl-opts, .fl-btns, .fl-guess, .fl-chips, .fl-score, .fl-range input { display: none !important; }
       input.fl-in { border: 0; }
@@ -321,6 +332,12 @@
       .fl-ws .fl-svg .pt { fill: #fff; stroke: #000; }
       .fl-ws .fl-svg .s1 { fill: #9a9a9a; }
     }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      /* the question, or the picture, before what sets it */
+      #p-practice .fl-two > .card:last-child, #a-work > .card:last-child, #p-equiv .fl-two > .card:last-child { order: -1; }
+      .fl-wall { gap: 3px; } .fl-wcells { height: 24px; } #p-equiv .fl-eqmodels figure svg { max-width: 130px; } #p-equiv .fl-eqmodels figure { text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -337,7 +354,7 @@
         <button type="button" role="tab" id="tab-line" data-tab="line" aria-controls="p-line"><span aria-hidden="true">📏</span><span data-i18n="tab_line">സംഖ്യാരേഖ</span></button>
         <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="p-practice"><span aria-hidden="true">✏️</span><span data-i18n="tab_practice">പരിശീലനം</span></button>
       </div>
-      <div class="fl-tools">
+      <div class="fl-tools" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="fs-btn"><span aria-hidden="true">⛶</span><span data-i18n="fullscreen"></span></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-all"><span aria-hidden="true">↺</span><span data-i18n="reset"></span></button>
       </div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/spam-classifier-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/spam-classifier-lab/">
@@ -43,7 +44,7 @@
     #app > * + * { margin-top: 16px; }
     .card h2 { display: flex; align-items: center; gap: 10px; }
     .card h2 > span:not(.step-no) { flex: 1 1 auto; min-width: 0; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     .mb0 { margin-bottom: 0; }
     .print-title { display: none; }
@@ -172,7 +173,7 @@
     .peek-tools .seg button { min-height: 40px; }
     .peek td.n, .peek th.n { text-align: end; font-variant-numeric: tabular-nums; }
     .peek td.w { font-weight: 600; white-space: nowrap; }
-    .peek td.w, .maths td.w { max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
+    .peek td.w, .maths td.w { min-width: 5.5rem; max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
     .mist-text, .msg-text, #maths-body p { overflow-wrap: anywhere; }
     .peek th { white-space: normal; vertical-align: bottom; }
     .peek .zero { color: var(--muted); opacity: .6; }
@@ -227,14 +228,22 @@
       #help, #exp, .no-print, details:not([open]) { display: none !important; }
       .msg-del { display: none; }
     }
+    .edu-views ~ .card { margin-top: 0 !important; }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) {
+      .stack.card { padding: 12px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <h1 class="print-title" data-i18n="app_title">ସ୍ପାମ୍ ଚିହ୍ନିବା AI</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">କେବଳ ଶବ୍ଦ ଗଣି କମ୍ପ୍ୟୁଟରକୁ ସ୍ପାମ୍ ଓ ପ୍ରକୃତ ମେସେଜ୍ ଅଲଗା କରିବା ଶିଖାନ୍ତୁ (Naive Bayes)। ଗଣିତର ପ୍ରତି ପାହାଚ ଦେଖନ୍ତୁ, ତା’ପରେ ତାକୁ ଠକିବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ।</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="proj-btn" aria-pressed="false"><span aria-hidden="true">📽️ </span><span data-i18n="projector">ପ୍ରୋଜେକ୍ଟର ମୋଡ୍</span></button>
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -242,7 +251,7 @@
     </div>
 
     <!-- 1. Check a message -->
-    <section class="card stack" id="check-card">
+    <section data-edu-view="v_check" class="card stack" id="check-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">ମେସେଜ୍ ଯାଞ୍ଚ କରନ୍ତୁ</span></h2>
       <div>
         <label for="msg" class="lbl" data-i18n="msg_label">ମେସେଜ୍ ଲେଖନ୍ତୁ ବା ପେଷ୍ଟ କରନ୍ତୁ</label>
@@ -275,7 +284,7 @@
           <span><span class="sw" style="--sc: var(--ham)"></span><span data-i18n="lbl_ham">ସ୍ପାମ୍ ନୁହେଁ</span></span>
           <span><span class="sw" style="--sc: var(--border)"></span><span data-i18n="new_word">ନୂଆ ଶବ୍ଦ, ଛାଡିଲା</span></span>
         </div>
-        <details id="maths" open>
+        <details id="maths">
           <summary data-i18n="maths_t">ପାହାଚ ପରେ ପାହାଚ: ଗଣିତ</summary>
           <div class="stack" id="maths-body"></div>
         </details>
@@ -284,7 +293,7 @@
     </section>
 
     <!-- 2. Teach it -->
-    <section class="card stack" id="data-card">
+    <section data-edu-view="v_msgs" class="card stack" id="data-card">
       <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">ଶିଖାନ୍ତୁ: ଟ୍ରେନିଂ ମେସେଜ୍</span></h2>
       <p class="muted small mb0" data-i18n="step2_hint">ଫିଲ୍ଟର କେବଳ ଏହି ମେସେଜ୍‌ରୁ ଶିଖେ। ନିଜ ମେସେଜ୍ ଯୋଡନ୍ତୁ, କିଛି ହଟାନ୍ତୁ, ଆଉ ଉପର ରାୟ ତୁରନ୍ତ ବଦଳିବା ଦେଖନ୍ତୁ।</p>
       <div class="labs">
@@ -331,7 +340,7 @@
     </section>
 
     <!-- 3. How good is it? -->
-    <section class="card stack" id="eval-card">
+    <section data-edu-view="v_test" class="card stack" id="eval-card">
       <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">ଏହା କେତେ ଭଲ? ନିରପେକ୍ଷ ଟେଷ୍ଟ</span></h2>
       <label class="check no-print"><input type="checkbox" id="holdout-chk"><span data-i18n="holdout_label">ନମୁନା ମେସେଜ୍‌ର 25% ଟେଷ୍ଟ ପାଇଁ ଅଲଗା ରଖନ୍ତୁ, ଯେଉଁଥିରୁ ଫିଲ୍ଟର କେବେ ଶିଖେ ନାହିଁ</span></label>
       <div class="stats">
@@ -378,7 +387,7 @@
     </section>
 
     <!-- 4. Peek inside -->
-    <section class="card stack" id="peek-card">
+    <section data-edu-view="v_words" class="card stack" id="peek-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="peek_t">ଭିତରକୁ ଚାହାଁନ୍ତୁ: ଶବ୍ଦ ଗଣନା ହିଁ ପୂରା ମଡେଲ୍</span></h2>
       <p class="muted small mb0" data-i18n="peek_note">ଟ୍ରେନିଂ ମାନେ କେବଳ ଗଣନା। ଫିଲ୍ଟର ଯାହା ଜାଣେ, ସବୁ ଏହି ସାରଣୀରେ ଅଛି।</p>
       <p class="formula" data-i18n="formula_word">P(ଶବ୍ଦ | ଶ୍ରେଣୀ) = (ସେହି ଶ୍ରେଣୀରେ ଶବ୍ଦଟି କେତେଥର ଆସିଛି + 1) ÷ (ସେହି ଶ୍ରେଣୀର ମୋଟ ଶବ୍ଦ + V)</p>
@@ -397,7 +406,7 @@
     </section>
 
     <!-- 5. What is happening inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">ଭିତରେ କ’ଣ ହେଉଛି?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="in1_t">ଏହା କେବଳ ଶବ୍ଦ ଗଣେ</span></h3><p data-i18n="in1">ଟ୍ରେନିଂ ମାନେ ଗଣନା: ପ୍ରତି ଶବ୍ଦ ସ୍ପାମ୍ ମେସେଜ୍‌ରେ କେତେଥର ଆସେ, ଆଉ ପ୍ରକୃତରେ କେତେଥର? “ଲଟେରୀ” ସ୍ପାମ୍‌ରେ ଜମେ, “ହୋମୱାର୍କ” ପ୍ରକୃତରେ।</p></div>

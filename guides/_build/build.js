@@ -442,7 +442,7 @@ function writeIfChanged(rel, content) {
   const file = path.join(ROOT, rel);
   try { if (fs.readFileSync(file, 'utf8') === content) return false; } catch (e) { }
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file + '.tmp', content); fs.renameSync(file + '.tmp', file);
+  fs.writeFileSync(file + '.tmp', content); require('../../tools/swap_file.js')(file + '.tmp', file);
   return true;
 }
 let changed = 0, pages = 0;

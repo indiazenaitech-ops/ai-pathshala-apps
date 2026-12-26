@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/periodic-table/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/periodic-table/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/periodic-table/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/periodic-table/">
@@ -219,6 +220,9 @@
     #ws .ws-key { break-before: page; }
     #ws .ws-key .ws-table td { height: auto; padding: 3px 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) { #tabs { margin-top: 0 !important; } .pt-card, .pt-detail, #app > section .card { padding: 12px; } .pt-search-f { flex: 1 1 100%; } .pt-legend { gap: 6px; } .cbse-gap { margin-top: 10px; } }
+
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -267,14 +271,14 @@
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
-      <div class="card pt-card" id="pt-card">
+      <div class="card pt-card" id="pt-card" data-edu-view="tab_table">
         <h2 class="pt-print-title" data-i18n="app_title">தனிம வரிசை அட்டவணை ஆய்வு</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
             <label for="pt-search" data-i18n="search_label">தனிமத்தைத் தேடு</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <span id="lbl-colour" data-i18n="colour_by">நிறம் எதன்படி</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
               <button type="button" data-v="family" data-i18n="by_family">குடும்பம்</button>
@@ -282,11 +286,11 @@
               <button type="button" data-v="state" data-i18n="by_state">நிலை</button>
             </div>
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <label for="pt-hl" data-i18n="highlight">முன்னிலைப்படுத்து</label>
             <select id="pt-hl"></select>
           </div>
-          <div class="row pt-actions">
+          <div class="row pt-actions" data-edu-pane="settings">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
             <button type="button" class="btn" id="pt-print" data-i18n="print_table">அட்டவணையை அச்சிடு</button>
           </div>
@@ -301,7 +305,7 @@
         <div class="pt-legend" id="pt-legend"></div>
         <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">ஒரு நிறத்தைத் தொட்டால் அந்தக் குழு முன்னிலைப்படும். மீண்டும் தொட்டால் அனைத்தும் தெரியும்.</p>
       </div>
-      <div class="card pt-detail" id="detail" aria-live="polite"></div>
+      <div data-edu-view="v_element" class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
 
     <!-- ===== Quiz ===== -->
@@ -359,7 +363,7 @@
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
-          <div class="card">
+          <div data-edu-pane="how" class="card">
             <h3 data-i18n="how_valency_title">இணைதிறனைக் கண்டறிவது எப்படி</h3>
             <p data-i18n="how_valency">வெளிக்கூட்டில் உள்ள எலக்ட்ரான்களை எண்ணுங்கள். 1, 2, 3 அல்லது 4 என்றால் இணைதிறன் அதே எண். 5, 6 அல்லது 7 என்றால் 8 இலிருந்து அந்த எண்ணைக் கழித்தால் இணைதிறன் கிடைக்கும். கூடு நிரம்பியிருந்தால் (ஹீலியத்தில் 2, மற்றவற்றில் 8) இணைதிறன் 0.</p>
             <p class="callout mb0" data-i18n="valency_eg">எடுத்துக்காட்டு: குளோரின் 2, 8, 7. வெளிக்கூட்டில் 7 எலக்ட்ரான்கள், எனவே இணைதிறன் 8 − 7 = 1. சோடியத்தின் (2, 8, 1) இணைதிறனும் 1; அதனால்தான் உப்பு NaCl.</p>
@@ -370,12 +374,12 @@
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
-        <div class="card">
+        <div data-edu-pane="how" class="card">
           <h3 data-i18n="trends_title">நினைவில் கொள்ள வேண்டிய போக்குகள்</h3>
           <ul id="trends"></ul>
         </div>
       </div>
-      <div class="card cbse-gap">
+      <div data-edu-pane="how" class="card cbse-gap">
         <h2 data-i18n="mend_title">மெண்டலீஃபின் அட்டவணையும் நவீன தனிம வரிசை அட்டவணையும்</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>

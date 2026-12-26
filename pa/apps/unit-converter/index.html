@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/unit-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/unit-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/unit-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/unit-converter/">
@@ -187,6 +188,18 @@
     .edu-fullscreen-on body { font-size: 19px; }
     .edu-fullscreen-on .uc-result .math { font-size: clamp(2rem, 4.5vw, 3.2rem); }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 939px) { .uc-main .edu-views, .uc-main .edu-views-mark { order: 1; } .uc-conv { order: 0; } }
+    @media screen and (max-width: 899px) {
+      .uc-main { gap: 10px; margin-top: 10px; } .uc-main .edu-views { margin: 0; } #app > section .card { padding: 12px; } .uc-cats-card { padding: 8px 12px !important; } #cats-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .uc-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .uc-cats .chip { flex: none; }
+      .uc-conv h2 { font-size: 1.1rem; margin-bottom: 8px; } .uc-gap { margin-top: 10px; }
+    }
+    @media screen and (max-width: 639px) {
+      .uc-io { gap: 6px; } .uc-side { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding: 8px 10px; gap: 4px 8px; align-items: center; } .uc-side > label { grid-column: 1 / -1; font-size: .88rem; } .uc-inrow input { font-size: 1.45rem; min-height: 48px; }
+      .uc-swap { width: 44px; height: 44px; min-height: 44px; margin: -8px 0; z-index: 1; }
+    }
+
     @media print {
       .uc-tabs, .uc-cats-card, .uc-actions, .uc-swap, .uc-pm, .uc-ex, .uc-try-title, .uc-num-ctrl, .uc-reveal, #quiz-note, details.card, .edu-intro, .say { display: none !important; }
       .uc-main { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
@@ -202,6 +215,13 @@
       .uc-pv th { overflow-wrap: anywhere; }
       .scroll-x { overflow: visible; }
       .uc-big, .uc-sys.intl .uc-big { color: #000; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 900px) { .uc-cmp td > div { display: inline-block; margin-inline-start: 12px; } .uc-cmp button.rowbtn { display: inline-block; } }
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
+      /* the cards of the number to swipe, the number stays in sight */
+      #num-out { display: grid; gap: 10px; margin-top: 10px; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; align-items: start; padding-bottom: 6px; } #num-out > .grid-2 { display: contents; } #num-out .card { min-width: 0; margin: 0; scroll-snap-align: center; } #num-out > #quiz-note { margin: 0; grid-row: 1; grid-column: 1; } #num-out .card { grid-row: 2; }
     }
   </style>
 </head>
@@ -260,7 +280,7 @@
             </div>
           </section>
 
-          <section class="card uc-try">
+          <section data-edu-view="try_title" class="card uc-try">
             <h2 class="uc-h uc-try-title" data-i18n="try_title">ਕੋਈ ਉਦਾਹਰਨ ਅਜ਼ਮਾਓ</h2>
             <div class="uc-ex" id="examples"></div>
             <div class="callout">
@@ -271,14 +291,14 @@
         </div>
 
         <div class="uc-col">
-          <section class="card uc-stepcard" aria-labelledby="steps-h">
+          <section data-edu-view="steps_title" class="card uc-stepcard" aria-labelledby="steps-h">
             <h2 class="uc-h" id="steps-h" data-i18n="steps_title">ਕਦਮ-ਦਰ-ਕਦਮ</h2>
             <ol class="uc-steps" id="steps" aria-live="polite"></ol>
             <p class="muted uc-hint" id="hint"></p>
             <div class="uc-callouts uc-gap" id="special"></div>
           </section>
 
-          <section class="card uc-allcard">
+          <section data-edu-view="all_units_title" class="card uc-allcard">
             <h2 class="uc-h" data-i18n="all_units_title">ਇਹੀ ਮੁੱਲ ਹਰ ਇਕਾਈ ਵਿੱਚ</h2>
             <p class="muted small no-print" data-i18n="all_units_hint">ਕਿਸੇ ਕਤਾਰ ’ਤੇ ਟੈਪ ਕਰਕੇ ਉਸ ਇਕਾਈ ਵਿੱਚ ਬਦਲੋ।</p>
             <div class="scroll-x">

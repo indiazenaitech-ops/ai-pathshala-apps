@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/rent-receipt-maker/">
@@ -137,17 +138,31 @@
       body { background: #fff; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #sampleBanner { margin-bottom: 12px; }
+    @media screen and (max-width: 899px) {
+      .rr-tabs { gap: 6px; margin-bottom: 8px; } .rr-tabs button { min-height: 44px; font-size: .9rem; } #sampleBanner { padding: 8px 12px; font-size: .9rem; margin-bottom: 8px; }
+      .rr-split { gap: 0; } .rr-split .stack { gap: 12px; } .rr-split .card { padding: 14px; } .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; }
+      #p-rec .form:not(:has(.grp:not(.edu-view-off))) { display: none; } .pv-col { margin-top: 12px; }
+      .rr-split:has(:is(.grp[data-edu-view="sec_people"], .grp[data-edu-view="sec_pay"]):not(.edu-view-off)) #sumCard { display: none; }
+    }
+    @media screen and (min-width: 900px) { .edu-views-wide .rr-split { gap: 0 16px; } .edu-views-wide .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; } .edu-views-wide #p-rec .form:not(:has(.grp:not(.edu-view-off))) { display: none; } }
+    @media screen and (min-width: 981px) {   /* the receipts stay beside every part of the form */
+      .edu-views-wide #preview.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="v_preview"] { display: none; }
+      .pv-col { top: 126px; max-height: calc(100vh - 138px); }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ভাড়ার রসিদ মেকার (HRA)</h1>
     <p class="edu-intro" data-i18n="intro">HRA-র জন্য সারা বছরের মাসিক ভাড়ার রসিদ একসঙ্গে বানান: ভাড়া বদল, বাড়িওয়ালার PAN, কথায় টাকার অঙ্ক আর রেভিনিউ স্ট্যাম্পের ঘর সহ। একটি A4 পাতায় 3টি রসিদ প্রিন্ট করুন বা PDF সেভ করুন, আর দেখুন আপনার HRA-র কতটা করমুক্ত।</p>
-    <p class="rr-priv"><span class="badge success" data-i18n="privacy">🔒 নাম, ঠিকানা আর টাকার অঙ্ক এই ডিভাইস থেকে বাইরে যায় না। আপনার তথ্য শুধু এই ব্রাউজারেই সেভ হয়।</span></p>
+    <p class="rr-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 নাম, ঠিকানা আর টাকার অঙ্ক এই ডিভাইস থেকে বাইরে যায় না। আপনার তথ্য শুধু এই ব্রাউজারেই সেভ হয়।</span></p>
 
     <div id="sampleBanner" class="callout accent no-print" hidden><span data-i18n="sample_banner">এগুলো নমুনা তথ্য। নিচে নিজের নাম, ঠিকানা আর ভাড়া লিখুন।</span></div>
 
-    <div class="rr-tabs no-print" role="tablist" id="tabs" style="margin-top:12px">
+    <div class="rr-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-rec" data-tab="rec" aria-controls="p-rec"><span aria-hidden="true">🧾</span><span data-i18n="tab_rec">ভাড়ার রসিদ</span></button>
       <button type="button" role="tab" id="tab-hra" data-tab="hra" aria-controls="p-hra"><span aria-hidden="true">🧮</span><span data-i18n="tab_hra">HRA ক্যালকুলেটর</span></button>
     </div>
@@ -157,7 +172,7 @@
       <div class="rr-split">
         <div class="stack">
           <section class="card form">
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_people">
               <h2 data-i18n="sec_people">ভাড়াটে ও বাড়িওয়ালা</h2>
               <div class="set-pick">
                 <label class="f"><span class="lbl" data-i18n="saved_sets">সেভ করা ভাড়াটে</span><select id="setPick" class="no-i18n"></select></label>
@@ -175,7 +190,7 @@
               </div>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_period">
               <h2 data-i18n="sec_period">মাস ও ভাড়া</h2>
               <label class="f"><span class="lbl" data-i18n="tax_year">কর বছর</span><select id="ty"></select></label>
               <div class="two">
@@ -188,7 +203,7 @@
               <span class="hint" data-i18n="change_hint">বছরের মাঝে ভাড়া বেড়েছে (বা কমেছে)? বদল যোগ করুন: সেই মাস থেকে প্রতি মাসে নতুন ভাড়া ধরা হবে।</span>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_pay">
               <h2 data-i18n="sec_pay">পেমেন্ট ও রসিদ</h2>
               <div class="f">
                 <span class="lbl" id="modeLbl" data-i18n="mode">ভাড়া কীভাবে দেওয়া</span>
@@ -260,7 +275,7 @@
           </section>
         </div>
 
-        <div class="pv-col" id="preview">
+        <div class="pv-col" id="preview" data-edu-view="v_preview">
           <h2 class="small muted" style="margin:0 0 6px" data-i18n="preview_title">রসিদের প্রিভিউ</h2>
           <div class="pv-wrap" id="pvWrap"><div class="pages no-i18n" id="pages"></div></div>
         </div>
@@ -291,7 +306,7 @@
     </section>
 
     <!-- ================= RULES ================= -->
-    <section class="card rules no-print" style="margin-top:16px" id="rules">
+    <section class="card rules no-print" data-edu-pane="how" id="rules">
       <h2 id="rulesTitle"></h2>
       <ul>
         <li data-i18n="rule_regime">HRA শুধু পুরোনো ব্যবস্থায় করমুক্ত। নতুন (ডিফল্ট) ব্যবস্থায় পুরো HRA-তে কর লাগে, তাই রসিদ কাজে লাগে শুধু পুরোনো ব্যবস্থা বেছে নিলে।</li>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">તમારું રાજ્ય / કેન્દ્રશાસિત પ્રદેશ</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">આ કેટલું મોટું છે?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">માપ: ક્રિકેટ પિચ 22 વાર × 10 ફૂટ (660 ચો. ફૂટ), બેડમિન્ટન કોર્ટ 13.4 મી × 6.1 મી, 2BHK ફ્લેટ આશરે 900 ચો. ફૂટ, કબડ્ડી મેદાન 13 મી × 10 મી, ફૂટબોલ મેદાન 105 મી × 68 મી.</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">એ જ ક્ષેત્રફળ દરેક એકમમાં</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">ધ્યાન રાખો: વીઘા, બીઘા, કઠ્ઠા જેવા જૂના માપ રાજ્ય પ્રમાણે, અને જિલ્લા પ્રમાણે પણ બદલાય છે. દસ્તાવેજ કે નોંધણી માટે તમારા જમીન રેકોર્ડ (7/12 ના ઉતારા, 8-અ, પટ્ટો) ને જ માનો અને તલાટી કે મામલતદાર કચેરીમાં પૂછો.</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">ધ્યાન રાખો: વીઘા, બીઘા, કઠ્ઠા જેવા જૂના માપ રાજ્ય પ્રમાણે, અને જિલ્લા પ્રમાણે પણ બદલાય છે. દસ્તાવેજ કે નોંધણી માટે તમારા જમીન રેકોર્ડ (7/12 ના ઉતારા, 8-અ, પટ્ટો) ને જ માનો અને તલાટી કે મામલતદાર કચેરીમાં પૂછો.</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">તાજેતરના</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">પ્લોટ લેવો છે? કાગળનું માપ લખો, રાજ્ય પસંદ કરો અને તેને ચોરસ ફૂટ, ચોરસ વાર અને એકરમાં જુઓ. &quot;કિંમત&quot; માં ભાવ લખીને કુલ રકમ લાખ-કરોડમાં જુઓ અને બે પ્લોટનો ચોરસ ફૂટ દીઠ ભાવ સરખાવો.</li><li data-i18n="tip_farmer">ખેડૂતો: તમારો વીઘો કે ગુંઠા પસંદ કરો અને એ જ જમીન એકર અને હેક્ટરમાં જુઓ (7/12 અને સરકારી યોજનામાં હેક્ટર-આર હોય છે).</li><li data-i18n="tip_custom">તમારા ગામનો વીઘો (કે બીજું માપ) જુદો હોય તો &quot;મારું પોતાનું માપ&quot; પસંદ કરો અને તે કેટલા ચોરસ ફૂટ છે તે લખો. ઍપ તે યાદ રાખે છે.</li><li data-i18n="tip_plot">વાંકી બાજુવાળો પ્લોટ? &quot;ચાર બાજુ&quot; પસંદ કરો અને ટેપથી ચારેય બાજુ અને એક વિકર્ણ માપો. ઍપ તેને બે ત્રિકોણમાં વહેંચીને સરવાળો કરે છે.</li><li data-i18n="tip_class">વર્ગ પ્રવૃત્તિ: જૂથમાં ટેપથી શાળાનું મેદાન કે વર્ગખંડ માપો. તેનું ક્ષેત્રફળ કાઢો, ક્રિકેટ પિચ સાથે સરખાવો અને શોધો કે આવાં કેટલાં મેદાન મળીને એક એકર થાય.</li><li data-i18n="tip_share">પરિણામ કૉપી કરો અથવા WhatsApp પર મોકલો. લિંક બીજા ફોન પર એ જ હિસાબ ખોલે છે.</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

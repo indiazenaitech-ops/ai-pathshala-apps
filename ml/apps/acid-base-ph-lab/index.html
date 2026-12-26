@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/acid-base-ph-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/acid-base-ph-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/acid-base-ph-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/acid-base-ph-lab/">
@@ -201,6 +202,13 @@
     :root[lang="ur"] .sub-chip .nm, :root[lang="ur"] .cmp li, :root[lang="ur"] .ind-why, :root[lang="ur"] .salt-why, :root[lang="ur"] .opt { line-height: 1.9; }
     :root[lang="ur"] .ph-seg, :root[lang="ur"] .ph-keys button, :root[lang="ur"] .ph-big .num, :root[lang="ur"] .ph-now, :root[lang="ur"] .final-score, :root[lang="ur"] .sub-chip .ph { font-family: "Noto Sans", system-ui, "Segoe UI", sans-serif; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      #app > section .card { padding: 12px; } #app > section.stack > * + * { margin-top: 10px; } .lab-grid, .titr-grid, .detail-grid { gap: 10px; } .ph-now { line-height: 1.1; }
+      /* the substances in one row to swipe, so that the answer is on the same screen */
+      #sub-list { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start; gap: 0 16px; overflow-x: auto; scrollbar-width: thin; margin-inline: -12px; padding: 0 12px 6px; } #sub-list .sub-grid { display: flex; } #sub-list .sub-chip { flex: none; width: 104px; }
+    }
+
     @media print {
       @page { size: A4; margin: 10mm; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -219,6 +227,16 @@
       #summary ul { margin: 0; padding-inline-start: 16pt; }
       :root[lang="ur"] #summary p, :root[lang="ur"] #summary li { line-height: 1.8; }
       .card { break-inside: avoid; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 1000px) {
+      /* the substance and what it does, side by side */
+      #panel-scale:not([hidden]) { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; } #panel-scale > * { margin: 0 !important; min-width: 0; } #panel-scale .detail-grid { grid-template-columns: minmax(0, 1fr); }
+      #sub-list .sub-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
+    }
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
+      .salts-grid, .life-grid { grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-columns: none; grid-template-rows: repeat(3, auto); gap: 10px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; } .life-grid { grid-template-rows: repeat(2, auto); } .salts-grid > *, .life-grid > * { min-width: 0; margin: 0; }
     }
   </style>
 </head>
@@ -240,7 +258,7 @@
     <section id="panel-scale" role="tabpanel" aria-labelledby="tab-scale" class="stack">
       <div class="card">
         <h2 data-i18n="scale_title">pH സ്കെയിൽ: 0 മുതൽ 14 വരെ</h2>
-        <p class="muted small" data-i18n="scale_hint">ഒരു വസ്തുവിൽ ടാപ്പ് ചെയ്യൂ: അതിന്റെ pH, H⁺ അയോൺ ഗാഢത, മറ്റുള്ളവയുമായുള്ള താരതമ്യം, ഓരോ സൂചകവും എന്ത് കാണിക്കുന്നു എന്നിവ കാണൂ.</p>
+        <p class="muted small" data-edu-pane="how" data-i18n="scale_hint">ഒരു വസ്തുവിൽ ടാപ്പ് ചെയ്യൂ: അതിന്റെ pH, H⁺ അയോൺ ഗാഢത, മറ്റുള്ളവയുമായുള്ള താരതമ്യം, ഓരോ സൂചകവും എന്ത് കാണിക്കുന്നു എന്നിവ കാണൂ.</p>
         <div class="ph-wrap">
           <div class="ph-marks" id="ph-marks"></div>
           <div class="ph-bar" id="ph-bar" role="img" data-i18n-aria-label="bar_aria"></div>
@@ -284,15 +302,15 @@
     <section id="panel-titr" role="tabpanel" aria-labelledby="tab-titr" class="stack" hidden>
       <div class="card">
         <h2 data-i18n="titr_title">നിർവീര്യമാക്കൽ: ആസിഡ് + ബേസ്, തുള്ളി തുള്ളിയായി</h2>
-        <p class="muted small" data-i18n="titr_intro">ഫ്ലാസ്കിൽ ഹൈഡ്രോക്ലോറിക് ആസിഡ് (HCl) ഉണ്ട്. ബ്യൂററ്റിൽ നിന്ന് സോഡിയം ഹൈഡ്രോക്സൈഡ് (NaOH) അല്പാല്പമായി ചേർക്കൂ, pH ഉയരുന്നതും അന്ത്യബിന്ദുവിൽ സൂചകത്തിന്റെ നിറം മാറുന്നതും കാണൂ.</p>
+        <p class="muted small" data-edu-pane="how" data-i18n="titr_intro">ഫ്ലാസ്കിൽ ഹൈഡ്രോക്ലോറിക് ആസിഡ് (HCl) ഉണ്ട്. ബ്യൂററ്റിൽ നിന്ന് സോഡിയം ഹൈഡ്രോക്സൈഡ് (NaOH) അല്പാല്പമായി ചേർക്കൂ, pH ഉയരുന്നതും അന്ത്യബിന്ദുവിൽ സൂചകത്തിന്റെ നിറം മാറുന്നതും കാണൂ.</p>
         <div class="titr-grid">
           <div class="stack">
-            <div class="titr-params">
+            <div class="titr-params" data-edu-pane="settings">
               <label class="field"><span data-i18n="titr_va">ഫ്ലാസ്കിലെ ആസിഡ് (mL)</span><input type="number" id="t-va" min="1" max="100" step="1" inputmode="decimal" dir="ltr"></label>
               <label class="field"><span data-i18n="titr_ca">ആസിഡ് ഗാഢത (mol/L)</span><input type="number" id="t-ca" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
               <label class="field"><span data-i18n="titr_cb">ബേസ് ഗാഢത (mol/L)</span><input type="number" id="t-cb" min="0.01" max="2" step="0.01" inputmode="decimal" dir="ltr"></label>
             </div>
-            <div class="field">
+            <div data-edu-pane="settings" class="field">
               <label for="t-ind" data-i18n="titr_ind">ഫ്ലാസ്കിലെ സൂചകം</label>
               <select id="t-ind"></select>
             </div>
@@ -334,7 +352,7 @@
         <div class="scroll-x"><table class="table work-tbl" id="work"><tbody></tbody></table></div>
         <p class="small muted mb0" id="work-note"></p>
       </div>
-      <div class="card">
+      <div data-edu-pane="how" class="card">
         <h2 data-i18n="stories_title">നമുക്ക് ചുറ്റുമുള്ള നിർവീര്യമാക്കൽ</h2>
         <div class="stories" id="stories"></div>
       </div>
@@ -351,7 +369,7 @@
           <button type="button" class="btn btn-sm" id="salts-show" data-i18n="salts_show">എല്ലാ ഉത്തരങ്ങളും കാണിക്കൂ</button>
         </div>
       </div>
-      <div class="card">
+      <div data-edu-pane="how" class="card">
         <h2 data-i18n="uses_title">ഉപയോഗപ്രദമായ ലവണങ്ങളും അവ എന്തിൽ നിന്ന് ഉണ്ടാക്കുന്നു എന്നതും (ക്ലാസ് 10)</h2>
         <div class="uses-grid" id="uses"></div>
       </div>
@@ -373,7 +391,7 @@
 
     <section id="summary" aria-hidden="true"></section>
 
-    <details class="card" id="inside" style="margin-top:18px">
+    <details class="card" id="inside" data-edu-pane="how" style="margin-top:18px">
       <summary><strong data-i18n="inside_title">ഉള്ളിൽ എന്താണ് നടക്കുന്നത്?</strong></summary>
       <ol style="padding-inline-start:20px;margin:12px 0 0">
         <li data-i18n="inside_1">pH H⁺ അയോണുകളെ എണ്ണുന്നു. pH = −log₁₀[H⁺]: pH 2 എന്നാൽ ലിറ്ററിന് 0.01 മോൾ H⁺, pH 3 എന്നാൽ 0.001. അതിനാൽ pH 2, pH 3 നേക്കാൾ 10 മടങ്ങ് കൂടുതൽ ആസിഡികം.</li>
@@ -382,7 +400,7 @@
         <li data-i18n="inside_4">എല്ലാ മൂല്യങ്ങളും 25 °C ലെ പാഠപുസ്തക ഏകദേശ മൂല്യങ്ങളാണ്. യഥാർത്ഥ നാരങ്ങാനീരിലോ സോപ്പിലോ ഈ സംഖ്യകൾ അല്പം വ്യത്യാസപ്പെടാം.</li>
       </ol>
     </details>
-    <details class="card" id="words" style="margin-top:12px">
+    <details class="card" id="words" data-edu-pane="how" style="margin-top:12px">
       <summary><strong data-i18n="words_title">അറിയേണ്ട വാക്കുകൾ</strong></summary>
       <dl id="words-list" style="margin:12px 0 0"></dl>
     </details>
@@ -396,7 +414,7 @@
         <li data-i18n="how5">പരീക്ഷയ്ക്ക് മുമ്പ്: ഒരു പേജ് സംഗ്രഹം പ്രിന്റ് ചെയ്ത് 15 ൽ 15 കിട്ടുന്നത് വരെ ക്വിസ് കളിക്കൂ.</li>
       </ul>
     </details>
-    <div class="row no-print" style="margin-top:14px">
+    <div data-edu-pane="settings" class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-summary-2">🖨️ <span data-i18n="print_summary">ഒരു പേജ് സംഗ്രഹം പ്രിന്റ് ചെയ്യൂ</span></button>
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>
       <span class="muted small" data-i18n="saved_local"></span>

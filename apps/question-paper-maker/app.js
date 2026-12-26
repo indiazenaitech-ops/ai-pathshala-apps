@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   var SLUG = 'question-paper-maker';
+  /* on a wide screen the paper and its buttons stay beside every part of the form */
+  if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.getElementById('sideCol').removeAttribute('data-edu-view');
   EDU.init({ slug: SLUG, title: 'app_title', wide: true });
   var $ = EDU.$, $$ = EDU.$$, t = EDU.t, el = EDU.el;
   var store = EDU.store(SLUG);

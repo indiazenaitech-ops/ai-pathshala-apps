@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/probability-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/probability-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/probability-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/probability-lab/">
@@ -179,6 +180,15 @@
     }
 
     /* ---------- print: results sheet ---------- */
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    .pl-resultcard { grid-column: 1 / -1; min-width: 0; }
+    @media screen and (max-width: 979px) { .pl-grid .edu-views, .pl-grid .edu-views-mark { order: 1; } .pl-run { order: 0; } .pl-resultcard { order: 7; } }
+    @media screen and (max-width: 899px) {
+      .pl-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .pl-tabs button { flex: none; }
+      .pl-grid { gap: 10px; } .pl-grid .card, .pl-below { padding: 10px 12px; } .pl-recent { margin-bottom: 4px; } .pl-last { margin: 6px 0 4px; } .pl-opts, .pl-cap { margin-top: 6px; }
+    }
+
     @media print {
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --c1: #0b7285; --c2: #e8590c; --accent: #d9501c; --pl-red: #c92a2a; }
       .pl-grid { display: block; }
@@ -203,17 +213,17 @@
 
     <div class="pl-grid">
       <div class="pl-col">
-        <section class="card pl-setup" aria-labelledby="setup-h">
+        <section data-edu-view="event_h" class="card pl-setup" aria-labelledby="setup-h">
           <h2 id="setup-h" data-i18n="setup_h">പരീക്ഷണം തയ്യാറാക്കുക</h2>
           <div id="setup"></div>
         </section>
-        <section class="card pl-event" aria-labelledby="event-h">
+        <section data-edu-view="event_h" class="card pl-event" aria-labelledby="event-h">
           <h2 id="event-h" data-i18n="event_h">സംഭവം E</h2>
           <p class="muted small" data-i18n="event_hint">ഫലങ്ങളിൽ തൊട്ട് അവയെ E യിൽ ചേർക്കുക, അല്ലെങ്കിൽ ഒരു തയ്യാർ സംഭവം തിരഞ്ഞെടുക്കുക.</p>
           <div id="event-builder"></div>
           <div id="presets" class="pl-presets"></div>
         </section>
-        <section class="card pl-pe" id="pe"></section>
+        <section data-edu-view="event_h" class="card pl-pe" id="pe"></section>
       </div>
 
       <div class="pl-col">
@@ -225,17 +235,17 @@
             <span class="pl-runlbl" data-i18n="run_label">പരീക്ഷണം നടത്തുക</span>
           </div>
           <p class="callout warning small pl-cap" id="cap-note" role="status" hidden></p>
-          <div class="row spread pl-opts">
+          <div class="row pl-opts" data-edu-pane="settings">
             <label class="check"><input type="checkbox" id="anim"> <span data-i18n="animate">ആനിമേഷൻ കാണിക്കുക (1, 10 തവണയ്ക്ക്)</span></label>
-            <span class="badge primary pl-trials" id="trials" aria-live="polite"></span>
           </div>
           <div class="row pl-opts">
+            <span class="badge primary pl-trials" id="trials" aria-live="polite"></span>
             <button class="btn btn-danger btn-sm" id="reset" type="button" data-i18n="reset_results">ഫലങ്ങൾ റീസെറ്റ് ചെയ്യുക</button>
             <button class="btn btn-sm" id="fs" type="button" data-i18n="fullscreen"></button>
           </div>
         </section>
 
-        <section class="card pl-bars" aria-labelledby="bar-h">
+        <section data-edu-view="v_graphs" class="card pl-bars" aria-labelledby="bar-h">
           <h2 id="bar-h" data-i18n="bar_h">പരീക്ഷണവും സിദ്ധാന്തവും താരതമ്യം</h2>
           <div class="pl-legend" id="bar-legend">
             <span><i class="sw" style="--sw: var(--c1)"></i><span data-i18n="leg_exp">പരീക്ഷണം (ആപേക്ഷിക ആവൃത്തി)</span></span>
@@ -245,7 +255,7 @@
           <div class="stage pl-chart"><canvas id="bar" role="img" data-i18n-aria-label="bar_aria"></canvas></div>
         </section>
 
-        <section class="card pl-lines" aria-labelledby="line-h">
+        <section data-edu-view="v_graphs" class="card pl-lines" aria-labelledby="line-h">
           <h2 id="line-h" data-i18n="line_h">വലിയ സംഖ്യകളുടെ നിയമം</h2>
           <p class="muted small" data-i18n="line_note">ഓരോ ശ്രമത്തിനു ശേഷവും E യുടെ പരീക്ഷണ സംഭാവ്യത വര കാണിക്കുന്നു. ശ്രമങ്ങൾ കൂടുമ്പോൾ അത് കുത്തുവരയുടെ, അതായത് സൈദ്ധാന്തിക P(E) യുടെ, അടുത്ത് നിൽക്കുന്നു.</p>
           <div class="pl-legend">
@@ -255,20 +265,21 @@
           <div class="stage pl-chart"><canvas id="line" role="img" data-i18n-aria-label="line_aria"></canvas></div>
         </section>
       </div>
+
+      <section data-edu-view="table_h" class="card pl-resultcard" aria-labelledby="table-h">
+        <div class="pl-head">
+          <h2 id="table-h" data-i18n="table_h">ഫലപ്പട്ടിക</h2>
+          <div class="row no-print">
+            <button class="btn btn-sm" id="csv" type="button" data-i18n="dl_csv">CSV ഡൗൺലോഡ് ചെയ്യുക</button>
+            <button class="btn btn-sm" id="print" type="button" data-i18n="print"></button>
+          </div>
+        </div>
+        <div class="scroll-x"><table class="table pl-table" id="results"></table></div>
+      </section>
     </div>
 
-    <section class="card pl-below" aria-labelledby="table-h">
-      <div class="pl-head">
-        <h2 id="table-h" data-i18n="table_h">ഫലപ്പട്ടിക</h2>
-        <div class="row no-print">
-          <button class="btn btn-sm" id="csv" type="button" data-i18n="dl_csv">CSV ഡൗൺലോഡ് ചെയ്യുക</button>
-          <button class="btn btn-sm" id="print" type="button" data-i18n="print"></button>
-        </div>
-      </div>
-      <div class="scroll-x"><table class="table pl-table" id="results"></table></div>
-    </section>
 
-    <section class="card pl-below pl-learn" aria-labelledby="learn-h">
+    <section data-edu-pane="how" class="card pl-below pl-learn" aria-labelledby="learn-h">
       <h2 id="learn-h" data-i18n="learn_h">9, 10 ക്ലാസുകളിലെ സംഭാവ്യത</h2>
       <dl>
         <div><dt data-i18n="term_experiment">പരീക്ഷണം</dt><dd data-i18n="def_experiment">ഫലം മുൻകൂട്ടി ഉറപ്പായി പറയാൻ കഴിയാത്ത പ്രവൃത്തി, ഉദാ. നാണയം ടോസ് ചെയ്യുക, പകിട എറിയുക.</dd></div>

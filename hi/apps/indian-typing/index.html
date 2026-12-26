@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/indian-typing/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/indian-typing/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/indian-typing/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/indian-typing/">
@@ -111,6 +112,14 @@
       #printArea .it-ggrid { display: block; }
       #printArea .card { margin-bottom: 10px; }
     }
+    /* phones: both boxes on one screen, the buttons or the letter keyboard under them */
+    @media (max-width: 899px) {
+      .it-priv { margin-bottom: 8px; } .it-bar { padding: 10px 12px; } .it-bar .field { flex: 1 1 100%; flex-direction: row; align-items: center; gap: 10px; } .it-bar select { flex: 1 1 0; min-width: 0; }
+      .tabs { margin: 8px 0 10px; } .it-pane, .it-boxes { gap: 10px; } .it-pane .card { padding: 12px; }
+      textarea.it-roman, textarea.it-out { min-height: 0; height: 104px; } .it-boxes.inline textarea.it-out { height: 200px; }
+      .it-pal > h2 { display: none; } #palette { max-height: calc(var(--edu-h) * .4); overflow-y: auto; }
+      #panel-type .edu-views { position: static; margin: 0; padding: 0; } #panel-type .edu-views-mark { position: absolute; }
+    }
   </style>
 </head>
 <body>
@@ -123,7 +132,7 @@
       <label class="field"><span data-i18n="lang_label">इस भाषा में टाइप करें</span>
         <select id="lang"></select>
       </label>
-      <div class="it-opts" role="group" aria-labelledby="optsTitle">
+      <div class="it-opts" data-edu-pane="settings" role="group" aria-labelledby="optsTitle">
         <span id="optsTitle" data-i18n="opts_title" hidden>विकल्प</span>
         <label class="check" id="smartWrap"><input type="checkbox" id="optSmart"> <span data-i18n="opt_smart">रोज़ के आम शब्दों की स्मार्ट वर्तनी</span></label>
         <label class="check"><input type="checkbox" id="optCap"> <span data-i18n="opt_cap">शब्द के पहले बड़े अक्षर को छोटा मानें (Namaste = namaste)</span></label>
@@ -145,7 +154,6 @@
           <button type="button" id="modeLive" data-i18n="mode_live" aria-pressed="true">दो बॉक्स</button>
           <button type="button" id="modeInline" data-i18n="mode_inline" aria-pressed="false">एक बॉक्स</button>
         </div>
-        <p class="small muted mb0" id="modeHelp" style="flex:1 1 260px"></p>
       </div>
       <div class="it-boxes" id="boxes">
         <div class="card it-box" id="romanCard">
@@ -156,7 +164,7 @@
         <div class="card it-box">
           <div class="it-head"><h2 id="outTitle"></h2><span class="it-stats" id="stats" aria-live="polite"></span></div>
           <textarea id="out" class="it-out no-i18n" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-labelledby="outTitle" readonly></textarea>
-          <div class="it-tools no-print">
+          <div class="it-tools no-print" data-edu-view="share">
             <button type="button" class="btn btn-primary" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_text">टेक्स्ट कॉपी करें</span></button>
             <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener"><span data-i18n="send_wa">WhatsApp पर भेजें</span></a>
             <button type="button" class="btn" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="dl_txt">.txt डाउनलोड करें</span></button>
@@ -173,7 +181,7 @@
         </div>
       </div>
 
-      <section class="card it-pal no-print" aria-labelledby="palTitle">
+      <section class="card it-pal no-print" data-edu-view="pal_title" aria-labelledby="palTitle">
         <h2 id="palTitle" data-i18n="pal_title">अक्षर कीबोर्ड</h2>
         <p class="small muted mb0" id="palHelp"></p>
         <div id="palette"></div>
@@ -230,6 +238,7 @@
       <p data-i18n="inside_2">उर्दू के अलावा सभी भारतीय लिपियों के अक्षर यूनिकोड में एक ही क्रम में हैं, इसलिए एक ध्वनि से हर लिपि का सही अक्षर मिल जाता है। फिर नियम मात्राएँ लगाते हैं, हलंत से व्यंजन जोड़ते हैं और हर लिपि के ख़ास अक्षर सँभालते हैं।</p>
       <p class="mb0" data-i18n="inside_3">नतीजा सामान्य यूनिकोड टेक्स्ट है, जिसे हर फ़ोन और कंप्यूटर दिखा सकता है, खोज सकता है और भेज सकता है।</p>
     </details>
+    <p class="small muted" data-edu-pane="how" id="modeHelp"></p>
 
     <div class="row no-print" style="margin-top:16px; justify-content:space-between">
       <span class="tiny muted" data-i18n="saved_local"></span>

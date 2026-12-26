@@ -48,7 +48,7 @@
     if (e.brk < 0 || E.work(e) <= 0) return fail(err, t('err_break'), $('f-break'));
     const c = E.clash(W, e, edit); if (c) return fail(err, t('err_same', { date: nice(c.date) }), $('f-from'));
     if (run && run.date === e.date && run.from === e.from) run = null;
-    W = W.filter((x) => x.id !== edit).concat(e); month = e.date.slice(0, 7); before = null; clearForm(); save(); draw(); return true;
+    W = W.filter((x) => x.id !== edit).concat(e); month = e.date.slice(0, 7); before = null; clearForm(); save(); draw(); EDU.pane.reveal('#list'); return true;
   }
   $('form').onsubmit = (e) => { e.preventDefault(); put(); };
   $('btn-cancel').onclick = clearForm;
@@ -56,7 +56,7 @@
     e.preventDefault(); const date = $('g-date').value, amt = +$('g-amt').value, err = $('g-err'); err.hidden = true;
     if (!DAY.test(date)) return fail(err, t('err_date'), $('g-date'));
     if (!(amt > 0) || amt > 1e12) return fail(err, t('err_amt'), $('g-amt'));
-    G.push({ id: 'g' + uid(), date, amt, note: str($('g-note').value) }); month = date.slice(0, 7); before = null; $('g-amt').value = $('g-note').value = ''; save(); draw();
+    G.push({ id: 'g' + uid(), date, amt, note: str($('g-note').value) }); month = date.slice(0, 7); before = null; $('g-amt').value = $('g-note').value = ''; save(); draw(); EDU.pane.reveal('#list');
   };
   $('list').onclick = (e) => {
     const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id, w = W.find((x) => x.id === id), g = G.find((x) => x.id === id);

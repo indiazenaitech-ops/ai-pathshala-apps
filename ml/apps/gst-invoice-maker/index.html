@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gst-invoice-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gst-invoice-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gst-invoice-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/gst-invoice-maker/">
@@ -274,19 +275,29 @@
       body { background: #fff; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #sampleBanner { margin: 0; }
+    @media screen and (max-width: 899px) { .mk-form { display: flex; flex-direction: column; gap: 12px; } .mk-form > * { margin-top: 0; } }
+    .gi-tabs { margin-top: 0; }
+    @media screen and (max-width: 899px) {
+      .gi-tabs { gap: 6px; margin-bottom: 4px; } .gi-tabs button { min-height: 44px; padding: 6px; font-size: .9rem; }
+      #sampleBanner { padding: 8px 12px; font-size: .9rem; margin-bottom: 10px; } .mk-grid { gap: 0; }
+      .types { grid-template-columns: repeat(3, minmax(0, 1fr)); } .types button { font-size: .82rem; padding: 6px 4px; }
+      .mk-form .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-form .card, .mk-side .card { padding: 14px; }
+    }
+    @media screen and (min-width: 1100px) {   /* the total and its buttons stay beside every part */
+      .edu-views-wide #sumCard.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="grand_total"] { display: none; }
+      .mk-side { top: 72px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">GST ഇൻവോയ്സ് &amp; ക്വട്ടേഷൻ മേക്കർ</h1>
     <p class="edu-intro" data-i18n="intro">GST ടാക്സ് ഇൻവോയ്സ്, ക്വട്ടേഷൻ, പ്രൊഫോർമ ഇൻവോയ്സ്, ഡെലിവറി ചലാൻ, ബിൽ ഓഫ് സപ്ലൈ, പേയ്മെന്റ് രസീത് എന്നിവ ഉണ്ടാക്കൂ. പ്ലേസ് ഓഫ് സപ്ലൈ നോക്കി CGST + SGST അല്ലെങ്കിൽ IGST തനിയെ കണക്കാക്കും; UPI QR കൃത്യം ആ തുക തന്നെ ചോദിക്കും.</p>
-    <p class="gi-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ ഫയലുകൾ ഈ ഉപകരണത്തിന് പുറത്ത് പോകില്ല. ഉപഭോക്തൃ പട്ടിക, വിലകൾ, GSTIN എന്നിവ ഈ ബ്രൗസറിൽ മാത്രമേ സേവ് ആകൂ.</span></p>
-    <p class="gi-disc small muted" data-i18n="disclaimer">ഇത് ബില്ലിന്റെ ഫോർമാറ്റിന് സഹായിക്കുന്ന ഉപകരണമാണ്, നികുതി ഉപദേശമോ നിയമോപദേശമോ അല്ല. ഇത് e-ഇൻവോയ്സ് IRN (₹5 കോടിയിലേറെ വിറ്റുവരവിന് വേണം) അല്ലെങ്കിൽ e-വേ ബിൽ ഉണ്ടാക്കില്ല. നിരക്കുകളും HSN കോഡുകളും നിങ്ങളുടെ അക്കൗണ്ടന്റിനെക്കൊണ്ട് പരിശോധിപ്പിക്കുക.</p>
-
-    <div id="sampleBanner" class="callout accent row spread no-print" hidden>
-      <span class="grow" data-i18n="sample_banner">ഈ ഇൻവോയ്സിലെ വിൽപ്പനക്കാരന്റെ വിവരങ്ങൾ ഒരു മാതൃക മാത്രം. നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ ഒരിക്കൽ നൽകൂ, പിന്നെ എല്ലാ രേഖകളിലും അവ തന്നെ വരും.</span>
-      <button class="btn btn-sm btn-primary" id="goProfile" type="button" data-i18n="go_profile">എന്റെ ബിസിനസ് ചേർക്കുക</button>
-    </div>
+    <p class="gi-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ ഫയലുകൾ ഈ ഉപകരണത്തിന് പുറത്ത് പോകില്ല. ഉപഭോക്തൃ പട്ടിക, വിലകൾ, GSTIN എന്നിവ ഈ ബ്രൗസറിൽ മാത്രമേ സേവ് ആകൂ.</span></p>
+    <p class="gi-disc small muted" data-edu-pane="how" data-i18n="disclaimer">ഇത് ബില്ലിന്റെ ഫോർമാറ്റിന് സഹായിക്കുന്ന ഉപകരണമാണ്, നികുതി ഉപദേശമോ നിയമോപദേശമോ അല്ല. ഇത് e-ഇൻവോയ്സ് IRN (₹5 കോടിയിലേറെ വിറ്റുവരവിന് വേണം) അല്ലെങ്കിൽ e-വേ ബിൽ ഉണ്ടാക്കില്ല. നിരക്കുകളും HSN കോഡുകളും നിങ്ങളുടെ അക്കൗണ്ടന്റിനെക്കൊണ്ട് പരിശോധിപ്പിക്കുക.</p>
 
     <nav class="gi-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-make" data-tab="make" aria-controls="p-make"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_make">ഉണ്ടാക്കുക</span></button>
@@ -299,7 +310,7 @@
     <section id="p-make" role="tabpanel" aria-labelledby="tab-make" class="stack" hidden>
       <div class="mk-grid">
         <div class="mk-form stack">
-          <section class="card stack" id="docCard">
+          <section class="card stack" id="docCard" data-edu-view="bill_to">
             <div class="types" role="group" id="typeSeg" data-i18n-aria-label="doc_type">
               <button type="button" data-type="inv" id="type-inv" data-i18n="dt_inv">ടാക്സ് ഇൻവോയ്സ്</button>
               <button type="button" data-type="bos" id="type-bos" data-i18n="dt_bos">ബിൽ ഓഫ് സപ്ലൈ</button>
@@ -328,7 +339,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="partyCard">
+          <section class="card stack" id="partyCard" data-edu-view="bill_to">
             <h2 class="h-sec" data-i18n="bill_to">ബിൽ ആരുടെ പേരിൽ</h2>
             <div class="fgrid">
               <label class="field wide"><span data-i18n="cust_name">ഉപഭോക്താവിന്റെ പേര്</span><input type="text" id="custName" list="custList" dir="auto" maxlength="120" autocomplete="off"></label>
@@ -347,7 +358,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="itemsCard">
+          <section class="card stack" id="itemsCard" data-edu-view="items">
             <div class="ln-tools">
               <h2 class="h-sec" data-i18n="items">സാധനങ്ങൾ</h2>
               <div class="chkrow">
@@ -363,7 +374,7 @@
             <p class="tiny muted mb0" data-i18n="disc_hint">ഡിസ്കൗണ്ട്: 10% എന്നോ ₹ തുകയായോ എഴുതുക. യൂണിറ്റ് കോഡുകൾ GST പട്ടിക പ്രകാരം (NOS, KGS, PCS, BOX…).</p>
           </section>
 
-          <section class="card stack" id="rcptCard" hidden>
+          <section class="card stack" id="rcptCard" data-edu-view="rc_title" hidden>
             <h2 class="h-sec" data-i18n="rc_title">ലഭിച്ച പണം</h2>
             <div class="fgrid">
               <label class="field"><span data-i18n="rc_amount">ലഭിച്ച തുക ₹</span><input type="text" id="rcAmount" inputmode="decimal" dir="ltr" class="tnum" autocomplete="off"></label>
@@ -381,7 +392,7 @@
             </div>
           </section>
 
-          <section class="card stack" id="extraCard">
+          <section class="card stack" id="extraCard" data-edu-view="notes">
             <div class="grid-2">
               <label class="field"><span data-i18n="notes">കുറിപ്പ്</span><textarea id="docNotes" rows="2" dir="auto" maxlength="600" data-i18n-placeholder="notes_ph"></textarea></label>
               <label class="field"><span data-i18n="terms">നിബന്ധനകൾ</span><textarea id="docTerms" rows="3" dir="auto" maxlength="1200"></textarea></label>
@@ -395,10 +406,23 @@
               </div>
             </details>
           </section>
+
+          <section class="card stack" id="pvCard" data-edu-view="preview">
+            <div id="sampleBanner" class="callout accent row spread no-print" hidden>
+              <span class="grow" data-i18n="sample_banner">ഈ ഇൻവോയ്സിലെ വിൽപ്പനക്കാരന്റെ വിവരങ്ങൾ ഒരു മാതൃക മാത്രം. നിങ്ങളുടെ ബിസിനസ് വിവരങ്ങൾ ഒരിക്കൽ നൽകൂ, പിന്നെ എല്ലാ രേഖകളിലും അവ തന്നെ വരും.</span>
+              <button class="btn btn-sm btn-primary" id="goProfile" type="button" data-i18n="go_profile">എന്റെ ബിസിനസ് ചേർക്കുക</button>
+            </div>
+            <div class="row spread">
+              <div class="row"><h2 class="h-sec" data-i18n="preview">പ്രിവ്യൂ</h2>
+                <button class="btn btn-sm" id="pvZoom" type="button" aria-pressed="false"><span aria-hidden="true">🔍</span> <span id="pvZoomLbl"></span></button></div>
+              <div class="copies" id="copyChecks" role="group" data-i18n-aria-label="copies"></div>
+            </div>
+            <div class="pv-wrap" id="pvWrap" dir="ltr"><div class="pages no-i18n" id="sheet"></div></div>
+          </section>
         </div>
 
         <aside class="mk-side" aria-labelledby="sumHead">
-          <section class="card stack" id="sumCard">
+          <section class="card stack" id="sumCard" data-edu-view="grand_total">
             <div class="row spread">
               <h2 class="h-sec" id="sumHead"></h2>
               <span class="savestate" id="saveState" aria-live="polite"></span>
@@ -441,14 +465,6 @@
         </aside>
       </div>
 
-      <section class="card stack" id="pvCard">
-        <div class="row spread">
-          <div class="row"><h2 class="h-sec" data-i18n="preview">പ്രിവ്യൂ</h2>
-            <button class="btn btn-sm" id="pvZoom" type="button" aria-pressed="false"><span aria-hidden="true">🔍</span> <span id="pvZoomLbl"></span></button></div>
-          <div class="copies" id="copyChecks" role="group" data-i18n-aria-label="copies"></div>
-        </div>
-        <div class="pv-wrap" id="pvWrap" dir="ltr"><div class="pages no-i18n" id="sheet"></div></div>
-      </section>
     </section>
 
     <!-- ================= SAVED DOCUMENTS ================= -->

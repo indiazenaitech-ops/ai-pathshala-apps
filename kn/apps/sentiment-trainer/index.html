@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sentiment-trainer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sentiment-trainer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sentiment-trainer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/sentiment-trainer/">
@@ -42,7 +43,7 @@
     .card h2 { display: flex; align-items: center; gap: 10px; }
     .card h2 > span:not(.step-no) { flex: 1 1 auto; min-width: 0; }
     button.chip, .clue { font-family: inherit; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     .print-title { display: none; }
 
@@ -207,6 +208,11 @@
       #exp-card, #help, details.sub:not([open]) { display: none !important; }
       .wtok { border-bottom-width: 3px; }
     }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) { .edu-views ~ .card, .edu-views ~ .main-grid { margin-top: 0 !important; } }
   </style>
 </head>
 <body>
@@ -214,7 +220,7 @@
     <h1 class="print-title" data-i18n="app_title">ಮೂಡ್ ಗುರುತಿಸುವ AI ಕಲಿಸಿ</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">ಕೇವಲ ಪದಗಳನ್ನು ಎಣಿಸಿ ಖುಷಿ, ದುಃಖ ಅಥವಾ ಕೋಪದ ವಾಕ್ಯಗಳನ್ನು ಬೇರ್ಪಡಿಸಲು ಕಂಪ್ಯೂಟರ್‌ಗೆ ಕಲಿಸಿ; ನಂತರ ಅದನ್ನು ಎಷ್ಟು ಸುಲಭವಾಗಿ ಮೋಸಗೊಳಿಸಬಹುದು ಎಂದು ನೋಡಿ.</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -222,7 +228,7 @@
     </div>
 
     <!-- 1. Teach -->
-    <section class="card stack" id="data-card">
+    <section data-edu-view="v_teach" class="card stack" id="data-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">ಉದಾಹರಣೆಗಳ ಮೂಲಕ ಕಲಿಸಿ</span></h2>
       <p class="muted small mb0 no-print" data-i18n="step1_hint">ಪ್ರತಿ ಪೆಟ್ಟಿಗೆ ಒಂದು ಲೇಬಲ್ (ಒಂದು ಮೂಡ್). ಆ ಮೂಡ್ ತೋರಿಸುವ ಚಿಕ್ಕ ವಾಕ್ಯಗಳನ್ನು ಸೇರಿಸಿ. ಹೆಚ್ಚು ಮತ್ತು ಬಗೆಬಗೆಯ ಉದಾಹರಣೆಗಳಿದ್ದಷ್ಟೂ ಮಾಡೆಲ್ ಜಾಣವಾಗುತ್ತದೆ.</p>
       <p class="callout warning small mb0 no-print" id="lang-note" hidden></p>
@@ -241,7 +247,7 @@
 
     <div class="grid-2 main-grid">
       <!-- 2. Train -->
-      <section class="card stack" id="train-card">
+      <section data-edu-view="v_test" class="card stack" id="train-card">
         <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">ಮಾಡೆಲ್‌ಗೆ ತರಬೇತಿ ನೀಡಿ</span></h2>
         <div class="row train-row no-print">
           <button type="button" class="btn btn-primary btn-lg" id="train-btn"><span aria-hidden="true">🧠</span><span data-i18n="train_btn">ತರಬೇತಿ ನೀಡಿ</span></button>
@@ -281,7 +287,7 @@
       </section>
 
       <!-- 3. Test -->
-      <section class="card stack" id="test-card">
+      <section data-edu-view="v_test" class="card stack" id="test-card">
         <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">ಪರೀಕ್ಷಿಸಿ</span></h2>
         <div>
           <label for="test-input" class="lbl" data-i18n="test_label">ಯಾವುದೇ ವಾಕ್ಯ ಬರೆಯಿರಿ</label>
@@ -312,7 +318,7 @@
     </div>
 
     <!-- 4. Experiments -->
-    <section class="card stack" id="exp-card">
+    <section data-edu-view="v_exp" class="card stack" id="exp-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="step4">ಪ್ರಯೋಗಗಳು: ಇದನ್ನು ಮೋಸಗೊಳಿಸಿ ನೋಡಿ</span></h2>
       <p class="muted small mb0" data-i18n="step4_hint">ಪ್ರತಿ ಪ್ರಯೋಗ ಉದಾಹರಣೆಗಳನ್ನು ಬದಲಿಸಿ, ಮತ್ತೆ ತರಬೇತಿ ನೀಡಿ, ಮೊದಲು ಮತ್ತು ನಂತರದ ಊಹೆ ತೋರಿಸುತ್ತದೆ. ಹಿಂದಕ್ಕೆ ಹೋಗಲು “ಪ್ರಯೋಗ ರದ್ದುಮಾಡಿ” ಒತ್ತಿ.</p>
       <div class="grid-3 exps">
@@ -357,7 +363,7 @@
     </section>
 
     <!-- inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">ಒಳಗೆ ಏನಾಗುತ್ತಿದೆ?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="in1_t">ಇದು ಪದಗಳನ್ನು ಎಣಿಸುತ್ತದೆ</span></h3><p data-i18n="in1">ತರಬೇತಿ ಎಂದರೆ ಕೇವಲ ಎಣಿಕೆ: ಪ್ರತಿ ಪದ ಪ್ರತಿ ಲೇಬಲ್‌ನ ವಾಕ್ಯಗಳಲ್ಲಿ ಎಷ್ಟು ಬಾರಿ ಬಂತು. “ಗೆದ್ದೆವು” ಖುಷಿಯಲ್ಲಿ ಕಾಣುತ್ತದೆ, “ಸೋತೆವು” ದುಃಖದಲ್ಲಿ.</p></div>

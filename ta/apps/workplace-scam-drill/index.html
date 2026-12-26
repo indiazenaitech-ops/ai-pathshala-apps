@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/workplace-scam-drill/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/workplace-scam-drill/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/workplace-scam-drill/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/workplace-scam-drill/">
@@ -276,13 +277,22 @@
       .cert .c-seal { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     .act .p-foot { display: none; }
+    @media screen and (max-width: 899px) {
+      /* phone: one short line above the message, Shuffle and Start again after the answers */
+      #drill:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+      #drill > .topbar { display: contents; } #drill .progress { display: none; } #drill .pill { padding: 2px 10px; }
+      #drill > .board { order: 1; flex: 1 1 100%; min-width: 0; gap: 10px; margin-top: 4px; }
+      #drill .ctx { display: block; } #drill .ctx .badge { margin-inline-end: 8px; }
+      #shuffleBtn, #restartBtn { order: 2; margin-top: 8px; }
+      #drill .btn-sm { min-height: 44px; } .steps { gap: 10px; } .steps .card { padding: 12px; } .ans { min-height: 64px; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">அலுவலக மோசடி &amp; சைபர் பயிற்சி</h1>
     <p class="edu-intro" data-i18n="intro">அலுவலகங்கள், கடைகள், NGO-க்களைத் தாக்கும் மோசடிகளைக் கண்டறியப் பயிற்சி: போலி முதலாளி மெசேஜ்கள், விற்பனையாளரின் மாற்றப்பட்ட வங்கிக் கணக்கு, &quot;டிஜிட்டல் அரெஸ்ட்&quot; அழைப்புகள், QR தந்திரங்கள், KYC இணைப்புகள் மற்றும் பல. அபாய அறிகுறிகளைத் தட்டுங்கள், முடிவு செய்யுங்கள், என்ன செய்வது என்று கற்றுக்கொள்ளுங்கள், பயிற்சிப் பதிவுக்குச் சான்றிதழ் அச்சிடுங்கள்.</p>
-    <p class="privacy muted"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">மதிப்பெண்களும் பெயர்களும் இந்த உலாவியிலேயே இருக்கும். ஊழியர் கண்காணிப்பு இல்லை, சர்வர் இல்லை, உண்மையான ஃபிஷிங் மின்னஞ்சல் எதுவும் அனுப்பப்படாது.</span></p>
+    <p class="privacy muted" data-edu-pane="how"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">மதிப்பெண்களும் பெயர்களும் இந்த உலாவியிலேயே இருக்கும். ஊழியர் கண்காணிப்பு இல்லை, சர்வர் இல்லை, உண்மையான ஃபிஷிங் மின்னஞ்சல் எதுவும் அனுப்பப்படாது.</span></p>
 
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-drill" aria-controls="panel-drill" aria-selected="true">🎯 <span data-i18n="tab_drill">பயிற்சி</span></button>

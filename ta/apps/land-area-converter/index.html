@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">உங்கள் மாநிலம் / யூனியன் பிரதேசம்</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">இது எவ்வளவு பெரியது?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">அளவுகள்: கிரிக்கெட் பிட்ச் 22 கெஜம் × 10 அடி (660 சதுர அடி), பேட்மிண்டன் மைதானம் 13.4 மீ × 6.1 மீ, 2BHK வீடு சுமார் 900 சதுர அடி, கபடி மைதானம் 13 மீ × 10 மீ, கால்பந்து மைதானம் 105 மீ × 68 மீ.</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">அதே பரப்பு எல்லா அலகுகளிலும்</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">கவனிக்க: குழி, காணி, பிகா போன்ற பழைய அளவுகள் மாநிலத்துக்கு மாநிலம், மாவட்டத்துக்கு மாவட்டம்கூட மாறும். கிரயப் பத்திரம் அல்லது பதிவுக்கு உங்கள் நிலப் பதிவேட்டையே (பட்டா, சிட்டா, அடங்கல்) நம்புங்கள்; VAO அல்லது தாலுகா அலுவலகத்தில் கேளுங்கள்.</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">கவனிக்க: குழி, காணி, பிகா போன்ற பழைய அளவுகள் மாநிலத்துக்கு மாநிலம், மாவட்டத்துக்கு மாவட்டம்கூட மாறும். கிரயப் பத்திரம் அல்லது பதிவுக்கு உங்கள் நிலப் பதிவேட்டையே (பட்டா, சிட்டா, அடங்கல்) நம்புங்கள்; VAO அல்லது தாலுகா அலுவலகத்தில் கேளுங்கள்.</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">சமீபத்தியவை</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">மனை வாங்குகிறீர்களா? பத்திரத்தில் உள்ள அளவை எழுதி, மாநிலத்தைத் தேர்ந்து சதுர அடி, கிரவுண்ட், சென்ட்டில் பாருங்கள். &quot;விலை&quot;-யில் விகிதத்தை எழுதி மொத்தத்தை லட்சம்-கோடியில் பாருங்கள்; இரண்டு மனைகளின் சதுர அடி விலையை ஒப்பிடுங்கள்.</li><li data-i18n="tip_farmer">விவசாயிகள்: உங்கள் ஏக்கர், சென்ட் அல்லது குழியைத் தேர்ந்து அதே நிலத்தை ஹெக்டேர்-ஏரில் பாருங்கள் (பட்டா, அரசுத் திட்டங்களில் ஹெக்டேர் வரும்).</li><li data-i18n="tip_custom">உங்கள் ஊரின் குழி (அல்லது வேறு அளவு) மாறுபட்டால் &quot;என் சொந்த அளவு&quot; என்பதைத் தேர்ந்து அது எத்தனை சதுர அடி என்று எழுதுங்கள். செயலி அதை நினைவில் வைக்கும்.</li><li data-i18n="tip_plot">சீரற்ற பக்கமுள்ள மனையா? &quot;நான்கு பக்கம்&quot; என்பதைத் தேர்ந்து டேப்பால் நான்கு பக்கங்களையும் ஒரு மூலைவிட்டத்தையும் அளவுங்கள். செயலி அதை இரண்டு முக்கோணங்களாகப் பிரித்துக் கூட்டும்.</li><li data-i18n="tip_class">வகுப்புச் செயல்பாடு: குழுக்களாக டேப்பால் பள்ளி மைதானத்தையோ வகுப்பறையையோ அளவுங்கள். பரப்பைக் கண்டு, கிரிக்கெட் பிட்சுடன் ஒப்பிட்டு, இதுபோல எத்தனை மைதானங்கள் சேர்ந்தால் ஒரு ஏக்கர் என்று கண்டுபிடியுங்கள்.</li><li data-i18n="tip_share">முடிவை நகலெடுக்கலாம் அல்லது WhatsApp-இல் பகிரலாம். இணைப்பு மற்ற போனில் அதே கணக்கைத் திறக்கும்.</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

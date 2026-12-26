@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">রেকমেন্ডেশন ল্যাব</h1>
     <p class="edu-intro" data-i18n="intro">একটি ভিডিও অ্যাপ যা সাজেস্ট করে, তা কেন করে? কয়েকটি ভিডিওতে স্টার দাও, তিনটি রেকমেন্ডার সিস্টেম পাশাপাশি তুলনা করো (অঙ্ক সহ), আর দেখো ফিল্টার বাবল কীভাবে তৈরি হয়।</p>
-    <p class="callout small"><span data-i18n="fiction_note">30টি ভিডিও আর 40 জন ইউজার এই ল্যাবের জন্য কল্পিত। শুধু অঙ্কটাই আসল।</span> 🔒 <span data-i18n="privacy_line">সবকিছু এই ডিভাইসেই চলে। তোমার স্টার শুধু এই ব্রাউজারে সেভ হয়, কোথাও পাঠানো হয় না।</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30টি ভিডিও আর 40 জন ইউজার এই ল্যাবের জন্য কল্পিত। শুধু অঙ্কটাই আসল।</span> 🔒 <span data-i18n="privacy_line">সবকিছু এই ডিভাইসেই চলে। তোমার স্টার শুধু এই ব্রাউজারে সেভ হয়, কোথাও পাঠানো হয় না।</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. কয়েকটি ভিডিওতে স্টার দাও</h2>
       <p class="hint" data-i18n="step1_hint">স্টারে ট্যাপ করো: 1 = বিরক্তিকর, 5 = খুব ভালো লেগেছে। রেটিং মুছতে একই স্টারে আবার ট্যাপ করো। কমপক্ষে 3টি ভিডিও রেট করো; 10 বা বেশি হলে ফল ভালো হয়।</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. তিনটি রেকমেন্ডার তুলনা করো</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ফিল্টার বাবল: অটোপ্লে সিমুলেটর</h2>
       <p class="hint" data-i18n="step3_hint">ধরো তুমি একদম নতুন ইউজার। এই ফিড শুধু জানে তুমি এখানে কী দেখছ। একই বিষয়ে ট্যাপ করতে থাকো আর দেখো বৈচিত্র্য মিটার নামছে।</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">নতুন ইউজার হিসেবে আবার শুরু করো</button></p>
-          <p class="small muted" data-i18n="feed_how">এই ফিড যেভাবে কাজ করে: যে ভিডিও দেখো, তার প্রতিটি ট্যাগ ওয়াচ প্রোফাইলে +3 পায়। “পরেরটা” = সেই প্রোফাইলের সঙ্গে সর্বোচ্চ কোসাইন মিলের 5টি ভিডিও (সমান হলে জনপ্রিয়তা)। আগে দেখা ভিডিও আবার আসতে পারে, আসল অ্যাপের মতোই।</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">এই ফিড যেভাবে কাজ করে: যে ভিডিও দেখো, তার প্রতিটি ট্যাগ ওয়াচ প্রোফাইলে +3 পায়। “পরেরটা” = সেই প্রোফাইলের সঙ্গে সর্বোচ্চ কোসাইন মিলের 5টি ভিডিও (সমান হলে জনপ্রিয়তা)। আগে দেখা ভিডিও আবার আসতে পারে, আসল অ্যাপের মতোই।</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">ভিতরে কী হচ্ছে?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">জনপ্রিয়</h3><p data-i18n="l1">সবচেয়ে সহজ রেকমেন্ডার: গোনো কতজন প্রতিটি ভিডিও পছন্দ করেছে আর উপরেরগুলো দেখাও। সবাই একই তালিকা পায়। একদম নতুন ইউজারের জন্য ভালো, তোমার বিশেষ আগ্রহের জন্য অকেজো।</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">আলোচনার প্রশ্ন: পক্ষপাত ও গোপনীয়তা</h2>
       <ol>
         <li data-i18n="q1">জনপ্রিয় তালিকা সবাইকে একই ভিডিও দেখায়। কারা কখনও দেখা যায় না? নতুন ক্রিয়েটর বা ছোট ভাষার কী হয়?</li><li data-i18n="q2">“তোমার মতো মানুষ” 40 ইউজার থেকে শিখেছে। তাদের 30 জন ক্রিকেট ভালোবাসলে গানপ্রেমী কী দেখে? এটা কীভাবে পক্ষপাত?</li><li data-i18n="q3">আসল প্ল্যাটফর্ম এটাও রাখে তুমি কতক্ষণ দেখলে, কী এড়ালে, তোমার লোকেশন আর দিনের সময়। এগুলোর কোনটা তুমি শেয়ার করবে, আর কার সঙ্গে?</li><li data-i18n="q4">রেকমেন্ডারের জন্য “ভালো” মানে কী, কে ঠিক করে: খুশি ইউজার, না বেশি ঘণ্টা দেখা? দুটি ফিড কীভাবে আলাদা হবে?</li><li data-i18n="q5">ফিল্টার বাবল ডেমোর পরে: প্ল্যাটফর্ম কীভাবে তোমাকে নতুন জিনিস খুঁজতে সাহায্য করতে পারে? আইনে এটা বাধ্যতামূলক হওয়া উচিত?</li>

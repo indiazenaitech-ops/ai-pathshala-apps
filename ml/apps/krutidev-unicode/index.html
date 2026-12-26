@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/krutidev-unicode/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/krutidev-unicode/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/krutidev-unicode/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/krutidev-unicode/">
@@ -91,7 +92,7 @@
 
     .kd-check { margin-top: 16px; display: grid; gap: 10px; }
     .kd-status { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-weight: 600; }
-    .kd-status .ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; color: #fff; background: var(--success); }
+    .kd-status .ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; color: var(--surface); background: var(--success); }
     .kd-status.warn .ic { background: var(--danger); }
     .kd-status.busy .ic { background: var(--info); }
     .kd-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); }
@@ -142,13 +143,21 @@
       #printArea pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13pt; line-height: 1.7; margin: 0; }
       #printArea pre.kd-uni { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", serif; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) {
+      .kd-bar { padding: 10px; } .kd-panes { gap: 10px; margin-top: 10px; } .kd-pane { padding: 12px; }
+      .kd-dirwrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .kd-dir button { padding-inline: 8px; font-size: .88rem; }
+      .kd-pane .kd-box { min-height: 0; height: clamp(130px, 22vh, 220px); } .kd-hint { display: none; } .kd-check { margin-top: 10px; padding: 12px; }
+      .kd-tools { gap: 6px; } .kd-tools .btn { padding-inline: 10px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">കൃതിദേവ് - യൂണികോഡ് കൺവെർട്ടർ</h1>
     <p class="edu-intro" data-i18n="intro">പഴയ കൃതിദേവ് 010 ടൈപ്പിങ് യൂണികോഡ് ഹിന്ദിയിലേക്ക് (Mangal, Nirmala, Noto) മാറ്റുക; യൂണികോഡ് തിരികെ കൃതിദേവിലേക്കും. ഹിന്ദി, മറാഠി, സംസ്കൃതം എന്നിവയ്ക്ക്; ടൈപ്പ് ചെയ്യുമ്പോഴോ പേസ്റ്റ് ചെയ്യുമ്പോഴോ ഉടൻ ഫലം.</p>
-    <p class="kd-priv"><span class="badge success" data-i18n="privacy">🔒 നിങ്ങളുടെ ടെക്സ്റ്റും ഫയലുകളും ഈ ഉപകരണം വിട്ട് പുറത്തുപോകില്ല. നിയമ, സർക്കാർ കരടുകൾക്ക് സുരക്ഷിതം.</span></p>
+    <p class="kd-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 നിങ്ങളുടെ ടെക്സ്റ്റും ഫയലുകളും ഈ ഉപകരണം വിട്ട് പുറത്തുപോകില്ല. നിയമ, സർക്കാർ കരടുകൾക്ക് സുരക്ഷിതം.</span></p>
 
     <section class="card kd-bar no-print" aria-labelledby="dirLabel">
       <span id="dirLabel" class="sr-label" data-i18n="dir_label" hidden>ദിശ</span>
@@ -159,7 +168,7 @@
         </div>
         <button type="button" class="btn kd-swap" id="swap" data-i18n-title="swap_title"><span aria-hidden="true">⇄</span> <span data-i18n="swap">തിരിക്കുക</span></button>
       </div>
-      <div class="kd-opts" role="group" aria-labelledby="optsTitle">
+      <div class="kd-opts" data-edu-pane="settings" role="group" aria-labelledby="optsTitle">
         <span id="optsTitle" data-i18n="opts_title" hidden>ഓപ്ഷനുകൾ</span>
         <label class="check" id="keepOptWrap"><input type="checkbox" id="optKeep"> <span data-i18n="opt_keep">ഇംഗ്ലീഷ് വാക്കുകൾ, നമ്പറുകൾ, ഇമെയിലുകൾ, ലിങ്കുകൾ എന്നിവ ഉള്ളതുപോലെ വയ്ക്കുക</span></label>
         <label class="check" id="sanskritWrap"><input type="checkbox" id="optSanskrit"> <span data-i18n="opt_sanskrit">സംസ്കൃത ടെക്സ്റ്റ്: വാക്കിന്റെ അവസാനത്തെ % എപ്പോഴും വിസർഗം, കോളൺ അല്ല</span></label>
@@ -219,7 +228,7 @@
       <div class="kd-legend"><span><span class="sw u" aria-hidden="true"></span><span data-i18n="legend_unk">ചുവപ്പ്: മാറ്റിയില്ല</span></span><span><span class="sw k" aria-hidden="true"></span><span data-i18n="legend_kept">അടിവരയിട്ടത്: ഉള്ളതുപോലെ വച്ചു</span></span></div>
     </section>
 
-    <section class="card callout kd-word" id="wordHelp" style="margin-top:16px">
+    <section class="card callout kd-word" id="wordHelp" data-edu-pane="how">
       <h3 class="mt0" data-i18n="word_title">ഫലം Word, PageMaker അല്ലെങ്കിൽ CorelDRAW-ൽ എങ്ങനെ ഉപയോഗിക്കാം</h3>
       <ol>
         <li data-i18n="word_1">ഫലം കോപ്പി ചെയ്ത് (അല്ലെങ്കിൽ .txt ഫയൽ ഡൗൺലോഡ് ചെയ്ത്) നിങ്ങളുടെ രേഖയിൽ പേസ്റ്റ് ചെയ്യുക.</li>
@@ -229,9 +238,9 @@
       </ol>
     </section>
 
-    <p class="small muted kd-shortcuts no-print" data-i18n="shortcuts">കീബോർഡ്: Ctrl + Enter ഫലം കോപ്പി ചെയ്യുന്നു. Ctrl + Shift + Enter ദിശ തിരിക്കുന്നു.</p>
+    <p class="small muted kd-shortcuts no-print" data-edu-pane="how" data-i18n="shortcuts">കീബോർഡ്: Ctrl + Enter ഫലം കോപ്പി ചെയ്യുന്നു. Ctrl + Shift + Enter ദിശ തിരിക്കുന്നു.</p>
 
-    <details class="card" id="cheat">
+    <details class="card" id="cheat" data-edu-pane="how">
       <summary data-i18n="cheat_title">കൃതിദേവ് കീ ചാർട്ട്</summary>
       <div class="kd-cheat-top">
         <p class="muted small mb0" data-i18n="cheat_intro" style="flex:1 1 320px">കൃതിദേവ് 010-ൽ ഏത് കീ ഏത് അക്ഷരം തരുന്നു. കൃതിദേവ് 011, 016, 055, DevLys 010 എന്നിവയിലും ഇതേ കീകളാണ്.</p>
@@ -260,7 +269,7 @@
       <p class="mb0" data-i18n="inside_3">കൺവെർട്ടർ ആദ്യം ഏറ്റവും നീളമുള്ള കീ കൂട്ടങ്ങൾ (കൂട്ടക്ഷരങ്ങൾ) മാറ്റുന്നു, പിന്നെ ഓരോ കീയും. തുടർന്ന് ഹ്രസ്വ ഇ ചിഹ്നത്തെ മുഴുവൻ അക്ഷരക്കൂട്ടത്തിനും ശേഷവും രേഫിനെ അതിന് മുൻപിലേക്കും നീക്കുന്നു. എതിർദിശയിൽ നേരെ തിരിച്ചാണ് നടക്കുന്നത്.</p>
     </details>
 
-    <div class="row no-print" style="margin-top:16px; justify-content:space-between">
+    <div class="row no-print" data-edu-pane="settings" style="margin-top:16px; justify-content:space-between">
       <span class="tiny muted" data-i18n="saved_local"></span>
       <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset"></button>
     </div>

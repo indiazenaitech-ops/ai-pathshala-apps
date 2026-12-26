@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/rent-receipt-maker/">
@@ -137,17 +138,31 @@
       body { background: #fff; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #sampleBanner { margin-bottom: 12px; }
+    @media screen and (max-width: 899px) {
+      .rr-tabs { gap: 6px; margin-bottom: 8px; } .rr-tabs button { min-height: 44px; font-size: .9rem; } #sampleBanner { padding: 8px 12px; font-size: .9rem; margin-bottom: 8px; }
+      .rr-split { gap: 0; } .rr-split .stack { gap: 12px; } .rr-split .card { padding: 14px; } .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; }
+      #p-rec .form:not(:has(.grp:not(.edu-view-off))) { display: none; } .pv-col { margin-top: 12px; }
+      .rr-split:has(:is(.grp[data-edu-view="sec_people"], .grp[data-edu-view="sec_pay"]):not(.edu-view-off)) #sumCard { display: none; }
+    }
+    @media screen and (min-width: 900px) { .edu-views-wide .rr-split { gap: 0 16px; } .edu-views-wide .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; } .edu-views-wide #p-rec .form:not(:has(.grp:not(.edu-view-off))) { display: none; } }
+    @media screen and (min-width: 981px) {   /* the receipts stay beside every part of the form */
+      .edu-views-wide #preview.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="v_preview"] { display: none; }
+      .pv-col { top: 126px; max-height: calc(100vh - 138px); }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">வாடகை ரசீது உருவாக்கி (HRA)</h1>
     <p class="edu-intro" data-i18n="intro">HRA-க்காக ஆண்டு முழுவதற்குமான மாத வாடகை ரசீதுகளை ஒரே நேரத்தில் உருவாக்குங்கள்: வாடகை மாற்றம், வீட்டு உரிமையாளரின் PAN, எழுத்தில் தொகை, வருவாய் முத்திரைக்கான இடம் உட்பட. ஒரு A4 பக்கத்தில் 3 ரசீதுகளை அச்சிடுங்கள் அல்லது PDF ஆகச் சேமியுங்கள்; உங்கள் HRA-வில் எவ்வளவு வரிவிலக்கு என்றும் பாருங்கள்.</p>
-    <p class="rr-priv"><span class="badge success" data-i18n="privacy">🔒 பெயர்கள், முகவரிகள், தொகைகள் இந்தச் சாதனத்தை விட்டு வெளியே போவதில்லை. உங்கள் விவரங்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.</span></p>
+    <p class="rr-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 பெயர்கள், முகவரிகள், தொகைகள் இந்தச் சாதனத்தை விட்டு வெளியே போவதில்லை. உங்கள் விவரங்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.</span></p>
 
     <div id="sampleBanner" class="callout accent no-print" hidden><span data-i18n="sample_banner">இவை மாதிரி விவரங்கள். கீழே உங்கள் பெயர்கள், முகவரி, வாடகையை எழுதுங்கள்.</span></div>
 
-    <div class="rr-tabs no-print" role="tablist" id="tabs" style="margin-top:12px">
+    <div class="rr-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-rec" data-tab="rec" aria-controls="p-rec"><span aria-hidden="true">🧾</span><span data-i18n="tab_rec">வாடகை ரசீதுகள்</span></button>
       <button type="button" role="tab" id="tab-hra" data-tab="hra" aria-controls="p-hra"><span aria-hidden="true">🧮</span><span data-i18n="tab_hra">HRA கணிப்பான்</span></button>
     </div>
@@ -157,7 +172,7 @@
       <div class="rr-split">
         <div class="stack">
           <section class="card form">
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_people">
               <h2 data-i18n="sec_people">வாடகைதாரரும் வீட்டு உரிமையாளரும்</h2>
               <div class="set-pick">
                 <label class="f"><span class="lbl" data-i18n="saved_sets">சேமித்த வாடகைதாரர்கள்</span><select id="setPick" class="no-i18n"></select></label>
@@ -175,7 +190,7 @@
               </div>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_period">
               <h2 data-i18n="sec_period">மாதங்களும் வாடகையும்</h2>
               <label class="f"><span class="lbl" data-i18n="tax_year">வரி ஆண்டு</span><select id="ty"></select></label>
               <div class="two">
@@ -188,7 +203,7 @@
               <span class="hint" data-i18n="change_hint">ஆண்டின் நடுவில் வாடகை கூடியதா (அல்லது குறைந்ததா)? மாற்றத்தைச் சேருங்கள்: அந்த மாதம் முதல் ஒவ்வொரு மாதத்துக்கும் புதிய வாடகை.</span>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_pay">
               <h2 data-i18n="sec_pay">கட்டணமும் ரசீதும்</h2>
               <div class="f">
                 <span class="lbl" id="modeLbl" data-i18n="mode">வாடகை செலுத்திய முறை</span>
@@ -260,7 +275,7 @@
           </section>
         </div>
 
-        <div class="pv-col" id="preview">
+        <div class="pv-col" id="preview" data-edu-view="v_preview">
           <h2 class="small muted" style="margin:0 0 6px" data-i18n="preview_title">ரசீதுகளின் முன்னோட்டம்</h2>
           <div class="pv-wrap" id="pvWrap"><div class="pages no-i18n" id="pages"></div></div>
         </div>
@@ -291,7 +306,7 @@
     </section>
 
     <!-- ================= RULES ================= -->
-    <section class="card rules no-print" style="margin-top:16px" id="rules">
+    <section class="card rules no-print" data-edu-pane="how" id="rules">
       <h2 id="rulesTitle"></h2>
       <ul>
         <li data-i18n="rule_regime">HRA பழைய முறையில் மட்டுமே வரிவிலக்கு பெறும். புதிய (இயல்பு) முறையில் முழு HRA-க்கும் வரி உண்டு; எனவே பழைய முறையைத் தேர்ந்தால் மட்டுமே ரசீதுகள் பயன்படும்.</li>

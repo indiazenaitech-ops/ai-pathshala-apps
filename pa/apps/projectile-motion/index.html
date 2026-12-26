@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/projectile-motion/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/projectile-motion/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/projectile-motion/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/projectile-motion/">
@@ -147,6 +148,13 @@
       .pm-stat .lbl { font-size: .74rem; }
     }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .pm-top, .pm-below, .pm-col { gap: 10px; } .pm-below { margin-top: 10px; } #app .pm-top .card, #app .pm-below .card { padding: 12px; } .pm-demos { margin-top: 0; }
+      .pm-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; } .pm-bar > * { flex: none; } .pm-bar .grow { display: none; }
+      .pm-actions { gap: 4px 12px; } .pm-actions .btn { min-height: 44px; padding-inline: 14px; } .pm-launch { min-width: 0; flex: 1 1 auto; } .pm-scrub { margin-top: 4px; gap: 2px 10px; }
+    }
+
     @media print {
       .pm-top, .pm-below { display: block; }
       .pm-ctrl, .pm-learn, .pm-help, .edu-intro, .pm-del { display: none !important; }
@@ -166,6 +174,11 @@
         --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #b08900; --c7: #1971c2; --c8: #868e96;
       }
       .callout { color: #000; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 1000px) {
+      /* the results across the page, the three workings side by side */
+      .pm-col { display: contents; } .pm-results { grid-column: 1 / -1; } .pm-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -213,15 +226,15 @@
         <div class="pm-actions no-print">
           <button type="button" class="btn btn-accent btn-lg pm-launch" id="launch"><span aria-hidden="true">🏏</span> <span data-i18n="launch">ਸੁੱਟੋ</span></button>
           <button type="button" class="btn" id="clear"><span aria-hidden="true">🧹</span> <span data-i18n="clear_trails">ਰਸਤੇ ਮਿਟਾਓ</span></button>
-          <label class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors">ਵੇਗ ਦੇ ਤੀਰ</span></label>
-          <label class="check"><input type="checkbox" id="slow"> <span data-i18n="slow">ਹੌਲੀ ਗਤੀ</span></label>
+          <label data-edu-view="h_settings" class="check"><input type="checkbox" id="vectors"> <span data-i18n="vectors">ਵੇਗ ਦੇ ਤੀਰ</span></label>
+          <label data-edu-view="h_settings" class="check"><input type="checkbox" id="slow"> <span data-i18n="slow">ਹੌਲੀ ਗਤੀ</span></label>
         </div>
-        <div class="pm-scrub no-print">
+        <div data-edu-view="h_results" class="pm-scrub no-print">
           <label for="scrub" data-i18n="scrub">ਆਖ਼ਰੀ ਰਸਤੇ ’ਤੇ ਅੱਗੇ-ਪਿੱਛੇ ਜਾਓ</label>
           <input type="range" id="scrub" dir="ltr" min="0" max="1000" step="1" value="1000">
           <div class="pm-readout no-i18n" id="readout" aria-live="off"></div>
         </div>
-        <div class="pm-stats" id="stats" aria-live="polite">
+        <div data-edu-view="h_results" class="pm-stats" id="stats" aria-live="polite">
           <div class="pm-stat"><span class="lbl" data-i18n="r_time">ਉਡਾਣ ਦਾ ਸਮਾਂ (T)</span><span class="val" id="st-T">–</span></div>
           <div class="pm-stat"><span class="lbl" data-i18n="r_range">ਰੇਂਜ (R)</span><span class="val" id="st-R">–</span></div>
           <div class="pm-stat"><span class="lbl" data-i18n="r_height">ਵੱਧ ਤੋਂ ਵੱਧ ਉਚਾਈ (H)</span><span class="val" id="st-H">–</span></div>
@@ -229,7 +242,7 @@
       </section>
 
       <!-- settings -->
-      <section class="card pm-ctrl no-print" aria-labelledby="h-settings">
+      <section data-edu-view="h_settings" class="card pm-ctrl no-print" aria-labelledby="h-settings">
         <h2 id="h-settings" data-i18n="h_settings">ਸੁੱਟਣ ਦੀ ਸੈਟਿੰਗ</h2>
         <div class="pm-param">
           <div class="pm-plabel"><label for="speed-num" data-i18n="speed">ਚਾਲ (u)</label><span class="pm-kmh" id="kmh"></span></div>
@@ -279,7 +292,7 @@
 
     <div class="pm-below">
       <div class="pm-col">
-        <section class="card pm-results" aria-labelledby="h-results">
+        <section data-edu-view="h_results" class="card pm-results" aria-labelledby="h-results">
           <h2 id="h-results" data-i18n="h_results">ਆਖ਼ਰੀ ਸੁੱਟ ਦੇ ਨਤੀਜੇ</h2>
           <p class="muted" id="res-none" data-i18n="res_none">ਨਤੀਜੇ ਵੇਖਣ ਲਈ ਗੇਂਦ ਸੁੱਟੋ।</p>
           <div id="res-wrap" hidden>
@@ -295,7 +308,7 @@
             <div class="pm-work" id="work"></div>
           </div>
         </section>
-        <section class="card pm-trails-card" aria-labelledby="h-trails">
+        <section data-edu-view="h_trails" class="card pm-trails-card" aria-labelledby="h-trails">
           <h2 id="h-trails" data-i18n="h_trails">ਤੁਲਨਾ ਲਈ ਰਸਤੇ</h2>
           <p class="small muted" id="trails-hint"></p>
           <ol class="pm-trails" id="trails"></ol>
@@ -303,13 +316,15 @@
         </section>
       </div>
       <div class="pm-col">
-        <section class="card pm-learn" aria-labelledby="h-learn">
+        <section data-edu-view="h_trails" class="card pm-learn" aria-labelledby="h-learn">
+          <div data-edu-pane="how">
           <h2 id="h-learn" data-i18n="h_learn">ਵਿਚਾਰ ਸਮਝੋ</h2>
           <div class="pm-learn-grid">
             <div class="pm-learn-item"><h3 data-i18n="learn_45_t">45° ’ਤੇ ਗੇਂਦ ਸਭ ਤੋਂ ਦੂਰ ਕਿਉਂ ਜਾਂਦੀ ਹੈ?</h3><p data-i18n="learn_45">ਪੱਧਰੀ ਜ਼ਮੀਨ ’ਤੇ R = u² sin 2θ / g। sin 2θ ਸਭ ਤੋਂ ਵੱਡਾ (= 1) ਉਦੋਂ ਹੁੰਦਾ ਹੈ ਜਦੋਂ 2θ = 90°, ਯਾਨੀ θ = 45°। ਇਸ ਲਈ ਇੱਕੋ ਚਾਲ ’ਤੇ 45° ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਰੇਂਜ ਮਿਲਦੀ ਹੈ।</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_comp_t">ਪੂਰਕ ਕੋਣ</h3><p data-i18n="learn_comp">ਕੋਣ θ ਅਤੇ 90° − θ (ਜਿਵੇਂ 30° ਅਤੇ 60°) ਦੀ ਰੇਂਜ ਬਰਾਬਰ ਹੁੰਦੀ ਹੈ, ਕਿਉਂਕਿ sin 2θ = sin (180° − 2θ)। ਖੜ੍ਹੀ ਸੁੱਟ ਵੱਧ ਉੱਚੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਹਵਾ ਵਿੱਚ ਵੱਧ ਸਮਾਂ ਰਹਿੰਦੀ ਹੈ।</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_ind_t">ਇੱਕੋ ਵੇਲੇ ਦੋ ਗਤੀਆਂ</h3><p data-i18n="learn_ind">ਲੇਟਵਾਂ ਵੇਗ vx = u cosθ ਕਦੇ ਨਹੀਂ ਬਦਲਦਾ (ਹਵਾ ਤੋਂ ਬਿਨਾਂ)। ਖੜ੍ਹਵਾਂ ਵੇਗ vy = u sinθ − gt ਹਰ ਸਕਿੰਟ g ਘਟਦਾ ਹੈ ਅਤੇ ਸਭ ਤੋਂ ਉੱਚੇ ਬਿੰਦੂ ’ਤੇ 0 ਹੁੰਦਾ ਹੈ। ਇਹ ਵੇਖਣ ਲਈ ਵੇਗ ਦੇ ਤੀਰ ਚਾਲੂ ਕਰੋ।</p></div>
             <div class="pm-learn-item"><h3 data-i18n="learn_real_t">ਅਸਲ ਜ਼ਿੰਦਗੀ ਵਿੱਚ</h3><p data-i18n="learn_real">ਉਚਾਈ ਤੋਂ ਸੁੱਟਣ ’ਤੇ, ਜਾਂ ਹਵਾ ਹੋਣ ’ਤੇ, ਸਭ ਤੋਂ ਵਧੀਆ ਕੋਣ 45° ਤੋਂ ਘੱਟ ਹੁੰਦਾ ਹੈ। ਹਵਾ ਰਸਤੇ ਨੂੰ ਇੱਕ ਪਾਸੇ ਝੁਕਾ ਵੀ ਦਿੰਦੀ ਹੈ: ਗੇਂਦ ਜਿੰਨੀ ਢਲਾਣ ਨਾਲ ਉੱਪਰ ਗਈ, ਉਸ ਤੋਂ ਵੱਧ ਖੜ੍ਹੀ ਹੇਠਾਂ ਆਉਂਦੀ ਹੈ।</p></div>
+          </div>
           </div>
           <div class="pm-demos">
             <button type="button" class="btn" id="demo-45"><span aria-hidden="true">📐</span> <span data-i18n="demo_45">15°, 30°, 45°, 60°, 75° ਵਿਖਾਓ</span></button>

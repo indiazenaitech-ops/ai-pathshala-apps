@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/circuit-ohms-law/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/circuit-ohms-law/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/circuit-ohms-law/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/circuit-ohms-law/">
@@ -148,7 +149,7 @@
     #btn-switch .sw-ico::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: inset-inline-start .15s; }
     #btn-switch[aria-pressed="true"] .sw-ico { background: var(--success); }
     #btn-switch[aria-pressed="true"] .sw-ico::after { inset-inline-start: 17px; }
-    #btn-short[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: #fff; }
+    #btn-short[aria-pressed="true"] { background: var(--danger); border-color: var(--danger); color: var(--surface); }
 
     /* ---------- calculations ---------- */
     .cl-steps { display: grid; gap: 10px; }
@@ -253,6 +254,14 @@
     details.card li + li { margin-top: 6px; }
     .cl-help { margin-top: 18px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    /* a sheet to print is white paper on the screen too */
+    #ws-out:not(:empty) { --bg: #fff; --surface: #fff; --surface-2: #f5f3ee; --surface-3: #e9e6de; --text: #121418; --muted: #55585f; --border: #c9c5bb;
+      --primary: #c2410c; --primary-ink: #fff; --primary-soft: #ffeddc; --accent: #0e6e7e; --accent-soft: #dcf0f1; --success: #15803d; --success-soft: #dcfce7; --danger: #b42318; --danger-soft: #fee4e2;
+      --warning: #a15c07; --warning-soft: #fef0c7; --info: #0b69a3; --info-soft: #e0f2fe; --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #8a6b00; --c7: #1971c2; --c8: #868e96;
+      background: #fff; color: var(--text); color-scheme: light; padding: 14px; border-radius: var(--radius-sm); }
+    @media screen and (max-width: 899px) { .cl-lab, .cl-exp { gap: 10px; } .cl-pane .card { padding: 12px; } .cl-ctrl h2 { margin-bottom: 6px; } }
+
     @media print {
       .cl-tabs, .edu-intro, details.card, .cl-ctrl, #btn-fs, .cv .dots, .cv .hit, .cl-tbl-tools, .cl-exp-ctrl, #prac-card, .ws-tools, .cl-dots-line { display: none !important; }
       .cl-lab, .cl-exp, .cl-prac { display: block; }
@@ -266,6 +275,11 @@
       body.cl-print-ws #pane-lab, body.cl-print-ws #pane-exp { display: none !important; }
       body.cl-print-ws #ws-card { border: 0; padding: 0; }
       body.cl-print-ws #ws-card > h2, body.cl-print-ws #ws-card > .muted { display: none; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 959px) { .cl-lab { grid-template-areas: none; } .cl-diag, .cl-ctrl, .cl-calc { grid-area: auto; } }
+    @media screen and (max-width: 899px) {
+      .cl-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .cl-tabs button { flex: none; } .cl-lab .edu-views { margin: 0; } .cl-presets, .cl-presets.stack { display: flex; flex-direction: row; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .cl-presets > * { flex: none; width: 138px; margin: 0; }
     }
   </style>
 </head>
@@ -283,7 +297,7 @@
     <!-- ===================== circuit lab ===================== -->
     <section id="pane-lab" class="cl-pane" role="tabpanel" aria-labelledby="tab-lab">
       <div class="cl-lab">
-        <div class="card cl-diag" id="diag-card">
+        <div data-edu-view="tab_lab" class="card cl-diag" id="diag-card">
           <div class="row spread cl-head">
             <h2 class="mb0" data-i18n="diagram">ପରିପଥ ଚିତ୍ର</h2>
             <button type="button" class="btn btn-sm" id="btn-fs" data-i18n="fullscreen"></button>
@@ -301,7 +315,7 @@
           <p class="tiny muted cl-note cl-dots-line"><span class="cl-dotkey" id="dot-key"></span><span id="dots-note"></span></p>
         </div>
 
-        <div class="card cl-ctrl" id="ctrl-card">
+        <div data-edu-view="tab_lab" class="card cl-ctrl" id="ctrl-card">
           <h2 data-i18n="ctrl_title">ପରିପଥ ତିଆରି କରନ୍ତୁ</h2>
           <span class="lbl-t" id="type-lbl" data-i18n="circuit_type">ପରିପଥର ପ୍ରକାର</span>
           <div class="cl-presets" role="group" aria-labelledby="type-lbl" id="presets"></div>
@@ -343,13 +357,13 @@
           </div>
 
           <div class="cl-opts">
-            <div>
+            <div data-edu-pane="settings">
               <span class="lbl-t" id="as-lbl" data-i18n="show_as">କେଉଁ ରୂପରେ ଦେଖାଇବେ</span>
               <div class="seg" role="group" aria-labelledby="as-lbl">
                 <button type="button" id="as-res" data-i18n="as_resistors">ପ୍ରତିରୋଧକ</button><button type="button" id="as-bulb" data-i18n="as_bulbs">ବଲ୍ବ</button>
               </div>
             </div>
-            <div>
+            <div data-edu-pane="settings">
               <span class="lbl-t" id="flow-lbl" data-i18n="dots_show">ଚାଲୁଥିବା ବିନ୍ଦୁ ଦେଖାଏ</span>
               <div class="seg" role="group" aria-labelledby="flow-lbl">
                 <button type="button" id="flow-conv" data-i18n="flow_conv">ସ୍ରୋତ (+ → −)</button><button type="button" id="flow-elec" data-i18n="flow_elec">ଇଲେକ୍ଟ୍ରନ୍ (− → +)</button>
@@ -365,7 +379,7 @@
           </div>
         </div>
 
-        <div class="card cl-calc" id="calc-card">
+        <div data-edu-view="calc_title" class="card cl-calc" id="calc-card">
           <h2 data-i18n="calc_title">ସୋପାନ ଅନୁସାରେ ଗଣନା</h2>
           <div class="cl-steps" id="calc-steps"></div>
           <div class="scroll-x" style="margin-top:14px"><table class="table cl-table" id="calc-table"></table></div>
@@ -374,7 +388,7 @@
       </div>
 
       <div class="grid-2 cl-ref">
-        <div class="card" id="legend-card">
+        <div class="card" id="legend-card" data-edu-pane="how">
           <h2 data-i18n="legend_title">ପରିପଥର ସଙ୍କେତ</h2>
           <div class="cl-syms">
             <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H27M37 16H62"/><path d="M27 4V28"/><path class="thick" d="M37 10V22"/></svg><span data-i18n="sym_cell">ସେଲ୍ (ଲମ୍ବା ରେଖା = +)</span></div>
@@ -388,7 +402,7 @@
             <div class="cl-sym"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16H62M32 2V30"/><circle class="f" cx="32" cy="16" r="5"/></svg><span data-i18n="sym_joint">ତାରର ସଂଯୋଗ</span></div>
           </div>
         </div>
-        <div class="card" id="formula-card">
+        <div class="card" id="formula-card" data-edu-pane="how">
           <h2 data-i18n="formula_title">ସୂତ୍ର ତାଲିକା</h2>
           <dl class="cl-forms">
             <div><dt data-i18n="f_ohm">ଓମ୍‌ଙ୍କ ନିୟମ</dt><dd class="math no-i18n">V = I × R &nbsp;·&nbsp; I = V / R &nbsp;·&nbsp; R = V / I</dd></div>
@@ -408,7 +422,7 @@
       <div class="cl-exp">
         <div class="card" id="exp-card">
           <h2 data-i18n="exp_title">କାର୍ଯ୍ୟକଳାପ: ଭୋଲ୍ଟେଜ୍ ବଦଳିଲେ ସ୍ରୋତ କିପରି ବଦଳେ?</h2>
-          <p class="muted small" data-i18n="exp_how">1ଟି ସେଲ୍ ଲଗାଇ ଭୋଲ୍ଟମିଟର୍ (V) ଓ ଆମିଟର୍ (I) ର ପାଠ ଲେଖନ୍ତୁ। 2, 3 ଓ 4ଟି ସେଲ୍ ସହ ପୁଣି କରନ୍ତୁ। ତା'ପରେ V ବନାମ I ଗ୍ରାଫ୍ ଆଙ୍କି ତା'ର ଢାଳ ବାହାର କରନ୍ତୁ।</p>
+          <p class="muted small" data-edu-pane="how" data-i18n="exp_how">1ଟି ସେଲ୍ ଲଗାଇ ଭୋଲ୍ଟମିଟର୍ (V) ଓ ଆମିଟର୍ (I) ର ପାଠ ଲେଖନ୍ତୁ। 2, 3 ଓ 4ଟି ସେଲ୍ ସହ ପୁଣି କରନ୍ତୁ। ତା'ପରେ V ବନାମ I ଗ୍ରାଫ୍ ଆଙ୍କି ତା'ର ଢାଳ ବାହାର କରନ୍ତୁ।</p>
           <div class="cl-svgwrap"><svg id="cv-exp" class="cv" viewBox="0 0 640 400" role="group"></svg></div>
           <div class="cl-meters" aria-live="polite">
             <div class="cl-mbox"><span class="k" data-i18n="voltmeter">ଭୋଲ୍ଟମିଟର୍</span><span class="v ltr" id="exp-v"></span></div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gold-silver-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gold-silver-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gold-silver-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/gold-silver-calculator/">
@@ -40,7 +41,7 @@
     .gs-num, .gs-ltr, .gs-m { direction: ltr; unicode-bidi: isolate; font-family: "Noto Sans", system-ui, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
     [dir="rtl"] input.gs-num { text-align: right; }
     .gs-m { overflow-wrap: anywhere; }
-    .gs-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .gs-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     /* tabs */
@@ -85,7 +86,7 @@
     .gs-in.bad { border-color: var(--danger); }
     input[aria-invalid="true"] { border-color: var(--danger); }
     .gs-pair { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    @media (max-width: 520px) { .gs-pair { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { .gs-pair { gap: 10px; align-items: end; } .gs-pair .gs-in select { padding-inline: 4px; } }
     .gs-err { color: var(--danger); font-weight: 600; margin: 0; font-size: .9rem; }
     .gs-err:empty, .gs-info:empty, .gs-derived:empty { display: none; }
     .gs-derived { margin: 0; font-weight: 700; color: var(--primary); font-size: .92rem; }
@@ -209,7 +210,7 @@
               <button type="button" data-rfor="base"></button>
             </div>
             <p class="gs-derived" id="p-derived"></p>
-            <span class="hint" id="p-rate-hint" data-i18n="rate_hint">ଆଜିର ଦର ଆପଣଙ୍କ ଜୁଏଲରଙ୍କଠାରୁ କିମ୍ବା IBJA ଦର ଦିଅନ୍ତୁ। IBJA ଦରରେ GST ଓ ମଜୁରି ନଥାଏ।</span>
+            <span class="hint" id="p-rate-hint" data-i18n="rate_hint" data-edu-pane="how">ଆଜିର ଦର ଆପଣଙ୍କ ଜୁଏଲରଙ୍କଠାରୁ କିମ୍ବା IBJA ଦର ଦିଅନ୍ତୁ। IBJA ଦରରେ GST ଓ ମଜୁରି ନଥାଏ।</span>
           </div>
           <div class="gs-pair">
             <div class="field">
@@ -241,7 +242,7 @@
               <div class="gs-in" id="p-wst-wrap"><input id="p-wst" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select id="p-wstu" data-i18n-aria-label="wastage_label"></select></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="wastage_hint">ୱେଷ୍ଟେଜ୍ ବା ଭାଲ୍ୟୁ ଆଡିସନ୍ (VA) ଦକ୍ଷିଣ ଭାରତରେ ସାଧାରଣ: ଅତିରିକ୍ତ ଧାତୁ ସୁନା ଦରରେ ଧରାଯାଏ। ଦୋକାନ ନ ନେଲେ 0 ରଖନ୍ତୁ।</p>
+          <p class="gs-info" data-i18n="wastage_hint" data-edu-pane="how">ୱେଷ୍ଟେଜ୍ ବା ଭାଲ୍ୟୁ ଆଡିସନ୍ (VA) ଦକ୍ଷିଣ ଭାରତରେ ସାଧାରଣ: ଅତିରିକ୍ତ ଧାତୁ ସୁନା ଦରରେ ଧରାଯାଏ। ଦୋକାନ ନ ନେଲେ 0 ରଖନ୍ତୁ।</p>
           <div class="gs-pair">
             <div class="field">
               <label for="p-stones" data-i18n="stones_label">ପଥର / ମୋତି (₹)</label>
@@ -252,9 +253,9 @@
               <div class="gs-in" id="p-other-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="p-other" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="other_hint">ହଲମାର୍କ ଫି, ସାର୍ଟିଫିକେଟ୍, ପଲିସ୍ ଇତ୍ୟାଦି। ଏଥିରେ ମଧ୍ୟ GST ଲାଗେ।</p>
+          <p class="gs-info" data-i18n="other_hint" data-edu-pane="how">ହଲମାର୍କ ଫି, ସାର୍ଟିଫିକେଟ୍, ପଲିସ୍ ଇତ୍ୟାଦି। ଏଥିରେ ମଧ୍ୟ GST ଲାଗେ।</p>
           <p class="gs-err" id="p-err" role="alert"></p>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <span class="gs-lbl" id="p-mode-lbl" data-i18n="mode_label">ସୁନା କାହାର?</span>
             <div class="seg gs-seg" id="p-mode" role="group" aria-labelledby="p-mode-lbl">
               <button type="button" data-mode="buy" data-i18n="mode_buy">ଜୁଏଲରଙ୍କଠାରୁ କିଣୁଛି</button>
@@ -269,19 +270,19 @@
               </div>
             </div>
           </div>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <span class="gs-lbl" id="p-supply-lbl" data-i18n="supply_label">ଦୋକାନ କେଉଁଠି?</span>
             <div class="seg gs-seg" id="p-supply" role="group" aria-labelledby="p-supply-lbl">
               <button type="button" data-supply="intra" data-i18n="supply_intra">ମୋ ରାଜ୍ୟରେ: CGST + SGST</button>
               <button type="button" data-supply="inter" data-i18n="supply_inter">ଅନ୍ୟ ରାଜ୍ୟରେ: IGST</button>
             </div>
           </div>
-          <label class="check"><input type="checkbox" id="p-round"><span data-i18n="round_label">ମୋଟକୁ ନିକଟତମ ₹1 କୁ ପୂରା କରନ୍ତୁ</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="p-round"><span data-i18n="round_label">ମୋଟକୁ ନିକଟତମ ₹1 କୁ ପୂରା କରନ୍ତୁ</span></label>
           <div class="row"><button type="button" class="btn btn-sm btn-danger" id="p-reset" data-i18n="reset_tab">ଏହି ଟ୍ୟାବ୍ ରିସେଟ୍ କରନ୍ତୁ</button></div>
         </div>
         <div class="card gs-result" id="p-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note" id="p-note">
+      <div class="callout gs-note" id="p-note" data-edu-pane="how">
         <p><strong data-i18n="gst_rule_title">ବ୍ୟବହୃତ GST ନିୟମ (ଅକ୍ଟୋବର 2026)</strong></p>
         <p data-i18n="gst_rule_1">ଜୁଏଲରଙ୍କଠାରୁ ଗହଣା କିଣିଲେ: ପୂରା ବିଲ୍ ଉପରେ 3% GST, ଅର୍ଥାତ୍ ଧାତୁ, ମଜୁରି, ୱେଷ୍ଟେଜ୍ ଓ ପଥର ମିଶି, ମଜୁରି ଅଲଗା ଲେଖାଥିଲେ ମଧ୍ୟ। ନିଜ ରାଜ୍ୟରେ CGST 1.5% + SGST 1.5%। GST 2.0 (22 ସେପ୍ଟେମ୍ବର 2025) ରେ ଏହି ଦର ବଦଳିନାହିଁ।</p>
         <p data-i18n="gst_rule_2">ନିଜ ସୁନାରୁ ଗହଣା (ଜବ୍ ୱାର୍କ): ମଜୁରିରେ 5% GST, ଓ ଯୋଡ଼ାଯାଇଥିବା ଅତିରିକ୍ତ ସୁନାରେ 3%। କିଛି ଜୁଏଲର GST ପଞ୍ଜୀକରଣ ନଥିବା ଗ୍ରାହକଙ୍କଠାରୁ ମଜୁରିରେ 18% ନିଅନ୍ତି, ତେଣୁ ବିଲରେ ଲେଖାଥିବା ଦର ବାଛନ୍ତୁ।</p>
@@ -347,7 +348,7 @@
         </div>
         <div class="card gs-result" id="x-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="ex_note">ନୂଆ ଗହଣା ବାଦ୍ ପୁରୁଣା ସୁନା = ଦେବାକୁ ହେବ। GST ନୂଆ ଗହଣାର ପୂରା ଦାମରେ ହିଁ ରହେ। ପୁରୁଣା ଗହଣାର ପଥରର ଟଙ୍କା ସାଧାରଣତଃ ମିଳେ ନାହିଁ।</p></div>
+      <div class="callout gs-note" data-edu-pane="how"><p data-i18n="ex_note">ନୂଆ ଗହଣା ବାଦ୍ ପୁରୁଣା ସୁନା = ଦେବାକୁ ହେବ। GST ନୂଆ ଗହଣାର ପୂରା ଦାମରେ ହିଁ ରହେ। ପୁରୁଣା ଗହଣାର ପଥରର ଟଙ୍କା ସାଧାରଣତଃ ମିଳେ ନାହିଁ।</p></div>
     </section>
 
     <!-- 3. Compare shops -->
@@ -403,7 +404,7 @@
         </div>
         <div class="card" id="v-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="cv_method">ଅନ୍ୟ ଶୁଦ୍ଧତାର ଦର IBJA ପରି ହିସାବ ହୁଏ: 999 ଦର × ଶୁଦ୍ଧତା ÷ 1000 (995 = 999 ଦର × 995 ÷ 999)। ଦୋକାନ ଅନେକ ସମୟରେ ନିଜ 22K ଦର ରଖନ୍ତି, ତେଣୁ ପଚାରନ୍ତୁ।</p></div>
+      <div class="callout gs-note" data-edu-pane="how"><p data-i18n="cv_method">ଅନ୍ୟ ଶୁଦ୍ଧତାର ଦର IBJA ପରି ହିସାବ ହୁଏ: 999 ଦର × ଶୁଦ୍ଧତା ÷ 1000 (995 = 999 ଦର × 995 ÷ 999)। ଦୋକାନ ଅନେକ ସମୟରେ ନିଜ 22K ଦର ରଖନ୍ତି, ତେଣୁ ପଚାରନ୍ତୁ।</p></div>
     </section>
 
     <!-- 5. Buyer checklist -->

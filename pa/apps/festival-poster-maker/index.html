@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/festival-poster-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/festival-poster-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/festival-poster-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/festival-poster-maker/">
@@ -37,14 +38,19 @@
   <link rel="stylesheet" href="../../../apps/festival-poster-maker/../../shared/edu.css">
   <style id="pageStyle"></style>
   <style>
-    .fpm-privacy { margin: 0 0 16px; display: flex; gap: 8px; align-items: flex-start; max-width: 75ch; }
+    .fpm-privacy { margin: 0; display: flex; gap: 8px; align-items: flex-start; max-width: 75ch; }
     .fpm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "occ" "prev" "edit"; }
     .fpm-occ { grid-area: occ; }
     .fpm-prev { grid-area: prev; min-width: 0; }
     .fpm-edit { grid-area: edit; min-width: 0; }
-    @media (min-width: 960px) {
-      .fpm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "occ prev" "edit prev"; align-items: start; }
-      .fpm-prev { position: sticky; top: 64px; align-self: start; }
+    @media (min-width: 900px) {
+      .fpm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "bar prev" "part prev"; align-items: start; }
+      .fpm-layout > .edu-views, .fpm-layout > .edu-views-mark { grid-area: bar; } .fpm-layout > .edu-views { margin: 0; }
+      .fpm-occ, .fpm-edit { grid-area: part; } .fpm-edit > * { margin-top: 0 !important; }
+      /* the poster, its sizes and its buttons are always in sight on a wide screen */
+      #sizeSeg.edu-view-off { display: grid !important; } #dlBox.edu-view-off, #multiCard.edu-view-off { display: block !important; }
+      .fpm-layout > .edu-views button:is([data-view="size_title"], [data-view="download"]) { display: none; }
+      .fpm-prev { position: sticky; top: calc(var(--edu-head) + 8px); align-self: start; }
     }
     .card h2 { font-size: 1.15rem; }
 
@@ -54,7 +60,7 @@
     .occ-sub { font-size: .85rem; font-weight: 700; color: var(--muted); margin: 6px 0 0; }
     .occ-list { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding: 3px; }
     #occFest { max-height: 330px; overflow-y: auto; }
-    @media (max-width: 959px) {
+    @media (max-width: 899px) {
       .occ-list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 146px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding-bottom: 6px; }
       #occFest { max-height: none; }
       .occ { scroll-snap-align: start; }
@@ -91,8 +97,7 @@
     /* preview */
     .fpm-stage { position: relative; display: grid; place-items: center; padding: 12px; min-height: 200px;
       background: repeating-conic-gradient(var(--surface-2) 0 25%, var(--surface) 0 50%) 0 0 / 22px 22px; }
-    #poster { display: block; width: auto; height: auto; max-width: 100%; max-height: min(66vh, 760px); border-radius: 4px; box-shadow: var(--shadow-lg); touch-action: pan-y pinch-zoom; cursor: pointer; }
-    @media (max-width: 959px) { #poster { max-height: 62vh; } }
+    #poster { display: block; width: auto; height: auto; max-width: 100%; max-height: min(calc(var(--edu-h) - 260px), 760px); border-radius: 4px; box-shadow: var(--shadow-lg); touch-action: pan-y pinch-zoom; cursor: pointer; }
     .fpm-busy { position: absolute; inset-inline: 0; bottom: 14px; margin: 0 auto; width: max-content; max-width: 90%; background: var(--text); color: var(--bg); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
     .fpm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .fpm-actions .btn { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
@@ -143,17 +148,26 @@
       #printImg { display: block; margin: 0 auto; }
       body { background: #fff; }
     }
+    /* phones: the poster stays in sight at the top, the parts change below it */
+    @media (max-width: 899px) {
+      .fpm-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .fpm-edit, .fpm-prev, .fpm-prev > .card:first-child { display: contents; }
+      .fpm-layout .fpm-stage { order: -1; position: sticky; top: var(--edu-head); z-index: 5; margin: 0; padding: 6px; min-height: 120px; border: 1px solid var(--glass-line); border-radius: var(--radius); }
+      .fpm-layout #poster { max-height: calc(var(--edu-h) * .4); }
+      .fpm-edit > .card, #sizeSeg, #dlBox, #multiCard { margin: 0; }
+      .fpm-layout .edu-views { position: static; margin: 0; padding: 0; }
+      .occ-list { grid-auto-columns: 132px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਤਿਉਹਾਰ ਵਧਾਈ ਅਤੇ ਆਫ਼ਰ ਪੋਸਟਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਆਪਣੇ ਨਾਮ, ਲੋਗੋ, ਫ਼ੋਟੋ ਅਤੇ UPI QR ਨਾਲ ਤਿਉਹਾਰ ਦੀਆਂ ਵਧਾਈਆਂ ਅਤੇ ਦੁਕਾਨ ਦੇ ਆਫ਼ਰ ਵਾਲੇ ਪੋਸਟਰ ਬਣਾਓ, WhatsApp, Instagram ਜਾਂ ਪ੍ਰਿੰਟ ਲਈ ਤਿਆਰ।</p>
-    <p class="callout success small fpm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ, ਲੋਗੋ ਅਤੇ ਜਾਣਕਾਰੀ ਇਸੇ ਡਿਵਾਈਸ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।</span></p>
 
     <div class="fpm-layout">
       <!-- occasion picker -->
-      <section class="card stack fpm-occ" aria-labelledby="occH">
+      <section class="card stack fpm-occ" data-edu-view="occ_title" aria-labelledby="occH">
         <div class="occ-head">
           <h2 class="mb0" id="occH" data-i18n="occ_title">ਮੌਕਾ ਚੁਣੋ</h2>
           <button class="btn btn-sm btn-ghost" id="datesBtn" type="button"><span aria-hidden="true">📅</span> <span data-i18n="dates_btn">ਤਿਉਹਾਰਾਂ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਠੀਕ ਕਰੋ</span></button>
@@ -166,47 +180,10 @@
         <p class="muted small mb0" id="occNone" data-i18n="no_match" hidden>ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਲਿਖ ਕੇ ਦੇਖੋ।</p>
       </section>
 
-      <!-- preview + export -->
-      <section class="fpm-prev stack">
-        <div class="card stack">
-          <div class="size-grid" id="sizeSeg" role="group" data-i18n-aria-label="size_title">
-            <button type="button" data-size="story"><span class="sz-ic" style="--ar: 9 / 16" aria-hidden="true"></span><span class="sz-l" data-i18n="size_story">WhatsApp ਸਟੇਟਸ</span><span class="sz-d">1080 × 1920</span></button>
-            <button type="button" data-size="insta"><span class="sz-ic" style="--ar: 4 / 5" aria-hidden="true"></span><span class="sz-l" data-i18n="size_insta">Instagram ਪੋਸਟ</span><span class="sz-d">1080 × 1350</span></button>
-            <button type="button" data-size="square"><span class="sz-ic" style="--ar: 1 / 1" aria-hidden="true"></span><span class="sz-l" data-i18n="size_square">ਚੌਰਸ ਪੋਸਟ</span><span class="sz-d">1080 × 1080</span></button>
-            <button type="button" data-size="fb"><span class="sz-ic" style="--ar: 1.9 / 1" aria-hidden="true"></span><span class="sz-l" data-i18n="size_fb">Facebook ਪੋਸਟ</span><span class="sz-d">1200 × 630</span></button>
-            <button type="button" data-size="a4"><span class="sz-ic" style="--ar: 1 / 1.414" aria-hidden="true"></span><span class="sz-l" data-i18n="size_a4">A4 ਪ੍ਰਿੰਟ</span><span class="sz-d">2480 × 3508</span></button>
-            <button type="button" data-size="a5"><span class="sz-ic" style="--ar: 1 / 1.414" aria-hidden="true"></span><span class="sz-l" data-i18n="size_a5">A5 ਪਰਚਾ</span><span class="sz-d">1748 × 2480</span></button>
-          </div>
-          <div class="stage fpm-stage">
-            <canvas id="poster" width="1080" height="1920" tabindex="0" role="img" data-i18n-aria-label="preview_aria" data-i18n-title="preview_aria"></canvas>
-            <div class="fpm-busy" id="busy" data-i18n="making" hidden>ਪੋਸਟਰ ਬਣ ਰਿਹਾ ਹੈ…</div>
-          </div>
-          <div class="fpm-actions">
-            <button class="btn btn-wa" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9z"/></svg> <span data-i18n="share_btn">WhatsApp ਤੇ ਭੇਜੋ</span></button>
-            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">PNG ਡਾਊਨਲੋਡ ਕਰੋ</span></button>
-            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg">JPG ਡਾਊਨਲੋਡ ਕਰੋ</button>
-            <button class="btn" id="printBtn" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
-          </div>
-          <p class="tiny muted mb0"><span data-i18n="shortcut">ਸ਼ਾਰਟਕੱਟ: Ctrl + S ਦਬਾਉਣ ਨਾਲ PNG ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ।</span></p>
-          <p class="sr-status tiny muted mb0" id="status" aria-live="polite"></p>
-        </div>
-
-        <details class="card stack" id="multiCard">
-          <summary><strong data-i18n="multi_title">ਇੱਕੋ ਵਾਰ 3 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਬਣਾਓ</strong></summary>
-          <p class="small muted" data-i18n="multi_help">3 ਭਾਸ਼ਾਵਾਂ ਤੱਕ ਚੁਣੋ। ਵਧਾਈ ਦੀ ਭਾਸ਼ਾ ਬਦਲੇਗੀ; ਤੁਹਾਡਾ ਨਾਮ, ਆਫ਼ਰ ਅਤੇ ਪਤਾ ਉਵੇਂ ਹੀ ਰਹਿਣਗੇ ਜਿਵੇਂ ਤੁਸੀਂ ਲਿਖੇ।</p>
-          <div class="row" id="multiLangs" role="group" data-i18n-aria-label="multi_title"></div>
-          <div class="row"><button class="btn btn-accent" id="multiMake" type="button"></button></div>
-          <div class="multi-out" id="multiOut" aria-live="polite"></div>
-          <div class="row" id="multiActs" hidden>
-            <button class="btn btn-primary" id="multiDl" type="button" data-i18n="multi_dl">ਸਾਰੇ ਡਾਊਨਲੋਡ ਕਰੋ</button>
-            <button class="btn btn-wa" id="multiShare" type="button" data-i18n="multi_share">ਸਾਰੇ ਸਾਂਝੇ ਕਰੋ</button>
-          </div>
-        </details>
-      </section>
 
       <!-- editor -->
       <div class="fpm-edit stack">
-        <section class="card stack" aria-labelledby="textH">
+        <section class="card stack" data-edu-view="text_title" aria-labelledby="textH">
           <h2 class="mb0" id="textH" data-i18n="text_title">ਵਧਾਈ</h2>
           <label class="field"><span data-i18n="poster_lang">ਪੋਸਟਰ ਦੀ ਭਾਸ਼ਾ</span><select id="posterLang" class="no-i18n"></select></label>
           <label class="field"><span data-i18n="greet_label">ਵੱਡੀ ਵਧਾਈ</span><input type="text" id="greet" dir="auto" maxlength="120" class="no-i18n"></label>
@@ -214,7 +191,7 @@
           <div class="row"><button class="btn btn-sm btn-ghost" id="textReset" type="button" hidden><span aria-hidden="true">↺</span> <span data-i18n="text_reset">ਸੁਝਾਇਆ ਟੈਕਸਟ ਲਗਾਓ</span></button></div>
         </section>
 
-        <section class="card stack" aria-labelledby="bizH">
+        <section class="card stack" data-edu-view="biz_title" aria-labelledby="bizH">
           <h2 class="mb0" id="bizH" data-i18n="biz_title">ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ</h2>
           <div class="callout accent small" id="exampleNote" hidden>
             <div class="row spread"><span data-i18n="example_note">ਇਹ ਇੱਕ ਉਦਾਹਰਨ ਦੁਕਾਨ ਹੈ। ਆਪਣੀ ਜਾਣਕਾਰੀ ਲਿਖੋ ਜਾਂ ਇਸਨੂੰ ਹਟਾ ਦਿਓ।</span><button class="btn btn-sm" id="exampleClear" type="button" data-i18n="example_clear">ਉਦਾਹਰਨ ਹਟਾਓ</button></div>
@@ -265,7 +242,7 @@
           <p class="callout warning small mb0" id="photoWarn" hidden></p>
         </section>
 
-        <section class="card stack" aria-labelledby="qrH">
+        <section class="card stack" data-edu-view="qr_title" aria-labelledby="qrH">
           <h2 class="mb0" id="qrH" data-i18n="qr_title">QR ਕੋਡ</h2>
           <div class="seg" id="qrSeg" role="group" data-i18n-aria-label="qr_title">
             <button type="button" data-qr="none" data-i18n="qr_none">QR ਨਹੀਂ</button>
@@ -279,7 +256,7 @@
           <p class="tiny muted mb0" id="qrCheck" data-i18n="qr_check" hidden>ਪੋਸਟਰ ਸਾਂਝਾ ਜਾਂ ਪ੍ਰਿੰਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ QR ਕੋਡ ਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ਨਾਲ ਇੱਕ ਵਾਰ ਸਕੈਨ ਕਰਕੇ ਜ਼ਰੂਰ ਦੇਖੋ।</p>
         </section>
 
-        <section class="card stack" aria-labelledby="styleH">
+        <section class="card stack" data-edu-view="style_title" aria-labelledby="styleH">
           <h2 class="mb0" id="styleH" data-i18n="style_title">ਡਿਜ਼ਾਈਨ</h2>
           <div class="field"><span data-i18n="colours">ਰੰਗ</span><div class="row" id="palSwatches" role="group" data-i18n-aria-label="colours"></div></div>
           <div class="field"><span data-i18n="font_label">ਫ਼ੌਂਟ</span>
@@ -292,6 +269,46 @@
           <div class="row"><button class="btn" id="shuffleBtn" type="button"><span aria-hidden="true">🎲</span> <span data-i18n="shuffle">ਹੋਰ ਡਿਜ਼ਾਈਨ ਦੇਖੋ</span></button></div>
         </section>
       </div>
+
+      <!-- preview + export -->
+      <section class="fpm-prev stack">
+        <div class="card stack">
+          <div class="size-grid" data-edu-view="size_title" id="sizeSeg" role="group" data-i18n-aria-label="size_title">
+            <button type="button" data-size="story"><span class="sz-ic" style="--ar: 9 / 16" aria-hidden="true"></span><span class="sz-l" data-i18n="size_story">WhatsApp ਸਟੇਟਸ</span><span class="sz-d">1080 × 1920</span></button>
+            <button type="button" data-size="insta"><span class="sz-ic" style="--ar: 4 / 5" aria-hidden="true"></span><span class="sz-l" data-i18n="size_insta">Instagram ਪੋਸਟ</span><span class="sz-d">1080 × 1350</span></button>
+            <button type="button" data-size="square"><span class="sz-ic" style="--ar: 1 / 1" aria-hidden="true"></span><span class="sz-l" data-i18n="size_square">ਚੌਰਸ ਪੋਸਟ</span><span class="sz-d">1080 × 1080</span></button>
+            <button type="button" data-size="fb"><span class="sz-ic" style="--ar: 1.9 / 1" aria-hidden="true"></span><span class="sz-l" data-i18n="size_fb">Facebook ਪੋਸਟ</span><span class="sz-d">1200 × 630</span></button>
+            <button type="button" data-size="a4"><span class="sz-ic" style="--ar: 1 / 1.414" aria-hidden="true"></span><span class="sz-l" data-i18n="size_a4">A4 ਪ੍ਰਿੰਟ</span><span class="sz-d">2480 × 3508</span></button>
+            <button type="button" data-size="a5"><span class="sz-ic" style="--ar: 1 / 1.414" aria-hidden="true"></span><span class="sz-l" data-i18n="size_a5">A5 ਪਰਚਾ</span><span class="sz-d">1748 × 2480</span></button>
+          </div>
+          <div class="stage fpm-stage">
+            <canvas id="poster" width="1080" height="1920" tabindex="0" role="img" data-i18n-aria-label="preview_aria" data-i18n-title="preview_aria"></canvas>
+            <div class="fpm-busy" id="busy" data-i18n="making" hidden>ਪੋਸਟਰ ਬਣ ਰਿਹਾ ਹੈ…</div>
+          </div>
+          <div class="stack" data-edu-view="download" id="dlBox">
+          <div class="fpm-actions">
+            <button class="btn btn-wa" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9z"/></svg> <span data-i18n="share_btn">WhatsApp ਤੇ ਭੇਜੋ</span></button>
+            <button class="btn btn-primary" id="dlPng" type="button"><span aria-hidden="true">⬇</span> <span data-i18n="dl_png">PNG ਡਾਊਨਲੋਡ ਕਰੋ</span></button>
+            <button class="btn" id="dlJpg" type="button" data-i18n="dl_jpg">JPG ਡਾਊਨਲੋਡ ਕਰੋ</button>
+            <button class="btn" id="printBtn" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
+          </div>
+          <p class="tiny muted mb0"><span data-i18n="shortcut">ਸ਼ਾਰਟਕੱਟ: Ctrl + S ਦਬਾਉਣ ਨਾਲ PNG ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ।</span></p>
+          <p class="sr-status tiny muted mb0" id="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <details class="card stack" data-edu-view="download" id="multiCard">
+          <summary><strong data-i18n="multi_title">ਇੱਕੋ ਵਾਰ 3 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਬਣਾਓ</strong></summary>
+          <p class="small muted" data-i18n="multi_help">3 ਭਾਸ਼ਾਵਾਂ ਤੱਕ ਚੁਣੋ। ਵਧਾਈ ਦੀ ਭਾਸ਼ਾ ਬਦਲੇਗੀ; ਤੁਹਾਡਾ ਨਾਮ, ਆਫ਼ਰ ਅਤੇ ਪਤਾ ਉਵੇਂ ਹੀ ਰਹਿਣਗੇ ਜਿਵੇਂ ਤੁਸੀਂ ਲਿਖੇ।</p>
+          <div class="row" id="multiLangs" role="group" data-i18n-aria-label="multi_title"></div>
+          <div class="row"><button class="btn btn-accent" id="multiMake" type="button"></button></div>
+          <div class="multi-out" id="multiOut" aria-live="polite"></div>
+          <div class="row" id="multiActs" hidden>
+            <button class="btn btn-primary" id="multiDl" type="button" data-i18n="multi_dl">ਸਾਰੇ ਡਾਊਨਲੋਡ ਕਰੋ</button>
+            <button class="btn btn-wa" id="multiShare" type="button" data-i18n="multi_share">ਸਾਰੇ ਸਾਂਝੇ ਕਰੋ</button>
+          </div>
+        </details>
+      </section>
     </div>
 
     <details class="card no-print" id="helpBox">
@@ -309,6 +326,7 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <p data-edu-pane="how" class="callout success small fpm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ, ਲੋਗੋ ਅਤੇ ਜਾਣਕਾਰੀ ਇਸੇ ਡਿਵਾਈਸ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।</span></p>
 
     <div id="printArea" class="print-only"><img id="printImg" alt=""></div>
   </main>

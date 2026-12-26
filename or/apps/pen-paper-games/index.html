@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pen-paper-games/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pen-paper-games/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pen-paper-games/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/pen-paper-games/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/pen-paper-games/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/pen-paper-games/../../shared/edu.css">
   <style>
-    #app { --p1: #d9501c; --p1-soft: #fde6da; --p2: #0b7285; --p2-soft: #d6f0f3; }
+    #app { --rest: 350px; --p1: #d9501c; --p1-soft: #fde6da; --p2: #0b7285; --p2-soft: #d6f0f3; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #app { --p1: #ff7a45; --p1-soft: #3a2218; --p2: #3bc9db; --p2-soft: #12333a; } }
     :root[data-theme="dark"] #app { --p1: #ff7a45; --p1-soft: #3a2218; --p2: #3bc9db; --p2-soft: #12333a; }
     #app .seg button, #app .btn-sm { min-height: 42px; }
@@ -75,7 +76,7 @@
     .is-busy { cursor: progress; }
 
     /* tic-tac-toe */
-    .ttt { direction: ltr; display: grid; gap: 6px; width: min(100%, 440px, max(280px, 100vh - 300px)); aspect-ratio: 1 / 1; }
+    .ttt { direction: ltr; display: grid; gap: 6px; width: min(100%, 440px, max(240px, calc(var(--edu-h) - var(--rest)))); aspect-ratio: 1 / 1; }
     .ttt button { position: relative; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; font: inherit;
       font-family: "Noto Sans", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 9vw, 3.4rem); line-height: 1; cursor: pointer; min-width: 40px; min-height: 40px; padding: 0; }
     .ttt.n4 button { font-size: clamp(1.4rem, 7vw, 2.6rem); } .ttt.n5 button { font-size: clamp(1.2rem, 6vw, 2.2rem); }
@@ -94,13 +95,13 @@
     .think-box { margin: 0; font-size: .9rem; }
 
     /* four in a row */
-    .c4 { direction: ltr; width: min(100%, 520px, max(300px, (100vh - 330px) * 1.05)); }
+    .c4 { direction: ltr; width: min(100%, 520px, max(260px, calc((var(--edu-h) - var(--rest) - 50px) * 1.16))); }
     .c4-cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
     .c4-cols button { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; padding: 0; }
     .c4-cols button:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
     .c4-cols button:disabled { opacity: .45; cursor: default; }
     .c4 svg { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: pointer; }
-    .c4 .frame { fill: var(--primary); }
+    .c4 .frame { fill: color-mix(in srgb, var(--muted) 55%, var(--surface)); }   /* neutral: the main colour is too close to the discs of player 1 */
     .c4 .hole { fill: var(--bg); }
     .c4 .pc.p1 { fill: var(--p1); } .c4 .pc.p2 { fill: var(--p2); }
     .c4 .pc.win { stroke: var(--surface); stroke-width: 8; }
@@ -109,7 +110,7 @@
     @keyframes drop { from { transform: translateY(var(--dy, -300px)); } to { transform: none; } }
 
     /* dots and boxes */
-    .dots { direction: ltr; width: min(100%, 520px, max(300px, 100vh - 300px)); }
+    .dots { direction: ltr; width: min(100%, 520px, max(260px, calc(var(--edu-h) - var(--rest)))); }
     .dots svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
     .dots .dt { fill: var(--text); }
     .dots .ln { stroke: var(--border); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; }
@@ -153,6 +154,10 @@
       .setup .seg button { flex: 1 1 0; padding-inline: 6px; }
     }
     @media print { .setup, .gtabs, .actions, .side .opt, .bc-pad, .bc-row { display: none !important; } .pg { display: block; } }
+    @media (min-width: 900px) { .setup { margin-bottom: 10px; padding-block: 10px; } .status { min-height: 0; padding-block: 8px; } }
+    @media (max-width: 899px) { #app { --rest: 300px; } .stage-card { gap: 10px; } .status { min-height: 2.6em; padding-block: 8px; } }
+    .once { display: grid; gap: 12px; }
+    @media (min-width: 900px) { #stage:fullscreen .ttt, #stage:fullscreen .dots { width: min(60vw, max(240px, calc(100vh - 210px))); } #stage:fullscreen .c4 { width: min(60vw, max(260px, calc((100vh - 230px) * 1.12))); } }
   </style>
 </head>
 <body>
@@ -167,7 +172,7 @@
       <button type="button" role="tab" id="tab-bulls" data-tab="bulls" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🐂</span><span data-i18n="tab_bulls">ଷଣ୍ଢ ଓ ଗାଈ</span></button>
     </div>
 
-    <section class="setup card" aria-labelledby="mode-lbl">
+    <section class="setup card" aria-labelledby="mode-lbl" data-edu-pane="settings">
       <div class="field">
         <span class="lbl" id="mode-lbl" data-i18n="mode_label">ଖେଳନ୍ତୁ</span>
         <div class="seg" id="mode" role="group" aria-labelledby="mode-lbl"></div>
@@ -195,16 +200,18 @@
           <button type="button" class="btn" id="give-up" hidden data-i18n="bc_give_up">ଉତ୍ତର ଦେଖାନ୍ତୁ</button>
           <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="hint" data-i18n="keys_hint">କିବୋର୍ଡ: ତୀର ଚାବିରେ ଘୁଞ୍ଚାନ୍ତୁ, Enter କିମ୍ବା Space ରେ ଚାଲ ଦିଅନ୍ତୁ। ଚାରିର ଧାଡ଼ିରେ 1–7 ମଧ୍ୟ ଦବାଇପାରିବେ।</p>
+        <p class="hint" data-i18n="keys_hint" data-edu-pane="how">କିବୋର୍ଡ: ତୀର ଚାବିରେ ଘୁଞ୍ଚାନ୍ତୁ, Enter କିମ୍ବା Space ରେ ଚାଲ ଦିଅନ୍ତୁ। ଚାରିର ଧାଡ଼ିରେ 1–7 ମଧ୍ୟ ଦବାଇପାରିବେ।</p>
       </section>
 
       <aside class="card side" aria-labelledby="score-h">
         <h2 id="score-h" data-i18n="score_title">ସ୍କୋରବୋର୍ଡ</h2>
         <div class="scores" id="scores" aria-live="polite"></div>
         <p class="rule" id="rule"></p>
-        <div class="opt" id="opts"></div>
-        <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">ଶବ୍ଦ</span></label>
-        <button type="button" class="btn btn-sm btn-danger" id="reset-score" data-i18n="reset_score">ସ୍କୋର ଲିଭାନ୍ତୁ</button>
+        <div class="once" data-edu-pane="settings">
+          <div class="opt" id="opts"></div>
+          <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">ଶବ୍ଦ</span></label>
+          <button type="button" class="btn btn-sm btn-danger" id="reset-score" data-i18n="reset_score">ସ୍କୋର ଲିଭାନ୍ତୁ</button>
+        </div>
       </aside>
     </div>
 

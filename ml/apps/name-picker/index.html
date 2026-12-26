@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/name-picker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/name-picker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/name-picker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/name-picker/">
@@ -184,6 +185,14 @@
       .gcard { background: #fff !important; color: #000; break-inside: avoid; animation: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .gmembers { font-size: 12pt; }
     }
+    /* phones: the wheel, the name and the Spin button on one screen */
+    @media screen and (max-width: 820px) {
+      #pickCard { padding: 12px; } .pick-main { gap: 10px; } .topline { margin-bottom: 10px; }
+      .wheel-wrap { width: min(100%, max(220px, calc(var(--edu-h) - 400px))); }
+      .winner { min-height: 5rem; padding: 8px; }
+      .pick-side { gap: 10px; }
+      .edu-sheet .pick-settings { border-top: 0; padding-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -240,7 +249,7 @@
               <div><button type="button" class="btn btn-sm" id="restoreBtn"><span aria-hidden="true">↺</span><span id="restoreLbl" data-i18n="restore">എല്ലാ പേരുകളും തിരികെ കൊണ്ടുവരിക</span></button></div>
             </div>
 
-            <div class="pick-settings">
+            <div class="pick-settings" data-edu-pane="settings">
               <div class="field">
                 <span class="lbl" id="modeLbl" data-i18n="mode_label">തിരഞ്ഞെടുക്കുന്ന രീതി</span>
                 <div class="seg" role="group" aria-labelledby="modeLbl" id="modeSeg">

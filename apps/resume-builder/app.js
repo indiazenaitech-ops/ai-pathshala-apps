@@ -270,8 +270,10 @@
   function iconBtn(sym, key, act, extra) {
     return el('button', Object.assign({ type: 'button', class: 'rb-icon', 'aria-label': t(key), title: t(key), 'data-act': act, text: sym }, extra || {}));
   }
+  /* on a phone only the first section starts open; what a person opens stays open until the page is closed (not saved) */
+  var phone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches, opened = { contact: true };
   function secCard(id, titleKey, body, movable) {
-    var collapsed = !!R.collapsed[id];
+    var collapsed = !!R.collapsed[id] || (phone && !opened[id]);
     var head = el('div', { class: 'rb-sec-head' });
     if (movable) head.appendChild(el('button', { type: 'button', class: 'rb-icon rb-handle', 'aria-label': t('drag'), title: t('drag'), 'data-act': 'drag', text: '⠿' }));
     head.appendChild(el('h2', { id: 'h-' + id, text: t(titleKey) }));
@@ -471,6 +473,7 @@
     if (act === 'collapse') {
       var open = b.getAttribute('aria-expanded') !== 'false';
       if (open) R.collapsed[sec] = true; else delete R.collapsed[sec];
+      opened[sec] = !open;
       card.classList.toggle('collapsed', open); b.setAttribute('aria-expanded', open ? 'false' : 'true');
       save();
     } else if (act === 'up' || act === 'down') {
@@ -481,7 +484,7 @@
       var s2 = b.getAttribute('data-sec');
       if (R[s2].length >= MAX_ITEMS) return;
       R[s2].push(blankItem(s2));
-      delete R.collapsed[s2]; delete R.hidden[s2];
+      delete R.collapsed[s2]; delete R.hidden[s2]; opened[s2] = true;
       renderSections('#f-' + s2 + '-' + (R[s2].length - 1) + '-' + FIELDS[s2][0]);
       touched();
     } else if (act === 'item-up' || act === 'item-down' || act === 'item-del') {
@@ -796,7 +799,7 @@
     scaleWrap.style.height = Math.ceil(page.offsetHeight * s) + 'px';
   }
   if (window.ResizeObserver) new ResizeObserver(function () { scalePage(); }).observe(stage);
-  window.addEventListener('resize', scalePage);
+  window.addEventListener('resize', fitAndScale);      /* also when the preview comes to the front on a phone: it is measured then */
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { fitAndScale(); });
 
   /* ---- print / Save as PDF: a clean copy of the page goes into #print-root ---- */
@@ -941,18 +944,6 @@
     resumes = [sampleResume('en')];
     select(resumes[0]);
   });
-
-  /* ---- phone view: switch between the form and the preview ---- */
-  function setView(v) {
-    $('#layout').setAttribute('data-view', v);
-    $('#viewEdit').setAttribute('aria-pressed', String(v === 'edit'));
-    $('#viewPreview').setAttribute('aria-pressed', String(v === 'preview'));
-    if (v === 'preview') { renderPreview(); }
-    var top = $('#viewSeg').getBoundingClientRect().top + window.scrollY - 70;
-    if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
-  }
-  $('#viewEdit').addEventListener('click', function () { setView('edit'); });
-  $('#viewPreview').addEventListener('click', function () { setView('preview'); });
 
   /* Ctrl/Cmd + S saves right away (it saves by itself anyway) */
   document.addEventListener('keydown', function (e) {

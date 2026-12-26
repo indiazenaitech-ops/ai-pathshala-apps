@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/math-practice/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/math-practice/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/math-practice/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/math-practice/">
@@ -273,6 +274,17 @@
 
     /* ---------- worksheet (print only) ---------- */
     .mp-ws { display: none; }
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .mp-setup { gap: 10px; } .mp-setup > .card { padding: 12px; } .mp-setup h2 { margin-bottom: 8px; }
+      .mp-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mp-mode { min-height: 48px; padding: 6px 10px; gap: 8px; } .mp-mode .ico { width: 1.6rem; font-size: 1.3rem; }
+      .mp-mode[aria-pressed="true"] { grid-column: 1 / -1; } .mp-mode[aria-pressed="false"] small { display: none; }
+      .mp-block + .mp-block { margin-top: 12px; }
+      .mp-start-row { display: contents; } #print-ws { width: calc(100% - 56px); margin-top: 8px; } .mp-setup .mp-mute { margin-top: 8px; vertical-align: top; }
+      #start { position: sticky; bottom: calc(8px + var(--edu-dock, 0px)); z-index: 5; width: 100%; margin-top: 12px; box-shadow: 0 0 0 6px var(--surface); }
+    }
+
     @media print {
       body:not(.mp-print-ws) .mp-ws { display: none !important; }
       body.mp-print-ws #app > :not(.mp-ws) { display: none !important; }
@@ -306,7 +318,7 @@
 
     <!-- ================= SETUP ================= -->
     <div id="setup" class="mp-setup">
-      <section class="card" aria-labelledby="h-game">
+      <section data-edu-view="choose_game" class="card" aria-labelledby="h-game">
         <h2 id="h-game" data-i18n="choose_game">விளையாட்டைத் தேர்ந்தெடுங்கள்</h2>
         <div class="mp-modes" id="modes" role="group" aria-labelledby="h-game">
           <button type="button" class="mp-mode" data-mode="sprint"><span class="ico" aria-hidden="true">⚡</span><span class="txt"><b data-i18n="mode_sprint">வேகச் சுற்று</b><small data-i18n="mode_sprint_d">நேரம் முடிவதற்குள் முடிந்த அளவு விடைகளைச் சொல்லுங்கள்.</small></span></button>
@@ -317,7 +329,7 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="h-what">
+      <section data-edu-view="choose_game" class="card" aria-labelledby="h-what">
         <h2 id="h-what" data-i18n="what_practise">எதைப் பயிற்சி செய்வது</h2>
 
         <div class="mp-block" id="level-wrap">
@@ -378,7 +390,7 @@
         <p class="callout mp-best" id="best-line" aria-live="polite"></p>
       </section>
 
-      <section class="card mp-recent" aria-labelledby="h-recent">
+      <section data-edu-view="recent" class="card mp-recent" aria-labelledby="h-recent">
         <div class="row spread">
           <h2 id="h-recent" class="mb0" data-i18n="recent">சமீபத்திய விளையாட்டுகள்</h2>
           <button type="button" class="btn btn-sm btn-danger" id="reset" data-i18n="reset"></button>

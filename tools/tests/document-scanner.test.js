@@ -31,7 +31,7 @@ module.exports = async function ({ page, expect, log }) {
   // 1) the built-in sample photo: edges found, page flattened to an A4-like shape
   expect((await page.$$('#pageList li')).length === 0, 'starts with no pages');
   await page.click('#sample');
-  await page.waitForSelector('#pageList li', T);
+  await page.waitForSelector('#pageList li', { ...T, state: 'attached' }); await page.evaluate(() => EDU.pane.reveal('#pageList')); await page.waitForSelector('#pageList li', T);
   await page.waitForFunction(() => !document.querySelector('#editCard').hidden && Number(document.querySelector('#resultWrap').getAttribute('data-ver')) > 0, null, T);
   expect(await page.getAttribute('#detectMsg', 'data-state') === 'found', 'edges of the sample are found');
   const w0 = Number(await page.getAttribute('#resultWrap', 'data-w')), h0 = Number(await page.getAttribute('#resultWrap', 'data-h'));

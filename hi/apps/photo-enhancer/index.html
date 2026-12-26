@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/photo-enhancer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/photo-enhancer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/photo-enhancer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/photo-enhancer/">
@@ -102,14 +103,16 @@
     :root[lang="ur"] .pe-check, :root[lang="ur"] .pe-note, :root[lang="ur"] .pe-status p, :root[lang="ur"] .pe-badge-row .badge { line-height: 2; }
     :root[lang="ur"] .pe-tag { line-height: 1.9; top: 6px; }
     :root[lang="ur"] #scaleSeg button { font-family: "Noto Sans", system-ui, sans-serif; }
+    .pe-cmpbox { max-height: calc(var(--edu-h) - 260px); }
+    @media (max-width: 899px) { #drop { padding: 10px 12px; gap: 8px 12px; } #drop .pe-drop-ico, #drop .pe-drop-txt .small { display: none; } #drop .pe-drop-txt { flex: 1 1 100%; } #drop .btn-lg { min-height: 46px; font-size: 1rem; padding: 8px 14px; } .pe-layout, .pe-col { gap: 10px; margin-top: 10px; } .pe-col { margin-top: 0; } .pe-vinfo { margin-top: 0; } #controls .pe-sec > h2 { display: none; } #controls [data-edu-view="h_ai"] { display: flex; flex-direction: column; } #aiNote, #gpuRow { order: 1; } #viewer, #controls { padding: 12px; } .pe-cmpbox { max-height: calc(var(--edu-h) * .46); } #controls .edu-views { margin: 0; padding: 0 0 6px; } }
   </style>
 </head>
 <body>
-  <main id="app" data-state="empty">
+  <main id="app" data-state="empty" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">AI फ़ोटो एन्हांसर</h1>
     <p class="edu-intro" data-i18n="intro">छोटी, धुंधली या पुरानी फ़ोटो को AI से बड़ा और साफ़ बनाएँ, सीधे आपके ब्राउज़र में। आपकी फ़ोटो कहीं अपलोड नहीं होती।</p>
 
-    <div class="callout success pe-privacy" role="note">
+    <div class="callout success pe-privacy" role="note" data-edu-pane="how">
       <span class="pe-ic" aria-hidden="true">🔒</span>
       <p><strong data-i18n="privacy_title">आपकी फ़ोटो आपके पास ही रहती है।</strong> <span data-i18n="privacy_body">यह इस फ़ोन या कंप्यूटर से बाहर नहीं जाती। सिर्फ़ AI मॉडल एक बार इंटरनेट से डाउनलोड होता है; उसके बाद यह ऑफ़लाइन भी चलता है।</span></p>
     </div>
@@ -141,8 +144,8 @@
               <canvas id="cvAfter" width="10" height="10"></canvas>
               <canvas id="cvBefore" width="10" height="10"></canvas>
               <div class="pe-line" id="cmpLine"></div>
-              <span class="pe-tag b" data-i18n="before">पहले</span>
-              <span class="pe-tag a" data-i18n="after">बाद में</span>
+              <span class="pe-tag b" data-on-photo data-i18n="before">पहले</span>
+              <span class="pe-tag a" data-on-photo data-i18n="after">बाद में</span>
             </div>
           </div>
           <input type="range" id="cmpRange" min="0" max="100" value="50" data-i18n-aria-label="compare_aria" aria-label="compare">
@@ -157,12 +160,12 @@
           <div class="pe-big" aria-hidden="true">✨</div>
           <p class="mb0" data-i18n="empty">शुरू करने के लिए फ़ोटो जोड़ें या नमूना आज़माएँ।</p>
         </div>
-        <p class="callout warning pe-note mb0" data-i18n="honest">AI छूटी हुई बारीकियों का समझदारी से अंदाज़ा लगाता है। वह चेहरे, नंबर या लिखावट को बिल्कुल पहले जैसा वापस नहीं ला सकता, इसलिए नतीजा हमेशा जाँच लें।</p>
+        <p class="callout warning pe-note mb0" data-edu-pane="how" data-i18n="honest">AI छूटी हुई बारीकियों का समझदारी से अंदाज़ा लगाता है। वह चेहरे, नंबर या लिखावट को बिल्कुल पहले जैसा वापस नहीं ला सकता, इसलिए नतीजा हमेशा जाँच लें।</p>
       </section>
 
       <!-- ============ controls ============ -->
       <section class="card stack" id="controls" aria-label="settings" data-i18n-aria-label="settings">
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="h_ai">
           <h2><span class="pe-num" aria-hidden="true">1</span> <span data-i18n="h_ai">AI से बड़ा करें</span></h2>
           <div class="field">
             <span data-i18n="scale_label">कितना बड़ा करें</span>
@@ -195,7 +198,7 @@
           </div>
         </div>
 
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="fix_auto_short">
           <h2><span class="pe-num" aria-hidden="true">2</span> <span data-i18n="h_fix">आसान सुधार (कोई डाउनलोड नहीं)</span></h2>
           <label class="pe-check"><input type="checkbox" id="fixAuto"> <span data-i18n="fix_auto">ऑटो सुधार: रोशनी, रंग, दाने और शार्पनेस</span></label>
           <label class="pe-check"><input type="checkbox" id="fixOld"> <span data-i18n="fix_old">पुरानी फ़ोटो: फीके रंग और कंट्रास्ट वापस लाएँ</span></label>
@@ -209,7 +212,7 @@
           </div>
         </div>
 
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="h_save">
           <h2><span class="pe-num" aria-hidden="true">3</span> <span data-i18n="h_save">सेव करें</span></h2>
           <div class="field">
             <span data-i18n="save_size_label">साइज़</span>
@@ -231,7 +234,7 @@
           </div>
         </div>
 
-        <div class="pe-sec row spread">
+        <div class="pe-sec row spread" data-edu-view="h_save">
           <span class="tiny muted" data-i18n="settings_saved">सेटिंग इसी डिवाइस पर सेव रहती हैं।</span>
           <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_settings">सेटिंग रीसेट करें</button>
         </div>

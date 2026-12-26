@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/utm-link-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/utm-link-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/utm-link-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/utm-link-builder/">
@@ -152,13 +153,23 @@
     @media (max-width: 560px) { .hrow { grid-template-columns: minmax(0, 1fr); } .hact { justify-content: flex-end; } }
 
     .help-list li + li { margin-top: 8px; }
+    .out-row { display: flex; gap: 8px; align-items: stretch; } .out-row input { flex: 1 1 0; min-width: 0; } .out-row .btn { flex: none; }
+    /* phones: one part at a time; the finished link and its Copy button stay in sight at the bottom */
+    @media (max-width: 899px) {
+      .ub-tabs { margin-bottom: 10px; }
+      .ub-split { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .ub-split > .stack { display: contents; } .ub-split > .stack > * { margin: 0; }
+      .ub-split .card { padding: 14px; }
+      #p-single .step, #resCard .res-top { display: none; }
+      #resCard { position: sticky; bottom: var(--edu-dock); z-index: 5; padding: 8px; background: var(--surface); }
+      .ub-split .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">UTM ക്യാമ്പെയ്ൻ ലിങ്ക് ബിൽഡർ</h1>
     <p class="edu-intro" data-i18n="intro">ഏത് ലിങ്കിലും UTM ടാഗ് ചേർക്കൂ; ഏത് WhatsApp സ്റ്റാറ്റസ്, Instagram പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ പോസ്റ്റർ വഴിയാണ് ഓരോ സന്ദർശകനും വെബ്സൈറ്റിൽ എത്തിയതെന്ന് Google Analytics (GA4) കാണിക്കും.</p>
-    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">നിങ്ങളുടെ ലിങ്കുകളും ക്യാമ്പെയ്ൻ പേരുകളും ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും. ലിങ്ക് ഷോർട്ട്നറോ ഈ ടൂളിന്റെ ട്രാക്കിങ്ങോ ഇല്ല: UTM ടാഗുകൾ നിങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റ് അനലിറ്റിക്സ് മാത്രമേ വായിക്കൂ.</span></p>
 
     <nav class="ub-tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-single" data-tab="single" aria-controls="p-single"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tab_single">ഒരു ലിങ്ക്</span></button>
@@ -176,14 +187,14 @@
           <div id="urlStatus" aria-live="polite"></div>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="th_channel">
           <h2 class="ub-h mb0"><span class="step" aria-hidden="true">2</span><span data-i18n="h_channel">എവിടെയാണ് ഷെയർ ചെയ്യുന്നത്?</span></h2>
           <p class="small muted mb0" data-i18n="channel_hint">ഒരു ചാനൽ ടാപ്പ് ചെയ്യൂ: GA4 മനസ്സിലാക്കുന്ന രീതിയിൽ source, medium നിറയും. പിന്നീടും മാറ്റാം.</p>
           <div class="chips" id="chips" role="group"></div>
           <p class="callout small chnote" id="chNote" hidden></p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_tags">
           <h2 class="ub-h mb0"><span class="step" aria-hidden="true">3</span><span data-i18n="h_tags">ക്യാമ്പെയ്ൻ ടാഗുകൾ</span></h2>
           <div class="tag-grid">
             <label class="field">
@@ -284,23 +295,27 @@
       </div>
 
       <div class="stack side">
-        <div class="card stack">
+        <div class="card stack" id="resCard">
           <div class="res-top">
             <h2 class="ub-h mb0"><label for="linkOut" data-i18n="h_result">നിങ്ങളുടെ ടാഗ് ചെയ്ത ലിങ്ക്</label></h2>
             <span class="badge" id="lenBadge" hidden></span>
           </div>
-          <input id="linkOut" type="text" readonly class="no-i18n ltr" dir="ltr">
-          <div id="resStatus" aria-live="polite"></div>
-          <div class="actions">
+          <div class="out-row">
+            <input id="linkOut" type="text" readonly class="no-i18n ltr" dir="ltr">
             <button class="btn btn-primary" id="copyLink" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_link">ലിങ്ക് കോപ്പി ചെയ്യൂ</span></button>
+          </div>
+          <div id="resStatus" aria-live="polite"></div>
+          <div class="stack" data-edu-view="h_result">
+          <div class="actions">
             <button class="btn" id="copyParams" type="button" data-i18n="copy_params">പാരാമീറ്ററുകൾ മാത്രം കോപ്പി</button>
             <a class="btn" id="openLink" target="_blank" rel="noopener" data-i18n="open_link">ലിങ്ക് തുറക്കൂ</a>
             <button class="btn btn-accent" id="saveHist" type="button"><span aria-hidden="true">★</span> <span data-i18n="save_hist">ചരിത്രത്തിൽ സേവ് ചെയ്യൂ</span></button>
           </div>
           <p class="tiny muted mb0" data-i18n="params_hint">“പാരാമീറ്ററുകൾ മാത്രം” ? ന് ശേഷമുള്ള ഭാഗം മാത്രം കോപ്പി ചെയ്യും; Meta Ads Manager അല്ലെങ്കിൽ Google Ads ലെ URL parameters കള്ളിക്കായി.</p>
+          </div>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_result">
           <h2 class="ub-h mb0" data-i18n="anat_title">ഈ ലിങ്കിനുള്ളിൽ എന്താണ്</h2>
           <div class="anat no-i18n ltr" id="anat" aria-hidden="true"></div>
           <div class="legend">
@@ -310,7 +325,7 @@
           </div>
         </div>
 
-        <details class="card sub" id="qrBox">
+        <details class="card sub" data-edu-view="h_result" id="qrBox">
           <summary data-i18n="qr_title">പോസ്റ്ററിനും സ്റ്റാൻഡിക്കും QR കോഡ്</summary>
           <div class="stack">
             <div class="qr-wrap">
@@ -404,6 +419,7 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <p data-edu-pane="how" class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">നിങ്ങളുടെ ലിങ്കുകളും ക്യാമ്പെയ്ൻ പേരുകളും ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും. ലിങ്ക് ഷോർട്ട്നറോ ഈ ടൂളിന്റെ ട്രാക്കിങ്ങോ ഇല്ല: UTM ടാഗുകൾ നിങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റ് അനലിറ്റിക്സ് മാത്രമേ വായിക്കൂ.</span></p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="ml" aria-labelledby="edu-about-h">

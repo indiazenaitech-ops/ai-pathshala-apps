@@ -393,7 +393,8 @@
   function sizePreview() {
     var d = dims(active());
     var availW = Math.max(120, stage.clientWidth - 22);
-    var maxH = Math.max(220, Math.min(window.innerHeight * 0.6, 620));
+    var phone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;          /* the picture stays above the controls there */
+    var maxH = phone ? Math.max(170, window.innerHeight * 0.28) : Math.max(220, Math.min(window.innerHeight * 0.6, 620));
     var cssW = Math.min(availW, maxH * d.w / d.h), cssH = cssW * d.h / d.w;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     pv.style.width = cssW + 'px'; pv.style.height = cssH + 'px';

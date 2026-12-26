@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/split-bill/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/split-bill/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/split-bill/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/split-bill/">
@@ -195,16 +196,17 @@
       .exp-form, .mem-form, .grp-btns, .acts, .exp-btns, .settle-btns, .iconbtn, .help, .grp-panel { display: none !important; }
       .sb-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
+    @media (max-width: 899px) { main .card { padding: 12px; } .sb-layout, .sb-col { gap: 10px; } .grp { margin-bottom: 10px; } .grp-btns .btn { min-height: 44px; padding-inline: 10px; } .tiles { grid-template-columns: 1.4fr 1fr 1fr; margin-top: 10px; } .stat:first-child { grid-column: auto; } .stat-v { font-size: 1.12rem; } .stat { min-width: 0; padding-inline: 8px; overflow-wrap: anywhere; } .ex-note { margin-top: 10px; padding: 10px 12px; } #memForm .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ಬಿಲ್ ಹಂಚಿ ಮತ್ತು ಟ್ರಿಪ್ ಲೆಕ್ಕ</h1>
     <p class="edu-intro" data-i18n="intro">ಟ್ರಿಪ್, ಡಿನ್ನರ್, ರೂಮ್ ಖರ್ಚನ್ನು ಸ್ನೇಹಿತರು ಅಥವಾ ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿ: ಯಾರು ಕೊಟ್ಟರು ಎಂದು ಬರೆಯಿರಿ, ಯಾರು ಯಾರಿಗೆ ಕೊಡಬೇಕು ನೋಡಿ, ಅತಿ ಕಡಿಮೆ UPI ಪಾವತಿಯಲ್ಲಿ ಲೆಕ್ಕ ಸರಿಮಾಡಿ.</p>
-    <p class="callout success small privacy"><span class="ic" aria-hidden="true">🔒</span> <span data-i18n="privacy">ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ. ಖಾತೆ ಇಲ್ಲ, ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ: ಸ್ನೇಹಿತರ ಹೆಸರು, UPI ID ಮತ್ತು ಮೊತ್ತಗಳು ನಿಮ್ಮ ಫೋನ್ ಬಿಟ್ಟು ಎಂದಿಗೂ ಹೋಗುವುದಿಲ್ಲ.</span></p>
+    <p class="callout success small privacy" data-edu-pane="how"><span class="ic" aria-hidden="true">🔒</span> <span data-i18n="privacy">ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ. ಖಾತೆ ಇಲ್ಲ, ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ: ಸ್ನೇಹಿತರ ಹೆಸರು, UPI ID ಮತ್ತು ಮೊತ್ತಗಳು ನಿಮ್ಮ ಫೋನ್ ಬಿಟ್ಟು ಎಂದಿಗೂ ಹೋಗುವುದಿಲ್ಲ.</span></p>
 
     <!-- ---------- group bar ---------- -->
-    <section class="card grp" aria-labelledby="grpLbl">
+    <section class="card grp" data-edu-view="h_group" aria-labelledby="grpLbl">
       <div class="grp-head">
         <div class="field">
           <label for="grpSel" id="grpLbl" data-i18n="h_group">ಗುಂಪು</label>
@@ -238,7 +240,7 @@
     <div class="sb-layout">
       <div class="sb-col">
         <!-- ---------- members ---------- -->
-        <section class="card" aria-labelledby="hMembers">
+        <section class="card" aria-labelledby="hMembers" data-edu-view="h_group">
           <div class="card-head"><h2 id="hMembers"><span class="ic" aria-hidden="true">👥</span> <span data-i18n="h_members">ಸದಸ್ಯರು</span></h2></div>
           <div id="memList" class="mem-list no-i18n"></div>
           <form id="memForm" class="mem-form">
@@ -262,7 +264,7 @@
         </section>
 
         <!-- ---------- expenses ---------- -->
-        <section class="card" aria-labelledby="hExpenses">
+        <section class="card" aria-labelledby="hExpenses" data-edu-view="h_expenses">
           <div class="card-head">
             <h2 id="hExpenses"><span class="ic" aria-hidden="true">🧾</span> <span data-i18n="h_expenses">ಖರ್ಚುಗಳು</span></h2>
             <button type="button" class="btn btn-primary" id="btnAddExpense"><span class="ic" aria-hidden="true">＋</span> <span data-i18n="btn_add_expense">ಖರ್ಚು ಸೇರಿಸಿ</span></button>
@@ -308,14 +310,14 @@
 
       <div class="sb-col">
         <!-- ---------- balances ---------- -->
-        <section class="card" aria-labelledby="hBalances">
+        <section class="card" aria-labelledby="hBalances" data-edu-view="h_balances">
           <div class="card-head"><h2 id="hBalances"><span class="ic" aria-hidden="true">⚖️</span> <span data-i18n="h_balances">ಲೆಕ್ಕ</span></h2></div>
           <div id="balList" class="bal-list" aria-live="polite"></div>
           <div class="legend"><span><i style="background: var(--c1)"></i><span data-i18n="col_paid">ಕೊಟ್ಟದ್ದು</span></span><span><i style="background: var(--c2)"></i><span data-i18n="col_share">ಪಾಲು</span></span></div>
         </section>
 
         <!-- ---------- settle up ---------- -->
-        <section class="card" aria-labelledby="hSettle">
+        <section class="card" aria-labelledby="hSettle" data-edu-view="h_balances">
           <div class="card-head"><h2 id="hSettle"><span class="ic" aria-hidden="true">🤝</span> <span data-i18n="h_settle">ಲೆಕ್ಕ ಸರಿಮಾಡಿ</span></h2></div>
           <p class="small muted" id="settleInfo" aria-live="polite" style="margin: 0 0 10px"></p>
           <div id="settleList" class="settle-list" aria-live="polite"></div>
@@ -323,7 +325,7 @@
         </section>
 
         <!-- ---------- share & export ---------- -->
-        <section class="card" aria-labelledby="hShare">
+        <section class="card" aria-labelledby="hShare" data-edu-view="share">
           <div class="card-head"><h2 id="hShare"><span class="ic" aria-hidden="true">📤</span> <span data-i18n="h_share">ಹಂಚಿ ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್</span></h2></div>
           <div class="acts">
             <button type="button" class="btn" id="btnCopySummary"><span class="ic" aria-hidden="true">⧉</span> <span data-i18n="btn_copy_summary">ಸಾರಾಂಶ ಕಾಪಿ</span></button>
@@ -349,7 +351,7 @@
       </ul>
     </details>
 
-    <div class="reset-row no-print">
+    <div class="reset-row no-print" data-edu-view="share">
       <button type="button" class="btn btn-danger btn-sm" id="btnReset" data-i18n="reset"></button>
       <span class="tiny muted" data-i18n="saved_local"></span>
     </div>

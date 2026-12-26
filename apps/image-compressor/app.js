@@ -659,6 +659,7 @@
     if (skipped) EDU.toast(t('too_many', { n: MAX_FILES }));
     if (!added.length) return;
     if (!selId) selId = added[0].id;
+    if (EDU.pane) EDU.pane.reveal('#list');        /* on a phone: the part "Your photos" */
     renderList();
     /* read the first 1 MB of each file one after another, not all 100 at once (phone memory) */
     added.reduce(function (p, it) {
@@ -1446,6 +1447,7 @@
 
   /* ================================================================ drop / paste / keys */
   function bindInput() {
+    if (window.matchMedia && matchMedia('(max-width: 899px)').matches) { $('#wmDet').open = true; $('#nameDet').open = true; }        /* each is a part of its own there */
     var input = $('#fileInput'), drop = $('#drop');
     $('#pickBtn').addEventListener('click', function () { input.click(); });
     input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });

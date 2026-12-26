@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/timezone-meeting-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/timezone-meeting-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/timezone-meeting-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/timezone-meeting-planner/">
@@ -147,13 +148,20 @@
       .tz-layout { grid-template-columns: minmax(0, 1fr); }
       #invite { border: 1px solid #bbb; min-height: 0; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .quick { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 4px; } .quick > * { flex: none; } }
+    @media screen and (max-width: 899px) {
+      .tz-top { margin: 0 0 6px; } .tz-top .badge { padding: 2px 10px; } .tz-layout { gap: 0; } .tz-layout .card, #clock-card { padding: 14px; } .tz-col > * + * { margin-top: 12px; }
+      .tz-col .edu-view-off + * { margin-top: 0; } #time-card:not(.edu-view-off) { margin-bottom: 12px; } #clock-card { margin-top: 0 !important; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">টাইম জোন মিটিং প্ল্যানার</h1>
     <p class="edu-intro" data-i18n="intro">ভারত থেকে বিভিন্ন টাইম জোনে মিটিং ঠিক করুন: প্রতিটি শহরের স্থানীয় সময় দেখুন, সবার জন্য উপযুক্ত সময় খুঁজুন, আর ইনভাইট বা ক্যালেন্ডার ফাইল শেয়ার করুন। সবকিছু আপনার ডিভাইসেই চলে।</p>
-    <div class="tz-top no-print">
+    <div class="tz-top no-print" data-edu-pane="how">
       <span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">অফলাইনে চলে · ক্যালেন্ডারে প্রবেশ নেই · কিছুই ডিভাইসের বাইরে যায় না</span></span>
     </div>
     <p class="callout warning small no-print" id="fallback-note" hidden data-i18n="fallback_note">এই ব্রাউজারে টাইম জোনের তালিকা ছোট; কোনো শহর না পেলে Europe/Paris-এর মতো সঠিক জোনের নাম লিখুন।</p>
@@ -161,7 +169,7 @@
     <div class="tz-layout">
       <div class="tz-col">
         <!-- meeting time -->
-        <section class="card stack" id="time-card">
+        <section class="card stack" id="time-card" data-edu-view="sec_time">
           <h2 data-i18n="sec_time">মিটিংয়ের সময়</h2>
           <div class="ctl-grid">
             <div class="field"><label for="date" data-i18n="date">তারিখ</label><input type="date" id="date"></div>
@@ -189,7 +197,7 @@
         </section>
 
         <!-- people -->
-        <section class="card stack" id="people-card">
+        <section class="card stack" id="people-card" data-edu-view="sec_people">
           <h2 data-i18n="sec_people">মানুষ ও শহর</h2>
           <div class="field no-print">
             <label for="city-q" data-i18n="search_label">শহর বা টাইম জোন যোগ করুন</label>
@@ -199,20 +207,20 @@
           </div>
           <div class="quick no-print" id="quick"></div>
           <ul class="plist" id="people"></ul>
-          <p class="tiny muted mb0" data-i18n="wh_help">প্রত্যেকের কাজের সময় ঠিক করুন। সবুজ = কাজের সময়ের মধ্যে, হলুদ = তার 2 ঘণ্টা আগে বা পরে, ধূসর = রাত।</p>
+          <p class="tiny muted mb0" data-edu-pane="how" data-i18n="wh_help">প্রত্যেকের কাজের সময় ঠিক করুন। সবুজ = কাজের সময়ের মধ্যে, হলুদ = তার 2 ঘণ্টা আগে বা পরে, ধূসর = রাত।</p>
         </section>
       </div>
 
       <div class="tz-col">
         <!-- results -->
-        <section class="card stack" id="res-card">
+        <section class="card stack" id="res-card" data-edu-view="sec_time">
           <h2 data-i18n="sec_results">সবার স্থানীয় সময়</h2>
           <p class="small muted mb0 num" id="res-date"></p>
           <ul class="res" id="results" aria-live="polite"></ul>
         </section>
 
         <!-- 24-hour strip -->
-        <section class="card stack no-print" id="strip-card">
+        <section class="card stack no-print" id="strip-card" data-edu-view="v_best">
           <h2 data-i18n="sec_strip">IST দিনের 24 ঘণ্টার ছবি</h2>
           <p class="small muted mb0" data-i18n="strip_help">কোনো ঘণ্টায় ট্যাপ করলে মিটিং সেখান থেকে শুরু হবে; মাউস দিয়ে ঘণ্টার উপর টেনে সময়কাল ঠিক করুন। স্ট্রিপটি পাশে স্ক্রল করা যায়।</p>
           <div class="legend">
@@ -224,14 +232,14 @@
         </section>
 
         <!-- best slots -->
-        <section class="card stack no-print" id="best-card">
+        <section class="card stack no-print" id="best-card" data-edu-view="v_best">
           <h2 data-i18n="sec_best">সবার জন্য সেরা সময়</h2>
           <p class="small muted mb0" data-i18n="best_help">এই IST দিনে যে শুরুর সময়ে সবচেয়ে বেশি মানুষ কাজে থাকেন, সেরাটি প্রথমে।</p>
           <div id="best"></div>
         </section>
 
         <!-- invite -->
-        <section class="card stack" id="invite-card">
+        <section class="card stack" id="invite-card" data-edu-view="sec_invite">
           <h2 id="invite-h" data-i18n="sec_invite">ইনভাইটের টেক্সট</h2>
           <div class="field no-print"><label for="title" data-i18n="title_label">মিটিংয়ের নাম</label><input type="text" id="title" maxlength="80" data-i18n-placeholder="title_ph"></div>
           <textarea id="invite" class="no-i18n" readonly rows="9" aria-labelledby="invite-h"></textarea>
@@ -242,13 +250,13 @@
             <button type="button" class="btn" id="share"><span aria-hidden="true">🔗</span> <span data-i18n="share_link">শেয়ার লিঙ্ক কপি করুন</span></button>
             <input type="text" id="share-url" class="no-i18n" readonly tabindex="-1" aria-hidden="true">
           </div>
-          <p class="tiny muted mb0" data-i18n="invite_help">WhatsApp বা ইমেলে পেস্ট করার জন্য তৈরি। .ics ক্যালেন্ডার ফাইল Google Calendar, Outlook ও ফোনের ক্যালেন্ডারে খোলে; সময় UTC-তে সেভ হয়, তাই সব দেশে ঠিক দেখায়।</p>
+          <p class="tiny muted mb0" data-edu-pane="how" data-i18n="invite_help">WhatsApp বা ইমেলে পেস্ট করার জন্য তৈরি। .ics ক্যালেন্ডার ফাইল Google Calendar, Outlook ও ফোনের ক্যালেন্ডারে খোলে; সময় UTC-তে সেভ হয়, তাই সব দেশে ঠিক দেখায়।</p>
         </section>
       </div>
     </div>
 
     <!-- world clock -->
-    <section class="card stack no-print" id="clock-card" style="margin-top:16px">
+    <section class="card stack no-print" id="clock-card" data-edu-view="sec_clock" style="margin-top:16px">
       <h2 data-i18n="sec_clock">বিশ্ব ঘড়ি</h2>
       <p class="small muted mb0" data-i18n="clock_help">যোগ করা প্রতিটি শহরে এখন কত সময়।</p>
       <div class="clocks" id="clocks"></div>

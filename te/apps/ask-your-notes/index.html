@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ask-your-notes/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ask-your-notes/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ask-your-notes/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/ask-your-notes/">
@@ -38,7 +39,7 @@
   <style>
     .mb0 { margin-bottom: 0; }
     [hidden] { display: none !important; }
-    .an-privacy { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+    .an-privacy { display: flex; gap: 10px; align-items: flex-start; }
     .an-privacy .ic { font-size: 1.3rem; line-height: 1.3; flex: none; }
     .an-privacy p { margin: 0; }
     .an-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
@@ -134,6 +135,7 @@
       .an-src, .an-ask, .an-try, .an-mode, .an-opts, #aiBox, .an-hit .btn, #copyAll, #notesCard { display: none !important; }
       .an-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 899px) { .an-grid { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } .an-grid .edu-views { position: static; margin: 0; padding: 0; } .an-col:not(:has(> :not(.edu-view-off))) { display: none; } }
   </style>
 </head>
 <body>
@@ -141,15 +143,11 @@
 <h1 class="edu-static-title" id="edu-static-title">మీ నోట్స్‌ను అడగండి (AI సెర్చ్)</h1>
     <p class="edu-intro" data-i18n="intro">మీ నోట్స్ లేదా PDF ఇవ్వండి, మీ భాషలో ప్రశ్న అడగండి, జవాబు ఉన్న పేరాలను చూడండి. మీ నోట్స్ ఎక్కడా అప్‌లోడ్ కావు: అంతా మీ పరికరంలోనే జరుగుతుంది.</p>
 
-    <div class="callout success an-privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">మీ నోట్స్ మీ దగ్గరే ఉంటాయి.</strong> <span data-i18n="privacy_body">వెతకడం ఈ బ్రౌజర్ లోపలే జరుగుతుంది. AI మోడల్ మాత్రమే డౌన్‌లోడ్ అవుతుంది (ఒకసారి, మీరు AI సెర్చ్ ఆన్ చేస్తే). మీ టెక్స్ట్, ప్రశ్నలు ఎక్కడికీ పంపబడవు.</span></p>
-    </div>
 
     <div class="an-grid">
       <!-- 1. notes -->
       <div class="an-col">
-        <section class="card stack" id="notesCard" aria-labelledby="hNotes">
+        <section class="card stack" data-edu-view="step_notes" id="notesCard" aria-labelledby="hNotes">
           <h2 class="an-step" id="hNotes" data-i18n="step_notes">1. మీ నోట్స్</h2>
           <div class="an-src">
             <button class="btn btn-primary" id="openBtn" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_file">TXT లేదా PDF తెరవండి</span></button>
@@ -178,7 +176,7 @@
 
       <!-- 2. ask -->
       <div class="an-col">
-        <section class="card stack" id="askCard" aria-labelledby="hAsk">
+        <section class="card stack" data-edu-view="step_ask" id="askCard" aria-labelledby="hAsk">
           <h2 class="an-step" id="hAsk" data-i18n="step_ask">2. ప్రశ్న అడగండి</h2>
           <form class="an-ask" id="askForm" autocomplete="off">
             <label class="an-hidden-input" for="q" data-i18n="q_label">మీ ప్రశ్న</label>
@@ -223,7 +221,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="resCard" aria-labelledby="hRes" aria-live="polite">
+        <section class="card stack" data-edu-view="step_ask" id="resCard" aria-labelledby="hRes" aria-live="polite">
           <div class="an-reshead">
             <h3 id="hRes"></h3>
             <button class="btn btn-sm" id="copyAll" type="button" hidden><span aria-hidden="true">📋</span> <span data-i18n="copy_all">అన్నీ కాపీ చేయండి</span></button>
@@ -235,7 +233,20 @@
     </div>
 
     <!-- what's happening inside -->
-    <section class="card stack an-inside" id="inside" aria-labelledby="hInside" style="margin-top:16px">
+
+    <details class="card" id="help" style="margin-top:16px">
+      <summary data-i18n="help_title">ఎలా వాడాలి / తరగతి కోసం ఆలోచనలు</summary>
+      <ul>
+        <li data-i18n="tip1">మీ నోట్స్ పేస్ట్ చేయండి, .txt లేదా PDF ఫైల్ తెరవండి, లేదా నమూనా పాఠం లోడ్ చేయండి. నోట్స్ సుమారు 3 వాక్యాల భాగాలుగా విభజించబడతాయి, పేజీ సంఖ్యలు వెంటే ఉంటాయి.</li>
+        <li data-i18n="tip2">మీ మాటల్లో ప్రశ్న టైప్ చేసి వెతకండి నొక్కండి. పదాలతో వెతకడం వెంటనే జవాబిస్తుంది; మీ పదాలు నోట్స్ కంటే వేరైనా AI సెర్చ్ జవాబు కనుగొంటుంది.</li>
+        <li data-i18n="tip3">AI సెర్చ్ చాలా భాషలు గ్రహిస్తుంది: ఇంగ్లిష్ నమూనా పాఠం లోడ్ చేసి, ప్రశ్నను తెలుగు, హిందీ లేదా ఉర్దూలో అడగండి.</li>
+        <li data-i18n="tip4">ప్రతి జవాబుతో పేజీ సంఖ్య కనిపిస్తుంది, ఉత్తమ వాక్యం హైలైట్ అవుతుంది. పూర్తి భాగం చదివి, తర్వాత మీ నోట్‌బుక్‌లో రాసుకోండి.</li>
+        <li data-i18n="tip5">తరగతి కార్యకలాపం: ఒక పాఠం లోడ్ చేయండి. ప్రతి విద్యార్థి 3 ప్రశ్నలు రాసి, జవాబు ఏ పేజీలో ఉందో ఊహించాలి. యాప్‌తో సరిచూసి, పదాలతో వెతకడం, AI సెర్చ్ పోల్చండి: ఏ ప్రశ్నలను AI మాత్రమే కనుగొంది, ఎందుకు?</li>
+        <li data-i18n="tip6">పుస్తకం పేజీ స్కాన్ లేదా ఫోటోనా? ముందుగా చిత్రం నుండి టెక్స్ట్ (OCR)తో టెక్స్ట్‌గా మార్చండి. ఆఫీసులో పొడవైన సర్క్యులర్లు, విధానాలు, మీటింగ్ నోట్స్‌ను కూడా ఇలాగే వెతకండి.</li>
+      </ul>
+      <div class="row" style="margin-top:12px"><button class="btn btn-danger btn-sm" id="resetBtn" type="button" data-i18n="reset"></button></div>
+    </details>
+    <section class="card stack an-inside" data-edu-pane="how" id="inside" aria-labelledby="hInside">
       <h2 id="hInside" data-i18n="inside_title">లోపల ఏం జరుగుతోంది</h2>
       <div class="grid-3 an-inside-grid">
         <div class="panel">
@@ -276,19 +287,10 @@
         </dl>
       </div>
     </section>
-
-    <details class="card" id="help" style="margin-top:16px">
-      <summary data-i18n="help_title">ఎలా వాడాలి / తరగతి కోసం ఆలోచనలు</summary>
-      <ul>
-        <li data-i18n="tip1">మీ నోట్స్ పేస్ట్ చేయండి, .txt లేదా PDF ఫైల్ తెరవండి, లేదా నమూనా పాఠం లోడ్ చేయండి. నోట్స్ సుమారు 3 వాక్యాల భాగాలుగా విభజించబడతాయి, పేజీ సంఖ్యలు వెంటే ఉంటాయి.</li>
-        <li data-i18n="tip2">మీ మాటల్లో ప్రశ్న టైప్ చేసి వెతకండి నొక్కండి. పదాలతో వెతకడం వెంటనే జవాబిస్తుంది; మీ పదాలు నోట్స్ కంటే వేరైనా AI సెర్చ్ జవాబు కనుగొంటుంది.</li>
-        <li data-i18n="tip3">AI సెర్చ్ చాలా భాషలు గ్రహిస్తుంది: ఇంగ్లిష్ నమూనా పాఠం లోడ్ చేసి, ప్రశ్నను తెలుగు, హిందీ లేదా ఉర్దూలో అడగండి.</li>
-        <li data-i18n="tip4">ప్రతి జవాబుతో పేజీ సంఖ్య కనిపిస్తుంది, ఉత్తమ వాక్యం హైలైట్ అవుతుంది. పూర్తి భాగం చదివి, తర్వాత మీ నోట్‌బుక్‌లో రాసుకోండి.</li>
-        <li data-i18n="tip5">తరగతి కార్యకలాపం: ఒక పాఠం లోడ్ చేయండి. ప్రతి విద్యార్థి 3 ప్రశ్నలు రాసి, జవాబు ఏ పేజీలో ఉందో ఊహించాలి. యాప్‌తో సరిచూసి, పదాలతో వెతకడం, AI సెర్చ్ పోల్చండి: ఏ ప్రశ్నలను AI మాత్రమే కనుగొంది, ఎందుకు?</li>
-        <li data-i18n="tip6">పుస్తకం పేజీ స్కాన్ లేదా ఫోటోనా? ముందుగా చిత్రం నుండి టెక్స్ట్ (OCR)తో టెక్స్ట్‌గా మార్చండి. ఆఫీసులో పొడవైన సర్క్యులర్లు, విధానాలు, మీటింగ్ నోట్స్‌ను కూడా ఇలాగే వెతకండి.</li>
-      </ul>
-      <div class="row" style="margin-top:12px"><button class="btn btn-danger btn-sm" id="resetBtn" type="button" data-i18n="reset"></button></div>
-    </details>
+    <div data-edu-pane="how" class="callout success an-privacy">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <p><strong data-i18n="privacy_title">మీ నోట్స్ మీ దగ్గరే ఉంటాయి.</strong> <span data-i18n="privacy_body">వెతకడం ఈ బ్రౌజర్ లోపలే జరుగుతుంది. AI మోడల్ మాత్రమే డౌన్‌లోడ్ అవుతుంది (ఒకసారి, మీరు AI సెర్చ్ ఆన్ చేస్తే). మీ టెక్స్ట్, ప్రశ్నలు ఎక్కడికీ పంపబడవు.</span></p>
+    </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="te" aria-labelledby="edu-about-h">

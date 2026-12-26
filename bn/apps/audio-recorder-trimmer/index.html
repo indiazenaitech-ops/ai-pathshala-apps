@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/audio-recorder-trimmer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/audio-recorder-trimmer/">
@@ -69,6 +70,7 @@
     .ar-help li { margin-bottom: 8px; }
     :root[lang="ur"] .ar-card h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no sound yet: one part, no row of parts */
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 <h1 class="edu-static-title" id="edu-static-title">অডিও রেকর্ডার ও ট্রিমার</h1>
     <p class="edu-intro" data-i18n="intro">নিজের গলা রেকর্ড করুন বা একটি অডিও ফাইল খুলুন, যে অংশটা দরকার সেটা কেটে নিন আর ডাউনলোড করুন। সব কাজ আপনার ডিভাইসেই হয়: কিছুই আপলোড হয় না।</p>
 
-    <section class="card stack ar-card" id="srcCard">
+    <section class="card stack ar-card" id="srcCard" data-edu-view="src_title">
       <h2 data-i18n="src_title">ধাপ 1: শব্দ আনুন</h2>
       <div class="ar-btns" id="srcBtns">
         <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">মাইক্রোফোনে রেকর্ড করুন</span></button>
@@ -104,7 +106,7 @@
       <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার শব্দ এই ডিভাইসের বাইরে যায় না।</span></p>
     </section>
 
-    <section class="card stack ar-card" id="edCard" hidden>
+    <section class="card stack ar-card" id="edCard" data-edu-view="ed_title" hidden>
       <h2 data-i18n="ed_title">ধাপ 2: অংশ বেছে নিন</h2>
       <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">শব্দের ছবির উপর দুটি হাতল টানুন বা স্লাইডার সরান, আর দেখিয়ে দিন আপনার অংশ কোথায় শুরু আর কোথায় শেষ।</p>
       <div class="ar-wavewrap">
@@ -125,7 +127,7 @@
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
-    <section class="card stack ar-card" id="fxCard" hidden>
+    <section class="card stack ar-card" id="fxCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="fx_title">ধাপ 3: শেষ ছোঁয়া (ইচ্ছা হলে)</h2>
       <div class="ar-fx">
         <div class="field"><label for="fadeIn" data-i18n="fade_in">আস্তে শুরু (ফেড ইন)</label><select id="fadeIn"></select></div>
@@ -136,7 +138,7 @@
       <p class="muted small" data-i18n="fx_note" style="margin:0">ফেড আর শব্দের জোর শোনার সময় ও ডাউনলোডের সময় কাজ করে। ডাউনলোডে বাছাই করা অংশটি থাকে।</p>
     </section>
 
-    <section class="card stack ar-card" id="dlCard" hidden>
+    <section class="card stack ar-card" id="dlCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="dl_title">ধাপ 4: ডাউনলোড</h2>
       <div class="field">
         <label for="fileName" data-i18n="file_name">ফাইলের নাম</label>

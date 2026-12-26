@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/periodic-table/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/periodic-table/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/periodic-table/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/periodic-table/">
@@ -219,6 +220,9 @@
     #ws .ws-key { break-before: page; }
     #ws .ws-key .ws-table td { height: auto; padding: 3px 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) { #tabs { margin-top: 0 !important; } .pt-card, .pt-detail, #app > section .card { padding: 12px; } .pt-search-f { flex: 1 1 100%; } .pt-legend { gap: 6px; } .cbse-gap { margin-top: 10px; } }
+
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -267,14 +271,14 @@
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
-      <div class="card pt-card" id="pt-card">
+      <div class="card pt-card" id="pt-card" data-edu-view="tab_table">
         <h2 class="pt-print-title" data-i18n="app_title">ਆਵਰਤੀ ਸਾਰਣੀ ਐਕਸਪਲੋਰਰ</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
             <label for="pt-search" data-i18n="search_label">ਤੱਤ ਲੱਭੋ</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <span id="lbl-colour" data-i18n="colour_by">ਰੰਗ ਕਿਸ ਆਧਾਰ ’ਤੇ</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
               <button type="button" data-v="family" data-i18n="by_family">ਪਰਿਵਾਰ</button>
@@ -282,11 +286,11 @@
               <button type="button" data-v="state" data-i18n="by_state">ਅਵਸਥਾ</button>
             </div>
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <label for="pt-hl" data-i18n="highlight">ਉਭਾਰੋ</label>
             <select id="pt-hl"></select>
           </div>
-          <div class="row pt-actions">
+          <div class="row pt-actions" data-edu-pane="settings">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
             <button type="button" class="btn" id="pt-print" data-i18n="print_table">ਸਾਰਣੀ ਪ੍ਰਿੰਟ ਕਰੋ</button>
           </div>
@@ -301,7 +305,7 @@
         <div class="pt-legend" id="pt-legend"></div>
         <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">ਕਿਸੇ ਰੰਗ ’ਤੇ ਟੈਪ ਕਰੋ, ਉਹ ਸਮੂਹ ਉੱਭਰ ਜਾਵੇਗਾ। ਦੁਬਾਰਾ ਟੈਪ ਕਰਨ ’ਤੇ ਸਭ ਦਿਖਣਗੇ।</p>
       </div>
-      <div class="card pt-detail" id="detail" aria-live="polite"></div>
+      <div data-edu-view="v_element" class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
 
     <!-- ===== Quiz ===== -->
@@ -359,7 +363,7 @@
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
-          <div class="card">
+          <div data-edu-pane="how" class="card">
             <h3 data-i18n="how_valency_title">ਸੰਯੋਜਕਤਾ ਕਿਵੇਂ ਲੱਭੀਏ</h3>
             <p data-i18n="how_valency">ਸਭ ਤੋਂ ਬਾਹਰਲੇ ਸ਼ੈੱਲ ਦੇ ਇਲੈਕਟ੍ਰਾਨ ਗਿਣੋ। ਜੇ 1, 2, 3 ਜਾਂ 4 ਹਨ ਤਾਂ ਸੰਯੋਜਕਤਾ ਉਹੀ ਸੰਖਿਆ ਹੈ। ਜੇ 5, 6 ਜਾਂ 7 ਹਨ ਤਾਂ 8 ਵਿੱਚੋਂ ਉਹ ਸੰਖਿਆ ਘਟਾ ਕੇ ਸੰਯੋਜਕਤਾ ਮਿਲਦੀ ਹੈ। ਸ਼ੈੱਲ ਭਰਿਆ ਹੋਵੇ (ਹੀਲੀਅਮ ਵਿੱਚ 2, ਬਾਕੀਆਂ ਵਿੱਚ 8) ਤਾਂ ਸੰਯੋਜਕਤਾ 0 ਹੈ।</p>
             <p class="callout mb0" data-i18n="valency_eg">ਉਦਾਹਰਨ: ਕਲੋਰੀਨ 2, 8, 7 ਹੈ। ਬਾਹਰੀ ਸ਼ੈੱਲ ਵਿੱਚ 7 ਇਲੈਕਟ੍ਰਾਨ, ਇਸ ਲਈ ਸੰਯੋਜਕਤਾ 8 − 7 = 1। ਸੋਡੀਅਮ (2, 8, 1) ਦੀ ਸੰਯੋਜਕਤਾ ਵੀ 1 ਹੈ, ਇਸ ਲਈ ਲੂਣ NaCl ਹੈ।</p>
@@ -370,12 +374,12 @@
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
-        <div class="card">
+        <div data-edu-pane="how" class="card">
           <h3 data-i18n="trends_title">ਯਾਦ ਰੱਖਣ ਵਾਲੇ ਰੁਝਾਨ</h3>
           <ul id="trends"></ul>
         </div>
       </div>
-      <div class="card cbse-gap">
+      <div data-edu-pane="how" class="card cbse-gap">
         <h2 data-i18n="mend_title">ਮੈਂਡਲੀਫ਼ ਦੀ ਸਾਰਣੀ ਅਤੇ ਆਧੁਨਿਕ ਆਵਰਤੀ ਸਾਰਣੀ</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/statistics-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/statistics-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/statistics-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/statistics-calculator/">
@@ -162,6 +163,15 @@
     }
 
     /* ---------- print: a clean worked solution ---------- */
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen { .st-right:not(:has(> :not(.edu-view-off))) { display: none; } }
+    @media screen and (min-width: 980px) { .st-work { grid-column: 2; } .st-layout .st-input.edu-view-off { display: block !important; } }
+    @media screen and (max-width: 899px) {
+      .st-layout, .st-right { gap: 10px; } .st-layout .card { padding: 12px; } .st-input > * + * { margin-top: 10px; } .st-head { margin-bottom: 8px; } #raw-input { min-height: 96px; }
+      .st-work .tabs { flex-wrap: nowrap; }
+    }
+
     @media print {
       .st-layout { display: block; }
       .st-input, .st-help, .edu-intro, .st-ctl, .tabs { display: none !important; }
@@ -184,10 +194,11 @@
       #chart { max-width: 100%; }
       .st-out-panel { break-before: auto; }
     }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .st-modes button { font-size: .74rem; padding-inline: 2px; } :root:is([lang="ta"], [lang="ml"]) .st-work .tabs button { font-size: .72rem; padding-inline: 1px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <div class="print-only st-print-head"><h1 data-i18n="app_title">புள்ளியியல் கணிப்பான்</h1><p id="print-sub"></p></div>
     <p class="edu-intro" data-i18n="intro">NCERT போன்ற படிப்படியான தீர்வுடன் சராசரி, இடைநிலை அளவு, முகடு, கால்மானங்கள், பரவற்படி, திட்ட விலக்கம் ஆகியவற்றைக் கண்டறியுங்கள்; செவ்வக வரைபடம், நிகழ்வெண் பலகோணம், ஓஜைவ் வரையுங்கள்.</p>
 
@@ -205,7 +216,7 @@
 
     <div class="st-layout">
       <!-- ================= input ================= -->
-      <section class="card st-input stack" aria-labelledby="h-data">
+      <section data-edu-view="data_title" class="card st-input stack" aria-labelledby="h-data">
         <div class="st-head">
           <h2 id="h-data" data-i18n="data_title">உங்கள் தரவு</h2>
           <button type="button" class="btn btn-sm btn-danger" id="reset" data-i18n="reset"></button>
@@ -285,7 +296,7 @@
 
         <div id="msgs" aria-live="polite"></div>
 
-        <div class="st-dec">
+        <div class="st-dec" data-edu-pane="settings">
           <span class="st-lbl" id="lbl-dec" data-i18n="decimals">தசம இடங்கள்</span>
           <div class="seg" role="group" aria-labelledby="lbl-dec">
             <button type="button" id="dec-1">1</button><button type="button" id="dec-2">2</button><button type="button" id="dec-3">3</button><button type="button" id="dec-4">4</button>
@@ -295,7 +306,7 @@
 
       <div class="st-right">
         <!-- ================= results ================= -->
-        <section class="card st-summary" aria-labelledby="h-res">
+        <section data-edu-view="data_title" class="card st-summary" aria-labelledby="h-res">
           <div class="st-head">
             <h2 id="h-res" data-i18n="results">முடிவுகள்</h2>
             <button type="button" class="btn btn-sm no-print" id="copy-res">⧉ <span data-i18n="copy_results">முடிவுகளை நகலெடு</span></button>
@@ -305,7 +316,7 @@
         </section>
 
         <!-- ================= chart ================= -->
-        <section class="card st-chart" id="chart-card" aria-labelledby="h-chart">
+        <section data-edu-view="graphs" class="card st-chart" id="chart-card" aria-labelledby="h-chart">
           <div class="st-head">
             <h2 id="h-chart" data-i18n="graphs">வரைபடங்கள்</h2>
             <div class="row no-print">
@@ -324,7 +335,7 @@
       </div>
 
       <!-- ================= working ================= -->
-      <section class="card st-work" id="work-card" aria-labelledby="h-work">
+      <section data-edu-view="working" class="card st-work" id="work-card" aria-labelledby="h-work">
         <div class="st-head">
           <h2 id="h-work" data-i18n="working">படிப்படியான தீர்வு</h2>
           <div class="row no-print">

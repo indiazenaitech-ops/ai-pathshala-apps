@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/hr-letter-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/hr-letter-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/hr-letter-maker/">
@@ -93,8 +94,6 @@
     .paper .lt-edit:focus { box-shadow: 0 0 0 2px rgba(11, 79, 92, .45); }
     .paper.on-screen { box-shadow: 0 2px 14px rgba(0, 0, 0, .18); }
     @media (max-width: 560px) { .paper.on-screen { padding: 16px 14px 22px; font-size: 13.5px; } .paper.on-screen .lh-name { font-size: 1.35em; } .pv-wrap { padding: 6px; } }
-    .jump-row { margin: 0 0 10px; }
-    @media (min-width: 1001px) { .jump-row { display: none; } }
     #printRoot { display: none; }
     #pngStage { position: fixed; inset-inline-start: -10000px; top: 0; width: 794px; pointer-events: none; }
     @media print {
@@ -151,22 +150,31 @@
     .paper .lt-acc-lines { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; }
     .paper .lt-fill { display: inline-block; width: 9em; border-bottom: 1px solid var(--ink); height: 1.1em; vertical-align: bottom; margin-inline-start: 4px; }
     .paper .lt-edit > p, .paper .lt-terms li { orphans: 2; widows: 2; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #coCard summary { cursor: pointer; min-height: 32px; } #coCard summary h2 { display: inline; } .hr-pv > * + * { margin-top: 10px !important; }
+    @media screen and (max-width: 899px) { .hr-form { display: flex; flex-direction: column; gap: 12px; } .hr-form > * { margin-top: 0; } }
+    @media (min-width: 1001px) { .hr-pv { top: 68px; max-height: calc(100vh - 80px); } }
+    @media screen and (max-width: 899px) { .hr-split { gap: 0; } .hr-form > .card { padding: 14px; } .grid-f > .field.half { grid-column: auto; } }
+    @media screen and (min-width: 1001px) {   /* the letter stays beside every part of the form */
+      .edu-views-wide #pvPart.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="h_preview"] { display: none; }
+      .hr-split { gap: 0 16px; } .hr-pv { top: 126px; max-height: calc(100vh - 138px); }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">অফার ও অভিজ্ঞতা পত্র মেকার</h1>
     <p class="edu-intro" data-i18n="intro">নিজের লেটারহেডে অফার, নিয়োগ, অভিজ্ঞতা, রিলিভিং, বেতন ও অন্যান্য HR চিঠি ১২টি ভাষায় বানান। প্রিন্ট করুন, সই করুন, সিল দিন।</p>
-    <div class="hr-notes">
+    <div class="hr-notes" data-edu-pane="how">
       <span class="badge success" data-i18n="privacy">ব্যক্তিগত: কোম্পানি ও কর্মীদের তথ্য এই ডিভাইসেই থাকে। কিছুই আপলোড হয় না।</span>
-      <div class="callout warning" role="note"><p><strong data-i18n="honest">এই ফরম্যাট শুধু আপনার প্রতিষ্ঠানের আসল চিঠির জন্য ব্যবহার করুন। মিথ্যা তথ্যের চিঠি প্রতারণা।</strong></p><p data-i18n="legal">এটি আইনি পরামর্শ নয়। শর্তগুলি যেন আপনার কোম্পানির আসল নীতি ও আপনার রাজ্যের শ্রম আইনের সঙ্গে মেলে, তা দেখে নিন।</p></div>
+      <div class="callout warning" role="note"><p data-i18n="legal">এটি আইনি পরামর্শ নয়। শর্তগুলি যেন আপনার কোম্পানির আসল নীতি ও আপনার রাজ্যের শ্রম আইনের সঙ্গে মেলে, তা দেখে নিন।</p></div>
     </div>
 
-    <p class="jump-row"><a class="btn btn-sm" href="#hPv"><span data-i18n="h_preview">চিঠির প্রিভিউ</span> <span aria-hidden="true">↓</span></a></p>
     <div class="hr-split">
       <div class="hr-form">
         <!-- letter type, language, layout -->
-        <section class="card stack" aria-labelledby="hLetter">
+        <section class="card stack" aria-labelledby="hLetter" data-edu-view="h_letter">
           <h2 id="hLetter" data-i18n="h_letter">চিঠি</h2>
           <label class="field" for="type"><span data-i18n="f_type">চিঠির ধরন</span>
             <select id="type"></select>
@@ -194,7 +202,7 @@
         </section>
 
         <!-- reference, date, place -->
-        <section class="card stack" aria-labelledby="hRef">
+        <section class="card stack" aria-labelledby="hRef" data-edu-view="h_letter">
           <h2 id="hRef" data-i18n="h_ref">সূত্র নম্বর, তারিখ ও স্থান</h2>
           <div class="ref-row">
             <label class="field" for="refPrefix"><span data-i18n="f_ref_prefix">সূত্র নম্বরের শুরু</span><input type="text" id="refPrefix" dir="ltr" class="no-i18n" maxlength="40" autocomplete="off"></label>
@@ -210,7 +218,7 @@
         </section>
 
         <!-- employee -->
-        <section class="card stack" aria-labelledby="hEmp">
+        <section class="card stack" aria-labelledby="hEmp" data-edu-view="h_emp">
           <h2 id="hEmp" data-i18n="h_emp">কর্মী</h2>
           <div class="grid-f" id="empFields">
             <label class="field half" for="eTitle"><span data-i18n="f_title">সম্বোধন</span>
@@ -229,7 +237,7 @@
         </section>
 
         <!-- details of the chosen letter (built by app.js) -->
-        <section class="card stack" aria-labelledby="hDetails">
+        <section class="card stack" aria-labelledby="hDetails" data-edu-view="h_emp">
           <h2 id="hDetails" data-i18n="h_details">এই চিঠির তথ্য</h2>
           <div class="grid-f" id="details"></div>
           <div id="termsBox" hidden>
@@ -241,7 +249,7 @@
         </section>
 
         <!-- company profile -->
-        <details class="card" id="coCard">
+        <details class="card" id="coCard" data-edu-pane="settings">
           <summary><h2 data-i18n="h_company">কোম্পানির তথ্য</h2></summary>
           <p class="hint" data-i18n="company_hint" style="margin:6px 0 10px">এই ডিভাইসে সেভ থাকে এবং প্রতিটি চিঠিতে ব্যবহার হয়।</p>
           <div class="grid-f">
@@ -264,7 +272,7 @@
         </details>
 
         <!-- batch -->
-        <details class="card" id="batchCard">
+        <details class="card" id="batchCard" data-edu-view="h_emp">
           <summary><h2 data-i18n="h_batch">একসঙ্গে অনেক চিঠি (CSV)</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="small" data-i18n="batch_intro" style="margin:0">অনেকের জন্য একই চিঠি বানান, যেমন সব কর্মীর বেতন বৃদ্ধির চিঠি। CSV-র প্রতিটি সারি থেকে নিজস্ব নম্বরসহ একটি চিঠি হয়।</p>
@@ -288,11 +296,11 @@
           </div>
         </details>
 
-        <div class="row" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">আবার শুরু করুন</button></div>
+        <div class="row" data-edu-pane="settings" style="margin-top:12px"><button type="button" class="btn btn-danger btn-sm" id="resetAll" data-i18n="btn_reset_all">আবার শুরু করুন</button></div>
       </div>
 
       <!-- preview -->
-      <section class="stack hr-pv" aria-labelledby="hPv">
+      <section class="stack hr-pv" id="pvPart" aria-labelledby="hPv" data-edu-view="h_preview">
         <h2 id="hPv" data-i18n="h_preview">চিঠির প্রিভিউ</h2>
         <div class="callout accent" id="sampleBanner" role="note" hidden><span data-i18n="sample_banner">নমুনা কোম্পানি ও কর্মী ভরা আছে। এগুলি নিজের তথ্য দিয়ে বদলান।</span></div>
         <div class="callout warning" id="warnBox" role="status" hidden></div>
@@ -306,6 +314,7 @@
           <button type="button" class="btn" id="pngBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_png">PNG ডাউনলোড</span></button>
           <button type="button" class="btn btn-ghost" id="resetWording"><span aria-hidden="true">↺</span> <span data-i18n="btn_reset_wording">আগের লেখা ফেরান</span></button>
         </div>
+        <p class="callout warning small" role="note"><strong data-i18n="honest">এই ফরম্যাট শুধু আপনার প্রতিষ্ঠানের আসল চিঠির জন্য ব্যবহার করুন। মিথ্যা তথ্যের চিঠি প্রতারণা।</strong></p>
         <p class="hint" data-i18n="edit_hint" style="margin:0">প্রিন্টের আগে চিঠিতে ট্যাপ করে যে কোনো শব্দ বদলাতে পারেন।</p>
         <div class="pv-wrap"><div id="letter" class="no-i18n" aria-live="polite"></div></div>
         <p class="hint" id="blankNote" data-i18n="blank_note" hidden>__________ এর মতো লাইন ফাঁকা। ফর্মে ভরুন, বা প্রিন্টের পরে হাতে লিখুন।</p>

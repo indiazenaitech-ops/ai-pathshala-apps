@@ -332,6 +332,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if (document.querySelector('.edu-sheet.is-on')) return;      /* the Help or Settings tab is open */
     if (state.tab !== 'game' || !state.game || state.game.done || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

@@ -347,12 +347,12 @@
 
   function fitCanvas(force) {
     var wrap = $('#board-wrap'), W = wrap.clientWidth;
-    if (!W) return;
+    if (!W) { lastWrapW = 0; return; }      // its part of the page is not in front: measure again when it is
     if (!force && W === lastWrapW && canvas.width) return;
     lastWrapW = W;
     var stage = $('#stage');
     var fs = (document.fullscreenElement || document.webkitFullscreenElement) === stage;
-    var maxH = Math.max(260, window.innerHeight * 0.8);
+    var maxH = Math.max(260, window.innerHeight * (window.innerWidth < 900 ? 0.46 : 0.8));     // on a phone the buttons fit under the board
     if (fs && getComputedStyle($('#pf-panel')).display !== 'contents') {
       // full screen on a wide screen: the controls sit beside the board, so the board can use the whole height
       var cs0 = getComputedStyle(stage);
@@ -583,10 +583,11 @@
     if (by.dfs.steps > by.bfs.steps) out.push(t('ins_dfs', { s: fmt(by.dfs.steps), b: fmt(by.bfs.steps) }));
     return out;
   }
+  function toBoard() { if (window.matchMedia && matchMedia('(max-width: 899px)').matches && EDU.pane) EDU.pane.reveal($('#stage')); }     // on a phone: the part with the board comes to the front
   function showAlg(a) {
     selectAlg(a);
     run();
-    var st = $('#stage');
+    var st = $('#stage'); toBoard();
     if (st.scrollIntoView) st.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
@@ -779,10 +780,10 @@
   $('#run').addEventListener('click', run);
   $('#step').addEventListener('click', step);
   $('#clear-path').addEventListener('click', function () { clearSearch(); readyMsg(); draw(); renderStats(); renderRun(); });
-  $('#gen-maze').addEventListener('click', makeMaze);
-  $('#gen-walls').addEventListener('click', randomWalls);
-  $('#gen-mud').addEventListener('click', randomMud);
-  $('#clear-all').addEventListener('click', clearAll);
+  $('#gen-maze').addEventListener('click', function () { toBoard(); makeMaze(); });
+  $('#gen-walls').addEventListener('click', function () { toBoard(); randomWalls(); });
+  $('#gen-mud').addEventListener('click', function () { toBoard(); randomMud(); });
+  $('#clear-all').addEventListener('click', function () { toBoard(); clearAll(); });
   $('#cmp-btn').addEventListener('click', function () { runCompare(); });
   $('#print-btn').addEventListener('click', function () { if (!CMP) runCompare(); window.print(); });
   $('#fs-btn').addEventListener('click', function () { EDU.fullscreen($('#stage')); });

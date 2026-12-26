@@ -384,7 +384,7 @@
     if (keep) doc.biz = keep;
     doc.terms = terms; doc.mode = mode; doc.enLabels = en;
     save(); fillForm(); refresh();
-    $('#' + (keep ? 'cName' : 'bName')).focus();
+    var first = $('#' + (keep ? 'cName' : 'bName')); EDU.pane.reveal(first); first.focus();     // the field may be in another part
   }
   $('#newBtn').addEventListener('click', newBlank);
   $('#newBtn2').addEventListener('click', newBlank);

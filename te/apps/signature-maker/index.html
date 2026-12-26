@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/signature-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/signature-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/signature-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/signature-maker/">
@@ -80,19 +81,20 @@
     .sm-help li + li { margin-top: 8px; }
     .sm-help summary { cursor: pointer; font-weight: 700; min-height: 32px; }
     #photoThumb { max-width: 100%; max-height: 150px; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    @media (max-width: 899px) { .sm-layout { gap: 0; } .sm-side { gap: 10px; } #makeCard, .sm-side .card { padding: 12px; } }
   </style>
 </head>
 <body>
   <main id="app" data-busy="0" data-has="0">
 <h1 class="edu-static-title" id="edu-static-title">సిగ్నేచర్ మేకర్</h1>
     <p class="edu-intro" data-i18n="intro">ఫారాలు, పత్రాల కోసం శుభ్రమైన సంతకం ఇమేజ్ తయారు చేయండి: చేత్తో గీయండి, కాగితం ఫోటో నుంచి తీసుకోండి, లేదా మీ పేరు టైప్ చేయండి.</p>
-    <div class="callout success sm-priv">
+    <div class="callout success sm-priv" data-edu-pane="how">
       <strong data-i18n="priv_title">మీ సంతకం ఈ పరికరంలోనే ఉంటుంది</strong>
       <p data-i18n="priv_text">ఏదీ అప్‌లోడ్ కాదు. ఈ పేజీ మీ సంతకాన్ని సేవ్ కూడా చేయదు: పేజీ మూసేస్తే అది పోతుంది.</p>
     </div>
 
     <div class="sm-layout">
-      <section class="card stack" id="makeCard" aria-labelledby="hMake">
+      <section class="card stack" id="makeCard" data-edu-view="vw_sign" aria-labelledby="hMake">
         <h2 class="sm-h"><span class="num" aria-hidden="true">1</span> <span id="hMake" data-i18n="h_make">మీ సంతకం తయారు చేయండి</span></h2>
         <div class="seg sm-seg" id="modeSeg" role="group" aria-labelledby="hMake">
           <button type="button" id="mode-draw" data-mode="draw" data-i18n="mode_draw">చేత్తో గీయండి</button>
@@ -145,7 +147,7 @@
         </div>
       </section>
 
-      <div class="sm-side">
+      <div class="sm-side" data-edu-view="download">
         <section class="card stack" id="lookCard" aria-labelledby="hLook">
           <h2 class="sm-h"><span class="num" aria-hidden="true">2</span> <span id="hLook" data-i18n="h_look">రంగు, సైజు</span></h2>
           <div class="field">
@@ -187,7 +189,7 @@
           </div>
           <p class="tiny muted mb0" data-i18n="jpg_note">PNG లో నేపథ్యం పారదర్శకంగా ఉంటుంది. JPG లో నేపథ్యం ఎప్పుడూ తెల్లగా ఉంటుంది.</p>
           <p class="small mb0" id="status" aria-live="polite"></p>
-          <div class="callout warning">
+          <div class="callout warning" data-edu-pane="how">
             <strong data-i18n="private_title">మీ సంతకాన్ని గోప్యంగా ఉంచండి</strong>
             <p class="small" style="margin:2px 0 0" data-i18n="private_text">సంతకం ఇమేజ్‌ను దుర్వినియోగం చేయవచ్చు. నిజంగా అవసరమైన చోట మాత్రమే షేర్ చేయండి, అవసరం లేని కాపీలను తొలగించండి.</p>
           </div>

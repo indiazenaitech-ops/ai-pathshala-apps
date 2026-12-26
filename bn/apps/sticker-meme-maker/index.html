@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sticker-meme-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sticker-meme-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sticker-meme-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/sticker-meme-maker/">
@@ -39,7 +40,7 @@
     .sm-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
     .sm-top .seg button { min-height: 44px; padding-inline: 18px; font-size: 1rem; }
     .sm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; margin-bottom: 16px; }
-    @media (min-width: 900px) { .sm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sm-stagecard { position: sticky; top: 12px; } }
+    @media (min-width: 900px) { .sm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sm-stagecard { position: sticky; top: calc(var(--edu-head) + 12px); } }
     .sm-stage { display: flex; justify-content: center; border-radius: var(--radius-sm, 10px); padding: 10px;
       background-color: #e5e7eb;
       background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
@@ -70,6 +71,16 @@
     .sm-help li { margin-bottom: 8px; }
     :root[lang="ur"] .sm-side h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    /* phones: the picture stays in sight at the top, the parts change below it */
+    @media (max-width: 899px) {
+      .sm-top { margin-bottom: 10px; } .sm-layout { gap: 10px; }
+      .sm-stagecard { position: sticky; top: var(--edu-head); z-index: 5; padding: 8px; background: var(--surface); }
+      .sm-stage { padding: 6px; }
+      .sm-stage canvas { width: auto; max-width: 100%; max-height: calc(var(--edu-h) * .38); }
+      .sm-side .edu-views { position: static; margin: 0; padding: 0; }
+      .sm-side > .card { margin-top: 10px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .sm-btns .btn { font-size: .86rem; padding-inline: 6px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -88,12 +99,10 @@
     <div class="sm-layout">
       <section class="card stack sm-stagecard">
         <div class="sm-stage"><canvas id="cv" width="512" height="512" role="img" data-i18n-aria-label="preview_label" data-rev="0"></canvas></div>
-        <p class="muted small sm-note" data-i18n="stage_hint">আঙুল বা মাউস দিয়ে টানুন: ছবি স্টিকারের ভেতরে সরে, আর লেখা বা ইমোজি যেখানে রাখবেন সেখানেই বসে।</p>
-        <p class="callout warning small sm-note" data-i18n="fair_note">নিজের ছবি ব্যবহার করুন, অথবা যে ছবি ব্যবহারের অনুমতি আপনার আছে। আসল মানুষকে কষ্ট দেয় এমন মিম বা স্টিকার বানাবেন না।</p>
       </section>
 
       <div class="sm-side">
-        <section class="card stack">
+        <section class="card stack" data-edu-view="photo_title">
           <h2 data-i18n="photo_title">ছবি</h2>
           <div class="sm-btns">
             <button type="button" class="btn btn-primary" id="pickBtn"><span aria-hidden="true">🖼️</span> <span data-i18n="btn_pick">ছবি বেছে নিন</span></button>
@@ -106,7 +115,7 @@
           <div class="callout danger" id="msg" role="alert" hidden></div>
         </section>
 
-        <section class="card stack" id="shapeCard">
+        <section class="card stack" data-edu-view="shape_title" id="shapeCard">
           <h2 data-i18n="shape_title">আকার</h2>
           <div class="seg sm-seg" id="shapeSeg" role="group" data-i18n-aria-label="shape_title">
             <button type="button" data-shape="square" aria-pressed="false" data-i18n="shape_square">চৌকো</button>
@@ -116,13 +125,13 @@
           <label class="check"><input type="checkbox" id="outline" checked> <span data-i18n="outline">স্টিকারের চারপাশে সাদা বর্ডার</span></label>
         </section>
 
-        <section class="card stack" id="memeCard" hidden>
+        <section class="card stack" data-edu-view="meme_title" id="memeCard" hidden>
           <h2 data-i18n="meme_title">মিমের লেখা</h2>
           <div class="field"><label for="topText" data-i18n="top_text">উপরের লেখা</label><input type="text" id="topText" class="no-i18n" maxlength="120" autocomplete="off"></div>
           <div class="field"><label for="botText" data-i18n="bottom_text">নিচের লেখা</label><input type="text" id="botText" class="no-i18n" maxlength="120" autocomplete="off"></div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="text_title">
           <h2 data-i18n="text_title">লেখা ও ইমোজি</h2>
           <div class="sm-add">
             <input type="text" id="newText" maxlength="80" autocomplete="off" data-i18n-placeholder="new_text_ph" data-i18n-aria-label="new_text_ph">
@@ -145,7 +154,7 @@
           </div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="dl_title">
           <h2 data-i18n="dl_title">ডাউনলোড</h2>
           <div class="sm-btns">
             <button type="button" class="btn btn-accent" id="dlWebp"><span aria-hidden="true">⬇️</span> <span data-i18n="dl_webp">WebP ডাউনলোড করুন</span></button>
@@ -154,7 +163,6 @@
           </div>
           <div class="callout success" id="dlMsg" role="status" hidden></div>
           <p class="muted small sm-note" id="noWebp" data-i18n="no_webp" hidden>এই ব্রাউজার WebP ফাইল বানাতে পারে না। PNG নিন।</p>
-          <p class="callout small sm-note" id="waNote" data-i18n="wa_note">স্টিকার 512 × 512 পিক্সেলের হয়, পটভূমি স্বচ্ছ থাকে; WhatsApp এই মাপই ব্যবহার করে। এই টুল শুধু ছবির ফাইল বানায়। WhatsApp-এ স্টিকার প্যাক যোগ করতে ফোনে একটি স্টিকার অ্যাপ লাগে।</p>
         </section>
       </div>
     </div>
@@ -168,6 +176,9 @@
         <li data-i18n="tip4">ভাবনা: পরিবারের গ্রুপের জন্য উৎসবের শুভেচ্ছা, শিক্ষার্থীদের জন্য &quot;সাবাশ&quot; স্টিকার, নিজের দোকান বা দল নিয়ে মজার মিম, নিজের ছবি দিয়ে জন্মদিনের স্টিকার।</li>
       </ul>
     </details>
+    <p data-edu-pane="how" class="muted small sm-note" data-i18n="stage_hint">আঙুল বা মাউস দিয়ে টানুন: ছবি স্টিকারের ভেতরে সরে, আর লেখা বা ইমোজি যেখানে রাখবেন সেখানেই বসে।</p>
+    <p data-edu-pane="how" class="callout warning small sm-note" data-i18n="fair_note">নিজের ছবি ব্যবহার করুন, অথবা যে ছবি ব্যবহারের অনুমতি আপনার আছে। আসল মানুষকে কষ্ট দেয় এমন মিম বা স্টিকার বানাবেন না।</p>
+    <p data-edu-pane="how" class="callout small sm-note" id="waNote" data-i18n="wa_note">স্টিকার 512 × 512 পিক্সেলের হয়, পটভূমি স্বচ্ছ থাকে; WhatsApp এই মাপই ব্যবহার করে। এই টুল শুধু ছবির ফাইল বানায়। WhatsApp-এ স্টিকার প্যাক যোগ করতে ফোনে একটি স্টিকার অ্যাপ লাগে।</p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="bn" aria-labelledby="edu-about-h">

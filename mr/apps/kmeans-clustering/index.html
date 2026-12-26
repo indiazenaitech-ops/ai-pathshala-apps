@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/kmeans-clustering/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/kmeans-clustering/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/kmeans-clustering/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/kmeans-clustering/">
@@ -70,7 +71,7 @@
     .km-ctrl .btn-lg { padding-inline: 18px; }
     #step { min-width: 11.5rem; }
     #run { min-width: 7.5rem; transition: none; }
-    #run[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #run[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
     .km-ctrl2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
     .km-ctrl2 .lbl { font-size: .85rem; color: var(--muted); font-weight: 700; }
     .km-ctrl2 .seg button { min-height: 38px; padding: 6px 12px; }
@@ -175,6 +176,14 @@
       #groups input::placeholder { color: transparent; }
       .km-results { grid-template-columns: 1fr; }
     }
+    @media (max-width: 899px) {
+      .km-stage { gap: 8px; } .km-stage.card { padding: 10px; } .km-stats { gap: 4px 14px; } .stat .num { font-size: 1.15rem; } .phase-box { flex-basis: auto; } .phase { padding: 2px 8px; font-size: .8rem; }
+      #board { width: min(100%, calc(var(--edu-h) - 420px)); min-width: 260px; } #step { flex: 1 1 40%; } .km-msg { min-height: 0; padding: 8px 10px; font-size: .95rem; } .km-results { margin-top: 0; }
+    }
+    @media (max-width: 899px) {
+      .edu-sheet .push { display: flex; gap: 8px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .km-ctrl .btn-lg { font-size: .92rem; padding-inline: 10px; } :root:is([lang="ta"], [lang="ml"]) #run, :root:is([lang="ta"], [lang="ml"]) #new-start { flex: 1 1 auto; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -183,7 +192,7 @@
     <div class="print-only print-head"><h2 class="mb0" data-i18n="app_title">क्लस्टरिंग लॅब (k-means)</h2><p class="mb0" id="print-sum"></p></div>
     <p class="edu-intro" data-i18n="intro">कोणतेही लेबल नसताना संगणक स्वतःहून डेटामध्ये गट कसे शोधतो ते पाहा: k-means पद्धत, एक-एक पायरी करून.</p>
 
-    <div class="km" id="km">
+    <div data-edu-view="v_board" class="km" id="km">
       <!-- ============ the board ============ -->
       <section class="card km-stage" aria-labelledby="board-h">
         <h2 id="board-h" class="mb0" hidden data-i18n="board_title">डेटाचे चित्र</h2>
@@ -215,7 +224,7 @@
             <button type="button" data-speed="normal" data-i18n="speed_normal">सामान्य</button>
             <button type="button" data-speed="fast" data-i18n="speed_fast">जलद</button>
           </div>
-          <div class="push">
+          <div data-edu-pane="settings" class="push">
             <button type="button" class="btn btn-sm" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
             <button type="button" class="btn btn-sm" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
           </div>
@@ -224,7 +233,7 @@
       </section>
 
       <!-- ============ side panel ============ -->
-      <aside class="km-side">
+      <aside data-edu-pane="settings" class="km-side">
         <section class="card stack" aria-labelledby="data-h">
           <h2 id="data-h" data-i18n="data_title">डेटा</h2>
           <div class="ds-grid" id="ds-grid" role="group" aria-labelledby="data-h">
@@ -279,7 +288,7 @@
     </div>
 
     <!-- ============ results ============ -->
-    <div class="grid-2 km-results">
+    <div data-edu-view="v_results" class="grid-2 km-results">
       <section class="card stack" aria-labelledby="groups-h">
         <h2 id="groups-h" data-i18n="groups_title">सापडलेले क्लस्टर</h2>
         <p class="small muted mb0" id="groups-empty" data-i18n="groups_empty">क्लस्टर बनवण्यासाठी &quot;पायरी&quot; दाबा.</p>
@@ -309,7 +318,7 @@
     </div>
 
     <!-- ============ learn ============ -->
-    <section class="card stack page-sec" aria-labelledby="learn-h">
+    <section data-edu-pane="how" class="card stack page-sec" aria-labelledby="learn-h">
       <h2 id="learn-h" data-i18n="learn_title">आत काय घडते?</h2>
       <div class="learn-grid">
         <div class="learn-box"><h3><span aria-hidden="true">🏷️</span> <span data-i18n="l1_t">लेबलशिवाय शिकणे</span></h3><p data-i18n-html="l1"></p></div>
@@ -323,7 +332,7 @@
     </section>
 
     <!-- ============ quiz ============ -->
-    <section class="card stack page-sec" id="quiz" aria-labelledby="quiz-h">
+    <section data-edu-pane="how" class="card stack page-sec" id="quiz" aria-labelledby="quiz-h">
       <div class="row spread">
         <h2 id="quiz-h" class="mb0" data-i18n="quiz_title">स्वतःला तपासा</h2>
         <div class="row">

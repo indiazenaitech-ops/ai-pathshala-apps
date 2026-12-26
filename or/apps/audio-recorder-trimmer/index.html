@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/audio-recorder-trimmer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/audio-recorder-trimmer/">
@@ -69,6 +70,7 @@
     .ar-help li { margin-bottom: 8px; }
     :root[lang="ur"] .ar-card h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no sound yet: one part, no row of parts */
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 <h1 class="edu-static-title" id="edu-static-title">ଅଡିଓ ରେକର୍ଡର ଓ ଟ୍ରିମର</h1>
     <p class="edu-intro" data-i18n="intro">ନିଜ ସ୍ୱର ରେକର୍ଡ କରନ୍ତୁ କିମ୍ବା ଅଡିଓ ଫାଇଲ ଖୋଲନ୍ତୁ, ଦରକାରୀ ଅଂଶ କାଟନ୍ତୁ ଓ ଡାଉନଲୋଡ୍ କରନ୍ତୁ। ସବୁ କାମ ଆପଣଙ୍କ ଡିଭାଇସରେ ହିଁ ହୁଏ: କିଛି ଅପଲୋଡ୍ ହୁଏ ନାହିଁ।</p>
 
-    <section class="card stack ar-card" id="srcCard">
+    <section class="card stack ar-card" id="srcCard" data-edu-view="src_title">
       <h2 data-i18n="src_title">ପାହାଚ 1: ଶବ୍ଦ ଆଣନ୍ତୁ</h2>
       <div class="ar-btns" id="srcBtns">
         <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">ମାଇକ୍ରୋଫୋନରେ ରେକର୍ଡ କରନ୍ତୁ</span></button>
@@ -104,7 +106,7 @@
       <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">ଆପଣଙ୍କ ଶବ୍ଦ ଏହି ଡିଭାଇସ ବାହାରକୁ ଯାଏ ନାହିଁ।</span></p>
     </section>
 
-    <section class="card stack ar-card" id="edCard" hidden>
+    <section class="card stack ar-card" id="edCard" data-edu-view="ed_title" hidden>
       <h2 data-i18n="ed_title">ପାହାଚ 2: ଅଂଶ ବାଛନ୍ତୁ</h2>
       <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">ଶବ୍ଦର ଚିତ୍ର ଉପରେ ଦୁଇଟି ହ୍ୟାଣ୍ଡଲ ଟାଣନ୍ତୁ କିମ୍ବା ସ୍ଲାଇଡର ଘୁଞ୍ଚାନ୍ତୁ, ଆଉ ଦେଖାନ୍ତୁ ଆପଣଙ୍କ ଅଂଶ କେଉଁଠି ଆରମ୍ଭ ଓ କେଉଁଠି ଶେଷ ହୁଏ।</p>
       <div class="ar-wavewrap">
@@ -125,7 +127,7 @@
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
-    <section class="card stack ar-card" id="fxCard" hidden>
+    <section class="card stack ar-card" id="fxCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="fx_title">ପାହାଚ 3: ଶେଷ ସଜାଡ଼ (ଇଚ୍ଛା ହେଲେ)</h2>
       <div class="ar-fx">
         <div class="field"><label for="fadeIn" data-i18n="fade_in">ଧୀରେ ଆରମ୍ଭ (ଫେଡ୍ ଇନ୍)</label><select id="fadeIn"></select></div>
@@ -136,7 +138,7 @@
       <p class="muted small" data-i18n="fx_note" style="margin:0">ଫେଡ୍ ଓ ଶବ୍ଦର ସ୍ତର ଶୁଣିବା ଓ ଡାଉନଲୋଡ୍ ବେଳେ ଲାଗୁ ହୁଏ। ଡାଉନଲୋଡ୍‌ରେ ବଛା ଅଂଶ ଥାଏ।</p>
     </section>
 
-    <section class="card stack ar-card" id="dlCard" hidden>
+    <section class="card stack ar-card" id="dlCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="dl_title">ପାହାଚ 4: ଡାଉନଲୋଡ୍</h2>
       <div class="field">
         <label for="fileName" data-i18n="file_name">ଫାଇଲର ନାମ</label>

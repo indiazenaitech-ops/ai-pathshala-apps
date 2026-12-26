@@ -187,6 +187,7 @@
   function renderResult() {
     var msg = $('#eq-msg'), out = $('#result');
     msg.textContent = ''; msg.removeAttribute('data-err'); msg.hidden = true;
+    $('#steps-card').hidden = true;
     if (!last) { out.hidden = true; return; }
     if (last.err) {
       msg.hidden = false;

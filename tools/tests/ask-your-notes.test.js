@@ -67,7 +67,9 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   r = await hits();
   log('AI top: ' + r.map(x => x.text.slice(0, 40)).join(' | '));
   expect(r.slice(0, 3).some(x => /iodine/i.test(x.text)), 'Hindi question finds the English iodine passage in the top 3');
+  await page.evaluate(() => EDU.pane.reveal('#viz'));   // the explanation is in the "How to use" tab
   expect(await page.isVisible('#viz') && (await page.$$('#vizQ i')).length === 48, 'question vector shown as 48 squares');
+  await page.evaluate(() => EDU.pane.reveal('#results'));
   const sim = await page.textContent('#vizSim');
   expect(/0[.,]\d\d/.test(sim), 'cosine similarity shown: ' + sim);
 

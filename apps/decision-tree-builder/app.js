@@ -794,7 +794,9 @@
     $('#skip-test').hidden = false;
     delete state.results[anim.rk];
     renderTestCard();
-    var sc = $('#tree-scroll'), r = sc.getBoundingClientRect();
+    var sc = $('#tree-scroll');
+    if (!sc.offsetParent) { anim.back = true; EDU.pane.reveal(sc); }       /* phones: the tree is in the other part; the result brings its own part back */
+    var r = sc.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.6) sc.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     function next() {
       if (!anim) return;
@@ -827,6 +829,7 @@
     renderTestCard();
     renderCompare();
     setWalk(t('test_done', { c: EDU.fmt(correct), n: EDU.fmt(a.rows.length) }), correct === a.rows.length ? 'ok' : '');
+    if (a.back) EDU.pane.reveal('#testcard');
   }
   function skipTest() { if (anim) finishTest(); }
   function stopAnim() {
@@ -843,7 +846,9 @@
     var it = IT().test[i], w = walk(root, it);
     anim = { timers: [], single: true };
     $('#run-test').disabled = true;
-    var sc = $('#tree-scroll'), r = sc.getBoundingClientRect();
+    var sc = $('#tree-scroll');
+    if (!sc.offsetParent) EDU.pane.reveal(sc);
+    var r = sc.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight + 200) sc.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     animateWalk(it, w, function () { stopAnim(); });
   }

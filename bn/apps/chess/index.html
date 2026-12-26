@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/chess/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/chess/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/chess/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/chess/">
@@ -170,6 +171,19 @@
       .mlist { max-height: none; overflow: visible; }
       .cb-svg { box-shadow: none; border: 1px solid #999; }
     }
+    /* laptop: the whole board in sight, the turn and the buttons beside it */
+    @media (min-width: 940px) and (orientation: landscape) {
+      .play-grid { grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); }
+      .board-card { display: grid; gap: 10px 16px; grid-template-columns: minmax(0, max(300px, calc(var(--edu-h) - 126px))) minmax(180px, 1fr); grid-template-rows: auto auto auto 1fr; }
+      .board-card > .board-wrap { grid-column: 1; grid-row: 1 / 5; max-width: none; align-self: start; }
+      .board-card > :not(.board-wrap) { grid-column: 2; }
+      .board-card > #bar-top, .board-card > .pz-head { grid-row: 1; } .board-card > .status { grid-row: 2; } .board-card > .ctrl { grid-row: 3; align-content: start; }
+      .board-card > #bar-bot { grid-row: 4; align-self: end; } .board-card .pbar { flex-wrap: wrap; } .board-card .ctrl .btn { flex: 1 1 40%; }
+      .board-card:fullscreen { grid-template-columns: min(94vh, calc(100vw - 340px)) 280px; align-content: center; justify-content: center; align-items: stretch; }
+      .board-card:fullscreen .board-wrap, .board-card:fullscreen .pbar, .board-card:fullscreen .ctrl { width: 100%; }
+    }
+    @media (max-width: 560px) { .ch-tabs { margin-bottom: 8px; } .status { min-height: 2.6em; padding-block: 8px; } .board-card { gap: 6px; } }
+    .lv-grid button { overflow-wrap: anywhere; min-width: 0; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .lv-grid button { font-size: .84rem; padding-inline: 4px; }
   </style>
 </head>
 <body>
@@ -203,7 +217,7 @@
         </div>
 
         <aside class="side">
-          <section class="card stack settings no-print" aria-labelledby="ng-h">
+          <section class="card stack settings no-print" aria-labelledby="ng-h" data-edu-pane="settings">
             <h2 id="ng-h" class="mb0" data-i18n="new_game_h">নতুন খেলা</h2>
             <div>
               <span class="lbl" id="mode-lbl" data-i18n="mode_label">কার সঙ্গে খেলবেন</span>
@@ -286,7 +300,7 @@
           </section>
         </aside>
       </div>
-      <p class="muted small rules-note page-sec" data-i18n="rules_note">নিয়ম: FIDE-র দাবার নিয়ম। একই অবস্থান তিনবার হলে আর 50 চালের নিয়মে খেলা সঙ্গে সঙ্গে ড্র হয় (বিকল্পটি তুলে দিলে আপনি নিজে দাবি করবেন; তখন পাঁচবার একই অবস্থান বা 75 চালে খেলা শেষ হয়)। আপনার সময় শেষ হলে আপনি হারবেন, যদি না প্রতিপক্ষের কিস্তিমাত দেওয়ার মতো ঘুঁটি থাকে না: তখন ড্র। চাল লেখা হয় প্রচলিত ইংরেজি সংকেতে (K, Q, R, B, N)।</p>
+      <p class="muted small rules-note page-sec" data-i18n="rules_note" data-edu-pane="how">নিয়ম: FIDE-র দাবার নিয়ম। একই অবস্থান তিনবার হলে আর 50 চালের নিয়মে খেলা সঙ্গে সঙ্গে ড্র হয় (বিকল্পটি তুলে দিলে আপনি নিজে দাবি করবেন; তখন পাঁচবার একই অবস্থান বা 75 চালে খেলা শেষ হয়)। আপনার সময় শেষ হলে আপনি হারবেন, যদি না প্রতিপক্ষের কিস্তিমাত দেওয়ার মতো ঘুঁটি থাকে না: তখন ড্র। চাল লেখা হয় প্রচলিত ইংরেজি সংকেতে (K, Q, R, B, N)।</p>
     </section>
 
     <!-- ===================================================== PUZZLES -->

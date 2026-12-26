@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/bonafide-certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/bonafide-certificate-maker/">
@@ -38,12 +39,12 @@
   <style>
     .bcm-priv { margin: 0 0 10px; }
     .bcm-priv .badge { white-space: normal; font-size: .84rem; padding: 5px 10px; line-height: 1.4; }
-    .bcm-honest { margin: 0 0 14px; }
+    .bcm-honest { margin: 0; }
     .bcm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) {
       .bcm-split { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "form preview"; }
       .bcm-form { grid-area: form; }
-      .bcm-preview { grid-area: preview; position: sticky; top: 10px; }
+      .bcm-preview { grid-area: preview; position: sticky; top: calc(var(--edu-head) + 10px); }
       .bcm-preview .pv-wrap { max-width: min(100%, calc((100vh - 150px) * 0.707)); margin-inline: auto; }
     }
     .bcm-split h2 { font-size: 1.08rem; margin: 0; }
@@ -143,14 +144,13 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">உண்மைச் சான்றிதழ் உருவாக்கி</h1>
     <p class="edu-intro" data-i18n="intro">பள்ளி அல்லது கல்லூரி அலுவலகத்திற்கு: ஒரு சிறிய படிவத்தை ஒருமுறை நிரப்புங்கள்; உங்கள் லெட்டர்ஹெட்டில் சரியான சொற்களுடன் உண்மை, ஒழுக்கம், படிப்பு, நன்னடத்தை, பிறந்த தேதி, கட்டணம், பயிற்று மொழி, வருகை அல்லது தடையின்மைச் சான்றிதழ் கிடைக்கும்; அச்சிட்டு, கையொப்பமிட்டு, முத்திரையிடத் தயார். சான்றிதழ் 12 மொழிகளில் எதிலும் இருக்கலாம்.</p>
     <p class="bcm-priv"><span class="badge success" data-i18n="privacy">எல்லாம் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.</span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">கவனிக்கவும்:</strong> <span data-i18n="honest">பள்ளியே தனது பதிவேடுகளின்படி சான்றிதழை வழங்கி, கையொப்பமிட்டு, முத்திரை இட்டால் மட்டுமே அது செல்லும். இந்தக் கருவி பள்ளி அலுவலகத்திற்கான சொற்களை மட்டுமே அமைத்துத் தருகிறது.</span></div>
 
     <div class="bcm-split">
-      <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
+      <section class="bcm-preview stack" id="previewCol" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">முன்னோட்டம்</h2>
         <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">மாதிரி விவரங்கள் காட்டப்படுகின்றன (கற்பனைப் பள்ளியும் மாணவரும்). உங்கள் விவரங்களை எழுதினால் மாதிரி மறையும்.</span></div>
         <div class="bcm-actions">
@@ -163,11 +163,12 @@
         <p id="blankNote" class="muted small" hidden data-i18n="blank_note">__________ போன்ற கோடுகள் இன்னும் காலியாக உள்ளன. படிவத்தில் நிரப்புங்கள், அல்லது அச்சிட்ட பின் கையால் எழுதுங்கள்.</p>
         <p id="fitNote" class="muted small" hidden data-i18n="fit_note">எல்லாம் ஒரே பக்கத்தில் அடங்க எழுத்துகள் சற்றுச் சிறியதாக்கப்பட்டன.</p>
         <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">இந்தச் சான்றிதழ் பக்கத்தில் அடங்கவில்லை. A5 க்குப் பதில் A4 தேர்ந்தெடுங்கள், அல்லது முகவரி, கட்டண வரிகள், வகுப்பு அட்டவணையைச் சுருக்குங்கள்.</span></div>
+        <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">கவனிக்கவும்:</strong> <span data-i18n="honest">பள்ளியே தனது பதிவேடுகளின்படி சான்றிதழை வழங்கி, கையொப்பமிட்டு, முத்திரை இட்டால் மட்டுமே அது செல்லும். இந்தக் கருவி பள்ளி அலுவலகத்திற்கான சொற்களை மட்டுமே அமைத்துத் தருகிறது.</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_cert">சான்றிதழ்</h2>
           <label class="field" for="type"><span data-i18n="f_type">சான்றிதழ் வகை</span>
             <select id="type" data-b="doc.type">
@@ -189,7 +190,7 @@
         </div>
 
         <!-- 2. the student -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_student">
           <h2 data-i18n="h_student">மாணவர்</h2>
           <div class="bcm-grid">
             <label class="field full" for="st_name"><span data-i18n="f_name">மாணவர் பெயர்</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
@@ -214,7 +215,7 @@
         </div>
 
         <!-- 3. details for this kind of certificate -->
-        <div class="card stack" id="typeCard">
+        <div class="card stack" id="typeCard" data-edu-view="h_cert">
           <h2 data-i18n="h_type_details">இந்தச் சான்றிதழுக்கான விவரங்கள்</h2>
           <div class="bcm-grid" data-show="bonafide">
             <label class="field full" for="x_purpose"><span data-i18n="f_purpose">நோக்கம் (எதற்குத் தேவை)</span>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- 4. the school (saved once) -->
-        <details class="card" id="schoolCard">
+        <details class="card" id="schoolCard" data-edu-view="kind_school" open>
           <summary><h2 data-i18n="h_school">பள்ளி அல்லது கல்லூரி விவரம்</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="muted small mt0" data-i18n="school_hint">இவற்றை ஒருமுறை நிரப்புங்கள். இவை இந்தச் சாதனத்தில் சேமிக்கப்பட்டு ஒவ்வொரு சான்றிதழிலும் வரும்.</p>
@@ -303,7 +304,7 @@
         </details>
 
         <!-- 5. number, date and page -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_layout">எண், நாள், பக்கம்</h2>
           <div class="bcm-grid">
             <label class="field" for="d_ref"><span data-i18n="f_ref">குறிப்பு எண்</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
@@ -318,13 +319,11 @@
             <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">உங்கள் லெட்டர்ஹெட்டுக்கு மேலே வெற்று இடம் (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
-      </section>
-    </div>
 
     <!-- batch -->
-    <section class="card stack" id="batchCard" style="margin-top:16px">
+    <section class="card stack" id="batchCard" data-edu-view="v_many">
       <h2 data-i18n="h_batch">ஒரே நேரத்தில் பல மாணவர்கள் (வகுப்புப் பட்டியல்)</h2>
-      <p class="muted mt0" data-i18n="batch_intro">Excel அல்லது Google Sheets இலிருந்து வரிசைகளை ஒட்டுங்கள், அல்லது CSV கோப்பைக் கொண்டு வாருங்கள். மேலே தேர்ந்த வகை, மொழி, பள்ளி, பக்க அமைப்புகளுடன் ஒவ்வொரு மாணவருக்கும் ஒரு சான்றிதழ், ஒரே அச்சில். குறிப்பு எண்கள் வரிசையாக வரும்.</p>
+      <p class="muted mt0" data-i18n="batch_intro">Excel அல்லது Google Sheets இலிருந்து வரிசைகளை ஒட்டுங்கள், அல்லது CSV கோப்பைக் கொண்டு வாருங்கள். தேர்ந்த வகை, மொழி, பள்ளி, பக்க அமைப்புகளுடன் ஒவ்வொரு மாணவருக்கும் ஒரு சான்றிதழ், ஒரே அச்சில். குறிப்பு எண்கள் வரிசையாக வரும்.</p>
       <div class="row">
         <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">CSV மாதிரியைப் பதிவிறக்கு</span></button>
         <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">CSV கோப்பைச் சேர்</span></button>
@@ -343,7 +342,7 @@
     </section>
 
     <!-- register of issued certificates -->
-    <details class="card" id="regCard" style="margin-top:16px">
+    <details class="card" id="regCard" data-edu-view="v_many">
       <summary><strong data-i18n="h_reg">இந்தச் சாதனத்திலிருந்து வழங்கிய சான்றிதழ்கள்</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
         <p class="muted small mt0" data-i18n="reg_hint">ஓர் எளிய பதிவேடு: பள்ளிச் சான்றிதழ் பதிவேட்டில் எழுதிக் கொள்ளுங்கள், அல்லது CSV ஆகப் பதிவிறக்குங்கள்.</p>
@@ -354,6 +353,8 @@
         </div>
       </div>
     </details>
+      </section>
+    </div>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help_title">எப்படிப் பயன்படுத்துவது (பள்ளி அலுவலகத்திற்கு)</strong></summary>

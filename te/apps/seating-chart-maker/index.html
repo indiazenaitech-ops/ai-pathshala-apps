@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/seating-chart-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/seating-chart-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/seating-chart-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/seating-chart-maker/">
@@ -137,6 +138,10 @@
       .pr-table td.sign { width: 35mm; }
       .pr-note { font-size: 9pt; margin-top: 4mm; }
     }
+    @media screen and (max-width: 760px) {      /* phones: more of the room on the first screen */
+      #sampleNote { padding: 8px 12px; margin-bottom: 10px; } .topline { margin-bottom: 10px; } .chart-card { padding: 12px 10px; }
+      .pickers .field { flex: 1 1 168px; min-width: min-content; } .pickers select { min-width: 92px; } .pickers .btn { white-space: normal; line-height: 1.15; }
+    }
   </style>
 </head>
 <body>
@@ -163,7 +168,7 @@
 
     <!-- ===== chart view ===== -->
     <div id="viewChart" class="layout">
-      <section class="card chart-card" id="chartCard">
+      <section class="card chart-card" id="chartCard" data-edu-view="chart_title">
         <div class="chart-head">
           <h2 data-i18n="chart_title">సీటింగ్ చార్ట్</h2>
           <div class="row">
@@ -171,7 +176,7 @@
             <button class="btn btn-sm" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
           </div>
         </div>
-        <p class="small muted" data-i18n="swap_help">పేరును వేరే సీటుపైకి లాగండి, లేదా ఒక సీటు తర్వాత మరొకటి తాకి మార్చండి. కీబోర్డ్: బాణం కీలు కదుపుతాయి, Enter ఎంచుకుంటుంది, Delete సీటు నుండి తీసేస్తుంది.</p>
+        <p class="small muted swap-help" data-edu-pane="how" data-i18n="swap_help">పేరును వేరే సీటుపైకి లాగండి, లేదా ఒక సీటు తర్వాత మరొకటి తాకి మార్చండి. కీబోర్డ్: బాణం కీలు కదుపుతాయి, Enter ఎంచుకుంటుంది, Delete సీటు నుండి తీసేస్తుంది.</p>
         <div class="room-scroll" id="roomScroll">
           <div class="board" data-i18n="board_label">బోర్డు · ఉపాధ్యాయులు</div>
           <div class="room" id="room" role="group"></div>
@@ -186,7 +191,7 @@
       </section>
 
       <div class="side">
-        <section class="card">
+        <section class="card" data-edu-view="chart_title">
           <h2 data-i18n="arrange_title">కూర్చోబెట్టడం</h2>
           <div class="stack">
             <label class="field"><span data-i18n="order_label">క్రమం</span>
@@ -206,7 +211,7 @@
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" data-edu-view="room_title">
           <h2 data-i18n="room_title">గది</h2>
           <div class="stack">
             <label class="field"><span data-i18n="room_name">గది పేరు</span><input id="roomName" class="no-i18n" data-i18n-placeholder="room_name_ph"></label>
@@ -230,7 +235,7 @@
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" data-edu-view="print_title">
           <h2 data-i18n="print_title">ప్రింట్ &amp; షేర్</h2>
           <div class="row">
             <button class="btn" id="prChart" type="button" data-i18n="print_chart">చార్ట్ ప్రింట్ (A4)</button>

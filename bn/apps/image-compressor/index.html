@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/image-compressor/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/image-compressor/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/image-compressor/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/image-compressor/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/image-compressor/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/image-compressor/../../shared/edu.css">
   <style>
-    .ic-privacy { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+    .ic-privacy { display: flex; gap: 10px; align-items: flex-start; }
     .ic-privacy .ic-lock { font-size: 1.4rem; line-height: 1.2; }
     .ic-privacy p { margin: 0; }
 
@@ -56,7 +57,7 @@
     .ic-settings { counter-reset: icsec; }
     .ic-num::before { counter-increment: icsec; content: counter(icsec); }
     .ic-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: .85rem; flex: none; }
-    .ic-sec + .ic-sec { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+    .ic-sec + .ic-sec, .ic-size + .ic-sec { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
     .ic-sec > * + * { margin-top: 10px; }
     .ic-sec details > summary { cursor: pointer; list-style: none; }
     .ic-sec details > summary::-webkit-details-marker { display: none; }
@@ -164,7 +165,7 @@
 
     .ic-mbar { display: none; }
     @media (max-width: 900px) {
-      .ic-mbar:not([hidden]) { display: flex; position: sticky; bottom: var(--edu-dock, 0px); z-index: 40; margin: 14px -16px -32px; padding: 10px 16px; gap: 10px; align-items: center; justify-content: space-between;
+      .ic-mbar:not([hidden]) { display: flex; position: sticky; bottom: var(--edu-dock, 0px); z-index: 40; margin: 14px -12px -16px; padding: 10px 12px; gap: 10px; align-items: center; justify-content: space-between;
         background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(0,0,0,.08); }
       .ic-mbar .ic-mtxt { font-weight: 700; font-size: .9rem; min-width: 0; }
     }
@@ -174,6 +175,15 @@
     .ic-help + .ic-help { margin-top: 12px; }
     .ic-kbd { margin-top: 8px; }
     .ic-kbd kbd { font-size: .72rem; }
+    .ic-results { order: 2; } .ic-settings { order: 1; }
+    @media (min-width: 901px) { .ic-settings { position: sticky; top: calc(var(--edu-head) + 8px); max-height: calc(var(--edu-h) - 20px); overflow-y: auto; } }
+    @media (max-width: 899px) {
+      .ic-drop { padding: 10px; gap: 8px; } .ic-drop-ico, .ic-drop-txt { display: none; }
+      .ic-drop-btns { flex: 1 1 100%; } .ic-drop-btns .btn { flex: 1 1 0; min-height: 46px; padding: 6px 8px; font-size: .98rem; }
+      .ic-layout { margin-top: 6px; gap: 0; }
+      .ic-settings:not(:has(> :not(.edu-view-off))) { display: none; } .ic-settings .ic-num { display: none; }
+      .ic-settings > .edu-view-off + .ic-sec { border-top: 0; padding-top: 0; margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -181,10 +191,6 @@
 <h1 class="edu-static-title" id="edu-static-title">ইমেজ কম্প্রেসর ও রিসাইজার</h1>
     <p class="edu-intro" data-i18n="intro">একসাথে 100টি ছবির মাপ বদলান, হালকা করুন, ওয়াটারমার্ক দিন আর নাম বদলান: Instagram, WhatsApp স্ট্যাটাস, YouTube, Amazon, Flipkart আর আপনার ওয়েবসাইটের জন্য।</p>
 
-    <div class="callout success ic-privacy" role="note">
-      <span class="ic-lock" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">আপনার ফাইল এই ডিভাইসের বাইরে যায় না।</strong> <span data-i18n="privacy_body">ছবিগুলো এই ব্রাউজারের ভেতরেই তৈরি হয়, কিছুই আপলোড হয় না। তাই নতুন প্রোডাক্টের ছবি, ক্লায়েন্টের কাজ আর পরিবারের ছবি নিরাপদ থাকে। GPS লোকেশনের মতো লুকোনো তথ্য মুছে দেওয়া হয়।</span></p>
-    </div>
 
     <section class="card ic-drop" id="drop" tabindex="0" aria-labelledby="dropTitle">
       <div class="ic-drop-ico" aria-hidden="true">🖼️</div>
@@ -206,161 +212,8 @@
     </div>
 
     <div class="ic-layout">
-      <!-- ============ settings ============ -->
-      <section class="card ic-settings" aria-label="settings" data-i18n-aria-label="settings_aria">
-        <div class="ic-sec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_size">মাপ</span></h2>
-          <div id="presetGrid"></div>
-          <div id="customBox" hidden>
-            <div class="ic-two">
-              <label class="field"><span data-i18n="custom_w">চওড়া (px)</span><input type="number" id="customW" min="1" max="20000" inputmode="numeric"></label>
-              <label class="field"><span data-i18n="custom_h">উচ্চতা (px)</span><input type="number" id="customH" min="1" max="20000" inputmode="numeric"></label>
-            </div>
-            <p class="tiny muted mb0" data-i18n="custom_hint">প্রতিটি ছবির আকার একই রাখতে একটি ঘর ফাঁকা রাখুন।</p>
-          </div>
-          <p class="callout ic-note mb0" id="presetNote"></p>
-        </div>
-
-        <div class="ic-sec" id="modeSec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_fit">আকার</span></h2>
-          <div class="seg ic-seg" role="group" data-i18n-aria-label="h_fit" aria-label="fit">
-            <button type="button" id="mode-fit" data-mode="fit" data-i18n="mode_fit">পুরো ছবি</button>
-            <button type="button" id="mode-fill" data-mode="fill" data-i18n="mode_fill">ভরাট (কাটুন)</button>
-            <button type="button" id="mode-exact" data-mode="exact" data-i18n="mode_exact">টেনে বসান</button>
-          </div>
-          <p class="small muted mb0" id="modeHint"></p>
-          <div id="fitOpts" class="stack">
-            <div class="field">
-              <span data-i18n="bg_label">ব্যাকগ্রাউন্ড</span>
-              <div class="seg ic-seg" role="group" data-i18n-aria-label="bg_label" aria-label="background">
-                <button type="button" id="bg-color" data-bg="color" data-i18n="bg_color">রং</button>
-                <button type="button" id="bg-blur" data-bg="blur" data-i18n="bg_blur">ঝাপসা ছবি</button>
-                <button type="button" id="bg-transparent" data-bg="transparent" data-i18n="bg_transparent">স্বচ্ছ</button>
-              </div>
-            </div>
-            <div class="ic-colorrow" id="colorRow">
-              <label class="check" for="bgColor"><span data-i18n="bg_pick">ব্যাকগ্রাউন্ডের রং</span></label>
-              <input type="color" id="bgColor" value="#ffffff">
-              <button type="button" class="chip" data-color="#ffffff" data-i18n="c_white">সাদা</button>
-              <button type="button" class="chip" data-color="#000000" data-i18n="c_black">কালো</button>
-            </div>
-            <label class="field"><span><span data-i18n="margin_label">ছবির চারপাশে ফাঁকা জায়গা</span></span>
-              <span class="ic-rangerow"><input type="range" id="margin" min="0" max="30" step="1"><output id="marginOut" for="margin"></output></span>
-            </label>
-          </div>
-        </div>
-        <div class="ic-sec" id="enlargeSec" hidden>
-          <label class="check"><input type="checkbox" id="noEnlarge"> <span data-i18n="no_enlarge">ছোট ছবি বড় করবেন না</span></label>
-        </div>
-
-        <div class="ic-sec">
-          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_format">ফাইলের ধরন ও কোয়ালিটি</span></h2>
-          <div class="seg ic-seg no-i18n" role="group" id="fmtSeg" aria-label="format" data-i18n-aria-label="h_format">
-            <button type="button" id="fmt-jpg" data-fmt="jpg">JPG</button>
-            <button type="button" id="fmt-webp" data-fmt="webp">WebP</button>
-            <button type="button" id="fmt-png" data-fmt="png">PNG</button>
-            <button type="button" id="fmt-avif" data-fmt="avif" hidden>AVIF</button>
-          </div>
-          <p class="small muted mb0" id="fmtHint"></p>
-          <div class="seg ic-seg" role="group" data-i18n-aria-label="cm_label" aria-label="compress">
-            <button type="button" id="cm-quality" data-cm="quality" data-i18n="cm_quality">কোয়ালিটি দিয়ে</button>
-            <button type="button" id="cm-size" data-cm="size" data-i18n="cm_size">ফাইলের মাপ দিয়ে</button>
-          </div>
-          <div id="qualityBox" class="field">
-            <span data-i18n="quality_label">কোয়ালিটি</span>
-            <span class="ic-rangerow"><input type="range" id="quality" min="10" max="100" step="1"><output id="qualityOut" for="quality"></output></span>
-            <span class="hint" data-i18n="quality_hint">বেশিরভাগ ছবিতে 75–85-এ কোনো তফাত চোখে পড়ে না, আর অনেক জায়গা বাঁচে।</span>
-          </div>
-          <div id="sizeBox" class="stack" hidden>
-            <label class="field"><span data-i18n="target_label">সর্বোচ্চ ফাইলের মাপ (KB)</span>
-              <input type="number" id="targetKB" min="5" max="50000" step="1" inputmode="numeric">
-            </label>
-            <div class="ic-chips no-i18n" id="kbChips">
-              <button type="button" class="chip" data-kb="100">100 KB</button>
-              <button type="button" class="chip" data-kb="200">200 KB</button>
-              <button type="button" class="chip" data-kb="500">500 KB</button>
-              <button type="button" class="chip" data-kb="1000">1 MB</button>
-              <button type="button" class="chip" data-kb="2000">2 MB</button>
-            </div>
-            <p class="small muted mb0" id="sizeHint"></p>
-          </div>
-        </div>
-
-        <div class="ic-sec">
-          <details class="ic-det" id="wmDet">
-            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_wm">ওয়াটারমার্ক</span></h2> <span class="badge" id="wmBadge"></span></summary>
-            <div>
-              <div class="seg ic-seg" role="group" data-i18n-aria-label="h_wm" aria-label="watermark">
-                <button type="button" id="wm-none" data-wm="none" data-i18n="wm_none">কিছু না</button>
-                <button type="button" id="wm-text" data-wm="text" data-i18n="wm_text">লেখা</button>
-                <button type="button" id="wm-logo" data-wm="logo" data-i18n="wm_logo">লোগো</button>
-              </div>
-              <div id="wmTextBox" class="stack" hidden>
-                <label class="field"><span data-i18n="wm_text_label">ওয়াটারমার্কের লেখা</span>
-                  <input type="text" id="wmText" class="no-i18n" maxlength="80" data-i18n-placeholder="wm_placeholder">
-                </label>
-                <div class="ic-colorrow">
-                  <label class="check" for="wmColor"><span data-i18n="wm_color">লেখার রং</span></label>
-                  <input type="color" id="wmColor" value="#ffffff">
-                </div>
-                <label class="field"><span data-i18n="wm_size">লেখার মাপ</span>
-                  <span class="ic-rangerow"><input type="range" id="wmSize" min="2" max="20" step="0.5"><output id="wmSizeOut" for="wmSize"></output></span>
-                </label>
-              </div>
-              <div id="wmLogoBox" class="stack" hidden>
-                <div class="row">
-                  <img class="ic-logo-prev" id="logoPrev" alt="" hidden>
-                  <button type="button" class="btn" id="logoPick" data-i18n="wm_logo_pick">লোগো বেছে নিন</button>
-                  <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="delete" hidden></button>
-                </div>
-                <p class="tiny muted mb0" data-i18n="wm_logo_hint">স্বচ্ছ ব্যাকগ্রাউন্ডের PNG লোগো সবচেয়ে ভালো দেখায়। আপনার লোগো এই ডিভাইসেই মনে রাখা হয়।</p>
-                <label class="field"><span data-i18n="wm_lsize">লোগোর মাপ</span>
-                  <span class="ic-rangerow"><input type="range" id="wmLsize" min="5" max="60" step="1"><output id="wmLsizeOut" for="wmLsize"></output></span>
-                </label>
-              </div>
-              <div id="wmCommon" class="stack" hidden>
-                <label class="field"><span data-i18n="wm_opacity">গাঢ়ত্ব</span>
-                  <span class="ic-rangerow"><input type="range" id="wmOpacity" min="10" max="100" step="1"><output id="wmOpacityOut" for="wmOpacity"></output></span>
-                </label>
-                <div class="field">
-                  <span data-i18n="wm_pos">জায়গা</span>
-                  <div class="ic-pos" id="posGrid" role="group" data-i18n-aria-label="wm_pos" aria-label="position"></div>
-                </div>
-                <label class="check"><input type="checkbox" id="wmTile"> <span data-i18n="wm_tile">পুরো ছবিতে বারবার বসান</span></label>
-                <p class="tiny muted mb0" data-i18n="wm_hint">Amazon আর Flipkart প্রধান প্রোডাক্ট ছবিতে ওয়াটারমার্ক দিতে দেয় না। সোশ্যাল মিডিয়া পোস্টে ব্যবহার করুন।</p>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <div class="ic-sec">
-          <details class="ic-det" id="nameDet">
-            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_names">ফাইলের নাম</span></h2></summary>
-            <div>
-              <label class="field"><span data-i18n="name_label">নামের প্যাটার্ন</span>
-                <input type="text" id="pattern" class="no-i18n" maxlength="80" spellcheck="false" autocomplete="off">
-              </label>
-              <div class="ic-chips no-i18n" id="tokChips">
-                <button type="button" class="chip" data-tok="{name}">{name}</button>
-                <button type="button" class="chip" data-tok="{w}">{w}</button>
-                <button type="button" class="chip" data-tok="{h}">{h}</button>
-                <button type="button" class="chip" data-tok="{n}">{n}</button>
-                <button type="button" class="chip" data-tok="{date}">{date}</button>
-              </div>
-              <p class="tiny muted mb0" data-i18n="name_hint">{name} = পুরোনো নাম, {w} আর {h} = নতুন মাপ, {n} = ক্রম 01, 02…, {date} = আজকের তারিখ।</p>
-              <p class="small mb0"><span data-i18n="name_example">উদাহরণ:</span> <code class="no-i18n" id="nameEx"></code></p>
-            </div>
-          </details>
-        </div>
-
-        <div class="ic-sec row spread">
-          <span class="tiny muted" data-i18n="settings_saved">সেটিংস এই ডিভাইসে সেভ থাকে। ছবি নয়।</span>
-          <button type="button" class="btn btn-sm btn-danger" id="resetSettings" data-i18n="reset_settings">সেটিংস রিসেট করুন</button>
-        </div>
-      </section>
-
       <!-- ============ results ============ -->
-      <section class="stack ic-results" aria-labelledby="hResults">
+      <section class="stack ic-results" data-edu-view="h_results" aria-labelledby="hResults">
         <div class="card stack" id="summary">
           <h2 id="hResults" class="mb0" data-i18n="h_results">আপনার ছবি</h2>
           <div class="ic-stats" aria-live="polite">
@@ -424,6 +277,161 @@
         </div>
         <ul class="ic-list" id="list" aria-labelledby="hResults"></ul>
       </section>
+      <!-- ============ settings ============ -->
+      <section class="card ic-settings" aria-label="settings" data-i18n-aria-label="settings_aria">
+        <div class="ic-size" data-edu-view="h_size">
+        <div class="ic-sec">
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_size">মাপ</span></h2>
+          <div id="presetGrid"></div>
+          <div id="customBox" hidden>
+            <div class="ic-two">
+              <label class="field"><span data-i18n="custom_w">চওড়া (px)</span><input type="number" id="customW" min="1" max="20000" inputmode="numeric"></label>
+              <label class="field"><span data-i18n="custom_h">উচ্চতা (px)</span><input type="number" id="customH" min="1" max="20000" inputmode="numeric"></label>
+            </div>
+            <p class="tiny muted mb0" data-i18n="custom_hint">প্রতিটি ছবির আকার একই রাখতে একটি ঘর ফাঁকা রাখুন।</p>
+          </div>
+          <p class="callout ic-note mb0" id="presetNote"></p>
+        </div>
+
+        <div class="ic-sec" id="modeSec">
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_fit">আকার</span></h2>
+          <div class="seg ic-seg" role="group" data-i18n-aria-label="h_fit" aria-label="fit">
+            <button type="button" id="mode-fit" data-mode="fit" data-i18n="mode_fit">পুরো ছবি</button>
+            <button type="button" id="mode-fill" data-mode="fill" data-i18n="mode_fill">ভরাট (কাটুন)</button>
+            <button type="button" id="mode-exact" data-mode="exact" data-i18n="mode_exact">টেনে বসান</button>
+          </div>
+          <p class="small muted mb0" id="modeHint"></p>
+          <div id="fitOpts" class="stack">
+            <div class="field">
+              <span data-i18n="bg_label">ব্যাকগ্রাউন্ড</span>
+              <div class="seg ic-seg" role="group" data-i18n-aria-label="bg_label" aria-label="background">
+                <button type="button" id="bg-color" data-bg="color" data-i18n="bg_color">রং</button>
+                <button type="button" id="bg-blur" data-bg="blur" data-i18n="bg_blur">ঝাপসা ছবি</button>
+                <button type="button" id="bg-transparent" data-bg="transparent" data-i18n="bg_transparent">স্বচ্ছ</button>
+              </div>
+            </div>
+            <div class="ic-colorrow" id="colorRow">
+              <label class="check" for="bgColor"><span data-i18n="bg_pick">ব্যাকগ্রাউন্ডের রং</span></label>
+              <input type="color" id="bgColor" value="#ffffff">
+              <button type="button" class="chip" data-color="#ffffff" data-i18n="c_white">সাদা</button>
+              <button type="button" class="chip" data-color="#000000" data-i18n="c_black">কালো</button>
+            </div>
+            <label class="field"><span><span data-i18n="margin_label">ছবির চারপাশে ফাঁকা জায়গা</span></span>
+              <span class="ic-rangerow"><input type="range" id="margin" min="0" max="30" step="1"><output id="marginOut" for="margin"></output></span>
+            </label>
+          </div>
+        </div>
+        <div class="ic-sec" id="enlargeSec" hidden>
+          <label class="check"><input type="checkbox" id="noEnlarge"> <span data-i18n="no_enlarge">ছোট ছবি বড় করবেন না</span></label>
+        </div>
+        </div>
+
+        <div data-edu-view="h_format" class="ic-sec">
+          <h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_format">ফাইলের ধরন ও কোয়ালিটি</span></h2>
+          <div class="seg ic-seg no-i18n" role="group" id="fmtSeg" aria-label="format" data-i18n-aria-label="h_format">
+            <button type="button" id="fmt-jpg" data-fmt="jpg">JPG</button>
+            <button type="button" id="fmt-webp" data-fmt="webp">WebP</button>
+            <button type="button" id="fmt-png" data-fmt="png">PNG</button>
+            <button type="button" id="fmt-avif" data-fmt="avif" hidden>AVIF</button>
+          </div>
+          <p class="small muted mb0" id="fmtHint"></p>
+          <div class="seg ic-seg" role="group" data-i18n-aria-label="cm_label" aria-label="compress">
+            <button type="button" id="cm-quality" data-cm="quality" data-i18n="cm_quality">কোয়ালিটি দিয়ে</button>
+            <button type="button" id="cm-size" data-cm="size" data-i18n="cm_size">ফাইলের মাপ দিয়ে</button>
+          </div>
+          <div id="qualityBox" class="field">
+            <span data-i18n="quality_label">কোয়ালিটি</span>
+            <span class="ic-rangerow"><input type="range" id="quality" min="10" max="100" step="1"><output id="qualityOut" for="quality"></output></span>
+            <span class="hint" data-i18n="quality_hint">বেশিরভাগ ছবিতে 75–85-এ কোনো তফাত চোখে পড়ে না, আর অনেক জায়গা বাঁচে।</span>
+          </div>
+          <div id="sizeBox" class="stack" hidden>
+            <label class="field"><span data-i18n="target_label">সর্বোচ্চ ফাইলের মাপ (KB)</span>
+              <input type="number" id="targetKB" min="5" max="50000" step="1" inputmode="numeric">
+            </label>
+            <div class="ic-chips no-i18n" id="kbChips">
+              <button type="button" class="chip" data-kb="100">100 KB</button>
+              <button type="button" class="chip" data-kb="200">200 KB</button>
+              <button type="button" class="chip" data-kb="500">500 KB</button>
+              <button type="button" class="chip" data-kb="1000">1 MB</button>
+              <button type="button" class="chip" data-kb="2000">2 MB</button>
+            </div>
+            <p class="small muted mb0" id="sizeHint"></p>
+          </div>
+        </div>
+
+        <div data-edu-view="h_wm" class="ic-sec">
+          <details class="ic-det" id="wmDet">
+            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_wm">ওয়াটারমার্ক</span></h2> <span class="badge" id="wmBadge"></span></summary>
+            <div>
+              <div class="seg ic-seg" role="group" data-i18n-aria-label="h_wm" aria-label="watermark">
+                <button type="button" id="wm-none" data-wm="none" data-i18n="wm_none">কিছু না</button>
+                <button type="button" id="wm-text" data-wm="text" data-i18n="wm_text">লেখা</button>
+                <button type="button" id="wm-logo" data-wm="logo" data-i18n="wm_logo">লোগো</button>
+              </div>
+              <div id="wmTextBox" class="stack" hidden>
+                <label class="field"><span data-i18n="wm_text_label">ওয়াটারমার্কের লেখা</span>
+                  <input type="text" id="wmText" class="no-i18n" maxlength="80" data-i18n-placeholder="wm_placeholder">
+                </label>
+                <div class="ic-colorrow">
+                  <label class="check" for="wmColor"><span data-i18n="wm_color">লেখার রং</span></label>
+                  <input type="color" id="wmColor" value="#ffffff">
+                </div>
+                <label class="field"><span data-i18n="wm_size">লেখার মাপ</span>
+                  <span class="ic-rangerow"><input type="range" id="wmSize" min="2" max="20" step="0.5"><output id="wmSizeOut" for="wmSize"></output></span>
+                </label>
+              </div>
+              <div id="wmLogoBox" class="stack" hidden>
+                <div class="row">
+                  <img class="ic-logo-prev" id="logoPrev" alt="" hidden>
+                  <button type="button" class="btn" id="logoPick" data-i18n="wm_logo_pick">লোগো বেছে নিন</button>
+                  <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="delete" hidden></button>
+                </div>
+                <p class="tiny muted mb0" data-i18n="wm_logo_hint">স্বচ্ছ ব্যাকগ্রাউন্ডের PNG লোগো সবচেয়ে ভালো দেখায়। আপনার লোগো এই ডিভাইসেই মনে রাখা হয়।</p>
+                <label class="field"><span data-i18n="wm_lsize">লোগোর মাপ</span>
+                  <span class="ic-rangerow"><input type="range" id="wmLsize" min="5" max="60" step="1"><output id="wmLsizeOut" for="wmLsize"></output></span>
+                </label>
+              </div>
+              <div id="wmCommon" class="stack" hidden>
+                <label class="field"><span data-i18n="wm_opacity">গাঢ়ত্ব</span>
+                  <span class="ic-rangerow"><input type="range" id="wmOpacity" min="10" max="100" step="1"><output id="wmOpacityOut" for="wmOpacity"></output></span>
+                </label>
+                <div class="field">
+                  <span data-i18n="wm_pos">জায়গা</span>
+                  <div class="ic-pos" id="posGrid" role="group" data-i18n-aria-label="wm_pos" aria-label="position"></div>
+                </div>
+                <label class="check"><input type="checkbox" id="wmTile"> <span data-i18n="wm_tile">পুরো ছবিতে বারবার বসান</span></label>
+                <p class="tiny muted mb0" data-i18n="wm_hint">Amazon আর Flipkart প্রধান প্রোডাক্ট ছবিতে ওয়াটারমার্ক দিতে দেয় না। সোশ্যাল মিডিয়া পোস্টে ব্যবহার করুন।</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div data-edu-view="h_names" class="ic-sec">
+          <details class="ic-det" id="nameDet">
+            <summary class="ic-sum"><h2><span class="ic-num" aria-hidden="true"></span> <span data-i18n="h_names">ফাইলের নাম</span></h2></summary>
+            <div>
+              <label class="field"><span data-i18n="name_label">নামের প্যাটার্ন</span>
+                <input type="text" id="pattern" class="no-i18n" maxlength="80" spellcheck="false" autocomplete="off">
+              </label>
+              <div class="ic-chips no-i18n" id="tokChips">
+                <button type="button" class="chip" data-tok="{name}">{name}</button>
+                <button type="button" class="chip" data-tok="{w}">{w}</button>
+                <button type="button" class="chip" data-tok="{h}">{h}</button>
+                <button type="button" class="chip" data-tok="{n}">{n}</button>
+                <button type="button" class="chip" data-tok="{date}">{date}</button>
+              </div>
+              <p class="tiny muted mb0" data-i18n="name_hint">{name} = পুরোনো নাম, {w} আর {h} = নতুন মাপ, {n} = ক্রম 01, 02…, {date} = আজকের তারিখ।</p>
+              <p class="small mb0"><span data-i18n="name_example">উদাহরণ:</span> <code class="no-i18n" id="nameEx"></code></p>
+            </div>
+          </details>
+        </div>
+
+        <div data-edu-view="h_names" class="ic-sec row spread">
+          <span class="tiny muted" data-i18n="settings_saved">সেটিংস এই ডিভাইসে সেভ থাকে। ছবি নয়।</span>
+          <button type="button" class="btn btn-sm btn-danger" id="resetSettings" data-i18n="reset_settings">সেটিংস রিসেট করুন</button>
+        </div>
+      </section>
+
     </div>
 
     <details class="card ic-help no-print" style="margin-top:16px">
@@ -446,6 +454,10 @@
         <li data-i18n="inside4">&quot;ফাইলের মাপ দিয়ে&quot; নানা কোয়ালিটি চেষ্টা করে, প্রতিবার ফারাক অর্ধেক করে, ঠিক সংখ্যা আন্দাজ করার খেলার মতো, যতক্ষণ না ফাইল আপনার সীমার মধ্যে আসে।</li>
       </ul>
     </details>
+    <div class="callout success ic-privacy" role="note" data-edu-pane="how">
+      <span class="ic-lock" aria-hidden="true">🔒</span>
+      <p><strong data-i18n="privacy_title">আপনার ফাইল এই ডিভাইসের বাইরে যায় না।</strong> <span data-i18n="privacy_body">ছবিগুলো এই ব্রাউজারের ভেতরেই তৈরি হয়, কিছুই আপলোড হয় না। তাই নতুন প্রোডাক্টের ছবি, ক্লায়েন্টের কাজ আর পরিবারের ছবি নিরাপদ থাকে। GPS লোকেশনের মতো লুকোনো তথ্য মুছে দেওয়া হয়।</span></p>
+    </div>
 
     <div class="ic-mbar" id="mbar" hidden>
       <span class="ic-mtxt" id="mbarTxt"></span>

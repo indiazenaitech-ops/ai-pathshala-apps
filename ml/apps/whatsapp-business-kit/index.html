@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/whatsapp-business-kit/">
@@ -272,13 +273,20 @@
       #app > *:not(#printArea) { display: none !important; }
       #printArea { display: block !important; }
     }
+    /* phones: one part at a time; the send and copy buttons stay in sight at the bottom */
+    @media (max-width: 899px) {
+      .wk-tabs { margin-bottom: 10px; }
+      .wk-split { gap: 10px; } .wk-split .card { padding: 14px; } #p-link .step { display: none; }
+      #linkCard { position: sticky; bottom: var(--edu-dock); z-index: 5; padding: 8px; background: var(--surface); } #linkCard > * { margin: 0; }
+      #linkCard > .stack:not(.edu-view-off) { padding: 6px; }
+      .wk-split .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">WhatsApp ബിസിനസ് ലിങ്ക് കിറ്റ്</h1>
     <p class="edu-intro" data-i18n="intro">WhatsApp-ൽ നേരിട്ട് ചാറ്റ് തുറക്കുന്ന ലിങ്കുകൾ, ബിസിനസിനുള്ള തയ്യാറാക്കിയ മെസേജുകൾ, മുഴുവൻ കസ്റ്റമർ ലിസ്റ്റിനും വെവ്വേറെ ഓർമ്മപ്പെടുത്തലുകൾ, നിങ്ങളുടെ വെബ്സൈറ്റിനൊരു ചാറ്റ് ബട്ടൺ എന്നിവ ഉണ്ടാക്കൂ.</p>
-    <p class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">നിങ്ങളുടെ ഫയലുകളും കസ്റ്റമർമാരുടെ നമ്പറുകളും ഈ ഉപകരണത്തിന് പുറത്തുപോകില്ല. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല, ഒന്നും തനിയെ അയയ്ക്കുന്നുമില്ല: WhatsApp-ൽ Send നിങ്ങൾ തന്നെ അമർത്തുന്നു.</span></p>
 
     <nav class="wk-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-link" data-tab="link" aria-controls="p-link"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tab_link">ലിങ്കും മെസേജും</span></button>
@@ -289,7 +297,7 @@
     <!-- ================= LINK & MESSAGE ================= -->
     <section id="p-link" role="tabpanel" aria-labelledby="tab-link" class="wk-split no-print" hidden>
       <div class="stack">
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_number">
           <h2 class="wk-h mb0"><span class="step" aria-hidden="true">1</span><span data-i18n="h_number">WhatsApp നമ്പർ</span></h2>
           <div class="num-row">
             <label class="field cc-field"><span data-i18n="cc_label">രാജ്യ കോഡ്</span>
@@ -304,7 +312,7 @@
           <p class="tiny muted mb0" data-i18n="cc_hint">രാജ്യ കോഡുകൾ: ഇന്ത്യ 91 · UAE 971 · സൗദി അറേബ്യ 966 · അമേരിക്ക, കാനഡ 1 · ബ്രിട്ടൻ 44</p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_message">
           <div class="msg-head">
             <h2 class="wk-h mb0"><span class="step" aria-hidden="true">2</span><span data-i18n="h_message">മെസേജ്</span></h2>
             <label class="msglang"><span data-i18n="msg_lang">മെസേജിന്റെ ഭാഷ</span><select id="msgLang" class="no-i18n"></select></label>
@@ -338,7 +346,7 @@
           <p class="tiny muted mb0" id="keysHint" data-i18n="keys_hint">ഷോർട്ട്കട്ടുകൾ: Ctrl+B ബോൾഡ് · Ctrl+I ഇറ്റാലിക് · Ctrl+Shift+X വെട്ടുക · Ctrl+Shift+M മോണോസ്പേസ് · Ctrl+Enter WhatsApp-ൽ തുറക്കൂ</p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_details">
           <h2 class="wk-h mb0"><span class="step" aria-hidden="true">3</span><span data-i18n="h_details">പൂരിപ്പിക്കേണ്ട വിവരങ്ങൾ</span></h2>
           <p class="small muted mb0" data-i18n="details_hint">മെസേജിലെ {name} പോലുള്ള ബ്രാക്കറ്റ് വാക്കുകൾക്ക് പകരം ഈ വിവരങ്ങൾ വരും. UPI ID അല്ലെങ്കിൽ ലിങ്ക് ശൂന്യമാണെങ്കിൽ ആ വരി ഒഴിവാക്കും.</p>
           <div class="fill-grid">
@@ -351,7 +359,7 @@
           </div>
         </div>
 
-        <details class="card" id="utmBox">
+        <details class="card" data-edu-view="h_link" id="utmBox">
           <summary><strong data-i18n="utm_title">UTM ടാഗുകൾ വഴി ക്ലിക്കുകൾ എണ്ണൂ (ഓപ്ഷണൽ)</strong></summary>
           <div class="stack" style="margin-top:12px">
             <label class="check"><input type="checkbox" id="utmOn"> <span data-i18n="utm_on">മെസേജിലെ വെബ്സൈറ്റ് ലിങ്കുകളിൽ UTM ടാഗുകൾ ചേർക്കൂ</span></label>
@@ -367,7 +375,7 @@
       </div>
 
       <div class="stack side">
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_details">
           <h2 class="wk-h mb0" data-i18n="h_preview">പ്രിവ്യൂ</h2>
           <div class="wa-phone">
             <div class="wa-head">
@@ -381,19 +389,25 @@
           <p id="missingWarn" class="callout warning small mb0" hidden></p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" id="linkCard">
+          <div class="stack" data-edu-view="h_link">
           <h2 class="wk-h mb0"><label for="linkOut" data-i18n="h_link">നിങ്ങളുടെ ലിങ്ക്</label></h2>
           <input id="linkOut" type="text" readonly class="no-i18n">
           <p id="longWarn" class="callout warning small mb0" hidden></p>
-          <div class="link-actions">
+          </div>
+          <div class="link-actions" id="linkMain">
             <a class="btn btn-wa" id="openWa" target="_blank" rel="noopener"><span class="wa-ic-svg" aria-hidden="true"></span><span data-i18n="open_wa">WhatsApp-ൽ തുറക്കൂ</span></a>
-            <a class="btn" id="openWeb" target="wa_kit" rel="noopener" data-i18n="open_web">WhatsApp വെബ്</a>
             <button class="btn btn-primary" id="copyLink" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copy_link">ലിങ്ക് കോപ്പി ചെയ്യൂ</span></button>
+          </div>
+          <div class="stack" data-edu-view="h_link">
+          <div class="link-actions">
+            <a class="btn" id="openWeb" target="wa_kit" rel="noopener" data-i18n="open_web">WhatsApp വെബ്</a>
             <button class="btn" id="copyMsg" type="button" data-i18n="copy_msg">മെസേജ് കോപ്പി ചെയ്യൂ</button>
             <a class="btn btn-ghost" id="toQr" target="_blank" rel="noopener"><span aria-hidden="true">▦</span> <span data-i18n="make_qr">QR കോഡ് ഉണ്ടാക്കൂ</span></a>
           </div>
           <p class="small muted mb0" id="openHint"></p>
           <p class="small muted mb0" data-i18n="where_use">നിങ്ങളുടെ ലിങ്ക് Instagram ബയോ, Google ബിസിനസ് പ്രൊഫൈൽ, Facebook പേജ്, ഇമെയിൽ സിഗ്നേച്ചർ, പരസ്യങ്ങൾ, കൗണ്ടറിലെ QR കോഡ് എന്നിവയിൽ ഉപയോഗിക്കൂ.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -544,6 +558,7 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <p data-edu-pane="how" class="callout success small privacy no-print"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">നിങ്ങളുടെ ഫയലുകളും കസ്റ്റമർമാരുടെ നമ്പറുകളും ഈ ഉപകരണത്തിന് പുറത്തുപോകില്ല. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല, ഒന്നും തനിയെ അയയ്ക്കുന്നുമില്ല: WhatsApp-ൽ Send നിങ്ങൾ തന്നെ അമർത്തുന്നു.</span></p>
 
     <div id="printArea" class="print-only pl"></div>
   </main>

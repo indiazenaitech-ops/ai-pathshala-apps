@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/alphabet-explorer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/alphabet-explorer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/alphabet-explorer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/alphabet-explorer/">
@@ -265,6 +266,21 @@
       .card { border: 0; padding: 0; break-inside: auto; }
       .lt, .btn, .gopt { transition: none; }
     }
+    /* phones: script, tabs, the big letter and the letters below it on one screen */
+    @media (max-width: 899px) {
+      .ae-pick { padding: 10px 12px; gap: 8px; } .pick-head #uses { display: none; } .ae-pick h2 { font-size: 1rem; }
+      .script-bar, .script-bar.c3 { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px; scrollbar-width: none; } .script-bar > * { flex: 0 0 auto; min-width: 74px; }
+      .ae-tabs { display: flex; flex-wrap: nowrap; margin: 8px 0 10px; } .ae-tabs button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; font-size: .84rem; line-height: 1.2; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+      .ae-layout { gap: 10px; }
+      .big-card:not(:fullscreen) { position: sticky; top: var(--edu-head); z-index: 5; padding: 10px; background: var(--surface); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px 10px; align-items: center; }
+      .big-card:not(:fullscreen):has(#big-forms:not([hidden])) { position: static; }
+      .big-card:not(:fullscreen) > * { grid-column: 1 / -1; }
+      .big-card:not(:fullscreen) > .big-ch { grid-column: 1; grid-row: 1 / 4; font-size: 4.6rem; padding-block: 0; align-self: stretch; display: grid; place-items: center; }
+      .big-card:not(:fullscreen) > .big-top, .big-card:not(:fullscreen) > .big-roman, .big-card:not(:fullscreen) > .big-ex { grid-column: 2; }
+      .big-card:not(:fullscreen) .big-roman { text-align: start; }
+      .big-card:not(:fullscreen) .big-ex { padding: 4px 8px; min-height: 0; gap: 8px; } .big-card:not(:fullscreen) .big-ex .emo { font-size: 2rem; } .big-card:not(:fullscreen) .big-ex .wd { font-size: 1.45rem; }
+      .big-note:empty { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -280,7 +296,7 @@
         <span class="muted small" id="uses"></span>
       </div>
       <div class="script-bar" id="script-bar" role="group" data-i18n-aria-label="pick_script"></div>
-      <div class="voice-line">
+      <div class="voice-line" data-edu-pane="settings">
         <p class="small voice-status" id="voice-status" aria-live="polite"></p>
         <label class="check small"><input type="checkbox" id="slow"> <span data-i18n="slow">ನಿಧಾನ ಧ್ವನಿ</span></label>
       </div>

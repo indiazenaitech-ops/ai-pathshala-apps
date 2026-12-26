@@ -676,6 +676,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tg = e.target, tag = tg && tg.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)) return;
+    if (document.querySelector('.edu-sheet.is-on')) return;      /* the Help or Settings tab is open */
     var k = String(e.key || '').toUpperCase();
     if (k.length !== 1 || 'ABCDE'.indexOf(k) < 0) return;
     /* only swallow the key when it really flips an input on the visible tab */

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/salary-slip-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/salary-slip-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/salary-slip-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/salary-slip-maker/">
@@ -168,20 +169,26 @@
       body { background: #fff; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .ssm-split > .stack { display: flex; flex-direction: column; gap: 12px; } .ssm-split > .stack > * { margin-top: 0; } .ssm-split:not(:has(#preview.edu-view-off)) .quick { display: none; } }
+    @media screen and (max-width: 899px) {
+      .ssm-tabs { gap: 6px; margin-bottom: 8px; } .ssm-tabs button { min-height: 44px; } #sampleBanner { padding: 8px 12px; font-size: .9rem; margin-bottom: 8px; }
+      .ssm-split { gap: 0; } .ssm-split .card { padding: 14px; } .ssm-split .stack { gap: 12px; } .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; } .pv-col { margin-top: 12px; }
+    }
+    @media screen and (min-width: 900px) { .edu-views-wide .ssm-split { gap: 0 16px; } .edu-views-wide .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; } }
+    @media screen and (min-width: 981px) {   /* the net pay, its buttons and the slip stay beside every part */
+      .edu-views-wide #preview.edu-view-off { display: block !important; } .edu-views-wide .net-card.edu-view-off { display: grid !important; } .pv-col { top: 126px; }
+    }
   </style>
   <style id="pageStyle">@page { size: A4; margin: 12mm; }</style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">স্যালারি স্লিপ মেকার</h1>
     <p class="edu-intro" data-i18n="intro">কোনও কর্মচারীর মাসিক স্যালারি স্লিপ বানান: আয়, PF, ESI, পেশা কর আর কথায় নিট বেতন। প্রিন্ট করুন বা PDF সেভ করুন, বা CSV থেকে পুরো টিমের স্লিপ একসঙ্গে বানান।</p>
-    <p class="ssm-priv"><span class="badge success" data-i18n="privacy">🔒 নাম, বেতন আর ফাইল এই ডিভাইস থেকে বাইরে যায় না। কোম্পানি ও কর্মচারীর তথ্য শুধু এই ব্রাউজারেই সেভ হয়।</span></p>
-    <div class="callout ssm-note" role="note"><p id="ratesNote"></p></div>
-
-    <div id="sampleBanner" class="callout accent row spread no-print" hidden>
-      <span class="grow" data-i18n="sample_banner">এই স্লিপে নমুনা কোম্পানি ও কর্মচারী দেখানো হয়েছে। নিজের তথ্য একবার লিখুন; প্রতিটি স্লিপে সেটাই আসবে।</span>
-      <button class="btn btn-sm btn-primary" id="goCompany" type="button" data-i18n="fill_company">কোম্পানির তথ্য লিখুন</button>
-    </div>
+    <p class="ssm-priv" data-edu-pane="how"><span class="badge success" data-i18n="privacy">🔒 নাম, বেতন আর ফাইল এই ডিভাইস থেকে বাইরে যায় না। কোম্পানি ও কর্মচারীর তথ্য শুধু এই ব্রাউজারেই সেভ হয়।</span></p>
+    <div class="callout ssm-note" role="note" data-edu-pane="how"><p id="ratesNote"></p></div>
 
     <div class="ssm-tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-slip" data-tab="slip" aria-controls="p-slip"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_slip">স্যালারি স্লিপ</span></button>
@@ -194,7 +201,7 @@
       <div class="ssm-split">
         <div class="stack">
           <section class="card form">
-            <div class="grp">
+            <div class="grp" data-edu-view="sec_employee">
               <h2 data-i18n="sec_employee">কর্মচারী</h2>
               <div class="emp-pick">
                 <label class="f"><span class="lbl" data-i18n="saved_emps">সেভ করা কর্মচারী</span><select id="empPick" class="no-i18n"></select></label>
@@ -220,7 +227,7 @@
               </div>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="month">
               <h2 data-i18n="sec_period">বেতনের মাস ও উপস্থিতি</h2>
               <div class="two">
                 <label class="f"><span class="lbl" data-i18n="month">মাস</span><select id="month" data-p="month"></select></label>
@@ -235,7 +242,7 @@
               <span class="hint" data-i18n="prorate_hint">বেসিক, HRA, DA, যাতায়াত ও বিশেষ ভাতা বেতনের দিনের অনুপাতে কমে। ওভারটাইম ও বোনাস পুরো দেওয়া হয়।</span>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="s_earn">
               <h2 data-i18n="sec_earn">পুরো মাসের আয় (₹)</h2>
               <div class="amt-row"><label for="e_basic" data-i18n="e_basic">বেসিক</label><input type="text" id="e_basic" data-k="basic" inputmode="decimal" autocomplete="off"></div>
               <div class="amt-row"><label for="e_hra" data-i18n="e_hra">বাড়ি ভাড়া ভাতা (HRA)</label><input type="text" id="e_hra" data-k="hra" inputmode="decimal" autocomplete="off"></div>
@@ -249,7 +256,7 @@
               <p class="sum" id="grossLine" aria-live="polite"></p>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="s_ded">
               <h2 data-i18n="sec_ded">কর্তন (₹)</h2>
               <label class="check-wrap"><input type="checkbox" id="pfOn" data-p="pf"> <span data-i18n="pf_on">কর্মচারী PF: PF মজুরির 12%</span></label>
               <div class="two" id="pfBox">
@@ -276,7 +283,7 @@
               <p class="sum" id="dedLine" aria-live="polite"></p>
             </div>
 
-            <div class="grp">
+            <div class="grp" data-edu-view="v_preview">
               <h2 data-i18n="sec_slip">স্লিপের ডিজাইন</h2>
               <div class="f">
                 <span class="lbl" id="tplLbl" data-i18n="template">টেমপ্লেট</span>
@@ -300,7 +307,7 @@
             </div>
           </section>
 
-          <section class="card net-card" aria-live="polite">
+          <section class="card net-card" aria-live="polite" data-edu-view="v_preview">
             <span class="lbl" data-i18n="net_pay">নিট বেতন (হাতে)</span>
             <div class="big-number" id="netPay"></div>
             <div class="w" id="wordsEn"></div>
@@ -321,7 +328,11 @@
           </div>
         </div>
 
-        <div class="pv-col" id="preview">
+        <div class="pv-col" id="preview" data-edu-view="v_preview">
+          <div id="sampleBanner" class="callout accent row spread no-print" hidden>
+            <span class="grow" data-i18n="sample_banner">এই স্লিপে নমুনা কোম্পানি ও কর্মচারী দেখানো হয়েছে। নিজের তথ্য একবার লিখুন; প্রতিটি স্লিপে সেটাই আসবে।</span>
+            <button class="btn btn-sm btn-primary" id="goCompany" type="button" data-i18n="fill_company">কোম্পানির তথ্য লিখুন</button>
+          </div>
           <h2 class="small muted" style="margin:0 0 6px" data-i18n="preview_title">প্রিভিউ (এভাবেই ছাপা হবে)</h2>
           <div class="pv-wrap" id="pvWrap"><div class="pages a4 no-i18n" id="pages"></div></div>
         </div>

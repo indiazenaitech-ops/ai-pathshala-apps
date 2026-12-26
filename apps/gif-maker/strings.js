@@ -9,6 +9,7 @@
 
   /* ---------------- general ---------------- */
   add({
+    v_photos: { en: 'Photos', hi: 'फ़ोटो', bn: 'ছবি', mr: 'फोटो', gu: 'ફોટા', pa: 'ਫ਼ੋਟੋਆਂ', or: 'ଫଟୋ', ta: 'படங்கள்', te: 'ఫోటోలు', kn: 'ಫೋಟೋಗಳು', ml: 'ഫോട്ടോകൾ', ur: 'تصویریں' },
     app_title: { en: 'GIF Maker', hi: 'GIF मेकर', bn: 'GIF মেকার', mr: 'GIF मेकर', gu: 'GIF મેકર', pa: 'GIF ਮੇਕਰ', or: 'GIF ମେକର', ta: 'GIF உருவாக்கி', te: 'GIF మేకర్', kn: 'GIF ಮೇಕರ್', ml: 'GIF മേക്കർ', ur: 'GIF میکر' },
     intro: {
       en: 'Make a moving GIF from 2 to 50 photos or from a short video clip. Set the order and speed, add a caption, and download it. Everything happens on your device.',

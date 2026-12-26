@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/monthly-budget-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/monthly-budget-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/monthly-budget-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/monthly-budget-planner/">
@@ -69,13 +70,15 @@
       #printSum .table th, #printSum .table td { padding: 4px 8px; }
       #printSum .table th { position: static; }
     }
+    main > .card + .card, #sampleNote + .card { margin-top: 12px; }
+    @media (max-width: 560px) { .mb-month { row-gap: 6px; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਮਹੀਨੇ ਦਾ ਬਜਟ ਪਲੈਨਰ</h1>
     <p class="edu-intro no-print" data-i18n="intro">ਮਹੀਨੇ ਦਾ ਘਰ ਦਾ ਬਜਟ ਬਣਾਓ: ਕਮਾਈ ਲਿਖੋ, ਹਰ ਖਰਚੇ ਦੀ ਯੋਜਨਾ ਬਣਾਓ, ਰੋਜ਼ ਦਾ ਖਰਚਾ ਜੋੜੋ ਅਤੇ ਦੇਖੋ ਕਿੰਨਾ ਬਚਿਆ।</p>
-    <p class="callout small no-print" data-i18n="privacy">ਤੁਸੀਂ ਜੋ ਲਿਖਦੇ ਹੋ ਉਹ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦਾ ਹੈ; ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਇਹ ਟੂਲ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਅੰਕਾਂ ਦਾ ਜੋੜ ਕਰਦਾ ਹੈ। ਇਹ ਪੈਸਿਆਂ ਬਾਰੇ ਸਲਾਹ ਨਹੀਂ ਦਿੰਦਾ।</p>
+    <p class="callout small no-print" data-i18n="privacy" data-edu-pane="how">ਤੁਸੀਂ ਜੋ ਲਿਖਦੇ ਹੋ ਉਹ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦਾ ਹੈ; ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਇਹ ਟੂਲ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਅੰਕਾਂ ਦਾ ਜੋੜ ਕਰਦਾ ਹੈ। ਇਹ ਪੈਸਿਆਂ ਬਾਰੇ ਸਲਾਹ ਨਹੀਂ ਦਿੰਦਾ।</p>
     <p class="callout accent no-print" id="sampleNote" data-i18n="sample_note" hidden>ਇਹ ਇੱਕ ਕਾਲਪਨਿਕ ਪਰਿਵਾਰ ਦਾ ਬਣਾਵਟੀ ਨਮੂਨਾ ਮਹੀਨਾ ਹੈ, ਸਿਰਫ਼ ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਟੂਲ ਕਿਵੇਂ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੀ ਪਹਿਲੀ ਤਬਦੀਲੀ ਨਾਲ ਇਹ ਹਟ ਜਾਵੇਗਾ।</p>
 
     <section class="card no-print">
@@ -87,7 +90,7 @@
       </div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_quick">ਅੱਜ ਦਾ ਖਰਚਾ ਜੋੜੋ</h3>
       <div class="mb-quick">
         <label class="field"><span data-i18n="amount">ਰਕਮ (₹)</span><input type="text" inputmode="decimal" id="qAmt" autocomplete="off" maxlength="14"></label>
@@ -99,7 +102,7 @@
       <p class="small mb-neg" id="qMsg" role="alert"></p>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_summary">ਇਹ ਮਹੀਨਾ</h3>
       <div class="mb-sum" aria-live="polite">
         <div><span class="small muted" data-i18n="s_income">ਕੁੱਲ ਕਮਾਈ</span><b id="sIncome"></b></div>
@@ -116,7 +119,7 @@
       </div>
     </section>
 
-    <div class="mb-cols no-print">
+    <div class="mb-cols no-print" data-edu-view="h_expenses">
       <section class="card stack">
         <h3 data-i18n="h_income">ਕਮਾਈ</h3>
         <div id="incList"></div>
@@ -129,7 +132,7 @@
       </section>
     </div>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_chart">
       <div class="row spread">
         <h3 data-i18n="h_chart" style="margin:0">ਚਾਰਟ</h3>
         <div class="seg" role="group">
@@ -140,12 +143,12 @@
       <div id="chartWrap"><canvas id="chart" role="img" data-i18n-aria-label="h_chart"></canvas></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_entries">
       <h3 data-i18n="h_entries">ਖਰਚਿਆਂ ਦੀ ਸੂਚੀ</h3>
       <div id="txList" class="mb-list"></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_data">
       <h3 data-i18n="h_data">ਪ੍ਰਿੰਟ ਅਤੇ ਫ਼ਾਈਲਾਂ</h3>
       <div class="row">
         <button class="btn btn-primary" id="btnPrint" data-act="print" data-i18n="print_summary">ਮਹੀਨੇ ਦਾ ਸਾਰ ਪ੍ਰਿੰਟ ਕਰੋ</button>

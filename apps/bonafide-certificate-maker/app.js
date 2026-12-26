@@ -17,6 +17,8 @@
   var MAX_FEES = 10, MAX_ROWS = 300, MAX_REG = 1000;
   var MM = 96 / 25.4;                                    // CSS px per mm
 
+  /* on a wide screen the paper stays beside every part of the form, so it is no part of its own there */
+  if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.getElementById('previewCol').removeAttribute('data-edu-view');
   EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
 
   /* ---------------- small helpers ---------------- */
@@ -840,7 +842,6 @@
   });
 
   /* ---------------- start ---------------- */
-  if (!store.get('school', null)) $('#schoolCard').open = true;
   window.addEventListener('resize', function () { schedule(); renderBatchScale(); });
   function renderBatchScale() {
     $$('#batchPrev .pv-wrap').forEach(function (w) { scaleInto(w, w.firstElementChild, 210 * MM, (doc.paper === 'a5' ? 148.5 : 297) * MM); });

@@ -490,7 +490,7 @@
   $('#speakChk').addEventListener('change', function () { settings.speak = this.checked; saveSettings(); if (!settings.speak) EDU.stopSpeaking(); });
   $('#newGame').addEventListener('click', newGame);
   $('#againBtn').addEventListener('click', function () { newGame(); setFocus(0, true); });
-  $('#changeBtn').addEventListener('click', function () { hideResult(); var d = $('#deck'); d.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); d.focus({ preventScroll: true }); });
+  $('#changeBtn').addEventListener('click', function () { hideResult(); var d = $('#deck'); EDU.pane.reveal(d); d.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); d.focus({ preventScroll: true }); });
   $('#fsBtn').addEventListener('click', function () { EDU.fullscreen($('#play')); });
   $('#sayBtn').addEventListener('click', function () { if (lastFace && lastFace.say) say(lastFace); else EDU.toast(t('no_word')); });
   $('#printBtn').addEventListener('click', printCards);

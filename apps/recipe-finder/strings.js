@@ -1645,3 +1645,18 @@ window.APP_STRINGS = {
     "disclaimer":"1 کپ = 250 ملی لیٹر۔ وقت اندازاً ہے۔ الرجی کا خیال رکھیں اور نمک مرچ اپنے ذائقے کے مطابق ڈالیں۔"
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_kitchen: 'Kitchen', vw_recipes: 'Recipes' },
+  hi: { vw_kitchen: 'रसोई', vw_recipes: 'रेसिपी' },
+  bn: { vw_kitchen: 'রান্নাঘর', vw_recipes: 'রেসিপি' },
+  mr: { vw_kitchen: 'स्वयंपाकघर', vw_recipes: 'रेसिपी' },
+  gu: { vw_kitchen: 'રસોડું', vw_recipes: 'રેસિપી' },
+  pa: { vw_kitchen: 'ਰਸੋਈ', vw_recipes: 'ਰੈਸਿਪੀਆਂ' },
+  or: { vw_kitchen: 'ରୋଷେଇ ଘର', vw_recipes: 'ରେସିପି' },
+  ta: { vw_kitchen: 'சமையலறை', vw_recipes: 'சமையல்' },
+  te: { vw_kitchen: 'వంటిల్లు', vw_recipes: 'వంటకాలు' },
+  kn: { vw_kitchen: 'ಅಡುಗೆಮನೆ', vw_recipes: 'ಅಡುಗೆಗಳು' },
+  ml: { vw_kitchen: 'അടുക്കള', vw_recipes: 'വിഭവങ്ങൾ' },
+  ur: { vw_kitchen: 'باورچی خانہ', vw_recipes: 'ترکیبیں' }
+});

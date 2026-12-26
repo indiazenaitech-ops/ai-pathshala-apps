@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਰੈਕਮੈਂਡੇਸ਼ਨ ਲੈਬ</h1>
     <p class="edu-intro" data-i18n="intro">ਵੀਡੀਓ ਐਪ ਜੋ ਸੁਝਾਉਂਦੀ ਹੈ, ਉਹ ਕਿਉਂ ਸੁਝਾਉਂਦੀ ਹੈ? ਕੁਝ ਵੀਡੀਓਆਂ ਨੂੰ ਸਟਾਰ ਦਿਓ, ਤਿੰਨ ਰੈਕਮੈਂਡਰ ਸਿਸਟਮਾਂ ਦੀ ਆਹਮੋ-ਸਾਹਮਣੇ ਤੁਲਨਾ ਕਰੋ (ਗਣਿਤ ਨਾਲ), ਅਤੇ ਵੇਖੋ ਫ਼ਿਲਟਰ ਬਬਲ ਕਿਵੇਂ ਬਣਦਾ ਹੈ।</p>
-    <p class="callout small"><span data-i18n="fiction_note">30 ਵੀਡੀਓ ਅਤੇ 40 ਯੂਜ਼ਰ ਇਸ ਲੈਬ ਲਈ ਕਾਲਪਨਿਕ ਹਨ। ਸਿਰਫ਼ ਗਣਿਤ ਅਸਲੀ ਹੈ।</span> 🔒 <span data-i18n="privacy_line">ਸਭ ਕੁਝ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੇ ਸਟਾਰ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ ਅਤੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ।</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30 ਵੀਡੀਓ ਅਤੇ 40 ਯੂਜ਼ਰ ਇਸ ਲੈਬ ਲਈ ਕਾਲਪਨਿਕ ਹਨ। ਸਿਰਫ਼ ਗਣਿਤ ਅਸਲੀ ਹੈ।</span> 🔒 <span data-i18n="privacy_line">ਸਭ ਕੁਝ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੇ ਸਟਾਰ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ ਅਤੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ।</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. ਕੁਝ ਵੀਡੀਓਆਂ ਨੂੰ ਸਟਾਰ ਦਿਓ</h2>
       <p class="hint" data-i18n="step1_hint">ਸਟਾਰ ’ਤੇ ਟੈਪ ਕਰੋ: 1 = ਬੋਰਿੰਗ, 5 = ਬਹੁਤ ਪਸੰਦ। ਰੇਟਿੰਗ ਹਟਾਉਣ ਲਈ ਉਸੇ ਸਟਾਰ ’ਤੇ ਫਿਰ ਟੈਪ ਕਰੋ। ਘੱਟੋ-ਘੱਟ 3 ਵੀਡੀਓ ਰੇਟ ਕਰੋ; 10 ਜਾਂ ਵੱਧ ਨਾਲ ਨਤੀਜੇ ਵਧੀਆ ਆਉਂਦੇ ਹਨ।</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. ਤਿੰਨ ਰੈਕਮੈਂਡਰਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ਫ਼ਿਲਟਰ ਬਬਲ: ਆਟੋਪਲੇ ਸਿਮੂਲੇਟਰ</h2>
       <p class="hint" data-i18n="step3_hint">ਮੰਨ ਲਓ ਤੁਸੀਂ ਬਿਲਕੁਲ ਨਵੇਂ ਯੂਜ਼ਰ ਹੋ। ਇਹ ਫ਼ੀਡ ਸਿਰਫ਼ ਉਹੀ ਜਾਣਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਇੱਥੇ ਵੇਖਦੇ ਹੋ। ਇੱਕੋ ਵਿਸ਼ੇ ’ਤੇ ਟੈਪ ਕਰਦੇ ਰਹੋ ਅਤੇ ਵਿਭਿੰਨਤਾ ਮੀਟਰ ਨੂੰ ਡਿੱਗਦਾ ਵੇਖੋ।</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">ਨਵੇਂ ਯੂਜ਼ਰ ਵਜੋਂ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</button></p>
-          <p class="small muted" data-i18n="feed_how">ਇਹ ਫ਼ੀਡ ਇੰਝ ਕੰਮ ਕਰਦੀ ਹੈ: ਤੁਸੀਂ ਜੋ ਵੀਡੀਓ ਵੇਖਦੇ ਹੋ, ਉਸ ਦੇ ਹਰ ਟੈਗ ਨੂੰ ਵਾਚ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ +3 ਮਿਲਦਾ ਹੈ। “ਅਗਲਾ” = ਉਸ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਕੋਸਾਈਨ ਸਮਾਨਤਾ ਵਾਲੇ 5 ਵੀਡੀਓ (ਬਰਾਬਰੀ ’ਤੇ ਲੋਕਪ੍ਰਿਯਤਾ)। ਪਹਿਲਾਂ ਵੇਖੇ ਵੀਡੀਓ ਫਿਰ ਆ ਸਕਦੇ ਹਨ, ਅਸਲੀ ਐਪ ਵਾਂਗ।</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">ਇਹ ਫ਼ੀਡ ਇੰਝ ਕੰਮ ਕਰਦੀ ਹੈ: ਤੁਸੀਂ ਜੋ ਵੀਡੀਓ ਵੇਖਦੇ ਹੋ, ਉਸ ਦੇ ਹਰ ਟੈਗ ਨੂੰ ਵਾਚ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ +3 ਮਿਲਦਾ ਹੈ। “ਅਗਲਾ” = ਉਸ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਕੋਸਾਈਨ ਸਮਾਨਤਾ ਵਾਲੇ 5 ਵੀਡੀਓ (ਬਰਾਬਰੀ ’ਤੇ ਲੋਕਪ੍ਰਿਯਤਾ)। ਪਹਿਲਾਂ ਵੇਖੇ ਵੀਡੀਓ ਫਿਰ ਆ ਸਕਦੇ ਹਨ, ਅਸਲੀ ਐਪ ਵਾਂਗ।</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">ਲੋਕਪ੍ਰਿਯ</h3><p data-i18n="l1">ਸਭ ਤੋਂ ਸੌਖਾ ਰੈਕਮੈਂਡਰ: ਗਿਣੋ ਕਿ ਹਰ ਵੀਡੀਓ ਕਿੰਨੇ ਲੋਕਾਂ ਨੂੰ ਪਸੰਦ ਆਇਆ ਅਤੇ ਉੱਪਰਲੇ ਦਿਖਾਓ। ਸਭ ਨੂੰ ਇੱਕੋ ਸੂਚੀ ਮਿਲਦੀ ਹੈ। ਬਿਲਕੁਲ ਨਵੇਂ ਯੂਜ਼ਰ ਲਈ ਵਧੀਆ, ਤੁਹਾਡੀਆਂ ਖ਼ਾਸ ਰੁਚੀਆਂ ਲਈ ਬੇਕਾਰ।</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">ਚਰਚਾ ਦੇ ਸਵਾਲ: ਪੱਖਪਾਤ ਅਤੇ ਪਰਦੇਦਾਰੀ</h2>
       <ol>
         <li data-i18n="q1">ਲੋਕਪ੍ਰਿਯ ਸੂਚੀ ਸਭ ਨੂੰ ਇੱਕੋ ਵੀਡੀਓ ਦਿਖਾਉਂਦੀ ਹੈ। ਕੌਣ ਕਦੇ ਨਹੀਂ ਦਿਖਦਾ? ਕਿਸੇ ਨਵੇਂ ਕ੍ਰਿਏਟਰ ਜਾਂ ਛੋਟੀ ਭਾਸ਼ਾ ਦਾ ਕੀ ਹੁੰਦਾ ਹੈ?</li><li data-i18n="q2">“ਤੁਹਾਡੇ ਵਰਗੇ ਲੋਕ” ਨੇ 40 ਯੂਜ਼ਰਾਂ ਤੋਂ ਸਿੱਖਿਆ। ਜੇ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ 30 ਨੂੰ ਕ੍ਰਿਕਟ ਪਸੰਦ ਹੈ, ਤਾਂ ਸੰਗੀਤ ਪ੍ਰੇਮੀ ਨੂੰ ਕੀ ਦਿਖੇਗਾ? ਇਹ ਪੱਖਪਾਤ ਕਿਵੇਂ ਹੈ?</li><li data-i18n="q3">ਅਸਲੀ ਪਲੈਟਫਾਰਮ ਇਹ ਵੀ ਰੱਖਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੰਨੀ ਦੇਰ ਵੇਖਿਆ, ਕੀ ਛੱਡਿਆ, ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਅਤੇ ਦਿਨ ਦਾ ਸਮਾਂ। ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਤੁਸੀਂ ਕੀ ਸਾਂਝਾ ਕਰੋਗੇ, ਅਤੇ ਕਿਸ ਨਾਲ?</li><li data-i18n="q4">ਰੈਕਮੈਂਡਰ ਲਈ “ਵਧੀਆ” ਦਾ ਮਤਲਬ ਕੌਣ ਤੈਅ ਕਰਦਾ ਹੈ: ਵੱਧ ਖ਼ੁਸ਼ ਯੂਜ਼ਰ, ਜਾਂ ਵੱਧ ਘੰਟੇ ਵੇਖਣਾ? ਦੋਵੇਂ ਫ਼ੀਡਾਂ ਕਿਵੇਂ ਵੱਖਰੀਆਂ ਹੋਣਗੀਆਂ?</li><li data-i18n="q5">ਫ਼ਿਲਟਰ ਬਬਲ ਡੈਮੋ ਤੋਂ ਬਾਅਦ: ਪਲੈਟਫਾਰਮ ਤੁਹਾਨੂੰ ਨਵੀਆਂ ਚੀਜ਼ਾਂ ਖੋਜਣ ਵਿੱਚ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ? ਕੀ ਕਾਨੂੰਨ ਨੂੰ ਇਹ ਲਾਜ਼ਮੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?</li>

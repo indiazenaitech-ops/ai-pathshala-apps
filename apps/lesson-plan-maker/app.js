@@ -12,6 +12,8 @@
   var SEG_COLORS = ['--c1', '--c4', '--c7', '--c2', '--c3', '--c5', '--c6', '--c8'];
   var DEFAULT_SAMPLE = 'fractions';
 
+  /* on a wide screen the buttons of "More actions" stay beside every part of the plan */
+  if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.getElementById('acts-card').removeAttribute('data-edu-view');
   EDU.init({ slug: SLUG, title: 'app_title' });
 
   /* ================================================================ i18n helpers */

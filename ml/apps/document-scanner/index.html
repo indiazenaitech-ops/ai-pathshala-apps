@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/document-scanner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/document-scanner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/document-scanner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/document-scanner/">
@@ -42,6 +43,7 @@
     main#app { counter-reset: dsstep; }
     .ds-step { counter-increment: dsstep; }
     .ds-step::before { content: counter(dsstep) ". "; }
+    .edu-panes .ds-step::before { content: none; }        /* one part at a time: a hidden part would not be counted */
 
     /* 1. add pages */
     .ds-add-btns .btn { flex: 1 1 190px; }
@@ -111,16 +113,18 @@
     .ds-savebtns .btn { flex: 1 1 170px; }
     .ds-inside li, .ds-tips li { margin-bottom: 4px; }
     @media (prefers-reduced-motion: reduce) { .ds-spin { animation: none; } }
+    .ds-step { margin-top: 0; }
+    #pagesCard + #saveCard { margin-top: 16px; }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ഡോക്യുമെന്റ് സ്കാനർ: ഫോട്ടോയിൽ നിന്ന് PDF</h1>
     <p class="edu-intro" data-i18n="intro">മാർക്ക് ലിസ്റ്റ്, സർട്ടിഫിക്കറ്റ്, നോട്ടുകൾ, ബില്ലുകൾ, ഫോമുകൾ എന്നിവയുടെ മൊബൈൽ ഫോട്ടോകൾ നിങ്ങളുടെ ഉപകരണത്തിൽത്തന്നെ വൃത്തിയുള്ള സ്കാൻ PDF അല്ലെങ്കിൽ JPG ആക്കൂ. അപ്‌ലോഡ് ഇല്ല, വാട്ടർമാർക്ക് ഇല്ല, സൈൻ-അപ്പ് ഇല്ല.</p>
-    <p class="callout success ds-privacy"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy">സ്വകാര്യം: നിങ്ങളുടെ ഫോട്ടോകൾ ഈ ഉപകരണം വിട്ട് പോകില്ല. ഒന്നും അപ്‌ലോഡ് ചെയ്യില്ല, ഈ പേജ് അടയ്ക്കുമ്പോൾ പേജുകൾ മാഞ്ഞുപോകും.</span></p>
+    <p class="callout success ds-privacy" data-edu-pane="how"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy">സ്വകാര്യം: നിങ്ങളുടെ ഫോട്ടോകൾ ഈ ഉപകരണം വിട്ട് പോകില്ല. ഒന്നും അപ്‌ലോഡ് ചെയ്യില്ല, ഈ പേജ് അടയ്ക്കുമ്പോൾ പേജുകൾ മാഞ്ഞുപോകും.</span></p>
 
     <!-- 1. add pages -->
-    <section class="card stack" id="addCard">
+    <section class="card stack" id="addCard" data-edu-view="step_add">
       <h2 class="ds-h ds-step" data-i18n="step_add">പേജുകൾ ചേർക്കുക</h2>
       <div class="ds-add stack" id="dropZone">
         <div class="stack">
@@ -144,7 +148,7 @@
     </section>
 
     <!-- 2. corners + look -->
-    <section class="card stack" id="editCard" hidden>
+    <section class="card stack" id="editCard" data-edu-view="step_edit" hidden>
       <div class="row spread">
         <h2 class="ds-h ds-step" data-i18n="step_edit">മൂലകളും രൂപവും ശരിയാക്കുക</h2>
         <span class="badge primary" id="pageOf"></span>
@@ -197,7 +201,7 @@
     </section>
 
     <!-- 3. pages -->
-    <section class="card stack" id="pagesCard">
+    <section class="card stack" id="pagesCard" data-edu-view="step_save">
       <div class="row spread">
         <h2 class="ds-h ds-step" data-i18n="step_pages">പേജുകൾ</h2>
         <span class="badge" id="pagesCount" aria-live="polite"></span>
@@ -212,7 +216,7 @@
     </section>
 
     <!-- 4. save -->
-    <section class="card stack" id="saveCard">
+    <section class="card stack" id="saveCard" data-edu-view="step_save">
       <h2 class="ds-h ds-step" data-i18n="step_save">സേവ് ചെയ്യുക</h2>
       <div class="ds-save">
         <div class="stack">

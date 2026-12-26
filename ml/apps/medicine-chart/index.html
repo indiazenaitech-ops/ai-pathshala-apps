@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/medicine-chart/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/medicine-chart/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/medicine-chart/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/medicine-chart/">
@@ -42,6 +43,7 @@
     fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     legend { color: var(--muted); font-size: .84rem; padding: 0; margin-bottom: 6px; }
     .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 560px) { .fgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; } }
     .picks label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
     .picks label:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); }
     .slot h3 { margin: 16px 0 6px; }
@@ -88,9 +90,9 @@
     <p class="edu-intro" data-i18n="intro">നിങ്ങൾക്കോ മാതാപിതാക്കൾക്കോ മരുന്നിന്റെ വ്യക്തമായ സമയക്രമം ഉണ്ടാക്കൂ. ഓരോ ഡോസിനും ടിക്ക് ഇടൂ, എത്ര ബാക്കിയുണ്ടെന്ന് കാണൂ, ചുവരിൽ വെക്കാൻ വലിയ ചാർട്ട് പ്രിന്റ് ചെയ്യൂ.</p>
     <div class="no-print">
       <p class="callout" data-i18n="safe">ഡോക്ടർ എഴുതിയത് മാത്രമാണ് ഈ ചാർട്ട് കാണിക്കുന്നത്. ഡോക്ടറോട് ചോദിക്കാതെ ഒരു മരുന്നും തുടങ്ങുകയോ നിർത്തുകയോ മാറ്റുകയോ ചെയ്യരുത്.</p>
-      <section class="card" id="today"><div class="row spread"><h2 id="today-h"></h2><b id="count" role="status"></b></div><div id="doses"></div>
+      <section class="card" id="today" data-edu-view="today_h"><div class="row spread"><h2 id="today-h"></h2><b id="count" role="status"></b></div><div id="doses"></div>
         <h3 data-i18n="week_h" style="margin:20px 0 6px">കഴിഞ്ഞ 7 ദിവസം</h3><div class="week" id="week"></div><p class="muted" data-i18n="week_help" style="margin:6px 0 0">ഓരോ കള്ളിയിലും കഴിച്ച ഡോസും കഴിക്കേണ്ട ഡോസും കാണാം.</p></section>
-      <section class="card">
+      <section class="card" data-edu-view="add_med">
         <h2 id="form-h"></h2>
         <form id="form" class="stack" novalidate>
           <div class="fgrid">
@@ -111,7 +113,7 @@
           <div class="row"><button class="btn btn-primary" data-i18n="save"></button><button class="btn" type="button" id="btn-cancel" data-i18n="cancel" hidden></button></div>
         </form>
       </section>
-      <section class="card"><h2 data-i18n="list_h">എല്ലാ മരുന്നുകളും</h2><p id="empty" class="muted" data-i18n="empty">ഇതുവരെ മരുന്നില്ല. ഡോക്ടറുടെ കുറിപ്പ് മുന്നിൽ വെച്ച് മുകളിൽ ആദ്യ മരുന്ന് ചേർക്കൂ.</p><ul id="list"></ul>
+      <section class="card" data-edu-view="list_h"><h2 data-i18n="list_h">എല്ലാ മരുന്നുകളും</h2><p id="empty" class="muted" data-i18n="empty">ഇതുവരെ മരുന്നില്ല. ഡോക്ടറുടെ കുറിപ്പ് മുന്നിൽ വെച്ച് മുകളിൽ ആദ്യ മരുന്ന് ചേർക്കൂ.</p><ul id="list"></ul>
         <div id="tools"><h3 data-i18n="times_h" style="margin:16px 0 0">ഓർമ്മിപ്പിക്കുന്ന സമയങ്ങൾ</h3><p class="muted" data-i18n="times_help" style="margin:0 0 8px">ഈ സമയങ്ങളാണ് കലണ്ടർ ഫയലിൽ പോകുന്നത്.</p><div class="fgrid" id="times"></div>
         <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="btn-print" data-i18n="print_chart">ചാർട്ട് പ്രിന്റ് ചെയ്യുക</button><button class="btn" id="btn-ics" data-i18n="ics_all">എല്ലാ തീയതികളും കലണ്ടർ ഫയലായി</button></div></div></section>
       <div id="undo" class="callout row spread" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" data-i18n="undo">തിരിച്ചെടുക്കുക</button></div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/emi-savings-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/emi-savings-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/emi-savings-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/emi-savings-calculator/">
@@ -55,6 +56,7 @@
     }
 
     .fc-panel > * + * { margin-top: 16px; }
+    @media (max-width: 899px) { .fc-kbd { display: none; } }
     .fc-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; }
     @media (max-width: 900px) { .fc-split { grid-template-columns: minmax(0, 1fr); } }
     .fc-col > * + * { margin-top: 16px; }
@@ -250,15 +252,18 @@
       #printHead { margin-bottom: 10px; }
       #printHead h1 { font-size: 1.4rem; margin: 0; }
     }
+    details.fc-tool > summary { cursor: pointer; } details.fc-tool > summary h3 { display: inline; margin: 0; }
+    @media (max-width: 899px) { .fc-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fc-presets .chip { flex: none; min-height: 44px; } #emiForm > h2 { display: none; } #emiForm > * + * { margin-top: 8px; } }
+    @media (max-width: 560px) { #sipForm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; align-items: start; } #sipForm > * { margin: 0; grid-column: 1 / -1; } #sipForm > [data-f="sipStep"], #sipForm > [data-f="sipRet"], #sipForm > [data-f="sipYrs"], #sipForm > [data-f="sipLump"] { grid-column: auto; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <div id="printHead" class="print-only"><h1 data-i18n="app_title">EMI, SIP, FD കാൽക്കുലേറ്റർ</h1><p class="small" id="printDate"></p></div>
     <p class="edu-intro" data-i18n="intro">വായ്പയുടെ EMI, മുഴുവൻ തിരിച്ചടവ് പട്ടിക, മുൻകൂർ അടവ്, ഫീസുകൾ കാരണം കൂടുന്ന യഥാർഥ ചെലവ് എന്നിവ കണക്കാക്കൂ; SIP, FD, RD, PPF സമ്പാദ്യം എങ്ങനെ വളരുന്നു എന്നും കാണൂ.</p>
     <div class="fc-top no-print">
-      <span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ കണക്കുകൾ ഈ ഉപകരണത്തിൽ മാത്രം, എങ്ങോട്ടും അയയ്ക്കില്ല</span></span>
-      <span class="badge"><span aria-hidden="true">⌨</span> <span data-i18n="kbd_hint">25L അല്ലെങ്കിൽ 1.2Cr എന്ന് എഴുതാം · ↑ ↓ കൊണ്ട് സംഖ്യ മാറ്റാം</span></span>
+      <span class="badge success" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ കണക്കുകൾ ഈ ഉപകരണത്തിൽ മാത്രം, എങ്ങോട്ടും അയയ്ക്കില്ല</span></span>
+      <span class="badge fc-kbd"><span aria-hidden="true">⌨</span> <span data-i18n="kbd_hint">25L അല്ലെങ്കിൽ 1.2Cr എന്ന് എഴുതാം · ↑ ↓ കൊണ്ട് സംഖ്യ മാറ്റാം</span></span>
     </div>
 
     <div class="fc-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
@@ -270,7 +275,7 @@
 
     <!-- ============================================================ EMI -->
     <section id="p-emi" class="fc-panel" role="tabpanel" aria-labelledby="tab-emi">
-      <div class="fc-split">
+      <div class="fc-split" data-edu-view="loan_details">
         <div class="card fc-form" id="emiForm">
           <h2 data-i18n="loan_details">വായ്പ വിവരങ്ങൾ</h2>
           <div class="fc-presets" id="presets" role="group" data-i18n-aria-label="loan_type">
@@ -288,11 +293,11 @@
             <input type="range" class="nf-range" id="emiYrsR" min="0" max="30" step="1" tabindex="-1" aria-hidden="true">
             <span class="nf-hint" id="tenureHint"></span>
           </div>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <label for="emiStart" data-i18n="f_start">ആദ്യ EMI മാസം</label>
             <input type="month" id="emiStart">
           </div>
-          <p class="tiny muted mb0" data-i18n="rate_check">ഇവ ഉദാഹരണ നിരക്കുകൾ മാത്രം. നിരക്കുകൾ ഇടയ്ക്കിടെ മാറും, അതിനാൽ നിങ്ങളുടെ ബാങ്കിൽ ഇന്നത്തെ നിരക്ക് ചോദിക്കൂ.</p>
+          <p class="tiny muted mb0" data-i18n="rate_check" data-edu-pane="how">ഇവ ഉദാഹരണ നിരക്കുകൾ മാത്രം. നിരക്കുകൾ ഇടയ്ക്കിടെ മാറും, അതിനാൽ നിങ്ങളുടെ ബാങ്കിൽ ഇന്നത്തെ നിരക്ക് ചോദിക്കൂ.</p>
         </div>
 
         <div class="fc-col">
@@ -311,7 +316,7 @@
         </div>
       </div>
 
-      <div class="card stack" id="chgCard">
+      <div class="card stack" id="chgCard" data-edu-view="cmp_pp">
         <div>
           <h2 data-i18n="chg_title">മുൻകൂർ അടവും നിരക്ക് മാറ്റവും</h2>
           <p class="muted small mb0" data-i18n="chg_help">ഇടയ്ക്കുള്ള ഭാഗിക അടവോ ഫ്ലോട്ടിങ് നിരക്കിലെ ഭാവി മാറ്റമോ ചേർത്ത് യഥാർഥ പ്ലാനുമായി താരതമ്യം ചെയ്യൂ.</p>
@@ -347,7 +352,7 @@
         <div id="chgOut" aria-live="polite"></div>
       </div>
 
-      <div class="card stack" id="schCard">
+      <div class="card stack" id="schCard" data-edu-view="sch_title">
         <div class="fc-sch-head">
           <h2 data-i18n="sch_title">തിരിച്ചടവ് പട്ടിക</h2>
           <div class="fc-sch-tools no-print">
@@ -364,19 +369,19 @@
         <div class="fc-table-wrap"><table class="table fc-table" id="schTable"></table></div>
       </div>
 
-      <h2 class="fc-sec no-print" data-i18n="tools_title">വായ്പയുടെ കൂടുതൽ പരിശോധനകൾ</h2>
-      <p class="muted small no-print" data-i18n="tools_help">വായ്പയിൽ ഒപ്പിടും മുമ്പോ EMI-യിൽ വാങ്ങും മുമ്പോ സാധാരണ ചോദ്യങ്ങൾക്ക് പെട്ടെന്നുള്ള ഉത്തരങ്ങൾ.</p>
-      <div class="grid-2 fc-tools no-print">
-        <div class="card fc-tool" id="aprCard">
-          <h3><span aria-hidden="true">🧾</span> <span data-i18n="apr_title">ഫീസും യഥാർഥ ചെലവും (APR)</span></h3>
+      <h2 class="fc-sec no-print" data-i18n="tools_title" data-edu-view="tools_title">വായ്പയുടെ കൂടുതൽ പരിശോധനകൾ</h2>
+      <p class="muted small no-print" data-i18n="tools_help" data-edu-view="tools_title">വായ്പയിൽ ഒപ്പിടും മുമ്പോ EMI-യിൽ വാങ്ങും മുമ്പോ സാധാരണ ചോദ്യങ്ങൾക്ക് പെട്ടെന്നുള്ള ഉത്തരങ്ങൾ.</p>
+      <div class="grid-2 fc-tools no-print" data-edu-view="tools_title">
+        <details class="card fc-tool" name="loan-check" id="aprCard" open>
+          <summary><h3><span aria-hidden="true">🧾</span> <span data-i18n="apr_title">ഫീസും യഥാർഥ ചെലവും (APR)</span></h3></summary>
           <p class="small muted" data-i18n="apr_help">പ്രോസസിങ് ഫീസും മറ്റ് ചാർജുകളും (നിയമ, മൂല്യനിർണയ, സ്റ്റാമ്പ് ഡ്യൂട്ടി) കൈയിൽ കിട്ടുന്ന തുക കുറയ്ക്കുന്നു, അതിനാൽ യഥാർഥ വാർഷിക ചെലവ് പറഞ്ഞ നിരക്കിനേക്കാൾ കൂടുതലാണ്. മുകളിലെ വായ്പ ഉപയോഗിക്കുന്നു.</p>
           <div class="grid-2"><div data-f="aprFee"></div><div data-f="aprOther"></div></div>
           <label class="check"><input type="checkbox" id="aprGst"> <span data-i18n="apr_gst">ഫീസിന് 18% GST ചേർക്കുക</span></label>
           <div id="aprOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="flatCard">
-          <h3><span aria-hidden="true">🏷️</span> <span data-i18n="flat_title">ഫ്ലാറ്റ് നിരക്കും യഥാർഥ നിരക്കും</span></h3>
+        <details class="card fc-tool" name="loan-check" id="flatCard">
+          <summary><h3><span aria-hidden="true">🏷️</span> <span data-i18n="flat_title">ഫ്ലാറ്റ് നിരക്കും യഥാർഥ നിരക്കും</span></h3></summary>
           <p class="small muted" data-i18n="flat_help">കടകളും ചില വായ്പക്കാരും &quot;ഫ്ലാറ്റ്&quot; നിരക്ക് പറയും, ഉദാ. മാസം 1%. നിങ്ങൾ തിരിച്ചടച്ചുകൊണ്ടിരുന്നാലും മുഴുവൻ തുകയ്ക്കും മുഴുവൻ കാലവും പലിശ ഈടാക്കും, അതിനാൽ യഥാർഥ നിരക്ക് ഏകദേശം ഇരട്ടിയാണ്.</p>
           <div data-f="flAmt"></div>
           <div class="grid-2">
@@ -391,24 +396,24 @@
           </div>
           <div data-f="flN"></div>
           <div id="flatOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="ncCard">
-          <h3><span aria-hidden="true">🛍️</span> <span data-i18n="nc_title">&quot;നോ-കോസ്റ്റ് EMI&quot; ശരിക്കും സൗജന്യമാണോ?</span></h3>
+        <details class="card fc-tool" name="loan-check" id="ncCard">
+          <summary><h3><span aria-hidden="true">🛍️</span> <span data-i18n="nc_title">&quot;നോ-കോസ്റ്റ് EMI&quot; ശരിക്കും സൗജന്യമാണോ?</span></h3></summary>
           <p class="small muted" data-i18n="nc_help">വിൽപ്പനക്കാരൻ ബാങ്ക് പലിശയ്ക്ക് തുല്യമായ കിഴിവ് നൽകുന്നു, അതുകൊണ്ട് EMI-കളുടെ ആകെ വിലയ്ക്ക് തുല്യമാകും. എന്നാലും ആ പലിശയുടെ 18% GST-യും പ്രോസസിങ് ഫീസും നിങ്ങൾ തന്നെ അടയ്ക്കണം, ക്യാഷ് കിഴിവും നഷ്ടമാകാം.</p>
           <div class="grid-2"><div data-f="ncPrice"></div><div data-f="ncN"></div></div>
           <div class="grid-2"><div data-f="ncRate"></div><div data-f="ncFee"></div></div>
           <div data-f="ncCash"></div>
           <div id="ncOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="afCard">
-          <h3><span aria-hidden="true">⚖️</span> <span data-i18n="af_title">ഈ EMI എനിക്ക് താങ്ങാനാകുമോ?</span></h3>
+        <details class="card fc-tool" name="loan-check" id="afCard">
+          <summary><h3><span aria-hidden="true">⚖️</span> <span data-i18n="af_title">ഈ EMI എനിക്ക് താങ്ങാനാകുമോ?</span></h3></summary>
           <p class="small muted" data-i18n="af_help">എല്ലാ EMI-കളും ചേർന്ന് കൈയിൽ കിട്ടുന്ന ശമ്പളത്തിന്റെ ഏകദേശം 40–50%-ൽ താഴെ നിൽക്കണമെന്നാണ് വായ്പക്കാർ ആഗ്രഹിക്കുന്നത്. മുകളിലെ EMI ഉപയോഗിക്കുന്നു.</p>
           <div class="grid-2"><div data-f="afInc"></div><div data-f="afOth"></div></div>
           <div data-f="afFoir"></div>
           <div id="afOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
       </div>
     </section>
 

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/csv-join-merge/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/csv-join-merge/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/csv-join-merge/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/csv-join-merge/">
@@ -78,8 +79,8 @@
     #warnings p { margin: 0; }
     .cj-cols { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
     .cj-cols .chip { min-height: 36px; cursor: pointer; }
-    .cj-cols .chip.cj-ca[aria-pressed="true"] { background: var(--c1); border-color: var(--c1); color: #fff; }
-    .cj-cols .chip.cj-cb[aria-pressed="true"] { background: var(--c2); border-color: var(--c2); color: #fff; }
+    .cj-cols .chip.cj-ca[aria-pressed="true"] { background: var(--c1); border-color: var(--c1); color: var(--bg); }
+    .cj-cols .chip.cj-cb[aria-pressed="true"] { background: var(--c2); border-color: var(--c2); color: var(--bg); }
     .cj-gridwrap { max-height: 65vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     .cj-grid { font-size: .88rem; }
     .cj-grid th, .cj-grid td { padding: 6px 9px; white-space: nowrap; max-width: 20rem; overflow: hidden; text-overflow: ellipsis; }
@@ -101,10 +102,15 @@
     details.card ul { margin: 12px 0 4px; padding-inline-start: 1.3em; }
     details.card li + li { margin-top: 6px; }
     .cj-lookup code { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+    @media screen and (max-width: 899px) {
+      .cj-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cj-sec { margin-top: 10px; } #join-panel .card, #stack-panel .card { padding: 12px; }
+      .cj-vennbox { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">கோப்புகளை இணை &amp; சேர்</h1>
     <p class="edu-intro" data-i18n="intro">இரண்டு CSV கோப்புகளை ஒத்துப்போகும் ஒரு நெடுவரிசை மூலம் இணையுங்கள் (VLOOKUP போல), அல்லது பல மாதக் கோப்புகளை ஒன்றின் கீழ் ஒன்றாக அடுக்குங்கள். எது பொருந்தியது, எது பொருந்தவில்லை என்று பார்த்து, முடிவைப் பதிவிறக்குங்கள்.</p>
     <div class="tabs" id="mode-tabs" role="tablist">
@@ -114,7 +120,7 @@
 
     <!-- ============ JOIN ============ -->
     <div id="join-panel">
-      <section class="card" aria-labelledby="h-files">
+      <section class="card" data-edu-view="v_files" aria-labelledby="h-files">
         <h2 class="cj-h" id="h-files" data-i18n="h_files">1. உங்கள் இரண்டு கோப்புகள்</h2>
         <div class="cj-samples">
           <span class="small muted" data-i18n="try_sample">மாதிரி முயலுங்கள்:</span>
@@ -149,7 +155,7 @@
         <p class="small muted" data-i18n="drop_hint">CSV கோப்புகளை இங்கே இழுத்து விடலாம். Excel-இல்: File → Save as → CSV. உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும்.</p>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-match">
+      <section class="card cj-sec" data-edu-view="v_result" aria-labelledby="h-match">
         <h2 class="cj-h" id="h-match" data-i18n="h_match">2. வரிசைகளை எப்படிப் பொருத்துவது</h2>
         <div class="cj-match">
           <div>
@@ -191,7 +197,7 @@
         </div>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-result">
+      <section class="card cj-sec" data-edu-view="v_result" aria-labelledby="h-result">
         <h2 class="cj-h" id="h-result" data-i18n="h_result">3. முடிவு</h2>
         <div class="cj-stats" aria-live="polite">
           <div class="cj-stat"><span class="lbl" data-i18n="st_matched">பொருந்திய A வரிசைகள்</span><span class="val" id="st-matched"></span></div>
@@ -208,7 +214,7 @@
         <div class="cj-foot"><span class="small muted" data-i18n="legend_nm">கோடிட்ட கலங்கள்: மற்ற கோப்பில் பொருந்தும் வரிசை இல்லை.</span><button class="btn btn-primary" id="dl-out" type="button" data-i18n="download_csv">CSV பதிவிறக்கு</button></div>
       </section>
 
-      <section class="card cj-sec" aria-labelledby="h-um">
+      <section class="card cj-sec" data-edu-view="v_um" aria-labelledby="h-um">
         <h2 class="cj-h" id="h-um" data-i18n="h_unmatched">4. பொருந்தாத வரிசைகள்</h2>
         <p class="small muted" data-i18n="um_note">முடிவை நம்பும் முன் இவற்றைப் பாருங்கள். சாவியில் எழுத்துப் பிழை அல்லது ஒரு கூடுதல் 0 தான் பொதுவான காரணம்.</p>
         <div class="tabs no-i18n" id="um-tabs" role="tablist">
@@ -221,7 +227,7 @@
         <div class="cj-foot"><span></span><button class="btn" id="dl-um" type="button" data-i18n="download_um">இந்த வரிசைகளைப் பதிவிறக்கு</button></div>
       </section>
 
-      <section class="card cj-sec cj-lookup">
+      <section class="card cj-sec cj-lookup" data-edu-pane="how">
         <h2 class="cj-h" data-i18n="h_lookup">இதுதான் VLOOKUP / XLOOKUP</h2>
         <p data-i18n-html="lookup_1"></p>
         <p data-i18n-html="lookup_2"></p>
@@ -267,7 +273,7 @@
         <li data-i18n="tip5">அடுக்கு முறை: 12 மாத விற்பனைக் கோப்புகளைச் சேர்த்து ஓர் ஆண்டுக் கோப்பாக்குங்கள்; ஒவ்வொரு வரிசையும் எங்கிருந்து வந்தது என்று காட்டும் &quot;மூலக் கோப்பு&quot; நெடுவரிசையுடன்.</li>
       </ul>
     </details>
-    <details class="card cj-sec">
+    <details class="card cj-sec" data-edu-pane="how">
       <summary data-i18n="words_title">தெரிந்துகொள்ள வேண்டிய சொற்கள்: உள்ளே என்ன நடக்கிறது</summary>
       <ul>
         <li data-i18n-html="w_key"></li>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/emi-savings-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/emi-savings-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/emi-savings-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/emi-savings-calculator/">
@@ -55,6 +56,7 @@
     }
 
     .fc-panel > * + * { margin-top: 16px; }
+    @media (max-width: 899px) { .fc-kbd { display: none; } }
     .fc-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; }
     @media (max-width: 900px) { .fc-split { grid-template-columns: minmax(0, 1fr); } }
     .fc-col > * + * { margin-top: 16px; }
@@ -250,15 +252,18 @@
       #printHead { margin-bottom: 10px; }
       #printHead h1 { font-size: 1.4rem; margin: 0; }
     }
+    details.fc-tool > summary { cursor: pointer; } details.fc-tool > summary h3 { display: inline; margin: 0; }
+    @media (max-width: 899px) { .fc-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fc-presets .chip { flex: none; min-height: 44px; } #emiForm > h2 { display: none; } #emiForm > * + * { margin-top: 8px; } }
+    @media (max-width: 560px) { #sipForm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; align-items: start; } #sipForm > * { margin: 0; grid-column: 1 / -1; } #sipForm > [data-f="sipStep"], #sipForm > [data-f="sipRet"], #sipForm > [data-f="sipYrs"], #sipForm > [data-f="sipLump"] { grid-column: auto; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <div id="printHead" class="print-only"><h1 data-i18n="app_title">EMI, SIP, FD கால்குலேட்டர்</h1><p class="small" id="printDate"></p></div>
     <p class="edu-intro" data-i18n="intro">கடன் EMI, முழு தவணை அட்டவணை, முன்கூட்டிச் செலுத்தல், கட்டணங்களால் கூடும் உண்மையான செலவு ஆகியவற்றைக் கணக்கிடுங்கள்; SIP, FD, RD, PPF சேமிப்பு எப்படி வளர்கிறது என்றும் பாருங்கள்.</p>
     <div class="fc-top no-print">
-      <span class="badge success"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">உங்கள் எண்கள் இந்தச் சாதனத்திலேயே இருக்கும், எங்கும் அனுப்பப்படாது</span></span>
-      <span class="badge"><span aria-hidden="true">⌨</span> <span data-i18n="kbd_hint">25L அல்லது 1.2Cr என எழுதலாம் · ↑ ↓ விசைகளால் எண்ணை மாற்றலாம்</span></span>
+      <span class="badge success" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">உங்கள் எண்கள் இந்தச் சாதனத்திலேயே இருக்கும், எங்கும் அனுப்பப்படாது</span></span>
+      <span class="badge fc-kbd"><span aria-hidden="true">⌨</span> <span data-i18n="kbd_hint">25L அல்லது 1.2Cr என எழுதலாம் · ↑ ↓ விசைகளால் எண்ணை மாற்றலாம்</span></span>
     </div>
 
     <div class="fc-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
@@ -270,7 +275,7 @@
 
     <!-- ============================================================ EMI -->
     <section id="p-emi" class="fc-panel" role="tabpanel" aria-labelledby="tab-emi">
-      <div class="fc-split">
+      <div class="fc-split" data-edu-view="loan_details">
         <div class="card fc-form" id="emiForm">
           <h2 data-i18n="loan_details">கடன் விவரங்கள்</h2>
           <div class="fc-presets" id="presets" role="group" data-i18n-aria-label="loan_type">
@@ -288,11 +293,11 @@
             <input type="range" class="nf-range" id="emiYrsR" min="0" max="30" step="1" tabindex="-1" aria-hidden="true">
             <span class="nf-hint" id="tenureHint"></span>
           </div>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <label for="emiStart" data-i18n="f_start">முதல் EMI மாதம்</label>
             <input type="month" id="emiStart">
           </div>
-          <p class="tiny muted mb0" data-i18n="rate_check">இவை எடுத்துக்காட்டு விகிதங்கள் மட்டுமே. விகிதங்கள் அடிக்கடி மாறும், எனவே உங்கள் வங்கியில் இன்றைய விகிதத்தைக் கேளுங்கள்.</p>
+          <p class="tiny muted mb0" data-i18n="rate_check" data-edu-pane="how">இவை எடுத்துக்காட்டு விகிதங்கள் மட்டுமே. விகிதங்கள் அடிக்கடி மாறும், எனவே உங்கள் வங்கியில் இன்றைய விகிதத்தைக் கேளுங்கள்.</p>
         </div>
 
         <div class="fc-col">
@@ -311,7 +316,7 @@
         </div>
       </div>
 
-      <div class="card stack" id="chgCard">
+      <div class="card stack" id="chgCard" data-edu-view="cmp_pp">
         <div>
           <h2 data-i18n="chg_title">முன்கூட்டிச் செலுத்தல், வட்டி மாற்றம்</h2>
           <p class="muted small mb0" data-i18n="chg_help">இடையில் செய்யும் பகுதிச் செலுத்தல் அல்லது மிதக்கும் வட்டியின் எதிர்கால மாற்றத்தைச் சேர்த்து, அசல் திட்டத்துடன் ஒப்பிடுங்கள்.</p>
@@ -347,7 +352,7 @@
         <div id="chgOut" aria-live="polite"></div>
       </div>
 
-      <div class="card stack" id="schCard">
+      <div class="card stack" id="schCard" data-edu-view="sch_title">
         <div class="fc-sch-head">
           <h2 data-i18n="sch_title">தவணை அட்டவணை</h2>
           <div class="fc-sch-tools no-print">
@@ -364,19 +369,19 @@
         <div class="fc-table-wrap"><table class="table fc-table" id="schTable"></table></div>
       </div>
 
-      <h2 class="fc-sec no-print" data-i18n="tools_title">மேலும் சில கடன் சோதனைகள்</h2>
-      <p class="muted small no-print" data-i18n="tools_help">கடனில் கையெழுத்திடும் முன் அல்லது EMI-யில் வாங்கும் முன் வழக்கமான கேள்விகளுக்கு விரைவான பதில்கள்.</p>
-      <div class="grid-2 fc-tools no-print">
-        <div class="card fc-tool" id="aprCard">
-          <h3><span aria-hidden="true">🧾</span> <span data-i18n="apr_title">கட்டணங்களும் உண்மைச் செலவும் (APR)</span></h3>
+      <h2 class="fc-sec no-print" data-i18n="tools_title" data-edu-view="tools_title">மேலும் சில கடன் சோதனைகள்</h2>
+      <p class="muted small no-print" data-i18n="tools_help" data-edu-view="tools_title">கடனில் கையெழுத்திடும் முன் அல்லது EMI-யில் வாங்கும் முன் வழக்கமான கேள்விகளுக்கு விரைவான பதில்கள்.</p>
+      <div class="grid-2 fc-tools no-print" data-edu-view="tools_title">
+        <details class="card fc-tool" name="loan-check" id="aprCard" open>
+          <summary><h3><span aria-hidden="true">🧾</span> <span data-i18n="apr_title">கட்டணங்களும் உண்மைச் செலவும் (APR)</span></h3></summary>
           <p class="small muted" data-i18n="apr_help">செயலாக்கக் கட்டணமும் பிற கட்டணங்களும் (சட்ட, மதிப்பீடு, முத்திரைத் தாள்) கைக்கு வரும் தொகையைக் குறைக்கின்றன, எனவே உண்மையான ஆண்டுச் செலவு சொல்லப்பட்ட விகிதத்தைவிட அதிகம். மேலே உள்ள கடன் பயன்படும்.</p>
           <div class="grid-2"><div data-f="aprFee"></div><div data-f="aprOther"></div></div>
           <label class="check"><input type="checkbox" id="aprGst"> <span data-i18n="apr_gst">கட்டணங்களுக்கு 18% GST சேர்</span></label>
           <div id="aprOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="flatCard">
-          <h3><span aria-hidden="true">🏷️</span> <span data-i18n="flat_title">பிளாட் விகிதம் vs உண்மை விகிதம்</span></h3>
+        <details class="card fc-tool" name="loan-check" id="flatCard">
+          <summary><h3><span aria-hidden="true">🏷️</span> <span data-i18n="flat_title">பிளாட் விகிதம் vs உண்மை விகிதம்</span></h3></summary>
           <p class="small muted" data-i18n="flat_help">கடைகளும் சில கடன் தருபவர்களும் &quot;பிளாட்&quot; விகிதம் சொல்வார்கள், உதாரணமாக மாதம் 1%. நீங்கள் திருப்பிச் செலுத்தினாலும் முழுத் தொகைக்கும் முழுக் காலமும் வட்டி கணக்கிடப்படும், எனவே உண்மை விகிதம் ஏறக்குறைய இருமடங்கு.</p>
           <div data-f="flAmt"></div>
           <div class="grid-2">
@@ -391,24 +396,24 @@
           </div>
           <div data-f="flN"></div>
           <div id="flatOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="ncCard">
-          <h3><span aria-hidden="true">🛍️</span> <span data-i18n="nc_title">&quot;நோ-காஸ்ட் EMI&quot; உண்மையில் இலவசமா?</span></h3>
+        <details class="card fc-tool" name="loan-check" id="ncCard">
+          <summary><h3><span aria-hidden="true">🛍️</span> <span data-i18n="nc_title">&quot;நோ-காஸ்ட் EMI&quot; உண்மையில் இலவசமா?</span></h3></summary>
           <p class="small muted" data-i18n="nc_help">விற்பவர் வங்கி வட்டிக்குச் சமமான தள்ளுபடி தருவார், அதனால் EMI-களின் கூட்டுத்தொகை விலைக்குச் சமம். ஆனாலும் அந்த வட்டிக்கு 18% GST-யும் செயலாக்கக் கட்டணமும் நீங்களே செலுத்துவீர்கள், ரொக்கத் தள்ளுபடியையும் இழக்கலாம்.</p>
           <div class="grid-2"><div data-f="ncPrice"></div><div data-f="ncN"></div></div>
           <div class="grid-2"><div data-f="ncRate"></div><div data-f="ncFee"></div></div>
           <div data-f="ncCash"></div>
           <div id="ncOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
 
-        <div class="card fc-tool" id="afCard">
-          <h3><span aria-hidden="true">⚖️</span> <span data-i18n="af_title">இந்த EMI-ஐ என்னால் சமாளிக்க முடியுமா?</span></h3>
+        <details class="card fc-tool" name="loan-check" id="afCard">
+          <summary><h3><span aria-hidden="true">⚖️</span> <span data-i18n="af_title">இந்த EMI-ஐ என்னால் சமாளிக்க முடியுமா?</span></h3></summary>
           <p class="small muted" data-i18n="af_help">எல்லா EMI-களும் சேர்ந்து கைக்கு வரும் சம்பளத்தில் சுமார் 40–50%-க்குள் இருக்க வேண்டும் என்று கடன் தருபவர்கள் விரும்புவார்கள். மேலே உள்ள EMI பயன்படும்.</p>
           <div class="grid-2"><div data-f="afInc"></div><div data-f="afOth"></div></div>
           <div data-f="afFoir"></div>
           <div id="afOut" class="fc-out" aria-live="polite"></div>
-        </div>
+        </details>
       </div>
     </section>
 

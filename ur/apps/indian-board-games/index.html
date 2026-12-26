@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/indian-board-games/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/indian-board-games/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/indian-board-games/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/indian-board-games/">
@@ -60,7 +61,7 @@
     .ibg-score .nums { font-size: .86rem; color: var(--muted); }
     .ibg-score .nums b { color: var(--text); font-size: 1.05rem; }
     .ibg-board { padding: 6px; display: flex; justify-content: center; background: var(--surface); }
-    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: 74vh; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px)); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .ibg-board svg .pt { cursor: pointer; outline: none; }
     .ibg-board svg .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 2 1.2; }
     .ibg-board svg .hit { fill: transparent; }
@@ -96,8 +97,14 @@
     details.card > summary { cursor: pointer; font-weight: 700; }
     .ibg-side { display: flex; flex-direction: column; gap: 16px; }
     :fullscreen .ibg-play, .ibg-play:fullscreen { background: var(--bg); padding: 16px; overflow: auto; }
-    .ibg-play:fullscreen .ibg-board svg { max-width: min(96vw, 128vh); }
+    .ibg-play:fullscreen .ibg-board svg { max-width: min(96vw, 128vh); max-height: calc(100vh - 220px); }
     @media print { .ibg-tools, .ibg-tabs, .ibg-side .card:first-child { display: none; } }
+    @media (min-width: 900px) { .ibg-tabs { margin-bottom: 10px; } .ibg-tab { flex-direction: row; flex-wrap: wrap; gap: 2px 8px; min-height: 48px; } .ibg-status { min-height: 0; padding-block: 8px; } }
+    @media (max-width: 560px) { .ibg-tabs { margin-bottom: 10px; } .ibg-play { padding: 12px; gap: 8px; } .ibg-status { min-height: 3em; padding-block: 6px; line-height: 1.4; } .ibg-board { padding: 2px; } }
+    @media (max-width: 560px) {
+      .ibg-tab small { display: none; } .ibg-tools { gap: 6px; } .ibg-tools .btn { padding-inline: 10px; }
+      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px)); }
+    }
   </style>
 </head>
 <body>
@@ -123,7 +130,7 @@
         <div class="ibg-extra" id="extra"></div>
       </section>
       <div class="ibg-side">
-        <section class="card">
+        <section class="card" data-edu-pane="settings">
           <h2 data-i18n="settings_title" style="margin-top:0;font-size:1.1rem">کھیل کی سیٹنگ</h2>
           <div class="ibg-sets" id="sets"></div>
           <p class="muted small" data-i18n="settings_note" style="margin-bottom:0">کوئی بھی سیٹنگ بدلنے پر (کمپیوٹر کے لیول کے سوا) نیا کھیل شروع ہوتا ہے۔</p>

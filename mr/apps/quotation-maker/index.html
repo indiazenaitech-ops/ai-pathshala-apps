@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/quotation-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/quotation-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/quotation-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/quotation-maker/">
@@ -121,23 +122,26 @@
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     @page { size: A4; margin: 12mm; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .qm-form { display: flex; flex-direction: column; gap: 12px; } .qm-form > * { margin-top: 0; } }
+    @media screen and (max-width: 899px) { .qm-grid { gap: 0; } .qm-grid .card { padding: 14px; } #sampleBanner { padding: 8px 12px; font-size: .9rem; } }
+    @media screen and (min-width: 1180px) {   /* the page stays beside every part of the form */
+      .edu-views-wide .qm-side.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="preview"] { display: none; }
+      .qm-side { top: 126px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">कोटेशन मेकर</h1>
     <p class="edu-intro" data-i18n="intro">ग्राहकासाठी नीटनेटके कोटेशन किंवा एस्टिमेट बनवा: वस्तू, सूट, GST, एकूण रक्कम आणि अक्षरी रक्कम. प्रिंट करा किंवा PDF सेव्ह करा.</p>
-    <p class="qm-privacy no-print"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमची माहिती, दर आणि लोगो याच डिव्हाइसवर राहतात. काहीही अपलोड होत नाही.</span></p>
-    <p class="qm-disc small muted" data-i18n="disclaimer">हे टूल फक्त फॉरमॅट बनवायला मदत करते. हा कर किंवा कायदेशीर सल्ला नाही. GST चे दर आणि नियम तुमच्या अकाउंटंटकडून तपासा.</p>
-
-    <div id="sampleBanner" class="callout accent row spread no-print" hidden style="margin-bottom:14px">
-      <span class="grow" data-i18n="sample_banner">हा एक काल्पनिक नमुना आहे. त्याच्या जागी तुमची माहिती लिहा, किंवा रिकामे कोटेशन सुरू करा.</span>
-      <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank">नवे रिकामे कोटेशन</button>
-    </div>
+    <p class="qm-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">तुमची माहिती, दर आणि लोगो याच डिव्हाइसवर राहतात. काहीही अपलोड होत नाही.</span></p>
+    <p class="qm-disc small muted" data-edu-pane="how" data-i18n="disclaimer">हे टूल फक्त फॉरमॅट बनवायला मदत करते. हा कर किंवा कायदेशीर सल्ला नाही. GST चे दर आणि नियम तुमच्या अकाउंटंटकडून तपासा.</p>
 
     <div class="qm-grid">
       <div class="qm-form stack no-print">
-        <section class="card stack">
+        <section class="card stack" data-edu-view="biz_title">
           <h2 class="h-sec" data-i18n="biz_title">व्यवसायाची माहिती</h2>
           <div class="fgrid">
             <label class="field wide"><span data-i18n="biz_name">व्यवसायाचे नाव</span><input type="text" id="bName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
@@ -155,7 +159,7 @@
           <p class="muted small" data-i18n="img_hint" style="margin:0">PNG किंवा JPG. ते लहान करून फक्त याच डिव्हाइसवर ठेवले जाते.</p>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <h2 class="h-sec" data-i18n="cust_title">ग्राहकाची माहिती</h2>
           <div class="fgrid">
             <label class="field wide"><span data-i18n="cust_name">ग्राहकाचे नाव</span><input type="text" id="cName" class="no-i18n" maxlength="80" autocomplete="off" dir="auto"></label>
@@ -165,7 +169,7 @@
           </div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <h2 class="h-sec" data-i18n="quote_title">कोटेशनची माहिती</h2>
           <div class="fgrid">
             <label class="field"><span data-i18n="doc_no">क्रमांक</span><input type="text" id="qNo" class="no-i18n" maxlength="24" autocomplete="off" dir="ltr"></label>
@@ -182,7 +186,7 @@
           <label class="check" id="enBox"><input type="checkbox" id="enLabels"> <span data-i18n="en_labels">शीर्षके इंग्रजीत छापा</span></label>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="items">
           <h2 class="h-sec" data-i18n="items">वस्तू</h2>
           <p class="muted small" data-i18n="line_hint" style="margin:0">सूट: 10% किंवा ₹ मध्ये रक्कम लिहा. GST घेत नसाल तर GST % रिकामे ठेवा. प्रमाण रिकामे असल्यास 1 धरले जाते.</p>
           <div id="lines"></div>
@@ -199,13 +203,17 @@
           <p class="small" id="tWords" style="margin:0"></p>
         </section>
 
-        <section class="card stack">
+        <section class="card stack" data-edu-view="quote_title">
           <label class="field"><span data-i18n="terms">अटी व शर्ती</span><textarea id="terms" class="no-i18n" rows="4" maxlength="1500" dir="auto"></textarea></label>
           <label class="field"><span data-i18n="notes">टीप</span><textarea id="notes" class="no-i18n" rows="2" maxlength="600" dir="auto"></textarea></label>
         </section>
       </div>
 
-      <div class="qm-side stack">
+      <div class="qm-side stack" data-edu-view="preview">
+        <div id="sampleBanner" class="callout accent row spread no-print" hidden style="margin-bottom:14px">
+          <span class="grow" data-i18n="sample_banner">हा एक काल्पनिक नमुना आहे. त्याच्या जागी तुमची माहिती लिहा, किंवा रिकामे कोटेशन सुरू करा.</span>
+          <button class="btn btn-sm btn-primary" id="newBtn2" type="button" data-i18n="new_blank">नवे रिकामे कोटेशन</button>
+        </div>
         <section class="card stack no-print">
           <div class="row acts">
             <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_pdf">प्रिंट / PDF</span></button>

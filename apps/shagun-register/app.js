@@ -614,6 +614,7 @@
       save(); if (closeModal) closeModal();
       resetForm(); renderAll();
       EDU.toast(t(isNew ? 'event_added' : 'saved_toast'));
+      if (isNew) setTimeout(function () { EDU.pane.reveal('#formCard'); }, 0);      /* next: the first gift */
     });
     sync();
     closeModal = EDU.modal(f, { title: t(isNew ? 'new_event' : 'edit_event'), onClose: function () { closeModal = null; } });
@@ -672,7 +673,7 @@
   });
   $('#btnReset').addEventListener('click', function () {
     if (!confirm(t('confirm_reset'))) return;
-    data = blank(); ui.edit = null; ui.quick = false; resetForm(); save(); renderAll();
+    data = blank(); ui.edit = null; ui.quick = false; resetForm(); save(); renderAll(); EDU.pane.reveal('#noEvents');
   });
 
   EDU.onLang(function () { $('#qAmts').innerHTML = ''; renderAll(); });

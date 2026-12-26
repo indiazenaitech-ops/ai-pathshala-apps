@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/mind-map/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/mind-map/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/mind-map/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/mind-map/">
@@ -189,6 +190,15 @@
       .mm-print { display: block !important; }
       .mm-print ul ul { break-inside: avoid; }
     }
+    @media (min-width: 900px) { .mm-maps .mm-viewf { order: 1; } }
+    /* phones: the map, its buttons and the way to arrange it on one screen */
+    @media (max-width: 899px) {
+      .mm-maps { gap: 6px; margin-bottom: 8px; } .mm-maps-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .mm-maps select { flex: 1 1 0; min-width: 0; } .mm-viewf { flex: 1 1 100%; } .mm-viewf .seg { flex: 1 1 0; } .mm-viewf .seg button { flex: 1 1 0; }
+      .mm-app:not(.mm-full) { --stage-h: max(260px, calc(var(--edu-h) - 420px)); }
+      .mm-io { margin-top: 0 !important; }
+      .edu-main > .edu-views { margin-top: -4px; }
+    }
   </style>
 </head>
 <body>
@@ -200,19 +210,19 @@
       <label for="mm-maps" id="lbl-maps" class="mm-maps-lbl" data-i18n="maps_label">મારા માઇન્ડ મૅપ</label>
       <select id="mm-maps" class="no-i18n"></select>
       <button type="button" class="btn btn-primary" id="mm-new" data-i18n="new_map">+ નવો મૅપ</button>
-      <button type="button" class="btn" id="mm-rename" data-i18n="rename_map">નામ બદલો</button>
-      <button type="button" class="btn btn-danger" id="mm-delmap" data-i18n="delete_map">મૅપ કાઢી નાખો</button>
-      <div class="mm-viewf">
+      <div class="mm-viewf" data-edu-view="edit">
         <span id="lbl-view" data-i18n="view_label">બતાવો</span>
         <div class="seg" id="mm-view" role="group" aria-labelledby="lbl-view">
           <button type="button" data-view="map" data-i18n="view_map">મૅપ</button>
           <button type="button" data-view="outline" data-i18n="view_outline">યાદી</button>
           <button type="button" data-view="both" data-i18n="view_both">બંને</button>
         </div>
+      <button type="button" class="btn" data-edu-view="save" id="mm-rename" data-i18n="rename_map">નામ બદલો</button>
+      <button type="button" class="btn btn-danger" data-edu-view="save" id="mm-delmap" data-i18n="delete_map">મૅપ કાઢી નાખો</button>
       </div>
     </section>
 
-    <section class="mm-app no-print" id="mm-app">
+    <section class="mm-app no-print" data-edu-view="edit" id="mm-app">
       <div class="mm-bar" role="toolbar" data-i18n-aria-label="grp_edit">
         <div class="mm-group">
           <button type="button" class="mm-ib" id="mm-child" data-i18n-title="add_child_tip" data-i18n-aria-label="add_child_tip">
@@ -280,7 +290,7 @@
       </div>
     </section>
 
-    <section class="card mm-io no-print stack" style="margin-top:16px">
+    <section class="card mm-io no-print stack" data-edu-view="save" style="margin-top:16px">
       <h2 data-i18n="export_title">સેવ, શેર અને પ્રિન્ટ</h2>
       <div class="row">
         <button type="button" class="btn btn-primary" id="mm-png" data-i18n="png">ચિત્ર તરીકે સેવ કરો (PNG)</button>

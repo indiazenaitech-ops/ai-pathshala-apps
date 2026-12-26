@@ -549,7 +549,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tgt = e.target, tg = tgt && tgt.tagName;
     if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (tgt && tgt.isContentEditable)) return;
-    if (document.querySelector('.edu-modal-back')) return;
+    if (document.querySelector('.edu-modal-back, .edu-sheet.is-on')) return;      /* a dialog or the Help tab is open */
     if (activeTab !== 'play' || view !== 'game' || !game) return;
     if (!game.revealed && (e.key === '1' || e.key === '2')) { e.preventDefault(); answer(e.key === '1' ? 'safe' : 'scam'); }
     else if (game.revealed && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {

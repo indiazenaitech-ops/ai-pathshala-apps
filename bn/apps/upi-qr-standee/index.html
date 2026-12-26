@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/upi-qr-standee/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/upi-qr-standee/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/upi-qr-standee/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/upi-qr-standee/">
@@ -220,12 +221,16 @@
       #designCard > :not(.pv-wrap) { display: none !important; }
       /* no gap above the sheet (.stack adds 12px), or the sheet spills onto a second page */
       html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; background: #fff; }
+      #app { padding: 0 !important; }
       #designCard > .pv-wrap { margin: 0 !important; padding: 0; background: none; display: block; }
       .sheet { box-shadow: none; border-radius: 0; max-width: none; margin: 0 auto; break-inside: avoid; }
       .sheet.p-A5 { width: 148mm; height: 209mm; aspect-ratio: auto; }
       .sheet.p-A4 { width: 210mm; height: 296mm; aspect-ratio: auto; }
       .pv-wrap canvas { width: auto; max-width: 100%; max-height: 265mm; margin: 0 auto; box-shadow: none; border-radius: 0; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .upi-layout { gap: 0; margin-bottom: 0; } .upi-layout .card { padding: 14px; } .upi-layout .stack { gap: 10px; } }
   </style>
   <style id="pageSize">@page { size: A5 portrait; margin: 0; }</style>
 </head>
@@ -233,10 +238,10 @@
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">UPI QR ও পেমেন্ট স্ট্যান্ডি</h1>
     <p class="edu-intro" data-i18n="intro">আপনার দোকান, টিউশন ক্লাস, স্টল বা ফ্রিল্যান্স কাজের জন্য প্রিন্ট করার মতো &quot;স্ক্যান করে পেমেন্ট করুন&quot; UPI QR বানান। কাউন্টার মোড আপনার ফোনে বিলের টাকাসহ QR দেখায়।</p>
-    <p class="callout success small upi-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার UPI ID, ফোন নম্বর আর লোগো কখনও এই ডিভাইসের বাইরে যায় না। অনেক QR ওয়েবসাইট এগুলো রেখে দিতে পারে।</span></p>
+    <p class="callout success small upi-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার UPI ID, ফোন নম্বর আর লোগো কখনও এই ডিভাইসের বাইরে যায় না। অনেক QR ওয়েবসাইট এগুলো রেখে দিতে পারে।</span></p>
 
     <div class="upi-layout">
-      <section class="card stack" id="detailsCard" aria-labelledby="hDetails">
+      <section class="card stack" id="detailsCard" data-edu-view="h_details" aria-labelledby="hDetails">
         <h2 id="hDetails" data-i18n="h_details">আপনার UPI তথ্য</h2>
 
         <div>
@@ -312,7 +317,7 @@
         </div>
       </section>
 
-      <section class="card stack" id="designCard" aria-labelledby="hDesign">
+      <section class="card stack" id="designCard" data-edu-view="h_design" aria-labelledby="hDesign">
         <div class="head-row">
           <h2 id="hDesign" data-i18n="h_design">ডিজাইন</h2>
           <button type="button" class="btn btn-accent" id="btnCounter"><span aria-hidden="true">🧾</span> <span data-i18n="btn_counter">কাউন্টার মোড</span></button>
@@ -349,7 +354,7 @@
       </section>
     </div>
 
-    <section class="card safety" aria-labelledby="hSafety">
+    <section class="card safety" data-edu-pane="how" aria-labelledby="hSafety">
       <h2 id="hSafety"><span aria-hidden="true">🛡</span> <span data-i18n="h_safety">UPI ব্যবহারে নিরাপদ থাকুন</span></h2>
       <ul class="safe-list">
         <li><span class="ic" aria-hidden="true">🧪</span><span data-i18n="safe_1">প্রিন্টের আগে অন্য ফোন থেকে ₹1 পাঠিয়ে দেখুন। ঠিক নাম দেখাচ্ছে কি না আর টাকা আপনার কাছে আসছে কি না যাচাই করুন।</span></li>

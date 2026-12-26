@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/equation-solver/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/equation-solver/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/equation-solver/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/equation-solver/">
@@ -78,7 +79,7 @@
     .step-math { display: grid; gap: 2px; }
     .step-math .m { font-size: 1.08rem; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.45; }
     .step[data-key="step_check"], .step[data-key="step_pair_check"], .step[data-key="step_quad_check"] { background: var(--success-soft); }
-    .step[data-key="step_check"]::before, .step[data-key="step_pair_check"]::before, .step[data-key="step_quad_check"]::before { background: var(--success); color: #fff; }
+    .step[data-key="step_check"]::before, .step[data-key="step_pair_check"]::before, .step[data-key="step_quad_check"]::before { background: var(--success); color: var(--surface); }
     .step[data-key="step_identity"], .step[data-key="step_no_solution"], .step[data-key="step_pair_none"], .step[data-key="step_pair_infinite"], .step[data-key="step_quad_nature_none"] { background: var(--warning-soft); }
     .step[data-key="step_split_tried"] .m { font-size: .98rem; font-weight: 500; }
     .err { margin: 0; }
@@ -126,7 +127,7 @@
     .wp-list { display: grid; gap: 12px; }
     .wp { display: grid; gap: 8px; }
     .wp-head { display: flex; gap: 10px; align-items: flex-start; }
-    .wp-num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; }
+    .wp-num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 800; }
     .wp-q { margin: 0; font-size: 1.02rem; line-height: 1.5; }
     .wp-hint { border-inline-start: 4px solid var(--info); background: var(--info-soft); padding: 8px 12px; border-radius: var(--radius-sm); }
     .wp-hint p { margin: 0 0 4px; }
@@ -167,6 +168,14 @@
     :root[lang="ur"] .btn, :root[lang="ur"] .seg button, :root[lang="ur"] .tabs button, :root[lang="ur"] .chip { line-height: 1.8; }
     .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .solve-grid { gap: 10px; } .solve-grid .card { padding: 12px; } .solve-grid .stack > * + * { margin-top: 10px; }
+      .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .examples .chip { flex: none; }
+      .keys { gap: 5px; } .keys button { flex: 1 1 auto; min-width: 38px; padding-inline: 6px; }
+      .result-empty { padding: 10px 8px; } .result-card { min-height: 0; }
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -182,6 +191,10 @@
       body.printing-ws #app > :not(#worksheet) { display: none !important; }
       body.printing-ws #worksheet { display: block !important; }
       .ws-table tr { break-inside: avoid; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
     }
   </style>
 </head>
@@ -207,7 +220,7 @@
             <input id="lin-eq" class="eq-input no-i18n" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" data-i18n-placeholder="lin_ph">
             <button type="button" class="btn btn-ghost" id="lin-clear" data-i18n-aria-label="clear_aria" data-i18n-title="clear_aria">✕</button>
           </div>
-          <p class="syntax" data-i18n="syntax_hint">பின்னங்கள் (x/2), அடைப்புக்குறிகள் 2(x − 3), தசமங்கள் எழுதலாம். பெருக்கலுக்கு * அல்லது ஒன்றும் வேண்டாம்: 3x என்றால் 3 × x.</p>
+          <p class="syntax" data-edu-pane="how" data-i18n="syntax_hint">பின்னங்கள் (x/2), அடைப்புக்குறிகள் 2(x − 3), தசமங்கள் எழுதலாம். பெருக்கலுக்கு * அல்லது ஒன்றும் வேண்டாம்: 3x என்றால் 3 × x.</p>
           <div class="keys no-i18n" data-target="lin-eq"></div>
           <p class="muted small mb0" data-i18n="examples">ஒரு எடுத்துக்காட்டைப் பாருங்கள்:</p>
           <div class="examples no-i18n" id="lin-examples"></div>
@@ -283,7 +296,7 @@
             <input id="quad-eq" class="eq-input no-i18n" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" data-i18n-placeholder="quad_ph">
             <button type="button" class="btn btn-ghost" id="quad-clear" data-i18n-aria-label="clear_aria" data-i18n-title="clear_aria">✕</button>
           </div>
-          <p class="syntax" data-i18n="syntax_hint_quad">x² ஐ x^2 அல்லது x² என எழுதுங்கள். சமன்பாடு எந்த வரிசையிலும் இருக்கலாம், எ.கா. 6 = x^2 + 5x.</p>
+          <p class="syntax" data-edu-pane="how" data-i18n="syntax_hint_quad">x² ஐ x^2 அல்லது x² என எழுதுங்கள். சமன்பாடு எந்த வரிசையிலும் இருக்கலாம், எ.கா. 6 = x^2 + 5x.</p>
           <div class="keys no-i18n" data-target="quad-eq"></div>
           <p class="muted small mb0" data-i18n="examples">ஒரு எடுத்துக்காட்டைப் பாருங்கள்:</p>
           <div class="examples no-i18n" id="quad-examples"></div>
@@ -369,7 +382,7 @@
 
     <section id="worksheet" aria-hidden="true"></section>
 
-    <details class="card words" id="words" style="margin-top:18px">
+    <details class="card words" id="words" data-edu-pane="how" style="margin-top:18px">
       <summary><strong data-i18n="words_title">தெரிந்துகொள்ள வேண்டிய சொற்கள்</strong></summary>
       <dl>
         <dt data-i18n="w1_t">மாறி</dt><dd data-i18n="w1_d">நமக்கு இன்னும் தெரியாத ஒரு எண்ணைக் குறிக்கும் x அல்லது y போன்ற எழுத்து.</dd>
@@ -395,7 +408,7 @@
       </ul>
     </details>
 
-    <div class="row no-print" id="reset-row" style="margin-top:14px">
+    <div class="row no-print" id="reset-row" data-edu-pane="settings" style="margin-top:14px">
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>
       <span class="muted small" data-i18n="saved_local"></span>
     </div>

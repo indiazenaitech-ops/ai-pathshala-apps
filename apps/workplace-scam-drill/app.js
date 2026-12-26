@@ -420,6 +420,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (document.querySelector('.edu-sheet.is-on')) return;      /* the Help or Settings tab is open */
     if (activeTab !== 'drill' || drill.done) return;
     if (e.key === '1' && $('#ansSafe')) { e.preventDefault(); answer('safe'); }
     else if (e.key === '2' && $('#ansScam')) { e.preventDefault(); answer('scam'); }

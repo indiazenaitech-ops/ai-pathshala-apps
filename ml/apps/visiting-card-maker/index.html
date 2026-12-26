@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/visiting-card-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/visiting-card-maker/">
@@ -345,18 +346,23 @@
     .vc.tight.tpl-services .vc-who { padding-block: 1cqw; }
     .vc.bk.tight { --lk: .85; --qk: .9; }
     .vc.bk.tight .vc-qr .qrtxt { display: block; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #detailsCard > .callout { margin-top: 10px; }
+    @media screen and (max-width: 899px) { .vcm-side { order: 0; } .vcm-layout > .stack { display: flex; flex-direction: column; gap: 12px; } .vcm-layout > .stack > * { margin-top: 0; } #detailsCard .two:not(:has(.hint)) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }
+    @media screen and (max-width: 899px) { .vcm-layout { gap: 0; margin-bottom: 0; } .vcm-layout .card { padding: 14px; } .vcm-layout .stack { gap: 12px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">വിസിറ്റിംഗ് കാർഡ് മേക്കർ</h1>
     <p class="edu-intro" data-i18n="intro">നിങ്ങളുടെ കട, ക്ലിനിക്, ഓഫീസ് അല്ലെങ്കിൽ ഫ്രീലാൻസ് ജോലിക്ക് വിസിറ്റിംഗ് കാർഡ് ഡിസൈൻ ചെയ്യൂ: മുൻവശവും പിൻവശവും, QR കോഡ്, ലോഗോ, 10 ഡിസൈനുകൾ. ഒരു A4 ഷീറ്റിൽ 10 കാർഡ് പ്രിന്റ് ചെയ്യൂ, അല്ലെങ്കിൽ PNG WhatsApp-ൽ പങ്കുവെക്കൂ.</p>
-    <p class="callout success small vcm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ പേര്, ഫോൺ നമ്പറുകൾ, ലോഗോ ഒരിക്കലും ഈ ഉപകരണത്തിന് പുറത്തേക്ക് പോകില്ല. ഒന്നും അപ്‌ലോഡ് ആകില്ല.</span></p>
+    <p class="callout success small vcm-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">നിങ്ങളുടെ പേര്, ഫോൺ നമ്പറുകൾ, ലോഗോ ഒരിക്കലും ഈ ഉപകരണത്തിന് പുറത്തേക്ക് പോകില്ല. ഒന്നും അപ്‌ലോഡ് ആകില്ല.</span></p>
 
     <div class="vcm-layout">
       <div class="stack">
         <!-- ============ details ============ -->
-        <section class="card stack" id="detailsCard" aria-labelledby="hDetails">
+        <section class="card stack" id="detailsCard" data-edu-view="h_details" aria-labelledby="hDetails">
           <h2 id="hDetails" data-i18n="h_details">നിങ്ങളുടെ വിവരങ്ങൾ</h2>
           <div class="callout accent small" id="sampleNote" data-i18n="sample_note" hidden>ഇത് ഒരു മാതൃകാ കാർഡാണ്. സ്വന്തം വിവരങ്ങൾ ടൈപ്പ് ചെയ്താൽ മാതൃകാ ടെക്സ്റ്റ് തനിയെ മാറും.</div>
           <div class="two">
@@ -391,7 +397,7 @@
         </section>
 
         <!-- ============ back + QR ============ -->
-        <section class="card stack" id="backCard" aria-labelledby="hBack">
+        <section class="card stack" id="backCard" data-edu-view="f_back" aria-labelledby="hBack">
           <h2 id="hBack" data-i18n="h_back">പിൻവശവും QR കോഡും</h2>
           <div class="field">
             <div class="lbl" id="backLbl" data-i18n="f_back">പിൻവശം</div>
@@ -430,7 +436,7 @@
         </section>
 
         <!-- ============ saved cards ============ -->
-        <section class="card stack" id="savedCard" aria-labelledby="hSaved">
+        <section class="card stack" id="savedCard" data-edu-view="h_saved" aria-labelledby="hSaved">
           <div class="head-row">
             <h2 id="hSaved" data-i18n="h_saved">സേവ് ചെയ്ത കാർഡുകൾ</h2>
             <div class="row">
@@ -443,7 +449,7 @@
         </section>
 
         <!-- ============ team mode ============ -->
-        <details class="card team" id="teamBox">
+        <details class="card team" id="teamBox" data-edu-view="h_saved">
           <summary data-i18n="h_team">ടീം കാർഡുകൾ: പലർക്ക്, ഒരേ ഡിസൈൻ</summary>
           <div class="stack" style="margin-top:10px">
             <p class="small muted mb0" data-i18n="team_hint">Excel-ൽ നിന്ന് ലിസ്റ്റ് പേസ്റ്റ് ചെയ്യൂ, അല്ലെങ്കിൽ Name, Designation, Phone, WhatsApp, Email കോളങ്ങളുള്ള CSV ഫയൽ തിരഞ്ഞെടുക്കൂ. ഓരോരുത്തർക്കും ഈ കാർഡിന്റെ ഡിസൈൻ, ലോഗോ, ബിസിനസ് വിവരങ്ങൾ, QR ലഭിക്കും.</p>
@@ -467,7 +473,7 @@
 
       <!-- ============ preview + design ============ -->
       <aside class="vcm-side stack">
-        <section class="card stack" id="previewCard" aria-labelledby="hPreview">
+        <section class="card stack" id="previewCard" data-edu-view="h_preview" aria-labelledby="hPreview">
           <div class="head-row">
             <h2 id="hPreview" data-i18n="h_preview">പ്രിവ്യൂ</h2>
             <span class="badge no-i18n" id="sizeBadge"></span>
@@ -489,7 +495,7 @@
           </details>
         </section>
 
-        <section class="card stack" id="designCard" aria-labelledby="hDesign">
+        <section class="card stack" id="designCard" data-edu-view="h_preview" aria-labelledby="hDesign">
           <h2 id="hDesign" data-i18n="h_design">ഡിസൈൻ</h2>
           <div class="tpls" id="tpls" role="group" aria-labelledby="hDesign"></div>
           <div class="two">
@@ -519,7 +525,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="printCard" aria-labelledby="hPrint">
+        <section class="card stack" id="printCard" data-edu-pane="settings" aria-labelledby="hPrint">
           <h2 id="hPrint" data-i18n="h_print">പ്രിന്റ് സെറ്റിംഗ്സ്</h2>
           <div class="chkrow">
             <label class="check"><input type="checkbox" id="optBacks"> <span data-i18n="f_backs">പിൻവശങ്ങളും പ്രിന്റ് ചെയ്യൂ (പേജ് 2)</span></label>
@@ -544,7 +550,7 @@
       </ul>
     </details>
 
-    <div class="reset-row no-print">
+    <div class="reset-row no-print" data-edu-pane="settings">
       <button type="button" class="btn btn-danger btn-sm" id="btnReset" data-i18n="reset"></button>
       <span class="tiny muted" data-i18n="saved_local"></span>
     </div>

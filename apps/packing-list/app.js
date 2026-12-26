@@ -74,6 +74,6 @@
   const text = () => [t('app_title')].concat(...lists().map((g) => ['', g.icon + ' ' + g.title].concat(g.items.map((x) => (S.got.includes(x.id) ? '☑ ' : '☐ ') + label(x))))).join('\n');
   $('btn-copy').onclick = () => EDU.copy(text()); $('btn-print').onclick = () => window.print();
   EDU.onLang(() => { forget(); show(); });
-  show();
+  show(); if (S.got.length && EDU.pane) EDU.pane.view('app_title');        /* packing has begun: open the list itself */
   window.__appTest = { state: () => copyOf(), ids: () => lists().flatMap((g) => g.items.map((x) => x.id)), text };
 })();

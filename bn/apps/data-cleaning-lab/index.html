@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/data-cleaning-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/data-cleaning-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/data-cleaning-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/data-cleaning-lab/">
@@ -125,6 +126,13 @@
     details.card li + li { margin-top: 6px; }
     .dc-sec { margin-top: 16px; }
     @media print { .dc-gridwrap { max-height: none; overflow: visible; } }
+    @media screen and (max-width: 899px) {
+      .dc-sec { margin-top: 10px; } .dc-lay > .card { padding: 12px; } .dc-drop { border: 0; padding: 0; margin-top: 8px; }
+    }
+    @media screen and (min-width: 1060px) {
+      .dc-lay { display: grid; gap: 16px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; align-items: start; }
+      .dc-lay > .card { margin: 0; } .dc-load { grid-area: 1 / 1; } .dc-steps { grid-area: 2 / 1 / 4 / 2; } .dc-quality { grid-area: 1 / 2 / 3 / 3; } .dc-prev { grid-area: 3 / 2; }
+    }
   </style>
 </head>
 <body>
@@ -132,7 +140,8 @@
 <h1 class="edu-static-title" id="edu-static-title">ডেটা পরিষ্কারের ল্যাব</h1>
     <p class="edu-intro" data-i18n="intro">অগোছালো তালিকা ধাপে ধাপে পরিষ্কার করুন: বাড়তি স্পেস, একই সারি দুবার, নানা রকম তারিখ, মোবাইল নম্বর আর ₹ টাকা। ধাপগুলো একটা রেসিপি হিসেবে সেভ করুন আর পরের মাসের ফাইলে আবার চালান।</p>
 
-    <section class="card" aria-labelledby="h-load">
+    <div class="dc-lay">
+    <section class="card dc-load" data-edu-view="v_data" aria-labelledby="h-load">
       <h2 class="dc-h" id="h-load" data-i18n="h_load">1. আপনার ডেটা খুলুন</h2>
       <div class="row">
         <button class="btn" id="load-sample" type="button" data-i18n="load_sample">অগোছালো নমুনা</button>
@@ -149,7 +158,7 @@
       <p id="busy" class="muted" hidden data-i18n="loading"></p>
     </section>
 
-    <section class="card dc-sec" aria-labelledby="h-quality">
+    <section class="card dc-sec dc-quality" data-edu-view="v_data" aria-labelledby="h-quality">
       <h2 class="dc-h" id="h-quality" data-i18n="h_quality">2. ডেটার মান</h2>
       <div class="dc-scores" aria-live="polite">
         <div class="dc-score">
@@ -176,7 +185,7 @@
       <p class="tiny muted" data-i18n="quality_note">স্কোর = যে ঘরগুলোতে কোনো সমস্যা নেই তাদের ভাগ। সমস্যা মানে ফাঁকা মান, বাড়তি স্পেস, ঠিক রূপে না লেখা মান, বা পুরো একটা সারি দুবার।</p>
     </section>
 
-    <section class="card dc-sec" aria-labelledby="h-steps">
+    <section class="card dc-sec dc-steps" data-edu-view="v_steps" aria-labelledby="h-steps">
       <h2 class="dc-h" id="h-steps" data-i18n="h_steps">3. পরিষ্কারের ধাপ (আপনার রেসিপি)</h2>
       <div class="panel stack">
         <div class="dc-add">
@@ -199,7 +208,7 @@
       <p class="callout small" style="margin-top:12px" data-i18n-html="pipeline_note"></p>
     </section>
 
-    <section class="card dc-sec" aria-labelledby="h-preview">
+    <section class="card dc-sec dc-prev" data-edu-view="v_clean" aria-labelledby="h-preview">
       <h2 class="dc-h" id="h-preview" data-i18n="h_preview">4. পরিষ্কার ডেটা</h2>
       <div class="dc-bar">
         <div class="seg" id="view-seg" role="group">
@@ -228,6 +237,8 @@
       </div>
     </section>
 
+    </div>
+
     <details class="card dc-sec">
       <summary data-i18n="help"></summary>
       <ul>
@@ -239,7 +250,7 @@
         <li data-i18n="tip6">পরিষ্কারের পরে বাকি লাল ঘরগুলো দেখুন: কিছু মান (যেমন 5 অঙ্কের মোবাইল নম্বর) কম্পিউটার ঠিক করতে পারে না। একজন মানুষকে সেগুলো যাচাই করতে হবে।</li>
       </ul>
     </details>
-    <details class="card dc-sec">
+    <details class="card dc-sec" data-edu-pane="how">
       <summary data-i18n="words_title">জরুরি শব্দ: ভেতরে কী হচ্ছে</summary>
       <ul>
         <li data-i18n-html="w_dataset"></li>

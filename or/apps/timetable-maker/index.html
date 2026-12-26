@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/timetable-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/timetable-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/timetable-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/timetable-maker/">
@@ -343,10 +344,17 @@
       .psign { display: flex; gap: 40px; font-size: 9pt; }
       .psign span { border-top: 1px solid #000; padding-top: 3px; min-width: 42mm; text-align: center; }
     }
+    @media screen and (max-width: 760px) {      /* phones: the grid starts on the first screen; the subjects slide sideways in two rows */
+      .saved-note { display: none; } .bar { padding: 8px 10px; } .bar-row { flex-wrap: nowrap; } .bar-row label { display: none; } .bar-row select { flex: 1 1 auto; min-width: 0; }
+      #new-tt { flex: none; max-width: 46%; padding-inline: 10px; font-size: .9rem; white-space: normal; line-height: 1.2; }
+      #sample-note { font-size: .88rem; padding: 8px 12px; }
+      .palette { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); justify-content: start; overflow-x: auto; padding: 3px; }
+      #grid-card { padding: 10px 8px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ରୁଟିନ୍ ମେକର୍</h1>
     <p class="edu-intro no-print" data-i18n="intro">କିଛି ମିନିଟରେ ଶ୍ରେଣୀର ସାପ୍ତାହିକ ରୁଟିନ୍ ତିଆରି କରନ୍ତୁ: ଟାପ୍ କରି ପିରିଅଡ୍ ଭରନ୍ତୁ, ଶିକ୍ଷକଙ୍କ ସମୟ ଟକ୍କର ଧରନ୍ତୁ, ଏବେ କେଉଁ ପିରିଅଡ୍ ଚାଲିଛି ଦେଖନ୍ତୁ ଓ ରଙ୍ଗୀନ ପ୍ରିଣ୍ଟ କରନ୍ତୁ। ଛାତ୍ରଛାତ୍ରୀ ନିଜ ପାଠପଢ଼ା ରୁଟିନ୍ ମଧ୍ୟ ତିଆରି କରିପାରିବେ।</p>
     <div id="live" class="sr-only" aria-live="polite"></div>
@@ -376,7 +384,7 @@
 
       <!-- TIMETABLE -->
       <section class="tabpanel" id="p-grid" role="tabpanel" aria-labelledby="tab-grid">
-        <div class="card stack" id="grid-card">
+        <div class="card stack" id="grid-card" data-edu-view="tab_grid">
           <div class="toolbar">
             <div class="seg" id="mode-seg" role="group" data-i18n-aria-label="mode_label">
               <button type="button" id="mode-paint" data-mode="paint"><span aria-hidden="true">🖌</span> <span data-i18n="mode_paint">ଭରନ୍ତୁ</span></button>
@@ -400,7 +408,7 @@
           </div>
         </div>
 
-        <div class="card stack" id="subj-card">
+        <div class="card stack" id="subj-card" data-edu-view="subjects">
           <div class="row spread">
             <h2 class="mb0" data-i18n="subjects">ବିଷୟ</h2>
             <button type="button" class="btn" id="add-subj"><span aria-hidden="true">＋</span> <span data-i18n="add_subject">ବିଷୟ ଯୋଡ଼ନ୍ତୁ</span></button>
@@ -410,7 +418,7 @@
           <datalist id="teacher-dl" class="no-i18n"></datalist>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="share_title">
           <h2 class="mb0" data-i18n="share_title">ପ୍ରିଣ୍ଟ, ସେଭ୍ ଓ ସେୟାର୍</h2>
           <div class="row share-row">
             <button type="button" class="btn btn-primary" id="print-tt"><span aria-hidden="true">🖨</span> <span data-i18n="print_tt">ଏହି ରୁଟିନ୍ ପ୍ରିଣ୍ଟ କରନ୍ତୁ</span></button>

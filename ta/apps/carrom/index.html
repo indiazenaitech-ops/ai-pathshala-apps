@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/carrom/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/carrom/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/carrom/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/carrom/">
@@ -110,6 +111,24 @@
       .cr-wrap { display: block; }
       .cr-col > .card { margin-top: 10px; }
     }
+    /* the board and the controls for a shot in one screen: below each other on a phone, side by side on a laptop */
+    @media (max-width: 979px) {
+      .cr-stage { max-width: max(230px, calc(var(--edu-h) - var(--rest, 384px))); margin-inline: auto; }
+      .cr-status { margin: 0; } .cr-msg { margin: 0 0 4px; line-height: 1.35; min-height: 2.7em; }
+      .cr-ctrl { margin-top: 4px; gap: 0 10px; } .cr-ctrl input[type="range"] { min-height: 44px; } .cr-meter { height: 6px; } .cr-acts { margin-top: 8px; }
+    }
+    @media (min-width: 980px) {
+      .cr-wrap { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); }
+      .cr-play { display: grid; gap: 0 18px; grid-template-columns: minmax(0, max(320px, calc(var(--edu-h) - 124px))) minmax(220px, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
+      .cr-play > .cr-score { grid-column: 1 / -1; }
+      .cr-play > .cr-stage { grid-column: 1; grid-row: 2 / 7; align-self: start; width: 100%; }
+      .cr-play > :not(.cr-score, .cr-stage, h2) { grid-column: 2; }
+      .cr-ctrl { grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: dense; gap: 2px 10px; } .cr-ctrl output { grid-column: 2; } .cr-ctrl input[type="range"] { grid-column: 1 / -1; grid-row: auto; } .cr-ctrl label { font-weight: 700; } .cr-meter { grid-column: 1 / -1; } .cr-meter { margin-top: 2px; } .cr-ctrl > span { display: none; }
+      .cr-strike { flex: 1 1 100%; }
+    }
+    /* longer words, taller lines: a smaller board, so Strike stays in sight */
+    :root[lang="ur"] .cr-play { --rest: 420px; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .cr-play { --rest: 452px; }
+    @media (min-width: 980px) { .cr-play:fullscreen { grid-template-columns: min(58vw, calc(100vh - 106px)) minmax(240px, 420px); justify-content: center; align-content: start; } }
   </style>
 </head>
 <body>
@@ -155,12 +174,12 @@
             <span class="grow"></span>
             <button type="button" class="btn btn-sm" id="fs"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           </div>
-          <div class="cr-acts no-print">
+          <div class="cr-acts cr-opts no-print" data-edu-pane="settings">
             <label class="check"><input type="checkbox" id="guide" checked> <span data-i18n="guide">குறிக் கோடு</span></label>
             <label class="check"><input type="checkbox" id="paths"> <span data-i18n="paths">பாதைகளைக் காட்டு</span></label>
             <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">ஒலி</span></label>
           </div>
-          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint">ஸ்ட்ரைக்கரை உங்கள் கோட்டில் நகர்த்துங்கள். கவண் போல பின்னால் இழுத்து விடுங்கள். அல்லது போர்டில் தட்டிக் குறிவைத்து, வேகத்தைத் தேர்ந்து &quot;அடி&quot; அழுத்துங்கள்.</p>
+          <p class="small muted cr-hint no-print" id="hint" data-i18n="hint" data-edu-pane="how">ஸ்ட்ரைக்கரை உங்கள் கோட்டில் நகர்த்துங்கள். கவண் போல பின்னால் இழுத்து விடுங்கள். அல்லது போர்டில் தட்டிக் குறிவைத்து, வேகத்தைத் தேர்ந்து &quot;அடி&quot; அழுத்துங்கள்.</p>
         </section>
 
         <section class="card cr-phys" aria-labelledby="h-phys">
@@ -171,7 +190,7 @@
       </div>
 
       <div class="cr-col">
-        <section class="card" aria-labelledby="h-game">
+        <section class="card" aria-labelledby="h-game" data-edu-pane="settings">
           <h2 id="h-game" data-i18n="h_game">ஆட்டம்</h2>
           <div class="cr-set no-print">
             <div class="seg" role="group" data-i18n-aria-label="mode">
@@ -219,7 +238,7 @@
           <p class="small muted mb0" id="saved" data-i18n="saved_note">ஒவ்வொரு அடிக்கும் பிறகு ஆட்டம் இந்தச் சாதனத்திலேயே சேமிக்கப்படும், எனவே பக்கத்தை மூடிவிட்டுப் பிறகு தொடரலாம்.</p>
         </section>
 
-        <section class="card cr-rules" aria-labelledby="h-rules">
+        <section class="card cr-rules" aria-labelledby="h-rules" data-edu-pane="how">
           <h2 id="h-rules" data-i18n="h_rules">எங்கள் விதிகள்</h2>
           <ol>
             <li data-i18n="r1">வெள்ளை முதலில் உடைக்கும் (பிரேக்). ஒவ்வொரு போர்டிலும் மாறி மாறி உடைப்பதால் நிறங்களும் மாறும். பிரேக்கில் ஸ்ட்ரைக்கர் ஏதாவது காயைத் தொட வேண்டும் (3 வாய்ப்பு).</li><li data-i18n="r2">ஸ்ட்ரைக்கரை உங்கள் அடிக்கோட்டில் இரண்டு சிவப்பு வட்டங்களுக்கு நடுவே எங்கும் வைக்கலாம், காயின் மேல் அல்ல; முன்னோக்கி அடியுங்கள்.</li><li data-i18n="r3">உங்கள் காய் குழியில் விழுந்தால் மீண்டும் அடிக்கலாம். எதிர்ப்பக்கக் காய் விழுந்தால் அது குழியிலேயே இருக்கும், உங்கள் முறை முடியும்.</li><li data-i18n="r4">ராணி: அவளை விழவைத்த பிறகு அதே அடியில் அல்லது அடுத்த அடியில் உங்கள் காய் ஒன்றை விழவைத்து மூட (கவர்) வேண்டும். இல்லையென்றால் ராணி நடுவுக்குத் திரும்பும்.</li>

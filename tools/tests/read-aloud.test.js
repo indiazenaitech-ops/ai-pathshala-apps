@@ -167,13 +167,13 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   expect(await txt('#status') === t('st_paused', { i: '1', n: '3' }), 'status: paused at sentence 1 of 3, got ' + await txt('#status'));
   expect(await txt('#play-lbl') === t('b_resume'), 'play button offers Resume');
   const pausedWord = await page.$eval('#reader .w.on', (w) => +w.dataset.w);
-  await page.evaluate(() => { window.__ttsStep = 40; });
+  const before = await page.evaluate(() => { window.__ttsStep = 40; return window.__spoken.length; });
   await page.click('#play-btn');                                   // resume
-  await page.waitForTimeout(100);
-  sp = await spoken();
+  await page.waitForFunction((n) => window.__spoken.length > n, before, { timeout: 5000 });
+  const resumed = (await spoken())[before];                        // the first thing said after resume (a slow machine may be a sentence further by now)
   const words0 = ['Ravi', 'has', 'a', 'red', 'kite.'];
   const expectResume = words0.slice(pausedWord).join(' ');
-  expect(sp[sp.length - 1].text === expectResume, 'resume continues from word ' + pausedWord + ': "' + sp[sp.length - 1].text + '" vs "' + expectResume + '"');
+  expect(resumed.text === expectResume, 'resume continues from word ' + pausedWord + ': "' + resumed.text + '" vs "' + expectResume + '"');
   await waitState('done');
   sp = await spoken();
   expect(sp[sp.length - 1].text === 'Can you see it?', 'reading continued to the end after resume');

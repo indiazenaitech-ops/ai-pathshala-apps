@@ -566,6 +566,7 @@
   var TABS = ['ch', 'ak', 'dw', 'ice'];
   function showTab(name, focus) {
     S.tab = name; save();
+    ['ch', 'ak', 'dw'].forEach(function (k) { $('#' + k + '-setup').hidden = k !== name; });   /* on a phone they are in the Settings tab: only those of this game */
     TABS.forEach(function (k) {
       var b = $('#tab-' + k), on = k === name;
       b.setAttribute('aria-selected', on ? 'true' : 'false');

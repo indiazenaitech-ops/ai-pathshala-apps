@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/omr-sheet-maker/">
@@ -203,6 +204,14 @@
       .omr-page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
       .omr-page:last-child { break-after: auto; page-break-after: auto; }
     }
+    /* phones: the three tabs in one row, less air between the parts */
+    @media (max-width: 899px) {
+      #tabs { flex-wrap: nowrap; margin-bottom: 8px; } #tabs button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: .9rem; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+      #btnDemo + span { display: none; }
+      .mk-layout { gap: 10px; } .mk-layout > .stack > * { margin-top: 0; } .mk-layout > .stack { display: flex; flex-direction: column; gap: 10px; }
+      .mk-layout .edu-views { position: static; margin: 0; padding: 0; }
+      .mk-layout > .edu-view-off { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -224,12 +233,12 @@
     <section id="pane-make" role="tabpanel" aria-labelledby="tab-make" class="no-print">
       <div class="mk-layout">
         <div class="stack">
-          <div class="card stack">
+          <div class="card stack" data-edu-view="h_questions">
             <h2 data-i18n="h_presets">किसी परीक्षा के पैटर्न से शुरू करें</h2>
             <div class="row" id="presets"></div>
             <p class="small muted mb0" data-i18n="presets_note">परीक्षा का पैटर्न बदलता रहता है। प्रश्नों की संख्या, समय और अंकों के लिए नई आधिकारिक सूचना ज़रूर देखें।</p>
           </div>
-          <div class="card stack">
+          <div class="card stack" data-edu-view="h_questions">
             <h2 data-i18n="h_questions">प्रश्न</h2>
             <div class="two">
               <label class="field"><span data-i18n="f_count">प्रश्नों की संख्या (5 से 300)</span><input type="number" id="fCount" min="5" max="300" inputmode="numeric"></label>
@@ -248,7 +257,7 @@
               <div class="row"><button class="btn btn-sm" id="secAdd" type="button" data-i18n="sec_add">+ खंड जोड़ें</button><span id="secSum" class="small muted" aria-live="polite"></span></div>
             </div>
           </div>
-          <div class="card stack">
+          <div class="card stack" data-edu-view="h_header">
             <h2 data-i18n="h_header">शीट का ऊपरी हिस्सा</h2>
             <label class="field"><span data-i18n="f_school">स्कूल या कोचिंग का नाम</span><input type="text" id="fSchool" maxlength="160" data-i18n-placeholder="ph_school"></label>
             <label class="field"><span data-i18n="f_title">टेस्ट का नाम</span><input type="text" id="fTitle" maxlength="160" data-i18n-placeholder="ph_title"></label>
@@ -266,7 +275,7 @@
               <label class="digits"><span data-i18n="f_digits">रोल नंबर में अंक</span><input type="number" id="f_digits" min="2" max="12" inputmode="numeric"></label>
             </fieldset>
           </div>
-          <div class="card stack">
+          <div class="card stack" data-edu-view="h_print">
             <h2 data-i18n="h_print">प्रिंट</h2>
             <div class="field"><span id="lblCopies" data-i18n="f_copies">एक A4 पेज पर शीट</span>
               <div class="seg" role="group" aria-labelledby="lblCopies" id="segCopies"><button type="button" data-v="1" data-i18n="copies_1">1 शीट</button><button type="button" data-v="2" data-i18n="copies_2">2 शीट</button></div></div>
@@ -278,7 +287,7 @@
             <p class="small muted mb0" data-i18n="print_tip">प्रिंट विंडो में A4, पोर्ट्रेट, स्केल 100% (या &quot;Actual size&quot;) चुनें और &quot;Headers and footers&quot; बंद करें। PDF के लिए &quot;Save as PDF&quot; चुनें।</p>
           </div>
         </div>
-        <div class="mk-prev stack">
+        <div class="mk-prev stack" data-edu-view="h_print">
           <div class="row spread"><strong data-i18n="h_preview">झलक</strong><span id="pvInfo" class="small muted" aria-live="polite"></span></div>
           <div id="preview" class="pv"></div>
         </div>

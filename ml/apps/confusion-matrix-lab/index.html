@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/confusion-matrix-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/confusion-matrix-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/confusion-matrix-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/confusion-matrix-lab/">
@@ -200,6 +201,14 @@
       .ws-key th, .ws-key td { border: 1px solid #999; padding: 6px 8px; text-align: start; }
       .ws-cm { max-width: 520px; }
     }
+    .lab-main > * { margin-top: 0 !important; } #metrics-card, #which-card, #items-details { grid-column: 1 / -1; min-width: 0; }
+    @media (max-width: 899px) {
+      .tabs { margin-bottom: 8px; } .lab-main { gap: 8px; } .lab-main .edu-views { margin: 0; } #panel-explore > * + * { margin-top: 8px; }
+      #scen-card, #lab-card { padding: 10px 12px; } #scen-card > * + *, #lab-card > * + * { margin-top: 8px; }
+      #scen-card .scen-list { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding: 2px 12px; } #scen-card .scen-list .chip { flex: none; } #scen-card .h-sm { display: none; }
+      .metrics { grid-template-columns: minmax(0, 1fr); gap: 8px; } .lab-tools .btn-sm { min-height: 40px; }
+    }
+    @media (max-width: 899px) { #scen-question { font-size: 1.1rem; } #insight { padding: 8px 10px; font-size: .95rem; } .lab-main #lab-card { font-size: .95rem; } }
   </style>
 </head>
 <body>
@@ -225,7 +234,7 @@
             <h2 id="scen-question"></h2>
             <p class="small muted mb0" id="scen-score"></p>
           </div>
-          <div class="lab-tools">
+          <div data-edu-pane="settings" class="lab-tools">
             <button type="button" class="btn btn-sm" id="new-data"><span aria-hidden="true">🔀</span> <span data-i18n="new_data">പുതിയ ടെസ്റ്റ് ഡാറ്റ</span></button>
             <button type="button" class="btn btn-sm" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
             <button type="button" class="btn btn-sm btn-danger" id="reset-all" data-i18n="reset"></button>
@@ -254,20 +263,19 @@
           <p class="small mb0 dot-info" id="dot-info" aria-live="polite"></p>
           <div class="callout" id="insight" aria-live="polite"></div>
         </div>
-        <div class="card stack" id="cm-card">
+        <div data-edu-view="matrix_title" class="card stack" id="cm-card">
           <h2 class="mb0" data-i18n="matrix_title">കൺഫ്യൂഷൻ മാട്രിക്സ്</h2>
           <p class="small muted mb0" data-i18n="matrix_note">വരികൾ = AI എന്ത് പ്രവചിച്ചു. നിരകൾ = യഥാർഥത്തിൽ എന്തായിരുന്നു. (CBSE പുസ്തകത്തിലെ അതേ ക്രമീകരണം.)</p>
           <div class="scroll-x"><table class="cm" id="cm"></table></div>
           <p class="small muted mb0" id="cm-totals"></p>
         </div>
-      </div>
 
-      <div class="card stack" id="metrics-card">
+      <div data-edu-view="v_scores" class="card stack" id="metrics-card">
         <h2 class="mb0" data-i18n="metrics_title">ഈ മോഡൽ എത്ര നല്ലതാണ്?</h2>
         <div class="metrics" id="metrics"></div>
       </div>
 
-      <div class="card stack" id="which-card">
+      <div data-edu-view="v_mistakes" class="card stack" id="which-card">
         <h2 class="mb0" data-i18n="which_title">ഇവിടെ ഏത് തെറ്റാണ് കൂടുതൽ മോശം?</h2>
         <div class="which-grid">
           <div class="which-box k-fp"><b data-i18n="fp_is">ഫോൾസ് പോസിറ്റീവ് (FP) = തെറ്റായ അലാറം</b><p id="which-fp"></p></div>
@@ -276,10 +284,11 @@
         <p class="callout accent mb0" id="which-why"></p>
       </div>
 
-      <details class="card" id="items-details">
+      <details data-edu-view="v_mistakes" class="card" id="items-details">
         <summary id="items-summary"></summary>
         <div class="scroll-x" style="margin-top:10px"><table class="table items-table" id="items-table"></table></div>
       </details>
+      </div>
     </section>
 
     <!-- ============ LEARN ============ -->

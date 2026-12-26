@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ai-ethics-dilemmas/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ai-ethics-dilemmas/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ai-ethics-dilemmas/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/ai-ethics-dilemmas/">
@@ -209,6 +210,14 @@
       .present-exit { display: none !important; }
       @page { margin: 12mm; }
     }
+    .tool-more { display: flex; flex-wrap: wrap; gap: 8px; } .presenting .edu-views { display: none !important; } .presenting .board > .edu-view-off { display: grid !important; }
+    @media (max-width: 899px) {
+      .toolbar { gap: 8px; padding: 10px; margin-bottom: 0; } .nav-row { gap: 8px; } .nav-group { flex-basis: 100%; }
+      .board { gap: 0; } .below { margin-top: 0; } .scene { padding: 12px; }
+      .scene-icon { width: 48px; height: 48px; font-size: 1.7rem; border-radius: 12px; } .scene-title { margin-top: 2px; } .pchips { margin: 10px 0; }
+      .story { font-size: 1.05rem; line-height: 1.6; margin-bottom: 12px; padding: 10px 12px; }
+      .opts { gap: 8px; } .opt { gap: 4px 10px; padding: 8px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -226,9 +235,11 @@
         </div>
         <div class="tool-group">
           <button class="btn btn-accent" id="randomBtn" type="button" data-i18n-title="random_hint"><span aria-hidden="true">🎲</span> <span data-i18n="random_card">कोणतेही एक कार्ड</span></button>
+          <div class="tool-more tool-extra" data-edu-pane="settings">
           <button class="btn tool-extra" id="presentBtn" type="button"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           <button class="btn tool-extra" id="printBtn" type="button"><span aria-hidden="true">🖨️</span> <span data-i18n="print"></span></button>
           <button class="btn btn-danger tool-extra" id="resetBtn" type="button" data-i18n="reset"></button>
+          </div>
           <button class="btn btn-primary present-exit" id="exitPresentBtn" type="button" hidden><span aria-hidden="true">✕</span> <span data-i18n="exit_present">पूर्ण स्क्रीनमधून बाहेर</span></button>
         </div>
       </div>
@@ -239,7 +250,7 @@
     </section>
 
     <div class="board">
-      <article class="card scene" id="scene">
+      <article data-edu-view="v_vote" class="card scene" id="scene">
         <div class="scene-head">
           <div class="scene-icon" id="sceneIcon" aria-hidden="true"></div>
           <div class="grow">
@@ -262,7 +273,7 @@
         </div>
       </article>
 
-      <div class="side">
+      <div data-edu-view="v_talk" class="side">
         <section class="card" id="discussCard">
           <h3 class="step" data-step="2" data-i18n="discuss_title">लहान गटांमध्ये चर्चा करा</h3>
           <ol class="qlist" id="questions"></ol>
@@ -294,7 +305,7 @@
     </div>
 
     <div class="below">
-      <section class="card" id="principlesCard">
+      <section data-edu-pane="how" class="card" id="principlesCard">
         <h2 data-i18n="principles_title">जबाबदार AI ची 6 तत्त्वे</h2>
         <div class="callout">
           <strong data-i18n="inside_title">AI मुळे हे प्रश्न का निर्माण होतात?</strong>
@@ -303,7 +314,7 @@
         <div class="ptiles" id="ptiles"></div>
       </section>
 
-      <section class="card" id="cardsCard">
+      <section data-edu-view="all_cards" class="card" id="cardsCard">
         <h2 data-i18n="all_cards">सर्व कार्ड</h2>
         <div class="row filters" id="filters" role="group" data-i18n-aria-label="show_about"></div>
         <div class="tiles" id="tiles"></div>

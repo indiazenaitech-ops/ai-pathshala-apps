@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/qlearning-robot/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/qlearning-robot/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/qlearning-robot/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/qlearning-robot/">
@@ -64,7 +65,7 @@
     .ql-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .ql-ctrl .btn { flex: 1 1 auto; }
     #btn-episode { min-width: 9.5rem; }
-    #btn-episode[aria-pressed="true"], #btn-play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #btn-episode[aria-pressed="true"], #btn-play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
     .ql-ctrl2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
     .ql-ctrl2 .lbl { font-size: .85rem; color: var(--muted); font-weight: 700; }
     .ql-ctrl2 .seg button { min-height: 38px; padding: 6px 12px; }
@@ -178,15 +179,23 @@
       .print-head { margin-bottom: 10px; }
     }
     .print-line { display: none; }
+    .edu-views ~ .ql-results, .edu-views ~ #calc { margin-top: 0; }
+    @media (max-width: 899px) {
+      .ql-stage { gap: 8px; } .ql-stage.card { padding: 10px; } .stats { gap: 5px; } .stat { padding: 4px 6px; } .stat .num { font-size: 1.1rem; }
+      #board { width: min(100%, calc(var(--edu-h) - 440px)); min-width: 260px; } .ql-msg { min-height: 0; padding: 8px 10px; font-size: .95rem; }
+    }
+    @media (max-width: 899px) {
+      .edu-sheet .push { display: flex; gap: 8px; } .ql-ctrl { gap: 6px; } .ql-ctrl .btn { padding: 6px 10px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಬಹುಮಾನದಿಂದ ಕಲಿಯುವ ರೋಬೋಟ್</h1>
     <p class="edu-intro" data-i18n="intro">ಒಂದು ರೋಬೋಟ್ ಪ್ರಯತ್ನ ಮತ್ತು ತಪ್ಪುಗಳಿಂದ ನಿಧಿಯನ್ನು ಹುಡುಕಲು ಹೇಗೆ ಕಲಿಯುತ್ತದೆ ನೋಡಿ. ಇದೇ ರೀಇನ್‌ಫೋರ್ಸ್‌ಮೆಂಟ್ ಲರ್ನಿಂಗ್: ಯಾರೂ ಅದಕ್ಕೆ ದಾರಿ ತೋರಿಸುವುದಿಲ್ಲ, ಅದಕ್ಕೆ ಬಹುಮಾನ ಮತ್ತು ಶಿಕ್ಷೆ ಮಾತ್ರ ಸಿಗುತ್ತದೆ.</p>
     <div class="print-only print-head"><h2 class="mb0" data-i18n="app_title">ಬಹುಮಾನದಿಂದ ಕಲಿಯುವ ರೋಬೋಟ್</h2><p class="mb0" id="print-sum"></p></div>
 
-    <div class="ql" id="ql">
+    <div data-edu-view="v_board" class="ql" id="ql">
       <!-- ============ the board ============ -->
       <section class="card ql-stage" aria-labelledby="board-h">
         <h2 id="board-h" class="mb0" hidden data-i18n="board_title">ಚೌಕಗಳ ಜಗತ್ತು</h2>
@@ -216,7 +225,7 @@
             <button type="button" data-speed="normal" data-i18n="speed_normal">ಸಾಮಾನ್ಯ</button>
             <button type="button" data-speed="fast" data-i18n="speed_fast">ವೇಗ</button>
           </div>
-          <div class="push">
+          <div data-edu-pane="settings" class="push">
             <button type="button" class="btn btn-sm" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
             <button type="button" class="btn btn-sm" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
           </div>
@@ -225,7 +234,7 @@
       </section>
 
       <!-- ============ side panel ============ -->
-      <aside class="ql-side">
+      <aside data-edu-pane="settings" class="ql-side">
         <section class="card stack" aria-labelledby="world-h">
           <h2 id="world-h" data-i18n="world_title">ಜಗತ್ತು</h2>
           <div>
@@ -295,7 +304,7 @@
     </div>
 
     <!-- ============ results ============ -->
-    <div class="grid-2 ql-results">
+    <div data-edu-view="v_results" class="grid-2 ql-results">
       <section class="card stack" aria-labelledby="chart-h">
         <h2 id="chart-h" data-i18n="chart_title">ಪ್ರತಿ ಎಪಿಸೋಡ್‌ನ ಒಟ್ಟು ಬಹುಮಾನ</h2>
         <canvas id="chart" role="img" data-i18n-aria-label="chart_title"></canvas>
@@ -319,7 +328,7 @@
     </div>
 
     <!-- ============ learn ============ -->
-    <section class="card stack page-sec" aria-labelledby="learn-h">
+    <section data-edu-pane="how" class="card stack page-sec" aria-labelledby="learn-h">
       <h2 id="learn-h" data-i18n="learn_title">ಒಳಗೆ ಏನಾಗುತ್ತಿದೆ?</h2>
       <div class="learn-grid">
         <div class="learn-box"><h3><span aria-hidden="true">🤖</span> <span data-i18n="l1_t">ಏಜೆಂಟ್</span></h3><p data-i18n="l1">ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾ ಕಲಿಯುವುದು. ಇಲ್ಲಿ ಅದು ರೋಬೋಟ್. ವಿಡಿಯೋ ಗೇಮ್‌ನಲ್ಲಾದರೆ ಅದು ಕಂಪ್ಯೂಟರ್ ಆಟಗಾರ.</p></div>
@@ -335,7 +344,7 @@
     </section>
 
     <!-- ============ by hand ============ -->
-    <section class="card stack page-sec" id="calc" aria-labelledby="calc-h">
+    <section data-edu-view class="card stack page-sec" id="calc" aria-labelledby="calc-h">
       <h2 id="calc-h" data-i18n="calc_title">ಒಂದು ಅಪ್‌ಡೇಟ್ ಕೈಯಾರೆ ಮಾಡಿ ನೋಡಿ</h2>
       <p class="small mb0" data-i18n="calc_intro">ಈ ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ Q-ಲರ್ನಿಂಗ್ ನಿಯಮ ಬಳಸಿ. ಮೊದಲು ಆವರಣದೊಳಗಿನದನ್ನು ಲೆಕ್ಕ ಹಾಕಿ, ನಂತರ ಹೊಸ Q.</p>
       <div class="calc-given" id="calc-given"></div>
@@ -353,7 +362,7 @@
     </section>
 
     <!-- ============ quiz ============ -->
-    <section class="card stack page-sec" id="quiz" aria-labelledby="quiz-h">
+    <section data-edu-pane="how" class="card stack page-sec" id="quiz" aria-labelledby="quiz-h">
       <div class="row spread">
         <h2 id="quiz-h" class="mb0" data-i18n="quiz_title">ಸಣ್ಣ ರಸಪ್ರಶ್ನೆ</h2>
         <div class="row">

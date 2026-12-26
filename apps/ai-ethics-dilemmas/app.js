@@ -90,7 +90,7 @@
     renderTiles();
     renderPrint(false);
     if (changed) {
-      var sc = $('#scene');
+      var sc = $('#scene'); EDU.pane.reveal(sc);
       sc.classList.remove('enter'); void sc.offsetWidth; sc.classList.add('enter');
     }
     if (opts && opts.scroll) {
@@ -367,7 +367,7 @@
     PRINCIPLES.forEach(function (p) {
       box.appendChild(el('button', {
         class: 'ptile', type: 'button', style: { '--pc': 'var(' + PR[p].c + ')' }, 'data-p': p,
-        onclick: function () { setFilter(p); var cc = $('#cardsCard'); if (cc.scrollIntoView) cc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        onclick: function () { setFilter(p); var cc = $('#cardsCard'); EDU.pane.reveal(cc); if (cc.scrollIntoView) cc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       },
         el('span', { class: 'pt-icon', 'aria-hidden': 'true', text: PR[p].icon }),
         el('span', { class: 'pt-name', text: pName(p) }),

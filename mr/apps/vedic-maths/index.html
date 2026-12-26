@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/vedic-maths/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/vedic-maths/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/vedic-maths/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/vedic-maths/">
@@ -146,6 +147,19 @@
     body.vm-present .vm-clock { font-size: 2.2rem; }
 
     /* ---------- print: only the worksheet ---------- */
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    /* a sheet to print is white paper on the screen too */
+    .vm-ws-sheet { --bg: #fff; --surface: #fff; --surface-2: #f5f3ee; --surface-3: #e9e6de; --text: #121418; --muted: #55585f; --border: #c9c5bb;
+      --primary: #c2410c; --primary-ink: #fff; --primary-soft: #ffeddc; --accent: #0e6e7e; --accent-soft: #dcf0f1; --success: #15803d; --success-soft: #dcfce7; --danger: #b42318; --danger-soft: #fee4e2;
+      --warning: #a15c07; --warning-soft: #fef0c7; --info: #0b69a3; --info-soft: #e0f2fe; --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #8a6b00; --c7: #1971c2; --c8: #868e96;
+      background: #fff; color: var(--text); color-scheme: light; }
+    @media screen and (max-width: 899px) {
+      .vm-topline { margin-bottom: 8px; } .vm-layout { gap: 10px; } .vm-layout > .card { padding: 12px; } .vm-side h2 { margin-bottom: 8px; } .vm-how { margin-top: 12px; }
+      #picker { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .vm-pick { flex: none; width: auto; max-width: 74vw; }
+      .vm-controls { margin: 6px 0 8px; } .vm-tag { margin-block: 0 4px; }
+    }
+
     @media print {
       body.vm-print-ws #app > :not(.vm-layout), body.vm-print-ws .vm-side, body.vm-print-ws .vm-tabs, body.vm-print-ws .vm-head, body.vm-print-ws .vm-tag,
       body.vm-print-ws .vm-controls, body.vm-print-ws .vm-tab:not(#tab-worksheet), body.vm-print-ws .vm-ws-ctl, body.vm-print-ws .vm-ws-intro { display: none !important; }
@@ -159,6 +173,10 @@
       .vm-ws-keywrap details, .vm-ws-keywrap[open] { display: block; }
       .vm-ws-keywrap summary { list-style: none; }
       .vm-ws-key { display: block !important; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
     }
   </style>
 </head>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/renewal-reminder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/renewal-reminder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/renewal-reminder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/renewal-reminder/">
@@ -74,7 +75,7 @@
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">নবীকরণ রিমাইন্ডার</h1>
     <p class="edu-intro" data-i18n="intro">ফ্রি ট্রায়াল, সাবস্ক্রিপশন, ওয়ারেন্টি, বিমা, নথি: প্রতিটি তারিখ একবার লিখুন, সামনে কী আসছে দেখুন, আর মনে করানোর জন্য ক্যালেন্ডারে যোগ করুন।</p>
-    <section class="card">
+    <section class="card" data-edu-view="add">
       <h2 data-i18n="add_q">কী যোগ করতে চান?</h2>
       <div class="kinds"><button class="btn" data-new="trial" data-i18n="k_trial">ফ্রি ট্রায়াল</button><button class="btn" data-new="sub" data-i18n="k_sub">সাবস্ক্রিপশন বা প্ল্যান</button><button class="btn" data-new="warranty" data-i18n="k_warranty">ওয়ারেন্টি</button><button class="btn" data-new="doc" data-i18n="k_doc">নথি বা বিমা</button></div>
       <form id="form" class="stack" novalidate hidden style="margin-top:16px">
@@ -92,12 +93,12 @@
       </form>
     </section>
     <div class="two">
-      <section class="card next"><h2 data-i18n="next_h">সামনে আসছে</h2><div id="next"></div></section>
-      <section class="card" id="money"><div class="row spread"><h2 data-i18n="next12">আগামী 12 মাসের পেমেন্ট</h2><select id="cur" class="no-i18n" data-i18n-aria-label="currency"></select></div><div id="sums"></div><div id="months" style="margin-top:14px"></div></section>
+      <section class="card next" data-edu-view="add"><h2 data-i18n="next_h">সামনে আসছে</h2><div id="next"></div></section>
+      <section class="card" id="money" data-edu-view="vw_list"><div class="row spread"><h2 data-i18n="next12">আগামী 12 মাসের পেমেন্ট</h2><select id="cur" class="no-i18n" data-i18n-aria-label="currency"></select></div><div id="sums"></div><div id="months" style="margin-top:14px"></div></section>
     </div>
-    <div class="tools"><h2 data-i18n="list_h">আপনার তালিকা</h2><input id="q" type="search" data-i18n-placeholder="search" data-i18n-aria-label="search"><select id="show" data-i18n-aria-label="list_h"></select><button class="btn" id="btn-ics" data-i18n="ics_all">সব তারিখ ক্যালেন্ডার ফাইলে</button><button class="btn" id="btn-clear" data-i18n="reset"></button></div>
-    <ul id="list"></ul>
-    <p id="none" class="muted" data-i18n="none">এখানে দেখানোর কিছু নেই।</p>
+    <div class="tools" data-edu-view="vw_list"><h2 data-i18n="list_h">আপনার তালিকা</h2><input id="q" type="search" data-i18n-placeholder="search" data-i18n-aria-label="search"><select id="show" data-i18n-aria-label="list_h"></select><button class="btn" id="btn-ics" data-i18n="ics_all">সব তারিখ ক্যালেন্ডার ফাইলে</button><button class="btn" id="btn-clear" data-i18n="reset"></button></div>
+    <ul id="list" data-edu-view="vw_list"></ul>
+    <p id="none" class="muted" data-edu-view="vw_list" data-i18n="none">এখানে দেখানোর কিছু নেই।</p>
     <div id="undo" class="callout row spread" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" data-i18n="undo">ফিরিয়ে নিন</button></div>
     <p class="muted" data-i18n="note_dev" style="margin-top:14px">তালিকা শুধু এই ডিভাইসে সেভ থাকে। এই পেজ নিজে থেকে ঘণ্টা বাজাতে পারে না, তাই তারিখগুলো ক্যালেন্ডারে যোগ করুন।</p>
     <details class="card help">

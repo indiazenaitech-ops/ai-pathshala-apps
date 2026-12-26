@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">ଆପଣଙ୍କ ରାଜ୍ୟ / କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">ଏହା କେତେ ବଡ଼?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">ମାପ: କ୍ରିକେଟ ପିଚ୍ 22 ଗଜ × 10 ଫୁଟ (660 ବର୍ଗଫୁଟ), ବ୍ୟାଡମିଣ୍ଟନ କୋର୍ଟ 13.4 ମି × 6.1 ମି, 2BHK ଫ୍ଲାଟ ପ୍ରାୟ 900 ବର୍ଗଫୁଟ, କବାଡି ପଡ଼ିଆ 13 ମି × 10 ମି, ଫୁଟବଲ ପଡ଼ିଆ 105 ମି × 68 ମି।</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">ସେହି ଜମି ସବୁ ଏକକରେ</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">ମନେରଖନ୍ତୁ: ବିଘା, କଠା, ନାଲି ଭଳି ପୁରୁଣା ମାପ ରାଜ୍ୟ ଅନୁସାରେ, ଏପରିକି ଜିଲ୍ଲା ଅନୁସାରେ ମଧ୍ୟ ଅଲଗା। ଦଲିଲ କିମ୍ବା ରେଜିଷ୍ଟ୍ରି ପାଇଁ ଆପଣଙ୍କ ଜମି ରେକର୍ଡ (ଖତିୟାନ / ROR, ପଟ୍ଟା) କୁ ହିଁ ମାନନ୍ତୁ ଓ ତହସିଲ ଅଫିସରେ ପଚାରନ୍ତୁ।</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">ମନେରଖନ୍ତୁ: ବିଘା, କଠା, ନାଲି ଭଳି ପୁରୁଣା ମାପ ରାଜ୍ୟ ଅନୁସାରେ, ଏପରିକି ଜିଲ୍ଲା ଅନୁସାରେ ମଧ୍ୟ ଅଲଗା। ଦଲିଲ କିମ୍ବା ରେଜିଷ୍ଟ୍ରି ପାଇଁ ଆପଣଙ୍କ ଜମି ରେକର୍ଡ (ଖତିୟାନ / ROR, ପଟ୍ଟା) କୁ ହିଁ ମାନନ୍ତୁ ଓ ତହସିଲ ଅଫିସରେ ପଚାରନ୍ତୁ।</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">ସମ୍ପ୍ରତି</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">ପ୍ଲଟ କିଣୁଛନ୍ତି? କାଗଜର ମାପ ଲେଖନ୍ତୁ, ରାଜ୍ୟ ବାଛନ୍ତୁ ଓ ତାକୁ ବର୍ଗଫୁଟ, ଗଜ ଓ ଏକରରେ ଦେଖନ୍ତୁ। &quot;ଦାମ&quot;ରେ ଦର ଲେଖି ମୋଟ ଟଙ୍କା ଲକ୍ଷ-କୋଟିରେ ଦେଖନ୍ତୁ ଓ ଦୁଇଟି ପ୍ଲଟର ପ୍ରତି ବର୍ଗଫୁଟ ଦର ମିଳାନ୍ତୁ।</li><li data-i18n="tip_farmer">କୃଷକମାନେ: ଆପଣଙ୍କ ଡିସମିଲ କିମ୍ବା ଏକର ବାଛନ୍ତୁ ଓ ସେହି ଜମି ହେକ୍ଟରରେ ଦେଖନ୍ତୁ (ସରକାରୀ ଯୋଜନା ଓ ରେକର୍ଡରେ ପ୍ରାୟ ହେକ୍ଟର ଥାଏ)।</li><li data-i18n="tip_custom">ଆପଣଙ୍କ ଗାଁର ବିଘା (କିମ୍ବା ଅନ୍ୟ ମାପ) ଅଲଗା ହେଲେ &quot;ମୋ ନିଜ ମାପ&quot; ବାଛନ୍ତୁ ଓ ତାହା କେତେ ବର୍ଗଫୁଟ ଲେଖନ୍ତୁ। ଆପ୍ ତାହା ମନେ ରଖେ।</li><li data-i18n="tip_plot">ବଙ୍କା ବାହୁ ଥିବା ପ୍ଲଟ? &quot;ଚାରି ବାହୁ&quot; ବାଛନ୍ତୁ ଓ ଫିତାରେ ଚାରିଟି ବାହୁ ଓ ଗୋଟିଏ କର୍ଣ୍ଣ ମାପନ୍ତୁ। ଆପ୍ ତାକୁ ଦୁଇଟି ତ୍ରିଭୁଜରେ ଭାଗ କରି ଯୋଡ଼ିଦିଏ।</li><li data-i18n="tip_class">ଶ୍ରେଣୀ କାର୍ଯ୍ୟ: ଦଳ ଦଳ ହୋଇ ଫିତାରେ ସ୍କୁଲ ପଡ଼ିଆ ବା ଶ୍ରେଣୀଗୃହ ମାପ। ତାର କ୍ଷେତ୍ରଫଳ ବାହାର କର, କ୍ରିକେଟ ପିଚ୍ ସହ ତୁଳନା କର ଓ ଦେଖ ଏମିତି କେତୋଟି ପଡ଼ିଆରେ ଏକ ଏକର ହୁଏ।</li><li data-i18n="tip_share">ଫଳାଫଳ କପି କରନ୍ତୁ ବା WhatsAppରେ ପଠାନ୍ତୁ। ଲିଙ୍କ୍ ଅନ୍ୟ ଫୋନରେ ସେହି ହିସାବ ଖୋଲେ।</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

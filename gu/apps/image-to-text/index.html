@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/image-to-text/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/image-to-text/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/image-to-text/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/image-to-text/">
@@ -73,7 +74,7 @@
       background: var(--primary); color: var(--primary-ink); font-size: .75rem; font-weight: 800; display: grid; place-items: center;
       font-family: system-ui, "Segoe UI", Roboto, sans-serif; line-height: 1;
     }
-    .it-done-mark { position: absolute; inset-inline-end: 4px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--success); color: #fff; font-size: .8rem; display: grid; place-items: center; line-height: 1; }
+    .it-done-mark { position: absolute; inset-inline-end: 4px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--success); color: var(--surface); font-size: .8rem; display: grid; place-items: center; line-height: 1; }
     .it-thumb-x {
       position: absolute; top: -8px; inset-inline-end: -8px; width: 30px; height: 30px; border-radius: 50%; padding: 0;
       border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: .95rem; line-height: 1;
@@ -173,6 +174,8 @@
       #printArea { display: block !important; }
       body { background: #fff; }
     }
+    .it-privacy { margin: 0 0 8px; font-size: .92rem; }
+    @media screen and (max-width: 899px) { #editEmpty .it-empty-box { border: 0; padding: 0; margin-top: 2px; } #editEmpty .it-empty-ic { display: none; } .it-col { gap: 12px; } .it-grid { gap: 12px; } .it-col > .card { padding: 14px; } .it-drop { padding: 12px; } }
   </style>
 </head>
 <body>
@@ -180,9 +183,9 @@
 <h1 class="edu-static-title" id="edu-static-title">ઇમેજમાંથી ટેક્સ્ટ (OCR)</h1>
     <p class="edu-intro" data-i18n="intro">ફોટો, સ્ક્રીનશૉટ અને સ્કેન કરેલી PDF ને એવા ટેક્સ્ટમાં ફેરવો જેને તમે બદલી, કૉપિ અને શેર કરી શકો. 12 ભારતીય ભાષાઓમાં, સીધું તમારા ડિવાઇસ પર.</p>
 
-    <div class="callout success it-privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">તમારી ફાઇલો ક્યારેય આ ડિવાઇસની બહાર જતી નથી.</strong> <span data-i18n="privacy_body">આધાર કાર્ડ, બિલ, નોટિસ અને કરારપત્રો તમારા બ્રાઉઝરની અંદર જ વંચાય છે. કંઈ અપલોડ થતું નથી, જ્યારે મોટાભાગની મફત OCR વેબસાઇટ્સ ફાઇલ અપલોડ કરે છે.</span></p>
+    <p class="it-privacy"><span aria-hidden="true">🔒</span> <strong data-i18n="privacy_title">તમારી ફાઇલો ક્યારેય આ ડિવાઇસની બહાર જતી નથી.</strong></p>
+    <div class="card" data-edu-pane="how">
+      <p class="mb0"><span data-i18n="privacy_body">આધાર કાર્ડ, બિલ, નોટિસ અને કરારપત્રો તમારા બ્રાઉઝરની અંદર જ વંચાય છે. કંઈ અપલોડ થતું નથી, જ્યારે મોટાભાગની મફત OCR વેબસાઇટ્સ ફાઇલ અપલોડ કરે છે.</span></p>
     </div>
 
     <div class="it-grid">
@@ -289,7 +292,7 @@
             <div><button class="btn btn-sm" id="retryBtn" type="button" data-i18n="try_again"></button></div>
           </div>
           <p class="small muted mb0" id="firstTime" data-i18n="first_time">પહેલી વાર એન્જિન (1.4 MB) અને દરેક ભાષા (1–3 MB) એક વાર ડાઉનલોડ થાય છે. પછી તે ઑફલાઇન પણ ચાલે છે.</p>
-          <div class="callout warning small">
+          <div class="callout warning small" data-edu-pane="how">
             <strong data-i18n="honest_title">આટલું જાણી લો</strong>
             <ul class="it-honest">
               <li><span aria-hidden="true">✅</span><span data-i18n="honest_good">સારું ચાલે છે: છાપેલું અંગ્રેજી અને હિન્દી, સ્પષ્ટ સ્કેન અને સ્ક્રીનશૉટ.</span></li>

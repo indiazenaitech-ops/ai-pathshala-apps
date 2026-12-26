@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/passport-photo-sheet/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/passport-photo-sheet/">
@@ -59,6 +60,7 @@
       #printBox { display: block !important; margin: 0; padding: 0; }
       #printBox img { display: block; margin: 0; }
     }
+    .grid-2 + .card { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -66,10 +68,10 @@
 <h1 class="edu-static-title" id="edu-static-title">पासपोर्ट फोटो शीट मेकर</h1>
     <p class="edu-intro" data-i18n="intro">एक फोटो से पासपोर्ट साइज़ फोटो की छापने लायक शीट बनाइए। आपकी फोटो इसी डिवाइस पर रहती है, कहीं अपलोड नहीं होती।</p>
 
-    <div class="callout warning" id="rulesNote" data-i18n="rules_note">हर फॉर्म के फोटो के नियम अलग होते हैं (साइज़, बैकग्राउंड, चेहरा कितना बड़ा हो)। अपने फॉर्म की आधिकारिक सूचना ज़रूर पढ़ें और वही साइज़ चुनें जो उसमें लिखा है। यह टूल सिर्फ़ आपके चुने हुए साइज़ में छापता है।</div>
+    <div class="callout warning" id="rulesNote" data-i18n="rules_note" data-edu-pane="how">हर फॉर्म के फोटो के नियम अलग होते हैं (साइज़, बैकग्राउंड, चेहरा कितना बड़ा हो)। अपने फॉर्म की आधिकारिक सूचना ज़रूर पढ़ें और वही साइज़ चुनें जो उसमें लिखा है। यह टूल सिर्फ़ आपके चुने हुए साइज़ में छापता है।</div>
 
     <div class="grid-2">
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_photo">
         <h2 class="pps-h" data-i18n="crop_title">1. फोटो और क्रॉप</h2>
         <div class="row">
           <button class="btn btn-primary" id="choose" data-i18n="choose_photo">फोटो चुनें</button>
@@ -86,10 +88,10 @@
           <button class="btn btn-sm btn-ghost" id="recenter" data-i18n="recenter">बीच में</button>
         </div>
         <p class="muted small" data-i18n="crop_hint">फोटो को खींचकर खिसकाएँ। ज़ूम के लिए स्लाइडर चलाएँ। चेहरा बिंदीदार गोले के अंदर रखें और सिर के ऊपर थोड़ी जगह छोड़ें।</p>
-        <p class="muted small" data-i18n="bg_hint">बैकग्राउंड वैसा ही रहता है जैसा आपकी फोटो में है। सादा बैकग्राउंड चाहिए तो पहले इसी साइट के Background Remover टूल से बनाएँ, चित्र सेव करें, फिर यहाँ खोलें।</p>
+        <p class="muted small" data-i18n="bg_hint" data-edu-pane="how">बैकग्राउंड वैसा ही रहता है जैसा आपकी फोटो में है। सादा बैकग्राउंड चाहिए तो पहले इसी साइट के Background Remover टूल से बनाएँ, चित्र सेव करें, फिर यहाँ खोलें।</p>
       </section>
 
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_sheet">
         <h2 class="pps-h" data-i18n="size_title">2. फोटो का साइज़</h2>
         <div class="pps-opts" id="sizeOpts" role="group" data-i18n-aria-label="size_title">
           <button class="chip" data-size="35x45" data-i18n="size_35x45">35 × 45 मिमी</button>
@@ -111,11 +113,11 @@
 
         <label class="check"><input type="checkbox" id="optBorder"> <span data-i18n="opt_border">हर फोटो के चारों ओर सफ़ेद किनारा</span></label>
         <label class="check"><input type="checkbox" id="optCut"> <span data-i18n="opt_cut">काटने की पतली रेखाएँ</span></label>
-        <p class="muted small" data-i18n="privacy_note">निजी: सब कुछ आपके ब्राउज़र के अंदर बनता है। कुछ भी कहीं नहीं भेजा जाता।</p>
+        <p class="muted small" data-i18n="privacy_note" data-edu-pane="how">निजी: सब कुछ आपके ब्राउज़र के अंदर बनता है। कुछ भी कहीं नहीं भेजा जाता।</p>
       </section>
     </div>
 
-    <section class="card stack">
+    <section class="card stack" data-edu-view="v_sheet">
       <h2 class="pps-h" data-i18n="sheet_title">4. आपकी शीट</h2>
       <p id="countLine" aria-live="polite"><strong id="countText"></strong></p>
       <p class="muted small" id="pxLine"></p>
@@ -127,7 +129,7 @@
         <button class="btn btn-accent" id="printBtn" data-i18n="print_sheet">शीट प्रिंट करें</button>
         <button class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
       </div>
-      <div class="callout" data-i18n="print_tip">प्रिंट करते समय &quot;Actual size&quot; या &quot;Scale 100%&quot; और वही कागज़ का साइज़ चुनें। &quot;Fit to page&quot; न चुनें, नहीं तो फोटो गलत साइज़ की छपेंगी। फोटो की दुकान पर कहें कि शीट बिना काटे पूरी छापें।</div>
+      <div class="callout" data-i18n="print_tip" data-edu-pane="how">प्रिंट करते समय &quot;Actual size&quot; या &quot;Scale 100%&quot; और वही कागज़ का साइज़ चुनें। &quot;Fit to page&quot; न चुनें, नहीं तो फोटो गलत साइज़ की छपेंगी। फोटो की दुकान पर कहें कि शीट बिना काटे पूरी छापें।</div>
     </section>
 
     <details class="card">

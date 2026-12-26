@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/period-calendar/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/period-calendar/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/period-calendar/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/period-calendar/">
@@ -49,6 +50,7 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { main .card { padding: 12px 14px; } #grid { margin-top: 8px; } #form { margin-top: 8px; } }
   </style>
 </head>
 <body>
@@ -64,8 +66,8 @@
       <section class="card"><div class="bar"><button class="btn" id="prev" type="button" data-i18n-aria-label="prev_month"><span>‹</span></button><h2 id="month" aria-live="polite"></h2><button class="btn" id="next" type="button" data-i18n-aria-label="next_month"><span>›</span></button></div>
         <div id="grid"></div><div class="key"><span><i></i><span data-i18n="per">माहवारी</span></span><span><i class="e"></i><span data-i18n="exp">अनुमान</span></span></div><p class="muted" data-i18n="cal_p" style="margin:10px 0 0">निशान लगाने के लिए दिन को छुएँ। हटाने के लिए फिर छुएँ।</p></section>
       <section class="card" id="hist"><h2 data-i18n="hist_h">पिछली माहवारी</h2><div id="nums"></div><ul id="list"></ul><button class="btn" id="btn-copy" type="button" data-i18n="copy_d">डॉक्टर के लिए कॉपी करें</button></section>
-      <section class="card" id="doc"><h2 data-i18n="doc_h">डॉक्टर को कब दिखाएँ</h2><ul><li data-i18n="d1">आपकी दो माहवारी के बीच का अंतर अक्सर 21 दिन से कम या 35 दिन से ज़्यादा रहता है। माहवारी शुरू होने के पहले कुछ सालों में लंबा अंतर आम है।</li><li data-i18n="d2">ख़ून 7 दिन से ज़्यादा आता है।</li><li data-i18n="d3">हर 1 से 2 घंटे में पैड बदलना पड़ता है, या लगभग 2.5 सेमी से बड़े थक्के आते हैं।</li><li data-i18n="d4">3 महीने से माहवारी नहीं आई, जबकि आप न गर्भवती हैं और न ही दूध पिला रही हैं।</li><li data-i18n="d5">दो माहवारी के बीच में ख़ून आता है।</li><li data-i18n="d6">दर्द इतना कि स्कूल या काम पर न जा सकें। दर्द बहुत तेज़ हो और दवा से आराम न मिले, तो उसी दिन जाएँ।</li><li data-i18n="d7">15 साल की उम्र तक पहली माहवारी नहीं आई।</li></ul><p class="muted" data-i18n="src">NHS (ब्रिटेन) और Office on Women's Health (अमेरिका) की सलाह पर आधारित। यह पेज डॉक्टर की जगह नहीं लेता।</p><p class="callout" data-i18n="fert" style="margin-bottom:0">यह कैलेंडर गर्भ ठहरने वाले दिन नहीं दिखाता। सिर्फ़ तारीख़ों से वे पक्के पता नहीं चलते, इसलिए गर्भ से बचने के लिए इसका इस्तेमाल न करें।</p></section>
-      <section class="card"><p class="muted" data-i18n="priv" style="margin-top:0">कोई अकाउंट नहीं है, और आपकी तारीख़ें और नोट कहीं नहीं भेजे जाते। लेकिन जो यह फ़ोन खोल सकता है, वह यह पेज भी खोल सकता है।</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">बैकअप फ़ाइल</button><label class="btn"><span data-i18n="restore">फ़ाइल से वापस लाएँ</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">सब कुछ मिटाएँ</button></div></section>
+      <section class="card" id="doc" data-edu-pane="how"><h2 data-i18n="doc_h">डॉक्टर को कब दिखाएँ</h2><ul><li data-i18n="d1">आपकी दो माहवारी के बीच का अंतर अक्सर 21 दिन से कम या 35 दिन से ज़्यादा रहता है। माहवारी शुरू होने के पहले कुछ सालों में लंबा अंतर आम है।</li><li data-i18n="d2">ख़ून 7 दिन से ज़्यादा आता है।</li><li data-i18n="d3">हर 1 से 2 घंटे में पैड बदलना पड़ता है, या लगभग 2.5 सेमी से बड़े थक्के आते हैं।</li><li data-i18n="d4">3 महीने से माहवारी नहीं आई, जबकि आप न गर्भवती हैं और न ही दूध पिला रही हैं।</li><li data-i18n="d5">दो माहवारी के बीच में ख़ून आता है।</li><li data-i18n="d6">दर्द इतना कि स्कूल या काम पर न जा सकें। दर्द बहुत तेज़ हो और दवा से आराम न मिले, तो उसी दिन जाएँ।</li><li data-i18n="d7">15 साल की उम्र तक पहली माहवारी नहीं आई।</li></ul><p class="muted" data-i18n="src">NHS (ब्रिटेन) और Office on Women's Health (अमेरिका) की सलाह पर आधारित। यह पेज डॉक्टर की जगह नहीं लेता।</p><p class="callout" data-i18n="fert" style="margin-bottom:0">यह कैलेंडर गर्भ ठहरने वाले दिन नहीं दिखाता। सिर्फ़ तारीख़ों से वे पक्के पता नहीं चलते, इसलिए गर्भ से बचने के लिए इसका इस्तेमाल न करें।</p></section>
+      <section class="card" data-edu-pane="settings"><p class="muted" data-i18n="priv" style="margin-top:0">कोई अकाउंट नहीं है, और आपकी तारीख़ें और नोट कहीं नहीं भेजे जाते। लेकिन जो यह फ़ोन खोल सकता है, वह यह पेज भी खोल सकता है।</p><div class="low"><button class="btn" id="btn-backup" type="button" data-i18n="backup">बैकअप फ़ाइल</button><label class="btn"><span data-i18n="restore">फ़ाइल से वापस लाएँ</span><input id="file" type="file" accept=".json,application/json" hidden></label><button class="btn" id="btn-wipe" type="button" data-i18n="wipe">सब कुछ मिटाएँ</button></div></section>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">इस्तेमाल का तरीक़ा और सुझाव</strong></summary>

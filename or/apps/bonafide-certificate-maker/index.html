@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/bonafide-certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/bonafide-certificate-maker/">
@@ -38,12 +39,12 @@
   <style>
     .bcm-priv { margin: 0 0 10px; }
     .bcm-priv .badge { white-space: normal; font-size: .84rem; padding: 5px 10px; line-height: 1.4; }
-    .bcm-honest { margin: 0 0 14px; }
+    .bcm-honest { margin: 0; }
     .bcm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) {
       .bcm-split { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "form preview"; }
       .bcm-form { grid-area: form; }
-      .bcm-preview { grid-area: preview; position: sticky; top: 10px; }
+      .bcm-preview { grid-area: preview; position: sticky; top: calc(var(--edu-head) + 10px); }
       .bcm-preview .pv-wrap { max-width: min(100%, calc((100vh - 150px) * 0.707)); margin-inline: auto; }
     }
     .bcm-split h2 { font-size: 1.08rem; margin: 0; }
@@ -143,14 +144,13 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର ମେକର</h1>
     <p class="edu-intro" data-i18n="intro">ସ୍କୁଲ ବା କଲେଜ ଅଫିସ ପାଇଁ: ଏକ ଛୋଟ ଫର୍ମ ଥରେ ପୂରଣ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ଲେଟରହେଡରେ ଠିକ୍ ଭାଷାରେ ବୋନାଫାଇଡ୍, ଚରିତ୍ର, ଅଧ୍ୟୟନ, ଆଚରଣ, ଜନ୍ମ ତାରିଖ, ଫି, ମାଧ୍ୟମ, ଉପସ୍ଥାନ ବା ଅନାପତ୍ତି ପ୍ରମାଣପତ୍ର ପାଆନ୍ତୁ, ଯାହା ଛପା, ଦସ୍ତଖତ ଓ ମୋହର ପାଇଁ ପ୍ରସ୍ତୁତ। ପ୍ରମାଣପତ୍ର 12ଟି ଭାଷା ମଧ୍ୟରୁ ଯେକୌଣସିରେ ହୋଇପାରିବ।</p>
     <p class="bcm-priv"><span class="badge success" data-i18n="privacy">ସବୁକିଛି ଏହି ଡିଭାଇସରେ ରହେ। କିଛି ଅପଲୋଡ୍ ହୁଏ ନାହିଁ।</span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ଧ୍ୟାନ ଦିଅନ୍ତୁ:</strong> <span data-i18n="honest">ବିଦ୍ୟାଳୟ ନିଜ ରେକର୍ଡରୁ ପ୍ରମାଣପତ୍ର ଦେଲେ, ଦସ୍ତଖତ କଲେ ଓ ମୋହର ମାରିଲେ ହିଁ ତାହା ବୈଧ। ଏହି ଟୁଲ୍ କେବଳ ସ୍କୁଲ ଅଫିସ ପାଇଁ ଲେଖା ସଜାଇ ଦିଏ।</span></div>
 
     <div class="bcm-split">
-      <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
+      <section class="bcm-preview stack" id="previewCol" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">ପୂର୍ବାବଲୋକନ</h2>
         <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">ନମୁନା ବିବରଣୀ ଦେଖାଯାଉଛି (କାଳ୍ପନିକ ସ୍କୁଲ ଓ ଛାତ୍ରଛାତ୍ରୀ)। ନିଜ ବିବରଣୀ ଲେଖନ୍ତୁ, ନମୁନା ହଟିଯିବ।</span></div>
         <div class="bcm-actions">
@@ -163,11 +163,12 @@
         <p id="blankNote" class="muted small" hidden data-i18n="blank_note">__________ ଭଳି ଧାଡ଼ି ଏବେ ବି ଖାଲି। ସେଗୁଡ଼ିକୁ ଫର୍ମରେ ପୂରଣ କରନ୍ତୁ ବା ଛପା ପରେ ହାତରେ ଲେଖନ୍ତୁ।</p>
         <p id="fitNote" class="muted small" hidden data-i18n="fit_note">ସବୁକିଛି ଗୋଟିଏ ପୃଷ୍ଠାରେ ଧରିବା ପାଇଁ ଅକ୍ଷର ଟିକେ ଛୋଟ କରାଯାଇଛି।</p>
         <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">ଏହି ପ୍ରମାଣପତ୍ର ପୃଷ୍ଠାରେ ଧରୁନାହିଁ। A5 ବଦଳରେ A4 ବାଛନ୍ତୁ, ବା ଠିକଣା, ଫି ଧାଡ଼ି କିମ୍ବା ଶ୍ରେଣୀ ସାରଣୀ ଛୋଟ କରନ୍ତୁ।</span></div>
+        <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ଧ୍ୟାନ ଦିଅନ୍ତୁ:</strong> <span data-i18n="honest">ବିଦ୍ୟାଳୟ ନିଜ ରେକର୍ଡରୁ ପ୍ରମାଣପତ୍ର ଦେଲେ, ଦସ୍ତଖତ କଲେ ଓ ମୋହର ମାରିଲେ ହିଁ ତାହା ବୈଧ। ଏହି ଟୁଲ୍ କେବଳ ସ୍କୁଲ ଅଫିସ ପାଇଁ ଲେଖା ସଜାଇ ଦିଏ।</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_cert">ପ୍ରମାଣପତ୍ର</h2>
           <label class="field" for="type"><span data-i18n="f_type">ପ୍ରମାଣପତ୍ରର ପ୍ରକାର</span>
             <select id="type" data-b="doc.type">
@@ -189,7 +190,7 @@
         </div>
 
         <!-- 2. the student -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_student">
           <h2 data-i18n="h_student">ଛାତ୍ରଛାତ୍ରୀ</h2>
           <div class="bcm-grid">
             <label class="field full" for="st_name"><span data-i18n="f_name">ଛାତ୍ରଛାତ୍ରୀଙ୍କ ନାମ</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
@@ -214,7 +215,7 @@
         </div>
 
         <!-- 3. details for this kind of certificate -->
-        <div class="card stack" id="typeCard">
+        <div class="card stack" id="typeCard" data-edu-view="h_cert">
           <h2 data-i18n="h_type_details">ଏହି ପ୍ରମାଣପତ୍ରର ବିବରଣୀ</h2>
           <div class="bcm-grid" data-show="bonafide">
             <label class="field full" for="x_purpose"><span data-i18n="f_purpose">ଉଦ୍ଦେଶ୍ୟ (କେଉଁ କାମ ପାଇଁ)</span>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- 4. the school (saved once) -->
-        <details class="card" id="schoolCard">
+        <details class="card" id="schoolCard" data-edu-view="kind_school" open>
           <summary><h2 data-i18n="h_school">ବିଦ୍ୟାଳୟ ବା କଲେଜର ବିବରଣୀ</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="muted small mt0" data-i18n="school_hint">ଏଗୁଡ଼ିକ ଥରେ ପୂରଣ କରନ୍ତୁ। ଏହି ଡିଭାଇସରେ ସେଭ୍ ରହେ ଏବଂ ପ୍ରତି ପ୍ରମାଣପତ୍ରରେ ଆସେ।</p>
@@ -303,7 +304,7 @@
         </details>
 
         <!-- 5. number, date and page -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_layout">ସଂଖ୍ୟା, ତାରିଖ ଓ ପୃଷ୍ଠା</h2>
           <div class="bcm-grid">
             <label class="field" for="d_ref"><span data-i18n="f_ref">ପତ୍ରାଙ୍କ</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
@@ -318,13 +319,11 @@
             <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">ଆପଣଙ୍କ ଲେଟରହେଡ ପାଇଁ ଉପରେ ଖାଲି ସ୍ଥାନ (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
-      </section>
-    </div>
 
     <!-- batch -->
-    <section class="card stack" id="batchCard" style="margin-top:16px">
+    <section class="card stack" id="batchCard" data-edu-view="v_many">
       <h2 data-i18n="h_batch">ଏକାଥରେ ଅନେକ ଛାତ୍ରଛାତ୍ରୀ (ଶ୍ରେଣୀ ତାଲିକା)</h2>
-      <p class="muted mt0" data-i18n="batch_intro">Excel ବା Google Sheets ରୁ ଧାଡ଼ି ପେଷ୍ଟ କରନ୍ତୁ, ବା CSV ଫାଇଲ୍ ଆଣନ୍ତୁ। ଉପରେ ବଛା ପ୍ରକାର, ଭାଷା, ବିଦ୍ୟାଳୟ ଓ ପୃଷ୍ଠା ସେଟିଂ ସହିତ ପ୍ରତି ଛାତ୍ରଛାତ୍ରୀଙ୍କ ଗୋଟିଏ ପ୍ରମାଣପତ୍ର ଗୋଟିଏ ପ୍ରିଣ୍ଟରେ ହୁଏ। ପତ୍ରାଙ୍କ କ୍ରମରେ ଆସେ।</p>
+      <p class="muted mt0" data-i18n="batch_intro">Excel ବା Google Sheets ରୁ ଧାଡ଼ି ପେଷ୍ଟ କରନ୍ତୁ, ବା CSV ଫାଇଲ୍ ଆଣନ୍ତୁ। ବଛା ପ୍ରକାର, ଭାଷା, ବିଦ୍ୟାଳୟ ଓ ପୃଷ୍ଠା ସେଟିଂ ସହିତ ପ୍ରତି ଛାତ୍ରଛାତ୍ରୀଙ୍କ ଗୋଟିଏ ପ୍ରମାଣପତ୍ର ଗୋଟିଏ ପ୍ରିଣ୍ଟରେ ହୁଏ। ପତ୍ରାଙ୍କ କ୍ରମରେ ଆସେ।</p>
       <div class="row">
         <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">CSV ନମୁନା ଡାଉନଲୋଡ୍</span></button>
         <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">CSV ଫାଇଲ୍ ଆଣନ୍ତୁ</span></button>
@@ -343,7 +342,7 @@
     </section>
 
     <!-- register of issued certificates -->
-    <details class="card" id="regCard" style="margin-top:16px">
+    <details class="card" id="regCard" data-edu-view="v_many">
       <summary><strong data-i18n="h_reg">ଏହି ଡିଭାଇସରୁ ଦିଆଯାଇଥିବା ପ୍ରମାଣପତ୍ର</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
         <p class="muted small mt0" data-i18n="reg_hint">ଏକ ସରଳ ପଞ୍ଜିକା: ଏହାକୁ ବିଦ୍ୟାଳୟ ପଞ୍ଜିକାରେ ଉତାରନ୍ତୁ ବା CSV ଡାଉନଲୋଡ୍ କରନ୍ତୁ।</p>
@@ -354,6 +353,8 @@
         </div>
       </div>
     </details>
+      </section>
+    </div>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help_title">କିପରି ବ୍ୟବହାର କରିବେ (ସ୍କୁଲ ଅଫିସ ପାଇଁ)</strong></summary>

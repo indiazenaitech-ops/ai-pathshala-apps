@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/graph-plotter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/graph-plotter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/graph-plotter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/graph-plotter/">
@@ -127,6 +128,11 @@
     details.card ul { margin: 12px 0 0; padding-inline-start: 1.2rem; }
     details.card li + li { margin-top: 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 979px) { .gp .edu-views, .gp .edu-views-mark { order: 1; } .gp-graph { order: 0 !important; } .gp-table { order: 6; } }
+    .gp-tv-wrap { max-height: max(240px, calc(var(--edu-h) - 330px)); }
+    @media screen and (max-width: 899px) { .gp { gap: 10px; } .gp .edu-views { margin: 0; } .gp .card { padding: 10px 12px; } .gp-readout { min-height: 0; margin-top: 8px; } .gp-toolbar { margin-bottom: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .gp-toolbar > * { flex: none; } .gp-tv-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gp-tv-form .field-fn { grid-column: 1 / -1; } }
+
     @media print {
       .gp { display: block; }
       .gp-col { display: block; }
@@ -137,17 +143,22 @@
       .gp-tv-wrap { max-height: none; overflow: visible; }
       .edu-intro { display: none; }
     }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 980px) { .gp-fns:not(.edu-view-off) ~ .gp-params { display: block !important; } .gp .edu-views button[data-view="params_h"] { display: none; } }
+    @media screen and (max-width: 899px) {
+      .gp-keys { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .gp-keys > * { flex: none; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ଗ୍ରାଫ୍ ପ୍ଲଟର୍</h1>
     <p class="edu-intro" data-i18n="intro">x ର ଯେକୌଣସି ଫଳନ ଲେଖନ୍ତୁ ଏବଂ ସଙ୍ଗେ ସଙ୍ଗେ ତାର ଗ୍ରାଫ୍ ଦେଖନ୍ତୁ। ସ୍ଲାଇଡର୍ ଘୁଞ୍ଚାନ୍ତୁ, ଜୁମ୍ କରନ୍ତୁ, ଏବଂ ଆପ୍ ଦ୍ୱାରା ଶୂନ୍ୟ, ଛେଦ ବିନ୍ଦୁ ଓ ମୋଡ଼ ବିନ୍ଦୁ ଖୋଜାନ୍ତୁ।</p>
 
     <div class="gp" id="gp">
       <div class="gp-col gp-col-a">
         <!-- functions -->
-        <section class="card gp-fns" aria-labelledby="fns-h">
+        <section data-edu-view="functions_h" class="card gp-fns" aria-labelledby="fns-h">
           <div class="gp-head">
             <h2 id="fns-h" data-i18n="functions_h">ଫଳନ</h2>
             <div class="row" style="gap:6px">
@@ -161,17 +172,59 @@
         </section>
 
         <!-- sliders -->
-        <section class="card gp-params" aria-labelledby="params-h">
+        <section data-edu-view="params_h" class="card gp-params" aria-labelledby="params-h">
           <h2 id="params-h" data-i18n="params_h" style="margin-bottom:6px">ସ୍ଲାଇଡର୍ a, b, c</h2>
           <p class="small muted" data-i18n="params_hint">ଫଳନରେ a, b ବା c ଲେଖନ୍ତୁ, ତାପରେ ସ୍ଲାଇଡର୍ ଘୁଞ୍ଚାଇ ଗ୍ରାଫ୍ ବଦଳିବା ଦେଖନ୍ତୁ।</p>
           <div id="params"></div>
         </section>
 
         <!-- ready examples -->
-        <section class="card gp-presets" aria-labelledby="presets-h">
+        <section data-edu-view="presets_h" class="card gp-presets" aria-labelledby="presets-h">
           <h2 id="presets-h" data-i18n="presets_h" style="margin-bottom:10px">ପ୍ରସ୍ତୁତ ଉଦାହରଣ</h2>
           <div class="chips" id="presets"></div>
           <div class="callout gp-note" id="note" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- special points -->
+        <section data-edu-view="points_h" class="card gp-points" aria-labelledby="points-h">
+          <h2 id="points-h" data-i18n="points_h" style="margin-bottom:6px">ବିଶେଷ ବିନ୍ଦୁ</h2>
+          <p class="small muted" data-i18n="points_hint">ଗ୍ରାଫ୍‌ର ଦେଖାଯାଉଥିବା ଅଂଶରେ ଆପ୍ ଏଗୁଡ଼ିକୁ ପାହାଚ ପରେ ପାହାଚ (ସାଂଖ୍ୟିକ ଉପାୟରେ) ଖୋଜେ।</p>
+          <div class="gp-checks">
+            <label class="check"><input type="checkbox" id="show-roots"> <span class="gp-dot" style="--col:var(--text)"></span><span data-i18n="show_roots">ଅକ୍ଷ ଉପରେ ଛେଦ</span></label>
+            <label class="check"><input type="checkbox" id="show-inter"> <span class="gp-dot ring" style="--col:var(--text)"></span><span data-i18n="show_inter">ଛେଦ ବିନ୍ଦୁ</span></label>
+            <label class="check"><input type="checkbox" id="show-turn"> <span class="gp-dot diamond" style="--col:var(--text)"></span><span data-i18n="show_turn">ମୋଡ଼ ବିନ୍ଦୁ</span></label>
+          </div>
+          <div class="scroll-x">
+            <table class="table" id="points-table">
+              <thead><tr><th data-i18n="col_point">ବିନ୍ଦୁ</th><th class="num">x</th><th class="num">y</th></tr></thead>
+              <tbody id="points-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted mb0" id="points-note" aria-live="polite"></p>
+        </section>
+
+        <!-- table of values -->
+        <section data-edu-view="table_h" class="card gp-table" aria-labelledby="tv-h">
+          <div class="gp-head">
+            <h2 id="tv-h" data-i18n="table_h">ମାନ ସାରଣୀ</h2>
+            <div class="row no-print" style="gap:6px">
+              <button class="btn btn-sm" id="tv-csv" type="button" data-i18n="tv_csv">CSV ଡାଉନଲୋଡ୍</button>
+              <button class="btn btn-sm" id="tv-print" type="button" data-i18n="print"></button>
+            </div>
+          </div>
+          <div class="gp-tv-form">
+            <label class="field field-fn"><span data-i18n="tv_fn">ଫଳନ</span><select id="tv-fn" class="no-i18n"></select></label>
+            <label class="field"><span data-i18n="tv_from">x = ରୁ</span><input type="number" id="tv-from" dir="ltr" step="any" inputmode="decimal"></label>
+            <label class="field"><span data-i18n="tv_to">x = ପର୍ଯ୍ୟନ୍ତ</span><input type="number" id="tv-to" dir="ltr" step="any" inputmode="decimal"></label>
+            <label class="field"><span data-i18n="tv_step">ବ୍ୟବଧାନ</span><input type="number" id="tv-step" dir="ltr" step="any" min="0" inputmode="decimal"></label>
+          </div>
+          <div class="gp-tv-wrap" id="tv-wrap">
+            <table class="table" id="tv-table">
+              <thead><tr><th class="num">x</th><th class="num" id="tv-head-y">y</th></tr></thead>
+              <tbody id="tv-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted mb0" id="tv-note" aria-live="polite" style="margin-top:8px"></p>
         </section>
       </div>
 
@@ -190,7 +243,7 @@
           <div class="stage gp-stage" id="stage">
             <canvas id="plot" dir="ltr" tabindex="0" role="img" data-i18n-aria-label="graph_aria"></canvas>
           </div>
-          <div class="gp-under">
+          <div class="gp-under" data-edu-pane="settings">
             <span class="lbl" id="angle-lbl" data-i18n="angle_label">କୋଣର ଏକକ</span>
             <div class="seg" role="group" aria-labelledby="angle-lbl">
               <button type="button" id="mode-rad" aria-pressed="true" data-i18n="radians">ରେଡିଆନ୍</button>
@@ -201,52 +254,12 @@
           <p class="gp-readout" id="readout" aria-live="polite"></p>
         </section>
 
-        <!-- special points -->
-        <section class="card gp-points" aria-labelledby="points-h">
-          <h2 id="points-h" data-i18n="points_h" style="margin-bottom:6px">ବିଶେଷ ବିନ୍ଦୁ</h2>
-          <p class="small muted" data-i18n="points_hint">ଗ୍ରାଫ୍‌ର ଦେଖାଯାଉଥିବା ଅଂଶରେ ଆପ୍ ଏଗୁଡ଼ିକୁ ପାହାଚ ପରେ ପାହାଚ (ସାଂଖ୍ୟିକ ଉପାୟରେ) ଖୋଜେ।</p>
-          <div class="gp-checks">
-            <label class="check"><input type="checkbox" id="show-roots"> <span class="gp-dot" style="--col:var(--text)"></span><span data-i18n="show_roots">ଅକ୍ଷ ଉପରେ ଛେଦ</span></label>
-            <label class="check"><input type="checkbox" id="show-inter"> <span class="gp-dot ring" style="--col:var(--text)"></span><span data-i18n="show_inter">ଛେଦ ବିନ୍ଦୁ</span></label>
-            <label class="check"><input type="checkbox" id="show-turn"> <span class="gp-dot diamond" style="--col:var(--text)"></span><span data-i18n="show_turn">ମୋଡ଼ ବିନ୍ଦୁ</span></label>
-          </div>
-          <div class="scroll-x">
-            <table class="table" id="points-table">
-              <thead><tr><th data-i18n="col_point">ବିନ୍ଦୁ</th><th class="num">x</th><th class="num">y</th></tr></thead>
-              <tbody id="points-body"></tbody>
-            </table>
-          </div>
-          <p class="small muted mb0" id="points-note" aria-live="polite"></p>
-        </section>
       </div>
     </div>
 
-    <!-- table of values -->
-    <section class="card gp-table below" aria-labelledby="tv-h">
-      <div class="gp-head">
-        <h2 id="tv-h" data-i18n="table_h">ମାନ ସାରଣୀ</h2>
-        <div class="row no-print" style="gap:6px">
-          <button class="btn btn-sm" id="tv-csv" type="button" data-i18n="tv_csv">CSV ଡାଉନଲୋଡ୍</button>
-          <button class="btn btn-sm" id="tv-print" type="button" data-i18n="print"></button>
-        </div>
-      </div>
-      <div class="gp-tv-form">
-        <label class="field field-fn"><span data-i18n="tv_fn">ଫଳନ</span><select id="tv-fn" class="no-i18n"></select></label>
-        <label class="field"><span data-i18n="tv_from">x = ରୁ</span><input type="number" id="tv-from" dir="ltr" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="tv_to">x = ପର୍ଯ୍ୟନ୍ତ</span><input type="number" id="tv-to" dir="ltr" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="tv_step">ବ୍ୟବଧାନ</span><input type="number" id="tv-step" dir="ltr" step="any" min="0" inputmode="decimal"></label>
-      </div>
-      <div class="gp-tv-wrap" id="tv-wrap">
-        <table class="table" id="tv-table">
-          <thead><tr><th class="num">x</th><th class="num" id="tv-head-y">y</th></tr></thead>
-          <tbody id="tv-body"></tbody>
-        </table>
-      </div>
-      <p class="small muted mb0" id="tv-note" aria-live="polite" style="margin-top:8px"></p>
-    </section>
 
     <!-- syllabus links -->
-    <section class="card gp-learn below" aria-labelledby="learn-h">
+    <section data-edu-pane="how" class="card gp-learn below" aria-labelledby="learn-h">
       <h2 id="learn-h" data-i18n="learn_h">ଆପଣଙ୍କ ପାଠ୍ୟକ୍ରମ ସହ ସଂଯୋଗ</h2>
       <div class="gp-learn-list" id="learn"></div>
     </section>

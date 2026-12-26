@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/biodata-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/biodata-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/biodata-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/biodata-maker/">
@@ -46,6 +47,8 @@
     .bd-bar .field { flex: 1 1 200px; }
     .bd-bar select { width: 100%; }
     .bd-bar .row { gap: 8px; }
+    .bd-bar .bd-prof { display: contents; } .edu-sheet .bd-prof { display: grid; gap: 12px; } .edu-sheet .bd-prof select { width: 100%; }
+    @media (max-width: 899px) { .bd-bar { padding: 8px 12px; margin-top: 0; } #sampleNote { margin: 10px 0 0; padding: 8px 12px; } }
     #sampleNote { margin-top: 12px; }
     .bd-tabs { display: flex; margin-top: 14px; width: 100%; }
     .bd-tabs button { flex: 1 1 0; min-height: 44px; }
@@ -155,7 +158,7 @@
 
     @media (min-width: 980px) {
       .bd-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-      .bd-preview { position: sticky; top: 64px; }
+      .bd-preview { position: sticky; top: calc(var(--edu-head) + 8px); }
       .bd-tabs, .bd-gopv { display: none !important; }
     }
     @media (min-width: 1240px) { .bd-layout { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
@@ -320,13 +323,14 @@
       #printRoot .bd-sheet { width: 210mm; height: 297mm; break-after: avoid; }
       #printRoot .bd-sheet.bd-grow { height: auto; min-height: 297mm; }
     }
+    @media (max-width: 899px) { .bd-bar { background: none; border: 0; box-shadow: none; backdrop-filter: none; padding: 0; } .bd-tabs { margin-top: 10px; } .bd-layout { margin-top: 0; } }
   </style>
 </head>
 <body>
-  <main id="app" class="v-edit">
+  <main id="app" class="v-edit" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ବିବାହ ବାୟୋଡାଟା ମେକର</h1>
     <p class="edu-intro" data-i18n="intro">12ଟି ଭାରତୀୟ ଭାଷା ମଧ୍ୟରୁ ଯେକୌଣସି ଭାଷାରେ ଫଟୋ ଓ (ଚାହିଁଲେ) କୋଷ୍ଠୀ ସହ ସୁନ୍ଦର ବିବାହ ବାୟୋଡାଟା ତିଆରି କରନ୍ତୁ। ତା’ପରେ ପ୍ରିଣ୍ଟ କରନ୍ତୁ, PDF ବନାନ୍ତୁ ବା WhatsApp ଫଟୋ ଭାବେ ପଠାନ୍ତୁ।</p>
-    <p class="callout success bd-privacy"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">ଆପଣଙ୍କ ଫାଇଲ୍ ଏହି ଡିଭାଇସ୍‌ ବାହାରକୁ ଯାଏ ନାହିଁ। ପରିବାରର ତଥ୍ୟ, ଫଟୋ ଓ ଫୋନ୍ ନମ୍ବର କେବଳ ଏହି ବ୍ରାଉଜରରେ ସେଭ୍ ହୁଏ।</span></p>
+    <p class="callout success bd-privacy" data-edu-pane="how"><span class="ic" aria-hidden="true">🔒</span><span data-i18n="privacy">ଆପଣଙ୍କ ଫାଇଲ୍ ଏହି ଡିଭାଇସ୍‌ ବାହାରକୁ ଯାଏ ନାହିଁ। ପରିବାରର ତଥ୍ୟ, ଫଟୋ ଓ ଫୋନ୍ ନମ୍ବର କେବଳ ଏହି ବ୍ରାଉଜରରେ ସେଭ୍ ହୁଏ।</span></p>
 
     <details class="card help no-print" id="help">
       <summary data-i18n="help_title">କିପରି ବ୍ୟବହାର କରିବେ / ପରାମର୍ଶ</summary>
@@ -341,6 +345,7 @@
     </details>
 
     <div class="card bd-bar">
+      <div class="bd-prof" data-edu-pane="settings">
       <div class="field">
         <label for="profileSel" data-i18n="profile">ପ୍ରୋଫାଇଲ୍</label>
         <select id="profileSel" class="no-i18n"></select>
@@ -349,6 +354,7 @@
         <button class="btn" type="button" id="btnNew">＋ <span data-i18n="new_profile">ନୂଆ ପ୍ରୋଫାଇଲ୍</span></button>
         <button class="btn" type="button" id="btnDup" data-i18n="duplicate">କପି କରନ୍ତୁ</button>
         <button class="btn btn-danger" type="button" id="btnDel" data-i18n="delete_profile">ପ୍ରୋଫାଇଲ୍ ଲିଭାନ୍ତୁ</button>
+      </div>
       </div>
       <div class="row">
         <button class="btn btn-ghost" type="button" id="btnBlank" data-i18n="start_blank">ଖାଲିରୁ ଆରମ୍ଭ କରନ୍ତୁ</button>
@@ -364,7 +370,7 @@
 
     <div class="bd-layout">
       <section class="bd-form" id="formCol">
-        <div class="card" id="cardDesign">
+        <div class="card" id="cardDesign" data-edu-view="sec_design">
           <h2 data-i18n="sec_design">ଡିଜାଇନ୍</h2>
           <p class="sub-h mt0" id="tplLbl" data-i18n="template">ଟେମ୍ପଲେଟ୍</p>
           <div class="tpls" id="tpls" role="group" aria-labelledby="tplLbl"></div>
@@ -388,7 +394,7 @@
           <p class="hint" data-i18n="label_hint">କେବଳ ଲେବଲ୍ ବଦଳେ। ଆପଣ ଯାହା ଲେଖିଛନ୍ତି ତାହା ଠିକ୍ ସେହିପରି ରହେ।</p>
         </div>
 
-        <div class="card" id="cardPhoto">
+        <div class="card" id="cardPhoto" data-edu-view="part_personal">
           <div class="sec-h"><h2 data-i18n="sec_photo">ଫଟୋ</h2></div>
           <div class="photo-row">
             <img id="photoThumb" class="photo-thumb" alt="" hidden>
@@ -411,11 +417,11 @@
           </div>
         </div>
 
-        <div id="secCards"></div>
+        <div id="secCards"><div id="part-personal" data-edu-view="part_personal"></div><div id="part-family" data-edu-view="part_family"></div><div id="part-horoscope" data-edu-view="part_horoscope"></div><div id="part-contact" data-edu-view="part_contact"></div></div>
 
         <button class="btn btn-primary btn-lg w100 bd-gopv" type="button" id="goPreview" style="margin-top:14px">👁 <span data-i18n="see_preview">ପୂର୍ବାବଲୋକନ ଦେଖନ୍ତୁ</span></button>
 
-        <div class="card" id="cardBackup" style="margin-top:14px">
+        <div class="card" id="cardBackup" data-edu-view="backup" style="margin-top:14px">
           <h2 data-i18n="backup_title">ବ୍ୟାକଅପ୍ ଓ ଗୋପନୀୟତା</h2>
           <p class="hint mt0" style="margin-bottom:10px" data-i18n="privacy">ଆପଣଙ୍କ ଫାଇଲ୍ ଏହି ଡିଭାଇସ୍‌ ବାହାରକୁ ଯାଏ ନାହିଁ। ପରିବାରର ତଥ୍ୟ, ଫଟୋ ଓ ଫୋନ୍ ନମ୍ବର କେବଳ ଏହି ବ୍ରାଉଜରରେ ସେଭ୍ ହୁଏ।</p>
           <div class="bk-actions">

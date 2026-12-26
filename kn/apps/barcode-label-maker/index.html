@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/barcode-label-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/barcode-label-maker/">
@@ -53,6 +54,14 @@
     .num-mm { max-width: 110px; }
     .stick { position: sticky; top: 70px; }
     @media (max-width: 860px) { .stick { position: static; } }
+    @media (max-width: 899px) {
+      .layout > .stack > #productCard > .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #productCard { padding: 12px 14px; } #previewCard { padding: 12px 14px; } .layout { gap: 12px; }
+      #sheetCard { margin-top: 0 !important; }
+    }
+    /* the label itself stays in sight while the lines that are the same on every label change */
+    @media screen { .layout:has(#commonCard:not(.edu-view-off)) #previewCard { display: block !important; } .layout .stack { margin: 0; } .layout .stack > * { margin-top: 0; } .layout .stack > * + #commonCard { margin-top: 14px; } .layout .edu-view-off + #commonCard { margin-top: 0 !important; } #sheetCard { margin-top: 0 !important; } }
+    @media screen and (min-width: 900px) { .stick { top: 126px; } }
 
     /* ---------- one label (physical size in mm; always black on white like paper) ---------- */
     .lbl { box-sizing: border-box; display: flex; gap: 1mm; overflow: hidden; background: #fff; color: #000; line-height: 1.18; font-family: var(--font); }
@@ -118,14 +127,14 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಬಾರ್‌ಕೋಡ್ &amp; MRP ಲೇಬಲ್ ಮೇಕರ್</h1>
     <p class="edu-intro" data-i18n="intro">ನಿಮ್ಮ ಅಂಗಡಿ ಅಥವಾ ಸಣ್ಣ ಬ್ರ್ಯಾಂಡ್‌ಗಾಗಿ ಬಾರ್‌ಕೋಡ್ ಇರುವ ಬೆಲೆ ಲೇಬಲ್‌ಗಳನ್ನು ಮಾಡಿ: EAN-13 (ಚೆಕ್ ಡಿಜಿಟ್ ತಾನಾಗಿ ಸೇರುತ್ತದೆ) ಅಥವಾ Code 128, ಜೊತೆಗೆ MRP, ನಿವ್ವಳ ಪ್ರಮಾಣ, ಬ್ಯಾಚ್, FSSAI ಮತ್ತು ತಯಾರಕರ ವಿಳಾಸ. A4 ಲೇಬಲ್ ಶೀಟ್ ಅಥವಾ ಲೇಬಲ್ ರೋಲ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಿ, ಅಥವಾ PNG ಉಳಿಸಿ.</p>
-    <p class="privacy muted"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು CSV ಫೈಲ್‌ಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ; ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
+    <p class="privacy muted" data-edu-pane="how"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು CSV ಫೈಲ್‌ಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ; ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
 
     <div class="layout">
       <div class="stack" style="margin:0">
-        <section class="card" id="productCard">
+        <section class="card" id="productCard" data-edu-view="h_product">
           <h2>📦 <span data-i18n="h_product">1. ಉತ್ಪನ್ನ</span></h2>
           <div class="field">
             <span data-i18n="type_label">ಬಾರ್‌ಕೋಡ್ ವಿಧ</span>
@@ -156,7 +165,7 @@
           <p class="small muted mb0" id="editNote" hidden style="margin-top:8px"></p>
         </section>
 
-        <section class="card" id="commonCard">
+        <section class="card" id="commonCard" data-edu-view="h_common">
           <h2>🏷️ <span data-i18n="h_common">2. ಪ್ರತಿ ಲೇಬಲ್‌ನಲ್ಲೂ ಒಂದೇ</span></h2>
           <p class="small muted" data-i18n="common_hint">ಲೇಬಲ್‌ನಲ್ಲಿ ಬೇಡದ ಸಾಲಿನ ಪೆಟ್ಟಿಗೆಯನ್ನು ಖಾಲಿ ಬಿಡಿ.</p>
           <div class="fgrid">
@@ -180,7 +189,7 @@
         </section>
       </div>
 
-      <section class="card stick" id="previewCard">
+      <section class="card stick" id="previewCard" data-edu-view="h_product">
         <h2>👀 <span data-i18n="h_preview">ಲೇಬಲ್ ಮುನ್ನೋಟ</span></h2>
         <div class="lp-wrap"><div class="lp-box" id="labelPreview" aria-live="polite"></div></div>
         <p class="small muted" id="labelSize" style="margin:8px 0 0;text-align:center"></p>
@@ -191,7 +200,7 @@
       </section>
     </div>
 
-    <section class="card" id="sheetCard" style="margin-top:16px">
+    <section class="card" id="sheetCard" data-edu-view="h_sheet" style="margin-top:16px">
       <h2>🖨️ <span data-i18n="h_sheet">3. ಲೇಬಲ್ ಶೀಟ್ ಮತ್ತು ಮುದ್ರಣ</span></h2>
       <div class="field">
         <span data-i18n="preset_label">ಲೇಬಲ್ ಕಾಗದ</span>
@@ -240,7 +249,7 @@
         <button type="button" class="btn btn-ghost" id="btnSampleCsv">📄 <span data-i18n="sample_csv">ಮಾದರಿ CSV</span></button>
         <button type="button" class="btn btn-ghost" id="btnClear">🗑️ <span data-i18n="clear_list">ಪಟ್ಟಿ ಖಾಲಿ ಮಾಡಿ</span></button>
       </div>
-      <p class="small muted" data-i18n="csv_hint" style="margin-top:8px">CSV ಕಾಲಂಗಳು: name, code, mrp, qty (ಬೇಕಿದ್ದರೆ batch, copies). Excel‌ನಲ್ಲಿ: File → Save As → CSV.</p>
+      <p class="small muted" data-edu-pane="how" data-i18n="csv_hint">CSV ಕಾಲಂಗಳು: name, code, mrp, qty (ಬೇಕಿದ್ದರೆ batch, copies). Excel‌ನಲ್ಲಿ: File → Save As → CSV.</p>
 
       <div class="callout accent" style="margin-top:14px">
         <p class="tip100 mb0" data-i18n="tip_100">ಮುದ್ರಿಸುವಾಗ Scale 100% (ಅಥವಾ &quot;Actual size&quot;) ಆಯ್ಕೆಮಾಡಿ, &quot;Fit to page&quot; ಮತ್ತು ಹೆಡರ್/ಫೂಟರ್ ಆಫ್ ಮಾಡಿ. ಮೊದಲು ಸಾದಾ ಕಾಗದದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ: ಅದನ್ನು ಲೇಬಲ್ ಶೀಟ್ ಹಿಂದೆ ಇಟ್ಟು ಬೆಳಕಿನಲ್ಲಿ ಹೊಂದಿಸಿ ನೋಡಿ.</p>

@@ -11,7 +11,7 @@ module.exports = async function ({ page, expect, t }) {
 
   // 1. made-up sample month: income 42,000 + 3,000; plan 12,000+8,000+5,000+2,500+3,000+4,000+1,500+5,000+2,000 = 43,000;
   //    spent 12,000+5,000+4,000+3,000+2,350+1,450+640+1,800 = 30,240; savings 3,000 of goal 5,000 = 60%
-  await page.waitForSelector('#catList .mb-row');
+  await page.waitForSelector('#catList .mb-row', { state: 'attached' }); await page.evaluate(() => EDU.pane.reveal('#catList')); await page.waitForSelector('#catList .mb-row');
   expect(await page.isVisible('#sampleNote'), 'sample note is shown');
   same(await sums(), { inc: '₹45,000', plan: '₹43,000', spent: '₹30,240', lp: '₹2,000', ln: '₹14,760' }, 'sample totals');
   expect((await page.getAttribute('#goalText', 'data-pct')) === '60', 'sample goal is 60%');
@@ -74,7 +74,7 @@ module.exports = async function ({ page, expect, t }) {
   expect(rows[rows.length - 3][3] === '15749.50' && rows[rows.length - 1][3] === '84250.50', 'CSV totals ' + JSON.stringify(rows.slice(-3)));
   await page.click('#txList .mb-tx[data-amt="1200000"] [data-act="del-tx"]'); await settle();
   expect((await txt('#sSpent')) === '₹3,749.50', 'spent after deleting rent entry');
-  await page.reload(); await page.waitForSelector('#catList .mb-row'); await settle();
+  await page.reload(); await page.waitForSelector('#catList .mb-row', { state: 'attached' }); await page.evaluate(() => EDU.pane.reveal('#catList')); await page.waitForSelector('#catList .mb-row'); await settle();
   expect(!(await page.isVisible('#sampleNote')), 'no sample after reload');
   same(await sums(), { inc: '₹1,00,000', plan: '₹16,500.50', spent: '₹3,749.50', lp: '₹83,499.50', ln: '₹96,250.50' }, 'after reload');
 };

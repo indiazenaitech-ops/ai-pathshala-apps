@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/snakes-ladders/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/snakes-ladders/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/snakes-ladders/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/snakes-ladders/">
@@ -74,7 +75,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((100vh - 170px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -179,7 +180,7 @@
 
     /* ---------- set-up ---------- */
     .below { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; align-items: start; }
-    @media (min-width: 900px) { .below { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+    @media (min-width: 900px) { .below { max-width: 900px; margin-inline: auto; } .side-col { display: none; } }
     .side-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .setup h2 { margin-bottom: 12px; }
     .lbl { font-weight: 700; font-size: .95rem; display: block; margin-bottom: 6px; }
@@ -233,7 +234,7 @@
     /* ---------- full screen / projector ---------- */
     #gameCard:fullscreen { width: 100vw; height: 100vh; max-width: none; margin: 0; border: 0; border-radius: 0; overflow: auto; padding: 2vh 2vw; background: var(--bg); display: flex; flex-direction: column; }
     #gameCard:fullscreen .g-main { grid-template-columns: minmax(0, auto) minmax(300px, 1fr); flex: 1; min-height: 0; }
-    #gameCard:fullscreen .g-board { width: min(100%, calc((100vh - 4vh - 80px) * .917)); max-width: none; margin: 0; }
+    #gameCard:fullscreen .g-board { width: min(62vw, calc((100vh - 4vh - 80px) * .917)); max-width: none; margin: 0; }
     #gameCard:fullscreen .banner-name { font-size: 1.8rem; }
     #gameCard:fullscreen .dice-btn { width: 150px; height: 150px; border-radius: 34px; }
     #gameCard:fullscreen .dice-lbl { font-size: 1.6rem; }
@@ -252,6 +253,11 @@
       #board .token { display: none; }
       #board, .legend li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .print-only { display: block !important; text-align: center; }
+    }
+    @media (max-width: 899px) {
+      .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
+      .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
 </head>
@@ -301,7 +307,7 @@
               </div>
             </div>
           </div>
-          <p class="muted small board-info" id="boardInfo"></p>
+          <p class="muted small board-info" id="boardInfo" data-edu-pane="how"></p>
         </div>
 
         <div class="g-side">
@@ -338,7 +344,7 @@
 
     <div class="below">
       <!-- ===================== SET-UP ===================== -->
-      <section class="card setup" id="setupCard">
+      <section class="card setup" id="setupCard" data-edu-pane="settings">
         <h2 data-i18n="setup_title">புதிய ஆட்டம்</h2>
         <span class="lbl" id="boardLbl" data-i18n="board_label">பலகை</span>
         <div class="boards" role="group" aria-labelledby="boardLbl" id="boardOpts">
@@ -377,7 +383,7 @@
 
       <div class="side-col">
         <!-- ===================== DID YOU KNOW ===================== -->
-        <section class="card dyk" id="dyk">
+        <section class="card dyk" id="dyk" data-edu-pane="how">
           <h2><span aria-hidden="true">🪷 </span><span data-i18n="dyk_title">உங்களுக்குத் தெரியுமா? பாம்பு ஏணி இந்தியாவில் தோன்றியது</span></h2>
           <p data-i18n="dyk_1">பாம்பு ஏணி, மோட்ச படம் மற்றும் ஞான சௌபர் (&quot;ஞானத்தின் விளையாட்டு&quot;) என்ற பழைய இந்திய விளையாட்டுகளில் இருந்து வந்தது. பிரபலமான கதைகளின்படி, 13-ஆம் நூற்றாண்டு துறவி ஞானதேவர் குழந்தைகளுக்கு நல்லது கெட்டது கற்பிக்க இதை உருவாக்கியதாக நம்பப்படுகிறது.</p>
           <p data-i18n="dyk_2">பழைய பலகைகளில் ஏணிகள் நம்பிக்கை, தாராளம், அறிவு போன்ற நற்பண்புகளையும், பாம்புகள் கோபம், பொய், திருட்டு போன்ற தீமைகளையும் குறித்தன. கடைசிக் கட்டம் மோட்சம் (விடுதலை). பழைய பலகைகளில் பொதுவாக ஏணிகளை விடப் பாம்புகள் அதிகம்: நல்ல வழிக்கு உழைப்பு தேவை!</p>

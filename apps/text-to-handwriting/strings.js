@@ -578,3 +578,18 @@ window.APP_STRINGS = {
     sample_text: 'پانی زمین اور آسمان کے درمیان گھومتا رہتا ہے۔ اسے پانی کا چکر کہتے ہیں۔\n\n1. سورج دریاؤں، جھیلوں اور سمندر کے پانی کو گرم کرتا ہے۔ پانی بھاپ بن کر اوپر اٹھتا ہے۔\n2. اوپر آسمان میں بھاپ ٹھنڈی ہو کر بادل بناتی ہے۔\n3. جب بادل بھاری ہو جاتے ہیں تو پانی بارش بن کر گرتا ہے۔\n4. بارش کا پانی بہہ کر پھر دریاؤں اور سمندر میں پہنچ جاتا ہے۔\n\nیاد رکھیں: پانی بچائیں، ہر قطرہ قیمتی ہے!'
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_write: 'Write' },
+  hi: { vw_write: 'लिखें' },
+  bn: { vw_write: 'লিখুন' },
+  mr: { vw_write: 'लिहा' },
+  gu: { vw_write: 'લખો' },
+  pa: { vw_write: 'ਲਿਖੋ' },
+  or: { vw_write: 'ଲେଖନ୍ତୁ' },
+  ta: { vw_write: 'எழுதுங்கள்' },
+  te: { vw_write: 'రాయండి' },
+  kn: { vw_write: 'ಬರೆಯಿರಿ' },
+  ml: { vw_write: 'എഴുതുക' },
+  ur: { vw_write: 'لکھیں' }
+});

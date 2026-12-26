@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/guitar-chords/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/guitar-chords/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/guitar-chords/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/guitar-chords/">
@@ -41,20 +42,21 @@
     .dia .str { stroke: var(--text); } .dia .fret { stroke: var(--muted); stroke-width: 1.2; } .dia .nut { stroke: var(--text); stroke-width: 5; } .dia text { fill: var(--text); font: 700 14px Arial, sans-serif; text-anchor: middle; } .dia .dot { fill: #c2410c; } .dia text.fin { fill: #fff; } .dia .bar { stroke: #c2410c; stroke-width: 13; stroke-linecap: round; } .dia text.num { font-size: 15px; }
     .side { flex: 1 1 200px; min-width: 0; } .side .row { margin: 10px 0; } #stage { display: flex; justify-content: center; align-items: flex-end; gap: 28px; background: var(--surface-2); border-radius: 16px; padding: 14px 10px; margin: 12px 0; } #stage[hidden] { display: none; } #stage > div { text-align: center; } #stage small { display: block; color: var(--muted); font-size: .95rem; } #stage b { display: block; font-size: 1.9rem; line-height: 1.2; direction: ltr; } #next { opacity: .8; } #next b { font-size: 1.3rem; } #now .dia { width: min(42vw, 180px); }
     #dots { display: flex; justify-content: center; gap: 10px; min-height: 22px; direction: ltr; } #dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--border); } #dots i.on { background: #c2410c; } #dots i.on.wait { background: #1d4ed8; } #ready { text-align: center; min-height: 1.6em; margin: 4px 0; font-weight: 700; }
-    #btn-go { width: 100%; min-height: 54px; font-size: 1.15rem; } #tempo { width: 100%; min-height: 40px; accent-color: #c2410c; } .check { display: flex; gap: 10px; align-items: center; min-height: 44px; } .check input { width: 22px; height: 22px; flex: none; } #strings, #row { direction: ltr; } #strings { flex-wrap: nowrap; } #strings .chip { flex: 1 1 0; min-width: 0; max-width: 90px; padding: 6px 2px; }
+    #btn-go { width: 100%; min-height: 54px; font-size: 1.15rem; } #tempo { width: 100%; min-height: 40px; accent-color: var(--primary); } .check { display: flex; gap: 10px; align-items: center; min-height: 44px; } .check input { width: 22px; height: 22px; flex: none; } #strings, #row { direction: ltr; } #strings { flex-wrap: nowrap; } #strings .chip { flex: 1 1 0; min-width: 0; max-width: 90px; padding: 6px 2px; }
     .prints { display: flex; flex-wrap: wrap; gap: 18px; direction: ltr; } .prints > div { text-align: center; break-inside: avoid; } .prints b { font-size: 1.4rem; } .prints .dia { width: 150px; } @media print { #app > *:not(#sheet) { display: none !important; } .dia .dot { fill: #000; } .dia .bar { stroke: #000; } }
     .help { margin-top: 18px; }
     .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; }
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 560px) { .chips { margin: 4px 0 8px; } .show { flex-wrap: nowrap; align-items: flex-start; gap: 14px; } .show .dia { width: 42vw; max-width: 170px; } .show .side { flex: 1 1 0; } #name { font-size: 2rem; } [data-edu-view="practice_h"] > h2 { display: none; } #stage { padding: 8px 10px; margin: 8px 0; gap: 18px; } #stage .dia:not(.small) { width: min(42vw, 170px); } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">গিটার ও উকুলেলে কর্ড</h1>
     <p class="edu-intro" data-i18n="intro">দেখুন আঙুল কোথায় বসবে, শুনুন কর্ড কেমন বাজবে, আর তালে তালে কর্ড বদলানোর অভ্যাস করুন।</p>
-    <section class="card">
+    <section class="card" data-edu-view="chord_h">
       <div class="chips" id="inst" role="group" data-i18n-aria-label="instrument"></div>
       <h2 data-i18n="chord_h">কর্ড বেছে নিন</h2>
       <div class="chips" id="roots" role="group" data-i18n-aria-label="chord_h"></div>
@@ -62,7 +64,7 @@
       <div class="show"><div><p id="name" class="no-i18n" role="status"></p><div id="dia"></div></div>
         <div class="side"><p class="muted" data-i18n="legend">সংখ্যাগুলি আপনার আঙুল: 1 = তর্জনী, 4 = কনিষ্ঠা। ○ = খোলা তার বাজান। × = এই তার বাজাবেন না। A# আর Bb একই।</p><div class="row"><button class="btn btn-primary" id="btn-hear" type="button" data-i18n="hear">শুনুন</button><button class="btn" id="btn-add" type="button" data-i18n="add_p">অভ্যাসে যোগ করুন</button></div></div></div>
     </section>
-    <section class="card">
+    <section class="card" data-edu-view="practice_h">
       <h2 data-i18n="practice_h">কর্ড বদলানোর অভ্যাস</h2>
       <p class="lab" data-i18n="ready_l">তৈরি সারি</p><div class="chips" id="sets"></div>
       <p class="lab" data-i18n="mine_l">আপনার সারি (সরাতে কর্ডে ট্যাপ করুন)</p><div class="chips" id="row"></div><p id="none" class="callout" data-i18n="none" hidden>আপনার সারি ফাঁকা। তৈরি সারি বাছুন বা ওপর থেকে কর্ড যোগ করুন।</p>
@@ -75,7 +77,7 @@
       <label class="check"><input type="checkbox" id="me"><span data-i18n="with_me">আমার সঙ্গে কর্ড বাজান</span></label>
       <button class="btn" id="btn-print" type="button" data-i18n="print"></button>
     </section>
-    <section class="card">
+    <section class="card" data-edu-view="strings_h">
       <h2 data-i18n="strings_h">তার</h2><p data-i18n="strings_p">তারে ট্যাপ করে শুনুন সেটি কেমন বাজবে। প্রথমটি আপনার মুখের সবচেয়ে কাছের তার।</p>
       <div class="chips" id="strings"></div><a class="btn" id="tuner" data-i18n="tuner_link">মাইক্রোফোন দিয়ে সুর বাঁধুন</a>
     </section>

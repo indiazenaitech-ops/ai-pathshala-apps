@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/certificate-maker/">
@@ -45,7 +46,7 @@
       .cm-layout { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); }
       .cm-preview { position: sticky; top: 64px; }
     }
-    @media (max-width: 979px) { .cm-preview { order: -1; } }
+    @media (max-width: 979px) { .cm-preview { order: -1; } .cm-layout > .edu-views, .cm-layout > .edu-views-mark { order: -2; } }
     .cm-form > .card + .card { margin-top: 14px; }
     .card h2 { font-size: 1.12rem; margin-bottom: 10px; }
     html[lang="ur"] .card h2 { margin-bottom: 16px; }
@@ -109,7 +110,7 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਸਰਟੀਫਿਕੇਟ ਮੇਕਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਪੂਰੀ ਜਮਾਤ ਦੇ ਸੋਹਣੇ ਸਰਟੀਫਿਕੇਟ ਇੱਕੋ ਵਾਰ ਵਿੱਚ ਬਣਾਓ: ਨਾਂ ਲਿਖੋ, ਡਿਜ਼ਾਈਨ ਚੁਣੋ, ਫਿਰ ਸਾਰੇ ਪ੍ਰਿੰਟ ਕਰੋ ਜਾਂ PNG ਵਜੋਂ ਸੇਵ ਕਰੋ।</p>
 
@@ -125,14 +126,14 @@
       </ul>
     </details>
 
-    <div class="cm-layout" style="margin-top:16px">
+    <div class="cm-layout">
       <section class="cm-form">
-        <div class="card">
+        <div class="card" id="designCard" data-edu-view="sec_preview">
           <h2 id="design-h" data-i18n="sec_design">ਡਿਜ਼ਾਈਨ</h2>
           <div class="designs" id="designs" role="group" data-i18n-aria-label="designs_aria"></div>
         </div>
 
-        <div class="card">
+        <div class="card" data-edu-view="sec_names">
           <div class="head-row">
             <h2><label for="names" data-i18n="sec_names">ਨਾਂ</label></h2>
             <span class="badge primary count-badge" id="count" aria-live="polite"></span>
@@ -142,7 +143,7 @@
           <p class="callout warning small warn-line" id="names-warn" hidden></p>
         </div>
 
-        <div class="card">
+        <div class="card" data-edu-view="sec_text">
           <h2 data-i18n="sec_text">ਸਰਟੀਫਿਕੇਟ ਦੀ ਲਿਖਤ</h2>
           <div class="two">
             <div class="field">
@@ -181,7 +182,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-edu-view="v_school">
           <h2 data-i18n="sec_school">ਸਕੂਲ, ਦਸਤਖ਼ਤ ਅਤੇ ਤਾਰੀਖ਼</h2>
           <div class="field">
             <label for="school" data-i18n="f_school">ਸਕੂਲ ਦਾ ਨਾਂ</label>
@@ -217,13 +218,13 @@
           <label class="check" style="margin-top:12px"><input type="checkbox" id="seal"> <span data-i18n="f_seal">ਮੋਹਰ ਦਿਖਾਓ</span></label>
         </div>
 
-        <div class="card row spread">
+        <div class="card row spread" data-edu-view="v_school">
           <span class="small muted" data-i18n="saved_local"></span>
           <button type="button" class="btn btn-danger" id="reset" data-i18n="reset"></button>
         </div>
       </section>
 
-      <section class="card cm-preview" aria-labelledby="prev-h">
+      <section class="card cm-preview" data-edu-view="sec_preview" aria-labelledby="prev-h">
         <h2 id="prev-h" data-i18n="sec_preview">ਝਲਕ</h2>
         <div class="cert-stage" id="stage">
           <div class="cert-view" id="view"><div class="cert-scale" id="scale"></div></div>

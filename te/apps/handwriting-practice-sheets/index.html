@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/handwriting-practice-sheets/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/handwriting-practice-sheets/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/handwriting-practice-sheets/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/handwriting-practice-sheets/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/handwriting-practice-sheets/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/handwriting-practice-sheets/../../shared/edu.css">
   <style>
-    .hp-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; font-weight: 600; color: var(--success); max-width: 75ch; }
+    .hp-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; font-weight: 600; color: var(--success); max-width: 75ch; }
     .hp-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) { .hp-layout { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
     .hp-form .field select, .hp-form .field input[type="text"], .hp-form .field textarea { width: 100%; }
@@ -65,7 +66,7 @@
       #pages { display: block; }
       #pages svg.page { width: 210mm; height: 296.5mm; max-width: none; border: 0; border-radius: 0; box-shadow: none; margin: 0; break-after: page; page-break-after: always; break-inside: avoid; }
       #pages svg.page:last-child { break-after: auto; page-break-after: auto; }
-      html, body { background: #fff; margin: 0; padding: 0; }
+      html, body, main#app { background: #fff; margin: 0; padding: 0; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     @page { size: A4; margin: 0; }
@@ -104,6 +105,7 @@
           <input type="text" id="title" class="no-i18n" maxlength="60" autocomplete="off" dir="auto">
         </label>
 
+        <div class="stack" data-edu-pane="settings">
         <div class="field"><span id="sizeLbl" data-i18n="size_lbl">అక్షరం పరిమాణం</span>
           <div class="seg" id="size" role="group" aria-labelledby="sizeLbl">
             <button type="button" data-v="s" data-i18n="size_s">చిన్నది</button>
@@ -147,6 +149,8 @@
         <div class="hp-checks">
           <label class="check"><input type="checkbox" id="startDot"> <span><span data-i18n="dot_lbl">అక్షరం మొదలయ్యే చోట చుక్క చూపించు</span><br><span class="muted small" data-i18n="dot_note">మొదలు చుక్క ఇంగ్లీష్ అక్షరాలు, అంకెలలో కనిపిస్తుంది.</span></span></label>
           <label class="check"><input type="checkbox" id="nameLine"> <span data-i18n="name_line">పేరు, తేదీ లైన్లు చేర్చు</span></label>
+        </div>
+
         </div>
 
         <div class="row hp-actions">

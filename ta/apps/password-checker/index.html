@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/password-checker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/password-checker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/password-checker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/password-checker/">
@@ -225,6 +226,12 @@
       .ws-key { break-before: page; padding-top: 3mm; }   /* padding (not margin) survives the page break, so tall letters stay on page 2 */
       .ws-table tr { break-inside: avoid; }
     }
+    @media screen and (max-width: 899px) {
+      #fs { display: none; }
+      .privacy { padding: 8px 12px; margin-bottom: 10px; align-items: center; } .privacy .pi { font-size: 1.2rem; }
+      .check-grid { gap: 10px; } #input-card { padding: 12px; }
+      .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .examples .chip { flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -234,8 +241,9 @@
 
     <div class="callout success privacy" id="privacy">
       <span class="pi" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy">எல்லாமே இந்தச் சாதனத்திலேயே இருக்கும்.</strong><span class="small" data-i18n="privacy_more">உங்கள் கடவுச்சொல் எங்கும் அனுப்பப்படுவதில்லை, சேமிக்கப்படுவதில்லை, பகிரப்படுவதில்லை; இந்தப் பக்கம் இணையம் இல்லாமலும் இயங்கும். இருந்தாலும் உண்மையானதை அல்ல, கற்பனைக் கடவுச்சொற்களை வைத்துப் பயிற்சி செய்யுங்கள்.</span></p>
+      <p><strong data-i18n="privacy">எல்லாமே இந்தச் சாதனத்திலேயே இருக்கும்.</strong></p>
     </div>
+    <p class="no-print" data-edu-pane="how" data-i18n="privacy_more">உங்கள் கடவுச்சொல் எங்கும் அனுப்பப்படுவதில்லை, சேமிக்கப்படுவதில்லை, பகிரப்படுவதில்லை; இந்தப் பக்கம் இணையம் இல்லாமலும் இயங்கும். இருந்தாலும் உண்மையானதை அல்ல, கற்பனைக் கடவுச்சொற்களை வைத்துப் பயிற்சி செய்யுங்கள்.</p>
 
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-check" data-panel="panel-check" aria-controls="panel-check" aria-selected="true">🔍 <span data-i18n="tab_check">கடவுச்சொல் சோதனை</span></button>
@@ -266,7 +274,7 @@
         <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
       </div>
 
-      <details class="card" id="inside" style="margin-top:16px">
+      <details class="card" id="inside" data-edu-pane="how" style="margin-top:16px">
         <summary><strong data-i18n="inside_title">உள்ளே என்ன நடக்கிறது?</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
           <li data-i18n="inside_1">வாய்ப்புகளை எண்ணுங்கள். சிறிய எழுத்துகளால் ஒவ்வொரு இடத்துக்கும் 26 வாய்ப்புகள்; பெரிய எழுத்துகள், எண்கள், குறியீடுகளுடன் 95 வரை. எளிய கணக்கு ஒவ்வொரு எழுத்துக்கும் வாய்ப்புகளை ஒருமுறை பெருக்குகிறது.</li>

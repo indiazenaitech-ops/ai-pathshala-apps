@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/qr-code-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/qr-code-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/qr-code-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/qr-code-maker/">
@@ -176,6 +177,12 @@
       .si-qr { max-width: none; }
       .si-text { color: #333; display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
     }
+    /* phones: what the code holds and the code itself close together */
+    @media screen and (max-width: 560px) {
+      .qr-types { grid-template-columns: repeat(4, minmax(0, 1fr)); } .qr-type { min-height: 54px; font-size: .78rem; } .qr-type .ico { font-size: 1.2rem; }
+      .qr-canvas-wrap { padding: 10px; min-height: 0; } .qr-canvas-wrap canvas { max-width: 230px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .qr-type { font-size: .66rem; padding-inline: 1px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body class="pm-single">
@@ -184,7 +191,7 @@
     <p class="edu-intro" data-i18n="intro">ലിങ്കുകൾ, ഹോംവർക്ക്, Wi-Fi, കോൺടാക്ടുകൾ എന്നിവയ്ക്കായി QR കോഡുകൾ ഉണ്ടാക്കുക, പല കോഡുകളുള്ള ഷീറ്റ് പ്രിന്റ് ചെയ്യുക, QR കോഡിൽ വിവരം എങ്ങനെ സൂക്ഷിക്കുന്നു എന്ന് കാണുക.</p>
 
     <div class="qr-layout">
-      <section class="card qr-input stack" aria-labelledby="hType">
+      <section class="card qr-input stack" data-edu-view="h_preview" aria-labelledby="hType">
         <h2 id="hType" data-i18n="h_type">കോഡിൽ എന്ത് വയ്ക്കണം?</h2>
         <div class="qr-types" id="types" role="group" data-i18n-aria-label="types_aria"></div>
         <div id="fields" class="qr-fields"></div>
@@ -193,7 +200,7 @@
           <input id="f-caption" type="text" dir="auto" maxlength="80" autocomplete="off">
           <span class="hint" data-i18n="f_caption_hint">ഇത് കോഡിന് താഴെ പ്രിന്റ് ചെയ്യും, കോഡ് എന്ത് തുറക്കും എന്ന് ആളുകൾക്ക് മനസ്സിലാകും. അടിക്കുറിപ്പ് വേണ്ടെങ്കിൽ ഒഴിച്ചിടുക.</span>
         </div>
-        <details class="qr-inside" id="insideBox" open>
+        <details class="qr-inside" id="insideBox" data-edu-pane="how" open>
           <summary data-i18n="payload_title">കോഡിനുള്ളിൽ എന്താണ് സൂക്ഷിച്ചിരിക്കുന്നത്?</summary>
           <pre id="payload" dir="auto"></pre>
           <p class="small muted" data-i18n="payload_hint">ഫോൺ കൃത്യമായി ഈ ടെക്സ്റ്റ് തന്നെയാണ് വായിക്കുന്നത്. തുടക്കം നോക്കി എന്ത് ചെയ്യണമെന്ന് അത് അറിയുന്നു: https:// വെബ്‌സൈറ്റ് തുറക്കും, tel: വിളിക്കും, WIFI: നെറ്റ്‌വർക്കിൽ ചേർക്കും, mailto: ഇമെയിൽ എഴുതും, BEGIN:VCARD കോൺടാക്ട് സേവ് ചെയ്യും.</p>
@@ -202,7 +209,7 @@
         <p class="tiny muted qr-privacy">🔒 <span data-i18n="privacy_note">കോഡുകൾ ഈ ഉപകരണത്തിൽ തന്നെയാണ് ഉണ്ടാക്കുന്നത്. നിങ്ങൾ എഴുതുന്നതൊന്നും എങ്ങോട്ടും അയയ്ക്കുന്നില്ല.</span></p>
       </section>
 
-      <section class="card qr-preview" aria-labelledby="hPreview">
+      <section class="card qr-preview" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">നിങ്ങളുടെ QR കോഡ്</h2>
         <div class="qr-canvas-wrap"><canvas id="qrCanvas" class="no-i18n" role="img" width="300" height="300"></canvas></div>
         <div class="qr-status" id="qrStatus" aria-live="polite"></div>
@@ -217,7 +224,7 @@
         </div>
       </section>
 
-      <section class="card qr-options stack" aria-labelledby="hOptions">
+      <section class="card qr-options stack" data-edu-pane="settings" aria-labelledby="hOptions">
         <h2 id="hOptions" data-i18n="h_options">രൂപവും വലുപ്പവും</h2>
         <div class="field">
           <label class="qr-range-lbl" for="o-size"><span data-i18n="o_size">ചിത്രത്തിന്റെ വലുപ്പം</span> <output id="o-size-out" class="badge" for="o-size"></output></label>
@@ -253,7 +260,7 @@
       </section>
     </div>
 
-    <section class="card stack" id="sheetCard" aria-labelledby="hSheet">
+    <section class="card stack" id="sheetCard" data-edu-view="h_sheet" aria-labelledby="hSheet">
       <div class="row spread no-print">
         <h2 id="hSheet" class="mb0" data-i18n="h_sheet">പോസ്റ്റർ ഷീറ്റ്</h2>
         <span class="badge primary" id="sheetCount"></span>
@@ -282,7 +289,7 @@
         <button type="button" class="btn btn-danger" id="btnSheetClear" data-i18n="sheet_clear">ഷീറ്റ് ഒഴിവാക്കുക</button>
       </div>
       <h2 class="sheet-h print-only no-i18n" id="sheetH" dir="auto"></h2>
-      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">ഇതുവരെ കോഡുകളൊന്നുമില്ല. മുകളിൽ കോഡ് ഉണ്ടാക്കി &quot;പോസ്റ്റർ ഷീറ്റിൽ ചേർക്കുക&quot; അമർത്തുക, അല്ലെങ്കിൽ നിധി വേട്ട മാതൃക പരീക്ഷിക്കുക.</p>
+      <p class="panel muted no-print" id="sheetEmpty" data-i18n="sheet_empty">ഇതുവരെ കോഡുകളൊന്നുമില്ല. കോഡ് ഉണ്ടാക്കി &quot;പോസ്റ്റർ ഷീറ്റിൽ ചേർക്കുക&quot; അമർത്തുക, അല്ലെങ്കിൽ നിധി വേട്ട മാതൃക പരീക്ഷിക്കുക.</p>
       <div class="sheet-grid" id="sheetGrid"></div>
       <p class="print-only tiny sheet-foot" data-i18n="made_with">AI പാഠശാലയുടെ QR കോഡ് മേക്കർ ഉപയോഗിച്ച് സൗജന്യമായി ഉണ്ടാക്കിയത്</p>
     </section>

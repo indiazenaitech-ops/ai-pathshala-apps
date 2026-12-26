@@ -63,7 +63,7 @@ function writeIfChanged(file, content) {
   try { if (fs.readFileSync(file, 'utf8') === content) return false; } catch (e) { }
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, content);
-  fs.renameSync(tmp, file);
+  require('./swap_file.js')(tmp, file);
   return true;
 }
 const day = ms => new Date(ms || Date.now()).toISOString().slice(0, 10);

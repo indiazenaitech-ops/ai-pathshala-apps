@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/signature-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/signature-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/signature-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/signature-maker/">
@@ -80,19 +81,20 @@
     .sm-help li + li { margin-top: 8px; }
     .sm-help summary { cursor: pointer; font-weight: 700; min-height: 32px; }
     #photoThumb { max-width: 100%; max-height: 150px; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    @media (max-width: 899px) { .sm-layout { gap: 0; } .sm-side { gap: 10px; } #makeCard, .sm-side .card { padding: 12px; } }
   </style>
 </head>
 <body>
   <main id="app" data-busy="0" data-has="0">
 <h1 class="edu-static-title" id="edu-static-title">கையொப்பம் உருவாக்கி</h1>
     <p class="edu-intro" data-i18n="intro">படிவங்களுக்கும் ஆவணங்களுக்கும் தெளிவான கையொப்பப் படத்தை உருவாக்குங்கள்: கையால் வரையுங்கள், தாளின் புகைப்படத்திலிருந்து எடுங்கள், அல்லது உங்கள் பெயரைத் தட்டச்சு செய்யுங்கள்.</p>
-    <div class="callout success sm-priv">
+    <div class="callout success sm-priv" data-edu-pane="how">
       <strong data-i18n="priv_title">உங்கள் கையொப்பம் இந்தச் சாதனத்திலேயே இருக்கும்</strong>
       <p data-i18n="priv_text">எதுவும் பதிவேற்றப்படாது. இந்தப் பக்கம் உங்கள் கையொப்பத்தைச் சேமிப்பதும் இல்லை: பக்கத்தை மூடியதும் அது போய்விடும்.</p>
     </div>
 
     <div class="sm-layout">
-      <section class="card stack" id="makeCard" aria-labelledby="hMake">
+      <section class="card stack" id="makeCard" data-edu-view="vw_sign" aria-labelledby="hMake">
         <h2 class="sm-h"><span class="num" aria-hidden="true">1</span> <span id="hMake" data-i18n="h_make">உங்கள் கையொப்பத்தை உருவாக்குங்கள்</span></h2>
         <div class="seg sm-seg" id="modeSeg" role="group" aria-labelledby="hMake">
           <button type="button" id="mode-draw" data-mode="draw" data-i18n="mode_draw">வரைதல்</button>
@@ -145,7 +147,7 @@
         </div>
       </section>
 
-      <div class="sm-side">
+      <div class="sm-side" data-edu-view="download">
         <section class="card stack" id="lookCard" aria-labelledby="hLook">
           <h2 class="sm-h"><span class="num" aria-hidden="true">2</span> <span id="hLook" data-i18n="h_look">நிறமும் அளவும்</span></h2>
           <div class="field">
@@ -187,7 +189,7 @@
           </div>
           <p class="tiny muted mb0" data-i18n="jpg_note">PNG-யில் பின்னணி இருக்காது. JPG-யில் எப்போதும் வெள்ளைப் பின்னணி இருக்கும்.</p>
           <p class="small mb0" id="status" aria-live="polite"></p>
-          <div class="callout warning">
+          <div class="callout warning" data-edu-pane="how">
             <strong data-i18n="private_title">உங்கள் கையொப்பத்தைப் பாதுகாப்பாக வையுங்கள்</strong>
             <p class="small" style="margin:2px 0 0" data-i18n="private_text">கையொப்பப் படத்தைத் தவறாகப் பயன்படுத்த முடியும். உண்மையிலேயே தேவைப்படும் இடத்தில் மட்டும் பகிருங்கள்; தேவையில்லாத நகல்களை நீக்குங்கள்.</p>
           </div>

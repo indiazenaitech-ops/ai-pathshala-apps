@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">നിങ്ങളുടെ സംസ്ഥാനം / കേന്ദ്രഭരണ പ്രദേശം</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">ഇത് എത്ര വലുതാണ്?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">അളവുകൾ: ക്രിക്കറ്റ് പിച്ച് 22 വാര × 10 അടി (660 ച. അടി), ബാഡ്മിന്റൺ കോർട്ട് 13.4 മീ × 6.1 മീ, 2BHK ഫ്ലാറ്റ് ഏകദേശം 900 ച. അടി, കബഡി കോർട്ട് 13 മീ × 10 മീ, ഫുട്ബോൾ മൈതാനം 105 മീ × 68 മീ.</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">അതേ വിസ്തീർണം എല്ലാ യൂണിറ്റിലും</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">ശ്രദ്ധിക്കുക: ബിഘ, കത്ത, നാലി പോലുള്ള പഴയ അളവുകൾ സംസ്ഥാനമനുസരിച്ചും ജില്ലയനുസരിച്ചും മാറും. ആധാരത്തിനോ രജിസ്ട്രേഷനോ നിങ്ങളുടെ ഭൂരേഖ (തണ്ടപ്പേര്, കരം അടച്ച രസീത്, ആധാരം) മാത്രം ആശ്രയിക്കുക; വില്ലേജ് ഓഫീസിൽ ചോദിക്കുക.</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">ശ്രദ്ധിക്കുക: ബിഘ, കത്ത, നാലി പോലുള്ള പഴയ അളവുകൾ സംസ്ഥാനമനുസരിച്ചും ജില്ലയനുസരിച്ചും മാറും. ആധാരത്തിനോ രജിസ്ട്രേഷനോ നിങ്ങളുടെ ഭൂരേഖ (തണ്ടപ്പേര്, കരം അടച്ച രസീത്, ആധാരം) മാത്രം ആശ്രയിക്കുക; വില്ലേജ് ഓഫീസിൽ ചോദിക്കുക.</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">അടുത്തിടെ</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">പ്ലോട്ട് വാങ്ങുകയാണോ? ആധാരത്തിലെ അളവ് എഴുതി, സംസ്ഥാനം തിരഞ്ഞെടുത്ത് സെന്റ്, ചതുരശ്ര അടി, ആറിൽ കാണുക. &quot;വില&quot;-യിൽ നിരക്ക് എഴുതി ആകെ തുക ലക്ഷം-കോടിയിൽ കാണുക; രണ്ട് പ്ലോട്ടുകളുടെ ചതുരശ്ര അടി നിരക്ക് താരതമ്യം ചെയ്യുക.</li><li data-i18n="tip_farmer">കർഷകർ: നിങ്ങളുടെ സെന്റോ ഏക്കറോ തിരഞ്ഞെടുത്ത് അതേ ഭൂമി ആറിലും ഹെക്ടറിലും കാണുക (ഭൂരേഖകളിലും സർക്കാർ പദ്ധതികളിലും ആർ, ഹെക്ടർ ആണ്).</li><li data-i18n="tip_custom">നിങ്ങളുടെ നാട്ടിലെ അളവ് വേറെയാണെങ്കിൽ &quot;എന്റെ സ്വന്തം അളവ്&quot; തിരഞ്ഞെടുത്ത് അത് എത്ര ചതുരശ്ര അടി എന്ന് എഴുതുക. ആപ്പ് അത് ഓർത്തുവയ്ക്കും.</li><li data-i18n="tip_plot">വശങ്ങൾ ഒരുപോലെയല്ലാത്ത പ്ലോട്ടാണോ? &quot;നാല് വശം&quot; തിരഞ്ഞെടുത്ത് ടേപ്പ് കൊണ്ട് നാല് വശങ്ങളും ഒരു കർണവും അളക്കുക. ആപ്പ് അതിനെ രണ്ട് ത്രികോണങ്ങളാക്കി കൂട്ടും.</li><li data-i18n="tip_class">ക്ലാസ് പ്രവർത്തനം: ഗ്രൂപ്പുകളായി ടേപ്പ് കൊണ്ട് സ്കൂൾ മൈതാനമോ ക്ലാസ് മുറിയോ അളക്കുക. വിസ്തീർണം കണ്ടെത്തി ക്രിക്കറ്റ് പിച്ചുമായി താരതമ്യം ചെയ്ത്, ഇതുപോലെ എത്ര മൈതാനം ചേർന്നാൽ ഒരു ഏക്കർ ആകുമെന്ന് കണ്ടെത്തുക.</li><li data-i18n="tip_share">ഫലം പകർത്തുക അല്ലെങ്കിൽ WhatsApp-ൽ പങ്കിടുക. ലിങ്ക് മറ്റൊരു ഫോണിൽ അതേ കണക്ക് തുറക്കും.</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

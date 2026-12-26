@@ -1,6 +1,8 @@
 /* Web Page Maker: UI strings. Keys must be identical in all 12 languages. */
 window.APP_STRINGS = {
   en: {
+    v_code: 'Code',
+    v_cheat: 'Cheat sheet',
     app_title: 'Web Page Maker',
     intro: 'Learn HTML, CSS and JavaScript by building real web pages. Type code on one side and watch your page change on the other.',
     tpl_label: 'Start from a template',
@@ -96,6 +98,8 @@ window.APP_STRINGS = {
     print_title: 'Code of "{name}"'
   },
   hi: {
+    v_code: 'कोड',
+    v_cheat: 'चीट-शीट',
     app_title: 'वेब पेज मेकर',
     intro: 'असली वेब पेज बनाकर HTML, CSS और JavaScript सीखें। एक तरफ़ कोड लिखें और दूसरी तरफ़ अपना पेज बदलता देखें।',
     tpl_label: 'किसी टेम्पलेट से शुरू करें',
@@ -191,6 +195,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" का कोड'
   },
   bn: {
+    v_code: 'কোড',
+    v_cheat: 'চিট-শিট',
     app_title: 'ওয়েব পেজ মেকার',
     intro: 'সত্যিকারের ওয়েব পেজ বানিয়ে HTML, CSS আর JavaScript শিখুন। একদিকে কোড লিখুন, অন্যদিকে দেখুন আপনার পেজ কেমন বদলে যাচ্ছে।',
     tpl_label: 'একটি টেমপ্লেট দিয়ে শুরু করুন',
@@ -286,6 +292,8 @@ window.APP_STRINGS = {
     print_title: '"{name}"-এর কোড'
   },
   mr: {
+    v_code: 'कोड',
+    v_cheat: 'चीट-शीट',
     app_title: 'वेब पेज मेकर',
     intro: 'खरी वेब पेजेस बनवत HTML, CSS आणि JavaScript शिका. एका बाजूला कोड लिहा आणि दुसऱ्या बाजूला तुमचे पेज बदलताना पाहा.',
     tpl_label: 'टेम्पलेटपासून सुरुवात करा',
@@ -381,6 +389,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" चा कोड'
   },
   gu: {
+    v_code: 'કોડ',
+    v_cheat: 'ચીટ-શીટ',
     app_title: 'વેબ પેજ મેકર',
     intro: 'સાચાં વેબ પેજ બનાવીને HTML, CSS અને JavaScript શીખો. એક બાજુ કોડ લખો અને બીજી બાજુ તમારું પેજ બદલાતું જુઓ.',
     tpl_label: 'ટેમ્પ્લેટથી શરૂઆત કરો',
@@ -476,6 +486,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" નો કોડ'
   },
   pa: {
+    v_code: 'ਕੋਡ',
+    v_cheat: 'ਚੀਟ-ਸ਼ੀਟ',
     app_title: 'ਵੈੱਬ ਪੇਜ ਮੇਕਰ',
     intro: 'ਅਸਲੀ ਵੈੱਬ ਪੇਜ ਬਣਾ ਕੇ HTML, CSS ਅਤੇ JavaScript ਸਿੱਖੋ। ਇੱਕ ਪਾਸੇ ਕੋਡ ਲਿਖੋ ਅਤੇ ਦੂਜੇ ਪਾਸੇ ਆਪਣਾ ਪੇਜ ਬਦਲਦਾ ਦੇਖੋ।',
     tpl_label: 'ਕਿਸੇ ਟੈਂਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ',
@@ -571,6 +583,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" ਦਾ ਕੋਡ'
   },
   or: {
+    v_code: 'କୋଡ୍',
+    v_cheat: 'ଚିଟ୍-ସିଟ୍',
     app_title: 'ୱେବ୍ ପେଜ୍ ମେକର୍',
     intro: 'ପ୍ରକୃତ ୱେବ୍ ପେଜ୍ ତିଆରି କରି HTML, CSS ଓ JavaScript ଶିଖନ୍ତୁ। ଗୋଟିଏ ପାଖରେ କୋଡ୍ ଲେଖନ୍ତୁ ଓ ଅନ୍ୟ ପାଖରେ ଆପଣଙ୍କ ପେଜ୍ ବଦଳୁଥିବା ଦେଖନ୍ତୁ।',
     tpl_label: 'ଏକ ଟେମ୍ପଲେଟ୍‌ରୁ ଆରମ୍ଭ କରନ୍ତୁ',
@@ -666,6 +680,8 @@ window.APP_STRINGS = {
     print_title: '"{name}"ର କୋଡ୍'
   },
   ta: {
+    v_code: 'குறியீடு',
+    v_cheat: 'குறிப்புத்தாள்',
     app_title: 'வலைப்பக்கம் உருவாக்கி',
     intro: 'உண்மையான வலைப்பக்கங்களை உருவாக்கி HTML, CSS, JavaScript கற்றுக்கொள்ளுங்கள். ஒரு பக்கம் குறியீடு எழுதுங்கள், மறுபக்கம் உங்கள் பக்கம் மாறுவதைப் பாருங்கள்.',
     tpl_label: 'ஒரு வார்ப்புருவிலிருந்து தொடங்குங்கள்',
@@ -761,6 +777,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" குறியீடு'
   },
   te: {
+    v_code: 'కోడ్',
+    v_cheat: 'చీట్-షీట్',
     app_title: 'వెబ్ పేజీ మేకర్',
     intro: 'నిజమైన వెబ్ పేజీలు తయారు చేస్తూ HTML, CSS, JavaScript నేర్చుకోండి. ఒక వైపు కోడ్ రాయండి, మరో వైపు మీ పేజీ మారడం చూడండి.',
     tpl_label: 'ఒక టెంప్లేట్‌తో మొదలుపెట్టండి',
@@ -856,6 +874,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" కోడ్'
   },
   kn: {
+    v_code: 'ಕೋಡ್',
+    v_cheat: 'ಚೀಟ್-ಶೀಟ್',
     app_title: 'ವೆಬ್ ಪುಟ ತಯಾರಕ',
     intro: 'ನಿಜವಾದ ವೆಬ್ ಪುಟಗಳನ್ನು ಮಾಡುತ್ತಾ HTML, CSS ಮತ್ತು JavaScript ಕಲಿಯಿರಿ. ಒಂದು ಕಡೆ ಕೋಡ್ ಬರೆಯಿರಿ, ಇನ್ನೊಂದು ಕಡೆ ನಿಮ್ಮ ಪುಟ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.',
     tpl_label: 'ಟೆಂಪ್ಲೇಟ್‌ನಿಂದ ಶುರು ಮಾಡಿ',
@@ -951,6 +971,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" ಕೋಡ್'
   },
   ml: {
+    v_code: 'കോഡ്',
+    v_cheat: 'ചീറ്റ്-ഷീറ്റ്',
     app_title: 'വെബ് പേജ് മേക്കർ',
     intro: 'യഥാർത്ഥ വെബ് പേജുകൾ ഉണ്ടാക്കിക്കൊണ്ട് HTML, CSS, JavaScript എന്നിവ പഠിക്കാം. ഒരു വശത്ത് കോഡ് എഴുതൂ, മറുവശത്ത് നിങ്ങളുടെ പേജ് മാറുന്നത് കാണൂ.',
     tpl_label: 'ഒരു ടെംപ്ലേറ്റിൽ നിന്ന് തുടങ്ങാം',
@@ -1046,6 +1068,8 @@ window.APP_STRINGS = {
     print_title: '"{name}" കോഡ്'
   },
   ur: {
+    v_code: 'کوڈ',
+    v_cheat: 'چیٹ شیٹ',
     app_title: 'ویب پیج میکر',
     intro: 'اصلی ویب پیج بنا کر HTML، CSS اور JavaScript سیکھیں۔ ایک طرف کوڈ لکھیں اور دوسری طرف اپنا پیج بدلتا دیکھیں۔',
     tpl_label: 'کسی ٹیمپلیٹ سے شروع کریں',

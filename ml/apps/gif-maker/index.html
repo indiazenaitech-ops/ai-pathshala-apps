@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gif-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gif-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gif-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/gif-maker/">
@@ -88,6 +89,17 @@
     #resInfo { font-weight: 700; margin: 0; }
     .num { direction: ltr; unicode-bidi: isolate; }
     .rec-holder { position: fixed; inset-inline-start: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+    .gm-side { display: grid; gap: 16px; min-width: 0; }
+    @media (min-width: 900px) { #makeCard { order: -1; } }
+    @media (max-width: 899px) {
+      .gm-split { gap: 10px; } .gm-side { display: contents; }
+      .gm-split .edu-views, main > .edu-views { margin: 0 0 10px; padding: 0; position: static; }
+      #makeCard { position: sticky; bottom: calc(6px + var(--edu-dock, 0px)); z-index: 5; padding: 8px 12px 10px; background: var(--surface); } #makeCard .grp > * + * { margin-top: 6px; }
+      .ph-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 142px; overflow-x: auto; padding-bottom: 6px; }
+      #resetBtn { width: 100%; }
+      main:has(#resultCard:not([hidden], .edu-view-off)) .gm-split { display: none; }
+      #resultCard { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -97,7 +109,7 @@
     <p class="gm-privacy"><span class="badge success" style="white-space:normal" data-i18n="privacy">നിങ്ങളുടെ ഫോട്ടോകളും വീഡിയോകളും എവിടേക്കും അപ്‌ലോഡ് ചെയ്യുന്നില്ല. അവ ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.</span></p>
 
     <div class="gm-split">
-      <section class="card stack" id="srcCard">
+      <section class="card stack" data-edu-view="v_photos" id="srcCard">
         <div class="seg full" id="modeSeg" role="group" data-i18n-aria-label="mode_label">
           <button type="button" data-mode="photos"><span aria-hidden="true">🖼️</span> <span data-i18n="tab_photos">ഫോട്ടോകളിൽ നിന്ന്</span></button>
           <button type="button" data-mode="video"><span aria-hidden="true">🎬</span> <span data-i18n="tab_video">വീഡിയോയിൽ നിന്ന്</span></button>
@@ -171,7 +183,8 @@
         </div>
       </section>
 
-      <section class="card stack" id="setCard">
+      <div class="gm-side">
+      <section class="card stack" data-edu-view="settings" id="setCard">
         <h2 data-i18n="sec_settings">GIF ക്രമീകരണം</h2>
         <div class="grp">
           <div class="lbl" id="widthLbl" data-i18n="f_width">വീതി (പിക്സൽ)</div>
@@ -205,6 +218,10 @@
             <button type="button" data-pos="bottom" data-i18n="pos_bottom">താഴെ</button>
           </div>
         </div>
+          <button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
+      </section>
+      <!-- in sight in both parts on a phone -->
+      <section class="card" id="makeCard">
         <div class="grp stack">
           <p class="small" id="frameInfo" style="margin:0"></p>
           <button type="button" class="btn btn-primary" id="makeBtn"><span aria-hidden="true">✨</span> <span data-i18n="btn_make">GIF ഉണ്ടാക്കൂ</span></button>
@@ -214,12 +231,12 @@
             <div class="row"><span class="small" id="busyMsg" aria-live="polite"></span><button type="button" class="btn btn-sm btn-danger" id="cancelBtn" data-i18n="cancel"></button></div>
           </div>
           <p class="small" id="doneMsg" aria-live="polite" hidden style="margin:0"></p>
-          <button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
         </div>
       </section>
+      </div>
     </div>
 
-    <section class="card stack" id="resultCard" hidden>
+    <section class="card stack" data-edu-view="result" id="resultCard" hidden>
       <h2 data-i18n="sec_result">നിങ്ങളുടെ GIF</h2>
       <div class="res-stage"><img id="resImg" data-i18n-alt="res_alt" alt=""></div>
       <p id="resInfo" aria-live="polite"></p>

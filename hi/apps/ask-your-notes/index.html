@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ask-your-notes/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ask-your-notes/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ask-your-notes/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/ask-your-notes/">
@@ -38,7 +39,7 @@
   <style>
     .mb0 { margin-bottom: 0; }
     [hidden] { display: none !important; }
-    .an-privacy { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+    .an-privacy { display: flex; gap: 10px; align-items: flex-start; }
     .an-privacy .ic { font-size: 1.3rem; line-height: 1.3; flex: none; }
     .an-privacy p { margin: 0; }
     .an-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
@@ -134,6 +135,7 @@
       .an-src, .an-ask, .an-try, .an-mode, .an-opts, #aiBox, .an-hit .btn, #copyAll, #notesCard { display: none !important; }
       .an-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 899px) { .an-grid { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } .an-grid .edu-views { position: static; margin: 0; padding: 0; } .an-col:not(:has(> :not(.edu-view-off))) { display: none; } }
   </style>
 </head>
 <body>
@@ -141,15 +143,11 @@
 <h1 class="edu-static-title" id="edu-static-title">अपने नोट्स से पूछें (AI सर्च)</h1>
     <p class="edu-intro" data-i18n="intro">अपने नोट्स या PDF डालें, अपनी भाषा में सवाल पूछें, और वे पैराग्राफ़ देखें जिनमें जवाब है। आपके नोट्स कहीं अपलोड नहीं होते: सब कुछ आपके डिवाइस पर चलता है।</p>
 
-    <div class="callout success an-privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">आपके नोट्स आपके पास ही रहते हैं।</strong> <span data-i18n="privacy_body">खोज इसी ब्राउज़र के अंदर होती है। सिर्फ़ AI मॉडल डाउनलोड होता है (एक बार, अगर आप AI सर्च चालू करें)। आपका टेक्स्ट और सवाल कहीं नहीं भेजे जाते।</span></p>
-    </div>
 
     <div class="an-grid">
       <!-- 1. notes -->
       <div class="an-col">
-        <section class="card stack" id="notesCard" aria-labelledby="hNotes">
+        <section class="card stack" data-edu-view="step_notes" id="notesCard" aria-labelledby="hNotes">
           <h2 class="an-step" id="hNotes" data-i18n="step_notes">1. आपके नोट्स</h2>
           <div class="an-src">
             <button class="btn btn-primary" id="openBtn" type="button"><span aria-hidden="true">📂</span> <span data-i18n="open_file">TXT या PDF खोलें</span></button>
@@ -178,7 +176,7 @@
 
       <!-- 2. ask -->
       <div class="an-col">
-        <section class="card stack" id="askCard" aria-labelledby="hAsk">
+        <section class="card stack" data-edu-view="step_ask" id="askCard" aria-labelledby="hAsk">
           <h2 class="an-step" id="hAsk" data-i18n="step_ask">2. सवाल पूछें</h2>
           <form class="an-ask" id="askForm" autocomplete="off">
             <label class="an-hidden-input" for="q" data-i18n="q_label">आपका सवाल</label>
@@ -223,7 +221,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="resCard" aria-labelledby="hRes" aria-live="polite">
+        <section class="card stack" data-edu-view="step_ask" id="resCard" aria-labelledby="hRes" aria-live="polite">
           <div class="an-reshead">
             <h3 id="hRes"></h3>
             <button class="btn btn-sm" id="copyAll" type="button" hidden><span aria-hidden="true">📋</span> <span data-i18n="copy_all">सब कॉपी करें</span></button>
@@ -235,7 +233,20 @@
     </div>
 
     <!-- what's happening inside -->
-    <section class="card stack an-inside" id="inside" aria-labelledby="hInside" style="margin-top:16px">
+
+    <details class="card" id="help" style="margin-top:16px">
+      <summary data-i18n="help_title">कैसे इस्तेमाल करें / कक्षा के लिए सुझाव</summary>
+      <ul>
+        <li data-i18n="tip1">अपने नोट्स पेस्ट करें, .txt या PDF फ़ाइल खोलें, या नमूना अध्याय लोड करें। नोट्स लगभग 3 वाक्यों के हिस्सों में बँटते हैं और पेज नंबर साथ रहते हैं।</li>
+        <li data-i18n="tip2">अपने शब्दों में सवाल लिखें और खोजें दबाएँ। शब्दों से खोज तुरंत जवाब देती है; AI सर्च तब भी जवाब ढूँढ लेता है जब आपके शब्द नोट्स से अलग हों।</li>
+        <li data-i18n="tip3">AI सर्च कई भाषाएँ समझता है: अंग्रेज़ी का नमूना अध्याय लोड करें और सवाल हिंदी, तमिल या उर्दू में पूछें।</li>
+        <li data-i18n="tip4">हर जवाब के साथ पेज नंबर दिखता है और सबसे सही वाक्य हाइलाइट होता है। पूरा हिस्सा पढ़ें, फिर उसे अपनी कॉपी में उतार लें।</li>
+        <li data-i18n="tip5">कक्षा गतिविधि: एक अध्याय लोड करें। हर विद्यार्थी 3 सवाल लिखे और अंदाज़ा लगाए कि जवाब किस पेज पर है। ऐप से जाँचें, फिर शब्दों से खोज और AI सर्च की तुलना करें: कौन-से सवाल सिर्फ़ AI ने ढूँढे, और क्यों?</li>
+        <li data-i18n="tip6">किताब के पन्ने का स्कैन या फ़ोटो है? पहले इमेज से टेक्स्ट (OCR) से उसे टेक्स्ट में बदलें। दफ़्तर में लंबे सर्कुलर, नीतियाँ या मीटिंग नोट्स भी ऐसे ही खोजें।</li>
+      </ul>
+      <div class="row" style="margin-top:12px"><button class="btn btn-danger btn-sm" id="resetBtn" type="button" data-i18n="reset"></button></div>
+    </details>
+    <section class="card stack an-inside" data-edu-pane="how" id="inside" aria-labelledby="hInside">
       <h2 id="hInside" data-i18n="inside_title">अंदर क्या हो रहा है</h2>
       <div class="grid-3 an-inside-grid">
         <div class="panel">
@@ -276,19 +287,10 @@
         </dl>
       </div>
     </section>
-
-    <details class="card" id="help" style="margin-top:16px">
-      <summary data-i18n="help_title">कैसे इस्तेमाल करें / कक्षा के लिए सुझाव</summary>
-      <ul>
-        <li data-i18n="tip1">अपने नोट्स पेस्ट करें, .txt या PDF फ़ाइल खोलें, या नमूना अध्याय लोड करें। नोट्स लगभग 3 वाक्यों के हिस्सों में बँटते हैं और पेज नंबर साथ रहते हैं।</li>
-        <li data-i18n="tip2">अपने शब्दों में सवाल लिखें और खोजें दबाएँ। शब्दों से खोज तुरंत जवाब देती है; AI सर्च तब भी जवाब ढूँढ लेता है जब आपके शब्द नोट्स से अलग हों।</li>
-        <li data-i18n="tip3">AI सर्च कई भाषाएँ समझता है: अंग्रेज़ी का नमूना अध्याय लोड करें और सवाल हिंदी, तमिल या उर्दू में पूछें।</li>
-        <li data-i18n="tip4">हर जवाब के साथ पेज नंबर दिखता है और सबसे सही वाक्य हाइलाइट होता है। पूरा हिस्सा पढ़ें, फिर उसे अपनी कॉपी में उतार लें।</li>
-        <li data-i18n="tip5">कक्षा गतिविधि: एक अध्याय लोड करें। हर विद्यार्थी 3 सवाल लिखे और अंदाज़ा लगाए कि जवाब किस पेज पर है। ऐप से जाँचें, फिर शब्दों से खोज और AI सर्च की तुलना करें: कौन-से सवाल सिर्फ़ AI ने ढूँढे, और क्यों?</li>
-        <li data-i18n="tip6">किताब के पन्ने का स्कैन या फ़ोटो है? पहले इमेज से टेक्स्ट (OCR) से उसे टेक्स्ट में बदलें। दफ़्तर में लंबे सर्कुलर, नीतियाँ या मीटिंग नोट्स भी ऐसे ही खोजें।</li>
-      </ul>
-      <div class="row" style="margin-top:12px"><button class="btn btn-danger btn-sm" id="resetBtn" type="button" data-i18n="reset"></button></div>
-    </details>
+    <div data-edu-pane="how" class="callout success an-privacy">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <p><strong data-i18n="privacy_title">आपके नोट्स आपके पास ही रहते हैं।</strong> <span data-i18n="privacy_body">खोज इसी ब्राउज़र के अंदर होती है। सिर्फ़ AI मॉडल डाउनलोड होता है (एक बार, अगर आप AI सर्च चालू करें)। आपका टेक्स्ट और सवाल कहीं नहीं भेजे जाते।</span></p>
+    </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="hi" aria-labelledby="edu-about-h">

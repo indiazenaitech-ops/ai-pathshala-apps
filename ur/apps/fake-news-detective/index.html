@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/fake-news-detective/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/fake-news-detective/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/fake-news-detective/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/fake-news-detective/">
@@ -42,9 +43,8 @@
     .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
     .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     @media (max-width: 560px) { #tabs button { padding: 8px 9px; font-size: .9rem; } }
-    .topbar { position: sticky; top: 58px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 12px; margin-bottom: 12px;
+    .topbar { position: sticky; top: calc(var(--edu-head) + 4px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 12px; margin-bottom: 12px;
       background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-    @media (max-width: 560px) { .topbar { top: 96px; } }
     .topbar .progress { flex: 1 1 120px; min-width: 80px; }
     .pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; white-space: nowrap; font-size: .9rem; }
     .pill b { font-variant-numeric: tabular-nums; }
@@ -153,7 +153,7 @@
     .flags { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .flags li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--danger-soft); }
     .flags.safe li { background: var(--success-soft); grid-template-columns: auto minmax(0, 1fr); }
-    .flags .fnum { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--danger); color: #fff; font-size: .78rem; font-weight: 800; }
+    .flags .fnum { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--danger); color: var(--bg); font-size: .78rem; font-weight: 800; }
     .flags .fi { font-size: 1.2rem; line-height: 1.3; }
     .flags small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.45; }
     .step-card { border: 2px solid var(--primary); border-radius: var(--radius); padding: 12px 14px; background: var(--primary-soft); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -313,7 +313,7 @@
 
     <!-- ===================== GAME ===================== -->
     <section id="panel-game" role="tabpanel" aria-labelledby="tab-game">
-      <div class="lvl-row no-print">
+      <div class="lvl-row no-print" data-edu-pane="settings">
         <span class="lbl" id="lbl-level" data-i18n="level_label">سطح</span>
         <div class="seg" role="group" aria-labelledby="lbl-level" id="seg-level">
           <button type="button" id="lvl-jr" data-v="jr" aria-pressed="true" data-i18n="level_jr">جماعت 6–8</button>
@@ -458,7 +458,7 @@
 
     <section id="worksheet" aria-hidden="true"></section>
 
-    <details class="card" id="words" style="margin-top:18px">
+    <details class="card" id="words" data-edu-pane="how" style="margin-top:18px">
       <summary><strong data-i18n="words_title">جاننے کے الفاظ</strong></summary>
       <dl class="grid" style="margin:12px 0 0">
         <div><dt><strong data-i18n="w_misinfo">غلط معلومات (مس انفارمیشن)</strong></dt><dd class="muted small" style="margin:0" data-i18n="w_misinfo_d">جھوٹی معلومات جو ایسا شخص شیئر کرے جو اسے سچ سمجھتا ہے۔</dd></div>
@@ -479,7 +479,7 @@
       </ul>
     </details>
 
-    <div class="row no-print" style="margin-top:16px">
+    <div class="row no-print" data-edu-pane="settings" style="margin-top:16px">
       <button type="button" class="btn btn-danger" id="reset">🗑️ <span data-i18n="reset_all">اسکور اور پیش رفت ری سیٹ کریں</span></button>
     </div>
   </main>

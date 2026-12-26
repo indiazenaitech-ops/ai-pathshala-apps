@@ -122,7 +122,9 @@
   var store = EDU.store(SLUG);
   var $ = EDU.$, el = EDU.el, t = EDU.t;
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title' });
+  /* the worked maths goes on paper, open or not */
+  var mathsWas = false; window.addEventListener('beforeprint', function () { mathsWas = $('#maths').open; $('#maths').open = true; }); window.addEventListener('afterprint', function () { $('#maths').open = mathsWas; });
 
   /* ---------------- helpers ---------------- */
   function content(L) { var C = window.APP_CONTENT || {}; return C[L || EDU.lang] || C.en; }
@@ -479,7 +481,7 @@
     S.rows = S.rows.concat(fresh);
     freshId = fresh[fresh.length - 1].id;
     changed();
-    var card = $('#check-card'); if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var out = $('#exp-res'); if (out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });   /* before and after, next to the button */
   }
   function undoExp() { S.rows = S.rows.filter(function (r) { return r.ei === undefined; }); changed(); }
 
@@ -511,7 +513,7 @@
       li.appendChild(el('span', { class: 'mist-meta', text: t('mistake_line', { guess: lblName(mk.pred), real: lblName(mk.real), p: pct(mk.pSpam) }) }));
       li.appendChild(el('span', { class: 'mist-meta no-i18n', text: mk.words.length ? t('mistake_why', { words: mk.words.join(', ') }) : t('mistake_why_none') }));
       li.appendChild(el('button', { type: 'button', class: 'btn btn-sm no-print', text: t('see_why'), onclick: function () {
-        setTest(d.text);
+        setTest(d.text); $('#maths').open = true;
         var card = $('#check-card'); if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } }));
       ul.appendChild(li);

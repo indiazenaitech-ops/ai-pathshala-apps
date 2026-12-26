@@ -543,3 +543,18 @@ window.APP_STRINGS.ur = {
   tip5: 'خیالات: امتحان کی تاریخوں اور والدین و اساتذہ کی میٹنگوں والا کلاس کا کیلنڈر، گاہکوں کے لیے دکان کے نام والا کیلنڈر، یا سالگرہوں والا خاندان کا کیلنڈر۔',
   reset_done: 'سب کچھ پھر سے شروع جیسا ہو گیا'
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_events: 'Events' },
+  hi: { vw_events: 'कार्यक्रम' },
+  bn: { vw_events: 'অনুষ্ঠান' },
+  mr: { vw_events: 'कार्यक्रम' },
+  gu: { vw_events: 'કાર્યક્રમો' },
+  pa: { vw_events: 'ਪ੍ਰੋਗਰਾਮ' },
+  or: { vw_events: 'କାର୍ଯ୍ୟକ୍ରମ' },
+  ta: { vw_events: 'நிகழ்வுகள்' },
+  te: { vw_events: 'కార్యక్రమాలు' },
+  kn: { vw_events: 'ಕಾರ್ಯಕ್ರಮಗಳು' },
+  ml: { vw_events: 'പരിപാടികൾ' },
+  ur: { vw_events: 'پروگرام' }
+});

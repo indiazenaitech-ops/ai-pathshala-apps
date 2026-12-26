@@ -11,6 +11,7 @@ module.exports = async function ({ page, lang, expect, log }) {
   await page.click('#clearBtn');
   s = await dbg();
   expect(s.rated === 0 && s.cf === null && s.cb === null, 'cleared: no content / CF recommendations');
+  await page.evaluate(() => EDU.pane.reveal('#cmpCard'));     // its part of the page
   expect(await page.isVisible('#cfNeed') && await page.isVisible('#cbNeed'), 'both "rate more" messages visible');
   expect(s.pop.length === 5, 'Popular still works for a brand-new user');
 
@@ -26,6 +27,7 @@ module.exports = async function ({ page, lang, expect, log }) {
   expect((await page.$$('#neighbours li')).length === s.neigh.length, 'neighbours drawn');
   expect(!s.pop.some(r => [0, 1, 4].includes(r.i)), 'rated videos are never recommended');
   // ties: two cricket videos have the same cosine → second is marked "="
+  await page.evaluate(() => EDU.pane.reveal('#cmpCard'));     // its part of the page
   expect(s.cb[1].tie === true && await page.isVisible('#tieHint'), 'tie is marked and explained');
 
   // 3) "Why?" opens the calculation
@@ -51,6 +53,7 @@ module.exports = async function ({ page, lang, expect, log }) {
   // 6) filter bubble: 5 clicks on cricket videos → variety falls
   const v0 = +(await page.getAttribute('#varietyNum', 'data-value'));
   expect(v0 === 5 && (await page.getAttribute('#feedMsg', 'data-code')) === 'cold', 'new user: 5 different topics');
+  await page.evaluate(() => EDU.pane.reveal('#next'));     // its part of the page
   for (let k = 0; k < 5; k++) {
     const btn = await page.$('#next li[data-genre="cricket"] .watch');
     expect(!!btn, 'a cricket video is in Up next (click ' + (k + 1) + ')');

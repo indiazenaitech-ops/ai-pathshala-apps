@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/passport-photo-sheet/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/passport-photo-sheet/">
@@ -59,6 +60,7 @@
       #printBox { display: block !important; margin: 0; padding: 0; }
       #printBox img { display: block; margin: 0; }
     }
+    .grid-2 + .card { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -66,10 +68,10 @@
 <h1 class="edu-static-title" id="edu-static-title">പാസ്‌പോർട്ട് ഫോട്ടോ ഷീറ്റ് മേക്കർ</h1>
     <p class="edu-intro" data-i18n="intro">ഒരു ഫോട്ടോയിൽ നിന്ന് പാസ്‌പോർട്ട് സൈസ് ഫോട്ടോകളുടെ, അച്ചടിക്കാൻ തയ്യാറായ ഷീറ്റ് ഉണ്ടാക്കാം. നിങ്ങളുടെ ഫോട്ടോ ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും; എവിടെയും അപ്‌ലോഡ് ചെയ്യില്ല.</p>
 
-    <div class="callout warning" id="rulesNote" data-i18n="rules_note">ഓരോ ഫോമിനും ഫോട്ടോ നിയമങ്ങൾ വ്യത്യസ്തമാണ് (അളവ്, പശ്ചാത്തലം, മുഖം എത്ര വലുതാകണം). നിങ്ങളുടെ ഫോമിന്റെ ഔദ്യോഗിക അറിയിപ്പ് തീർച്ചയായും വായിച്ച്, അതിൽ പറഞ്ഞ അളവ് തന്നെ തിരഞ്ഞെടുക്കുക. ഈ ടൂൾ നിങ്ങൾ തിരഞ്ഞെടുത്ത അളവിൽ മാത്രമേ അച്ചടിക്കൂ.</div>
+    <div class="callout warning" id="rulesNote" data-i18n="rules_note" data-edu-pane="how">ഓരോ ഫോമിനും ഫോട്ടോ നിയമങ്ങൾ വ്യത്യസ്തമാണ് (അളവ്, പശ്ചാത്തലം, മുഖം എത്ര വലുതാകണം). നിങ്ങളുടെ ഫോമിന്റെ ഔദ്യോഗിക അറിയിപ്പ് തീർച്ചയായും വായിച്ച്, അതിൽ പറഞ്ഞ അളവ് തന്നെ തിരഞ്ഞെടുക്കുക. ഈ ടൂൾ നിങ്ങൾ തിരഞ്ഞെടുത്ത അളവിൽ മാത്രമേ അച്ചടിക്കൂ.</div>
 
     <div class="grid-2">
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_photo">
         <h2 class="pps-h" data-i18n="crop_title">1. ഫോട്ടോയും ക്രോപ്പും</h2>
         <div class="row">
           <button class="btn btn-primary" id="choose" data-i18n="choose_photo">ഫോട്ടോ തിരഞ്ഞെടുക്കുക</button>
@@ -86,10 +88,10 @@
           <button class="btn btn-sm btn-ghost" id="recenter" data-i18n="recenter">നടുവിൽ</button>
         </div>
         <p class="muted small" data-i18n="crop_hint">ഫോട്ടോ വലിച്ച് നീക്കുക. സൂം ചെയ്യാൻ സ്ലൈഡർ ഉപയോഗിക്കുക. മുഖം കുത്തുകളുള്ള വട്ടത്തിനുള്ളിൽ വയ്ക്കുക; തലയ്ക്ക് മുകളിൽ അല്പം സ്ഥലം വിടുക.</p>
-        <p class="muted small" data-i18n="bg_hint">പശ്ചാത്തലം നിങ്ങളുടെ ഫോട്ടോയിൽ ഉള്ളതുപോലെ തന്നെ നിൽക്കും. ഒറ്റനിറ പശ്ചാത്തലം വേണമെങ്കിൽ ആദ്യം ഈ സൈറ്റിലെ Background Remover ടൂൾ ഉപയോഗിച്ച്, ചിത്രം സേവ് ചെയ്ത്, പിന്നെ ഇവിടെ തുറക്കുക.</p>
+        <p class="muted small" data-i18n="bg_hint" data-edu-pane="how">പശ്ചാത്തലം നിങ്ങളുടെ ഫോട്ടോയിൽ ഉള്ളതുപോലെ തന്നെ നിൽക്കും. ഒറ്റനിറ പശ്ചാത്തലം വേണമെങ്കിൽ ആദ്യം ഈ സൈറ്റിലെ Background Remover ടൂൾ ഉപയോഗിച്ച്, ചിത്രം സേവ് ചെയ്ത്, പിന്നെ ഇവിടെ തുറക്കുക.</p>
       </section>
 
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_sheet">
         <h2 class="pps-h" data-i18n="size_title">2. ഫോട്ടോയുടെ അളവ്</h2>
         <div class="pps-opts" id="sizeOpts" role="group" data-i18n-aria-label="size_title">
           <button class="chip" data-size="35x45" data-i18n="size_35x45">35 × 45 മിമീ</button>
@@ -111,11 +113,11 @@
 
         <label class="check"><input type="checkbox" id="optBorder"> <span data-i18n="opt_border">ഓരോ ഫോട്ടോയ്ക്കും ചുറ്റും വെള്ള അരിക്</span></label>
         <label class="check"><input type="checkbox" id="optCut"> <span data-i18n="opt_cut">മുറിക്കാനുള്ള നേർത്ത വരകൾ</span></label>
-        <p class="muted small" data-i18n="privacy_note">സ്വകാര്യം: എല്ലാം നിങ്ങളുടെ ബ്രൗസറിനുള്ളിൽ തന്നെ ഉണ്ടാക്കുന്നു. ഒന്നും എവിടേക്കും അയയ്ക്കുന്നില്ല.</p>
+        <p class="muted small" data-i18n="privacy_note" data-edu-pane="how">സ്വകാര്യം: എല്ലാം നിങ്ങളുടെ ബ്രൗസറിനുള്ളിൽ തന്നെ ഉണ്ടാക്കുന്നു. ഒന്നും എവിടേക്കും അയയ്ക്കുന്നില്ല.</p>
       </section>
     </div>
 
-    <section class="card stack">
+    <section class="card stack" data-edu-view="v_sheet">
       <h2 class="pps-h" data-i18n="sheet_title">4. നിങ്ങളുടെ ഷീറ്റ്</h2>
       <p id="countLine" aria-live="polite"><strong id="countText"></strong></p>
       <p class="muted small" id="pxLine"></p>
@@ -127,7 +129,7 @@
         <button class="btn btn-accent" id="printBtn" data-i18n="print_sheet">ഷീറ്റ് പ്രിന്റ് ചെയ്യുക</button>
         <button class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
       </div>
-      <div class="callout" data-i18n="print_tip">പ്രിന്റ് ചെയ്യുമ്പോൾ &quot;Actual size&quot; അല്ലെങ്കിൽ &quot;Scale 100%&quot; എന്നതും അതേ പേപ്പർ അളവും തിരഞ്ഞെടുക്കുക. &quot;Fit to page&quot; വേണ്ട; അല്ലെങ്കിൽ ഫോട്ടോകൾ തെറ്റായ അളവിൽ വരും. ഫോട്ടോ കടയിൽ ഷീറ്റ് മുറിക്കാതെ മുഴുവനായി പ്രിന്റ് ചെയ്യാൻ പറയുക.</div>
+      <div class="callout" data-i18n="print_tip" data-edu-pane="how">പ്രിന്റ് ചെയ്യുമ്പോൾ &quot;Actual size&quot; അല്ലെങ്കിൽ &quot;Scale 100%&quot; എന്നതും അതേ പേപ്പർ അളവും തിരഞ്ഞെടുക്കുക. &quot;Fit to page&quot; വേണ്ട; അല്ലെങ്കിൽ ഫോട്ടോകൾ തെറ്റായ അളവിൽ വരും. ഫോട്ടോ കടയിൽ ഷീറ്റ് മുറിക്കാതെ മുഴുവനായി പ്രിന്റ് ചെയ്യാൻ പറയുക.</div>
     </section>
 
     <details class="card">

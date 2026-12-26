@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/colour-palette-tool/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/colour-palette-tool/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/colour-palette-tool/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/colour-palette-tool/">
@@ -44,7 +45,7 @@
     }
     .cp-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
     .cp-tabs .ic { font-size: 1.25rem; flex: none; line-height: 1; }
-    @media (max-width: 640px) { .cp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cp-tabs button { font-size: .88rem; } }
+    @media (max-width: 640px) { .cp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cp-tabs button { font-size: .88rem; min-height: 44px; } .cp-tabs { margin-bottom: 12px; } }
     .cp-pane > * + * { margin-top: 14px; }
     .cp-pane h2 { font-size: 1.15rem; margin: 0 0 10px; }
     .cp-pane h3 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
@@ -82,9 +83,12 @@
     .cp-picked .dot { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--border); flex: none; }
     .cp-picked .code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; direction: ltr; }
     @media (max-width: 480px) {
-      .cp-base { grid-template-columns: minmax(0, 1fr); }
-      .cp-pick { flex-direction: row; align-items: center; text-align: start; }
-      .cp-pick input[type="color"] { width: 72px; height: 56px; }
+      .cp-base { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+      .cp-pick input[type="color"] { width: 72px; height: 48px; } .cp-pick span { display: none; }
+      .cp-base { align-items: center; } .cp-base > .stack { display: contents; } .cp-base > .stack > * { margin: 0; grid-column: 1 / -1; }
+      .cp-base > .stack > .row { grid-column: 2; order: -1; } .cp-base > .cp-pick { order: -2; }
+      .cp-fields { gap: 6px; grid-template-columns: minmax(0, 1fr); } .cp-base .field { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); align-items: center; gap: 8px; }
+      .cp-group { padding: 12px; }
       .cp-two { grid-template-columns: minmax(0, 1fr); }
       .cp-chip { height: 52px; }
     }

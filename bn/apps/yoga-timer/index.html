@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/yoga-timer/">
@@ -48,6 +49,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 899px) { .wrap { gap: 10px; } #stage { padding: 8px 12px 12px; } #fig { max-width: min(300px, calc(var(--edu-h) * .3)); } #ballbox { height: calc(var(--edu-h) * .28); } #ball { width: calc(var(--edu-h) * .25); height: calc(var(--edu-h) * .25); } #setup { padding: 12px; } }
+    @media (max-width: 480px) { .md { padding: 4px; font-size: .88rem; } }
   </style>
 </head>
 <body>
@@ -58,6 +61,7 @@
       <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">সূর্য নমস্কার</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">শ্বাস</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">ব্যায়াম ও বিশ্রাম</button></div>
       <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
         <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">শেষ করুন</button></div>
       <section class="card" id="setup">
         <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">রাউন্ড</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">প্রতি ধাপে সেকেন্ড</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
         <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">শ্বাসের ধরন</label><select id="pattern"><option value="equal" data-i18n="br_equal">সমান: 5 ভেতরে, 5 বাইরে</option><option value="long" data-i18n="br_long">ছাড়া লম্বা: 4 ভেতরে, 6 বাইরে</option><option value="alt" data-i18n="br_alt">অনুলোম বিলোম: এক এক নাকে</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">মিনিট</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
@@ -66,10 +70,9 @@
         <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">মুখে বলে দিক</span></label><span class="muted" id="takes"></span></div>
         <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>এই ডিভাইসে এই ভাষার গলা নেই, তাই সুর শুনবেন: শ্বাস নিতে সুর ওঠে, ছাড়তে নামে।</p>
       </section>
-      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">শেষ করুন</button></div>
-      <section class="card care"><h2 data-i18n="safe_h">খেয়াল রাখুন</h2><ul><li data-i18n="safe_1">খালি পেটে আর ধীরে করুন। যতটা আরামে হয় ততটাই ঝুঁকুন।</li><li data-i18n="safe_2">পিঠ, গাঁট, হৃদয়, ফুসফুস বা রক্তচাপের সমস্যা থাকলে, গর্ভাবস্থায় বা অপারেশনের পরে আগে ডাক্তার বা যোগ শিক্ষককে জিজ্ঞাসা করুন।</li><li data-i18n="safe_3">ব্যথা হলে, মাথা ঘুরলে বা হাঁপ ধরলে থেমে বিশ্রাম নিন। এখানে কখনও শ্বাস আটকে রাখতে হয় না।</li></ul></section>
+      <section class="card care" data-edu-pane="how"><h2 data-i18n="safe_h">খেয়াল রাখুন</h2><ul><li data-i18n="safe_1">খালি পেটে আর ধীরে করুন। যতটা আরামে হয় ততটাই ঝুঁকুন।</li><li data-i18n="safe_2">পিঠ, গাঁট, হৃদয়, ফুসফুস বা রক্তচাপের সমস্যা থাকলে, গর্ভাবস্থায় বা অপারেশনের পরে আগে ডাক্তার বা যোগ শিক্ষককে জিজ্ঞাসা করুন।</li><li data-i18n="safe_3">ব্যথা হলে, মাথা ঘুরলে বা হাঁপ ধরলে থেমে বিশ্রাম নিন। এখানে কখনও শ্বাস আটকে রাখতে হয় না।</li></ul></section>
       <section class="card"><h2 data-i18n="log_h">আপনার অনুশীলন</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
-      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ছবিসহ 12টি ধাপ</strong></summary><ol class="steps" id="steps"></ol></details>
+      <details class="card" data-for="sun" data-edu-pane="how"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ছবিসহ 12টি ধাপ</strong></summary><ol class="steps" id="steps"></ol></details>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">কীভাবে ব্যবহার করবেন ও পরামর্শ</strong></summary>

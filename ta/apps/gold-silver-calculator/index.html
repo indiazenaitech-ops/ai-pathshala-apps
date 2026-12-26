@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gold-silver-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gold-silver-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gold-silver-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/gold-silver-calculator/">
@@ -40,7 +41,7 @@
     .gs-num, .gs-ltr, .gs-m { direction: ltr; unicode-bidi: isolate; font-family: "Noto Sans", system-ui, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
     [dir="rtl"] input.gs-num { text-align: right; }
     .gs-m { overflow-wrap: anywhere; }
-    .gs-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .gs-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     /* tabs */
@@ -85,7 +86,7 @@
     .gs-in.bad { border-color: var(--danger); }
     input[aria-invalid="true"] { border-color: var(--danger); }
     .gs-pair { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    @media (max-width: 520px) { .gs-pair { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { .gs-pair { gap: 10px; align-items: end; } .gs-pair .gs-in select { padding-inline: 4px; } }
     .gs-err { color: var(--danger); font-weight: 600; margin: 0; font-size: .9rem; }
     .gs-err:empty, .gs-info:empty, .gs-derived:empty { display: none; }
     .gs-derived { margin: 0; font-weight: 700; color: var(--primary); font-size: .92rem; }
@@ -209,7 +210,7 @@
               <button type="button" data-rfor="base"></button>
             </div>
             <p class="gs-derived" id="p-derived"></p>
-            <span class="hint" id="p-rate-hint" data-i18n="rate_hint">இன்றைய விலையை உங்கள் நகைக்கடையிலிருந்து அல்லது IBJA விலையை உள்ளிடுங்கள். IBJA விலையில் GST, செய்கூலி சேராது.</span>
+            <span class="hint" id="p-rate-hint" data-i18n="rate_hint" data-edu-pane="how">இன்றைய விலையை உங்கள் நகைக்கடையிலிருந்து அல்லது IBJA விலையை உள்ளிடுங்கள். IBJA விலையில் GST, செய்கூலி சேராது.</span>
           </div>
           <div class="gs-pair">
             <div class="field">
@@ -241,7 +242,7 @@
               <div class="gs-in" id="p-wst-wrap"><input id="p-wst" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select id="p-wstu" data-i18n-aria-label="wastage_label"></select></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="wastage_hint">சேதாரம் அல்லது மதிப்புக் கூட்டல் (VA) தென்னிந்தியாவில் வழக்கம்: கூடுதல் உலோகம் தங்க விலையில் கணக்கிடப்படும். கடை வசூலிக்காவிட்டால் 0 என விடுங்கள்.</p>
+          <p class="gs-info" data-i18n="wastage_hint" data-edu-pane="how">சேதாரம் அல்லது மதிப்புக் கூட்டல் (VA) தென்னிந்தியாவில் வழக்கம்: கூடுதல் உலோகம் தங்க விலையில் கணக்கிடப்படும். கடை வசூலிக்காவிட்டால் 0 என விடுங்கள்.</p>
           <div class="gs-pair">
             <div class="field">
               <label for="p-stones" data-i18n="stones_label">கற்கள் / மணிகள் (₹)</label>
@@ -252,9 +253,9 @@
               <div class="gs-in" id="p-other-wrap"><span class="gs-pfx" aria-hidden="true">₹</span><input id="p-other" class="gs-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
             </div>
           </div>
-          <p class="gs-info" data-i18n="other_hint">ஹால்மார்க் கட்டணம், சான்றிதழ், பாலிஷ் போன்றவை. இவற்றுக்கும் GST உண்டு.</p>
+          <p class="gs-info" data-i18n="other_hint" data-edu-pane="how">ஹால்மார்க் கட்டணம், சான்றிதழ், பாலிஷ் போன்றவை. இவற்றுக்கும் GST உண்டு.</p>
           <p class="gs-err" id="p-err" role="alert"></p>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <span class="gs-lbl" id="p-mode-lbl" data-i18n="mode_label">யாருடைய தங்கம்?</span>
             <div class="seg gs-seg" id="p-mode" role="group" aria-labelledby="p-mode-lbl">
               <button type="button" data-mode="buy" data-i18n="mode_buy">கடையில் வாங்குகிறேன்</button>
@@ -269,19 +270,19 @@
               </div>
             </div>
           </div>
-          <div class="field">
+          <div class="field" data-edu-pane="settings">
             <span class="gs-lbl" id="p-supply-lbl" data-i18n="supply_label">கடை எங்கே?</span>
             <div class="seg gs-seg" id="p-supply" role="group" aria-labelledby="p-supply-lbl">
               <button type="button" data-supply="intra" data-i18n="supply_intra">என் மாநிலம்: CGST + SGST</button>
               <button type="button" data-supply="inter" data-i18n="supply_inter">வேறு மாநிலம்: IGST</button>
             </div>
           </div>
-          <label class="check"><input type="checkbox" id="p-round"><span data-i18n="round_label">மொத்தத்தை அருகிலுள்ள ₹1-க்கு முழுமையாக்கு</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="p-round"><span data-i18n="round_label">மொத்தத்தை அருகிலுள்ள ₹1-க்கு முழுமையாக்கு</span></label>
           <div class="row"><button type="button" class="btn btn-sm btn-danger" id="p-reset" data-i18n="reset_tab">இந்தத் தாவலை மீட்டமை</button></div>
         </div>
         <div class="card gs-result" id="p-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note" id="p-note">
+      <div class="callout gs-note" id="p-note" data-edu-pane="how">
         <p><strong data-i18n="gst_rule_title">பின்பற்றிய GST விதி (அக்டோபர் 2026)</strong></p>
         <p data-i18n="gst_rule_1">கடையில் நகை வாங்கினால்: முழு பில் மதிப்பில் 3% GST, அதாவது உலோகம், செய்கூலி, சேதாரம், கற்கள் அனைத்தும் சேர்த்து, செய்கூலி தனியாக எழுதியிருந்தாலும். உங்கள் மாநிலத்தில் CGST 1.5% + SGST 1.5%. GST 2.0 (22 செப்டம்பர் 2025) இந்த விகிதத்தை மாற்றவில்லை.</p>
         <p data-i18n="gst_rule_2">சொந்தத் தங்கத்தில் நகை (ஜாப் வொர்க்): செய்கூலிக்கு 5% GST, சேர்த்த கூடுதல் தங்கத்துக்கு 3%. சில கடைகள் GST பதிவு இல்லாத வாடிக்கையாளர்களிடம் கூலிக்கு 18% வசூலிக்கின்றன; பில்லில் உள்ள விகிதத்தைத் தேர்ந்தெடுங்கள்.</p>
@@ -347,7 +348,7 @@
         </div>
         <div class="card gs-result" id="x-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="ex_note">புதிய நகை கழித்தல் பழைய தங்கம் = செலுத்த வேண்டியது. GST புதிய நகையின் முழு விலையிலேயே இருக்கும். பழைய நகையின் கற்களுக்குப் பொதுவாகப் பணம் கிடைக்காது.</p></div>
+      <div class="callout gs-note" data-edu-pane="how"><p data-i18n="ex_note">புதிய நகை கழித்தல் பழைய தங்கம் = செலுத்த வேண்டியது. GST புதிய நகையின் முழு விலையிலேயே இருக்கும். பழைய நகையின் கற்களுக்குப் பொதுவாகப் பணம் கிடைக்காது.</p></div>
     </section>
 
     <!-- 3. Compare shops -->
@@ -403,7 +404,7 @@
         </div>
         <div class="card" id="v-result" aria-live="polite"></div>
       </div>
-      <div class="callout gs-note"><p data-i18n="cv_method">பிற தூய்மைகளின் விலை IBJA முறையில்: 999 விலை × தூய்மை ÷ 1000 (995 = 999 விலை × 995 ÷ 999). கடைகள் தங்கள் சொந்த 22K விலையை வைக்கலாம், கேட்டுத் தெரிந்துகொள்ளுங்கள்.</p></div>
+      <div class="callout gs-note" data-edu-pane="how"><p data-i18n="cv_method">பிற தூய்மைகளின் விலை IBJA முறையில்: 999 விலை × தூய்மை ÷ 1000 (995 = 999 விலை × 995 ÷ 999). கடைகள் தங்கள் சொந்த 22K விலையை வைக்கலாம், கேட்டுத் தெரிந்துகொள்ளுங்கள்.</p></div>
     </section>
 
     <!-- 5. Buyer checklist -->

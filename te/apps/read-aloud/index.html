@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/read-aloud/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/read-aloud/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/read-aloud/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/read-aloud/">
@@ -150,6 +151,12 @@
       .reader .w { transition: none !important; text-decoration: none !important; }
       .reader .s.cur, .reader .w.on { background: none !important; box-shadow: none !important; color: #000 !important; }
     }
+    /* phones: the player stays in sight at the bottom while the text scrolls */
+    @media (max-width: 899px) {
+      .ra-main, .ra-layout { gap: 10px; } .ra-main .card { padding: 12px; } #text { min-height: 84px; }
+      .reader-card:not(:fullscreen) > .transport { order: 9; position: sticky; bottom: var(--edu-dock); z-index: 5; margin: 0 -6px; padding: 8px 6px; background: var(--surface); }
+      .reader-card:not(:fullscreen) { display: flex; flex-direction: column; gap: 10px; } .reader-card:not(:fullscreen) > * { margin: 0; }
+    }
   </style>
 </head>
 <body>
@@ -231,7 +238,7 @@
 
       <!-- 3) settings -->
       <aside class="ra-side no-print">
-        <section class="card stack" id="voice-card">
+        <section class="card stack" data-edu-pane="settings" id="voice-card">
           <h2 data-i18n="voice_h">గొంతు మరియు వేగం</h2>
           <div class="field">
             <label for="voice-sel" data-i18n="voice">గొంతు</label>
@@ -249,7 +256,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="look-card">
+        <section class="card stack" data-edu-pane="settings" id="look-card">
           <h2 data-i18n="look_h">అక్షరాల పరిమాణం మరియు హైలైట్</h2>
           <div class="field">
             <label for="font" class="range-lbl"><span data-i18n="font_size">అక్షరాల పరిమాణం</span><output id="font-out" for="font"></output></label>
@@ -275,7 +282,7 @@
           </div>
         </section>
 
-        <section class="card stack" id="echo-card">
+        <section class="card stack" data-edu-pane="settings" id="echo-card">
           <h2><span aria-hidden="true">🗣️</span> <span data-i18n="echo_mode">విని మళ్ళీ చెప్పు</span></h2>
           <p class="muted small mb0" data-i18n="echo_help">గొంతు ఒక వాక్యం చదువుతుంది, తర్వాత ఆగి పిల్లలు దాన్ని మళ్ళీ చెప్పడానికి సమయం ఇస్తుంది.</p>
           <div class="field">

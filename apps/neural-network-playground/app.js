@@ -669,7 +669,7 @@
     var keep = { draw: cfg.draw, tool: cfg.tool, seed: 1, sharp: cfg.sharp, showTest: !!p.showTest };
     cfg = sanitize(Object.assign({}, keep, p)); wseed = 1; save();
     buildData(); newNet(); syncControls(); drawAll();
-    var pg = $('#playground');
+    var pg = $('#playground'); EDU.pane.reveal(pg);
     if (pg.scrollIntoView) pg.scrollIntoView({ behavior: 'smooth', block: 'start' });
     EDU.toast(t('loaded', { n: k + 1 }));
   }

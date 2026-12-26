@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/team-bingo/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/team-bingo/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/team-bingo/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/team-bingo/">
@@ -143,6 +144,9 @@
       body.printing main > *:not(#sheets) { display: none !important; } body:not(.printing) #sheets { display: none !important; }
       #sheets.measure, #sheets { position: static; visibility: visible; } .page { break-after: page; } .page:last-child { break-after: auto; }
     }
+    .more-set > summary { font-weight: 700; cursor: pointer; min-height: 32px; } .more-set > fieldset { margin-top: 14px; }
+    @media (min-width: 900px) { .more-set > summary { display: none; } .more-set > fieldset:first-of-type { margin-top: 0; } }
+    @media (max-width: 899px) { .more-set { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; } .set > * + * { margin-top: 14px; } }
   </style>
 </head>
 <body>
@@ -155,7 +159,7 @@
 
     <div id="setup" hidden>
       <p class="edu-intro" data-i18n="intro" style="margin-bottom:10px">అందరూ ఒకే లింక్ తెరుస్తారు, ఒక్కొక్కరికి వేరే కార్డు వస్తుంది. నిజమైనది లేదా జరిగినది గుర్తు పెట్టండి. మొదటి పూర్తి వరుస గెలుస్తుంది.</p>
-      <ul class="facts" id="facts"></ul>
+      <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
           <div>
@@ -168,9 +172,11 @@
             <div class="row spread"><b class="small" id="ownN" aria-live="polite"></b><button class="btn btn-sm" id="ownEx" data-i18n="own_ex">ఉదాహరణ నింపండి</button></div>
             <p class="muted small mb0" data-i18n="own_note">గరిష్ఠంగా 40 వాక్యాలు, ఒక్కొక్కటి 45 అక్షరాల వరకు. అవి లింక్‌లోనే వెళ్తాయి, కాబట్టి రహస్యాలు రాయకండి.</p>
           </div>
+          <details class="more-set" id="moreSet" open><summary data-i18n="settings">Settings</summary>
           <fieldset><legend data-i18n="size_l">కార్డు పరిమాణం</legend><div class="seg" id="size"></div></fieldset>
           <fieldset><legend data-i18n="goal_l">ముందు ఎవరు గెలుస్తారు?</legend><div class="seg" id="goal"></div><p class="muted small mb0" id="need" style="margin-top:6px"></p></fieldset>
           <fieldset><legend data-i18n="time_l">సమయం</legend><div class="seg" id="time"></div></fieldset>
+          </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">ప్రారంభించి లింక్ పొందండి</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">కార్డులు ప్రింట్ చేయండి</span></button></div>
           <div id="liveDoor"></div>

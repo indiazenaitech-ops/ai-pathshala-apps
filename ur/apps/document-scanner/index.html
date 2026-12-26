@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/document-scanner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/document-scanner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/document-scanner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/document-scanner/">
@@ -42,6 +43,7 @@
     main#app { counter-reset: dsstep; }
     .ds-step { counter-increment: dsstep; }
     .ds-step::before { content: counter(dsstep) ". "; }
+    .edu-panes .ds-step::before { content: none; }        /* one part at a time: a hidden part would not be counted */
 
     /* 1. add pages */
     .ds-add-btns .btn { flex: 1 1 190px; }
@@ -111,16 +113,18 @@
     .ds-savebtns .btn { flex: 1 1 170px; }
     .ds-inside li, .ds-tips li { margin-bottom: 4px; }
     @media (prefers-reduced-motion: reduce) { .ds-spin { animation: none; } }
+    .ds-step { margin-top: 0; }
+    #pagesCard + #saveCard { margin-top: 16px; }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">دستاویز اسکینر: تصویر سے PDF</h1>
     <p class="edu-intro" data-i18n="intro">مارک شیٹ، سرٹیفکیٹ، نوٹس، بل اور فارم کی موبائل تصویروں کو اپنے آلے پر ہی صاف اسکین شدہ PDF یا JPG بنائیں۔ نہ اپ لوڈ، نہ واٹر مارک، نہ سائن اپ۔</p>
-    <p class="callout success ds-privacy"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy">نجی: آپ کی تصویریں اس آلے سے باہر نہیں جاتیں۔ کچھ بھی اپ لوڈ نہیں ہوتا، اور یہ پیج بند کرتے ہی صفحات مٹ جاتے ہیں۔</span></p>
+    <p class="callout success ds-privacy" data-edu-pane="how"><span class="ds-lock" aria-hidden="true">🔒</span><span data-i18n="privacy">نجی: آپ کی تصویریں اس آلے سے باہر نہیں جاتیں۔ کچھ بھی اپ لوڈ نہیں ہوتا، اور یہ پیج بند کرتے ہی صفحات مٹ جاتے ہیں۔</span></p>
 
     <!-- 1. add pages -->
-    <section class="card stack" id="addCard">
+    <section class="card stack" id="addCard" data-edu-view="step_add">
       <h2 class="ds-h ds-step" data-i18n="step_add">صفحات شامل کریں</h2>
       <div class="ds-add stack" id="dropZone">
         <div class="stack">
@@ -144,7 +148,7 @@
     </section>
 
     <!-- 2. corners + look -->
-    <section class="card stack" id="editCard" hidden>
+    <section class="card stack" id="editCard" data-edu-view="step_edit" hidden>
       <div class="row spread">
         <h2 class="ds-h ds-step" data-i18n="step_edit">کونے اور انداز ٹھیک کریں</h2>
         <span class="badge primary" id="pageOf"></span>
@@ -197,7 +201,7 @@
     </section>
 
     <!-- 3. pages -->
-    <section class="card stack" id="pagesCard">
+    <section class="card stack" id="pagesCard" data-edu-view="step_save">
       <div class="row spread">
         <h2 class="ds-h ds-step" data-i18n="step_pages">صفحات</h2>
         <span class="badge" id="pagesCount" aria-live="polite"></span>
@@ -212,7 +216,7 @@
     </section>
 
     <!-- 4. save -->
-    <section class="card stack" id="saveCard">
+    <section class="card stack" id="saveCard" data-edu-view="step_save">
       <h2 class="ds-h ds-step" data-i18n="step_save">محفوظ کریں</h2>
       <div class="ds-save">
         <div class="stack">

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/social-post-resizer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/social-post-resizer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/social-post-resizer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/social-post-resizer/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/social-post-resizer/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/social-post-resizer/../../shared/edu.css">
   <style>
-    .spr-privacy { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .spr-privacy { display: flex; gap: 12px; align-items: flex-start; }
     .spr-privacy .ic { font-size: 1.5rem; line-height: 1; flex: none; }
     .spr-privacy strong { display: block; font-size: 1.02rem; }
     .spr-privacy p { margin: 2px 0 0; font-size: .9rem; }
@@ -134,6 +135,19 @@
     .spr-help ul { margin: 10px 0 0; padding-inline-start: 20px; }
     .spr-help li + li { margin-top: 8px; }
     .spr-help summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+    /* phones: the picture stays in sight at the top, the parts change below it */
+    @media (max-width: 899px) {
+      .spr-drop { margin-bottom: 10px; padding: 10px; gap: 8px; }
+      .spr-drop .big, .spr-drop-txt, .spr-layout .spr-h .num { display: none; }
+      .spr-drop-btns { flex: 1 1 100%; } .spr-drop-btns .btn { flex: 1 1 0; }
+      .spr-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      #editorCard { display: contents; }
+      #stageBox { order: -1; position: sticky; top: var(--edu-head); z-index: 5; padding: 8px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: var(--radius); }
+      #stageBox .spr-h { margin: 0 0 6px; } #stageBox #hAdjust { display: none; } #stageBox .spr-h .badge { margin: 0 auto; }
+      .spr-stage { min-height: 120px; padding: 5px; } .spr-hints { margin-top: 4px; }
+      #adjustBox { margin: 0; padding: 14px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius); }
+      .spr-layout .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -141,10 +155,6 @@
 <h1 class="edu-static-title" id="edu-static-title">ਸੋਸ਼ਲ ਪੋਸਟ ਰੀਸਾਈਜ਼ਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਇੱਕ ਫੋਟੋ ਜਾਂ ਪੋਸਟਰ ਨੂੰ Instagram, YouTube, WhatsApp, Facebook, LinkedIn, X ਅਤੇ Google Business ਦੇ ਸਹੀ ਸਾਈਜ਼ ਵਿੱਚ ਬਦਲੋ: ਖਿੱਚ ਕੇ ਥਾਂ ਤੇ ਰੱਖੋ, ਜ਼ੂਮ ਕਰੋ, ਫਿਰ ਹਰ ਸਾਈਜ਼ ਡਾਊਨਲੋਡ ਕਰੋ।</p>
 
-    <div class="callout success spr-privacy" role="note">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <div><strong data-i18n="privacy_head">ਤੁਹਾਡੀਆਂ ਫੋਟੋਆਂ ਕਦੇ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ।</strong><p data-i18n="privacy_body">ਸਾਈਜ਼ ਬਦਲਣ ਦਾ ਕੰਮ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਹੁੰਦਾ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਕੁਝ ਵੀ ਆਨਲਾਈਨ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।</p></div>
-    </div>
 
     <section class="card spr-drop" id="drop" tabindex="0" aria-labelledby="dropTitle">
       <div class="big" aria-hidden="true">🖼️</div>
@@ -169,6 +179,7 @@
     <div class="spr-layout">
       <!-- ============ editor ============ -->
       <section class="card" id="editorCard" aria-labelledby="hAdjust">
+        <div id="stageBox">
         <h2 class="spr-h"><span class="num" aria-hidden="true">2</span> <span id="hAdjust" data-i18n="h_adjust">ਸੈੱਟ ਕਰੋ</span> <span class="badge primary no-i18n" id="activeBadge"><span id="activeName"></span> · <span class="spr-dim" id="activeDim"></span></span></h2>
         <div class="spr-stage" id="stage">
           <canvas id="preview" width="300" height="300" tabindex="0" role="img" data-i18n-aria-label="stage_aria" aria-label="preview"></canvas>
@@ -178,8 +189,9 @@
           <p class="tiny muted" data-i18n="drag_hint">ਤਸਵੀਰ ਹਿਲਾਉਣ ਲਈ ਖਿੱਚੋ · ਜ਼ੂਮ ਲਈ ਸਕ੍ਰੋਲ ਕਰੋ ਜਾਂ ਦੋ ਉਂਗਲਾਂ ਨਾਲ ਫੈਲਾਓ</p>
           <p class="tiny muted spr-keys" data-i18n-html="keys_hint"></p>
         </div>
+        </div>
 
-        <div class="spr-ctl">
+        <div class="spr-ctl" data-edu-view="h_adjust" id="adjustBox">
           <div class="field">
             <span data-i18n="mode_label">ਫਿੱਟ ਜਾਂ ਫਿੱਲ</span>
             <div class="seg spr-seg" role="group" data-i18n-aria-label="mode_label" aria-label="mode">
@@ -261,7 +273,7 @@
 
       <div class="spr-side">
         <!-- ============ sizes ============ -->
-        <section class="card" id="sizesCard" aria-labelledby="hSizes">
+        <section class="card" data-edu-view="h_sizes" id="sizesCard" aria-labelledby="hSizes">
           <h2 class="spr-h"><span class="num" aria-hidden="true">1</span> <span id="hSizes" data-i18n="h_sizes">ਸਾਈਜ਼</span></h2>
           <p class="small muted" data-i18n="sizes_hint">ਸੈੱਟ ਕਰਨ ਲਈ ਕਿਸੇ ਸਾਈਜ਼ ਤੇ ਟੈਪ ਕਰੋ। ਜੋ ਸਾਈਜ਼ ਡਾਊਨਲੋਡ ਕਰਨੇ ਹਨ, ਉਨ੍ਹਾਂ ਤੇ ਟਿੱਕ ਲਗਾਓ।</p>
           <div class="seg spr-pf no-i18n" id="pfSeg" role="tablist" data-i18n-aria-label="h_sizes" aria-label="platform"></div>
@@ -281,7 +293,7 @@
         </section>
 
         <!-- ============ download ============ -->
-        <section class="card stack spr-dl" id="exportCard" aria-labelledby="hExport">
+        <section class="card stack spr-dl" data-edu-view="h_export" id="exportCard" aria-labelledby="hExport">
           <h2 class="spr-h mb0"><span class="num" aria-hidden="true">3</span> <span id="hExport" data-i18n="h_export">ਡਾਊਨਲੋਡ</span></h2>
           <div class="field">
             <span data-i18n="fmt_label">ਫਾਰਮੈਟ</span>
@@ -319,6 +331,10 @@
         <li data-i18n="tip6">ਟੈਕਸਟ ਅਤੇ ਲੋਗੋ ਵਾਲੇ ਪੋਸਟਰਾਂ ਲਈ PNG ਚੁਣੋ। ਫੋਟੋਆਂ ਲਈ JPG ਕੁਆਲਿਟੀ 85–92 ਰੱਖੋ: ਫ਼ਾਈਲਾਂ ਛੋਟੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ ਅਤੇ ਧੀਮੇ ਨੈੱਟਵਰਕ ਤੇ ਵੀ ਜਲਦੀ ਅੱਪਲੋਡ ਹੁੰਦੀਆਂ ਹਨ।</li>
       </ul>
     </details>
+    <div class="callout success spr-privacy" role="note" data-edu-pane="how">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <div><strong data-i18n="privacy_head">ਤੁਹਾਡੀਆਂ ਫੋਟੋਆਂ ਕਦੇ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ।</strong><p data-i18n="privacy_body">ਸਾਈਜ਼ ਬਦਲਣ ਦਾ ਕੰਮ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਹੁੰਦਾ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਕੁਝ ਵੀ ਆਨਲਾਈਨ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।</p></div>
+    </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="pa" aria-labelledby="edu-about-h">

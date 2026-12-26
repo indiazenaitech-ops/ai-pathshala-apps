@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/invitation-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/invitation-card-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/invitation-card-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/invitation-card-maker/">
@@ -38,12 +39,17 @@
   <style id="pageStyle"></style>
   <style>
     .icm-privacy { margin: 0 0 16px; display: flex; gap: 8px; align-items: flex-start; max-width: 75ch; }
-    .icm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "occ" "prev" "edit"; }
+    .icm-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "mark" "bar" "occ" "prev" "edit"; }
+    .icm-layout > .edu-views-mark { grid-area: mark; } .icm-layout > .edu-views { grid-area: bar; margin: 0; } .icm-layout:has(> .edu-views) { row-gap: 10px; }
+    /* the card stays in sight while its look is chosen (phone) and always (wide screen) */
+    .icm-layout:has(.icm-look:not(.edu-view-off)) > .icm-prev.edu-view-off { display: block !important; } .icm-look .design-grid { scroll-margin-top: 120px; }
+    @media (max-width: 899px) { .icm-prev.edu-view-off .size-grid, .icm-prev.edu-view-off .icm-actions { display: none; } }
     .icm-occ { grid-area: occ; }
     .icm-prev { grid-area: prev; min-width: 0; }
     .icm-edit { grid-area: edit; min-width: 0; }
     @media (min-width: 960px) {
-      .icm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "occ prev" "edit prev"; align-items: start; }
+      .icm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mark mark" "bar bar" "occ prev" "edit prev"; grid-template-rows: auto auto auto 1fr; align-items: start; }
+      .edu-views-wide .icm-layout > .icm-prev.edu-view-off { display: block !important; }
       .icm-prev { position: sticky; top: 64px; align-self: start; }
     }
     .card h2 { font-size: 1.15rem; }
@@ -81,8 +87,8 @@
     /* preview */
     .icm-stage { position: relative; display: grid; place-items: center; padding: 12px; min-height: 200px;
       background: repeating-conic-gradient(var(--surface-2) 0 25%, var(--surface) 0 50%) 0 0 / 22px 22px; }
-    #cardCanvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(70vh, 820px); border-radius: 4px; box-shadow: var(--shadow-lg); touch-action: pan-y pinch-zoom; cursor: pointer; }
-    @media (max-width: 959px) { #cardCanvas { max-height: 64vh; } }
+    #cardCanvas { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(340px, calc(100vh - 330px), 820px); border-radius: 4px; box-shadow: var(--shadow-lg); touch-action: pan-y pinch-zoom; cursor: pointer; }
+    @media (max-width: 959px) { #cardCanvas { max-height: 47vh; } }
     .icm-busy { position: absolute; inset-inline: 0; bottom: 14px; margin: 0 auto; width: max-content; max-width: 90%; background: var(--text); color: var(--bg); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
     .icm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .icm-actions .btn { flex: 1 1 auto; padding-inline: 12px; }
@@ -134,20 +140,20 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">নিমন্ত্রণ কার্ড মেকার</h1>
     <p class="edu-intro" data-i18n="intro">বিয়ে, আশীর্বাদ, জন্মদিন, গৃহপ্রবেশ, পূজা, স্কুলের অনুষ্ঠান ও দোকান উদ্বোধনের সুন্দর নিমন্ত্রণ কার্ড নিজের ভাষায় বানান, WhatsApp বা প্রিন্টের জন্য তৈরি।</p>
     <p class="callout success small icm-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">আপনার নাম, ছবি ও তথ্য এই ডিভাইসেই থাকে। কিছুই আপলোড হয় না।</span></p>
 
     <div class="icm-layout">
       <!-- occasion -->
-      <section class="card stack icm-occ" aria-labelledby="occH">
+      <section class="card stack icm-occ" aria-labelledby="occH" data-edu-view="occ_title">
         <h2 class="mb0" id="occH" data-i18n="occ_title">উপলক্ষ</h2>
         <div class="occ-list" id="occList" role="group" data-i18n-aria-label="occ_title"></div>
       </section>
 
       <!-- preview + export -->
-      <section class="icm-prev stack">
+      <section class="icm-prev stack" data-edu-view="occ_title">
         <div class="card stack">
           <div class="size-grid" id="sizeSeg" role="group" data-i18n-aria-label="size_title">
             <button type="button" data-size="wa"><span class="sz-ic" style="--ar: 4 / 5" aria-hidden="true"></span><span class="sz-l" data-i18n="size_wa">WhatsApp</span><span class="sz-d">1080 × 1350</span></button>
@@ -166,15 +172,15 @@
             <button class="btn" id="printA5" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="print_a5">A5 প্রিন্ট</span></button>
             <button class="btn" id="print2up" type="button"><span aria-hidden="true">🖨</span> <span data-i18n="print_2up">A4-এ 2টি প্রিন্ট</span></button>
           </div>
-          <p class="tiny muted mb0" data-i18n="print_hint">&quot;A5 প্রিন্ট&quot;-এ প্রতি পাতায় একটি কার্ড ছাপা হয়। &quot;A4-এ 2টি&quot;-তে এক A4 পাতায় দুটি কার্ড পাশাপাশি ছাপা হয়; মাঝখান থেকে কেটে নিন।</p>
-          <p class="tiny muted mb0" data-i18n="shortcut">শর্টকাট: Ctrl + S-এ PNG ডাউনলোড, Ctrl + P-এ প্রিন্ট।</p>
+          <p class="tiny muted mb0" data-i18n="print_hint" data-edu-pane="how">&quot;A5 প্রিন্ট&quot;-এ প্রতি পাতায় একটি কার্ড ছাপা হয়। &quot;A4-এ 2টি&quot;-তে এক A4 পাতায় দুটি কার্ড পাশাপাশি ছাপা হয়; মাঝখান থেকে কেটে নিন।</p>
+          <p class="tiny muted mb0" data-i18n="shortcut" data-edu-pane="how">শর্টকাট: Ctrl + S-এ PNG ডাউনলোড, Ctrl + P-এ প্রিন্ট।</p>
           <p class="sr-status tiny muted mb0" id="status" aria-live="polite"></p>
         </div>
       </section>
 
       <!-- editor -->
       <div class="icm-edit stack">
-        <section class="card stack" aria-labelledby="textH">
+        <section class="card stack" aria-labelledby="textH" data-edu-view="text_title">
           <h2 class="mb0" id="textH" data-i18n="text_title">লেখা</h2>
           <div class="callout accent small" id="exampleNote" hidden>
             <div class="row spread"><span data-i18n="example_note">এটি একটি উদাহরণ নিমন্ত্রণ। নাম ও তথ্য নিজের মতো বদলান।</span><button class="btn btn-sm" id="exampleClear" type="button" data-i18n="example_clear">উদাহরণ মুছুন</button></div>
@@ -193,7 +199,7 @@
           <div class="row"><button class="btn btn-sm btn-ghost" id="textReset" type="button" hidden><span aria-hidden="true">↺</span> <span data-i18n="text_reset">প্রস্তাবিত লেখা ব্যবহার করুন</span></button></div>
         </section>
 
-        <section class="card stack" aria-labelledby="detH">
+        <section class="card stack" aria-labelledby="detH" data-edu-view="details_title">
           <h2 class="mb0" id="detH" data-i18n="details_title">তারিখ, সময় ও স্থান</h2>
           <div class="grid-2">
             <label class="field"><span data-i18n="date_label">তারিখ</span><input type="date" id="f_date" class="no-i18n"></label>
@@ -206,7 +212,7 @@
           <label class="field"><span data-i18n="rsvp_label">RSVP ফোন নম্বর</span><input type="tel" id="rsvp" inputmode="tel" maxlength="40" dir="ltr" autocomplete="tel" class="no-i18n"></label>
         </section>
 
-        <section class="card stack" aria-labelledby="designH">
+        <section class="card stack icm-look" aria-labelledby="designH" data-edu-view="design_title">
           <h2 class="mb0" id="designH" data-i18n="design_title">ডিজাইন</h2>
           <div class="design-grid" id="designGrid" role="group" data-i18n-aria-label="design_title"></div>
           <div class="field"><span data-i18n="colours">রং</span><div class="row" id="palSwatches" role="group" data-i18n-aria-label="colours"></div></div>
@@ -221,7 +227,7 @@
           <div class="field"><span data-i18n="sym_title">উপরে পবিত্র চিহ্ন</span><div id="symSeg" role="group" data-i18n-aria-label="sym_title"></div></div>
         </section>
 
-        <section class="card stack" aria-labelledby="photoH">
+        <section class="card stack" aria-labelledby="photoH" data-edu-view="design_title">
           <h2 class="mb0" id="photoH" data-i18n="photo_title">ছবি (ঐচ্ছিক)</h2>
           <div class="img-row">
             <div class="thumb" id="photoThumb"></div>
@@ -245,7 +251,7 @@
           </div>
         </section>
 
-        <section class="card stack" aria-labelledby="draftH">
+        <section class="card stack" aria-labelledby="draftH" data-edu-view="drafts_title">
           <h2 class="mb0" id="draftH" data-i18n="drafts_title">খসড়া</h2>
           <p class="small muted mb0" data-i18n="drafts_help">কার্ড সেভ করে পরে আবার খুলুন, যেমন প্রতিটি অনুষ্ঠান বা ভাষার জন্য একটি কার্ড।</p>
           <div class="row">

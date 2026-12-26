@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/html-playground/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/html-playground/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/html-playground/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/html-playground/">
@@ -41,8 +42,9 @@
     #app textarea, #app code, #app pre, .hp-con-list, .hp-con-in input, .hp-keys { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 
     /* ---------- top bar: template, project name, actions ---------- */
-    .hp-top { margin-bottom: 14px; }
-    .hp-top > * + * { margin-top: 12px; }
+    .hp-top { display: grid; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 900px) { .hp-top { grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); } }
+    .hp-top > .card { margin: 0; padding: 12px 14px; } .hp-top select, .hp-top input { width: 100%; }
     .hp-top-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
     .hp-top-row .field { flex: 1 1 220px; }
     .hp-top-row select, .hp-top-row input { width: 100%; }
@@ -65,8 +67,8 @@
     .hp-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: inset 0 3px 0 var(--accent); position: relative; z-index: 1; margin-bottom: -1px; }
     .hp-tabs small { font-weight: 500; color: var(--muted); font-size: .78rem; }
     .hp-dot { min-width: 20px; height: 20px; border-radius: 999px; padding: 0 6px; font-size: .72rem; font-weight: 800; display: inline-grid; place-items: center; line-height: 1; }
-    .hp-dot.err { background: var(--danger); color: #fff; }
-    .hp-dot.warn { background: var(--warning); color: #fff; }
+    .hp-dot.err { background: var(--danger); color: var(--bg); }
+    .hp-dot.warn { background: var(--warning); color: var(--bg); }
     .hp-code { grid-column: 1; grid-row: 2; border-start-start-radius: 0; display: flex; flex-direction: column; gap: 10px; }
     .hp-out { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 10px; }
     .hp-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between; }
@@ -83,8 +85,8 @@
     .hp-gutter { flex: 0 0 auto; position: relative; overflow: hidden; background: var(--surface-2); color: var(--muted); border-inline-end: 1px solid var(--border); user-select: none; width: calc(var(--hp-gw, 2) * 1ch + 20px); }
     .hp-gutter-in { position: absolute; top: 0; inset-inline: 0; padding: 10px 8px 10px 4px; text-align: right; will-change: transform; }
     .hp-gutter-in div { padding: 0 3px; border-radius: 4px; }
-    .hp-gutter-in .hp-m-err { background: var(--danger); color: #fff; font-weight: 700; }
-    .hp-gutter-in .hp-m-warn { background: var(--warning); color: #fff; font-weight: 700; }
+    .hp-gutter-in .hp-m-err { background: var(--danger); color: var(--bg); font-weight: 700; }
+    .hp-gutter-in .hp-m-warn { background: var(--warning); color: var(--bg); font-weight: 700; }
     .hp-editor textarea {
       flex: 1 1 auto; min-width: 0; display: block; border: 0; border-radius: 0; margin: 0;
       height: clamp(300px, 58vh, 760px); min-height: 160px; padding: 10px 12px;
@@ -167,15 +169,15 @@
       .hp-code { border-start-start-radius: var(--radius); }
       .hp-work[data-view="preview"] .hp-code { display: none; }
       .hp-work:not([data-view="preview"]) .hp-out { display: none; }
-      .hp-editor textarea { height: clamp(260px, 52vh, 640px); }
+      .hp-editor textarea { height: clamp(260px, calc(var(--edu-h) - 310px), 640px); }
       .hp-frame-wrap { flex: 0 0 auto; }
-      .hp-frame { height: clamp(300px, 58vh, 720px); }
+      .hp-frame { height: clamp(260px, calc(var(--edu-h) - 330px), 720px); }
     }
     @media (max-width: 560px) {
       .hp-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 2px; }
       .hp-tabs button { padding: 8px 10px; }
       .hp-tabs small { display: none; }
-      .hp-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hp-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .hp-actions .btn { padding: 8px 8px; font-size: .9rem; }
       .hp-actions #hpSave { grid-column: 1 / -1; }
       #app { --hp-fs: 14px; }
@@ -205,17 +207,18 @@
 <h1 class="edu-static-title" id="edu-static-title">ਵੈੱਬ ਪੇਜ ਮੇਕਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਅਸਲੀ ਵੈੱਬ ਪੇਜ ਬਣਾ ਕੇ HTML, CSS ਅਤੇ JavaScript ਸਿੱਖੋ। ਇੱਕ ਪਾਸੇ ਕੋਡ ਲਿਖੋ ਅਤੇ ਦੂਜੇ ਪਾਸੇ ਆਪਣਾ ਪੇਜ ਬਦਲਦਾ ਦੇਖੋ।</p>
 
-    <section class="card hp-top no-print" aria-labelledby="hpTplLbl">
-      <div class="hp-top-row">
+    <div class="hp-top no-print">
+      <section class="card" data-edu-view="v_code" aria-labelledby="hpTplLbl">
         <div class="field">
           <label id="hpTplLbl" for="hpTpl" data-i18n="tpl_label">ਕਿਸੇ ਟੈਂਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ</label>
           <select id="hpTpl"></select>
         </div>
+      </section>
+      <section class="card hp-top-row" data-edu-view="my_projects">
         <div class="field">
           <label for="hpName" data-i18n="project_name">ਪ੍ਰੋਜੈਕਟ ਦਾ ਨਾਂ</label>
           <input id="hpName" type="text" maxlength="60" autocomplete="off" spellcheck="false">
         </div>
-      </div>
       <div class="hp-actions">
         <button type="button" class="btn btn-primary" id="hpSave" data-i18n-title="save_title"><span class="hp-ico" aria-hidden="true">💾</span> <span data-i18n="save_project">ਪ੍ਰੋਜੈਕਟ ਸੇਵ ਕਰੋ</span></button>
         <button type="button" class="btn" id="hpProjects"><span class="hp-ico" aria-hidden="true">📁</span> <span data-i18n="my_projects">ਮੇਰੇ ਪ੍ਰੋਜੈਕਟ</span> <span class="badge" id="hpProjCount">0</span></button>
@@ -225,13 +228,14 @@
         <button type="button" class="btn" id="hpPrint"><span class="hp-ico" aria-hidden="true">🖨</span> <span data-i18n="print_code">ਕੋਡ ਪ੍ਰਿੰਟ ਕਰੋ</span></button>
         <button type="button" class="btn btn-danger" id="hpReset"><span class="hp-ico" aria-hidden="true">↺</span> <span data-i18n="reset_work">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</span></button>
       </div>
-      <div class="callout accent hp-tips small" id="hpTips" hidden>
+      <div class="callout accent hp-tips small" id="hpTips" data-edu-pane="how" hidden>
         <strong><span aria-hidden="true">🎯</span> <span data-i18n="try_this">ਇਹ ਕਰਕੇ ਦੇਖੋ:</span></strong>
         <ul id="hpTipList"></ul>
       </div>
-    </section>
+      </section>
+    </div>
 
-    <div class="hp-work" id="hpWork" data-view="html">
+    <div class="hp-work" id="hpWork" data-edu-view="v_code" data-view="html">
       <div class="hp-tabs no-print" role="tablist" id="hpTabs" data-i18n-aria-label="files_label">
         <button type="button" role="tab" id="hpTab-html" data-view="html" aria-controls="hpCode" aria-selected="true">HTML <small class="no-i18n">index.html</small> <span class="hp-dot" id="hpDot-html" hidden></span></button>
         <button type="button" role="tab" id="hpTab-css" data-view="css" aria-controls="hpCode" aria-selected="false" tabindex="-1">CSS <small class="no-i18n">style.css</small></button>
@@ -241,12 +245,14 @@
 
       <section class="card hp-code" id="hpCode" role="tabpanel">
         <div class="hp-head">
-          <p class="muted small hp-hint" data-i18n="files_hint">ਤੁਹਾਡਾ ਪੇਜ = index.html + style.css + script.js। CSS ਅਤੇ JS ਟੈਬ ਆਪਣੇ-ਆਪ ਪੇਜ ਨਾਲ ਜੁੜ ਜਾਂਦੇ ਹਨ।</p>
-          <div class="hp-tools no-print">
+          <p class="muted small hp-hint" data-edu-pane="how" data-i18n="files_hint">ਤੁਹਾਡਾ ਪੇਜ = index.html + style.css + script.js। CSS ਅਤੇ JS ਟੈਬ ਆਪਣੇ-ਆਪ ਪੇਜ ਨਾਲ ਜੁੜ ਜਾਂਦੇ ਹਨ।</p>
+          <div class="hp-tools no-print" data-edu-pane="settings">
             <button type="button" class="btn btn-sm" dir="ltr" id="hpFsDown" data-i18n-title="font_smaller" data-i18n-aria-label="font_smaller">A−</button>
             <button type="button" class="btn btn-sm" dir="ltr" id="hpFsUp" data-i18n-title="font_bigger" data-i18n-aria-label="font_bigger">A+</button>
             <label class="check"><input type="checkbox" id="hpWrap"> <span data-i18n="wrap_lines">ਲੰਮੀਆਂ ਲਾਈਨਾਂ ਮੋੜੋ</span></label>
             <label class="check"><input type="checkbox" id="hpClose"> <span data-i18n="auto_close">ਟੈਗ ਆਪਣੇ-ਆਪ ਬੰਦ ਕਰੋ</span></label>
+          </div>
+          <div class="hp-tools no-print">
             <button type="button" class="btn btn-sm btn-primary hp-narrow-only" id="hpRun2"><span aria-hidden="true">▶</span> <span data-i18n="run">ਚਲਾਓ</span></button>
           </div>
         </div>
@@ -283,7 +289,7 @@
           <span class="hp-pos" id="hpPos" aria-live="off"></span>
           <span id="hpSaved"></span>
         </div>
-        <p class="tiny muted hp-hint" data-i18n="esc_hint">Tab ਦਬਾਉਣ ਨਾਲ 2 ਸਪੇਸ ਲੱਗਦੀਆਂ ਹਨ। ਕੀਬੋਰਡ ਨਾਲ ਐਡੀਟਰ ਤੋਂ ਬਾਹਰ ਜਾਣ ਲਈ ਪਹਿਲਾਂ Esc ਅਤੇ ਫਿਰ Tab ਦਬਾਓ।</p>
+        <p class="tiny muted hp-hint" data-edu-pane="how" data-i18n="esc_hint">Tab ਦਬਾਉਣ ਨਾਲ 2 ਸਪੇਸ ਲੱਗਦੀਆਂ ਹਨ। ਕੀਬੋਰਡ ਨਾਲ ਐਡੀਟਰ ਤੋਂ ਬਾਹਰ ਜਾਣ ਲਈ ਪਹਿਲਾਂ Esc ਅਤੇ ਫਿਰ Tab ਦਬਾਓ।</p>
       </section>
 
       <section class="card hp-out" id="hpOut" role="tabpanel" aria-labelledby="hpOutH">
@@ -318,7 +324,7 @@
       </section>
     </div>
 
-    <details class="card hp-cheat" id="hpCheat">
+    <details class="card hp-cheat" id="hpCheat" data-edu-view="v_cheat">
       <summary><span aria-hidden="true">📘</span> <span data-i18n="cheat_title">ਚੀਟ-ਸ਼ੀਟ: ਟੈਗ, ਸਟਾਈਲ ਅਤੇ ਕਮਾਂਡ</span></summary>
       <p class="muted small" data-i18n="cheat_intro">ਸਭ ਤੋਂ ਕੰਮ ਦੇ HTML ਟੈਗ, CSS ਸਟਾਈਲ ਅਤੇ JavaScript ਕਮਾਂਡ। ਕੋਡ ਵਿੱਚ ਜੋੜਨ ਲਈ &quot;ਜੋੜੋ&quot; ਦਬਾਓ।</p>
       <div class="hp-cheat-tools">

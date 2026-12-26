@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">రికమెండేషన్ ల్యాబ్</h1>
     <p class="edu-intro" data-i18n="intro">వీడియో యాప్ మీకు ఆ వీడియోలనే ఎందుకు సూచిస్తుంది? కొన్ని వీడియోలకు స్టార్లు ఇవ్వండి, మూడు రికమెండర్ సిస్టమ్‌లను లెక్కలతో పక్కపక్కనే పోల్చండి, ఫిల్టర్ బబుల్ ఎలా ఏర్పడుతుందో చూడండి.</p>
-    <p class="callout small"><span data-i18n="fiction_note">30 వీడియోలు, 40 మంది యూజర్లు ఈ ల్యాబ్ కోసం కల్పించినవి. లెక్కలు మాత్రమే నిజం.</span> 🔒 <span data-i18n="privacy_line">అంతా ఈ పరికరంలోనే జరుగుతుంది. మీ స్టార్లు ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతాయి, ఎక్కడికీ పంపబడవు.</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30 వీడియోలు, 40 మంది యూజర్లు ఈ ల్యాబ్ కోసం కల్పించినవి. లెక్కలు మాత్రమే నిజం.</span> 🔒 <span data-i18n="privacy_line">అంతా ఈ పరికరంలోనే జరుగుతుంది. మీ స్టార్లు ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతాయి, ఎక్కడికీ పంపబడవు.</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. కొన్ని వీడియోలకు రేటింగ్ ఇవ్వండి</h2>
       <p class="hint" data-i18n="step1_hint">స్టార్ మీద నొక్కండి: 1 = బోర్, 5 = చాలా నచ్చింది. రేటింగ్ తీసేయడానికి అదే స్టార్‌ను మళ్లీ నొక్కండి. కనీసం 3 వీడియోలకు రేటింగ్ ఇవ్వండి; 10 లేదా ఎక్కువ ఇస్తే ఫలితాలు బాగుంటాయి.</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. మూడు రికమెండర్‌లను పోల్చండి</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ఫిల్టర్ బబుల్: ఆటోప్లే సిమ్యులేటర్</h2>
       <p class="hint" data-i18n="step3_hint">మీరు కొత్త యూజర్ అనుకోండి. మీరు ఇక్కడ చూసేది మాత్రమే ఈ ఫీడ్‌కు తెలుసు. ఒకే అంశాన్ని మళ్లీ మళ్లీ నొక్కి, వైవిధ్య మీటర్ ఎలా పడిపోతుందో చూడండి.</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">కొత్త యూజర్‌గా మళ్లీ మొదలుపెట్టండి</button></p>
-          <p class="small muted" data-i18n="feed_how">ఈ ఫీడ్ ఎలా పనిచేస్తుంది: మీరు చూసే ప్రతి వీడియో దాని ప్రతి ట్యాగ్‌కు చూసిన ప్రొఫైల్‌లో +3 కలుపుతుంది. “తర్వాత” = ఆ ప్రొఫైల్‌తో ఎక్కువ కోసైన్ పోలిక ఉన్న 5 వీడియోలు (సమానమైతే పాపులారిటీ నిర్ణయిస్తుంది). ఇప్పటికే చూసిన వీడియోలు కూడా మళ్లీ రావచ్చు, నిజమైన యాప్‌లో లాగానే.</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">ఈ ఫీడ్ ఎలా పనిచేస్తుంది: మీరు చూసే ప్రతి వీడియో దాని ప్రతి ట్యాగ్‌కు చూసిన ప్రొఫైల్‌లో +3 కలుపుతుంది. “తర్వాత” = ఆ ప్రొఫైల్‌తో ఎక్కువ కోసైన్ పోలిక ఉన్న 5 వీడియోలు (సమానమైతే పాపులారిటీ నిర్ణయిస్తుంది). ఇప్పటికే చూసిన వీడియోలు కూడా మళ్లీ రావచ్చు, నిజమైన యాప్‌లో లాగానే.</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">లోపల ఏం జరుగుతోంది?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">పాపులర్</h3><p data-i18n="l1">అతి సులభమైన రికమెండర్: ప్రతి వీడియోను ఎంతమంది ఇష్టపడ్డారో లెక్కించి, పైవాటిని చూపించడం. అందరికీ ఒకే జాబితా. కొత్త యూజర్లకు మంచిది, మీ ప్రత్యేక ఆసక్తులకు పనికిరాదు.</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">చర్చా ప్రశ్నలు: పక్షపాతం, గోప్యత</h2>
       <ol>
         <li data-i18n="q1">పాపులర్ జాబితా అందరికీ ఒకే వీడియోలు చూపిస్తుంది. ఎవరు ఎప్పటికీ కనిపించరు? కొత్త క్రియేటర్‌కు లేదా చిన్న భాషకు ఏమవుతుంది?</li><li data-i18n="q2">“మీలాంటి వారు” 40 మంది యూజర్ల నుంచి నేర్చుకుంది. వారిలో 30 మందికి క్రికెట్ ఇష్టమైతే, సంగీత ప్రియుడికి ఏం కనిపిస్తుంది? అది పక్షపాతం ఎలా అవుతుంది?</li><li data-i18n="q3">నిజమైన ప్లాట్‌ఫామ్ మీరు ఎంతసేపు చూశారు, ఏది దాటేశారు, మీ లొకేషన్, రోజులో సమయం కూడా నిల్వ చేస్తుంది. వీటిలో దేన్ని, ఎవరితో పంచుకుంటారు?</li><li data-i18n="q4">రికమెండర్‌కు “మంచిది” అంటే ఏమిటో ఎవరు నిర్ణయిస్తారు: సంతోషంగా ఉన్న యూజర్లా, ఎక్కువ గంటలు చూడడమా? రెండు ఫీడ్‌లు ఎలా వేరుగా ఉంటాయి?</li><li data-i18n="q5">ఫిల్టర్ బబుల్ డెమో తర్వాత: కొత్త విషయాలు కనుగొనడంలో ప్లాట్‌ఫామ్ మీకు ఎలా సాయపడగలదు? చట్టం దాన్ని తప్పనిసరి చేయాలా?</li>

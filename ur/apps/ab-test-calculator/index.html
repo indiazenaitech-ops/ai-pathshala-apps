@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ab-test-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ab-test-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ab-test-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/ab-test-calculator/">
@@ -53,7 +54,7 @@
     .ab-rows { display: grid; gap: 10px; margin-top: 10px; }
     .ab-row input { width: 100%; min-height: 46px; font-size: 1.15rem; font-weight: 700; }
     .ab-ver { display: flex; align-items: center; gap: 8px; font-weight: 800; min-width: 0; }
-    .ab-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: var(--vc); }
+    .ab-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--bg); font-weight: 800; background: var(--vc); }
     .ab-ver small { display: block; font-weight: 600; color: var(--muted); font-size: .8rem; line-height: 1.2; }
     .ab-rate { font-weight: 800; font-size: 1.15rem; text-align: end; color: var(--vc); overflow-wrap: anywhere; }
     .ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -124,22 +125,26 @@
     details.card li + li { margin-top: 6px; }
     .ab-v-a { --vc: var(--c1); } .ab-v-b { --vc: var(--c2); } .ab-v-c { --vc: var(--c3); }
     @media print { .ab-ex, .ab-tools button { display: none !important; } }
+    @media screen and (max-width: 899px) {
+      .ab-ex { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; } .ab-ex > * { flex: none; }
+      .ab-layout { gap: 10px; } .ab-layout > .card { padding: 12px; } .ab-row { padding: 8px 10px; gap: 4px 10px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">A/B ٹیسٹ کیلکولیٹر</h1>
     <p class="edu-intro" data-i18n="intro">آپ نے کسی میسج، بینر یا نوٹس کی دو شکلیں آزمائیں۔ کیا B واقعی A سے بہتر رہا، یا یہ صرف قسمت تھی؟ p-value، بھروسے کی حد، B کے جیتنے کا امکان دیکھیں، اور طے کریں کہ کتنے لوگ چاہئیں۔</p>
 
-    <div class="ab-ex no-print" role="group" aria-labelledby="ex-lbl">
+    <div class="ab-ex no-print" data-edu-view="res_h" role="group" aria-labelledby="ex-lbl">
       <span class="ab-ex-lbl" id="ex-lbl" data-i18n="ex_label">ایک مثال آزمائیں:</span>
       <button class="chip" type="button" id="ex-whatsapp" data-ex="whatsapp" data-i18n="ex_whatsapp">دو WhatsApp میسج</button>
       <button class="chip" type="button" id="ex-banner" data-ex="banner" data-i18n="ex_banner">دکان کا بینر</button>
       <button class="chip" type="button" id="ex-notice" data-ex="notice" data-i18n="ex_notice">اسکول نوٹس کی یاد دہانی</button>
     </div>
-    <p class="muted small ab-ex-note" id="ex-note"></p>
+    <p class="muted small ab-ex-note" data-edu-view="res_h" id="ex-note"></p>
 
-    <div class="ab-layout">
+    <div class="ab-layout" data-edu-view="res_h">
       <section class="card" aria-labelledby="data-h">
         <h2 id="data-h" data-i18n="data_h">آپ کے ٹیسٹ کے نتائج</h2>
         <div class="ab-head" aria-hidden="true">
@@ -169,14 +174,14 @@
       </section>
     </div>
 
-    <section class="card ab-chart" aria-labelledby="chart-h" style="margin-top:16px">
+    <section class="card ab-chart" data-edu-view="v_chart" aria-labelledby="chart-h">
       <h2 id="chart-h" data-i18n="chart_h">اصل شرح شاید کہاں ہے</h2>
       <p class="muted small" data-i18n="chart_note">ہر خم کسی شکل کی اصل کنورژن شرح کی قابلِ یقین قیمتیں دکھاتا ہے۔ اگر خم ایک دوسرے پر بہت چڑھے ہوں تو ٹیسٹ ابھی شکلوں میں فرق نہیں بتا سکتا۔</p>
       <div class="ab-legend" id="legend"></div>
       <div id="chart" role="img" data-i18n-aria-label="chart_aria"></div>
     </section>
 
-    <section class="card" aria-labelledby="plan-h" style="margin-top:16px">
+    <section class="card" data-edu-view="plan_h" aria-labelledby="plan-h">
       <h2 id="plan-h" data-i18n="plan_h">نمونے کے سائز کا پلانر</h2>
       <p class="muted" data-i18n="plan_intro">ٹیسٹ شروع کرنے سے پہلے: ہر شکل کتنے لوگوں کو دکھانی چاہیے؟</p>
       <div class="ab-plan">
@@ -229,7 +234,7 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="words-h" style="margin-top:16px">
+    <section class="card" data-edu-pane="how" aria-labelledby="words-h">
       <h2 id="words-h" data-i18n="words_h">ضروری الفاظ</h2>
       <dl class="ab-words">
         <div><dt data-i18n="w_conv">کنورژن</dt><dd data-i18n="d_conv">جو کام آپ چاہتے ہیں: جواب، خریداری، فارم بھرنا، فیس جمع کرنا، کلک۔</dd></div>

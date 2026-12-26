@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/yoga-timer/">
@@ -48,6 +49,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 899px) { .wrap { gap: 10px; } #stage { padding: 8px 12px 12px; } #fig { max-width: min(300px, calc(var(--edu-h) * .3)); } #ballbox { height: calc(var(--edu-h) * .28); } #ball { width: calc(var(--edu-h) * .25); height: calc(var(--edu-h) * .25); } #setup { padding: 12px; } }
+    @media (max-width: 480px) { .md { padding: 4px; font-size: .88rem; } }
   </style>
 </head>
 <body>
@@ -58,6 +61,7 @@
       <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">సూర్య నమస్కారం</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">శ్వాస</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">వ్యాయామం, విశ్రాంతి</button></div>
       <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
         <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">ముగించండి</button></div>
       <section class="card" id="setup">
         <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">రౌండ్లు</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">ఒక్కో మెట్టుకు సెకన్లు</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
         <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">శ్వాస పద్ధతి</label><select id="pattern"><option value="equal" data-i18n="br_equal">సమానం: 5 లోపలికి, 5 బయటికి</option><option value="long" data-i18n="br_long">వదలడం ఎక్కువ: 4 లోపలికి, 6 బయటికి</option><option value="alt" data-i18n="br_alt">అనులోమ విలోమ: ఒక్కో ముక్కు రంధ్రం</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">నిమిషాలు</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
@@ -66,10 +70,9 @@
         <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">గొంతుతో చెప్పాలి</span></label><span class="muted" id="takes"></span></div>
         <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>ఈ పరికరంలో ఈ భాష గొంతు లేదు, కాబట్టి స్వరాలు వినిపిస్తాయి: శ్వాస లోపలికి అంటే పైకి, బయటికి అంటే కిందికి.</p>
       </section>
-      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">ముగించండి</button></div>
-      <section class="card care"><h2 data-i18n="safe_h">జాగ్రత్త</h2><ul><li data-i18n="safe_1">ఖాళీ కడుపుతో, నెమ్మదిగా చేయండి. హాయిగా వీలైనంత మాత్రమే వంగండి.</li><li data-i18n="safe_2">వెన్ను, కీళ్లు, గుండె, ఊపిరితిత్తులు లేదా రక్తపోటు సమస్య ఉంటే, గర్భంతో ఉంటే లేదా ఆపరేషన్ అయి ఉంటే, ముందు డాక్టర్‌ను లేదా యోగా గురువును అడగండి.</li><li data-i18n="safe_3">నొప్పి, తల తిరగడం లేదా ఆయాసం వస్తే ఆగి విశ్రాంతి తీసుకోండి. ఇక్కడ శ్వాసను ఎప్పుడూ బిగపట్టనవసరం లేదు.</li></ul></section>
+      <section class="card care" data-edu-pane="how"><h2 data-i18n="safe_h">జాగ్రత్త</h2><ul><li data-i18n="safe_1">ఖాళీ కడుపుతో, నెమ్మదిగా చేయండి. హాయిగా వీలైనంత మాత్రమే వంగండి.</li><li data-i18n="safe_2">వెన్ను, కీళ్లు, గుండె, ఊపిరితిత్తులు లేదా రక్తపోటు సమస్య ఉంటే, గర్భంతో ఉంటే లేదా ఆపరేషన్ అయి ఉంటే, ముందు డాక్టర్‌ను లేదా యోగా గురువును అడగండి.</li><li data-i18n="safe_3">నొప్పి, తల తిరగడం లేదా ఆయాసం వస్తే ఆగి విశ్రాంతి తీసుకోండి. ఇక్కడ శ్వాసను ఎప్పుడూ బిగపట్టనవసరం లేదు.</li></ul></section>
       <section class="card"><h2 data-i18n="log_h">మీ సాధన</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
-      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">బొమ్మలతో 12 మెట్లు</strong></summary><ol class="steps" id="steps"></ol></details>
+      <details class="card" data-for="sun" data-edu-pane="how"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">బొమ్మలతో 12 మెట్లు</strong></summary><ol class="steps" id="steps"></ol></details>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">ఎలా వాడాలి, చిట్కాలు</strong></summary>

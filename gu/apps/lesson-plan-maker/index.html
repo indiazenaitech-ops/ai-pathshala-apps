@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/lesson-plan-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/lesson-plan-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/lesson-plan-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/lesson-plan-maker/">
@@ -38,7 +39,7 @@
   <style id="page-size">@page { size: A4 portrait; margin: 12mm; }</style>
   <style>
     /* ---------- general ---------- */
-    .privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; color: var(--muted); font-size: .9rem; }
+    .privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
     .privacy p { margin: 0; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
     .h-sec { font-size: 1.05rem; margin: 0 0 4px; }
@@ -221,10 +222,17 @@
       .pv-sign { margin-top: 48px; }
       :root:is([lang="ta"], [lang="ml"], [lang="kn"], [lang="te"]) .a4 { font-size: 10.5pt; }
     }
+    /* phones: the row of samples slides sideways, so the form starts on the first screen */
+    @media screen and (max-width: 699px) {
+      #fmt-label, #samples-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #save-state[data-state="new"] { display: none; }
+      .toolbar .actions { margin: 0; width: 100%; gap: 8px; } .toolbar .actions .btn { flex: 1 1 28%; min-width: min-content; padding-inline: 6px; font-size: .9rem; white-space: normal; line-height: 1.2; }
+      .samples { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-block: 2px; scrollbar-width: none; } .samples .chip { flex: none; }
+      #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #tabs button { flex: none; padding-inline: 8px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">પાઠ આયોજન મેકર</h1>
     <p class="edu-intro" data-i18n="intro">એક સરળ ફોર્મ ભરો અને તમારી ભાષામાં સ્વચ્છ, પ્રિન્ટ થઈ શકે તેવું A4 પાઠ આયોજન મેળવો: CBSE/NCERT ઢાંચો, 5E મોડેલ કે સાપ્તાહિક આયોજન.</p>
     <div class="privacy no-print"><span aria-hidden="true">🔒</span><p data-i18n="privacy">તમારાં આયોજનો ફક્ત આ બ્રાઉઝરમાં, આ જ ડિવાઇસ પર સેવ થાય છે. કંઈ પણ ક્યાંય અપલોડ થતું નથી.</p></div>
@@ -241,7 +249,7 @@
       </ul>
     </details>
 
-    <div class="tabs no-print" role="tablist" id="tabs" style="margin-top:16px">
+    <div class="tabs no-print" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-edit" data-panel="panel-edit" aria-controls="panel-edit" aria-selected="true">✏️ <span data-i18n="tab_edit">ભરો</span></button>
       <button type="button" role="tab" id="tab-preview" data-panel="panel-preview" aria-controls="panel-preview" aria-selected="false">📄 <span data-i18n="tab_preview">પૂર્વાવલોકન અને પ્રિન્ટ</span></button>
       <button type="button" role="tab" id="tab-plans" data-panel="panel-plans" aria-controls="panel-plans" aria-selected="false">📚 <span data-i18n="tab_plans">મારાં આયોજનો</span> <span class="badge" id="plans-badge">0</span></button>
@@ -275,7 +283,7 @@
       <div class="edit-grid">
         <div class="form-col">
           <!-- basic details -->
-          <section class="card stack">
+          <section class="card stack" data-edu-view="sec_basic">
             <h2 class="h-sec" data-i18n="sec_basic">મૂળભૂત વિગતો</h2>
             <div class="basic-grid">
               <label class="field span2"><span data-i18n="f_school">શાળાનું નામ</span><input type="text" id="f-school" class="no-i18n" data-i18n-placeholder="f_school_ph" maxlength="120" autocomplete="organization"></label>
@@ -293,7 +301,7 @@
           </section>
 
           <!-- learning outcomes + Bloom -->
-          <section class="card stack lesson-only">
+          <section class="card stack lesson-only" data-edu-view="sec_outcomes">
             <h2 class="h-sec" data-i18n="sec_outcomes">અધ્યયન નિષ્પત્તિ</h2>
             <label class="field"><span data-i18n="f_outcomes">પાઠના અંતે વિદ્યાર્થીઓ આ કરી શકશે…</span><textarea id="f-outcomes" class="no-i18n tall" data-i18n-placeholder="outcomes_ph"></textarea></label>
             <div class="bloom">
@@ -304,13 +312,13 @@
           </section>
 
           <!-- previous knowledge -->
-          <section class="card stack lesson-only">
+          <section class="card stack lesson-only" data-edu-view="sec_outcomes">
             <h2 class="h-sec" data-i18n="sec_prev">પૂર્વજ્ઞાન</h2>
             <label class="field"><span class="muted small" data-i18n="f_prev_hint">વિદ્યાર્થીઓ પહેલેથી શું જાણે છે? તમે તે કેવી રીતે ચકાસશો?</span><textarea id="f-prev" class="no-i18n short" data-i18n-placeholder="f_prev_ph"></textarea></label>
           </section>
 
           <!-- CBSE body -->
-          <div class="stack cbse-only" id="cbse-body" style="display:grid;gap:16px;margin:0">
+          <div class="stack cbse-only" id="cbse-body" data-edu-view="sec_steps" style="display:grid;gap:16px;margin:0">
             <section class="card stack">
               <h2 class="h-sec" data-i18n="sec_intro">પ્રસ્તાવના</h2>
               <label class="field"><span class="muted small" data-i18n="f_intro_hint">શરૂઆત કેવી રીતે કરશો? એક પ્રશ્ન, વાર્તા, ચિત્ર કે નાની પ્રવૃત્તિ.</span><textarea id="f-intro" class="no-i18n short" data-i18n-placeholder="f_intro_ph"></textarea></label>
@@ -338,7 +346,7 @@
           </div>
 
           <!-- 5E body -->
-          <section class="card stack e5-only" id="e5-card">
+          <section class="card stack e5-only" id="e5-card" data-edu-view="sec_steps">
             <h2 class="h-sec" data-i18n="sec_5e">5E પગલાં</h2>
             <p class="hint" data-i18n="e5_hint">Engage → Explore → Explain → Elaborate → Evaluate. દરેક પગલા માટે પ્રવૃત્તિ, મિનિટ અને સામગ્રી લખો.</p>
             <div class="stack" id="e5"></div>
@@ -349,14 +357,14 @@
           </section>
 
           <!-- weekly body -->
-          <section class="card stack weekly-only" id="week-card">
+          <section class="card stack weekly-only" id="week-card" data-edu-view="sec_steps">
             <h2 class="h-sec" data-i18n="sec_week">એક નજરે અઠવાડિયું</h2>
             <p class="hint" data-i18n="week_hint">સોમવારથી શનિવાર. દરેક તાસ માટે મુદ્દો અને ગૃહકાર્ય લખો. ખાલી તાસ ખાલી જ રહે છે.</p>
             <div class="scroll-x"><table class="table week" id="week"></table></div>
           </section>
 
           <!-- differentiation -->
-          <section class="card stack lesson-only">
+          <section class="card stack lesson-only" data-edu-view="sec_materials">
             <h2 class="h-sec" data-i18n="sec_diff">વિભેદીકરણ</h2>
             <p class="hint" data-i18n="diff_hint">દરેક વિદ્યાર્થી માટે આયોજન: કેટલાકને વધારાની મદદ, વહેલા પૂરું કરનારને આગળનું કામ.</p>
             <div class="grid-2">
@@ -364,11 +372,28 @@
               <label class="field"><span data-i18n="f_extension">વિસ્તાર (વહેલા પૂરું કરનાર)</span><textarea id="f-extension" class="no-i18n short" data-i18n-placeholder="f_extension_ph"></textarea></label>
             </div>
           </section>
+          <section class="card stack lesson-only" data-edu-view="sec_materials">
+            <h2 class="h-sec" data-i18n="sec_materials">શૈક્ષણિક સાધન-સામગ્રી</h2>
+            <ul class="mat-list" id="mat-list"></ul>
+            <p class="hint" id="mat-empty" data-i18n="mat_empty">હજી કંઈ ઉમેર્યું નથી. કોઈ ચિપ પર ટૅપ કરો અથવા ટાઇપ કરો.</p>
+            <div class="row nowrap">
+              <input type="text" id="mat-input" class="grow no-i18n" data-i18n-placeholder="mat_ph" data-i18n-aria-label="mat_ph" maxlength="120">
+              <button type="button" class="btn" id="mat-add" data-i18n="add"></button>
+            </div>
+            <p class="hint" data-i18n="mat_quick">ઝટપટ ઉમેરો:</p>
+            <div class="chips" id="mat-chips"></div>
+          </section>
+          <section class="card stack lesson-only" id="ideas-card" data-edu-view="sec_materials">
+            <h2 class="h-sec" data-i18n="sec_ideas">વિદ્યાર્થી પ્રવૃત્તિના વિચારો</h2>
+            <label class="field"><span data-i18n="ideas_for">કયા વિષય માટે</span><select id="ideas-subject"></select></label>
+            <div class="chips ideas" id="ideas"></div>
+            <p class="hint" id="ideas-hint"></p>
+          </section>
         </div>
 
         <aside class="aside-col">
           <!-- more actions -->
-          <section class="card stack">
+          <section class="card stack" id="acts-card" data-edu-view="sec_actions">
             <h2 class="h-sec" data-i18n="sec_actions">વધુ વિકલ્પો</h2>
             <div class="acts">
               <button type="button" class="btn" id="btn-new">🆕 <span data-i18n="btn_new">નવું આયોજન</span></button>
@@ -383,32 +408,15 @@
           </section>
 
           <!-- NEP competencies -->
-          <section class="card stack lesson-only">
+          <section class="card stack lesson-only" data-edu-view="sec_outcomes">
             <h2 class="h-sec" data-i18n="sec_comp">NEP ક્ષમતાઓ</h2>
             <p class="hint" data-i18n="comp_hint">આ પાઠથી કેળવાતાં કૌશલ્યો નિશાન કરો (NEP 2020).</p>
             <div class="chips" id="comp" role="group" data-i18n-aria-label="sec_comp"></div>
           </section>
 
           <!-- materials checklist -->
-          <section class="card stack lesson-only">
-            <h2 class="h-sec" data-i18n="sec_materials">શૈક્ષણિક સાધન-સામગ્રી</h2>
-            <ul class="mat-list" id="mat-list"></ul>
-            <p class="hint" id="mat-empty" data-i18n="mat_empty">હજી કંઈ ઉમેર્યું નથી. કોઈ ચિપ પર ટૅપ કરો અથવા ટાઇપ કરો.</p>
-            <div class="row nowrap">
-              <input type="text" id="mat-input" class="grow no-i18n" data-i18n-placeholder="mat_ph" data-i18n-aria-label="mat_ph" maxlength="120">
-              <button type="button" class="btn" id="mat-add" data-i18n="add"></button>
-            </div>
-            <p class="hint" data-i18n="mat_quick">ઝટપટ ઉમેરો:</p>
-            <div class="chips" id="mat-chips"></div>
-          </section>
 
           <!-- student activity ideas -->
-          <section class="card stack lesson-only" id="ideas-card">
-            <h2 class="h-sec" data-i18n="sec_ideas">વિદ્યાર્થી પ્રવૃત્તિના વિચારો</h2>
-            <label class="field"><span data-i18n="ideas_for">કયા વિષય માટે</span><select id="ideas-subject"></select></label>
-            <div class="chips ideas" id="ideas"></div>
-            <p class="hint" id="ideas-hint"></p>
-          </section>
         </aside>
       </div>
     </section>

@@ -80,8 +80,12 @@ module.exports = async function ({ page, expect, t }) {
   expect((await page.inputValue('#input')) === 'किया', 'swap moved the result into the input');
   expect((await page.getAttribute('#dirU2K', 'aria-pressed')) === 'true', 'direction is now Unicode -> Kruti Dev');
   expect((await out()) === 'fd;k', 'किया -> fd;k, got ' + (await out()));
+  await page.evaluate(() => EDU.pane.reveal('#wordHelp'));              // the help is in the "how to use" tab
   expect(await page.isVisible('#wordHelp'), 'Word / Kruti font help shown for Unicode -> Kruti Dev');
+  await page.evaluate(() => EDU.pane.reveal('#dlAnsiBtn'));
   expect(await page.isVisible('#dlAnsiBtn'), 'ANSI download offered for Kruti output');
+  await page.evaluate(() => EDU.pane.reveal('#optFont'));               // the options are in the settings tab on a phone
+  expect(await page.isVisible('#optFont'), 'the options are shown');
   expect(!(await page.isVisible('#optKeep')), '"keep English" is not offered for Unicode -> Kruti Dev (Latin is always kept)');
 
   // 3b. Unicode -> Kruti Dev: English words have no Kruti keys, so they stay (underlined); ₹ is flagged

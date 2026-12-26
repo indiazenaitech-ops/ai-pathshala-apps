@@ -4,7 +4,7 @@
 window.APP_STRINGS = {};
 
 window.APP_STRINGS.en = {
-  app_title: 'AI Dictionary',
+  v_list: 'List', v_meaning: 'Meaning', app_title: 'AI Dictionary',
   intro: '120 AI, machine-learning and generative-AI words explained simply, with everyday Indian examples, in your language. Search, learn with flashcards, test yourself, print.',
   how_title: 'How to use · Ideas for the classroom',
   inside_title: 'What is happening inside?',
@@ -38,7 +38,7 @@ window.APP_STRINGS.en = {
 };
 
 window.APP_STRINGS.hi = {
-  app_title: 'AI शब्दावली',
+  v_list: 'सूची', v_meaning: 'अर्थ', app_title: 'AI शब्दावली',
   intro: 'AI, मशीन लर्निंग और जेनरेटिव AI के 120 शब्द आसान भाषा में, रोज़मर्रा के भारतीय उदाहरणों के साथ, आपकी भाषा में। खोजें, फ़्लैशकार्ड से सीखें, क्विज़ दें, प्रिंट करें।',
   how_title: 'कैसे इस्तेमाल करें · कक्षा के लिए आइडिया',
   inside_title: 'अंदर क्या हो रहा है?',
@@ -72,7 +72,7 @@ window.APP_STRINGS.hi = {
 };
 
 window.APP_STRINGS.bn = {
-  app_title: 'AI অভিধান',
+  v_list: 'তালিকা', v_meaning: 'অর্থ', app_title: 'AI অভিধান',
   intro: 'AI, মেশিন লার্নিং আর জেনারেটিভ AI-এর 120টি শব্দ সহজ ভাষায়, রোজকার ভারতীয় উদাহরণ দিয়ে, আপনার ভাষায়। খুঁজুন, ফ্ল্যাশকার্ডে শিখুন, কুইজ দিন, প্রিন্ট করুন।',
   how_title: 'কীভাবে ব্যবহার করবেন · ক্লাসরুমের আইডিয়া',
   inside_title: 'ভিতরে কী হচ্ছে?',
@@ -106,7 +106,7 @@ window.APP_STRINGS.bn = {
 };
 
 window.APP_STRINGS.mr = {
-  app_title: 'AI शब्दकोश',
+  v_list: 'यादी', v_meaning: 'अर्थ', app_title: 'AI शब्दकोश',
   intro: 'AI, मशीन लर्निंग आणि जनरेटिव्ह AI चे 120 शब्द सोप्या भाषेत, रोजच्या भारतीय उदाहरणांसह, तुमच्या भाषेत. शोधा, फ्लॅशकार्डने शिका, क्विझ द्या, प्रिंट करा.',
   how_title: 'कसे वापरायचे · वर्गासाठी कल्पना',
   inside_title: 'आत काय घडते?',
@@ -140,7 +140,7 @@ window.APP_STRINGS.mr = {
 };
 
 window.APP_STRINGS.gu = {
-  app_title: 'AI શબ્દકોશ',
+  v_list: 'યાદી', v_meaning: 'અર્થ', app_title: 'AI શબ્દકોશ',
   intro: 'AI, મશીન લર્નિંગ અને જનરેટિવ AI ના 120 શબ્દો સરળ ભાષામાં, રોજિંદા ભારતીય ઉદાહરણો સાથે, તમારી ભાષામાં. શોધો, ફ્લેશકાર્ડથી શીખો, ક્વિઝ આપો, પ્રિન્ટ કરો.',
   how_title: 'કેવી રીતે વાપરવું · વર્ગખંડ માટે વિચારો',
   inside_title: 'અંદર શું થાય છે?',
@@ -174,7 +174,7 @@ window.APP_STRINGS.gu = {
 };
 
 window.APP_STRINGS.pa = {
-  app_title: 'AI ਸ਼ਬਦਕੋਸ਼',
+  v_list: 'ਸੂਚੀ', v_meaning: 'ਅਰਥ', app_title: 'AI ਸ਼ਬਦਕੋਸ਼',
   intro: 'AI, ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਅਤੇ ਜਨਰੇਟਿਵ AI ਦੇ 120 ਸ਼ਬਦ ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ, ਰੋਜ਼ਾਨਾ ਦੀਆਂ ਭਾਰਤੀ ਉਦਾਹਰਨਾਂ ਨਾਲ, ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ। ਖੋਜੋ, ਫ਼ਲੈਸ਼ਕਾਰਡ ਨਾਲ ਸਿੱਖੋ, ਕੁਇਜ਼ ਦਿਓ, ਪ੍ਰਿੰਟ ਕਰੋ।',
   how_title: 'ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ · ਜਮਾਤ ਲਈ ਵਿਚਾਰ',
   inside_title: 'ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ?',
@@ -208,7 +208,7 @@ window.APP_STRINGS.pa = {
 };
 
 window.APP_STRINGS.or = {
-  app_title: 'AI ଶବ୍ଦକୋଷ',
+  v_list: 'ତାଲିକା', v_meaning: 'ଅର୍ଥ', app_title: 'AI ଶବ୍ଦକୋଷ',
   intro: 'AI, ମେସିନ୍ ଲର୍ଣ୍ଣିଂ ଓ ଜେନେରେଟିଭ୍ AI ର 120ଟି ଶବ୍ଦ ସହଜ ଭାଷାରେ, ଦୈନନ୍ଦିନ ଭାରତୀୟ ଉଦାହରଣ ସହ, ଆପଣଙ୍କ ଭାଷାରେ। ଖୋଜନ୍ତୁ, ଫ୍ଲାସକାର୍ଡରେ ଶିଖନ୍ତୁ, କୁଇଜ୍ ଦିଅନ୍ତୁ, ପ୍ରିଣ୍ଟ କରନ୍ତୁ।',
   how_title: 'କିପରି ବ୍ୟବହାର କରିବେ · ଶ୍ରେଣୀ ପାଇଁ ଉପାୟ',
   inside_title: 'ଭିତରେ କ\'ଣ ହେଉଛି?',
@@ -242,7 +242,7 @@ window.APP_STRINGS.or = {
 };
 
 window.APP_STRINGS.ta = {
-  app_title: 'AI அகராதி',
+  v_list: 'பட்டியல்', v_meaning: 'பொருள்', app_title: 'AI அகராதி',
   intro: 'AI, இயந்திரக் கற்றல், ஜெனரேட்டிவ் AI சார்ந்த 120 சொற்கள் எளிய மொழியில், அன்றாட இந்திய எடுத்துக்காட்டுகளுடன், உங்கள் மொழியில். தேடுங்கள், ஃபிளாஷ் கார்டுகளால் கற்றுக்கொள்ளுங்கள், வினாடி வினா விளையாடுங்கள், அச்சிடுங்கள்.',
   how_title: 'பயன்படுத்துவது எப்படி · வகுப்பறைக்கான யோசனைகள்',
   inside_title: 'உள்ளே என்ன நடக்கிறது?',
@@ -276,7 +276,7 @@ window.APP_STRINGS.ta = {
 };
 
 window.APP_STRINGS.te = {
-  app_title: 'AI నిఘంటువు',
+  v_list: 'జాబితా', v_meaning: 'అర్థం', app_title: 'AI నిఘంటువు',
   intro: 'AI, మెషిన్ లెర్నింగ్, జనరేటివ్ AI కి సంబంధించిన 120 పదాలు సరళమైన భాషలో, రోజువారీ భారతీయ ఉదాహరణలతో, మీ భాషలో. వెతకండి, ఫ్లాష్‌కార్డులతో నేర్చుకోండి, క్విజ్ ఆడండి, ప్రింట్ చేయండి.',
   how_title: 'ఎలా ఉపయోగించాలి · తరగతి గదికి ఆలోచనలు',
   inside_title: 'లోపల ఏం జరుగుతోంది?',
@@ -310,7 +310,7 @@ window.APP_STRINGS.te = {
 };
 
 window.APP_STRINGS.kn = {
-  app_title: 'AI ನಿಘಂಟು',
+  v_list: 'ಪಟ್ಟಿ', v_meaning: 'ಅರ್ಥ', app_title: 'AI ನಿಘಂಟು',
   intro: 'AI, ಮೆಷಿನ್ ಲರ್ನಿಂಗ್ ಮತ್ತು ಜನರೇಟಿವ್ AI ಯ 120 ಪದಗಳು ಸರಳ ಭಾಷೆಯಲ್ಲಿ, ದಿನನಿತ್ಯದ ಭಾರತೀಯ ಉದಾಹರಣೆಗಳೊಂದಿಗೆ, ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ. ಹುಡುಕಿ, ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್‌ಗಳಿಂದ ಕಲಿಯಿರಿ, ಕ್ವಿಜ್ ಆಡಿ, ಮುದ್ರಿಸಿ.',
   how_title: 'ಬಳಸುವುದು ಹೇಗೆ · ತರಗತಿಗೆ ಉಪಾಯಗಳು',
   inside_title: 'ಒಳಗೆ ಏನು ನಡೆಯುತ್ತಿದೆ?',
@@ -344,7 +344,7 @@ window.APP_STRINGS.kn = {
 };
 
 window.APP_STRINGS.ml = {
-  app_title: 'AI നിഘണ്ടു',
+  v_list: 'പട്ടിക', v_meaning: 'അർത്ഥം', app_title: 'AI നിഘണ്ടു',
   intro: 'AI, മെഷീൻ ലേണിംഗ്, ജനറേറ്റീവ് AI എന്നിവയുടെ 120 പദങ്ങൾ ലളിതമായ ഭാഷയിൽ, ദിവസേനയുള്ള ഇന്ത്യൻ ഉദാഹരണങ്ങളോടെ, നിങ്ങളുടെ ഭാഷയിൽ. തിരയുക, ഫ്ലാഷ്‌കാർഡുകളിലൂടെ പഠിക്കുക, ക്വിസ് കളിക്കുക, പ്രിന്റ് ചെയ്യുക.',
   how_title: 'എങ്ങനെ ഉപയോഗിക്കാം · ക്ലാസ്‌മുറിക്കുള്ള ആശയങ്ങൾ',
   inside_title: 'ഉള്ളിൽ എന്താണ് നടക്കുന്നത്?',
@@ -378,7 +378,7 @@ window.APP_STRINGS.ml = {
 };
 
 window.APP_STRINGS.ur = {
-  app_title: 'AI لغت',
+  v_list: 'فہرست', v_meaning: 'معنی', app_title: 'AI لغت',
   intro: 'AI، مشین لرننگ اور جنریٹیو AI کے 120 الفاظ آسان زبان میں، روزمرہ کی ہندوستانی مثالوں کے ساتھ، آپ کی زبان میں۔ تلاش کریں، فلیش کارڈ سے سیکھیں، کوئز دیں، پرنٹ کریں۔',
   how_title: 'استعمال کیسے کریں · کلاس روم کے لیے خیالات',
   inside_title: 'اندر کیا ہو رہا ہے؟',

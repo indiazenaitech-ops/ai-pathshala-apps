@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/spam-classifier-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/spam-classifier-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/spam-classifier-lab/">
@@ -43,7 +44,7 @@
     #app > * + * { margin-top: 16px; }
     .card h2 { display: flex; align-items: center; gap: 10px; }
     .card h2 > span:not(.step-no) { flex: 1 1 auto; min-width: 0; }
-    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; flex: none; }
+    .step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-size: 1.05rem; flex: none; }
     .lbl { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
     .mb0 { margin-bottom: 0; }
     .print-title { display: none; }
@@ -172,7 +173,7 @@
     .peek-tools .seg button { min-height: 40px; }
     .peek td.n, .peek th.n { text-align: end; font-variant-numeric: tabular-nums; }
     .peek td.w { font-weight: 600; white-space: nowrap; }
-    .peek td.w, .maths td.w { max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
+    .peek td.w, .maths td.w { min-width: 5.5rem; max-width: 11rem; white-space: normal; overflow-wrap: anywhere; }
     .mist-text, .msg-text, #maths-body p { overflow-wrap: anywhere; }
     .peek th { white-space: normal; vertical-align: bottom; }
     .peek .zero { color: var(--muted); opacity: .6; }
@@ -227,14 +228,22 @@
       #help, #exp, .no-print, details:not([open]) { display: none !important; }
       .msg-del { display: none; }
     }
+    .edu-views ~ .card { margin-top: 0 !important; }
+    @media (max-width: 899px) {
+      .intro-row { display: none; }   /* its text is under Help, its buttons under Settings */
+    
+    }
+    @media (max-width: 899px) {
+      .stack.card { padding: 12px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
     <h1 class="print-title" data-i18n="app_title">ਸਪੈਮ ਪਛਾਣਨ ਵਾਲਾ AI</h1>
     <div class="row spread intro-row">
       <p class="edu-intro" data-i18n="intro">ਸਿਰਫ਼ ਸ਼ਬਦ ਗਿਣ ਕੇ ਕੰਪਿਊਟਰ ਨੂੰ ਸਪੈਮ ਅਤੇ ਅਸਲੀ ਸੁਨੇਹੇ ਵੱਖ ਕਰਨਾ ਸਿਖਾਓ (Naive Bayes)। ਹਿਸਾਬ ਦਾ ਹਰ ਕਦਮ ਦੇਖੋ, ਫਿਰ ਇਸ ਨੂੰ ਚਕਮਾ ਦੇ ਕੇ ਦੇਖੋ।</p>
-      <div class="row no-print">
+      <div class="row no-print" data-edu-pane="settings">
         <button type="button" class="btn btn-sm" id="proj-btn" aria-pressed="false"><span aria-hidden="true">📽️ </span><span data-i18n="projector">ਪ੍ਰੋਜੈਕਟਰ ਮੋਡ</span></button>
         <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
         <button type="button" class="btn btn-sm btn-danger" id="reset-btn" data-i18n="reset"></button>
@@ -242,7 +251,7 @@
     </div>
 
     <!-- 1. Check a message -->
-    <section class="card stack" id="check-card">
+    <section data-edu-view="v_check" class="card stack" id="check-card">
       <h2><span class="step-no" aria-hidden="true">1</span><span data-i18n="step1">ਸੁਨੇਹਾ ਜਾਂਚੋ</span></h2>
       <div>
         <label for="msg" class="lbl" data-i18n="msg_label">ਸੁਨੇਹਾ ਲਿਖੋ ਜਾਂ ਪੇਸਟ ਕਰੋ</label>
@@ -275,7 +284,7 @@
           <span><span class="sw" style="--sc: var(--ham)"></span><span data-i18n="lbl_ham">ਸਪੈਮ ਨਹੀਂ</span></span>
           <span><span class="sw" style="--sc: var(--border)"></span><span data-i18n="new_word">ਨਵਾਂ ਸ਼ਬਦ, ਛੱਡਿਆ</span></span>
         </div>
-        <details id="maths" open>
+        <details id="maths">
           <summary data-i18n="maths_t">ਕਦਮ-ਦਰ-ਕਦਮ: ਹਿਸਾਬ</summary>
           <div class="stack" id="maths-body"></div>
         </details>
@@ -284,7 +293,7 @@
     </section>
 
     <!-- 2. Teach it -->
-    <section class="card stack" id="data-card">
+    <section data-edu-view="v_msgs" class="card stack" id="data-card">
       <h2><span class="step-no" aria-hidden="true">2</span><span data-i18n="step2">ਸਿਖਾਓ: ਸਿਖਲਾਈ ਸੁਨੇਹੇ</span></h2>
       <p class="muted small mb0" data-i18n="step2_hint">ਫ਼ਿਲਟਰ ਸਿਰਫ਼ ਇਹਨਾਂ ਸੁਨੇਹਿਆਂ ਤੋਂ ਸਿੱਖਦਾ ਹੈ। ਆਪਣੇ ਸੁਨੇਹੇ ਜੋੜੋ, ਕੁਝ ਹਟਾਓ, ਅਤੇ ਉੱਪਰਲਾ ਫ਼ੈਸਲਾ ਤੁਰੰਤ ਬਦਲਦਾ ਦੇਖੋ।</p>
       <div class="labs">
@@ -331,7 +340,7 @@
     </section>
 
     <!-- 3. How good is it? -->
-    <section class="card stack" id="eval-card">
+    <section data-edu-view="v_test" class="card stack" id="eval-card">
       <h2><span class="step-no" aria-hidden="true">3</span><span data-i18n="step3">ਇਹ ਕਿੰਨਾ ਚੰਗਾ ਹੈ? ਨਿਰਪੱਖ ਟੈਸਟ</span></h2>
       <label class="check no-print"><input type="checkbox" id="holdout-chk"><span data-i18n="holdout_label">ਨਮੂਨਾ ਸੁਨੇਹਿਆਂ ਵਿੱਚੋਂ 25% ਟੈਸਟ ਲਈ ਵੱਖ ਰੱਖੋ, ਜਿਨ੍ਹਾਂ ਤੋਂ ਫ਼ਿਲਟਰ ਕਦੇ ਨਹੀਂ ਸਿੱਖਦਾ</span></label>
       <div class="stats">
@@ -378,7 +387,7 @@
     </section>
 
     <!-- 4. Peek inside -->
-    <section class="card stack" id="peek-card">
+    <section data-edu-view="v_words" class="card stack" id="peek-card">
       <h2><span class="step-no" aria-hidden="true">4</span><span data-i18n="peek_t">ਅੰਦਰ ਝਾਤ ਮਾਰੋ: ਸ਼ਬਦਾਂ ਦੀ ਗਿਣਤੀ ਹੀ ਪੂਰਾ ਮਾਡਲ ਹੈ</span></h2>
       <p class="muted small mb0" data-i18n="peek_note">ਸਿਖਲਾਈ ਸਿਰਫ਼ ਗਿਣਤੀ ਹੈ। ਫ਼ਿਲਟਰ ਜੋ ਕੁਝ ਜਾਣਦਾ ਹੈ, ਉਹ ਇਸ ਸਾਰਣੀ ਵਿੱਚ ਹੈ।</p>
       <p class="formula" data-i18n="formula_word">P(ਸ਼ਬਦ | ਵਰਗ) = (ਉਸ ਵਰਗ ਵਿੱਚ ਸ਼ਬਦ ਕਿੰਨੀ ਵਾਰ ਆਇਆ + 1) ÷ (ਉਸ ਵਰਗ ਦੇ ਕੁੱਲ ਸ਼ਬਦ + V)</p>
@@ -397,7 +406,7 @@
     </section>
 
     <!-- 5. What is happening inside -->
-    <section class="card stack" id="inside-card">
+    <section data-edu-pane="how" class="card stack" id="inside-card">
       <h2 data-i18n="inside_t">ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ?</h2>
       <div class="grid-3 inside-grid">
         <div class="panel"><h3><span aria-hidden="true">🧮</span><span data-i18n="in1_t">ਇਹ ਸਿਰਫ਼ ਸ਼ਬਦ ਗਿਣਦਾ ਹੈ</span></h3><p data-i18n="in1">ਸਿਖਲਾਈ ਸਿਰਫ਼ ਗਿਣਤੀ ਹੈ: ਹਰ ਸ਼ਬਦ ਸਪੈਮ ਸੁਨੇਹਿਆਂ ਵਿੱਚ ਕਿੰਨੀ ਵਾਰ ਆਉਂਦਾ ਹੈ, ਅਤੇ ਅਸਲੀ ਵਿੱਚ ਕਿੰਨੀ ਵਾਰ? “ਲਾਟਰੀ” ਸਪੈਮ ਵਿੱਚ ਜਮ੍ਹਾਂ ਹੁੰਦਾ ਹੈ, “ਹੋਮਵਰਕ” ਅਸਲੀ ਵਿੱਚ।</p></div>

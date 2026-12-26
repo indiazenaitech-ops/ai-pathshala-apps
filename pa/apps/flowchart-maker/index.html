@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/flowchart-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/flowchart-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/flowchart-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/flowchart-maker/">
@@ -37,11 +38,21 @@
   <link rel="stylesheet" href="../../../apps/flowchart-maker/../../shared/edu.css">
   <style>
     /* ---------- layout: editor | view, run under the editor, dry-run table across ---------- */
-    .fc-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "editor view" "run view" "dry dry"; align-items: start; }
+    .fc-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "ex file" "editor view" "run view" "dry dry"; align-items: start; }
+    .fc-ex { grid-area: ex; align-self: stretch; } .fc-file { grid-area: file; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; align-self: stretch; } .fc-grid > .toolbar { margin: 0; padding: 12px 14px; }
     .fc-editor { grid-area: editor; } .fc-view-area { grid-area: view; min-width: 0; align-self: stretch; } .fc-view { margin: 0; } .fc-run { grid-area: run; } .fc-dry { grid-area: dry; }
     /* the view sticks while you scroll the editor, but only inside its own grid area (so it never slides over the dry-run table) */
     @media (min-width: 961px) and (min-height: 600px) { .fc-view { position: sticky; top: 70px; } }
-    @media (max-width: 960px) { .fc-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "editor" "view" "run" "dry"; } }
+    @media (max-width: 960px) { .fc-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ex" "editor" "view" "run" "dry" "file"; } }
+    @media screen and (max-width: 899px) {
+      .fc-grid { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .fc-ex { order: 1; } .fc-view-area { order: 2; align-self: auto; } .fc-run { order: 3; } .fc-editor { order: 4; } .fc-dry { order: 5; } .fc-file { order: 6; }
+      .fc-ex, .fc-file { align-self: auto; }
+      .fc-grid > .card, .fc-view-area > .card { padding: 12px; }
+      .fc-wrap { height: calc(var(--edu-h) * .32); }
+      .fc-ex .field { display: flex; flex-direction: row; align-items: center; gap: 10px; } .fc-ex label { flex: none; margin: 0; } .fc-ex .field select { flex: 1; min-width: 0; }
+      .run-btns .btn { flex: 1 1 40%; min-height: 44px; }
+    }
     .ltr { direction: ltr; unicode-bidi: isolate; }
     .mono { font-family: var(--mono); }
     .h-sec { font-size: 1.02rem; margin: 0 0 6px; }
@@ -192,38 +203,23 @@
 
     <div id="print-head"><h2 id="print-title" class="no-i18n"></h2><p class="small muted" data-i18n="pr_by">AI Pathshala ਨਾਲ ਬਣਾਇਆ · apnipathshala.ai</p></div>
 
-    <section class="card toolbar no-print stack" id="toolbar">
-      <div class="row">
+
+    <div class="fc-grid">
+      <section class="card fc-ex toolbar no-print" data-edu-view="btn_run">
         <div class="field">
           <label for="ex-select" data-i18n="ex_label">ਉਦਾਹਰਨ ਪ੍ਰੋਗਰਾਮ</label>
           <select id="ex-select"></select>
         </div>
-        <div class="field">
-          <label for="prog-name" data-i18n="prog_name">ਪ੍ਰੋਗਰਾਮ ਦਾ ਨਾਂ</label>
-          <input id="prog-name" type="text" class="no-i18n" maxlength="60" data-i18n-placeholder="prog_name_ph">
-        </div>
-      </div>
-      <div class="row">
-        <button type="button" class="btn" id="btn-new">✨ <span data-i18n="btn_new">ਨਵਾਂ</span></button>
-        <button type="button" class="btn" id="btn-save">💾 <span data-i18n="btn_save">JSON ਸੇਵ ਕਰੋ</span></button>
-        <button type="button" class="btn" id="btn-load">📂 <span data-i18n="btn_load">JSON ਖੋਲ੍ਹੋ</span></button>
-        <button type="button" class="btn" id="btn-share">🔗 <span data-i18n="btn_share">ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ</span></button>
-        <button type="button" class="btn" id="btn-png">🖼️ <span data-i18n="btn_png">PNG ਡਾਊਨਲੋਡ ਕਰੋ</span></button>
-        <button type="button" class="btn" id="btn-print">🖨️ <span data-i18n="print"></span></button>
-        <button type="button" class="btn btn-danger" id="btn-reset">↺ <span data-i18n="reset"></span></button>
-      </div>
-    </section>
-
-    <div class="fc-grid">
+      </section>
       <!-- ===== block editor ===== -->
-      <section class="card fc-editor stack no-print" id="editor-card" aria-labelledby="ed-title">
+      <section class="card fc-editor stack no-print" data-edu-view="ed_title" id="editor-card" aria-labelledby="ed-title">
         <h2 class="h-sec" id="ed-title" data-i18n="ed_title">ਪ੍ਰੋਗਰਾਮ ਦੇ ਬਲਾਕ</h2>
         <p class="muted small mb0" data-i18n="ed_hint">Start ਅਤੇ End ਆਪਣੇ ਆਪ ਜੁੜਦੇ ਹਨ। ਬਦਲਣ ਲਈ ਬਲਾਕ ʼਤੇ ਟੈਪ ਕਰੋ, ਜੋੜਨ ਲਈ + ਦਬਾਓ।</p>
         <div id="blocks" class="blk-list"></div>
       </section>
 
       <!-- ===== views: flowchart / pseudocode / python ===== -->
-      <div class="fc-view-area">
+      <div class="fc-view-area" data-edu-view="btn_run">
       <section class="card fc-view" id="view-card">
         <div class="tabs no-print" role="tablist" id="tabs">
           <button type="button" role="tab" id="tab-flow" data-panel="panel-flow" aria-controls="panel-flow" aria-selected="true">🔀 <span data-i18n="tab_flow">ਫਲੋਚਾਰਟ</span></button>
@@ -241,8 +237,8 @@
             <button type="button" class="btn btn-sm" id="fs">⛶ <span data-i18n="fullscreen"></span></button>
           </div>
           <div class="fc-wrap" id="fc-wrap"></div>
-          <p class="muted small" id="fc-hint" data-i18n="fc_hint" style="margin:8px 0 0">ਬਦਲਣ ਲਈ ਕਿਸੇ ਆਕਾਰ ʼਤੇ ਟੈਪ ਕਰੋ। ਹਾਈਲਾਈਟ ਕੀਤਾ ਆਕਾਰ ਉਹ ਕਦਮ ਹੈ ਜੋ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ।</p>
-          <div class="legend" id="legend"></div>
+          <p class="muted small" data-edu-pane="how" id="fc-hint" data-i18n="fc_hint" style="margin:8px 0 0">ਬਦਲਣ ਲਈ ਕਿਸੇ ਆਕਾਰ ʼਤੇ ਟੈਪ ਕਰੋ। ਹਾਈਲਾਈਟ ਕੀਤਾ ਆਕਾਰ ਉਹ ਕਦਮ ਹੈ ਜੋ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ।</p>
+          <div class="legend" id="legend" data-edu-pane="how"></div>
         </section>
         <section id="panel-pseudo" role="tabpanel" aria-labelledby="tab-pseudo" hidden>
           <h3 class="print-h" data-i18n="pr_pseudo">ਸੂਡੋਕੋਡ</h3>
@@ -258,7 +254,7 @@
       </div>
 
       <!-- ===== run / dry run ===== -->
-      <section class="card fc-run stack no-print" id="run-card" aria-labelledby="run-title">
+      <section class="card fc-run stack no-print" data-edu-view="btn_run" id="run-card" aria-labelledby="run-title">
         <h2 class="h-sec" id="run-title" data-i18n="run_title">ਚਲਾਓ (ਡਰਾਈ ਰਨ)</h2>
         <div class="row run-btns">
           <button type="button" class="btn btn-primary" id="btn-run">▶ <span data-i18n="btn_run">ਚਲਾਓ</span></button>
@@ -304,7 +300,7 @@
         </div>
       </section>
 
-      <section class="card fc-dry stack empty" id="dry-card" aria-labelledby="dry-title">
+      <section class="card fc-dry stack empty" data-edu-view="dr_title" id="dry-card" aria-labelledby="dry-title">
         <div class="dry-head">
           <h2 class="h-sec mb0" id="dry-title" data-i18n="dr_title">ਡਰਾਈ-ਰਨ ਟੇਬਲ</h2>
           <button type="button" class="btn btn-sm" id="btn-csv">📊 <span data-i18n="dr_csv">CSV ਡਾਊਨਲੋਡ ਕਰੋ</span></button>
@@ -314,9 +310,25 @@
           <table class="table" id="dry"><thead></thead><tbody></tbody></table>
         </div>
       </section>
+
+      <section class="card fc-file toolbar no-print" data-edu-view="save" id="toolbar">
+        <div class="field">
+          <label for="prog-name" data-i18n="prog_name">ਪ੍ਰੋਗਰਾਮ ਦਾ ਨਾਂ</label>
+          <input id="prog-name" type="text" class="no-i18n" maxlength="60" data-i18n-placeholder="prog_name_ph">
+        </div>
+        <div class="row">
+        <button type="button" class="btn" id="btn-new">✨ <span data-i18n="btn_new">ਨਵਾਂ</span></button>
+        <button type="button" class="btn" id="btn-save">💾 <span data-i18n="btn_save">JSON ਸੇਵ ਕਰੋ</span></button>
+        <button type="button" class="btn" id="btn-load">📂 <span data-i18n="btn_load">JSON ਖੋਲ੍ਹੋ</span></button>
+        <button type="button" class="btn" id="btn-share">🔗 <span data-i18n="btn_share">ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ</span></button>
+        <button type="button" class="btn" id="btn-png">🖼️ <span data-i18n="btn_png">PNG ਡਾਊਨਲੋਡ ਕਰੋ</span></button>
+        <button type="button" class="btn" id="btn-print">🖨️ <span data-i18n="print"></span></button>
+        <button type="button" class="btn btn-danger" id="btn-reset">↺ <span data-i18n="reset"></span></button>
+        </div>
+      </section>
     </div>
 
-    <details class="card" id="words" style="margin-top:16px">
+    <details class="card" id="words" data-edu-pane="how" style="margin-top:16px">
       <summary><strong data-i18n="wk_title">ਜਾਣਨ ਵਾਲੇ ਸ਼ਬਦ</strong></summary>
       <dl class="wk">
         <div><dt data-i18n="wk_algorithm">ਐਲਗੋਰਿਦਮ</dt><dd data-i18n="wk_algorithm_d">ਕਿਸੇ ਸਮੱਸਿਆ ਨੂੰ ਹੱਲ ਕਰਨ ਵਾਲੇ ਕਦਮਾਂ ਦੀ ਸਾਫ਼ ਸੂਚੀ, ਜਿਵੇਂ ਕੋਈ ਰੈਸਿਪੀ।</dd></div>

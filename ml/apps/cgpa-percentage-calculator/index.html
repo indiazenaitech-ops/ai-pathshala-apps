@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/cgpa-percentage-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/cgpa-percentage-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/cgpa-percentage-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/cgpa-percentage-calculator/">
@@ -146,13 +147,17 @@
       #print-area .pa-sign div { border-top: 1px solid #000; padding-top: 4pt; min-width: 140pt; text-align: center; font-size: 10pt; }
       #print-area .pa-small { font-size: 9pt; color: #444; margin-top: 10pt; }
     }
+    @media (max-width: 899px) {
+      .cg-tabs { gap: 6px; margin-bottom: 10px; } .cg-tabs button { min-height: 44px; padding: 5px 6px; }
+      .cg-panel > * + * { margin-top: 12px; }
+    }
+    @media (max-width: 899px) { #p-cbse .edu-views { position: static; margin: 0; padding: 0; } #p-cbse .edu-views + * { margin-top: 10px; } .cg-two { gap: 0; } #p-uni .cg-two, #p-marks .cg-two { gap: 12px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">CGPA &amp; ശതമാന കാൽക്കുലേറ്റർ</h1>
     <p class="edu-intro" data-i18n="intro">CGPA ശതമാനമാക്കുക, ശതമാനം CGPA ആക്കുക, മാർക്കിൽ നിന്ന് ഗ്രേഡ് അറിയുക, ക്രെഡിറ്റിൽ നിന്ന് SGPA യും CGPA യും കണക്കാക്കുക, അടുത്ത പരീക്ഷയിൽ എത്ര മാർക്ക് വേണമെന്ന് കാണുക. CBSE, സംസ്ഥാന ബോർഡുകൾ, കോളേജുകൾ, സർവകലാശാലകൾ എല്ലാവർക്കും.</p>
-    <p class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">എല്ലാ കണക്കുകളും നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ നടക്കുന്നു. ഒന്നും എങ്ങോട്ടും അയയ്ക്കുകയോ അപ്‌ലോഡ് ചെയ്യുകയോ ഇല്ല.</span></p>
 
     <nav class="cg-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse"><span class="ic" aria-hidden="true">🏫</span><span data-i18n="tab_cbse">CBSE</span></button>
@@ -164,7 +169,7 @@
     <!-- ============================== 1. CBSE ============================== -->
     <section id="p-cbse" role="tabpanel" aria-labelledby="tab-cbse" class="cg-panel" hidden>
       <div class="cg-two">
-        <div class="card stack">
+        <div class="card stack" data-edu-view="res_cgpa">
           <h2 data-i18n="cb_title">CGPA ↔ ശതമാനം (CBSE × 9.5 നിയമം)</h2>
           <div class="cg-fields two">
             <div class="field">
@@ -191,7 +196,7 @@
           <p class="cg-note" data-i18n="cb_note">CBSE പത്താം ക്ലാസിന് (2011–2017) ഈ നിയമം ഉപയോഗിച്ചിരുന്നു: ശതമാനം = CGPA × 9.5. പല സ്കൂളുകളും കോളേജുകളും ഫോമുകളും ഇപ്പോഴും ഇത് അംഗീകരിക്കുന്നു.</p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="col_grade">
           <h2 data-i18n="cb_grade_title">മാർക്കിൽ നിന്ന് ഗ്രേഡ് (CBSE 9-പോയിന്റ് സ്കെയിൽ)</h2>
           <div class="cg-fields two">
             <div class="field">
@@ -223,7 +228,7 @@
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card stack" data-edu-view="col_subject">
         <div class="row spread">
           <h2 class="mb0" data-i18n="cb_five_title">അഞ്ച് വിഷയങ്ങളിൽ നിന്ന് CGPA</h2>
           <div class="seg" id="cb-mode" role="group" data-i18n-aria-label="cb_mode_label">
@@ -251,7 +256,7 @@
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card stack" data-edu-view="tg_target">
         <h2 data-i18n="tg_title">ബാക്കി പേപ്പറുകളിൽ വേണ്ട മാർക്ക്</h2>
         <p class="cg-note" data-i18n="tg_intro">ചില പേപ്പറുകൾ കഴിഞ്ഞു, ചിലത് ബാക്കിയുണ്ട്. ലക്ഷ്യത്തിലെത്താൻ ബാക്കിയുള്ളവയിൽ ശരാശരി എത്ര വേണം? (എല്ലാ പേപ്പറിനും തുല്യ വെയിറ്റ്.)</p>
         <div class="cg-fields">
@@ -492,7 +497,7 @@
         <li data-i18n="how_6">വീട്ടിൽ: മാതാപിതാക്കൾക്ക് പഴയ റിപ്പോർട്ട് കാർഡിലെ CGPA സ്കോളർഷിപ്പിനോ പ്രവേശന ഫോമിനോ വേണ്ടി ശതമാനമാക്കാം, പ്രിന്റ് ഉപയോഗിച്ച് ഒരു പകർപ്പ് സൂക്ഷിക്കാം.</li>
       </ul>
     </details>
-    <details class="card no-print" style="margin-top:16px">
+    <details class="card no-print" data-edu-pane="how" style="margin-top:16px">
       <summary data-i18n="words_title">അറിയേണ്ട വാക്കുകൾ</summary>
       <dl>
         <dt data-i18n="w_cgpa_t">CGPA</dt><dd data-i18n="w_cgpa_d">Cumulative Grade Point Average: എല്ലാ വിഷയങ്ങളുടെയോ എല്ലാ സെമസ്റ്ററുകളുടെയോ ഗ്രേഡ് പോയിന്റുകളുടെ ശരാശരി, സാധാരണയായി 10 ൽ.</dd>
@@ -502,6 +507,7 @@
         <dt data-i18n="w_gpa_t">GPA (4.0)</dt><dd data-i18n="w_gpa_d">അമേരിക്കയിലും മറ്റു ചില രാജ്യങ്ങളിലും ഉപയോഗിക്കുന്ന ഗ്രേഡ് സ്കെയിൽ, ഇതിൽ A = 4.0. ഇന്ത്യൻ മാർക്ക് ഇതിലേക്ക് ഏകദേശമായി മാത്രമേ മാറ്റാനാകൂ.</dd>
       </dl>
     </details>
+    <p data-edu-pane="how" class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">എല്ലാ കണക്കുകളും നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ നടക്കുന്നു. ഒന്നും എങ്ങോട്ടും അയയ്ക്കുകയോ അപ്‌ലോഡ് ചെയ്യുകയോ ഇല്ല.</span></p>
 
     <div class="cg-foot no-print">
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>

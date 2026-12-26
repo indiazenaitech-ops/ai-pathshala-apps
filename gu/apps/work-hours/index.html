@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/work-hours/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/work-hours/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/work-hours/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/work-hours/">
@@ -61,20 +62,21 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { form.card, .card + .card { margin-top: 12px; } main .card { padding: 12px 14px; } .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">કામના કલાક અને ઓવરટાઇમ</h1>
     <p class="edu-intro" data-i18n="intro">કામ શરૂ અને પૂરું થવાનો સમય લખો. દર મહિનાના કલાક, ઓવરટાઇમ, કમાણી અને બાકી પૈસા જુઓ.</p>
-    <section class="card" id="clock"><button class="btn btn-primary" id="btn-clock"></button><b id="since" role="status"></b></section>
-    <section class="card">
+    <section class="card" id="clock" data-edu-view="vw_month"><button class="btn btn-primary" id="btn-clock"></button><b id="since" role="status"></b></section>
+    <section class="card" data-edu-view="vw_month">
       <div class="month"><button class="btn" id="btn-prev" data-i18n-aria-label="prev_month"><span aria-hidden="true">◀</span></button><h2 id="month"></h2><button class="btn" id="btn-next" data-i18n-aria-label="next_month"><span aria-hidden="true">▶</span></button></div>
       <div class="nums" id="nums"></div>
       <ul id="list"></ul><p id="empty" class="muted" data-i18n="empty" style="margin:14px 0 0">આ મહિનામાં હજુ કોઈ નોંધ નથી. &quot;હમણાં કામ શરૂ&quot; દબાવો અથવા દિવસ ઉમેરો.</p>
       <div class="row" id="outs" style="margin-top:12px"><button class="btn" id="btn-copy" data-i18n="share_r">હિસાબ કૉપિ કરો</button><button class="btn" id="btn-print" data-i18n="print"></button><button class="btn" id="btn-csv" data-i18n="csv">CSV ડાઉનલોડ કરો</button></div>
     </section>
-    <form id="form" class="card stack" novalidate>
+    <form id="form" class="card stack" data-edu-view="add" novalidate>
       <h2 id="form-h"></h2>
       <div class="fgrid">
         <label class="field"><span data-i18n="date">તારીખ</span><input id="f-date" type="date"></label>
@@ -86,7 +88,7 @@
       <p id="err" class="callout" role="alert" hidden></p>
       <div class="row"><button class="btn btn-primary" id="btn-save"></button><button class="btn" type="button" id="btn-cancel" data-i18n="cancel" hidden></button></div>
     </form>
-    <form id="gform" class="card stack" novalidate>
+    <form id="gform" class="card stack" data-edu-view="add" novalidate>
       <h2 data-i18n="add_got">મળેલા પૈસા ઉમેરો</h2>
       <div class="fgrid">
         <label class="field"><span data-i18n="date">તારીખ</span><input id="g-date" type="date"></label>
@@ -96,7 +98,7 @@
       <p id="g-err" class="callout" role="alert" hidden></p>
       <div class="row"><button class="btn btn-primary" data-i18n="add"></button></div>
     </form>
-    <section class="card" id="set">
+    <section class="card" id="set" data-edu-pane="settings">
       <h2 data-i18n="set_h">મજૂરી અને કલાક</h2>
       <div class="fgrid">
         <label class="field"><span data-i18n="pay_by">મજૂરી નક્કી છે</span><select id="s-by"></select></label>

@@ -215,7 +215,7 @@
     S.sel = id; store.set('sel', id); store.set('selDate', todayKey());
     markList(); renderDetail();
     var b = $('#list .ad-item[data-id="' + id + '"]');
-    if (b && !opts.scroll) { try { b.scrollIntoView({ block: 'nearest' }); } catch (e) { } }
+    if (b && b.offsetParent && !opts.scroll) {        /* not while the list is in the other part of the page (phones) */ try { b.scrollIntoView({ block: 'nearest' }); } catch (e) { } }
     if (opts.scroll && isNarrow()) $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function shareUrl(id) {

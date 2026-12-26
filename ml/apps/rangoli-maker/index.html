@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/rangoli-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/rangoli-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/rangoli-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/rangoli-maker/">
@@ -134,6 +135,13 @@
     @media print {
       #app > *:not(#rm-print) { display: none !important; }
       #rm-print { display: block !important; }
+    }
+    /* phone: picture, then the colours; the tabs in one row */
+    @media (max-width: 899px) {
+      .rm-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); display: grid; gap: 0; margin-bottom: 8px; } .rm-tabs button { flex-direction: column; justify-content: center; gap: 1px; padding: 4px 2px; font-size: .84rem; line-height: 1.2; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+      .rm-work:not([hidden]) { display: flex; flex-direction: column; align-items: stretch; gap: 8px; } .rm-left, .rm-side { display: contents; }
+      .rm-side > .card { padding: 12px; } .rm-status { font-size: .94rem; line-height: 1.35; min-height: 0; } .rm-sub { order: 1; } .rm-side > .card ~ .card { order: 2; }
+      #lbl-pal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     }
   </style>
 </head>
@@ -263,7 +271,7 @@
       <div class="rm-gal" id="rm-gallery"></div>
     </section>
 
-    <details class="card no-print" id="rm-learn">
+    <details class="card no-print" id="rm-learn" data-edu-pane="how">
       <summary data-i18n="learn_title">സമമിതി എന്നാൽ എന്ത്?</summary>
       <div class="rm-learn-grid">
         <div class="panel">
@@ -285,7 +293,7 @@
       </div>
     </details>
 
-    <details class="card no-print" id="rm-culture">
+    <details class="card no-print" id="rm-culture" data-edu-pane="how">
       <summary data-i18n="culture_title">ഇന്ത്യയൊട്ടാകെ രംഗോലി</summary>
       <p style="margin-top:10px" data-i18n="culture_p1">അതിഥികളെ സ്വാഗതം ചെയ്യാനും ദീപാവലി, പൊങ്കൽ, ഓണം തുടങ്ങിയ ആഘോഷങ്ങൾക്കും വാതിൽക്കലും മുറ്റത്തും രംഗോലി വരയ്ക്കുന്നു. മിക്കവാറും ഓരോ പ്രദേശത്തിനും ഇതിന് സ്വന്തം പേരുണ്ട്:</p>
       <ul id="rm-names"></ul>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/turtle-coding/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/turtle-coding/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/turtle-coding/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/turtle-coding/">
@@ -44,6 +45,7 @@
       .tc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .tc-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       .tc-col > * { order: 0; }
+      .tc-col-a { order: 1; } .tc-col-b { order: 2; } .tc-help { order: 3; }
       .tc-col-b { position: sticky; top: 64px; }
     }
     .tc .card { padding: 14px; }
@@ -125,6 +127,12 @@
     .tc-num { width: 5.4em; min-height: 40px; text-align: center; font-weight: 700; padding-inline: 4px; }
     .tc-val { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .tc-unit { color: var(--muted); font-size: .9rem; }
+    @media screen and (max-width: 899px) {
+      .tc { display: flex; flex-direction: column; align-items: stretch; }
+      .tc-stage { order: 1; } .tc-editor { order: 2; } .tc-chal { order: 3; }
+      .tc-runbar .btn { min-width: 0; flex: 1 1 auto; padding-inline: 12px; }
+      .tc-stage:not(:fullscreen) .tc-wrap { width: min(100%, calc(var(--edu-h) - 320px)); }
+    }
     @media (max-width: 560px) {
       .tc .card { padding: 12px; }
       .tc-prog { padding: 4px; border-width: 1px; }
@@ -140,7 +148,7 @@
     .tc-acts .btn { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 1rem; }
     .tc-iter { font-variant-numeric: tabular-nums; }
     .tc-in { min-height: 36px; }
-    .tc-in[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tc-in[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
     .tc-rep > .tc-body { margin-inline-start: 16px; padding: 6px 0 6px 8px; padding-inline: 8px 0; border-inline-start: 4px solid var(--c2); margin-block: 4px; border-radius: 0; border-end-start-radius: 6px; }
     .tc-rep.tc-target > .tc-body { background: var(--accent-soft); border-inline-start-color: var(--accent); }
     .tc-end { min-height: 30px; padding-block: 2px; font-size: .85rem; color: var(--muted); }
@@ -213,9 +221,40 @@
     <p class="edu-intro" data-i18n="intro">କଇଁଛକୁ ଗୋଟିଏ ଗୋଟିଏ କରି ନିର୍ଦ୍ଦେଶ ଦିଅନ୍ତୁ ଏବଂ ତାକୁ ଛବି ଆଙ୍କିବା ଦେଖନ୍ତୁ। କ୍ରମ, ଲୁପ୍ (ପୁଣି କର) ଓ କୋଣ ଶିଖନ୍ତୁ।</p>
 
     <div class="tc" id="tc">
+      <div class="tc-col tc-col-b">
+        <!-- drawing -->
+        <section class="card tc-stage" data-edu-view="run" id="stage" aria-labelledby="stage-h">
+          <h2 id="stage-h" class="print-only" data-i18n="app_title">କଇଁଛ କୋଡିଂ</h2>
+          <div class="tc-runbar">
+            <button type="button" class="btn btn-primary btn-lg" id="run">▶ <span data-i18n="run">ଚଲାନ୍ତୁ</span></button>
+            <button type="button" class="btn btn-lg" id="step">⏯ <span data-i18n="step">ଗୋଟିଏ ପାଦ</span></button>
+            <button type="button" class="btn btn-lg btn-danger" id="stop" disabled>■ <span data-i18n="stop"></span></button>
+            <label class="tc-speed"><span data-i18n="speed">ବେଗ</span>
+              <span class="tiny" data-i18n="slow">ଧୀରେ</span><input type="range" id="speed" min="1" max="10" step="1"><span class="tiny" data-i18n="fast">ଜୋରରେ</span></label>
+          </div>
+          <div class="stage tc-wrap" id="cv-wrap">
+            <canvas id="cv" width="440" height="440" role="img" data-i18n-aria-label="canvas_label"></canvas>
+          </div>
+          <div class="tc-under">
+            <p class="tc-readout" id="readout"></p>
+            <span class="small muted" id="stepcount"></span>
+          </div>
+          <p class="tc-status" id="status" role="status" aria-live="polite"></p>
+          <div class="tc-tools">
+            <label class="check"><input type="checkbox" id="grid"> <span data-i18n="grid">ଗ୍ରିଡ୍</span></label>
+            <button type="button" class="btn btn-sm" id="save-png" data-i18n="save_png">ଛବି ସେଭ୍ କରନ୍ତୁ</button>
+            <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
+            <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
+          </div>
+          <div class="print-only" id="print-extra">
+            <div id="print-code" class="no-i18n"></div>
+          </div>
+        </section>
+      </div>
+
       <div class="tc-col tc-col-a">
         <!-- challenges -->
-        <section class="card tc-chal" aria-labelledby="chal-h">
+        <section class="card tc-chal" data-edu-view="challenges_h" aria-labelledby="chal-h">
           <div class="tc-head">
             <h2 id="chal-h" data-i18n="challenges_h">ଚ୍ୟାଲେଞ୍ଜ</h2>
             <span class="small muted" id="ch-progress"></span>
@@ -225,7 +264,7 @@
         </section>
 
         <!-- program editor -->
-        <section class="card tc-editor" id="editor" aria-labelledby="prog-h">
+        <section class="card tc-editor" data-edu-view="program_h" id="editor" aria-labelledby="prog-h">
           <div class="tc-head">
             <h2 id="prog-h" data-i18n="program_h">ମୋ ପ୍ରୋଗ୍ରାମ</h2>
             <div class="tabs tc-tabs" role="tablist">
@@ -272,7 +311,7 @@
         </section>
 
         <!-- saved programs -->
-        <section class="card tc-saved" aria-labelledby="saved-h">
+        <section class="card tc-saved" data-edu-view="saved_h" aria-labelledby="saved-h">
           <h2 id="saved-h" data-i18n="saved_h" style="margin-bottom:10px">ମୋ ସେଭ୍ କରାଯାଇଥିବା ପ୍ରୋଗ୍ରାମ</h2>
           <div class="tc-saveform">
             <label class="field"><span data-i18n="name_label">ପ୍ରୋଗ୍ରାମର ନାମ</span>
@@ -285,41 +324,10 @@
         </section>
 
         <!-- angle helper -->
-        <section class="card tc-angles" aria-labelledby="ang-h">
+        <section class="card tc-angles" data-edu-pane="how" aria-labelledby="ang-h">
           <h2 id="ang-h" data-i18n="angles_h" style="margin-bottom:8px">ବୁଲିବା କୋଣ</h2>
           <p class="small" data-i18n="angles_tip">N ସମାନ ବାହୁ ଥିବା ସୁଷମ ଆକୃତି ପାଇଁ କଇଁଛ ପ୍ରତି କୋଣରେ 360° ÷ N ବୁଲେ। ଏହା ବହିଃସ୍ଥ କୋଣ। ଭିତର କୋଣ = 180°ରୁ ଏହି ବୁଲିବା ବାଦ ଦିଅନ୍ତୁ।</p>
           <div class="tc-angs" id="ang-list"></div>
-        </section>
-      </div>
-
-      <div class="tc-col tc-col-b">
-        <!-- drawing -->
-        <section class="card tc-stage" id="stage" aria-labelledby="stage-h">
-          <h2 id="stage-h" class="print-only" data-i18n="app_title">କଇଁଛ କୋଡିଂ</h2>
-          <div class="tc-runbar">
-            <button type="button" class="btn btn-primary btn-lg" id="run">▶ <span data-i18n="run">ଚଲାନ୍ତୁ</span></button>
-            <button type="button" class="btn btn-lg" id="step">⏯ <span data-i18n="step">ଗୋଟିଏ ପାଦ</span></button>
-            <button type="button" class="btn btn-lg btn-danger" id="stop" disabled>■ <span data-i18n="stop"></span></button>
-            <label class="tc-speed"><span data-i18n="speed">ବେଗ</span>
-              <span class="tiny" data-i18n="slow">ଧୀରେ</span><input type="range" id="speed" min="1" max="10" step="1"><span class="tiny" data-i18n="fast">ଜୋରରେ</span></label>
-          </div>
-          <div class="stage tc-wrap" id="cv-wrap">
-            <canvas id="cv" width="440" height="440" role="img" data-i18n-aria-label="canvas_label"></canvas>
-          </div>
-          <div class="tc-under">
-            <p class="tc-readout" id="readout"></p>
-            <span class="small muted" id="stepcount"></span>
-          </div>
-          <p class="tc-status" id="status" role="status" aria-live="polite"></p>
-          <div class="tc-tools">
-            <label class="check"><input type="checkbox" id="grid"> <span data-i18n="grid">ଗ୍ରିଡ୍</span></label>
-            <button type="button" class="btn btn-sm" id="save-png" data-i18n="save_png">ଛବି ସେଭ୍ କରନ୍ତୁ</button>
-            <button type="button" class="btn btn-sm" id="print-btn" data-i18n="print"></button>
-            <button type="button" class="btn btn-sm" id="fs-btn" data-i18n="fullscreen"></button>
-          </div>
-          <div class="print-only" id="print-extra">
-            <div id="print-code" class="no-i18n"></div>
-          </div>
         </section>
       </div>
 

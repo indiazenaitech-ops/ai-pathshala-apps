@@ -9,7 +9,7 @@ module.exports = async function ({ page, expect, t }) {
   await page.selectOption('#min', '9'); p = await plan(); expect(p.length === 1 && p[0][0] === '2027-05-15' && p[0][1] === '2027-05-23' && p[0][2].split(',').length === 3, 'nine days for three'); await page.fill('#leave', '0'); expect((await plan()).length === 0 && await page.isVisible('#none-b'), 'no leave, no plan'); await page.fill('#leave', '3'); await page.selectOption('#min', '4');
 
   /* six-day week: no long weekend by itself; a holiday that is not given changes the plan */
-  await page.selectOption('#w', '1'); expect((await n('#free li')) === 0 && await page.isVisible('#none-f'), 'only Sundays off'); await page.selectOption('#w', '2'); await page.uncheck('[data-h="ram"]'); p = await plan(); expect(!p.some((x) => x[0] === '2027-04-15') && (await n('#year .h')) === 15, 'Ram Navami not given');
+  await page.selectOption('#w', '1'); await T(() => EDU.pane.reveal('#none-f')); expect((await n('#free li')) === 0 && await page.isVisible('#none-f'), 'only Sundays off'); await page.selectOption('#w', '2'); await page.uncheck('[data-h="ram"]'); p = await plan(); expect(!p.some((x) => x[0] === '2027-04-15') && (await n('#year .h')) === 15, 'Ram Navami not given');
   await page.click('#more summary'); await page.check('[data-h="rakh"]'); expect((await n('#year .h')) === 16, 'Raksha Bandhan given');
 
   /* own holiday, wrong date, delete, calendar file, paper, reload */

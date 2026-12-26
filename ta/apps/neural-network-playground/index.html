@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/neural-network-playground/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/neural-network-playground/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/neural-network-playground/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/neural-network-playground/">
@@ -68,7 +69,7 @@
     .epoch-box .lbl { font-size: .78rem; color: var(--muted); font-weight: 600; }
     .epoch-box .num { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
     #play { min-width: 8.5rem; transition: none; }
-    #play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
     .speed-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .speed-wrap .lbl { font-size: .85rem; color: var(--muted); font-weight: 600; }
     .seg button { min-height: 40px; }
@@ -190,10 +191,18 @@
       .ch-num { background: #000; color: #fff; }
       .card { padding: 10px; }
     }
+    .edu-views ~ .section-gap { margin-top: 0; }
+    @media (max-width: 899px) {
+      .nnp { gap: 8px; } .nnp .card { padding: 10px; } .nnp .card h2 { margin-bottom: 4px; } .nnp-tool .btn-lg { padding: 8px 14px; min-height: 46px; } #fs { padding: 8px; } #fs .fs-lbl { display: none; } .coach { padding: 8px 10px; font-size: .95rem; }
+      .out-wrap { max-width: max(250px, calc(var(--edu-h) - 400px)); }
+    }
+    @media (max-width: 899px) {
+      .nnp-tool .tool-row { gap: 6px 8px; } .nnp-tool .grow, .speed-wrap .lbl { display: none; } .speed-wrap .seg button { padding-inline: 9px; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">நியூரல் நெட்வொர்க் விளையாட்டுக் களம்</h1>
     <p class="edu-intro" data-i18n="intro">ஒரு சிறிய நியூரல் நெட்வொர்க் ஆரஞ்சு, நீலப் புள்ளிகளைப் பிரிக்கக் கற்றுக்கொள்வதைப் பாருங்கள். அதன் லேயர்கள், நியூரான்கள், அமைப்புகளை மாற்றி, ஒரு இயந்திரம் எடுத்துக்காட்டுகளில் இருந்து எப்படிக் கற்கிறது என்று அறியுங்கள்.</p>
 
@@ -206,7 +215,7 @@
       </div>
     </div>
 
-    <section class="nnp" id="playground">
+    <section data-edu-view="v_network" class="nnp" id="playground">
       <!-- toolbar -->
       <div class="card nnp-tool">
         <div class="tool-row">
@@ -233,7 +242,7 @@
 
       <div class="nnp-col nnp-col-a">
         <!-- data -->
-        <div class="card nnp-data stack">
+        <div data-edu-pane="settings" class="card nnp-data stack">
           <h2 data-i18n="data">தரவு</h2>
           <div class="ds-grid" id="ds-grid" role="group" data-i18n-aria-label="dataset"></div>
           <div id="draw-box" class="panel stack" hidden>
@@ -270,7 +279,7 @@
         </div>
 
         <!-- network settings -->
-        <div class="card nnp-model stack">
+        <div data-edu-pane="settings" class="card nnp-model stack">
           <h2 data-i18n="network">நெட்வொர்க்</h2>
           <div class="field">
             <span class="lbl-strong"><strong data-i18n="inputs">உள்ளீடுகள் (அம்சங்கள்)</strong></span>
@@ -368,7 +377,7 @@
     </section>
 
     <!-- challenges -->
-    <section class="card section-gap" id="challenges">
+    <section data-edu-view class="card section-gap" id="challenges">
       <div class="head-row">
         <h2 data-i18n="challenges">சவால்கள்</h2>
         <button class="btn btn-sm no-print" type="button" id="print"><span aria-hidden="true">🖨</span> <span data-i18n="print_ws">பயிற்சித்தாளை அச்சிடு</span></button>
@@ -378,7 +387,7 @@
     </section>
 
     <!-- explanations -->
-    <section class="card section-gap" id="explain">
+    <section data-edu-view="v_learn" class="card section-gap" id="explain">
       <h2 data-i18n="explain">உள்ளே என்ன நடக்கிறது?</h2>
       <div class="ex-grid grid-3" id="ex-grid"></div>
     </section>

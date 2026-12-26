@@ -402,6 +402,7 @@
     }
   }
   document.addEventListener('keydown', function (e) {
+    if (document.querySelector('.edu-sheet.is-on')) return;      /* the Help or Settings tab is open */
     if (state.tab !== 'quiz' || !state.quiz || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;

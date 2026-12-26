@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/mensuration-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/mensuration-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/mensuration-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/mensuration-lab/">
@@ -136,6 +137,20 @@
     details.card li + li { margin-top: 6px; }
     .ml-help { margin-top: 18px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    /* a sheet to print is white paper on the screen too */
+    .card.ml-sheet { --bg: #fff; --surface: #fff; --surface-2: #f5f3ee; --surface-3: #e9e6de; --text: #121418; --muted: #55585f; --border: #c9c5bb;
+      --primary: #c2410c; --primary-ink: #fff; --primary-soft: #ffeddc; --accent: #0e6e7e; --accent-soft: #dcf0f1; --success: #15803d; --success-soft: #dcfce7; --danger: #b42318; --danger-soft: #fee4e2;
+      --warning: #a15c07; --warning-soft: #fef0c7; --info: #0b69a3; --info-soft: #e0f2fe; --c1: #0b7285; --c2: #e8590c; --c3: #5f3dc4; --c4: #2b8a3e; --c5: #c2255c; --c6: #8a6b00; --c7: #1971c2; --c8: #868e96;
+      background: #fff; color: var(--text); color-scheme: light; }
+    @media screen and (max-width: 899px) {
+      .ml-calc { gap: 10px; } .ml-pane .card { padding: 12px; } #grp-hint { display: none; } .ml-calc .seg { margin-bottom: 10px; } .ml-opts { margin-top: 10px; gap: 8px 12px; }
+      .ml-calc .ml-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .ml-calc .ml-chips .chip { flex: none; }
+      /* the answers come before the drawing */
+      #view-card { display: flex; flex-direction: column; } #calc-out:not([hidden]) { display: contents; } #view-card > * { order: 0; } #figure { order: 1; } #calc-out > [data-edu-view="working"] { order: 2; }
+      .ml-sub, .card .ml-sub { margin: 12px 0 6px; } .ml-fig { margin: 8px 0; } #figure .fig, #q-fig .fig { max-height: calc(var(--edu-h) * .27); }
+    }
+
     @media print {
       .ml-tabs, .edu-intro, details.card, #pick-card, .ml-view-tools, #prac-card, #ws-card, .ml-score, .ws-tools { display: none !important; }
       #view-card, #ws-sheet { border: 0 !important; padding: 0 !important; box-shadow: none !important; break-inside: auto !important; margin: 0; }
@@ -171,7 +186,7 @@
     <!-- ============ calculator ============ -->
     <section id="pane-calc" class="ml-pane" role="tabpanel" aria-labelledby="tab-calc">
       <div class="ml-calc">
-        <div class="card" id="pick-card">
+        <div class="card" id="pick-card" data-edu-view="choose_shape">
           <h2 data-i18n="choose_shape">আকার বেছে নিন</h2>
           <div class="seg" role="group" data-i18n-aria-label="choose_shape">
             <button type="button" id="grp-2d" data-grp="2" data-i18n="grp_2d">2D আকার</button>
@@ -190,7 +205,7 @@
                 <button type="button" data-unit="mm">mm</button><button type="button" data-unit="cm">cm</button><button type="button" data-unit="m">m</button><button type="button" data-unit="km">km</button>
               </div>
             </div>
-            <div class="field">
+            <div class="field" data-edu-pane="settings">
               <span class="lbl" id="pi-lbl" data-i18n="pi_value">π-এর মান</span>
               <div class="seg ml-ltr pi-seg" role="group" aria-labelledby="pi-lbl">
                 <button type="button" id="pi-227" data-pi="227">22/7</button><button type="button" id="pi-314" data-pi="314">3.14</button>
@@ -212,12 +227,15 @@
             </div>
           </div>
           <p class="ml-given" id="given-line"></p>
-          <div class="ml-fig" id="figure"></div>
-          <p class="tiny muted" data-i18n="fig_note">ছবিটি মাপমতো আঁকা: কোনো সংখ্যা বদলালে আকারও বদলে যায়।</p>
+          <div class="ml-fig" id="figure" data-edu-view="choose_shape"></div>
+          <p class="tiny muted" data-edu-pane="how" data-i18n="fig_note">ছবিটি মাপমতো আঁকা: কোনো সংখ্যা বদলালে আকারও বদলে যায়।</p>
           <div class="callout danger" id="calc-error" role="alert" hidden></div>
           <div id="calc-out">
+            <div data-edu-view="choose_shape">
             <h3 class="ml-sub" data-i18n="results">উত্তর</h3>
             <div class="ml-res" id="results" aria-live="polite"></div>
+            </div>
+            <div data-edu-view="working">
             <h3 class="ml-sub" data-i18n="working">ধাপে ধাপে সমাধান</h3>
             <div class="ml-steps" id="working"></div>
             <p class="tiny muted" id="approx-note" data-i18n="approx_note" hidden>≈ মানে উত্তরটি দশমিকের পরে 2 ঘর পর্যন্ত আসন্ন মান।</p>
@@ -226,6 +244,7 @@
               <div class="scroll-x"><table class="table ml-conv" id="conv"></table></div>
             </div>
             <div class="ml-notes" id="notes" style="margin-top:14px"></div>
+            </div>
           </div>
         </div>
       </div>

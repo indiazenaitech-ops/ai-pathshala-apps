@@ -2870,3 +2870,18 @@ window.APP_STRINGS = {
     tip6: 'آپ کی تحریر صرف اسی آلے کے اس براؤزر میں محفوظ ہوتی ہے۔ سب مٹانے کے لیے “ری سیٹ” دبائیں۔'
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_compare: 'Compare' },
+  hi: { vw_compare: 'तुलना करें' },
+  bn: { vw_compare: 'তুলনা করুন' },
+  mr: { vw_compare: 'तुलना करा' },
+  gu: { vw_compare: 'સરખાવો' },
+  pa: { vw_compare: 'ਤੁਲਨਾ ਕਰੋ' },
+  or: { vw_compare: 'ତୁଳନା କରନ୍ତୁ' },
+  ta: { vw_compare: 'ஒப்பிடுங்கள்' },
+  te: { vw_compare: 'పోల్చండి' },
+  kn: { vw_compare: 'ಹೋಲಿಸಿ' },
+  ml: { vw_compare: 'താരതമ്യം ചെയ്യുക' },
+  ur: { vw_compare: 'موازنہ کریں' }
+});

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sorting-visualizer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sorting-visualizer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sorting-visualizer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/sorting-visualizer/">
@@ -61,7 +62,7 @@
     .sv-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips .chip { min-height: 40px; padding: 6px 13px; font-size: .92rem; }
-    .chips .chip.b[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chips .chip.b[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
     .sv-size { display: flex; align-items: center; gap: 12px; }
     .sv-size input { flex: 1 1 auto; }
     .sv-size output { min-width: 2.2em; font-weight: 800; font-size: 1.35rem; text-align: center; }
@@ -102,7 +103,7 @@
     .sv-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .sv-btns .ico { font-size: 1.05em; line-height: 1; }
     #play { min-width: 8.5rem; transition: none; }
-    #play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #play[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
     .sv-row2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
     .sv-speed { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 260px; max-width: 520px; }
     .sv-btns .btn { white-space: nowrap; }
@@ -148,6 +149,13 @@
     /* Nastaliq needs taller lines, or the lane title and the counter labels touch */
     :root[lang="ur"] .lbl, :root[lang="ur"] .sv-lane-title { line-height: 1.9; }
 
+    @media screen and (max-width: 899px) {
+      .sv-main.cmp .sv-side { display: flex; }
+      #algo-a, #algo-b { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #algo-a .chip, #algo-b .chip { flex: none; }
+      .sv-setup { margin-bottom: 10px; } .sv-info { margin-top: 0; } .sv-main { gap: 0; }
+      .sv-cv { height: clamp(170px, calc(var(--edu-h) * .32), 430px); } .sv-main.cmp .sv-cv { height: clamp(140px, calc(var(--edu-h) * .2), 380px); }
+      .sv-msg { margin: 6px 0; min-height: 0; } .sv-transport { margin-top: 10px; padding-top: 10px; gap: 8px; }
+    }
     @media (max-width: 560px) {
       .sv-stage.card, .sv-side .card, .sv-setup.card { padding: 12px; }
       .stat .num { font-size: 1.3rem; }
@@ -182,7 +190,7 @@
     <div class="print-only print-head"><h2 class="mb0" data-i18n="print_head">સોર્ટિંગ અલ્ગોરિધમ: એક નજરે</h2></div>
 
     <!-- ============ setup: algorithm + data ============ -->
-    <section class="card sv-setup" aria-label="setup" data-i18n-aria-label="algo_label">
+    <section class="card sv-setup" data-edu-view="play" aria-label="setup" data-i18n-aria-label="algo_label">
       <div class="sv-group">
         <span class="lbl" id="algo-lbl" data-i18n="algo_label">અલ્ગોરિધમ</span>
         <div class="chips" id="algo-a" role="group" aria-labelledby="algo-lbl"></div>
@@ -192,7 +200,7 @@
           <div class="chips" id="algo-b" role="group" aria-labelledby="algo-b-lbl"></div>
         </div>
       </div>
-      <div class="sv-group">
+      <div class="sv-group" data-edu-pane="settings">
         <span class="lbl" id="data-lbl" data-i18n="data_label">ગોઠવવાની સંખ્યાઓ</span>
         <div class="chips" id="presets" role="group" aria-labelledby="data-lbl">
           <button type="button" class="chip" data-preset="random" data-i18n="data_random">આડીઅવળી</button>
@@ -203,7 +211,7 @@
         <label class="lbl" for="size" data-i18n="size_label">કેટલા બાર</label>
         <div class="sv-size"><input type="range" id="size" min="5" max="60" step="1"><output id="size-out" class="num-font" for="size">16</output></div>
       </div>
-      <div class="sv-group">
+      <div class="sv-group" data-edu-pane="settings">
         <label class="lbl" for="custom" data-i18n="custom_label">અથવા તમારી સંખ્યાઓ લખો (અલ્પવિરામથી અલગ કરીને)</label>
         <form class="sv-custom" id="custom-form" autocomplete="off">
           <input type="text" id="custom" inputmode="decimal" data-i18n-placeholder="custom_ph" spellcheck="false">
@@ -215,7 +223,7 @@
 
     <!-- ============ stage + code ============ -->
     <div class="sv-main" id="sv-main">
-      <section class="card sv-stage" id="stage">
+      <section class="card sv-stage" data-edu-view="play" id="stage">
         <div class="sv-lanes" id="lanes"></div>
         <p class="sv-race callout success" id="race" hidden aria-live="polite"></p>
         <div class="sv-transport">
@@ -253,7 +261,7 @@
       </section>
 
       <aside class="sv-side">
-        <section class="card" id="code-card">
+        <section class="card" data-edu-view="code_title" id="code-card">
           <h2 data-i18n="code_title">Python કોડ</h2>
           <pre class="sv-code no-i18n" id="code" dir="ltr"></pre>
           <h3 data-i18n="vars_title">અત્યારે વેરિએબલ્સની કિંમતો</h3>
@@ -264,7 +272,7 @@
 
     <!-- ============ info ============ -->
     <div class="sv-info">
-      <article class="card" id="about">
+      <article class="card" data-edu-view="v_learn" id="about">
         <h2 id="about-title"></h2>
         <p id="about-idea"></p>
         <p class="callout" id="about-life"></p>
@@ -282,7 +290,7 @@
         <p class="callout accent mb0"><strong data-i18n="try_label">આ અજમાવો:</strong> <span id="about-try"></span></p>
       </article>
 
-      <article class="card" id="all5">
+      <article class="card" data-edu-view="v_compare" id="all5">
         <h2 data-i18n="table_title">આ જ સંખ્યાઓ પર પાંચેય અલ્ગોરિધમ</h2>
         <p class="muted small" id="table-note"></p>
         <div class="scroll-x">
@@ -293,7 +301,7 @@
         </div>
       </article>
 
-      <article class="card wide" id="cheat">
+      <article class="card wide" data-edu-view="v_compare" id="cheat">
         <div class="row spread">
           <h2 class="mb0" data-i18n="cheat_title">ચીટ શીટ: સમય અને મેમરી</h2>
           <button type="button" class="btn btn-sm no-print" id="print" data-i18n="print_sheet">ચીટ શીટ પ્રિન્ટ કરો</button>

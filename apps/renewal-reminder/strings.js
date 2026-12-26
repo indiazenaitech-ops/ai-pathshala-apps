@@ -793,3 +793,18 @@ window.APP_STRINGS = {
     tip5: "مل کر کریں: خاندان یا دفتر کی ساری سبسکرپشن ایک ساتھ لکھیں اور دیکھیں سال میں کتنا خرچ ہوتا ہے۔"
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_list: 'List' },
+  hi: { vw_list: 'सूची' },
+  bn: { vw_list: 'তালিকা' },
+  mr: { vw_list: 'यादी' },
+  gu: { vw_list: 'યાદી' },
+  pa: { vw_list: 'ਸੂਚੀ' },
+  or: { vw_list: 'ତାଲିକା' },
+  ta: { vw_list: 'பட்டியல்' },
+  te: { vw_list: 'జాబితా' },
+  kn: { vw_list: 'ಪಟ್ಟಿ' },
+  ml: { vw_list: 'ലിസ്റ്റ്' },
+  ur: { vw_list: 'فہرست' }
+});

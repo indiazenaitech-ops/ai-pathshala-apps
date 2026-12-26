@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/background-remover/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/background-remover/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/background-remover/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/background-remover/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../../apps/background-remover/../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../../apps/background-remover/../../shared/edu.css">
   <style>
-    .br-privacy { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+    .br-privacy { display: flex; gap: 10px; align-items: flex-start; }
     .br-privacy .ic { font-size: 1.35rem; line-height: 1.3; flex: none; }
     .br-privacy p { margin: 0; }
     .br-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
@@ -45,7 +46,9 @@
     @media (max-width: 900px) {
       /* phones: 1. photo + AI, 2. result, 3. background + download */
       .br-col { display: contents; }
-      #photoCard { order: 1; } #resultCard { order: 2; } #finishCard { order: 3; }
+      #photoCard { order: 1; } #resultCard { order: 2; } #runCard { order: 3; } #finishCard { order: 4; }
+      .br-grid { gap: 10px; } .br-grid .edu-views { margin: 0; padding: 0; } .br-drop { padding: 12px; } .br-drop-ic { display: none; }
+      .br-grid:has(#resultCard[data-state="done"]:not(.edu-view-off)) #runCard { display: none; }
     }
     @media (min-width: 901px) { .br-col:last-child { align-self: stretch; } #resultCard { position: sticky; top: 72px; } }
     .br-step { font-size: 1.15rem; margin: 0; }
@@ -124,15 +127,11 @@
 <h1 class="edu-static-title" id="edu-static-title">AI ব্যাকগ্রাউন্ড রিমুভার</h1>
     <p class="edu-intro" data-i18n="intro">মানুষ বা জিনিসের ছবির ব্যাকগ্রাউন্ড সরান। স্বচ্ছ PNG, অনলাইন দোকানের জন্য সাদা ব্যাকগ্রাউন্ড, যেকোনো রং বা ঝাপসা ব্যাকগ্রাউন্ড পান। AI আপনার নিজের ফোন বা কম্পিউটারে চলে: আপনার ছবি আপলোড হয় না।</p>
 
-    <div class="callout success br-privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">আপনার ছবি আপনার কাছেই থাকে।</strong> <span data-i18n="privacy_body">ছবিটি এই ডিভাইসের বাইরে যায় না। শুধু AI মডেল একবার ডাউনলোড হয়, তারপর ইন্টারনেট ছাড়াই চলে।</span></p>
-    </div>
 
     <div class="br-grid">
       <div class="br-col">
         <!-- 1. photo + AI -->
-        <section class="card stack" id="photoCard" aria-labelledby="hPhoto">
+        <section class="card stack" data-edu-view="v_photo" id="photoCard" aria-labelledby="hPhoto">
           <h2 class="br-step" id="hPhoto" data-i18n="step_photo">1. ছবি বেছে নিন</h2>
           <div class="br-drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
             <span class="br-drop-ic" aria-hidden="true">🖼️</span>
@@ -155,6 +154,10 @@
               <span class="br-model-body"><strong data-i18n="model_modnet">দ্রুত</strong><span class="small" id="noteModnet"></span></span>
             </label>
           </fieldset>
+        </section>
+
+        <!-- the button, the download and any message: in sight in every part on a phone -->
+        <section class="card stack" id="runCard">
           <div class="br-run">
             <button class="btn btn-primary btn-lg" id="runBtn" type="button" disabled><span aria-hidden="true">✨</span> <span data-i18n="remove_btn">ব্যাকগ্রাউন্ড সরান</span></button>
             <button class="btn btn-danger" id="stopBtn" type="button" data-i18n="stop" hidden></button>
@@ -172,7 +175,7 @@
         </section>
 
         <!-- 3. background, size, download -->
-        <section class="card stack" id="finishCard" aria-labelledby="hFinish" hidden>
+        <section class="card stack" data-edu-view="result" id="finishCard" aria-labelledby="hFinish" hidden>
           <h2 class="br-step" id="hFinish" data-i18n="step_finish">3. ব্যাকগ্রাউন্ড, মাপ আর ডাউনলোড</h2>
           <div class="stack">
             <strong id="hBg" data-i18n="bg_label">ব্যাকগ্রাউন্ড</strong>
@@ -207,7 +210,7 @@
 
       <div class="br-col">
         <!-- 2. result + touch-up -->
-        <section class="card stack" id="resultCard" aria-labelledby="hResult" data-state="empty">
+        <section class="card stack" data-edu-view="result" id="resultCard" aria-labelledby="hResult" data-state="empty">
           <h2 class="br-step" id="hResult" data-i18n="step_result">2. ফলাফল আর ঠিকঠাক করা</h2>
           <div class="br-stage" id="stage">
             <div class="br-empty" id="emptyBox"><span class="br-empty-ic" aria-hidden="true">✂️</span><span data-i18n="empty_stage">আপনার ছবি এখানে দেখা যাবে।</span></div>
@@ -260,6 +263,10 @@
         <button class="btn btn-sm btn-danger" id="resetAll" type="button" data-i18n="reset"></button>
       </div>
     </details>
+    <div class="callout success br-privacy" data-edu-pane="how">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <p><strong data-i18n="privacy_title">আপনার ছবি আপনার কাছেই থাকে।</strong> <span data-i18n="privacy_body">ছবিটি এই ডিভাইসের বাইরে যায় না। শুধু AI মডেল একবার ডাউনলোড হয়, তারপর ইন্টারনেট ছাড়াই চলে।</span></p>
+    </div>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="bn" aria-labelledby="edu-about-h">

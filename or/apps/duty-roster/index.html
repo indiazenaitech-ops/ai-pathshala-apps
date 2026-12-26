@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/duty-roster/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/duty-roster/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/duty-roster/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/duty-roster/">
@@ -75,13 +76,14 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no roster yet: one part, no row of parts */
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ଡ୍ୟୁଟି ରୋଷ୍ଟର ମେକର</h1>
     <p class="edu-intro" data-i18n="intro">ନାଁ ଓ ଡ୍ୟୁଟି ଲେଖନ୍ତୁ। ରୋଷ୍ଟର ସମସ୍ତଙ୍କ ଭିତରେ ସମାନ ବାଣ୍ଟେ, ସାପ୍ତାହିକ ଛୁଟି ଓ ଛୁଟି ସହ। ଛାପନ୍ତୁ କିମ୍ବା ପଠାନ୍ତୁ।</p>
-    <section class="card" id="result" hidden>
+    <section class="card" id="result" data-edu-view="roster" hidden>
       <h2 id="r-h" tabindex="-1" data-i18n="roster">ଡ୍ୟୁଟି ରୋଷ୍ଟର</h2><p id="r-range"></p>
       <div id="today" hidden></div>
       <div id="legend"></div>
@@ -95,7 +97,7 @@
       </div>
       <details><summary data-i18n="cnt_h">ଡ୍ୟୁଟି ଗଣନା</summary><div id="totals"></div></details>
     </section>
-    <div class="setup">
+    <div class="setup" data-edu-view="edit">
       <section class="card">
         <h2 data-i18n="p_h">ଲୋକ</h2>
         <div class="hd" id="p-head" hidden><span data-i18n="name">ନାମ</span><span data-i18n="off_l">ସାପ୍ତାହିକ ଛୁଟି</span><span></span></div><ul class="rows" id="people"></ul>

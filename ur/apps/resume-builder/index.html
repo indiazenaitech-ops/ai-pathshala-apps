@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/resume-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/resume-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/resume-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/resume-builder/">
@@ -44,19 +45,19 @@
     .rb-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0; }
     .rb-bar .field { flex: 1 1 240px; }
     .rb-bar select { width: 100%; }
-    .rb-viewseg { display: none; width: 100%; margin-bottom: 12px; }
-    .rb-viewseg button { flex: 1 1 50%; min-height: 44px; }
 
     .rb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px; align-items: start; }
     .rb-form { min-width: 0; }
     .rb-previewcol { position: sticky; top: 64px; max-height: calc(100vh - 76px); overflow-y: auto; min-width: 0; padding-bottom: 6px; scrollbar-width: thin; }
     .rb-previewcol > * + * { margin-top: 12px; }
-    @media (max-width: 980px) {
+    @media (max-width: 899px) {
       .rb-layout { grid-template-columns: minmax(0, 1fr); }
-      .rb-viewseg { display: inline-flex; }
       .rb-previewcol { position: static; max-height: none; overflow: visible; }
-      .rb-layout[data-view="edit"] .rb-previewcol { display: none; }
-      .rb-layout[data-view="preview"] .rb-form { display: none; }
+      .rb-layout { gap: 0; }
+      .rb-form.stack { gap: 10px; }
+      .rb-sec, #sampleNote { padding: 12px; }
+      .rb-sec.collapsed .rb-sec-tools > :not(.rb-collapse) { display: none; }
+      .rb-stage { padding: 8px; }
     }
 
     /* design card */
@@ -243,7 +244,7 @@
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ریزیومے اور CV بنائیں</h1>
     <p class="edu-intro" data-i18n="intro">لائیو A4 پیش نظارے اور 5 ٹیمپلیٹ (ATS، فریشر، ماڈرن، سرکاری/PSU) کے ساتھ نوکری کے لیے ریزیومے یا CV بنائیں اور مفت PDF محفوظ کریں۔</p>
-    <p class="callout success rb-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">آپ کا ریزیومے کبھی اس آلے سے باہر نہیں جاتا۔ فون، ای میل، پتہ اور تاریخ پیدائش صرف اسی براؤزر میں محفوظ ہوتے ہیں۔ نہ سائن اپ، نہ PDF کے پیسے۔</span></p>
+    <p class="callout success rb-privacy" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">آپ کا ریزیومے کبھی اس آلے سے باہر نہیں جاتا۔ فون، ای میل، پتہ اور تاریخ پیدائش صرف اسی براؤزر میں محفوظ ہوتے ہیں۔ نہ سائن اپ، نہ PDF کے پیسے۔</span></p>
 
     <details class="card rb-help no-print" id="help">
       <summary data-i18n="help_title">استعمال کیسے کریں / اچھے ریزیومے کے مشورے</summary>
@@ -257,7 +258,7 @@
       </ul>
     </details>
 
-    <section class="card rb-bar no-print" aria-labelledby="resumeSelLbl">
+    <section class="card rb-bar no-print" data-edu-pane="settings" aria-labelledby="resumeSelLbl">
       <label class="field">
         <span id="resumeSelLbl" data-i18n="my_resumes">میرے ریزیومے</span>
         <select id="resumeSel" class="no-i18n"></select>
@@ -269,19 +270,14 @@
       </div>
     </section>
 
-    <div class="seg rb-viewseg no-print" role="group" id="viewSeg">
-      <button type="button" id="viewEdit" aria-pressed="true"><span aria-hidden="true">✏️</span> <span data-i18n="view_edit">بھریں</span></button>
-      <button type="button" id="viewPreview" aria-pressed="false"><span aria-hidden="true">👁</span> <span data-i18n="view_preview">پیش نظارہ</span></button>
-    </div>
-
-    <div class="rb-layout" id="layout" data-view="edit">
+    <div class="rb-layout" id="layout">
       <div class="rb-form stack no-print" id="formCol">
-        <div class="callout accent stack" id="sampleNote" hidden>
+        <div class="callout accent stack" id="sampleNote" data-edu-view="vw_details" hidden>
           <p class="mb0" data-i18n="sample_note">یہ ایک مثالی ریزیومے ہے۔ اس میں اپنی معلومات بھریں، یا خالی ریزیومے سے شروع کریں۔</p>
           <div class="row"><button class="btn btn-sm" id="startBlank" type="button" data-i18n="start_blank">خالی سے شروع کریں</button></div>
         </div>
 
-        <section class="card stack" id="designCard">
+        <section class="card stack" id="designCard" data-edu-view="template">
           <label class="field">
             <span data-i18n="resume_label">ریزیومے کا نام (صرف آپ کو نظر آئے گا)</span>
             <input type="text" id="resumeName" dir="auto" maxlength="80" autocomplete="off" data-i18n-placeholder="untitled">
@@ -305,16 +301,16 @@
           <p class="small muted mb0" id="atsPhotoNote" data-i18n="ats_photo_note" hidden>ATS ٹیمپلیٹ میں تصویر نہیں آتی، کیونکہ کئی جاب پورٹل اسے پڑھ نہیں پاتے۔</p>
         </section>
 
-        <p class="small muted mb0" data-i18n="order_hint">ریزیومے میں حصوں کی ترتیب بدلنے کے لیے تیر دبائیں یا ⠿ پکڑ کر کھینچیں۔</p>
-        <div id="sections" class="stack"></div>
+        <p class="small muted mb0" data-edu-view="vw_details" data-i18n="order_hint">ریزیومے میں حصوں کی ترتیب بدلنے کے لیے تیر دبائیں یا ⠿ پکڑ کر کھینچیں۔</p>
+        <div id="sections" class="stack" data-edu-view="vw_details"></div>
 
-        <details class="card" id="verbsCard">
+        <details class="card" id="verbsCard" data-edu-view="vw_details">
           <summary class="rb-help"><b data-i18n="verbs_title">کام بتانے والے افعال</b></summary>
           <p class="small muted" style="margin:8px 0 0" data-i18n="verbs_hint">جس خانے میں آپ نے آخری بار لکھا، اس میں شامل کرنے کے لیے کسی فعل پر ٹیپ کریں۔</p>
           <div class="rb-verbs no-i18n" id="verbList"></div>
         </details>
 
-        <section class="card stack" id="filesCard">
+        <section class="card stack" id="filesCard" data-edu-pane="settings">
           <h2 class="mb0" data-i18n="files_title">بیک اپ اور دوسرے آلے پر</h2>
           <p class="small muted mb0" data-i18n="files_hint">بیک اپ رکھنے یا دوسرے آلے پر کام جاری رکھنے کے لیے JSON فائل ایکسپورٹ کریں۔ امپورٹ کرنے پر وہ نئے ریزیومے کے طور پر شامل ہوتی ہے۔</p>
           <div class="row">
@@ -330,7 +326,7 @@
         </section>
       </div>
 
-      <div class="rb-previewcol" id="previewCol">
+      <div class="rb-previewcol" id="previewCol" data-edu-view="view_preview">
         <section class="card rb-fit no-print" aria-live="polite">
           <div class="row spread">
             <span id="fitText" class="small"></span>

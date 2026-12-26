@@ -109,7 +109,7 @@
   var dropTarget = null;              /* node id under a dragged idea */
   var idx = {};                       /* id -> {n, p, d, c(colour index), vis} */
   var L = {};                         /* id -> layout box {x, y, w, h, lines, rtl, lh, d, side} */
-  var viewMode = store.get('view', 'both');
+  var viewMode = store.get('view', window.matchMedia && matchMedia('(max-width: 899px)').matches ? 'map' : 'both');        /* a phone starts with the map alone */
   if (['map', 'outline', 'both'].indexOf(viewMode) < 0) viewMode = 'both';
 
   function reindex() {

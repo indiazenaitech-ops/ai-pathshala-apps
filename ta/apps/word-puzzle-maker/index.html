@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/word-puzzle-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/word-puzzle-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/word-puzzle-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/word-puzzle-maker/">
@@ -38,7 +39,8 @@
   <style>@page { size: A4 portrait; margin: 14mm; }</style>
   <style>
     [hidden] { display: none !important; }
-    .privacy { margin: -6px 0 14px; }
+    .privacy { margin: 0 0 8px; }
+    @media screen and (max-width: 899px) { #words { height: 170px; } }
     #mode { display: flex; }
     #mode button { flex: 1 1 0; min-height: 46px; padding-inline: 6px; }
     .seg button { min-height: 42px; min-width: 46px; }
@@ -108,6 +110,7 @@
       .sh-name .ln { max-width: none; }
       .gwrap { max-width: min(calc(var(--n) * var(--cell, 42px)), 150mm); }
     }
+    @media screen and (max-width: 620px) { #mode button { flex: 1 1 auto !important; min-width: 0; padding-inline: 6px; } }   /* long words of some languages take a second row */
   </style>
 </head>
 <body>
@@ -135,6 +138,7 @@
         <button type="button" class="btn btn-sm" id="btn-clear" data-i18n="clear"></button>
       </div>
 
+      <div class="stack" data-edu-pane="settings">
       <div class="opts" id="opts-search">
         <div class="field"><span data-i18n="lbl_size">கட்டத்தின் அளவு</span>
           <div class="seg" id="size" role="group">
@@ -161,6 +165,8 @@
         <label class="check" id="wrap-hints"><input type="checkbox" id="opt-hints"><span data-i18n="opt_hints">குறிப்புகளையும் காட்டு</span></label>
         <label class="check"><input type="checkbox" id="opt-name"><span data-i18n="opt_name">பெயர், தேதி வரி</span></label>
         <label class="check"><input type="checkbox" id="opt-key"><span data-i18n="opt_key">விடைப் பக்கம்</span></label>
+      </div>
+
       </div>
 
       <div class="row actions">

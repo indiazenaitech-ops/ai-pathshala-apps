@@ -328,6 +328,7 @@
     if (ed.id) {
       qz.questions = qz.questions.map(function (x) { return x.id === ed.id ? q : x; });
       EDU.toast(t('updated'));
+      if (EDU.pane && EDU.pane.view) EDU.pane.view('questions');     /* the changed question is in the list */
     } else {
       if (qz.questions.length >= MAX_Q) { setEdMsg('too_many', { n: EDU.fmt(MAX_Q) }); return; }
       qz.questions.push(q);

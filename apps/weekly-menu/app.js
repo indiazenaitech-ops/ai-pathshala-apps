@@ -100,7 +100,7 @@
   }
   const shopIds = () => E.buy(M.days.filter((d, n) => first() + n >= now()), M.opt.diet), CATS = ['veg', 'fruit', 'dairy', 'meat', 'dal', 'grain', 'other', 'basic'];
   function show() {
-    const f = document.activeElement && document.activeElement.id; $('out').hidden = !M; $('undo').hidden = !before; $('undo-t').textContent = said; if (!M) return;
+    const f = document.activeElement && document.activeElement.id; $('out').hidden = !M; document.querySelectorAll('#out > [data-edu-view]').forEach((e) => { e.hidden = !M; }); $('undo').hidden = !before; $('undo-t').textContent = said; if (!M) return;
     $('over').hidden = first() + 6 >= now(); $('week').replaceChildren(...M.days.map(dayBox));
     const ids = shopIds(); $('shop').hidden = !ids.length;
     $('shop-list').replaceChildren(...CATS.map((c) => { const l = ids.filter((i) => I[i].c === c); return l.length ? el('div', {}, el('h4', { text: t('cat_' + c) }), el('div', { class: 'items' }, ...l.map((i) => { const b = el('input', { type: 'checkbox', id: 'i-' + i }); b.checked = M.got.includes(i); b.onchange = () => { M.got = flip(M.got, i); save(); show(); }; return el('label', { for: 'i-' + i, class: b.checked ? 'got' : '' }, b, el('span', { text: IN[i][EDU.lang] })); }))) : null; }));

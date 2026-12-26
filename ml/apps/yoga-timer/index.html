@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/yoga-timer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/yoga-timer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/yoga-timer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/yoga-timer/">
@@ -48,6 +49,8 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 899px) { .wrap { gap: 10px; } #stage { padding: 8px 12px 12px; } #fig { max-width: min(300px, calc(var(--edu-h) * .3)); } #ballbox { height: calc(var(--edu-h) * .28); } #ball { width: calc(var(--edu-h) * .25); height: calc(var(--edu-h) * .25); } #setup { padding: 12px; } }
+    @media (max-width: 480px) { .md { padding: 4px; font-size: .88rem; } }
   </style>
 </head>
 <body>
@@ -58,6 +61,7 @@
       <div class="mds" id="mds"><button class="btn md" type="button" data-m="sun" data-i18n="tab_sun">സൂര്യനമസ്കാരം</button><button class="btn md" type="button" data-m="breath" data-i18n="tab_breath">ശ്വാസം</button><button class="btn md" type="button" data-m="int" data-i18n="tab_int">വ്യായാമം, വിശ്രമം</button></div>
       <section class="card" id="stage"><p class="muted" id="where"></p><svg id="fig" class="fg" viewBox="0 -16 160 136" role="img"></svg><div id="ballbox" aria-hidden="true"><div id="ball"></div></div>
         <div role="status"><p id="big"></p><p id="sub"></p></div><div id="num" aria-hidden="true"><span id="count"></span></div><p id="small"></p><div id="prog" aria-hidden="true"><div id="bar"></div></div><p class="muted" id="left" style="margin:0"></p></section>
+      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">അവസാനിപ്പിക്കുക</button></div>
       <section class="card" id="setup">
         <div class="two" data-for="sun"><div class="field"><label for="rounds" data-i18n="rounds">റൗണ്ടുകൾ</label><div class="nm"><button class="btn" type="button" data-of="rounds" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="rounds" type="number" inputmode="numeric"><button class="btn" type="button" data-of="rounds" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div><div class="field"><label for="pace" data-i18n="pace">ഓരോ ഘട്ടത്തിനും സെക്കൻഡ്</label><div class="nm"><button class="btn" type="button" data-of="pace" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="pace" type="number" inputmode="numeric"><button class="btn" type="button" data-of="pace" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
         <div class="two" data-for="breath"><div class="field"><label for="pattern" data-i18n="pattern">ശ്വസിക്കുന്ന രീതി</label><select id="pattern"><option value="equal" data-i18n="br_equal">തുല്യം: 5 അകത്തേക്ക്, 5 പുറത്തേക്ക്</option><option value="long" data-i18n="br_long">വിടുന്നത് നീട്ടി: 4 അകത്തേക്ക്, 6 പുറത്തേക്ക്</option><option value="alt" data-i18n="br_alt">അനുലോമ വിലോമ: ഓരോ മൂക്കിലൂടെ</option></select></div><div class="field"><label for="minutes" data-i18n="minutes">മിനിറ്റ്</label><div class="nm"><button class="btn" type="button" data-of="minutes" data-step="-1" aria-hidden="true" tabindex="-1">−</button><input id="minutes" type="number" inputmode="numeric"><button class="btn" type="button" data-of="minutes" data-step="1" aria-hidden="true" tabindex="-1">+</button></div></div></div>
@@ -66,10 +70,9 @@
         <div class="row spread"><label class="chk"><input type="checkbox" id="voice"> <span data-i18n="voice_l">ശബ്ദത്തിൽ പറയുക</span></label><span class="muted" id="takes"></span></div>
         <p class="muted" id="no-voice" data-i18n="no_voice" style="margin:0" hidden>ഈ ഉപകരണത്തിൽ ഈ ഭാഷയുടെ ശബ്ദമില്ല, അതിനാൽ സ്വരങ്ങൾ കേൾക്കാം: ശ്വാസം അകത്തേക്കെങ്കിൽ ഉയരും, പുറത്തേക്കെങ്കിൽ താഴും.</p>
       </section>
-      <div class="go" id="go"><button class="btn btn-primary" id="btn-start" type="button" data-i18n="start"></button><button class="btn btn-primary" id="btn-pause" type="button"></button><button class="btn" id="btn-stop" type="button" data-i18n="end_l">അവസാനിപ്പിക്കുക</button></div>
-      <section class="card care"><h2 data-i18n="safe_h">ശ്രദ്ധിക്കൂ</h2><ul><li data-i18n="safe_1">ഒഴിഞ്ഞ വയറ്റിൽ, പതുക്കെ ചെയ്യൂ. സുഖമായി പറ്റുന്നത്ര മാത്രം വളയൂ.</li><li data-i18n="safe_2">നടുവ്, സന്ധി, ഹൃദയം, ശ്വാസകോശം, രക്തസമ്മർദം എന്നിവയുടെ പ്രശ്നമുണ്ടെങ്കിലോ ഗർഭിണിയാണെങ്കിലോ ശസ്ത്രക്രിയ കഴിഞ്ഞെങ്കിലോ ആദ്യം ഡോക്ടറോടോ യോഗ അധ്യാപകരോടോ ചോദിക്കൂ.</li><li data-i18n="safe_3">വേദനയോ തലകറക്കമോ കിതപ്പോ വന്നാൽ നിർത്തി വിശ്രമിക്കൂ. ഇവിടെ ഒരിക്കലും ശ്വാസം പിടിച്ചു വയ്ക്കേണ്ട.</li></ul></section>
+      <section class="card care" data-edu-pane="how"><h2 data-i18n="safe_h">ശ്രദ്ധിക്കൂ</h2><ul><li data-i18n="safe_1">ഒഴിഞ്ഞ വയറ്റിൽ, പതുക്കെ ചെയ്യൂ. സുഖമായി പറ്റുന്നത്ര മാത്രം വളയൂ.</li><li data-i18n="safe_2">നടുവ്, സന്ധി, ഹൃദയം, ശ്വാസകോശം, രക്തസമ്മർദം എന്നിവയുടെ പ്രശ്നമുണ്ടെങ്കിലോ ഗർഭിണിയാണെങ്കിലോ ശസ്ത്രക്രിയ കഴിഞ്ഞെങ്കിലോ ആദ്യം ഡോക്ടറോടോ യോഗ അധ്യാപകരോടോ ചോദിക്കൂ.</li><li data-i18n="safe_3">വേദനയോ തലകറക്കമോ കിതപ്പോ വന്നാൽ നിർത്തി വിശ്രമിക്കൂ. ഇവിടെ ഒരിക്കലും ശ്വാസം പിടിച്ചു വയ്ക്കേണ്ട.</li></ul></section>
       <section class="card"><h2 data-i18n="log_h">നിങ്ങളുടെ പരിശീലനം</h2><p id="today" style="margin:0"></p><div class="week" id="week"></div></section>
-      <details class="card" data-for="sun"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ചിത്രങ്ങളോടെ 12 ഘട്ടങ്ങളും</strong></summary><ol class="steps" id="steps"></ol></details>
+      <details class="card" data-for="sun" data-edu-pane="how"><summary style="cursor:pointer;min-height:32px"><strong data-i18n="steps_h">ചിത്രങ്ങളോടെ 12 ഘട്ടങ്ങളും</strong></summary><ol class="steps" id="steps"></ol></details>
     </div>
     <details class="card help">
       <summary><strong data-i18n="how_h">എങ്ങനെ ഉപയോഗിക്കാം, നുറുങ്ങുകൾ</strong></summary>

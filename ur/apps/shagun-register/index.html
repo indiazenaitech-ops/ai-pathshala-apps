@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/shagun-register/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/shagun-register/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/shagun-register/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/shagun-register/">
@@ -136,19 +137,21 @@
     #printReg thead { display: table-header-group; }
     #printReg tr { break-inside: avoid; }
     @media print { @page { size: A4 portrait; margin: 10mm; } }
+    main > .card + .card, main > .callout + .card { margin-top: 12px; }
+    @media (max-width: 560px) { main > .card { padding: 12px; } #eForm .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">شگن رجسٹر: تحفوں کی کاپی</h1>
     <p class="edu-intro no-print" data-i18n="intro">شادی، سالگرہ، گھر کے افتتاح اور عقیقہ میں ملے شگن کے لفافے، سونا، چاندی اور تحفے لکھیں۔ دیکھیں کس طرف سے کتنا آیا، اور کسی کی تقریب میں جانے سے پہلے دیکھیں کہ انہوں نے پہلے کیا دیا تھا۔</p>
-    <div class="callout success privacy no-print"><span aria-hidden="true">🔒</span><p class="mb0"><b data-i18n="privacy_h">یہ خاندان کا نجی حساب ہے۔</b><span data-i18n="privacy">سب کچھ صرف اسی فون یا کمپیوٹر میں رہتا ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا، کوئی سائن اپ نہیں، کوئی اور اسے نہیں دیکھ سکتا۔ جو بھی یہ آلہ استعمال کرے وہ اسے کھول سکتا ہے، اس لیے ایک بیک اپ فائل محفوظ جگہ رکھیں۔</span></p></div>
-    <div class="callout accent no-print sample-box" id="sampleNote" hidden>
+    <div class="callout success privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span><p class="mb0"><b data-i18n="privacy_h">یہ خاندان کا نجی حساب ہے۔</b><span data-i18n="privacy">سب کچھ صرف اسی فون یا کمپیوٹر میں رہتا ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا، کوئی سائن اپ نہیں، کوئی اور اسے نہیں دیکھ سکتا۔ جو بھی یہ آلہ استعمال کرے وہ اسے کھول سکتا ہے، اس لیے ایک بیک اپ فائل محفوظ جگہ رکھیں۔</span></p></div>
+    <div class="callout accent no-print sample-box" id="sampleNote" data-edu-view="h_events" hidden>
       <p data-i18n="sample_note">یہ ایک فرضی مثال ہے (ایک شادی اور ایک تقریب جس میں آپ گئے)، صرف یہ دکھانے کے لیے کہ یہ کیسے کام کرتا ہے۔ آپ کی پہلی تبدیلی کے ساتھ ہی یہ مٹ جائے گی۔</p>
       <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample">مثال ہٹائیں اور شروع کریں</button>
     </div>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_events">
       <div class="sr-head"><h3 data-i18n="h_events">تقریبات</h3><button class="btn btn-primary" id="evNew" type="button" data-i18n="new_event">+ نئی تقریب</button></div>
       <p class="muted mb0" id="noEvents" data-i18n="no_events" hidden>ابھی کوئی تقریب نہیں۔ شروع کرنے کے لیے “+ نئی تقریب” دبائیں، جیسے گھر کی شادی یا گھر کا افتتاح۔</p>
       <div id="evBox" class="stack">
@@ -167,7 +170,7 @@
       </div>
     </section>
 
-    <section class="card stack no-print" id="totCard">
+    <section class="card stack no-print" id="totCard" data-edu-view="h_events">
       <h3 id="totHead"></h3>
       <div class="tiles" aria-live="polite">
         <div class="tile big"><span data-i18n="t_cash">نقد</span><b class="num" id="tCash"></b><small id="tCashN"></small></div>
@@ -179,7 +182,7 @@
       <div class="scroll-x"><table class="t" id="tSides"></table></div>
     </section>
 
-    <section class="card stack no-print" id="formCard">
+    <section class="card stack no-print" id="formCard" data-edu-view="add">
       <div class="sr-head">
         <h3 id="formHead"></h3>
         <button class="btn btn-accent" id="btnQuick" type="button" data-i18n="quick_open">لفافے جلدی گنیں</button>
@@ -218,7 +221,7 @@
       <datalist id="knownNames"></datalist>
     </section>
 
-    <section class="card stack no-print quick" id="quickCard" hidden>
+    <section class="card stack no-print quick" id="quickCard" data-edu-view="add" hidden>
       <div class="sr-head">
         <h3 data-i18n="quick_h">لفافے جلدی گنیں</h3>
         <div class="row">
@@ -241,7 +244,7 @@
       <div class="row"><button class="btn" id="qUndo" type="button" data-i18n="q_undo">آخری والا ہٹائیں</button></div>
     </section>
 
-    <section class="card stack no-print" id="listCard">
+    <section class="card stack no-print" id="listCard" data-edu-view="h_register">
       <div class="sr-head"><h3 data-i18n="h_register">رجسٹر</h3><span class="muted small" id="rCount"></span></div>
       <div class="filters">
         <label class="field search"><span data-i18n="search"></span><input type="search" id="rSearch" class="no-i18n" autocomplete="off" data-i18n-placeholder="search_ph"></label>
@@ -258,14 +261,14 @@
       <p class="muted mb0" id="rEmpty" hidden></p>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="vw_past">
       <h3 data-i18n="h_lookup">انہوں نے پہلے کیا دیا تھا؟</h3>
       <p class="small muted mb0" data-i18n="lookup_help">کسی کی تقریب میں جا رہے ہیں؟ ان کا نام لکھیں اور دیکھیں کہ انہوں نے آپ کی تقریب میں کیا دیا اور آپ نے ان کے ہاں کیا دیا۔</p>
       <label class="field"><span data-i18n="lookup_q">نام، شہر یا فون</span><input type="search" id="lQ" class="no-i18n" autocomplete="off" list="knownNames"></label>
       <div class="lres" id="lRes" aria-live="polite"></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="print">
       <h3 data-i18n="h_data">پرنٹ، ایکسپورٹ اور بیک اپ</h3>
       <div class="act-row">
         <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="print_reg">رجسٹر پرنٹ کریں</button>

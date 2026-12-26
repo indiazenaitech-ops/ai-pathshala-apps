@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pdf-merge-split/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pdf-merge-split/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pdf-merge-split/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/pdf-merge-split/">
@@ -130,7 +131,7 @@
     /* absolutely centred: keeps the page's shape and always fits inside the box */
     .pg-thumb canvas { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: calc(100% - 12px); max-height: calc(100% - 12px); background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); border-radius: 2px; }
     .pg.loading .pg-thumb::after { content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--primary); animation: pm-rot .8s linear infinite; }
-    .pg-rot { position: absolute; inset-inline-end: 6px; bottom: 6px; font-size: .72rem; font-weight: 700; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 7px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .pg-rot { position: absolute; inset-inline-end: 6px; bottom: 6px; font-size: .72rem; font-weight: 700; background: var(--accent); color: var(--surface); border-radius: 999px; padding: 1px 7px; font-family: system-ui, "Segoe UI", sans-serif; }
     .pg-src { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); min-width: 0; }
     .pg-src .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .pg-act { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -142,7 +143,7 @@
     .pg.drop-after::after { inset-inline-end: -10px; }
     .pm-ghost { position: fixed; z-index: 950; pointer-events: none; transform: translate(-50%, -60%) rotate(-3deg); background: var(--surface); border: 2px solid var(--primary); border-radius: 10px; padding: 4px; box-shadow: var(--shadow-lg); }
     .pm-ghost canvas { display: block; max-width: 90px; max-height: 110px; background: #fff; }
-    .pm-ghost .n { position: absolute; top: -10px; inset-inline-end: -10px; background: var(--accent); color: #fff; font-weight: 800; border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: .85rem; padding: 0 6px; }
+    .pm-ghost .n { position: absolute; top: -10px; inset-inline-end: -10px; background: var(--accent); color: var(--surface); font-weight: 800; border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: .85rem; padding: 0 6px; }
     body.pm-dragging, body.pm-dragging * { cursor: grabbing !important; }
 
     /* side panel */
@@ -218,6 +219,9 @@
     .pm-keys li { margin-bottom: 4px; }
     #helpBox { margin-top: 16px; }
     #helpBox ul { margin-top: 10px; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #privacy { margin: 0 0 8px; display: block; } #privacy strong { display: inline; font-size: inherit; }
   </style>
 </head>
 <body>
@@ -225,10 +229,8 @@
 <h1 class="edu-static-title" id="edu-static-title">PDF ਜੋੜੋ, ਵੰਡੋ ਅਤੇ ਤਰਤੀਬ ਦਿਓ</h1>
     <p class="edu-intro" data-i18n="intro">ਕਈ PDF ਅਤੇ ਫ਼ੋਟੋਆਂ ਨੂੰ ਇੱਕ ਫ਼ਾਈਲ ਵਿੱਚ ਜੋੜੋ, ਉਹਨਾਂ ਨੂੰ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੋ, ਅਤੇ ਸਫ਼ਿਆਂ ਦੀ ਤਰਤੀਬ ਬਦਲੋ, ਘੁਮਾਓ ਜਾਂ ਉਹਨਾਂ ’ਤੇ ਮੋਹਰ ਲਾਓ। ਸਾਰਾ ਕੰਮ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਹੁੰਦਾ ਹੈ।</p>
 
-    <div class="callout success pm-privacy" id="privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਕਦੇ ਵੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ।</strong><span data-i18n="privacy_body">ਆਧਾਰ, PAN, ਬੈਂਕ ਸਟੇਟਮੈਂਟ, ਤਨਖ਼ਾਹ ਸਲਿੱਪ ਅਤੇ ਇਕਰਾਰਨਾਮੇ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਪ੍ਰੋਸੈੱਸ ਹੁੰਦੇ ਹਨ। ਕੁਝ ਵੀ ਅਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਇਹ ਸਫ਼ਾ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕੁਝ ਵੀ ਨਹੀਂ ਰੱਖਿਆ ਜਾਂਦਾ।</span></p>
-    </div>
+    <p class="pm-privacy small" id="privacy"><span aria-hidden="true">🔒</span> <strong data-i18n="privacy_title">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਕਦੇ ਵੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀਆਂ।</strong></p>
+    <div class="card" data-edu-pane="how"><p class="mb0"><span data-i18n="privacy_body">ਆਧਾਰ, PAN, ਬੈਂਕ ਸਟੇਟਮੈਂਟ, ਤਨਖ਼ਾਹ ਸਲਿੱਪ ਅਤੇ ਇਕਰਾਰਨਾਮੇ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਪ੍ਰੋਸੈੱਸ ਹੁੰਦੇ ਹਨ। ਕੁਝ ਵੀ ਅਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਇਹ ਸਫ਼ਾ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕੁਝ ਵੀ ਨਹੀਂ ਰੱਖਿਆ ਜਾਂਦਾ।</span></p></div>
 
     <div id="engine" class="pm-engine small" role="status" aria-live="polite">
       <span class="pm-spin" id="engSpin" aria-hidden="true"></span>

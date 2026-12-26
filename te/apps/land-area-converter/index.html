@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">మీ రాష్ట్రం / కేంద్రపాలిత ప్రాంతం</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">ఇది ఎంత పెద్దది?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">కొలతలు: క్రికెట్ పిచ్ 22 గజాలు × 10 అడుగులు (660 చ. అడుగులు), బ్యాడ్మింటన్ కోర్టు 13.4 మీ × 6.1 మీ, 2BHK ఫ్లాట్ సుమారు 900 చ. అడుగులు, కబడ్డీ కోర్టు 13 మీ × 10 మీ, ఫుట్‌బాల్ మైదానం 105 మీ × 68 మీ.</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">అదే విస్తీర్ణం అన్ని ప్రమాణాల్లో</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">గమనిక: బిఘా, కట్టా, నాలి వంటి పాత కొలతలు రాష్ట్రాన్ని బట్టి, జిల్లాను బట్టి కూడా మారుతాయి. సేల్ డీడ్ లేదా రిజిస్ట్రేషన్ కోసం మీ భూమి రికార్డు (పహాణీ, 1-B, పట్టాదారు పాస్‌బుక్)నే నమ్మండి; తహసీల్దార్ కార్యాలయంలో అడగండి.</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">గమనిక: బిఘా, కట్టా, నాలి వంటి పాత కొలతలు రాష్ట్రాన్ని బట్టి, జిల్లాను బట్టి కూడా మారుతాయి. సేల్ డీడ్ లేదా రిజిస్ట్రేషన్ కోసం మీ భూమి రికార్డు (పహాణీ, 1-B, పట్టాదారు పాస్‌బుక్)నే నమ్మండి; తహసీల్దార్ కార్యాలయంలో అడగండి.</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">ఇటీవలివి</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">ప్లాట్ కొంటున్నారా? పత్రాల్లోని కొలత రాసి, రాష్ట్రం ఎంచుకుని చదరపు అడుగులు, గజాలు, ఎకరాల్లో చూడండి. &quot;ధర&quot;లో రేటు రాసి మొత్తం లక్షలు-కోట్లలో చూడండి; రెండు ప్లాట్ల చదరపు అడుగు రేటు పోల్చండి.</li><li data-i18n="tip_farmer">రైతులు: మీ ఎకరం, గుంట లేదా సెంటు ఎంచుకుని అదే భూమిని హెక్టార్లలో చూడండి (ప్రభుత్వ పథకాలు, రికార్డుల్లో హెక్టారు ఉంటుంది).</li><li data-i18n="tip_custom">మీ ఊరి కొలత వేరుగా ఉంటే &quot;నా సొంత కొలత&quot; ఎంచుకుని అది ఎన్ని చదరపు అడుగులో రాయండి. యాప్ దాన్ని గుర్తుంచుకుంటుంది.</li><li data-i18n="tip_plot">వంకర భుజాల ప్లాటా? &quot;నాలుగు భుజాలు&quot; ఎంచుకుని టేపుతో నాలుగు భుజాలు, ఒక కర్ణం కొలవండి. యాప్ దాన్ని రెండు త్రిభుజాలుగా చేసి కలుపుతుంది.</li><li data-i18n="tip_class">తరగతి కార్యకలాపం: బృందాలుగా టేపుతో బడి మైదానాన్ని లేదా తరగతి గదిని కొలవండి. విస్తీర్ణం కనుక్కొని, క్రికెట్ పిచ్‌తో పోల్చి, ఇలాంటి ఎన్ని మైదానాలు కలిస్తే ఒక ఎకరం అవుతుందో కనుక్కోండి.</li><li data-i18n="tip_share">ఫలితాన్ని కాపీ చేయండి లేదా WhatsAppలో పంపండి. లింక్ ఇంకో ఫోన్‌లో అదే లెక్కను తెరుస్తుంది.</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

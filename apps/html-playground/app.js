@@ -1223,7 +1223,7 @@
 
   /* ------------------------------------------------------------ start */
   applyPrefs();
-  $('#hpCheat').open = !isNarrow();
+  $('#hpCheat').open = isNarrow();
   /* A shared link (#p=...) opens that project; unsaved earlier work is first kept in My projects. */
   function openShared(shared, cur) {
     if (cur && typeof cur.html === 'string' && !cur.pristine && (cur.html.trim() || String(cur.css || '').trim() || String(cur.js || '').trim()) &&

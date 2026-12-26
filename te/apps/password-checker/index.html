@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/password-checker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/password-checker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/password-checker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/password-checker/">
@@ -225,6 +226,12 @@
       .ws-key { break-before: page; padding-top: 3mm; }   /* padding (not margin) survives the page break, so tall letters stay on page 2 */
       .ws-table tr { break-inside: avoid; }
     }
+    @media screen and (max-width: 899px) {
+      #fs { display: none; }
+      .privacy { padding: 8px 12px; margin-bottom: 10px; align-items: center; } .privacy .pi { font-size: 1.2rem; }
+      .check-grid { gap: 10px; } #input-card { padding: 12px; }
+      .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .examples .chip { flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -234,8 +241,9 @@
 
     <div class="callout success privacy" id="privacy">
       <span class="pi" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy">అంతా ఈ పరికరంలోనే ఉంటుంది.</strong><span class="small" data-i18n="privacy_more">మీ పాస్‌వర్డ్ ఎక్కడికీ పంపబడదు, సేవ్ కాదు, షేర్ కాదు; ఈ పేజీ ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది. అయినా నిజమైనవి కాకుండా, ఊహాత్మక పాస్‌వర్డ్‌లతో సాధన చేయండి.</span></p>
+      <p><strong data-i18n="privacy">అంతా ఈ పరికరంలోనే ఉంటుంది.</strong></p>
     </div>
+    <p class="no-print" data-edu-pane="how" data-i18n="privacy_more">మీ పాస్‌వర్డ్ ఎక్కడికీ పంపబడదు, సేవ్ కాదు, షేర్ కాదు; ఈ పేజీ ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది. అయినా నిజమైనవి కాకుండా, ఊహాత్మక పాస్‌వర్డ్‌లతో సాధన చేయండి.</p>
 
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-check" data-panel="panel-check" aria-controls="panel-check" aria-selected="true">🔍 <span data-i18n="tab_check">పాస్‌వర్డ్ పరీక్ష</span></button>
@@ -266,7 +274,7 @@
         <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
       </div>
 
-      <details class="card" id="inside" style="margin-top:16px">
+      <details class="card" id="inside" data-edu-pane="how" style="margin-top:16px">
         <summary><strong data-i18n="inside_title">లోపల ఏం జరుగుతోంది?</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
           <li data-i18n="inside_1">ఎంపికలు లెక్కించండి. చిన్న అక్షరాలతో ప్రతి స్థానానికి 26 ఎంపికలు; పెద్ద అక్షరాలు, అంకెలు, గుర్తులతో 95 వరకు. సాధారణ లెక్క ప్రతి అక్షరానికి ఎంపికలను ఒకసారి గుణిస్తుంది.</li>

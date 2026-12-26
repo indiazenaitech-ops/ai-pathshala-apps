@@ -151,7 +151,7 @@
   var cv = $('#cv'), ctx = cv.getContext('2d');
   function sizeCanvas() {
     var wrap = $('#stageWrap'), a = aspect();
-    var availW = Math.max(120, wrap.clientWidth - 16), maxH = Math.max(260, Math.min(window.innerHeight * 0.72, 720));
+    var availW = Math.max(120, wrap.clientWidth - 16), maxH = Math.max(230, Math.min(window.innerWidth < 900 ? window.innerHeight * 0.36 : window.innerHeight - 260, 720));
     var w = Math.min(availW, 640, maxH * a), h = w / a;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(h) + 'px';
@@ -357,7 +357,7 @@
       var target = cellAt(p);
       if (d.moved) { if (target >= 0 && target !== d.cell) { swap(d.cell, target); sel = -1; } }
       else if (sel >= 0 && sel !== d.cell) { swap(sel, d.cell); sel = -1; }
-      else sel = sel === d.cell ? -1 : d.cell;
+      else { sel = sel === d.cell ? -1 : d.cell; if (sel >= 0) EDU.pane.reveal('#selBox'); }
     }
     renderUI(); paint();
   }

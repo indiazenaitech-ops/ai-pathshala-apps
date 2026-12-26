@@ -73,7 +73,7 @@
 
   /* ---------- page ---------- */
   function draw() {
-    $('v-form').hidden = !adding; $('v-row').hidden = adding; $('btn-vcancel').hidden = !V.length; $('body').hidden = adding || !V.length; $('undo').hidden = !before || adding;
+    $('v-form').hidden = !adding; $('v-row').hidden = adding; $('btn-vcancel').hidden = !V.length; $('body').hidden = adding || !V.length; document.querySelectorAll('#body > [data-edu-view]').forEach((e) => { e.hidden = adding || !V.length; }); $('undo').hidden = !before || adding;
     if (!V.length) return;
     $('v-sel').replaceChildren(...V.map((x) => el('option', { value: x.id, text: x.name }))); $('v-sel').value = v().id; $('cur').value = cur; $('f-every').value = v().every || '';
     const L = v().list, S = E.summary(L, v().every, today()), box = (label, val, c) => el('div', { class: c || '' }, el('b', { text: val }), el('span', { text: label }));

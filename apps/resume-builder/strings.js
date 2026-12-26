@@ -1934,3 +1934,18 @@ window.APP_STRINGS = {
     empty_preview: 'اپنا ریزیومے یہاں دیکھنے کے لیے فارم بھریں۔'
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_details: 'Details' },
+  hi: { vw_details: 'विवरण' },
+  bn: { vw_details: 'তথ্য' },
+  mr: { vw_details: 'माहिती' },
+  gu: { vw_details: 'વિગતો' },
+  pa: { vw_details: 'ਵੇਰਵੇ' },
+  or: { vw_details: 'ବିବରଣୀ' },
+  ta: { vw_details: 'விவரங்கள்' },
+  te: { vw_details: 'వివరాలు' },
+  kn: { vw_details: 'ವಿವರಗಳು' },
+  ml: { vw_details: 'വിവരങ്ങൾ' },
+  ur: { vw_details: 'تفصیلات' }
+});

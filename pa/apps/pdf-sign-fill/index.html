@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pdf-sign-fill/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pdf-sign-fill/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pdf-sign-fill/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/pdf-sign-fill/">
@@ -112,7 +113,7 @@
     .sf-item.sel .sf-h, .sf-item.sel .sf-x { display: grid; }
     .sf-h { right: -14px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); border: 2px solid #fff; cursor: nwse-resize; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
     .sf-h::after { content: ""; width: 10px; height: 10px; margin: auto; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
-    .sf-x { right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--danger); color: #fff; border: 2px solid #fff; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.4); line-height: 1; padding: 0; font-family: system-ui, sans-serif; }
+    .sf-x { right: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--danger); color: var(--surface); border: 2px solid #fff; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.4); line-height: 1; padding: 0; font-family: system-ui, sans-serif; }
     body.sf-dragging, body.sf-dragging * { cursor: grabbing !important; }
     .sf-stage-hint { margin: 8px 0 0; }
 
@@ -163,6 +164,9 @@
     #helpBox { margin-top: 16px; }
     #helpBox ul { margin-top: 10px; }
     .mb0 { margin-bottom: 0; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #privacy { margin: 0 0 8px; display: block; } #privacy strong { display: inline; font-size: inherit; }
   </style>
 </head>
 <body>
@@ -170,10 +174,8 @@
 <h1 class="edu-static-title" id="edu-static-title">PDF ’ਤੇ ਦਸਤਖ਼ਤ ਕਰੋ ਤੇ ਭਰੋ</h1>
     <p class="edu-intro" data-i18n="intro">PDF ਉੱਤੇ ਇੱਥੇ ਹੀ ਸਾਈਨ ਕਰੋ, ਭਰੋ ਅਤੇ ਮੋਹਰ ਲਾਓ: ਆਪਣੇ ਦਸਤਖ਼ਤ ਵਾਹੋ ਜਾਂ ਟਾਈਪ ਕਰੋ, ਲਿਖਤ, ਤਾਰੀਖ਼, ਟਿੱਕ, “Self attested” ਨੋਟ ਜਾਂ ਸਟੈਂਪ ਜੋੜੋ ਅਤੇ ਫ਼ਾਰਮ ਦੇ ਖਾਨੇ ਭਰੋ। ਫ਼ਾਈਲ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀ।</p>
 
-    <div class="callout success sf-privacy" id="privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">ਤੁਹਾਡੀ PDF ਕਦੇ ਵੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀ।</strong><span data-i18n="privacy_body">ਆਫ਼ਰ ਲੈਟਰ, ਇਕਰਾਰਨਾਮੇ, KYC ਕਾਪੀਆਂ ਅਤੇ ਫ਼ਾਰਮ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਸਾਈਨ ਹੁੰਦੇ ਹਨ। ਕੁਝ ਵੀ ਅਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਇਹ ਸਫ਼ਾ ਬੰਦ ਕਰਨ ਤੇ ਫ਼ਾਈਲ ਹਟ ਜਾਂਦੀ ਹੈ।</span></p>
-    </div>
+    <p class="sf-privacy small" id="privacy"><span aria-hidden="true">🔒</span> <strong data-i18n="privacy_title">ਤੁਹਾਡੀ PDF ਕਦੇ ਵੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੀ।</strong></p>
+    <div class="card" data-edu-pane="how"><p class="mb0"><span data-i18n="privacy_body">ਆਫ਼ਰ ਲੈਟਰ, ਇਕਰਾਰਨਾਮੇ, KYC ਕਾਪੀਆਂ ਅਤੇ ਫ਼ਾਰਮ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਸਾਈਨ ਹੁੰਦੇ ਹਨ। ਕੁਝ ਵੀ ਅਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਇਹ ਸਫ਼ਾ ਬੰਦ ਕਰਨ ਤੇ ਫ਼ਾਈਲ ਹਟ ਜਾਂਦੀ ਹੈ।</span></p></div>
 
     <div id="engine" class="sf-engine small" role="status" aria-live="polite">
       <span class="sf-spin" id="engSpin" aria-hidden="true"></span>
@@ -395,7 +397,7 @@
       </aside>
     </div>
 
-    <div class="callout warning sf-legal" id="legal">
+    <div class="callout warning sf-legal" id="legal" data-edu-pane="how">
       <p><strong data-i18n="legal_title">ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ</strong><span data-i18n="legal_body">ਇਹ PDF ਉੱਤੇ ਤੁਹਾਡੇ ਦਸਤਖ਼ਤ ਦੀ ਤਸਵੀਰ ਲਾਉਂਦਾ ਹੈ। ਇਹ IT Act ਹੇਠ Digital Signature Certificate (DSC) ਜਾਂ ਆਧਾਰ eSign ਨਹੀਂ ਹੈ। ਰੋਜ਼ ਦੇ ਕਾਗਜ਼ਾਂ ਲਈ ਕਈ ਦਫ਼ਤਰ ਇਸਨੂੰ ਮੰਨਦੇ ਹਨ, ਪਰ ਕੁਝ ਫ਼ਾਈਲਿੰਗ (GST, MCA, ਇਨਕਮ ਟੈਕਸ, ਟੈਂਡਰ) ਲਈ DSC ਜਾਂ eSign ਚਾਹੀਦਾ ਹੈ। ਲੈਣ ਵਾਲੇ ਤੋਂ ਪੁੱਛ ਲਓ।</span></p>
     </div>
 

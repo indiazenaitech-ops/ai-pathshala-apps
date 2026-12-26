@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/screen-recorder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/screen-recorder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/screen-recorder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/screen-recorder/">
@@ -229,6 +230,10 @@
     #helpBox ul { margin-top: 10px; }
     .sr-keys { margin: 8px 0 0; padding-inline-start: 20px; }
     .sr-keys li { margin-bottom: 4px; }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    #privacy { margin: 0 0 8px; }
+    @media print { .sr-stage { display: none; } }
   </style>
 </head>
 <body>
@@ -236,10 +241,8 @@
 <h1 class="edu-static-title" id="edu-static-title">ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਆਪਣੀ ਆਵਾਜ਼ ਅਤੇ ਕੈਮਰਾ ਬਬਲ ਨਾਲ ਪੂਰੀ ਸਕ੍ਰੀਨ, ਕੋਈ ਵਿੰਡੋ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਰਿਕਾਰਡ ਕਰੋ, ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਵੀਡੀਓ ਮੈਸੇਜ ਬਣਾਓ। ਨਾ ਅੱਪਲੋਡ, ਨਾ ਸਮੇਂ ਦੀ ਹੱਦ, ਨਾ ਵਾਟਰਮਾਰਕ।</p>
 
-    <div class="callout success sr-privacy" id="privacy">
-      <span class="ic" aria-hidden="true">🔒</span>
-      <p><strong data-i18n="privacy_title">ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਕਦੇ ਨਹੀਂ ਜਾਂਦੀ।</strong><span data-i18n="privacy_body">ਵੀਡੀਓ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਬਣਦੀ ਹੈ ਅਤੇ ਸਿੱਧੀ ਡਾਊਨਲੋਡ ਫੋਲਡਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੀ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਇਸ ਲਈ ਗੁਪਤ ਡੈਸ਼ਬੋਰਡ, ਕਲਾਇੰਟ ਕਾਲਾਂ ਅਤੇ HR ਮੀਟਿੰਗਾਂ ਨਿੱਜੀ ਰਹਿੰਦੀਆਂ ਹਨ।</span></p>
-    </div>
+    <p class="sr-privacy small" id="privacy"><span aria-hidden="true">🔒</span> <strong data-i18n="privacy_title">ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਕਦੇ ਨਹੀਂ ਜਾਂਦੀ।</strong></p>
+    <div class="card" data-edu-pane="how"><p class="mb0"><span data-i18n="privacy_body">ਵੀਡੀਓ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੇ ਅੰਦਰ ਹੀ ਬਣਦੀ ਹੈ ਅਤੇ ਸਿੱਧੀ ਡਾਊਨਲੋਡ ਫੋਲਡਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੀ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ, ਇਸ ਲਈ ਗੁਪਤ ਡੈਸ਼ਬੋਰਡ, ਕਲਾਇੰਟ ਕਾਲਾਂ ਅਤੇ HR ਮੀਟਿੰਗਾਂ ਨਿੱਜੀ ਰਹਿੰਦੀਆਂ ਹਨ।</span></p></div>
 
     <div class="callout warning" id="noScreen" hidden>
       <strong data-i18n="no_screen_title">ਸਕ੍ਰੀਨ ਰਿਕਾਰਡਿੰਗ ਲਈ ਲੈਪਟਾਪ ਜਾਂ ਕੰਪਿਊਟਰ ਚਾਹੀਦਾ ਹੈ</strong>
@@ -367,7 +370,7 @@
       </div>
 
       <!-- settings -->
-      <aside class="card sr-settings" aria-labelledby="setTitle">
+      <aside class="card sr-settings" data-edu-pane="settings" aria-labelledby="setTitle">
         <h2 class="sr-only" id="setTitle" data-i18n="settings"></h2>
         <fieldset id="settings">
           <div class="sr-sec">

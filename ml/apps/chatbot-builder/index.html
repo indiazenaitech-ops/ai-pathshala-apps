@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/chatbot-builder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/chatbot-builder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/chatbot-builder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/chatbot-builder/">
@@ -46,15 +47,16 @@
 
     /* layout: editor | chat (chat first on phones) */
     .cb-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); align-items: start; }
-    .cb-chat-col { position: sticky; top: 66px; }
+    .cb-chat-col { position: sticky; top: 66px; order: 1; }
     @media (max-width: 900px) {
       .cb-layout { grid-template-columns: minmax(0, 1fr); }
-      .cb-chat-col { position: static; order: -1; }
+      .cb-chat-col { position: static; order: 0; }
     }
 
     /* chat */
     .chat { display: flex; flex-direction: column; padding: 0; overflow: hidden; height: calc(100vh - 150px); min-height: 470px; max-height: 860px; }
     @media (max-width: 900px) { .chat { height: 74vh; min-height: 460px; } }
+    @media (max-width: 899px) { .chat { height: calc(var(--edu-h) - 76px); min-height: 380px; } .cb-layout { gap: 0; } .cb-play .edu-views { display: none; } }
     .chat-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--primary); color: var(--primary-ink); }
     .chat-av { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 1.55rem; flex: none; }
     .chat-name { font-weight: 800; font-size: 1.05em; line-height: 1.2; overflow-wrap: anywhere; }
@@ -142,7 +144,7 @@
     /* explanation */
     .steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); counter-reset: s; }
     .steps li { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; padding-top: 38px; position: relative; }
-    .steps li::before { counter-increment: s; content: counter(s); position: absolute; top: 8px; inset-inline-start: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .85rem; }
+    .steps li::before { counter-increment: s; content: counter(s); position: absolute; top: 8px; inset-inline-start: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--primary-ink); font-weight: 800; display: grid; place-items: center; font-size: .85rem; }
     .tricks { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .tricks .btn { justify-content: flex-start; text-align: start; flex-direction: column; align-items: flex-start; height: auto; padding: 10px 14px; }
     .tricks .btn q { font-weight: 400; color: var(--muted); }
@@ -180,94 +182,7 @@
     </div>
 
     <div class="cb-layout">
-      <div class="stack" id="editCol">
-        <details data-edu-pane="how" class="card help no-print" id="howTo">
-          <summary data-i18n="how_title">എങ്ങനെ ഉപയോഗിക്കാം · ക്ലാസ്സിനുള്ള ആശയങ്ങൾ</summary>
-          <ol>
-            <li data-i18n-html="how_1"></li>
-            <li data-i18n-html="how_2"></li>
-            <li data-i18n-html="how_3"></li>
-            <li data-i18n-html="how_4"></li>
-            <li data-i18n-html="how_5"></li>
-            <li data-i18n-html="how_6"></li>
-          </ol>
-        </details>
-
-        <div class="row cb-toolbar no-print" id="toolbar">
-          <button class="btn" id="sampleBtn" type="button"><span class="ic" aria-hidden="true">📋</span><span data-i18n="tb_sample">മാതൃകാ ബോട്ട് തുറക്കുക</span></button>
-          <button class="btn" id="newBtn" type="button"><span class="ic" aria-hidden="true">✨</span><span data-i18n="tb_new">പുതിയ ശൂന്യ ബോട്ട്</span></button>
-          <button class="btn" id="exportBtn" type="button"><span class="ic" aria-hidden="true">⬇</span><span data-i18n="export"></span></button>
-          <button class="btn" id="importBtn" type="button"><span class="ic" aria-hidden="true">⬆</span><span data-i18n="import"></span></button>
-          <button class="btn" id="printBtn" type="button"><span class="ic" aria-hidden="true">🖨</span><span data-i18n="print"></span></button>
-          <button class="btn btn-accent" id="shareBtn" type="button"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tb_share">കളിക്കാനുള്ള ലിങ്ക് പങ്കിടുക</span></button>
-          <span class="badge" data-i18n="saved_local"></span>
-        </div>
-        <section class="card stack" id="botCard">
-          <h2 class="mb0" data-i18n="ed_title">നിങ്ങളുടെ ബോട്ട്</h2>
-          <div class="grid-2">
-            <label class="field"><b data-i18n="bot_name">ബോട്ടിന്റെ പേര്</b>
-              <input type="text" id="botName" maxlength="60" class="no-i18n" autocomplete="off">
-            </label>
-            <div class="field">
-              <b id="avLbl" data-i18n="avatar">അവതാർ</b>
-              <div class="av-pick" id="avPick" role="group" aria-labelledby="avLbl"></div>
-              <input type="text" id="avCustom" class="av-custom" maxlength="16" autocomplete="off" data-i18n-placeholder="avatar_custom" data-i18n-aria-label="avatar_custom">
-            </div>
-          </div>
-          <label class="field"><b data-i18n="greeting">സ്വാഗത സന്ദേശം (ആദ്യ മെസേജ്)</b>
-            <textarea id="greeting" rows="2" maxlength="600" class="no-i18n" style="min-height:70px"></textarea>
-          </label>
-          <label class="field"><b data-i18n="fallback">മനസ്സിലാകാത്തപ്പോഴുള്ള മറുപടി</b>
-            <span data-i18n="fallback_hint">ചോദ്യം മനസ്സിലാകാത്തപ്പോൾ ബോട്ട് ഈ മറുപടി നൽകും. ഓരോ വരിയിലും ഒരു മറുപടി; ബോട്ട് അവയിൽ ഒന്ന് തിരഞ്ഞെടുക്കും.</span>
-            <textarea id="fallback" rows="3" class="no-i18n" style="min-height:80px"></textarea>
-          </label>
-        </section>
-
-        <section class="card stack" id="intentsCard">
-          <div class="row spread">
-            <h2 class="mb0" data-i18n="intents_title">ഇന്റന്റുകൾ (ഉദ്ദേശ്യങ്ങൾ)</h2>
-            <span class="badge primary" id="intentCount"></span>
-          </div>
-          <p class="muted small mb0" data-i18n="intents_help">ഉപയോക്താവ് ചോദിച്ചേക്കാവുന്ന ഒരു തരം ചോദ്യമാണ് ഇന്റന്റ്, ഉദാ. “ലൈബ്രറി” അല്ലെങ്കിൽ “ഫീസ്”. ഓരോ ഇന്റന്റിനും ഉദാഹരണ വാക്യങ്ങളോ കീവേഡുകളോ 1–5 മറുപടികളും നൽകുക.</p>
-          <div id="intentList"></div>
-          <div class="row">
-            <button class="btn btn-primary" id="addIntent" type="button"><span aria-hidden="true">＋</span><span data-i18n="add_intent">ഇന്റന്റ് ചേർക്കുക</span></button>
-            <span class="muted small" id="maxNote" hidden></span>
-          </div>
-        </section>
-
-        <section class="card stack" id="brainCard">
-          <h2 class="mb0" data-i18n="brain_title">ബോട്ടിന്റെ തലച്ചോർ (ക്രമീകരണങ്ങൾ)</h2>
-          <label class="field"><b id="thrLabel"></b>
-            <input type="range" id="threshold" min="10" max="100" step="5" value="50">
-            <span data-i18n="threshold_hint">കുറച്ചാൽ: ബോട്ട് കൂടുതൽ മറുപടി നൽകും, പക്ഷേ തെറ്റുകളും കൂടും. കൂട്ടിയാൽ: “മനസ്സിലായില്ല” എന്ന് കൂടുതൽ തവണ പറയും.</span>
-          </label>
-          <div>
-            <label class="check"><input type="checkbox" id="useStop"><span data-i18n="use_stop">സാധാരണ വാക്കുകൾ ഒഴിവാക്കുക (സ്റ്റോപ്പ് വേഡ്സ്)</span></label>
-            <p class="muted small mt0" style="margin:4px 0 0" data-i18n="stop_hint">“എന്ത്”, “എപ്പോൾ”, “ഉണ്ട്” പോലുള്ള വാക്കുകൾ മിക്കവാറും എല്ലാ ചോദ്യങ്ങളിലും ഉണ്ടാകും; അതിനാൽ നിങ്ങൾക്ക് എന്താണ് വേണ്ടതെന്ന് അവ ബോട്ടിനോട് പറയില്ല.</p>
-            <details class="panel" style="margin-top:8px">
-              <summary style="cursor:pointer;font-weight:600" data-i18n="stop_edit">സാധാരണ വാക്കുകളുടെ പട്ടിക കാണുക അല്ലെങ്കിൽ മാറ്റുക</summary>
-              <textarea id="stopList" class="stop-area no-i18n" style="margin-top:8px" data-i18n-aria-label="stop_edit"></textarea>
-              <button class="btn btn-sm" id="stopRestore" type="button" style="margin-top:6px" data-i18n="stop_restore">യഥാർത്ഥ പട്ടിക തിരികെ കൊണ്ടുവരിക</button>
-            </details>
-          </div>
-          <label class="check"><input type="checkbox" id="useFuzzy"><span data-i18n="use_fuzzy">വാക്കിന്റെ അവസാനത്തിലെ ചെറിയ മാറ്റം അനുവദിക്കുക (ലൈബ്രറി = ലൈബ്രറിയിൽ)</span></label>
-          <label class="field"><b data-i18n="bot_lang">ബോട്ടിന്റെ ഭാഷ (ശബ്ദത്തിനും സാധാരണ വാക്കുകൾക്കും)</b>
-            <select id="botLang" class="no-i18n"></select>
-          </label>
-        </section>
-
-        <section class="card" id="healthCard" aria-live="polite">
-          <div class="row spread">
-            <h2 class="mb0" data-i18n="health_title">ബോട്ട് പരിശോധന</h2>
-            <span class="health-big" id="healthScore"></span>
-          </div>
-          <p class="muted small mb0" id="healthCounts"></p>
-          <ul class="health-list" id="healthList"></ul>
-        </section>
-      </div>
-
-      <div class="cb-chat-col">
+      <div data-edu-view="v_chat" class="cb-chat-col">
         <section class="card chat" id="chatCard" data-i18n-aria-label="chat_label">
           <div class="chat-head">
             <span class="chat-av" id="chatAvatar" aria-hidden="true"></span>
@@ -302,9 +217,95 @@
           </details>
         </section>
       </div>
+      <div class="stack" id="editCol">
+        <details data-edu-pane="how" class="card help no-print" id="howTo">
+          <summary data-i18n="how_title">എങ്ങനെ ഉപയോഗിക്കാം · ക്ലാസ്സിനുള്ള ആശയങ്ങൾ</summary>
+          <ol>
+            <li data-i18n-html="how_1"></li>
+            <li data-i18n-html="how_2"></li>
+            <li data-i18n-html="how_3"></li>
+            <li data-i18n-html="how_4"></li>
+            <li data-i18n-html="how_5"></li>
+            <li data-i18n-html="how_6"></li>
+          </ol>
+        </details>
+
+        <div data-edu-view="ed_title" class="row cb-toolbar no-print" id="toolbar">
+          <button class="btn" id="sampleBtn" type="button"><span class="ic" aria-hidden="true">📋</span><span data-i18n="tb_sample">മാതൃകാ ബോട്ട് തുറക്കുക</span></button>
+          <button class="btn" id="newBtn" type="button"><span class="ic" aria-hidden="true">✨</span><span data-i18n="tb_new">പുതിയ ശൂന്യ ബോട്ട്</span></button>
+          <button class="btn" id="exportBtn" type="button"><span class="ic" aria-hidden="true">⬇</span><span data-i18n="export"></span></button>
+          <button class="btn" id="importBtn" type="button"><span class="ic" aria-hidden="true">⬆</span><span data-i18n="import"></span></button>
+          <button class="btn" id="printBtn" type="button"><span class="ic" aria-hidden="true">🖨</span><span data-i18n="print"></span></button>
+          <button class="btn btn-accent" id="shareBtn" type="button"><span class="ic" aria-hidden="true">🔗</span><span data-i18n="tb_share">കളിക്കാനുള്ള ലിങ്ക് പങ്കിടുക</span></button>
+          <span class="badge" data-i18n="saved_local"></span>
+        </div>
+        <section data-edu-view="ed_title" class="card stack" id="botCard">
+          <h2 class="mb0" data-i18n="ed_title">നിങ്ങളുടെ ബോട്ട്</h2>
+          <div class="grid-2">
+            <label class="field"><b data-i18n="bot_name">ബോട്ടിന്റെ പേര്</b>
+              <input type="text" id="botName" maxlength="60" class="no-i18n" autocomplete="off">
+            </label>
+            <div class="field">
+              <b id="avLbl" data-i18n="avatar">അവതാർ</b>
+              <div class="av-pick" id="avPick" role="group" aria-labelledby="avLbl"></div>
+              <input type="text" id="avCustom" class="av-custom" maxlength="16" autocomplete="off" data-i18n-placeholder="avatar_custom" data-i18n-aria-label="avatar_custom">
+            </div>
+          </div>
+          <label class="field"><b data-i18n="greeting">സ്വാഗത സന്ദേശം (ആദ്യ മെസേജ്)</b>
+            <textarea id="greeting" rows="2" maxlength="600" class="no-i18n" style="min-height:70px"></textarea>
+          </label>
+          <label class="field"><b data-i18n="fallback">മനസ്സിലാകാത്തപ്പോഴുള്ള മറുപടി</b>
+            <span data-i18n="fallback_hint">ചോദ്യം മനസ്സിലാകാത്തപ്പോൾ ബോട്ട് ഈ മറുപടി നൽകും. ഓരോ വരിയിലും ഒരു മറുപടി; ബോട്ട് അവയിൽ ഒന്ന് തിരഞ്ഞെടുക്കും.</span>
+            <textarea id="fallback" rows="3" class="no-i18n" style="min-height:80px"></textarea>
+          </label>
+        </section>
+
+        <section data-edu-view="intents_title" class="card stack" id="intentsCard">
+          <div class="row spread">
+            <h2 class="mb0" data-i18n="intents_title">ഇന്റന്റുകൾ (ഉദ്ദേശ്യങ്ങൾ)</h2>
+            <span class="badge primary" id="intentCount"></span>
+          </div>
+          <p class="muted small mb0" data-i18n="intents_help">ഉപയോക്താവ് ചോദിച്ചേക്കാവുന്ന ഒരു തരം ചോദ്യമാണ് ഇന്റന്റ്, ഉദാ. “ലൈബ്രറി” അല്ലെങ്കിൽ “ഫീസ്”. ഓരോ ഇന്റന്റിനും ഉദാഹരണ വാക്യങ്ങളോ കീവേഡുകളോ 1–5 മറുപടികളും നൽകുക.</p>
+          <div id="intentList"></div>
+          <div class="row">
+            <button class="btn btn-primary" id="addIntent" type="button"><span aria-hidden="true">＋</span><span data-i18n="add_intent">ഇന്റന്റ് ചേർക്കുക</span></button>
+            <span class="muted small" id="maxNote" hidden></span>
+          </div>
+        </section>
+
+        <section data-edu-pane="settings" class="card stack" id="brainCard">
+          <h2 class="mb0" data-i18n="brain_title">ബോട്ടിന്റെ തലച്ചോർ (ക്രമീകരണങ്ങൾ)</h2>
+          <label class="field"><b id="thrLabel"></b>
+            <input type="range" id="threshold" min="10" max="100" step="5" value="50">
+            <span data-i18n="threshold_hint">കുറച്ചാൽ: ബോട്ട് കൂടുതൽ മറുപടി നൽകും, പക്ഷേ തെറ്റുകളും കൂടും. കൂട്ടിയാൽ: “മനസ്സിലായില്ല” എന്ന് കൂടുതൽ തവണ പറയും.</span>
+          </label>
+          <div>
+            <label class="check"><input type="checkbox" id="useStop"><span data-i18n="use_stop">സാധാരണ വാക്കുകൾ ഒഴിവാക്കുക (സ്റ്റോപ്പ് വേഡ്സ്)</span></label>
+            <p class="muted small mt0" style="margin:4px 0 0" data-i18n="stop_hint">“എന്ത്”, “എപ്പോൾ”, “ഉണ്ട്” പോലുള്ള വാക്കുകൾ മിക്കവാറും എല്ലാ ചോദ്യങ്ങളിലും ഉണ്ടാകും; അതിനാൽ നിങ്ങൾക്ക് എന്താണ് വേണ്ടതെന്ന് അവ ബോട്ടിനോട് പറയില്ല.</p>
+            <details class="panel" style="margin-top:8px">
+              <summary style="cursor:pointer;font-weight:600" data-i18n="stop_edit">സാധാരണ വാക്കുകളുടെ പട്ടിക കാണുക അല്ലെങ്കിൽ മാറ്റുക</summary>
+              <textarea id="stopList" class="stop-area no-i18n" style="margin-top:8px" data-i18n-aria-label="stop_edit"></textarea>
+              <button class="btn btn-sm" id="stopRestore" type="button" style="margin-top:6px" data-i18n="stop_restore">യഥാർത്ഥ പട്ടിക തിരികെ കൊണ്ടുവരിക</button>
+            </details>
+          </div>
+          <label class="check"><input type="checkbox" id="useFuzzy"><span data-i18n="use_fuzzy">വാക്കിന്റെ അവസാനത്തിലെ ചെറിയ മാറ്റം അനുവദിക്കുക (ലൈബ്രറി = ലൈബ്രറിയിൽ)</span></label>
+          <label class="field"><b data-i18n="bot_lang">ബോട്ടിന്റെ ഭാഷ (ശബ്ദത്തിനും സാധാരണ വാക്കുകൾക്കും)</b>
+            <select id="botLang" class="no-i18n"></select>
+          </label>
+        </section>
+
+        <section data-edu-view="ed_title" class="card" id="healthCard" aria-live="polite">
+          <div class="row spread">
+            <h2 class="mb0" data-i18n="health_title">ബോട്ട് പരിശോധന</h2>
+            <span class="health-big" id="healthScore"></span>
+          </div>
+          <p class="muted small mb0" id="healthCounts"></p>
+          <ul class="health-list" id="healthList"></ul>
+        </section>
+      </div>
     </div>
 
-    <section class="card stack" id="inside" style="margin-top:16px">
+    <section data-edu-pane="how" class="card stack" id="inside" style="margin-top:16px">
       <h2 class="mb0" data-i18n="inside_title">ഉള്ളിൽ എന്താണ് നടക്കുന്നത്?</h2>
       <p class="mb0" data-i18n="inside_intro">ഈ ബോട്ട് മനുഷ്യരെപ്പോലെ ചിന്തിക്കുന്നില്ല. ഓരോ മെസേജിനും അത് അഞ്ച് ലളിതമായ ഘട്ടങ്ങൾ പിന്തുടരുന്നു:</p>
       <ol class="steps">

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/spelling-bee/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/spelling-bee/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/spelling-bee/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/spelling-bee/">
@@ -46,9 +47,11 @@
     @media (max-width: 560px) {
       .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
       .tabs button { white-space: normal; padding: 8px 4px; font-size: .92rem; line-height: 1.25; text-align: center; }
+      html[lang="ml"] .tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); } html[lang="ml"] .lvl .meta { overflow-wrap: anywhere; }
     }
     .sb-layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; }
     .lists-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    #b-setup { grid-template-columns: minmax(0, 1fr); }
     @media (max-width: 900px) { .sb-layout, .lists-layout { grid-template-columns: minmax(0, 1fr); } }
     .sb-main, .sb-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
@@ -284,6 +287,11 @@
       body.sb-print-test #print-area .test-sheet { display: block !important; }
       .print-sheet .table th { position: static; }
     }
+    @media (max-width: 560px) {
+      .sb-main, .sb-side, .sb-layout { gap: 10px; } #level-card { padding: 12px; }
+      .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .lvl { min-height: 0; padding: 8px; } .lvl .nm { font-size: .95rem; overflow-wrap: anywhere; } .lvl .meta { padding-top: 2px; }
+      #level-card .start-row { position: sticky; bottom: var(--edu-dock); z-index: 5; margin: 0 -6px; padding: 8px 6px; background: var(--surface); }
+    }
   </style>
 </head>
 <body>
@@ -328,7 +336,7 @@
         </div>
 
         <aside class="sb-side">
-          <section class="card stack" id="voice-card">
+          <section class="card stack" data-edu-pane="settings" id="voice-card">
             <h2 class="h3"><span aria-hidden="true">🔊</span> <span data-i18n="voice_h">ਆਵਾਜ਼</span></h2>
             <div class="field">
               <label for="voice-sel" data-i18n="voice_lbl">ਅੰਗਰੇਜ਼ੀ ਆਵਾਜ਼</label>
@@ -433,7 +441,7 @@
             <button type="button" class="btn btn-primary btn-lg" id="b-start"><span aria-hidden="true">▶</span> <span data-i18n="start_bee">ਮੁਕਾਬਲਾ ਸ਼ੁਰੂ ਕਰੋ</span></button>
           </div>
         </section>
-        <aside class="card stack">
+        <aside class="card stack" data-edu-pane="how">
           <h2 class="h3"><span aria-hidden="true">🧑‍🏫</span> <span data-i18n="bee_how_h">ਕਿਵੇਂ ਚਲਾਉਣਾ ਹੈ</span></h2>
           <ol class="steps">
             <li data-i18n="bee_step1">ਖਿਡਾਰੀਆਂ ਜਾਂ ਟੀਮਾਂ ਦੇ ਨਾਂ ਲਿਖੋ ਅਤੇ ਪੱਧਰ ਚੁਣੋ।</li>

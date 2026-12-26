@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/sampling-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/sampling-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/sampling-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/sampling-lab/">
@@ -56,8 +57,8 @@
     .sl-tabs { margin-top: 18px; }
     .sl-tabs button { min-height: 44px; font-size: .98rem; }
     @media (max-width: 560px) {
-      .sl-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; border-bottom: 0; }
-      .sl-tabs button { white-space: normal; line-height: 1.25; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+      .sl-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; border-bottom: 0; }
+      .sl-tabs button { flex: none; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
       .sl-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
     }
     .sl-panel > * + * { margin-top: 14px; }
@@ -113,6 +114,12 @@
     main.present .sl-hide-present { display: none; }
     :fullscreen { background: var(--bg); overflow: auto; }
     @media (max-width: 560px) { .sl-stage { height: 200px; } .sl-stage.tall { height: 320px; } .sl-tile .v { font-size: 1.15rem; } }
+    @media screen and (max-width: 899px) {
+      #p-clt { display: flex; flex-direction: column; } #p-clt[hidden] { display: none; } #p-clt > .sl-btns { order: -1; margin-top: 0; }
+      #p-clt .sl-tile { padding: 6px 8px; } #p-clt .sl-tile .v { font-size: 1.05rem; }
+      .sl-set { gap: 10px; } .sl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .sl-pops button { font-size: .74rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -146,7 +153,7 @@
             <button class="chip sl-num" type="button" data-n="200">200</button>
           </div>
         </div>
-        <div>
+        <div data-edu-pane="settings">
           <label class="sl-lbl" for="seed" data-i18n="seed_label">র‍্যান্ডম সিড</label>
           <div class="sl-seed">
             <input id="seed" type="text" inputmode="numeric" class="sl-num" autocomplete="off">
@@ -171,7 +178,7 @@
 
     <!-- 1. samples and the central limit theorem -->
     <section class="card sl-panel" id="p-clt" role="tabpanel" aria-labelledby="tab-clt">
-      <p class="muted sl-hide-present" data-i18n="clt_intro">n জনের একটি এলোমেলো নমুনা নিন আর তার গড় বের করুন। বহুবার করুন আর সব নমুনা-গড় জমান: তাদের চার্টকে নমুনায়ন বণ্টন বলে।</p>
+      <p class="muted sl-hide-present" data-edu-pane="how" data-i18n="clt_intro">n জনের একটি এলোমেলো নমুনা নিন আর তার গড় বের করুন। বহুবার করুন আর সব নমুনা-গড় জমান: তাদের চার্টকে নমুনায়ন বণ্টন বলে।</p>
       <div class="sl-tiles" aria-live="polite">
         <div class="sl-tile mu"><span class="k" data-i18n="t_mu">জনসমষ্টির আসল গড় (μ)</span><span class="v" id="v-mu"></span></div>
         <div class="sl-tile"><span class="k" data-i18n="t_sigma">জনসমষ্টির SD (σ)</span><span class="v" id="v-sigma"></span></div>
@@ -281,7 +288,7 @@
       <p class="sl-big" id="quiz-score" aria-live="polite"></p>
     </section>
 
-    <section class="card sl-hide-present" aria-labelledby="words-h" style="margin-top:16px">
+    <section class="card sl-hide-present" data-edu-pane="how" aria-labelledby="words-h" style="margin-top:16px">
       <h2 id="words-h" data-i18n="words_h">জানার মতো শব্দ</h2>
       <dl class="sl-words">
         <div><dt data-i18n="w_pop">জনসমষ্টি</dt><dd data-i18n="d_pop">যাদের (বা যেগুলির) সম্পর্কে আপনি জানতে চান তারা সবাই, যেমন একটি রাজ্যের সব ছাত্রছাত্রী।</dd></div>

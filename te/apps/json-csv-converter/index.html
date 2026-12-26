@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/json-csv-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/json-csv-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/json-csv-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/json-csv-converter/">
@@ -79,6 +80,10 @@
     details.card ul { margin: 12px 0 4px; padding-inline-start: 1.3em; }
     details.card li + li { margin-top: 6px; }
     details.card code { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+    @media screen and (max-width: 899px) {
+      textarea.jc-code { min-height: 0; height: calc(var(--edu-h) * .34); } .jc-layout { gap: 10px; } .jc-layout > .card { padding: 12px; }
+      .jc-gridwrap { max-height: calc(var(--edu-h) * .55); }
+    }
   </style>
 </head>
 <body>
@@ -90,7 +95,7 @@
       <button type="button" role="tab" data-mode="c2j" data-i18n="mode_c2j">CSV → JSON</button>
       <button type="button" role="tab" data-mode="fmt" data-i18n="mode_fmt">JSON తనిఖీ &amp; అమర్చు</button>
     </div>
-    <p class="muted small" id="mode-help"></p>
+    <p class="muted small" id="mode-help" data-edu-pane="how"></p>
 
     <div class="jc-layout">
       <section class="card" id="in-card" aria-labelledby="in-label">
@@ -200,7 +205,7 @@
         <li data-i18n="tip5">పెద్ద ఫైళ్లు (10 MB లేదా ఎక్కువ) కూడా పని చేస్తాయి. మీ ఫైల్ ఈ పరికరంలోనే చదవబడుతుంది; ఏదీ అప్‌లోడ్ కాదు.</li>
       </ul>
     </details>
-    <details class="card jc-sec">
+    <details class="card jc-sec" data-edu-pane="how">
       <summary data-i18n="words_title">తెలుసుకోవాల్సిన పదాలు: లోపల ఏం జరుగుతోంది</summary>
       <ul>
         <li data-i18n-html="w_json"></li>

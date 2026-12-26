@@ -736,12 +736,13 @@
     st.size = EDU.clamp(st.arr.length, MIN_N, MAX_N);
     customNote = { key: trimmed ? 'custom_trimmed' : 'custom_ok', vars: { n: EDU.fmt(st.arr.length) }, cls: 'good' };
     rebuild();
+    if (window.matchMedia && matchMedia('(max-width: 899px)').matches && EDU.pane) EDU.pane.reveal('#stage');     /* on a phone the numbers are typed in the Settings tab: back to the bars */
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tg = e.target, tag = tg && tg.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable) || document.querySelector('.edu-modal-back')) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable) || document.querySelector('.edu-modal-back, .edu-sheet.is-on')) return;
     if (e.key === ' ' || e.key === 'Spacebar') { if (tag === 'BUTTON' || tag === 'SUMMARY' || tag === 'A') return; e.preventDefault(); setPlaying(!playing); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); go(pos + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(pos - 1); }

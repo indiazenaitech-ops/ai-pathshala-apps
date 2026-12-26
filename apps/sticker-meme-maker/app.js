@@ -224,7 +224,7 @@
   }
   cv.addEventListener('pointerdown', function (e) {
     var p = rel(e), i = hit(p);
-    if (i >= 0) { var it = S.items[S.mode][i]; S.sel = i; drag = { item: it, dx: it.x - p.x, dy: it.y - p.y }; }
+    if (i >= 0) { var it = S.items[S.mode][i]; S.sel = i; drag = { item: it, dx: it.x - p.x, dy: it.y - p.y }; if (EDU.pane) EDU.pane.reveal('#itemEd'); }
     else { if (S.sel !== -1) S.sel = -1; drag = S.mode === 'sticker' ? { pan: true, x: p.x, y: p.y, px: S.px, py: S.py } : null; }
     try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
     refresh(); e.preventDefault();

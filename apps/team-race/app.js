@@ -174,6 +174,7 @@
   }
   function newSeed(used) { var seed; do { seed = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296); } while (used.some(function (g) { return R.raceId(g.seed) === R.raceId(seed); })); return seed; }
 
+  var setOpen = false;
   function setPage() {
     var s = H.set, going = H.races.length > 0, old = going ? last().g : null;
     var facts = el('ul', { class: 'facts' }, el('li', { text: '👥 ' + t('f_people') }), el('li', { id: 'f-min' }), el('li', { text: '📱 ' + t('f_phone') }));
@@ -196,7 +197,8 @@
       : group(t('who_l'), seg(t('who_l'), [[0, t('who_t')], [1, t('who_s')]], s.solo ? 1 : 0, function (v) { s.solo = !!v; drawNames(); save(); }, 'solo'),
         el('div', { id: 'tn', hidden: s.solo, style: { marginTop: '10px' } }, seg(t('team_count'), [2, 3, 4, 5, 6].map(function (n) { return [n, fmt(n)]; }), s.tn, function (v) { s.tn = v; drawNames(); save(); }, 'team-n')), names);
     var kinds = kindBoxes(function () { err.textContent = ''; });
-    var settings = el('section', { class: 'card set', id: 'settings' }, el('h2', { text: t('settings') }), teamPart,
+    var wide = matchMedia('(min-width: 900px)').matches;   /* on a phone the settings are one tap away, below the button that starts */
+    var settings = el('details', { class: 'card set', id: 'settings', ontoggle: function (e) { if (!wide) setOpen = e.target.open; } }, el('summary', { text: t('settings') }), teamPart,
       group(t('len_l'), seg(t('len_l'), R.ROUNDS.map(function (n) { return [n, fmt(n)]; }), s.n, function (v) { s.n = v; mins(); save(); }, 'len')),
       group(t('lev_l'), seg(t('lev_l'), [0, 1, 2].map(function (n) { return [n, t('lev_' + n)]; }), s.lv, function (v) { s.lv = v; save(); }, 'lev')),
       group(t('start_l'), seg(t('start_l'), [[0, t('st_go')], [2, t('st_in', { n: fmt(2) })], [5, t('st_in', { n: fmt(5) })]], s.at, function (v) { s.at = v; note.hidden = !v; save(); }, 'at')), group(t('kinds_l'), kinds));
@@ -206,6 +208,7 @@
       var g = { seed: newSeed(H.races.map(function (r) { return r.g; })), n: s.n, lv: s.lv, mask: s.mask, teams: going ? old.teams.slice() : s.solo ? [] : s.names.slice(0, s.tn), at: s.at ? Math.floor(now() / 1000) + s.at * 60 : 0, no: H.races.length + 1 };
       H.races.push({ g: g, go: g.at * 1000, over: {}, got: [] }); H.chat = ''; H.all = false; H.page = 'race'; save(); render(true);
     }
+    settings.open = wide || setOpen;
     view.replaceChildren(el('div', { class: 'two' }, hero, settings));
   }
 

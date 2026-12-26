@@ -166,3 +166,18 @@
   Object.keys(S).forEach(function (k) { LANGS.forEach(function (c) { out[c][k] = S[k][c]; }); });
   window.APP_STRINGS = out;
 })();
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_photos: 'Photos', vw_design: 'Design' },
+  hi: { vw_photos: 'फ़ोटो', vw_design: 'डिज़ाइन' },
+  bn: { vw_photos: 'ছবি', vw_design: 'ডিজাইন' },
+  mr: { vw_photos: 'फोटो', vw_design: 'डिझाइन' },
+  gu: { vw_photos: 'ફોટા', vw_design: 'ડિઝાઇન' },
+  pa: { vw_photos: 'ਫ਼ੋਟੋ', vw_design: 'ਡਿਜ਼ਾਈਨ' },
+  or: { vw_photos: 'ଫଟୋ', vw_design: 'ଡିଜାଇନ୍' },
+  ta: { vw_photos: 'படங்கள்', vw_design: 'வடிவமைப்பு' },
+  te: { vw_photos: 'ఫోటోలు', vw_design: 'డిజైన్' },
+  kn: { vw_photos: 'ಫೋಟೋಗಳು', vw_design: 'ವಿನ್ಯಾಸ' },
+  ml: { vw_photos: 'ഫോട്ടോകൾ', vw_design: 'ഡിസൈൻ' },
+  ur: { vw_photos: 'تصویریں', vw_design: 'ڈیزائن' }
+});

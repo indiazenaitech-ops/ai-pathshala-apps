@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/pivot-table-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/pivot-table-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/pivot-table-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/pivot-table-maker/">
@@ -102,6 +103,10 @@
     .pv-vals { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
     .pv-vallist { max-height: 46vh; overflow: auto; display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin: 8px 0; }
     .pv-vallist label { font-weight: 500; overflow-wrap: anywhere; }
+    @media screen and (max-width: 899px) {
+      .pv-privacy { margin: 0 0 8px; font-size: .84rem; } .pv-drop { padding: 12px; } .pv-layout { gap: 10px; } .pv-layout .card { padding: 12px; }
+      .pv-pair { flex-wrap: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -131,14 +136,14 @@
       </dl>
     </details>
 
-    <details class="card pv-what no-print" id="what">
+    <details class="card pv-what no-print" id="what" data-edu-pane="how">
       <summary class="pv-help" style="cursor:pointer;font-weight:700" data-i18n="what_title">பிவட் டேபிள் என்றால் என்ன? (கையால் செய்த சிறிய எடுத்துக்காட்டு)</summary>
       <p class="mb0" style="margin-top:10px" data-i18n="what_text">இடப்பக்கம் ஆறு விற்பனைச் சீட்டுகள் உள்ளன. ஒவ்வொரு பகுதியின் மொத்தம் காண, ஒரே பகுதியின் சீட்டுகளைச் சேர்த்து வைத்துக் கூட்டுங்கள். பிவட் டேபிள் சரியாக இதையே செய்கிறது, 6 வரிசைகளுக்கும் 50,000 க்கும்.</p>
       <div class="pv-ex" id="what-ex"></div>
       <p class="muted small mb0" data-i18n="what_after">இந்தச் செயலியில்: வரிசைகள் = பகுதி, மதிப்புகள் = தொகை, சுருக்கம் = கூட்டுத்தொகை.</p>
     </details>
 
-    <section class="card stack no-print" aria-labelledby="h-load">
+    <section class="card stack no-print" data-edu-view="load_title" aria-labelledby="h-load">
       <h2 id="h-load" class="sr-only" data-i18n="load_title">டேட்டாவைத் திற</h2>
       <div class="pv-drop" id="drop">
         <p data-i18n="drop_here">CSV கோப்பை இங்கே விடவும், அல்லது</p>
@@ -166,7 +171,7 @@
       <div id="msg" class="callout warning" role="alert" hidden></div>
     </section>
 
-    <div class="pv-layout" id="work">
+    <div class="pv-layout" id="work" data-edu-view="w_pivot">
       <section class="card stack" aria-labelledby="h-build">
         <h2 id="h-build" class="mb0" data-i18n="build_title">உங்கள் பிவட்டை உருவாக்குங்கள்</h2>
         <div class="pv-fields">

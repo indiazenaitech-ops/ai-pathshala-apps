@@ -3,6 +3,7 @@ const fs = require('fs');
 module.exports = async function ({ page, expect, log }) {
   const n = async (id) => Number(await page.getAttribute('#' + id, 'data-n'));
   const waitN = (id, v) => page.waitForFunction(([i, x]) => document.getElementById(i).dataset.n === String(x), [id, v], { timeout: 8000 });
+  await page.evaluate(() => EDU.pane.reveal('#out-grid'));   // the result is in its own part
   await page.waitForSelector('#out-grid tbody tr');
 
   // 1) students (10) + marks (11 rows, roll 101 and 103 twice, 111 and 112 not in A); default left join

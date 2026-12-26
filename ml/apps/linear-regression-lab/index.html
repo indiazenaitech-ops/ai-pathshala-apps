@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/linear-regression-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/linear-regression-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/linear-regression-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/linear-regression-lab/">
@@ -123,7 +124,7 @@
     .seg button { min-height: 40px; }
     .gd-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     #gd-run { min-width: 7rem; }
-    #gd-run[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #gd-run[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
     .gd-read { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .95rem; }
     .gd-read b { font-variant-numeric: tabular-nums; font-size: 1.1rem; font-family: "Noto Sans", system-ui, sans-serif; }
     .loss-stage canvas { aspect-ratio: 2.1 / 1; cursor: default; }
@@ -182,6 +183,10 @@
       .worksheet { display: block !important; break-before: auto; }
       .section { margin-top: 10px; }
     }
+    @media (max-width: 899px) {
+      .lr-lab { gap: 10px; } .lr-graph { padding: 8px 10px; } .show-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 6px; } .show-row > * { flex: none; }
+      .plot-stage canvas { aspect-ratio: auto; height: calc(var(--edu-h) * .4); min-height: 240px; } .stats { margin-top: 8px; gap: 6px; } .stat { padding: 6px 10px; } .slope-meaning { margin: 6px 0 0; } .lr-side { padding: 6px 12px 12px; } .lr-side .tabs { margin-bottom: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -189,7 +194,7 @@
 <h1 class="edu-static-title" id="edu-static-title">ഏറ്റവും ചേരുന്ന രേഖ</h1>
     <p class="edu-intro" data-i18n="intro">ഡാറ്റയിൽ നിന്ന് AI ഒരു നേർരേഖ എങ്ങനെ പഠിക്കുന്നു എന്ന് കാണൂ: പിശക്, ലോസ്, ഗ്രേഡിയന്റ് ഡിസെന്റ്, പ്രവചനം.</p>
 
-    <section class="card lr-toolbar no-print" aria-labelledby="ds-label">
+    <section data-edu-pane="settings" class="card lr-toolbar no-print" aria-labelledby="ds-label">
       <div class="ds-wrap">
         <div class="ds-list" id="ds-list" role="group" aria-labelledby="ds-label"></div>
         <p class="ds-about"><b id="ds-label" data-i18n="data_label">ഡാറ്റ</b> · <span id="ds-about"></span></p>
@@ -206,7 +211,7 @@
 
     <h2 class="print-only" id="print-title"></h2>
 
-    <div class="lr-lab" id="lab">
+    <div data-edu-view="v_graph" class="lr-lab" id="lab">
       <section class="card lr-graph">
         <div class="stage plot-stage"><canvas id="plot" role="img"></canvas></div>
         <div class="show-row no-print" role="group" aria-labelledby="show-lbl">
@@ -216,7 +221,7 @@
           <button class="chip" id="show-best" type="button" aria-pressed="false"><span class="sw sw-best" aria-hidden="true"></span><span data-i18n="show_best">മികച്ച രേഖ</span></button>
           <button class="chip fs-exit" id="fs-exit" type="button" aria-pressed="true"><span aria-hidden="true">✕</span><span data-i18n="fullscreen"></span></button>
         </div>
-        <p class="canvas-hint no-print" id="canvas-hint"></p>
+        <p data-edu-pane="how" class="canvas-hint no-print" id="canvas-hint"></p>
         <div class="stats">
           <div class="stat stat-eq">
             <div class="lbl" data-i18n="eq_label">മോഡൽ (രേഖ)</div>
@@ -353,7 +358,7 @@
       </section>
     </div>
 
-    <section class="card section no-print" id="explain-card">
+    <section data-edu-pane="how" class="card section no-print" id="explain-card">
       <h2 data-i18n="explain_title">മനസ്സിലാക്കുക</h2>
       <h3 class="small muted" data-i18n="exp_title">ഒരു പരീക്ഷണം ചെയ്തുനോക്കൂ</h3>
       <div class="exp-row">
@@ -366,7 +371,7 @@
       <div class="concepts" id="concepts"></div>
     </section>
 
-    <section class="card section" id="table-card">
+    <section data-edu-view="data_label" class="card section" id="table-card">
       <div class="tbl-head">
         <h2 data-i18n="table_title">ഡാറ്റ പട്ടികയും പിശകുകളും</h2>
         <div class="row no-print">

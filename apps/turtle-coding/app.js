@@ -570,6 +570,8 @@
     }
     S.result = res;
     renderChips(); renderResult();
+    var box = $('#ch-result');       /* on a phone the challenge is another part of the page: say the result here too */
+    if (box && !box.offsetParent) EDU.toast(res.pass ? stars(res.stars) + ' ' + t('ch_pass', { name: chName(S.cur) }) : box.textContent);
   }
   function renderChips() {
     var box = $('#ch-list'); box.textContent = '';
@@ -649,7 +651,7 @@
   function loadExample(id) {
     if (S.cur !== 'free' && !switchWs('free')) return;   /* never overwrite a challenge's program */
     setProgram(EXAMPLES[id]);
-    run();
+    run(); scrollToStage();
   }
 
   /* ---------------- saved programs + share link ---------------- */
@@ -660,7 +662,7 @@
       ul.appendChild(el('li', {},
         el('span', { class: 'nm no-i18n', text: sv.name }),
         el('span', { class: 'badge', text: t('n_blocks', { n: fmt(E.countBlocks(safeParse(sv.code))) }) }),
-        el('button', { type: 'button', class: 'btn btn-sm', dataset: { open: i }, text: t('open'), onclick: function () { setProgram(sv.code); resetCanvasState(); A.mode = 'idle'; draw(); setStatus('loaded'); updateButtons(); } }),
+        el('button', { type: 'button', class: 'btn btn-sm', dataset: { open: i }, text: t('open'), onclick: function () { setProgram(sv.code); resetCanvasState(); A.mode = 'idle'; draw(); setStatus('loaded'); updateButtons(); scrollToStage(); } }),
         el('button', { type: 'button', class: 'btn btn-sm btn-danger', 'aria-label': t('delete') + ': ' + sv.name, text: '✕', onclick: function () {
           if (!confirm(t('confirm_delete', { name: sv.name }))) return;
           S.saved.splice(S.saved.indexOf(sv), 1); store.set('saved', S.saved); renderSaved();
@@ -730,7 +732,7 @@
   }
   function scrollToStage() {
     var r = $('#stage').getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight * 0.6) $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!r.height || r.top < 0 || r.top > window.innerHeight * 0.6) $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------------- drag and drop (mouse, pen, long-press on touch) ---------------- */

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/renewal-reminder/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/renewal-reminder/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/renewal-reminder/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/renewal-reminder/">
@@ -74,7 +75,7 @@
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">புதுப்பிப்பு நினைவூட்டி</h1>
     <p class="edu-intro" data-i18n="intro">இலவச சோதனை, சந்தா, உத்தரவாதம், காப்பீடு, ஆவணங்கள்: ஒவ்வொரு தேதியையும் ஒருமுறை எழுதுங்கள், அடுத்து என்ன வருகிறது என்று பாருங்கள், நினைவூட்டலை நாட்காட்டியில் சேருங்கள்.</p>
-    <section class="card">
+    <section class="card" data-edu-view="add">
       <h2 data-i18n="add_q">எதைச் சேர்க்க வேண்டும்?</h2>
       <div class="kinds"><button class="btn" data-new="trial" data-i18n="k_trial">இலவச சோதனை</button><button class="btn" data-new="sub" data-i18n="k_sub">சந்தா அல்லது திட்டம்</button><button class="btn" data-new="warranty" data-i18n="k_warranty">உத்தரவாதம்</button><button class="btn" data-new="doc" data-i18n="k_doc">ஆவணம் அல்லது காப்பீடு</button></div>
       <form id="form" class="stack" novalidate hidden style="margin-top:16px">
@@ -92,12 +93,12 @@
       </form>
     </section>
     <div class="two">
-      <section class="card next"><h2 data-i18n="next_h">அடுத்து வருவது</h2><div id="next"></div></section>
-      <section class="card" id="money"><div class="row spread"><h2 data-i18n="next12">அடுத்த 12 மாதக் கட்டணங்கள்</h2><select id="cur" class="no-i18n" data-i18n-aria-label="currency"></select></div><div id="sums"></div><div id="months" style="margin-top:14px"></div></section>
+      <section class="card next" data-edu-view="add"><h2 data-i18n="next_h">அடுத்து வருவது</h2><div id="next"></div></section>
+      <section class="card" id="money" data-edu-view="vw_list"><div class="row spread"><h2 data-i18n="next12">அடுத்த 12 மாதக் கட்டணங்கள்</h2><select id="cur" class="no-i18n" data-i18n-aria-label="currency"></select></div><div id="sums"></div><div id="months" style="margin-top:14px"></div></section>
     </div>
-    <div class="tools"><h2 data-i18n="list_h">உங்கள் பட்டியல்</h2><input id="q" type="search" data-i18n-placeholder="search" data-i18n-aria-label="search"><select id="show" data-i18n-aria-label="list_h"></select><button class="btn" id="btn-ics" data-i18n="ics_all">எல்லாத் தேதிகளும் நாட்காட்டிக் கோப்பில்</button><button class="btn" id="btn-clear" data-i18n="reset"></button></div>
-    <ul id="list"></ul>
-    <p id="none" class="muted" data-i18n="none">இங்கே காட்ட எதுவும் இல்லை.</p>
+    <div class="tools" data-edu-view="vw_list"><h2 data-i18n="list_h">உங்கள் பட்டியல்</h2><input id="q" type="search" data-i18n-placeholder="search" data-i18n-aria-label="search"><select id="show" data-i18n-aria-label="list_h"></select><button class="btn" id="btn-ics" data-i18n="ics_all">எல்லாத் தேதிகளும் நாட்காட்டிக் கோப்பில்</button><button class="btn" id="btn-clear" data-i18n="reset"></button></div>
+    <ul id="list" data-edu-view="vw_list"></ul>
+    <p id="none" class="muted" data-edu-view="vw_list" data-i18n="none">இங்கே காட்ட எதுவும் இல்லை.</p>
     <div id="undo" class="callout row spread" role="status" hidden><span id="undo-t"></span><button class="btn" id="btn-undo" data-i18n="undo">திரும்பப் பெறு</button></div>
     <p class="muted" data-i18n="note_dev" style="margin-top:14px">பட்டியல் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகிறது. இந்தப் பக்கம் தானாக ஒலிக்காது, எனவே தேதிகளை உங்கள் நாட்காட்டியில் சேருங்கள்.</p>
     <details class="card help">

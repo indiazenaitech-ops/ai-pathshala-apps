@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/study-planner/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/study-planner/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/study-planner/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/study-planner/">
@@ -50,7 +51,8 @@
     .tabs .tdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-inline-start: 6px; vertical-align: middle; }
     @media (max-width: 620px) {
       .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; overflow: visible; }
-      .tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; white-space: normal; font-size: .76rem; line-height: 1.2; text-align: center; min-height: 58px; }
+      .tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; white-space: normal; font-size: .76rem; line-height: 1.2; text-align: center; min-height: 58px; overflow-wrap: anywhere; }
+      html[lang="ta"] .tabs, html[lang="ml"] .tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1.15fr); }
       .tabs .ti { margin: 0; font-size: 1.25rem; }
       .tabs .tdot { margin: 0; }
     }
@@ -236,6 +238,7 @@
       .print-area { display: block !important; }
       .print-area tr { break-inside: avoid; }
     }
+    @media (max-width: 899px) { .sum-grid { gap: 10px; } .sum-grid > .edu-view-off, .sum-grid:not(:has(> :not(.edu-view-off))) { display: none; } }
   </style>
 </head>
 <body>
@@ -268,7 +271,7 @@
 
       <div id="plan-main">
         <div class="sum-grid">
-          <section class="card cd-card" aria-live="polite">
+          <section class="card cd-card" data-edu-view="today_title" aria-live="polite">
             <h2 class="h-sm" data-i18n="next_exam">ਅਗਲਾ ਇਮਤਿਹਾਨ</h2>
             <div class="cd-row">
               <span class="cd-num" id="cd-days"></span>
@@ -277,12 +280,12 @@
             <p id="cd-later" class="cd-later small muted"></p>
           </section>
 
-          <section class="card today-card">
+          <section class="card today-card" data-edu-view="today_title">
             <h2><span id="today-h"></span><span class="muted" id="today-sub"></span></h2>
             <div id="today-body"></div>
           </section>
 
-          <section class="card prog-card" aria-live="polite">
+          <section class="card prog-card" data-edu-view="progress_label" aria-live="polite">
             <h2 class="h-sm" data-i18n="progress_label">ਤਰੱਕੀ</h2>
             <div class="pct-row"><span class="pct-num" id="pct"></span><span id="done-of" class="muted small"></span></div>
             <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pct-bar-wrap" data-i18n-aria-label="progress_label"><span id="pct-bar"></span></div>
@@ -292,6 +295,7 @@
 
         <div id="plan-msgs" aria-live="polite"></div>
 
+        <div class="stack" data-edu-view="v_all">
         <div class="card toolbar">
           <div class="seg" role="group" data-i18n-aria-label="view_label" id="view-seg">
             <button type="button" id="view-list" data-v="list"><span aria-hidden="true">☰ </span><span data-i18n="view_list">ਸੂਚੀ</span></button>
@@ -306,6 +310,7 @@
 
         <div id="plan-list" class="stack"></div>
         <div id="plan-cal" hidden></div>
+        </div>
       </div>
     </section>
 

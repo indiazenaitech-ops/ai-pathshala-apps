@@ -11,6 +11,8 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, $ = EDU.$, $$ = EDU.$$, el = EDU.el;
 
+  /* the four sections are parts of the page of their own: their names come from content.js */
+  EDU.LANGS.forEach(function (l) { var s = window.APP_STRINGS[l.code], c = (C[l.code] || C.en).sec; if (s) for (var k in c) s['part_' + k] = c[k]; });
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
 
   var W = 794, H = 1123;                     /* A4 at 96 dpi */
@@ -676,9 +678,9 @@
   }
 
   function buildSections() {
-    var p = cur(), box = $('#secCards');
-    box.innerHTML = '';
+    var p = cur();
     SECS.forEach(function (S) {
+      var box = $('#part-' + S.id); box.innerHTML = '';
       var card = el('div', { class: 'card', id: 'sec-' + S.id, style: { marginTop: '14px' } });
       var head = el('div', { class: 'sec-h' }, el('h2', { text: UI().sec[S.id] }));
       card.appendChild(head);

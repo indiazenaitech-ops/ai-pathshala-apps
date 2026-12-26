@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/photo-enhancer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/photo-enhancer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/photo-enhancer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/photo-enhancer/">
@@ -102,14 +103,16 @@
     :root[lang="ur"] .pe-check, :root[lang="ur"] .pe-note, :root[lang="ur"] .pe-status p, :root[lang="ur"] .pe-badge-row .badge { line-height: 2; }
     :root[lang="ur"] .pe-tag { line-height: 1.9; top: 6px; }
     :root[lang="ur"] #scaleSeg button { font-family: "Noto Sans", system-ui, sans-serif; }
+    .pe-cmpbox { max-height: calc(var(--edu-h) - 260px); }
+    @media (max-width: 899px) { #drop { padding: 10px 12px; gap: 8px 12px; } #drop .pe-drop-ico, #drop .pe-drop-txt .small { display: none; } #drop .pe-drop-txt { flex: 1 1 100%; } #drop .btn-lg { min-height: 46px; font-size: 1rem; padding: 8px 14px; } .pe-layout, .pe-col { gap: 10px; margin-top: 10px; } .pe-col { margin-top: 0; } .pe-vinfo { margin-top: 0; } #controls .pe-sec > h2 { display: none; } #controls [data-edu-view="h_ai"] { display: flex; flex-direction: column; } #aiNote, #gpuRow { order: 1; } #viewer, #controls { padding: 12px; } .pe-cmpbox { max-height: calc(var(--edu-h) * .46); } #controls .edu-views { margin: 0; padding: 0 0 6px; } }
   </style>
 </head>
 <body>
-  <main id="app" data-state="empty">
+  <main id="app" data-state="empty" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">AI ഫോട്ടോ എൻഹാൻസർ</h1>
     <p class="edu-intro" data-i18n="intro">ചെറിയ, മങ്ങിയ അല്ലെങ്കിൽ പഴയ ഫോട്ടോകൾ AI ഉപയോഗിച്ച് വലുതും വ്യക്തവുമാക്കൂ, നേരിട്ട് നിങ്ങളുടെ ബ്രൗസറിൽ. നിങ്ങളുടെ ഫോട്ടോ എവിടേക്കും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</p>
 
-    <div class="callout success pe-privacy" role="note">
+    <div class="callout success pe-privacy" role="note" data-edu-pane="how">
       <span class="pe-ic" aria-hidden="true">🔒</span>
       <p><strong data-i18n="privacy_title">നിങ്ങളുടെ ഫോട്ടോ നിങ്ങളുടെ കൈയിൽ തന്നെ.</strong> <span data-i18n="privacy_body">അത് ഈ ഫോണിനോ കമ്പ്യൂട്ടറിനോ പുറത്തു പോകുന്നില്ല. AI മോഡൽ മാത്രം ഒരിക്കൽ ഇന്റർനെറ്റിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യും; പിന്നെ ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും.</span></p>
     </div>
@@ -141,8 +144,8 @@
               <canvas id="cvAfter" width="10" height="10"></canvas>
               <canvas id="cvBefore" width="10" height="10"></canvas>
               <div class="pe-line" id="cmpLine"></div>
-              <span class="pe-tag b" data-i18n="before">മുമ്പ്</span>
-              <span class="pe-tag a" data-i18n="after">ശേഷം</span>
+              <span class="pe-tag b" data-on-photo data-i18n="before">മുമ്പ്</span>
+              <span class="pe-tag a" data-on-photo data-i18n="after">ശേഷം</span>
             </div>
           </div>
           <input type="range" id="cmpRange" min="0" max="100" value="50" data-i18n-aria-label="compare_aria" aria-label="compare">
@@ -157,12 +160,12 @@
           <div class="pe-big" aria-hidden="true">✨</div>
           <p class="mb0" data-i18n="empty">തുടങ്ങാൻ ഒരു ഫോട്ടോ ചേർക്കുക അല്ലെങ്കിൽ സാമ്പിൾ പരീക്ഷിക്കുക.</p>
         </div>
-        <p class="callout warning pe-note mb0" data-i18n="honest">നഷ്ടപ്പെട്ട വിശദാംശങ്ങൾ AI ബുദ്ധിപൂർവം ഊഹിക്കുന്നു. മുഖങ്ങളോ അക്കങ്ങളോ എഴുത്തോ പഴയതുപോലെ തിരികെ കൊണ്ടുവരാൻ കഴിയില്ല, അതിനാൽ ഫലം എപ്പോഴും പരിശോധിക്കുക.</p>
+        <p class="callout warning pe-note mb0" data-edu-pane="how" data-i18n="honest">നഷ്ടപ്പെട്ട വിശദാംശങ്ങൾ AI ബുദ്ധിപൂർവം ഊഹിക്കുന്നു. മുഖങ്ങളോ അക്കങ്ങളോ എഴുത്തോ പഴയതുപോലെ തിരികെ കൊണ്ടുവരാൻ കഴിയില്ല, അതിനാൽ ഫലം എപ്പോഴും പരിശോധിക്കുക.</p>
       </section>
 
       <!-- ============ controls ============ -->
       <section class="card stack" id="controls" aria-label="settings" data-i18n-aria-label="settings">
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="h_ai">
           <h2><span class="pe-num" aria-hidden="true">1</span> <span data-i18n="h_ai">AI ഉപയോഗിച്ച് വലുതാക്കുക</span></h2>
           <div class="field">
             <span data-i18n="scale_label">എത്ര വലുതാക്കണം</span>
@@ -195,7 +198,7 @@
           </div>
         </div>
 
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="fix_auto_short">
           <h2><span class="pe-num" aria-hidden="true">2</span> <span data-i18n="h_fix">എളുപ്പ തിരുത്തലുകൾ (ഡൗൺലോഡ് ഇല്ല)</span></h2>
           <label class="pe-check"><input type="checkbox" id="fixAuto"> <span data-i18n="fix_auto">ഓട്ടോ തിരുത്തൽ: വെളിച്ചം, നിറം, പുള്ളികൾ, ഷാർപ്‌നെസ്</span></label>
           <label class="pe-check"><input type="checkbox" id="fixOld"> <span data-i18n="fix_old">പഴയ ഫോട്ടോ: മങ്ങിയ നിറങ്ങളും കോൺട്രാസ്റ്റും തിരികെ കൊണ്ടുവരിക</span></label>
@@ -209,7 +212,7 @@
           </div>
         </div>
 
-        <div class="pe-sec">
+        <div class="pe-sec" data-edu-view="h_save">
           <h2><span class="pe-num" aria-hidden="true">3</span> <span data-i18n="h_save">സേവ് ചെയ്യുക</span></h2>
           <div class="field">
             <span data-i18n="save_size_label">വലുപ്പം</span>
@@ -231,7 +234,7 @@
           </div>
         </div>
 
-        <div class="pe-sec row spread">
+        <div class="pe-sec row spread" data-edu-view="h_save">
           <span class="tiny muted" data-i18n="settings_saved">ക്രമീകരണങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ സേവ് ആകും.</span>
           <button type="button" class="btn btn-sm btn-danger" id="resetBtn" data-i18n="reset_settings">ക്രമീകരണങ്ങൾ റീസെറ്റ് ചെയ്യുക</button>
         </div>

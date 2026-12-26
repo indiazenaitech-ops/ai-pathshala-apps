@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/recommendation-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/recommendation-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/recommendation-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/recommendation-lab/">
@@ -56,7 +57,7 @@
     .vmeta { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
     .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .76rem; color: var(--text); }
     .stars { display: flex; gap: 0; flex: none; margin-inline-start: auto; }
-    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: var(--border); padding: 0; border-radius: 8px; }
+    .stars button { width: 40px; height: 40px; border: 0; background: none; font-size: 1.45rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--muted) 60%, transparent); padding: 0; border-radius: 8px; }
     .stars button.on { color: #f5a623; }
     .stars button:focus-visible { outline: 3px solid var(--primary); }
     .stars button:hover { background: var(--surface-2); }
@@ -97,10 +98,10 @@
     /* filter bubble */
     .bub { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 900px) { .bub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--text); color: var(--bg); min-height: 72px; }
+    .now { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 72px; }
     .now .vicon { font-size: 2.2rem; width: 2.6rem; }
     .now .lbl { font-size: .8rem; opacity: .8; font-weight: 700; }
-    .now .tag { background: transparent; color: var(--bg); border-color: currentColor; }
+    .now .tag { background: transparent; color: var(--text); border-color: currentColor; }
     .next { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .next li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
     .next li.explore { border-style: dashed; border-color: var(--accent); }
@@ -126,16 +127,23 @@
     details.card summary { cursor: pointer; font-weight: 700; }
     details.card ul, .disc ol { margin: 10px 0 0; padding-inline-start: 1.3em; display: grid; gap: 6px; }
     @media print { .stars, .why-btn, .bar .push, #bubCard, .no-print { display: none !important; } .vlist { max-height: none; } }
+    @media (max-width: 899px) {
+      .rl section.card { padding: 12px; } .hint { margin-bottom: 6px; } .cmp { grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .cmp .col { scroll-snap-align: center; }
+    }
+    @media (max-width: 899px) {
+      .cmp { align-items: start; } .now { min-height: 0; padding: 8px 12px; }
+    }
+    @media (max-width: 899px) { .vlist { max-height: none; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl">
+  <main id="app" class="rl" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">பரிந்துரை ஆய்வகம்</h1>
     <p class="edu-intro" data-i18n="intro">ஒரு வீடியோ ஆப் ஏன் இந்த வீடியோக்களைப் பரிந்துரைக்கிறது? சில வீடியோக்களுக்கு நட்சத்திரம் கொடுங்கள், மூன்று பரிந்துரை முறைகளைக் கணக்குடன் அருகருகே ஒப்பிடுங்கள், ஃபில்டர் பபிள் எப்படி உருவாகிறது என்று பாருங்கள்.</p>
-    <p class="callout small"><span data-i18n="fiction_note">30 வீடியோக்களும் 40 பயனர்களும் இந்த ஆய்வகத்துக்காக உருவாக்கப்பட்டவை. கணக்கு மட்டுமே உண்மை.</span> 🔒 <span data-i18n="privacy_line">எல்லாமே இந்தச் சாதனத்திலேயே நடக்கிறது. உங்கள் நட்சத்திரங்கள் இந்த பிரௌசரில் மட்டுமே சேமிக்கப்படும், எங்கும் அனுப்பப்படாது.</span></p>
+    <p class="callout small" data-edu-pane="how"><span data-i18n="fiction_note">30 வீடியோக்களும் 40 பயனர்களும் இந்த ஆய்வகத்துக்காக உருவாக்கப்பட்டவை. கணக்கு மட்டுமே உண்மை.</span> 🔒 <span data-i18n="privacy_line">எல்லாமே இந்தச் சாதனத்திலேயே நடக்கிறது. உங்கள் நட்சத்திரங்கள் இந்த பிரௌசரில் மட்டுமே சேமிக்கப்படும், எங்கும் அனுப்பப்படாது.</span></p>
 
     <!-- 1. rate -->
-    <section class="card" id="rateCard">
+    <section data-edu-view="v_rate" class="card" id="rateCard">
       <h2 data-i18n="step1">1. சில வீடியோக்களை மதிப்பிடுங்கள்</h2>
       <p class="hint" data-i18n="step1_hint">நட்சத்திரத்தைத் தட்டுங்கள்: 1 = சலிப்பு, 5 = மிகவும் பிடித்தது. மதிப்பீட்டை நீக்க அதே நட்சத்திரத்தை மீண்டும் தட்டுங்கள். குறைந்தது 3 வீடியோக்களை மதிப்பிடுங்கள்; 10 அல்லது அதற்கு மேல் இருந்தால் முடிவுகள் நன்றாக இருக்கும்.</p>
       <div class="bar">
@@ -158,7 +166,7 @@
     </section>
 
     <!-- 2. compare -->
-    <section class="card" id="cmpCard">
+    <section data-edu-view="v_compare" class="card" id="cmpCard">
       <div class="row spread">
         <h2 data-i18n="step2">2. மூன்று பரிந்துரை முறைகளை ஒப்பிடுங்கள்</h2>
         <button class="btn btn-sm no-print" id="fsBtn" type="button">⛶ <span data-i18n="fullscreen"></span></button>
@@ -195,7 +203,7 @@
     </section>
 
     <!-- 3. filter bubble -->
-    <section class="card" id="bubCard">
+    <section data-edu-view="v_bubble" class="card" id="bubCard">
       <h2 data-i18n="step3">3. ஃபில்டர் பபிள்: ஆட்டோபிளே சிமுலேட்டர்</h2>
       <p class="hint" data-i18n="step3_hint">நீங்கள் ஒரு புதிய பயனர் என்று நினைத்துக்கொள்ளுங்கள். நீங்கள் இங்கே பார்ப்பது மட்டுமே இந்த ஃபீடுக்குத் தெரியும். ஒரே தலைப்பைத் திரும்பத் திரும்பத் தட்டி, வகைமை அளவி குறைவதைப் பாருங்கள்.</p>
       <div class="bub">
@@ -215,13 +223,13 @@
           <div class="hist" id="hist" aria-hidden="true"></div>
           <div class="gbar" id="gbar"></div>
           <p><button class="btn btn-sm" id="clearHist" type="button" data-i18n="clear_history">புதிய பயனராக மீண்டும் தொடங்கு</button></p>
-          <p class="small muted" data-i18n="feed_how">இந்த ஃபீட் எப்படி வேலை செய்கிறது: நீங்கள் பார்க்கும் ஒவ்வொரு வீடியோவும் அதன் ஒவ்வொரு டேக்குக்கும் பார்வைச் சுயவிவரத்தில் +3 சேர்க்கிறது. “அடுத்து” = அந்தச் சுயவிவரத்துடன் அதிக கோசைன் ஒற்றுமை கொண்ட 5 வீடியோக்கள் (சமமானால் பிரபலம் முடிவு செய்யும்). ஏற்கனவே பார்த்த வீடியோக்களும் மீண்டும் வரலாம், உண்மையான ஆப்பில் வருவது போலவே.</p>
+          <p class="small muted" data-edu-pane="how" data-i18n="feed_how">இந்த ஃபீட் எப்படி வேலை செய்கிறது: நீங்கள் பார்க்கும் ஒவ்வொரு வீடியோவும் அதன் ஒவ்வொரு டேக்குக்கும் பார்வைச் சுயவிவரத்தில் +3 சேர்க்கிறது. “அடுத்து” = அந்தச் சுயவிவரத்துடன் அதிக கோசைன் ஒற்றுமை கொண்ட 5 வீடியோக்கள் (சமமானால் பிரபலம் முடிவு செய்யும்). ஏற்கனவே பார்த்த வீடியோக்களும் மீண்டும் வரலாம், உண்மையான ஆப்பில் வருவது போலவே.</p>
         </div>
       </div>
     </section>
 
     <!-- learn -->
-    <section class="card">
+    <section data-edu-pane="how" class="card">
       <h2 data-i18n="learn_title">உள்ளே என்ன நடக்கிறது?</h2>
       <div class="learn">
         <div><h3 data-i18n="l1_t">பிரபலமானவை</h3><p data-i18n="l1">மிக எளிய பரிந்துரை முறை: ஒவ்வொரு வீடியோவையும் எத்தனை பேர் விரும்பினர் என்று எண்ணி, முதலில் உள்ளவற்றைக் காட்டுவது. எல்லோருக்கும் ஒரே பட்டியல். புதிய பயனர்களுக்கு நல்லது, உங்கள் தனி விருப்பங்களுக்குப் பயனில்லை.</p></div>
@@ -233,7 +241,7 @@
       </div>
     </section>
 
-    <section class="card disc">
+    <section data-edu-pane="how" class="card disc">
       <h2 data-i18n="disc_title">கலந்துரையாடல் கேள்விகள்: சார்பும் தனியுரிமையும்</h2>
       <ol>
         <li data-i18n="q1">பிரபலப் பட்டியல் எல்லோருக்கும் ஒரே வீடியோக்களைக் காட்டுகிறது. யார் ஒருபோதும் கவனிக்கப்படுவதில்லை? புதிய படைப்பாளருக்கோ சிறிய மொழிக்கோ என்ன ஆகும்?</li><li data-i18n="q2">“உங்களைப் போன்றவர்கள்” 40 பயனர்களிடமிருந்து கற்றது. அவர்களில் 30 பேர் கிரிக்கெட்டை விரும்பினால், இசை ரசிகர் என்ன பார்ப்பார்? இது எப்படிச் சார்பு ஆகிறது?</li><li data-i18n="q3">உண்மையான தளம் நீங்கள் எவ்வளவு நேரம் பார்த்தீர்கள், எதைத் தவிர்த்தீர்கள், உங்கள் இருப்பிடம், நாளின் நேரம் ஆகியவற்றையும் சேமிக்கிறது. இவற்றில் எதை, யாருடன் பகிர்வீர்கள்?</li><li data-i18n="q4">பரிந்துரை முறைக்கு “நல்லது” என்றால் என்ன என்று யார் முடிவு செய்கிறார்கள்: மகிழ்ச்சியான பயனர்களா, அதிக மணிநேரம் பார்ப்பதா? இரண்டு ஃபீடுகளும் எப்படி வேறுபடும்?</li><li data-i18n="q5">ஃபில்டர் பபிள் டெமோவுக்குப் பிறகு: புதியவற்றைக் கண்டறிய ஒரு தளம் உங்களுக்கு எப்படி உதவலாம்? சட்டம் அதைக் கட்டாயமாக்க வேண்டுமா?</li>

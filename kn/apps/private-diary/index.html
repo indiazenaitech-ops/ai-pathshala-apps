@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/private-diary/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/private-diary/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/private-diary/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/private-diary/">
@@ -50,26 +51,27 @@
     .tips { margin: 10px 0 0; padding-inline-start: 1.2em; }
     .tips li + li { margin-top: 6px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 480px) { main .card { padding: 12px 14px; } .sub { margin-top: 10px; } #mood-w { min-height: 0; } #mood-w:empty { display: none; } .idea { margin-top: 12px; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಖಾಸಗಿ ಡೈರಿ</h1>
     <p class="edu-intro" data-i18n="intro">ದಿನವೂ ಕೆಲವು ಸಾಲು ಬರೆದು, ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಆರಿಸಿ. ಬೇಕಾದರೆ ಡೈರಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ ಹಾಕಿ.</p>
     <div class="card" id="shut" hidden><p class="big" aria-hidden="true">🔒</p><p><strong data-i18n="lock_is">ಡೈರಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ ಹಾಕಿದೆ.</strong></p>
       <form id="f-open"><label class="field"><span data-i18n="pw">ಪಾಸ್‌ವರ್ಡ್</span><input class="pw no-i18n" id="p-open" type="password" autocomplete="current-password"></label><p class="callout" id="e-open" role="alert" hidden></p><div class="low"><button class="btn eye" type="button" aria-pressed="false" data-i18n-aria-label="show_aria"><span aria-hidden="true">👁</span></button><button class="btn btn-primary" id="b-open" data-i18n="open">ಡೈರಿ ತೆರೆಯಿರಿ</button></div></form></div>
     <div class="stack" id="book">
-      <section class="card"><div class="bar"><button class="btn arr" id="d-prev" type="button" data-i18n-aria-label="prev_day"><span>‹</span></button><h2 id="when" aria-live="polite"></h2><button class="btn arr" id="d-next" type="button" data-i18n-aria-label="next_day"><span>›</span></button></div><input id="date" type="date" min="1950-01-01" aria-labelledby="when">
+      <section class="card" data-edu-view="vw_write"><div class="bar"><button class="btn arr" id="d-prev" type="button" data-i18n-aria-label="prev_day"><span>‹</span></button><h2 id="when" aria-live="polite"></h2><button class="btn arr" id="d-next" type="button" data-i18n-aria-label="next_day"><span>›</span></button></div><input id="date" type="date" min="1950-01-01" aria-labelledby="when">
         <p class="sub" id="mood-q" data-i18n="mood_q">ದಿನ ಹೇಗಿತ್ತು?</p><div id="moods" role="group" aria-labelledby="mood-q"></div><p id="mood-w" role="status"></p>
         <div class="idea"><p id="ask" aria-live="polite"></p><button class="btn" id="b-idea" type="button" data-i18n="idea">ಇನ್ನೊಂದು ಸಲಹೆ</button></div><textarea id="text" class="no-i18n" dir="auto" maxlength="20000" data-i18n-aria-label="text_l"></textarea><p class="muted" id="kept" role="status" hidden></p>
         <div class="low"><button class="btn" id="b-lock" type="button" hidden><span aria-hidden="true">🔒</span> <span data-i18n="lock_now">ಈಗ ಮುಚ್ಚಿ</span></button></div></section>
-      <section class="card" id="past" hidden><h2 data-i18n="past_h">ಹಿಂದಿನ ವರ್ಷಗಳಲ್ಲಿ ಇದೇ ದಿನ</h2><div id="past-l"></div></section>
-      <section class="card"><div class="bar"><button class="btn arr" id="prev" type="button" data-i18n-aria-label="prev_month"><span>‹</span></button><h2 id="month" aria-live="polite"></h2><button class="btn arr" id="next" type="button" data-i18n-aria-label="next_month"><span>›</span></button></div><div id="grid"></div><p class="muted" id="stat" style="margin:10px 0 0"></p><div class="low"><button class="btn" id="b-print" type="button" data-i18n="print"></button></div></section>
-      <section class="card"><label class="field"><span data-i18n="find_l">ಡೈರಿಯಲ್ಲಿ ಪದಗಳನ್ನು ಹುಡುಕಿ</span><input id="q" class="no-i18n" type="search" autocomplete="off"></label><p class="muted" id="none" role="status" data-i18n="find_none" hidden>ಯಾವ ದಿನದಲ್ಲೂ ಈ ಪದಗಳಿಲ್ಲ.</p><div id="hits"></div></section>
-      <section class="card" id="lock"><h2 data-i18n="lock_h">ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ</h2><p id="l-is" hidden><span aria-hidden="true">🔒</span> <strong data-i18n="lock_is">ಡೈರಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ ಹಾಕಿದೆ.</strong></p><p class="muted" data-i18n="lock_p" style="margin-top:0">ಆಗ ಡೈರಿ ಈ ಸಾಧನದಲ್ಲಿ ರಹಸ್ಯ ಕೋಡ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ.</p><p class="callout" data-i18n="lock_w">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತರೆ ಡೈರಿಯನ್ನು ಮತ್ತೆ ಯಾರೂ ತೆರೆಯಲಾಗದು, ನಮಗೂ ಆಗದು. ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಸುರಕ್ಷಿತ ಜಾಗದಲ್ಲಿ ಬರೆದಿಡಿ.</p>
+      <section class="card" id="past" data-edu-view="vw_write" hidden><h2 data-i18n="past_h">ಹಿಂದಿನ ವರ್ಷಗಳಲ್ಲಿ ಇದೇ ದಿನ</h2><div id="past-l"></div></section>
+      <section class="card" data-edu-view="vw_cal"><div class="bar"><button class="btn arr" id="prev" type="button" data-i18n-aria-label="prev_month"><span>‹</span></button><h2 id="month" aria-live="polite"></h2><button class="btn arr" id="next" type="button" data-i18n-aria-label="next_month"><span>›</span></button></div><div id="grid"></div><p class="muted" id="stat" style="margin:10px 0 0"></p><div class="low"><button class="btn" id="b-print" type="button" data-i18n="print"></button></div></section>
+      <section class="card" data-edu-view="search"><label class="field"><span data-i18n="find_l">ಡೈರಿಯಲ್ಲಿ ಪದಗಳನ್ನು ಹುಡುಕಿ</span><input id="q" class="no-i18n" type="search" autocomplete="off"></label><p class="muted" id="none" role="status" data-i18n="find_none" hidden>ಯಾವ ದಿನದಲ್ಲೂ ಈ ಪದಗಳಿಲ್ಲ.</p><div id="hits"></div></section>
+      <section class="card" id="lock" data-edu-view="settings"><h2 data-i18n="lock_h">ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ</h2><p id="l-is" hidden><span aria-hidden="true">🔒</span> <strong data-i18n="lock_is">ಡೈರಿಗೆ ಪಾಸ್‌ವರ್ಡ್ ಬೀಗ ಹಾಕಿದೆ.</strong></p><p class="muted" data-i18n="lock_p" style="margin-top:0">ಆಗ ಡೈರಿ ಈ ಸಾಧನದಲ್ಲಿ ರಹಸ್ಯ ಕೋಡ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ.</p><p class="callout" data-i18n="lock_w">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತರೆ ಡೈರಿಯನ್ನು ಮತ್ತೆ ಯಾರೂ ತೆರೆಯಲಾಗದು, ನಮಗೂ ಆಗದು. ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಸುರಕ್ಷಿತ ಜಾಗದಲ್ಲಿ ಬರೆದಿಡಿ.</p>
         <form id="l-set" novalidate><div class="pws"><label class="field"><span data-i18n="pw">ಪಾಸ್‌ವರ್ಡ್</span><input class="pw no-i18n" id="p1" type="password" autocomplete="new-password"></label><label class="field"><span data-i18n="pw2">ಮತ್ತೆ ಪಾಸ್‌ವರ್ಡ್</span><input class="pw no-i18n" id="p2" type="password" autocomplete="new-password"></label></div><p class="callout" id="e-set" role="alert" hidden></p><div class="low"><button class="btn eye" type="button" aria-pressed="false" data-i18n-aria-label="show_aria"><span aria-hidden="true">👁</span></button><button class="btn btn-primary" id="b-on" data-i18n="lock_on">ಬೀಗ ಹಾಕಿ</button></div></form>
         <div class="low" id="l-off" hidden><button class="btn" id="b-off" type="button" data-i18n="lock_off">ಬೀಗ ತೆಗೆಯಿರಿ</button></div></section>
-      <section class="card"><h2 data-i18n="keep_h">ಒಂದು ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ</h2><p class="muted" data-i18n="keep_p" style="margin-top:0">ಬ್ರೌಸರ್ ಡೇಟಾ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಕಳೆದರೆ ಡೈರಿ ಹೋಗುತ್ತದೆ. ಆಗಾಗ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ.</p><div class="low"><button class="btn" id="b-backup" type="button" data-i18n="backup">ಬ್ಯಾಕಪ್ ಫೈಲ್</button><button class="btn" id="b-restore" type="button" data-i18n="restore">ಫೈಲ್‌ನಿಂದ ಮರಳಿ ತನ್ನಿ</button><button class="btn" id="b-text" type="button" data-i18n="text_f">ಪಠ್ಯ ಫೈಲ್</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+      <section class="card" data-edu-view="settings"><h2 data-i18n="keep_h">ಒಂದು ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ</h2><p class="muted" data-i18n="keep_p" style="margin-top:0">ಬ್ರೌಸರ್ ಡೇಟಾ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಕಳೆದರೆ ಡೈರಿ ಹೋಗುತ್ತದೆ. ಆಗಾಗ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ.</p><div class="low"><button class="btn" id="b-backup" type="button" data-i18n="backup">ಬ್ಯಾಕಪ್ ಫೈಲ್</button><button class="btn" id="b-restore" type="button" data-i18n="restore">ಫೈಲ್‌ನಿಂದ ಮರಳಿ ತನ್ನಿ</button><button class="btn" id="b-text" type="button" data-i18n="text_f">ಪಠ್ಯ ಫೈಲ್</button></div><input id="file" type="file" accept=".json,application/json" hidden></section>
     </div><div id="paper" class="no-i18n"></div>
     <details class="card help">
       <summary><strong data-i18n="how_h">ಬಳಸುವುದು ಹೇಗೆ ಮತ್ತು ಸಲಹೆಗಳು</strong></summary>

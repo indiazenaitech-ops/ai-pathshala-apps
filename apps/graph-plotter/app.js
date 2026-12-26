@@ -117,7 +117,7 @@
       var card = $('#graph-card');
       h = window.innerHeight - $('.gp-toolbar', card).offsetHeight - $('.gp-under', card).offsetHeight - $('#readout').offsetHeight - 70;
       h = Math.max(240, h);
-    } else h = w < 600 ? Math.round(w * 0.86) : Math.round(EDU.clamp(w * 0.62, 320, 640));
+    } else h = w < 600 ? Math.round(w * 0.86) : Math.round(EDU.clamp(Math.min(w * 0.62, window.innerHeight - 290), 320, 640));
     plot.resize(w, h);
     if (started) queueAnalysis(120);   // a wider or narrower graph shows a different part of the x-axis
   }
@@ -324,7 +324,7 @@
         el('p', { text: t('learn_' + L.k) }),
         el('button', { type: 'button', class: 'btn btn-sm', id: 'try-' + L.k, text: t('try_it') + (EDU.langInfo(EDU.lang).dir === 'rtl' ? ' ←' : ' →'), onclick: function () {
           loadPreset(L.preset);
-          var g = $('#graph-card'); if (g.scrollIntoView) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var g = $('#graph-card'); EDU.pane.reveal(g); if (g.scrollIntoView) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } })));
     });
   }

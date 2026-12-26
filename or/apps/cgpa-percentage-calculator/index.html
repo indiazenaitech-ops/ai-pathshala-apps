@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/cgpa-percentage-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/cgpa-percentage-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/cgpa-percentage-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/cgpa-percentage-calculator/">
@@ -146,13 +147,17 @@
       #print-area .pa-sign div { border-top: 1px solid #000; padding-top: 4pt; min-width: 140pt; text-align: center; font-size: 10pt; }
       #print-area .pa-small { font-size: 9pt; color: #444; margin-top: 10pt; }
     }
+    @media (max-width: 899px) {
+      .cg-tabs { gap: 6px; margin-bottom: 10px; } .cg-tabs button { min-height: 44px; padding: 5px 6px; }
+      .cg-panel > * + * { margin-top: 12px; }
+    }
+    @media (max-width: 899px) { #p-cbse .edu-views { position: static; margin: 0; padding: 0; } #p-cbse .edu-views + * { margin-top: 10px; } .cg-two { gap: 0; } #p-uni .cg-two, #p-marks .cg-two { gap: 12px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">CGPA ଓ ଶତକଡ଼ା କ୍ୟାଲକୁଲେଟର</h1>
     <p class="edu-intro" data-i18n="intro">CGPA କୁ ଶତକଡ଼ାରେ ଓ ଶତକଡ଼ାକୁ CGPA ରେ ବଦଳାନ୍ତୁ, ନମ୍ବରରୁ ଗ୍ରେଡ୍ ଜାଣନ୍ତୁ, କ୍ରେଡିଟରୁ SGPA ଓ CGPA ବାହାର କରନ୍ତୁ, ଆଉ ଦେଖନ୍ତୁ ପରବର୍ତ୍ତୀ ପରୀକ୍ଷାରେ କେତେ ନମ୍ବର ଦରକାର। CBSE, ରାଜ୍ୟ ବୋର୍ଡ, କଲେଜ ଓ ବିଶ୍ୱବିଦ୍ୟାଳୟ, ସମସ୍ତଙ୍କ ପାଇଁ।</p>
-    <p class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">ସବୁ ହିସାବ ଆପଣଙ୍କ ଡିଭାଇସରେ ହିଁ ହୁଏ। କିଛି ବି କୁଆଡ଼େ ପଠାଯାଏ ନାହିଁ କି ଅପଲୋଡ୍ ହୁଏ ନାହିଁ।</span></p>
 
     <nav class="cg-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-cbse" data-tab="cbse" aria-controls="p-cbse"><span class="ic" aria-hidden="true">🏫</span><span data-i18n="tab_cbse">CBSE</span></button>
@@ -164,7 +169,7 @@
     <!-- ============================== 1. CBSE ============================== -->
     <section id="p-cbse" role="tabpanel" aria-labelledby="tab-cbse" class="cg-panel" hidden>
       <div class="cg-two">
-        <div class="card stack">
+        <div class="card stack" data-edu-view="res_cgpa">
           <h2 data-i18n="cb_title">CGPA ↔ ଶତକଡ଼ା (CBSE ର × 9.5 ନିୟମ)</h2>
           <div class="cg-fields two">
             <div class="field">
@@ -191,7 +196,7 @@
           <p class="cg-note" data-i18n="cb_note">CBSE ଦଶମ ଶ୍ରେଣୀ ପାଇଁ (2011–2017) ଏହି ନିୟମ ବ୍ୟବହାର କରୁଥିଲା: ଶତକଡ଼ା = CGPA × 9.5। ଅନେକ ସ୍କୁଲ, କଲେଜ ଓ ଫର୍ମ ଆଜି ବି ଏହାକୁ ମାନନ୍ତି।</p>
         </div>
 
-        <div class="card stack">
+        <div class="card stack" data-edu-view="col_grade">
           <h2 data-i18n="cb_grade_title">ନମ୍ବରରୁ ଗ୍ରେଡ୍ (CBSE ର 9-ପଏଣ୍ଟ ମାପ)</h2>
           <div class="cg-fields two">
             <div class="field">
@@ -223,7 +228,7 @@
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card stack" data-edu-view="col_subject">
         <div class="row spread">
           <h2 class="mb0" data-i18n="cb_five_title">ପାଞ୍ଚଟି ବିଷୟରୁ CGPA</h2>
           <div class="seg" id="cb-mode" role="group" data-i18n-aria-label="cb_mode_label">
@@ -251,7 +256,7 @@
         </div>
       </div>
 
-      <div class="card stack">
+      <div class="card stack" data-edu-view="tg_target">
         <h2 data-i18n="tg_title">ବାକି ପେପରରେ କେତେ ନମ୍ବର ଦରକାର</h2>
         <p class="cg-note" data-i18n="tg_intro">କିଛି ପେପର ସରିଛି, କିଛି ବାକି ଅଛି। ଲକ୍ଷ୍ୟରେ ପହଞ୍ଚିବାକୁ ବାକି ପେପରରେ ହାରାହାରି କେତେ ଦରକାର? (ସବୁ ପେପରର ଗୁରୁତ୍ୱ ସମାନ ଧରାଯାଇଛି।)</p>
         <div class="cg-fields">
@@ -492,7 +497,7 @@
         <li data-i18n="how_6">ଘରେ: ଅଭିଭାବକ ପୁରୁଣା ରିପୋର୍ଟ କାର୍ଡର CGPA କୁ ଛାତ୍ରବୃତ୍ତି କିମ୍ବା ନାମଲେଖା ଫର୍ମ ପାଇଁ ଶତକଡ଼ାରେ ବଦଳାଇପାରିବେ, ଓ ପ୍ରିଣ୍ଟ କରି ଗୋଟିଏ କପି ରଖିପାରିବେ।</li>
       </ul>
     </details>
-    <details class="card no-print" style="margin-top:16px">
+    <details class="card no-print" data-edu-pane="how" style="margin-top:16px">
       <summary data-i18n="words_title">ଜାଣିବା ଦରକାର ଶବ୍ଦ</summary>
       <dl>
         <dt data-i18n="w_cgpa_t">CGPA</dt><dd data-i18n="w_cgpa_d">Cumulative Grade Point Average: ସବୁ ବିଷୟ କିମ୍ବା ସବୁ ସେମିଷ୍ଟରର ଗ୍ରେଡ୍ ପଏଣ୍ଟର ହାରାହାରି, ସାଧାରଣତଃ 10 ରୁ।</dd>
@@ -502,6 +507,7 @@
         <dt data-i18n="w_gpa_t">GPA (4.0)</dt><dd data-i18n="w_gpa_d">ଆମେରିକା ଓ ଆଉ କିଛି ଦେଶର ଗ୍ରେଡ୍ ମାପ, ଯେଉଁଥିରେ A = 4.0। ଭାରତୀୟ ନମ୍ବରକୁ ଏଥିରେ କେବଳ ପ୍ରାୟ ହିଁ ବଦଳାଯାଇପାରେ।</dd>
       </dl>
     </details>
+    <p data-edu-pane="how" class="privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">ସବୁ ହିସାବ ଆପଣଙ୍କ ଡିଭାଇସରେ ହିଁ ହୁଏ। କିଛି ବି କୁଆଡ଼େ ପଠାଯାଏ ନାହିଁ କି ଅପଲୋଡ୍ ହୁଏ ନାହିଁ।</span></p>
 
     <div class="cg-foot no-print">
       <button type="button" class="btn btn-danger" id="reset">↺ <span data-i18n="reset"></span></button>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/logo-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/logo-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/logo-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/logo-maker/">
@@ -38,8 +39,8 @@
   <style>
     .lm-privacy { margin: 0 0 12px; }
     .lm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-    @media (min-width: 901px) { .lm-prev { position: sticky; top: 64px; } }
-    @media (max-width: 900px) { .lm-split { grid-template-columns: minmax(0, 1fr); } .lm-prev { order: -1; } }
+    @media (max-width: 900px) { .lm-split { grid-template-columns: minmax(0, 1fr); } }
+    .lm-side { display: grid; gap: 16px; min-width: 0; }
     .card h2 { font-size: 1.08rem; margin: 0; }
     .grp + .grp { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
     .grp > * + * { margin-top: 8px; }
@@ -87,6 +88,22 @@
     .bg-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .bg-row input[type="color"] { width: 48px; height: 40px; padding: 2px; border-radius: 10px; }
     .num { direction: ltr; unicode-bidi: isolate; }
+    @media (min-width: 900px) { .pv { min-height: 120px; padding: 14px; } .pv img { max-height: 130px; }
+      #prevCard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } #prevCard > * { margin: 0; min-width: 0; } #prevCard > h2, #prevCard > div:nth-of-type(3), #prevCard > .callout { grid-column: 1 / -1; } }
+    /* phones: the logo stays in sight at the top, the parts change below it */
+    @media (max-width: 899px) {
+      .lm-split { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .lm-side { display: contents; }
+      #prevCard { order: -1; position: sticky; top: var(--edu-head); z-index: 5; padding: 8px; background: var(--surface); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      #prevCard > * { margin: 0; }
+      #prevCard > h2, #prevCard .pv-cap { display: none; }
+      #prevCard > div:nth-of-type(3), #prevCard > .callout { grid-column: 1 / -1; }
+      .pv { min-height: 104px; height: 104px; padding: 8px; } .pv img { max-height: 86px; }
+      .pv-row { justify-content: center; } .av-lg { width: 84px; height: 84px; }
+      #editCard > .grp + .grp { border-top: 0; padding-top: 0; margin-top: 0; }
+      #editCard:not(:has(> .grp:not(.edu-view-off))) { display: none; }
+      .lm-split .edu-views { position: static; margin: 0; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -97,14 +114,14 @@
 
     <div class="lm-split">
       <section class="card" id="editCard">
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_text">
           <h2 data-i18n="sec_text">ਨਾਮ ਅਤੇ ਟੈਗਲਾਈਨ</h2>
           <label class="field"><span data-i18n="f_name">ਨਾਮ</span><input type="text" id="name" maxlength="40" class="no-i18n" data-i18n-placeholder="name_ph" autocomplete="off"></label>
           <label class="field"><span data-i18n="f_tag">ਟੈਗਲਾਈਨ (ਚਾਹੋ ਤਾਂ)</span><input type="text" id="tag" maxlength="60" class="no-i18n" data-i18n-placeholder="tag_ph" autocomplete="off"></label>
           <label class="field" id="iniWrap"><span data-i18n="f_initials">ਮੋਨੋਗ੍ਰਾਮ ਦੇ ਅੱਖਰ</span><input type="text" id="initials" maxlength="6" class="no-i18n" autocomplete="off"><span class="hint" data-i18n="initials_hint">ਖ਼ਾਲੀ ਛੱਡੋ ਤਾਂ ਨਾਮ ਦੇ ਪਹਿਲੇ ਅੱਖਰ ਲਏ ਜਾਣਗੇ।</span></label>
           <label class="check"><input type="checkbox" id="upper"> <span data-i18n="f_upper">ਵੱਡੇ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰ (A–Z)</span></label>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_layout">
           <h2 data-i18n="sec_layout">ਲੇਆਉਟ</h2>
           <div class="lay-grid" id="layouts" role="group" data-i18n-aria-label="sec_layout"></div>
           <div id="shapeWrap">
@@ -117,11 +134,11 @@
             </div>
           </div>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_icon">
           <h2 data-i18n="sec_icon">ਆਈਕਨ</h2>
           <div class="ic-grid" id="icons" role="group" data-i18n-aria-label="sec_icon"></div>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_colours">
           <h2 data-i18n="sec_colours">ਰੰਗ</h2>
           <div class="th-row" id="themes" role="group" data-i18n-aria-label="sec_colours"></div>
           <details class="custom" id="customBox">
@@ -134,7 +151,7 @@
             </div>
           </details>
         </div>
-        <div class="grp">
+        <div class="grp" data-edu-view="sec_font">
           <h2 data-i18n="sec_font">ਅੱਖਰਾਂ ਦੀ ਸ਼ੈਲੀ</h2>
           <div class="font-grid" id="fonts" role="group" data-i18n-aria-label="sec_font"></div>
           <label class="check"><input type="checkbox" id="bold"> <span data-i18n="f_bold">ਮੋਟੇ ਅੱਖਰ</span></label>
@@ -142,6 +159,7 @@
         </div>
       </section>
 
+      <div class="lm-side">
       <section class="card stack lm-prev" id="prevCard">
         <h2 data-i18n="sec_preview">ਝਲਕ</h2>
         <div>
@@ -162,7 +180,9 @@
         <p class="callout warning small" id="hint" aria-live="polite" hidden></p>
         <p class="callout small" id="emptyMsg" data-i18n="name_empty" hidden>ਲੋਗੋ ਵੇਖਣ ਲਈ ਨਾਮ ਲਿਖੋ ਜਾਂ ਕੋਈ ਆਈਕਨ ਚੁਣੋ।</p>
 
-        <div class="grp">
+      </section>
+      <section class="card stack" data-edu-view="sec_download" id="dlCard">
+        <div class="stack">
           <h2 data-i18n="sec_download">ਡਾਊਨਲੋਡ</h2>
           <div class="lbl" id="bgLbl" data-i18n="f_bg">ਪਿਛੋਕੜ</div>
           <div class="bg-row">
@@ -187,9 +207,9 @@
           </div>
           <p class="muted tiny" data-i18n="svg_note" style="margin:0">SVG ਵਿੱਚ ਨਾਮ ਅਸਲ ਲਿਖਤ ਵਜੋਂ ਰਹਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਜਿਸ ਕੰਪਿਊਟਰ ਉੱਤੇ ਖੋਲ੍ਹਿਆ ਜਾਵੇ ਉਸਦੇ ਫੌਂਟ ਨਾਲ ਦਿਸਦਾ ਹੈ ਅਤੇ ਉੱਥੇ ਥੋੜ੍ਹਾ ਵੱਖਰਾ ਲੱਗ ਸਕਦਾ ਹੈ। ਹਰ ਥਾਂ ਇੱਕੋ ਜਿਹਾ ਦਿਸੇ, ਇਸ ਲਈ PNG ਵਰਤੋ।</p>
         </div>
-        <p class="callout accent small" data-i18n="trademark" style="margin-bottom:0">ਲੋਗੋ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ ਲਓ ਕਿ ਨਾਮ ਅਤੇ ਲੋਗੋ ਕਿਸੇ ਹੋਰ ਦੇ ਬ੍ਰਾਂਡ ਜਾਂ ਟ੍ਰੇਡਮਾਰਕ (ਉਨ੍ਹਾਂ ਦਾ ਨਾਮ, ਲੋਗੋ ਜਾਂ ਰੂਪ) ਦੀ ਨਕਲ ਨਾ ਹੋਣ। ਆਪਣਾ ਖ਼ੁਦ ਦਾ ਕੁਝ ਬਣਾਓ।</p>
         <div class="row"><button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button></div>
       </section>
+      </div>
     </div>
 
     <details class="card" style="margin-top:16px">
@@ -198,6 +218,7 @@
         <li data-i18n="tip1">ਨਾਮ ਛੋਟਾ ਰੱਖੋ: 1 ਤੋਂ 3 ਸ਼ਬਦ ਸਾਈਨਬੋਰਡ, ਸਟਿੱਕਰ ਅਤੇ ਛੋਟੀ ਪ੍ਰੋਫ਼ਾਈਲ ਫੋਟੋ ਉੱਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ।</li><li data-i18n="tip2">ਤਿੰਨੇ ਝਲਕਾਂ ਵੇਖੋ। ਵਧੀਆ ਲੋਗੋ ਹਲਕੇ ਅਤੇ ਗੂੜ੍ਹੇ ਪਿਛੋਕੜ ਉੱਤੇ, ਅਤੇ ਬਹੁਤ ਛੋਟਾ ਹੋਣ ਉੱਤੇ ਵੀ ਸੌਖਾ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ।</li><li data-i18n="tip3">YouTube ਜਾਂ WhatsApp ਪ੍ਰੋਫ਼ਾਈਲ ਫੋਟੋ ਲਈ: ਪਿਛੋਕੜ ਦਾ ਰੰਗ ਚੁਣੋ, “ਚੌਰਸ” ਚੁਣੋ ਅਤੇ 1024 ਪਿਕਸਲ ਵਾਲੀ PNG ਡਾਊਨਲੋਡ ਕਰੋ।</li><li data-i18n="tip4">ਪੋਸਟਰ, ਵਿਜ਼ਿਟਿੰਗ ਕਾਰਡ, ਮੀਨੂ ਅਤੇ ਵੀਡੀਓ ਉੱਤੇ ਪਾਰਦਰਸ਼ੀ PNG ਵਰਤੋ। ਪ੍ਰਿੰਟਰ ਜਾਂ ਡਿਜ਼ਾਈਨਰ ਮੰਗੇ ਤਾਂ SVG ਦਿਓ।</li><li data-i18n="tip5">ਸੁਝਾਅ: ਚਾਹ ਦੀ ਦੁਕਾਨ, ਟਿਊਸ਼ਨ ਸੈਂਟਰ, ਸਕੂਲ ਦਾ ਵਿਗਿਆਨ ਮੇਲਾ, ਕ੍ਰਿਕਟ ਕਲੱਬ, ਘਰ ਦੀ ਬੇਕਰੀ, ਪਰਿਵਾਰ ਦਾ YouTube ਚੈਨਲ।</li>
       </ul>
     </details>
+        <p class="callout accent small" data-edu-pane="how" data-i18n="trademark" style="margin-bottom:0">ਲੋਗੋ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ ਲਓ ਕਿ ਨਾਮ ਅਤੇ ਲੋਗੋ ਕਿਸੇ ਹੋਰ ਦੇ ਬ੍ਰਾਂਡ ਜਾਂ ਟ੍ਰੇਡਮਾਰਕ (ਉਨ੍ਹਾਂ ਦਾ ਨਾਮ, ਲੋਗੋ ਜਾਂ ਰੂਪ) ਦੀ ਨਕਲ ਨਾ ਹੋਣ। ਆਪਣਾ ਖ਼ੁਦ ਦਾ ਕੁਝ ਬਣਾਓ।</p>
   </main>
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="pa" aria-labelledby="edu-about-h">

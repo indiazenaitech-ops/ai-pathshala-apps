@@ -75,12 +75,14 @@ module.exports = async function ({ page, expect, t, log }) {
     else await page.click(correctBtn(id));
     await page.waitForSelector('#next');
     if (i === 2) {
-      // Enter on <summary> opens the help, it does not skip the message.
-      await page.focus('#howto summary');
+      // The help lives in the "How to use" tab: Enter opens it, and Enter inside it does not skip the message.
+      await page.focus('#edu-tab-how');
       await page.keyboard.press('Enter');
-      expect(await page.evaluate(() => document.querySelector('#howto').open), 'Enter on the help summary opens it');
-      expect(!!(await page.$('#verdict')), 'Enter on the help summary does not go to the next message');
-      await page.evaluate(() => { document.querySelector('#howto').open = false; });
+      expect(await page.evaluate(() => EDU.pane.now === 'how' && document.querySelector('#howto').open && !!document.querySelector('#howto').getClientRects().length), 'Enter on the help tab opens the help');
+      expect(!!(await page.$('#verdict')), 'Enter on the help tab does not go to the next message');
+      await page.keyboard.press('Enter');
+      expect(!!(await page.$('#verdict')), 'Enter inside the help does not go to the next message');
+      await page.keyboard.press('Escape');
     }
     await page.click('#next');
   }

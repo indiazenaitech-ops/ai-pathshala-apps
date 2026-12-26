@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/monthly-hisab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/monthly-hisab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/monthly-hisab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/monthly-hisab/">
@@ -151,13 +152,15 @@
       @page { size: A4 portrait; margin: 10mm; }
       #printSum { font-size: 10pt; }
     }
+    main > .card + .card, .sample-box + .card { margin-top: 12px; }
+    @media (max-width: 560px) { .mh-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; } .mh-chip { flex: none; } .mh-month-sub:has(> [hidden]) { display: none; } .big-total { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .big-total b { font-size: 1.02rem; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">महीने का हिसाब: दूध, कामवाली, अख़बार</h1>
     <p class="edu-intro no-print" data-i18n="intro">दूध, अख़बार, कामवाली, खाना बनाने वाली, ड्राइवर, पानी के कैन और टिफ़िन का महीने का हिसाब रखें। बस वे दिन छुएँ जिनमें कुछ अलग हुआ — बिल, बकाया और बाकी रकम अपने आप बन जाती है।</p>
-    <p class="callout small no-print" data-i18n="privacy">🔒 आपका हिसाब सिर्फ़ इसी फ़ोन या कंप्यूटर में रहता है। कुछ भी अपलोड नहीं होता, कोई साइन-अप नहीं। कॉपी रखने के लिए “बैकअप फ़ाइल” दबाएँ।</p>
+    <p class="callout small no-print" data-i18n="privacy" data-edu-pane="how">🔒 आपका हिसाब सिर्फ़ इसी फ़ोन या कंप्यूटर में रहता है। कुछ भी अपलोड नहीं होता, कोई साइन-अप नहीं। कॉपी रखने के लिए “बैकअप फ़ाइल” दबाएँ।</p>
     <div class="callout accent no-print sample-box" id="sampleNote" hidden>
       <p data-i18n="sample_note">यह एक बनावटी उदाहरण वाला महीना है, सिर्फ़ यह दिखाने के लिए कि यह कैसे काम करता है। आपके पहले बदलाव के साथ ही यह मिट जाएगा।</p>
       <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample">उदाहरण हटाएँ और शुरू करें</button>
@@ -172,7 +175,7 @@
       <div class="mh-month-sub"><button class="btn btn-sm btn-ghost" id="btnToday" type="button" data-i18n="this_month">इस महीने पर जाएँ</button></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_items">
       <div class="mh-head">
         <h3 data-i18n="h_items">इस महीने की चीज़ें</h3>
         <button class="btn btn-primary" id="btnAdd" type="button" data-i18n="add_item">+ चीज़ जोड़ें</button>
@@ -182,7 +185,7 @@
       <div id="inactive" class="inactive small" hidden></div>
     </section>
 
-    <section class="card stack no-print" id="itemCard" hidden>
+    <section class="card stack no-print" id="itemCard" data-edu-view="h_items" hidden>
       <div>
         <h3 class="it-title"><span id="itName" class="no-i18n"></span> <span class="badge accent" id="itEx" data-i18n="badge_example" hidden>उदाहरण</span></h3>
         <p class="it-plan muted small" id="itPlan"></p>
@@ -234,7 +237,7 @@
       </details>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_summary">महीने का सार</h3>
       <div class="big-total" aria-live="polite">
         <div><span data-i18n="c_bill">इस महीने</span><b class="num" id="totBill"></b></div>
@@ -250,7 +253,7 @@
       </div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_data">
       <h3 data-i18n="h_data">आपका डेटा</h3>
       <label class="field" style="max-width:420px"><span data-i18n="f_house">बिल पर घर का नाम (चाहें तो)</span><input type="text" id="inHouse" class="no-i18n" maxlength="50" autocomplete="off" data-i18n-placeholder="ph_house"></label>
       <div class="act-row">

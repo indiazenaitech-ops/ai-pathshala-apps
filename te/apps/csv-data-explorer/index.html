@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/csv-data-explorer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/csv-data-explorer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/csv-data-explorer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/te/apps/csv-data-explorer/">
@@ -121,6 +122,11 @@
     .dx-colpick { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); max-height: 50vh; overflow: auto; margin: 10px 0; }
     .dx-colpick label { font-weight: 500; overflow-wrap: anywhere; }
     @media (max-width: 480px) { .dx-corr td button { width: 44px; height: 40px; font-size: .76rem; } }
+    @media screen and (max-width: 899px) {
+      .dx-stats { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 2px 14px; font-size: .95rem; } .dx-stats dt { overflow-wrap: anywhere; }
+      .dx-privacy { margin: 0 0 8px; font-size: .84rem; } .dx-drop { padding: 12px; } .dx-drop-ic { display: none; }
+      #ds-area > .card { padding: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -152,7 +158,7 @@
       </dl>
     </details>
 
-    <section class="card stack no-print" aria-labelledby="h-load">
+    <section class="card stack no-print" data-edu-view="load_title" aria-labelledby="h-load">
       <h2 id="h-load" class="sr-only" data-i18n="load_title">డేటా తెరవండి</h2>
       <div class="dx-drop" id="drop">
         <div class="dx-drop-ic" aria-hidden="true">📂</div>
@@ -178,7 +184,7 @@
 
     <div id="msg" class="callout warning" role="alert" hidden style="margin-bottom:16px"></div>
 
-    <div id="ds-area" hidden>
+    <div id="ds-area" data-edu-view="v_data" hidden>
       <section class="card">
         <div class="dx-sum-head">
           <div style="min-width:0">

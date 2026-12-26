@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ai-around-us/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ai-around-us/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ai-around-us/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/ai-around-us/">
@@ -229,6 +230,20 @@
       .ws-sum ul { margin: 4px 0; padding-inline-start: 20px; }
       .ws-table tr { break-inside: avoid; }
     }
+    @media (max-width: 899px) {
+      .topline { margin-bottom: 8px; gap: 4px 10px; }
+      #rounds { display: none; }
+      .play-actions { gap: 8px; }
+    }
+    @media (max-width: 560px) {
+      #panel-play { padding: 10px; }
+      .tray-wrap { padding: 8px; } .tray-label { margin-bottom: 6px; }
+      .tray { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .sort-card { padding: 4px 6px; gap: 7px; min-height: 50px; border-radius: 10px; } .sort-card .emo { font-size: 1.35rem; } .sort-card .nm { line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+      .bin { min-height: 84px; padding: 6px; border-width: 2px; } .bin-body { min-height: 30px; } .bin-head { min-height: 44px; } .bin-empty { padding: 2px; }
+      .play-actions .status { flex-basis: 100%; }
+    }
+    @media (max-width: 560px) { .tray-label { display: none; } .bins { gap: 8px; } }
   </style>
 </head>
 <body>
@@ -251,7 +266,7 @@
 
       <!-- PLAY -->
       <section class="card stack" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
-        <p class="hint muted"><span aria-hidden="true">👆</span><span data-i18n="play_hint">प्रत्येक कार्ड ओढून एका पेटीत टाका, किंवा कार्डवर टॅप करा आणि मग पेटीवर टॅप करा.</span></p>
+        <p data-edu-pane="how" class="hint muted"><span aria-hidden="true">👆</span><span data-i18n="play_hint">प्रत्येक कार्ड ओढून एका पेटीत टाका, किंवा कार्डवर टॅप करा आणि मग पेटीवर टॅप करा.</span></p>
         <div class="tray-wrap" id="tray-wrap">
           <p class="tray-label" data-i18n="tray_label">लावायची कार्डे</p>
           <div class="tray" id="tray"></div>
@@ -295,7 +310,7 @@
       </section>
 
       <!-- SUMMARY -->
-      <section class="card stack" id="summary" style="margin-top:16px">
+      <section data-edu-pane="how" class="card stack" id="summary" style="margin-top:16px">
         <h2 data-i18n="sum_title">एखाद्या गोष्टीला AI काय बनवते?</h2>
         <div class="sum-grid">
           <div class="sum-pt"><div class="emo" aria-hidden="true">📚</div><h3 data-i18n="tag_learn">डेटामधून शिकते</h3><p data-i18n="sum_learn">खूप उदाहरणे पाहून ते अधिक चांगले होते: फोटो, आवाज, क्लिक किंवा मेसेज.</p></div>

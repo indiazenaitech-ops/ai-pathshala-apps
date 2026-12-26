@@ -342,7 +342,7 @@
   function startEditMember(id) {
     var m = member(cur(), id); if (!m) return;
     memEdit = id; ui.memName.value = mName(m); ui.memUpi.value = m.upi || ''; showMsg(ui.memMsg, '');
-    renderMembers(); ui.memName.focus();
+    renderMembers(); EDU.pane.reveal(ui.memName); ui.memName.focus();
   }
   function cancelEditMember() { memEdit = null; ui.memName.value = ''; ui.memUpi.value = ''; showMsg(ui.memMsg, ''); renderMembers(); }
   ui.memCancel.addEventListener('click', cancelEditMember);

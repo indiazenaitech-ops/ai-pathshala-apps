@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/monthly-hisab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/monthly-hisab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/monthly-hisab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/monthly-hisab/">
@@ -151,13 +152,15 @@
       @page { size: A4 portrait; margin: 10mm; }
       #printSum { font-size: 10pt; }
     }
+    main > .card + .card, .sample-box + .card { margin-top: 12px; }
+    @media (max-width: 560px) { .mh-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; } .mh-chip { flex: none; } .mh-month-sub:has(> [hidden]) { display: none; } .big-total { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .big-total b { font-size: 1.02rem; } }
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">മാസക്കണക്ക്: പാൽ, ജോലിക്കാരി, പത്രം</h1>
     <p class="edu-intro no-print" data-i18n="intro">പാൽ, പത്രം, വീട്ടുജോലിക്കാരി, പാചകക്കാരി, ഡ്രൈവർ, വെള്ളത്തിന്റെ കാൻ, ടിഫിൻ എന്നിവയുടെ മാസക്കണക്ക് സൂക്ഷിക്കൂ. വ്യത്യാസമുള്ള ദിവസങ്ങൾ മാത്രം തൊട്ടാൽ മതി — ബിൽ, കുടിശ്ശിക, ബാക്കി എല്ലാം തനിയെ കണക്കാകും.</p>
-    <p class="callout small no-print" data-i18n="privacy">🔒 നിങ്ങളുടെ കണക്ക് ഈ ഫോണിലോ കമ്പ്യൂട്ടറിലോ മാത്രം. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല, സൈൻ-അപ്പ് ഇല്ല. പകർപ്പ് സൂക്ഷിക്കാൻ “ബാക്കപ്പ് ഫയൽ” അമർത്തൂ.</p>
+    <p class="callout small no-print" data-i18n="privacy" data-edu-pane="how">🔒 നിങ്ങളുടെ കണക്ക് ഈ ഫോണിലോ കമ്പ്യൂട്ടറിലോ മാത്രം. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല, സൈൻ-അപ്പ് ഇല്ല. പകർപ്പ് സൂക്ഷിക്കാൻ “ബാക്കപ്പ് ഫയൽ” അമർത്തൂ.</p>
     <div class="callout accent no-print sample-box" id="sampleNote" hidden>
       <p data-i18n="sample_note">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് കാണിക്കാൻ മാത്രമുള്ള ഒരു സാങ്കൽപ്പിക ഉദാഹരണ മാസമാണ്. നിങ്ങൾ ആദ്യ മാറ്റം വരുത്തുമ്പോൾ തന്നെ ഇത് മായും.</p>
       <button class="btn btn-sm" id="btnClearSample" type="button" data-i18n="clear_sample">ഉദാഹരണം മായ്ച്ച് തുടങ്ങൂ</button>
@@ -172,7 +175,7 @@
       <div class="mh-month-sub"><button class="btn btn-sm btn-ghost" id="btnToday" type="button" data-i18n="this_month">ഈ മാസത്തിലേക്ക് പോകൂ</button></div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_items">
       <div class="mh-head">
         <h3 data-i18n="h_items">ഈ മാസത്തെ ഇനങ്ങൾ</h3>
         <button class="btn btn-primary" id="btnAdd" type="button" data-i18n="add_item">+ ഇനം ചേർക്കൂ</button>
@@ -182,7 +185,7 @@
       <div id="inactive" class="inactive small" hidden></div>
     </section>
 
-    <section class="card stack no-print" id="itemCard" hidden>
+    <section class="card stack no-print" id="itemCard" data-edu-view="h_items" hidden>
       <div>
         <h3 class="it-title"><span id="itName" class="no-i18n"></span> <span class="badge accent" id="itEx" data-i18n="badge_example" hidden>ഉദാഹരണം</span></h3>
         <p class="it-plan muted small" id="itPlan"></p>
@@ -234,7 +237,7 @@
       </details>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_summary">
       <h3 data-i18n="h_summary">മാസ സംഗ്രഹം</h3>
       <div class="big-total" aria-live="polite">
         <div><span data-i18n="c_bill">ഈ മാസം</span><b class="num" id="totBill"></b></div>
@@ -250,7 +253,7 @@
       </div>
     </section>
 
-    <section class="card stack no-print">
+    <section class="card stack no-print" data-edu-view="h_data">
       <h3 data-i18n="h_data">നിങ്ങളുടെ ഡാറ്റ</h3>
       <label class="field" style="max-width:420px"><span data-i18n="f_house">ബില്ലിൽ വീടിന്റെ പേര് (വേണമെങ്കിൽ)</span><input type="text" id="inHouse" class="no-i18n" maxlength="50" autocomplete="off" data-i18n-placeholder="ph_house"></label>
       <div class="act-row">

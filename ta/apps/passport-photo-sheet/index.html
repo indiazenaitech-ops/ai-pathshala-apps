@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/passport-photo-sheet/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/passport-photo-sheet/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/passport-photo-sheet/">
@@ -59,6 +60,7 @@
       #printBox { display: block !important; margin: 0; padding: 0; }
       #printBox img { display: block; margin: 0; }
     }
+    .grid-2 + .card { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -66,10 +68,10 @@
 <h1 class="edu-static-title" id="edu-static-title">பாஸ்போர்ட் புகைப்படத் தாள்</h1>
     <p class="edu-intro" data-i18n="intro">ஒரு புகைப்படத்திலிருந்து பாஸ்போர்ட் அளவு படங்கள் கொண்ட, அச்சிடத் தயாரான தாளை உருவாக்குங்கள். உங்கள் படம் இந்தச் சாதனத்திலேயே இருக்கும்; எங்கும் பதிவேற்றப்படாது.</p>
 
-    <div class="callout warning" id="rulesNote" data-i18n="rules_note">ஒவ்வொரு படிவத்துக்கும் புகைப்பட விதிகள் வேறுபடும் (அளவு, பின்னணி, முகம் எவ்வளவு பெரிதாக இருக்க வேண்டும்). உங்கள் படிவத்தின் அதிகாரப்பூர்வ அறிவிப்பைக் கட்டாயம் படித்து, அதில் கேட்கப்பட்ட அளவையே தேர்ந்தெடுங்கள். இந்தக் கருவி நீங்கள் தேர்ந்தெடுக்கும் அளவில் மட்டுமே அச்சிடும்.</div>
+    <div class="callout warning" id="rulesNote" data-i18n="rules_note" data-edu-pane="how">ஒவ்வொரு படிவத்துக்கும் புகைப்பட விதிகள் வேறுபடும் (அளவு, பின்னணி, முகம் எவ்வளவு பெரிதாக இருக்க வேண்டும்). உங்கள் படிவத்தின் அதிகாரப்பூர்வ அறிவிப்பைக் கட்டாயம் படித்து, அதில் கேட்கப்பட்ட அளவையே தேர்ந்தெடுங்கள். இந்தக் கருவி நீங்கள் தேர்ந்தெடுக்கும் அளவில் மட்டுமே அச்சிடும்.</div>
 
     <div class="grid-2">
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_photo">
         <h2 class="pps-h" data-i18n="crop_title">1. படமும் வெட்டுதலும்</h2>
         <div class="row">
           <button class="btn btn-primary" id="choose" data-i18n="choose_photo">படத்தைத் தேர்ந்தெடு</button>
@@ -86,10 +88,10 @@
           <button class="btn btn-sm btn-ghost" id="recenter" data-i18n="recenter">நடுவில்</button>
         </div>
         <p class="muted small" data-i18n="crop_hint">படத்தை இழுத்து நகர்த்துங்கள். ஜூம் செய்ய ஸ்லைடரைப் பயன்படுத்துங்கள். முகம் புள்ளிக்கோட்டு வட்டத்துக்குள் இருக்கட்டும்; தலைக்கு மேலே சிறிது இடம் விடுங்கள்.</p>
-        <p class="muted small" data-i18n="bg_hint">பின்னணி உங்கள் படத்தில் உள்ளபடியே இருக்கும். வெற்றுப் பின்னணி வேண்டுமானால் முதலில் இந்தத் தளத்தின் Background Remover கருவியைப் பயன்படுத்தி, படத்தைச் சேமித்து, பிறகு இங்கே திறக்கவும்.</p>
+        <p class="muted small" data-i18n="bg_hint" data-edu-pane="how">பின்னணி உங்கள் படத்தில் உள்ளபடியே இருக்கும். வெற்றுப் பின்னணி வேண்டுமானால் முதலில் இந்தத் தளத்தின் Background Remover கருவியைப் பயன்படுத்தி, படத்தைச் சேமித்து, பிறகு இங்கே திறக்கவும்.</p>
       </section>
 
-      <section class="card stack">
+      <section class="card stack" data-edu-view="v_sheet">
         <h2 class="pps-h" data-i18n="size_title">2. பட அளவு</h2>
         <div class="pps-opts" id="sizeOpts" role="group" data-i18n-aria-label="size_title">
           <button class="chip" data-size="35x45" data-i18n="size_35x45">35 × 45 மிமீ</button>
@@ -111,11 +113,11 @@
 
         <label class="check"><input type="checkbox" id="optBorder"> <span data-i18n="opt_border">ஒவ்வொரு படத்தையும் சுற்றி வெள்ளை ஓரம்</span></label>
         <label class="check"><input type="checkbox" id="optCut"> <span data-i18n="opt_cut">வெட்டுவதற்கான மெல்லிய கோடுகள்</span></label>
-        <p class="muted small" data-i18n="privacy_note">தனிப்பட்டது: எல்லாம் உங்கள் உலாவிக்குள்ளேயே உருவாகிறது. எதுவும் எங்கும் அனுப்பப்படாது.</p>
+        <p class="muted small" data-i18n="privacy_note" data-edu-pane="how">தனிப்பட்டது: எல்லாம் உங்கள் உலாவிக்குள்ளேயே உருவாகிறது. எதுவும் எங்கும் அனுப்பப்படாது.</p>
       </section>
     </div>
 
-    <section class="card stack">
+    <section class="card stack" data-edu-view="v_sheet">
       <h2 class="pps-h" data-i18n="sheet_title">4. உங்கள் தாள்</h2>
       <p id="countLine" aria-live="polite"><strong id="countText"></strong></p>
       <p class="muted small" id="pxLine"></p>
@@ -127,7 +129,7 @@
         <button class="btn btn-accent" id="printBtn" data-i18n="print_sheet">தாளை அச்சிடு</button>
         <button class="btn btn-ghost" id="resetBtn" data-i18n="reset"></button>
       </div>
-      <div class="callout" data-i18n="print_tip">அச்சிடும்போது &quot;Actual size&quot; அல்லது &quot;Scale 100%&quot; என்பதையும் அதே தாள் அளவையும் தேர்ந்தெடுங்கள். &quot;Fit to page&quot; வேண்டாம்; இல்லையெனில் படங்கள் தவறான அளவில் வரும். போட்டோ கடையில், தாளை வெட்டாமல் முழுமையாக அச்சிடச் சொல்லுங்கள்.</div>
+      <div class="callout" data-i18n="print_tip" data-edu-pane="how">அச்சிடும்போது &quot;Actual size&quot; அல்லது &quot;Scale 100%&quot; என்பதையும் அதே தாள் அளவையும் தேர்ந்தெடுங்கள். &quot;Fit to page&quot; வேண்டாம்; இல்லையெனில் படங்கள் தவறான அளவில் வரும். போட்டோ கடையில், தாளை வெட்டாமல் முழுமையாக அச்சிடச் சொல்லுங்கள்.</div>
     </section>
 
     <details class="card">

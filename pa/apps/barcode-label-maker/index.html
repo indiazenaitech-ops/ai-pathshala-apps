@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/barcode-label-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/barcode-label-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/barcode-label-maker/">
@@ -53,6 +54,14 @@
     .num-mm { max-width: 110px; }
     .stick { position: sticky; top: 70px; }
     @media (max-width: 860px) { .stick { position: static; } }
+    @media (max-width: 899px) {
+      .layout > .stack > #productCard > .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #productCard { padding: 12px 14px; } #previewCard { padding: 12px 14px; } .layout { gap: 12px; }
+      #sheetCard { margin-top: 0 !important; }
+    }
+    /* the label itself stays in sight while the lines that are the same on every label change */
+    @media screen { .layout:has(#commonCard:not(.edu-view-off)) #previewCard { display: block !important; } .layout .stack { margin: 0; } .layout .stack > * { margin-top: 0; } .layout .stack > * + #commonCard { margin-top: 14px; } .layout .edu-view-off + #commonCard { margin-top: 0 !important; } #sheetCard { margin-top: 0 !important; } }
+    @media screen and (min-width: 900px) { .stick { top: 126px; } }
 
     /* ---------- one label (physical size in mm; always black on white like paper) ---------- */
     .lbl { box-sizing: border-box; display: flex; gap: 1mm; overflow: hidden; background: #fff; color: #000; line-height: 1.18; font-family: var(--font); }
@@ -118,14 +127,14 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ਬਾਰਕੋਡ ਅਤੇ MRP ਲੇਬਲ ਮੇਕਰ</h1>
     <p class="edu-intro" data-i18n="intro">ਆਪਣੀ ਦੁਕਾਨ ਜਾਂ ਛੋਟੇ ਬ੍ਰਾਂਡ ਲਈ ਬਾਰਕੋਡ ਵਾਲੇ ਕੀਮਤ ਲੇਬਲ ਬਣਾਓ: EAN-13 (ਚੈੱਕ ਡਿਜਿਟ ਆਪਣੇ-ਆਪ ਜੁੜਦਾ ਹੈ) ਜਾਂ Code 128, ਨਾਲ MRP, ਸ਼ੁੱਧ ਮਾਤਰਾ, ਬੈਚ, FSSAI ਅਤੇ ਨਿਰਮਾਤਾ ਦਾ ਪਤਾ। A4 ਲੇਬਲ ਸ਼ੀਟ ਜਾਂ ਲੇਬਲ ਰੋਲ ਉੱਤੇ ਪ੍ਰਿੰਟ ਕਰੋ, ਜਾਂ PNG ਸੇਵ ਕਰੋ।</p>
-    <p class="privacy muted"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੇ ਪ੍ਰੋਡਕਟ ਅਤੇ CSV ਫ਼ਾਈਲਾਂ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ; ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।</span></p>
+    <p class="privacy muted" data-edu-pane="how"><span class="lock" aria-hidden="true">🔒</span><span data-i18n="privacy_line">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੇ ਪ੍ਰੋਡਕਟ ਅਤੇ CSV ਫ਼ਾਈਲਾਂ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ; ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।</span></p>
 
     <div class="layout">
       <div class="stack" style="margin:0">
-        <section class="card" id="productCard">
+        <section class="card" id="productCard" data-edu-view="h_product">
           <h2>📦 <span data-i18n="h_product">1. ਪ੍ਰੋਡਕਟ</span></h2>
           <div class="field">
             <span data-i18n="type_label">ਬਾਰਕੋਡ ਦੀ ਕਿਸਮ</span>
@@ -156,7 +165,7 @@
           <p class="small muted mb0" id="editNote" hidden style="margin-top:8px"></p>
         </section>
 
-        <section class="card" id="commonCard">
+        <section class="card" id="commonCard" data-edu-view="h_common">
           <h2>🏷️ <span data-i18n="h_common">2. ਹਰ ਲੇਬਲ ਉੱਤੇ ਇੱਕੋ ਜਿਹਾ</span></h2>
           <p class="small muted" data-i18n="common_hint">ਜਿਹੜੀ ਲਾਈਨ ਲੇਬਲ ਉੱਤੇ ਨਹੀਂ ਚਾਹੀਦੀ, ਉਸਦਾ ਖ਼ਾਨਾ ਖ਼ਾਲੀ ਛੱਡੋ।</p>
           <div class="fgrid">
@@ -180,7 +189,7 @@
         </section>
       </div>
 
-      <section class="card stick" id="previewCard">
+      <section class="card stick" id="previewCard" data-edu-view="h_product">
         <h2>👀 <span data-i18n="h_preview">ਲੇਬਲ ਦੀ ਝਲਕ</span></h2>
         <div class="lp-wrap"><div class="lp-box" id="labelPreview" aria-live="polite"></div></div>
         <p class="small muted" id="labelSize" style="margin:8px 0 0;text-align:center"></p>
@@ -191,7 +200,7 @@
       </section>
     </div>
 
-    <section class="card" id="sheetCard" style="margin-top:16px">
+    <section class="card" id="sheetCard" data-edu-view="h_sheet" style="margin-top:16px">
       <h2>🖨️ <span data-i18n="h_sheet">3. ਲੇਬਲ ਸ਼ੀਟ ਅਤੇ ਪ੍ਰਿੰਟ</span></h2>
       <div class="field">
         <span data-i18n="preset_label">ਲੇਬਲ ਪੇਪਰ</span>
@@ -240,7 +249,7 @@
         <button type="button" class="btn btn-ghost" id="btnSampleCsv">📄 <span data-i18n="sample_csv">ਨਮੂਨਾ CSV</span></button>
         <button type="button" class="btn btn-ghost" id="btnClear">🗑️ <span data-i18n="clear_list">ਸੂਚੀ ਖ਼ਾਲੀ ਕਰੋ</span></button>
       </div>
-      <p class="small muted" data-i18n="csv_hint" style="margin-top:8px">CSV ਦੇ ਕਾਲਮ: name, code, mrp, qty (ਅਤੇ ਚਾਹੋ ਤਾਂ batch, copies)। Excel ਵਿੱਚ: File → Save As → CSV।</p>
+      <p class="small muted" data-edu-pane="how" data-i18n="csv_hint">CSV ਦੇ ਕਾਲਮ: name, code, mrp, qty (ਅਤੇ ਚਾਹੋ ਤਾਂ batch, copies)। Excel ਵਿੱਚ: File → Save As → CSV।</p>
 
       <div class="callout accent" style="margin-top:14px">
         <p class="tip100 mb0" data-i18n="tip_100">ਪ੍ਰਿੰਟ ਕਰਦੇ ਸਮੇਂ Scale 100% (ਜਾਂ &quot;Actual size&quot;) ਚੁਣੋ, &quot;Fit to page&quot; ਅਤੇ ਹੈਡਰ/ਫ਼ੁੱਟਰ ਬੰਦ ਕਰੋ। ਪਹਿਲਾਂ ਸਾਦੇ ਕਾਗ਼ਜ਼ ਉੱਤੇ ਟੈਸਟ ਕਰੋ: ਉਸਨੂੰ ਲੇਬਲ ਸ਼ੀਟ ਦੇ ਪਿੱਛੇ ਰੱਖ ਕੇ ਰੋਸ਼ਨੀ ਵਿੱਚ ਮਿਲਾਓ।</p>

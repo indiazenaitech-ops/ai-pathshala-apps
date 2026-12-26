@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/text-to-handwriting/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/text-to-handwriting/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/text-to-handwriting/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/text-to-handwriting/">
@@ -85,6 +86,7 @@
       #print-pages .pp img { width: 100%; height: 100%; object-fit: contain; }
       #print-pages .pp:last-child { break-after: auto; page-break-after: auto; }
     }
+    @media (max-width: 899px) { .th-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 0; } .th-form { display: contents; } .th-form > .card { padding: 12px; } .th-form > .card + .card { order: 3; margin-top: 0; } .th-preview { order: 2; } .th-preview .card { padding: 12px; } .paper-wrap { padding: 6px; } #page { width: auto; max-width: 100%; max-height: calc(var(--edu-h) * .6); } #txt { height: calc(var(--edu-h) * .42); } }
   </style>
 </head>
 <body>
@@ -105,7 +107,7 @@
 
     <div class="th-layout no-print">
       <section class="th-form">
-        <div class="card">
+        <div class="card" data-edu-view="vw_write">
           <div class="field">
             <label for="txt" data-i18n="lbl_text">तुमचा मजकूर</label>
             <textarea id="txt" class="no-i18n" rows="8" maxlength="20000" spellcheck="false" dir="auto" data-i18n-placeholder="ph_text"></textarea>
@@ -123,7 +125,7 @@
           <p class="hint" data-i18n="hint_head">शीर्षक किंवा तारीख नको असेल तर हे रिकामे ठेवा.</p>
         </div>
 
-        <div class="card">
+        <div class="card" data-edu-view="sec_preview">
           <h2 data-i18n="sec_look">कागद आणि पेन</h2>
           <fieldset>
             <legend data-i18n="lbl_paper">कागद</legend>
@@ -164,7 +166,7 @@
         </div>
       </section>
 
-      <section class="th-preview">
+      <section class="th-preview" data-edu-view="sec_preview">
         <div class="card">
           <div class="head-row">
             <h2 data-i18n="sec_preview">तुमचे पान</h2>
@@ -184,7 +186,7 @@
             <button type="button" class="btn" id="print"><span aria-hidden="true">🖨</span> <span data-i18n="btn_print">प्रिंट / PDF म्हणून सेव्ह करा</span></button>
             <button type="button" class="btn btn-danger" id="reset" data-i18n="reset"></button>
           </div>
-          <div class="th-notes">
+          <div class="th-notes" data-edu-pane="how">
             <p class="callout small" id="font-note"></p>
             <p class="callout accent small" data-i18n="note_honest">हे सरावाच्या नोट्स आणि सर्जनशील कामासाठी आहे. शाळेत स्वतः लिहिलेले कामच जमा करा.</p>
             <p class="muted tiny" data-i18n="note_private">तुमचा मजकूर याच डिव्हाइसवर राहतो. काहीही अपलोड होत नाही.</p>

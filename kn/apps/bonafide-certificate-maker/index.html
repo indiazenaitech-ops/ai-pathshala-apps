@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/bonafide-certificate-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/bonafide-certificate-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/bonafide-certificate-maker/">
@@ -38,12 +39,12 @@
   <style>
     .bcm-priv { margin: 0 0 10px; }
     .bcm-priv .badge { white-space: normal; font-size: .84rem; padding: 5px 10px; line-height: 1.4; }
-    .bcm-honest { margin: 0 0 14px; }
+    .bcm-honest { margin: 0; }
     .bcm-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 980px) {
       .bcm-split { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "form preview"; }
       .bcm-form { grid-area: form; }
-      .bcm-preview { grid-area: preview; position: sticky; top: 10px; }
+      .bcm-preview { grid-area: preview; position: sticky; top: calc(var(--edu-head) + 10px); }
       .bcm-preview .pv-wrap { max-width: min(100%, calc((100vh - 150px) * 0.707)); margin-inline: auto; }
     }
     .bcm-split h2 { font-size: 1.08rem; margin: 0; }
@@ -143,14 +144,13 @@
   </style>
 </head>
 <body>
-  <main id="app">
+  <main id="app" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ಬೋನಫೈಡ್ ಪ್ರಮಾಣಪತ್ರ ಮೇಕರ್</h1>
     <p class="edu-intro" data-i18n="intro">ಶಾಲೆ ಅಥವಾ ಕಾಲೇಜು ಕಚೇರಿಗಾಗಿ: ಒಂದು ಚಿಕ್ಕ ಫಾರ್ಮ್ ಒಮ್ಮೆ ತುಂಬಿ, ನಿಮ್ಮ ಲೆಟರ್‌ಹೆಡ್‌ನಲ್ಲಿ ಸರಿಯಾದ ಪದಗಳ ಬೋನಫೈಡ್, ಚಾರಿತ್ರ್ಯ, ವ್ಯಾಸಂಗ, ನಡತೆ, ಜನ್ಮ ದಿನಾಂಕ, ಶುಲ್ಕ, ಮಾಧ್ಯಮ, ಹಾಜರಾತಿ ಅಥವಾ ನಿರಾಕ್ಷೇಪಣಾ ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ; ಮುದ್ರಣ, ಸಹಿ ಮತ್ತು ಮೊಹರಿಗೆ ಸಿದ್ಧ. ಪ್ರಮಾಣಪತ್ರ 12 ಭಾಷೆಗಳಲ್ಲಿ ಯಾವುದರಲ್ಲಾದರೂ ಇರಬಹುದು.</p>
     <p class="bcm-priv"><span class="badge success" data-i18n="privacy">ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ. ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</span></p>
-    <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ಗಮನಿಸಿ:</strong> <span data-i18n="honest">ಶಾಲೆಯೇ ತನ್ನ ದಾಖಲೆಗಳ ಆಧಾರದಲ್ಲಿ ನೀಡಿ, ಸಹಿ ಮಾಡಿ, ಮೊಹರು ಹಾಕಿದಾಗ ಮಾತ್ರ ಪ್ರಮಾಣಪತ್ರ ಮಾನ್ಯ. ಈ ಉಪಕರಣ ಶಾಲಾ ಕಚೇರಿಗಾಗಿ ಪದಗಳನ್ನು ಮಾತ್ರ ಜೋಡಿಸಿ ಕೊಡುತ್ತದೆ.</span></div>
 
     <div class="bcm-split">
-      <section class="bcm-preview stack" id="previewCol" aria-labelledby="hPreview">
+      <section class="bcm-preview stack" id="previewCol" data-edu-view="h_preview" aria-labelledby="hPreview">
         <h2 id="hPreview" data-i18n="h_preview">ಮುನ್ನೋಟ</h2>
         <div id="sampleBanner" class="callout accent" role="note" hidden><span data-i18n="sample_banner">ಮಾದರಿ ವಿವರ ತೋರಿಸಲಾಗಿದೆ (ಕಾಲ್ಪನಿಕ ಶಾಲೆ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ). ನಿಮ್ಮ ವಿವರ ಬರೆದರೆ ಮಾದರಿ ಹೋಗುತ್ತದೆ.</span></div>
         <div class="bcm-actions">
@@ -163,11 +163,12 @@
         <p id="blankNote" class="muted small" hidden data-i18n="blank_note">__________ ಎಂಬ ಗೆರೆಗಳು ಇನ್ನೂ ಖಾಲಿ ಇವೆ. ಅವನ್ನು ಫಾರ್ಮ್‌ನಲ್ಲಿ ತುಂಬಿ, ಅಥವಾ ಮುದ್ರಿಸಿದ ನಂತರ ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ.</p>
         <p id="fitNote" class="muted small" hidden data-i18n="fit_note">ಎಲ್ಲವೂ ಒಂದೇ ಪುಟದಲ್ಲಿ ಬರಲು ಅಕ್ಷರಗಳನ್ನು ಸ್ವಲ್ಪ ಚಿಕ್ಕದು ಮಾಡಲಾಗಿದೆ.</p>
         <div id="overNote" class="callout danger" role="alert" hidden><span data-i18n="fit_over">ಈ ಪ್ರಮಾಣಪತ್ರ ಪುಟದಲ್ಲಿ ಹಿಡಿಸುತ್ತಿಲ್ಲ. A5 ಬದಲು A4 ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ವಿಳಾಸ, ಶುಲ್ಕದ ಸಾಲುಗಳು ಅಥವಾ ತರಗತಿ ಪಟ್ಟಿಯನ್ನು ಚಿಕ್ಕದು ಮಾಡಿ.</span></div>
+        <div class="callout warning bcm-honest" role="note"><strong data-i18n="honest_t">ಗಮನಿಸಿ:</strong> <span data-i18n="honest">ಶಾಲೆಯೇ ತನ್ನ ದಾಖಲೆಗಳ ಆಧಾರದಲ್ಲಿ ನೀಡಿ, ಸಹಿ ಮಾಡಿ, ಮೊಹರು ಹಾಕಿದಾಗ ಮಾತ್ರ ಪ್ರಮಾಣಪತ್ರ ಮಾನ್ಯ. ಈ ಉಪಕರಣ ಶಾಲಾ ಕಚೇರಿಗಾಗಿ ಪದಗಳನ್ನು ಮಾತ್ರ ಜೋಡಿಸಿ ಕೊಡುತ್ತದೆ.</span></div>
       </section>
 
       <section class="bcm-form stack" id="formCol">
         <!-- 1. which certificate -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_cert">ಪ್ರಮಾಣಪತ್ರ</h2>
           <label class="field" for="type"><span data-i18n="f_type">ಪ್ರಮಾಣಪತ್ರದ ಬಗೆ</span>
             <select id="type" data-b="doc.type">
@@ -189,7 +190,7 @@
         </div>
 
         <!-- 2. the student -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_student">
           <h2 data-i18n="h_student">ವಿದ್ಯಾರ್ಥಿ</h2>
           <div class="bcm-grid">
             <label class="field full" for="st_name"><span data-i18n="f_name">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</span><input id="st_name" type="text" maxlength="80" autocomplete="off" class="no-i18n" data-b="st.name"></label>
@@ -214,7 +215,7 @@
         </div>
 
         <!-- 3. details for this kind of certificate -->
-        <div class="card stack" id="typeCard">
+        <div class="card stack" id="typeCard" data-edu-view="h_cert">
           <h2 data-i18n="h_type_details">ಈ ಪ್ರಮಾಣಪತ್ರದ ವಿವರ</h2>
           <div class="bcm-grid" data-show="bonafide">
             <label class="field full" for="x_purpose"><span data-i18n="f_purpose">ಉದ್ದೇಶ (ಯಾವುದಕ್ಕೆ ಬೇಕು)</span>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- 4. the school (saved once) -->
-        <details class="card" id="schoolCard">
+        <details class="card" id="schoolCard" data-edu-view="kind_school" open>
           <summary><h2 data-i18n="h_school">ಶಾಲೆ ಅಥವಾ ಕಾಲೇಜಿನ ವಿವರ</h2></summary>
           <div class="stack" style="margin-top:10px">
             <p class="muted small mt0" data-i18n="school_hint">ಇವನ್ನು ಒಮ್ಮೆ ತುಂಬಿ. ಇವು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿದು ಪ್ರತಿ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಬರುತ್ತವೆ.</p>
@@ -303,7 +304,7 @@
         </details>
 
         <!-- 5. number, date and page -->
-        <div class="card stack">
+        <div class="card stack" data-edu-view="h_cert">
           <h2 data-i18n="h_layout">ಸಂಖ್ಯೆ, ದಿನಾಂಕ ಮತ್ತು ಪುಟ</h2>
           <div class="bcm-grid">
             <label class="field" for="d_ref"><span data-i18n="f_ref">ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ</span><input id="d_ref" type="text" maxlength="40" autocomplete="off" class="no-i18n" data-b="doc.ref"></label>
@@ -318,13 +319,11 @@
             <label class="field full" for="d_topmm" data-show-if="pre"><span data-i18n="f_topmm">ನಿಮ್ಮ ಲೆಟರ್‌ಹೆಡ್‌ಗಾಗಿ ಮೇಲೆ ಖಾಲಿ ಜಾಗ (mm)</span><input id="d_topmm" type="number" min="10" max="120" step="1" inputmode="numeric" class="no-i18n" data-b="doc.topmm"></label>
           </div>
         </div>
-      </section>
-    </div>
 
     <!-- batch -->
-    <section class="card stack" id="batchCard" style="margin-top:16px">
+    <section class="card stack" id="batchCard" data-edu-view="v_many">
       <h2 data-i18n="h_batch">ಒಂದೇ ಬಾರಿಗೆ ಹಲವು ವಿದ್ಯಾರ್ಥಿಗಳು (ತರಗತಿ ಪಟ್ಟಿ)</h2>
-      <p class="muted mt0" data-i18n="batch_intro">Excel ಅಥವಾ Google Sheets ನಿಂದ ಸಾಲುಗಳನ್ನು ಅಂಟಿಸಿ, ಅಥವಾ CSV ಫೈಲ್ ತನ್ನಿ. ಮೇಲೆ ಆಯ್ಕೆ ಮಾಡಿದ ಬಗೆ, ಭಾಷೆ, ಶಾಲೆ ಮತ್ತು ಪುಟದ ಸೆಟ್ಟಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಗೆ ಒಂದು ಪ್ರಮಾಣಪತ್ರ, ಒಂದೇ ಮುದ್ರಣದಲ್ಲಿ. ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಗಳು ಕ್ರಮವಾಗಿ ಬರುತ್ತವೆ.</p>
+      <p class="muted mt0" data-i18n="batch_intro">Excel ಅಥವಾ Google Sheets ನಿಂದ ಸಾಲುಗಳನ್ನು ಅಂಟಿಸಿ, ಅಥವಾ CSV ಫೈಲ್ ತನ್ನಿ. ಆಯ್ಕೆ ಮಾಡಿದ ಬಗೆ, ಭಾಷೆ, ಶಾಲೆ ಮತ್ತು ಪುಟದ ಸೆಟ್ಟಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಗೆ ಒಂದು ಪ್ರಮಾಣಪತ್ರ, ಒಂದೇ ಮುದ್ರಣದಲ್ಲಿ. ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಗಳು ಕ್ರಮವಾಗಿ ಬರುತ್ತವೆ.</p>
       <div class="row">
         <button type="button" class="btn btn-sm" id="csvTpl"><span aria-hidden="true">⬇️</span> <span data-i18n="btn_tpl">CSV ಮಾದರಿ ಡೌನ್‌ಲೋಡ್</span></button>
         <button type="button" class="btn btn-sm" id="csvImport"><span aria-hidden="true">📂</span> <span data-i18n="btn_import">CSV ಫೈಲ್ ತನ್ನಿ</span></button>
@@ -343,7 +342,7 @@
     </section>
 
     <!-- register of issued certificates -->
-    <details class="card" id="regCard" style="margin-top:16px">
+    <details class="card" id="regCard" data-edu-view="v_many">
       <summary><strong data-i18n="h_reg">ಈ ಸಾಧನದಿಂದ ನೀಡಿದ ಪ್ರಮಾಣಪತ್ರಗಳು</strong> <span class="badge" id="regCount"></span></summary>
       <div class="stack" style="margin-top:10px">
         <p class="muted small mt0" data-i18n="reg_hint">ಸರಳ ವಹಿ: ಇದನ್ನು ಶಾಲೆಯ ಪ್ರಮಾಣಪತ್ರ ವಹಿಯಲ್ಲಿ ಬರೆಯಿರಿ ಅಥವಾ CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</p>
@@ -354,6 +353,8 @@
         </div>
       </div>
     </details>
+      </section>
+    </div>
 
     <details class="card" style="margin-top:16px">
       <summary><strong data-i18n="help_title">ಹೇಗೆ ಬಳಸುವುದು (ಶಾಲಾ ಕಚೇರಿಗಾಗಿ)</strong></summary>

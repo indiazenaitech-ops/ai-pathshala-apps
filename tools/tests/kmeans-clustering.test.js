@@ -103,6 +103,7 @@ module.exports = async function ({ page, lang, expect, log }) {
   expect((await page.$eval('#cust-note', e => e.textContent)).includes('171'), 'customer note counts the points on the board');
   //     …but dragging it really moves the centre and starts over
   await page.click('#step');
+  await page.$eval('#board', e => e.scrollIntoView({ block: 'center' }));   // the page is shorter now: Step may have left the board above the window
   s = await dbg();
   at = await boardPx(s.cents[1]);
   const to = await boardPx({ x: 12, y: 88 });

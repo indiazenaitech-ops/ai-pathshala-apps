@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/byaj-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/byaj-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/byaj-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/byaj-calculator/">
@@ -37,7 +38,9 @@
   <link rel="stylesheet" href="../../../apps/byaj-calculator/../../shared/edu.css">
   <style>
     .fgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
-    .fgrid input, .fgrid select { width: 100%; }
+    .fgrid input, .fgrid select, .fset select { width: 100%; }
+    .fgrid .fset { display: contents; } .edu-sheet .fset { display: grid; gap: 14px; }
+    @media (max-width: 560px) { .fgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .fgrid > .field:not(.half) { grid-column: 1 / -1; } .fgrid input[type="date"] { padding-inline: 8px 4px; } }
     .card + .card { margin-top: 16px; }
     #pays { display: grid; gap: 10px; }
     .pay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; }
@@ -71,13 +74,13 @@
     <section class="card">
       <div class="fgrid">
         <label class="field"><span id="l-amt"></span><input id="f-amt" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="rate">ದರ</span><input id="f-rate" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label class="field"><span data-i18n="rate">ದರ</span><select id="f-per"></select></label>
-        <label class="field"><span data-i18n="from">ಯಾವಾಗಿನಿಂದ</span><input id="f-from" type="date"></label>
-        <label class="field"><span data-i18n="till">ಯಾವಾಗಿನವರೆಗೆ</span><input id="f-till" type="date"></label>
+        <label class="field half"><span data-i18n="rate">ದರ</span><input id="f-rate" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="field half"><span data-i18n="rate">ದರ</span><select id="f-per"></select></label>
+        <label class="field half"><span data-i18n="from">ಯಾವಾಗಿನಿಂದ</span><input id="f-from" type="date"></label>
+        <label class="field half"><span data-i18n="till">ಯಾವಾಗಿನವರೆಗೆ</span><input id="f-till" type="date"></label>
         <label class="field"><span data-i18n="ioi">ಬಡ್ಡಿ ಮೇಲೆ ಬಡ್ಡಿ</span><select id="f-comp"></select></label>
-        <label class="field"><span data-i18n="count">ಸಮಯ ಎಣಿಸುವ ರೀತಿ</span><select id="f-count"></select></label>
-        <label class="field"><span data-i18n="currency">ಕರೆನ್ಸಿ</span><select id="cur" class="no-i18n"></select></label>
+        <div class="fset" data-edu-pane="settings"><label class="field"><span data-i18n="count">ಸಮಯ ಎಣಿಸುವ ರೀತಿ</span><select id="f-count"></select></label>
+        <label class="field"><span data-i18n="currency">ಕರೆನ್ಸಿ</span><select id="cur" class="no-i18n"></select></label></div>
       </div>
       <h3 data-i18n="pay_h" style="margin:18px 0 4px">ಮಧ್ಯದಲ್ಲಿ ಮರಳಿಸಿದ ಹಣ</h3><p id="pay-help" class="muted" data-i18n="pay_help" style="margin:0 0 10px">ಪ್ರತಿ ಪಾವತಿ ಮೊದಲು ಆ ದಿನದವರೆಗಿನ ಬಡ್ಡಿಗೆ, ನಂತರ ಅಸಲಿಗೆ ಹೋಗುತ್ತದೆ.</p>
       <div id="pays"></div>

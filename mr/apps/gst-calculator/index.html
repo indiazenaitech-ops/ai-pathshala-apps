@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gst-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gst-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gst-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/mr/apps/gst-calculator/">
@@ -211,13 +212,21 @@
       #print-area .pa-sign { margin-top: 36pt; text-align: end; }
       #print-area .pa-small { font-size: 9pt; color: #444; }
     }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    .gc-privacy { margin: 0 0 12px; font-size: .86rem; }
+    @media screen and (max-width: 899px) {
+      .gc-tabs { margin-bottom: 10px; gap: 6px; } .gc-tabs button { min-height: 44px; padding: 6px; }
+      .gc-panel > * + * { margin-top: 12px; } .gc-two { gap: 12px; } .gc-panel .card { padding: 12px 14px; } .gc-panel .card.stack > * + * { margin-top: 10px; }
+      #amt { min-height: 50px; font-size: 1.6rem; } .gc-opts { gap: 6px; }
+    }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">GST कॅल्क्युलेटर आणि GSTIN तपासणी</h1>
     <p class="edu-intro" data-i18n="intro">GST जोडा किंवा वजा करा, CGST, SGST आणि IGST ची विभागणी पाहा, झटपट बिल बनवा, विक्री किंमत ठरवा आणि GSTIN तपासा.</p>
-    <p class="gc-privacy no-print"><span aria-hidden="true">🔒</span><span data-i18n="privacy">इंटरनेटशिवाय चालते. तुमच्या रकमा, बिले आणि GSTIN या डिव्हाइसबाहेर कधीच जात नाहीत.</span></p>
+    <p class="gc-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span><span data-i18n="privacy">इंटरनेटशिवाय चालते. तुमच्या रकमा, बिले आणि GSTIN या डिव्हाइसबाहेर कधीच जात नाहीत.</span></p>
 
     <nav class="gc-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-calc" data-tab="calc" aria-controls="p-calc"><span class="ic" aria-hidden="true">🧮</span><span data-i18n="tab_calc">GST कॅल्क्युलेटर</span></button>
@@ -408,7 +417,7 @@
       </section>
     </section>
 
-    <section class="card no-print" style="margin-top:16px">
+    <section class="card no-print" data-edu-pane="how">
       <h2 data-i18n="rates_title">GST 2.0 नंतरचे दर (22 सप्टेंबर 2025 पासून)</h2>
       <ul class="gc-rate-list">
         <li><b>0%</b><span data-i18n="rate_0">शून्य किंवा सूट: उदा. ताजी फळे व भाज्या, दूध, वैयक्तिक आरोग्य व जीवन विमा.</span></li>

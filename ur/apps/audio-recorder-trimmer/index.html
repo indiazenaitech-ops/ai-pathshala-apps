@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/audio-recorder-trimmer/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/audio-recorder-trimmer/">
@@ -69,6 +70,7 @@
     .ar-help li { margin-bottom: 8px; }
     :root[lang="ur"] .ar-card h2 { line-height: 2; }
     [hidden] { display: none !important; }
+    .edu-views:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none !important; }        /* no sound yet: one part, no row of parts */
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
 <h1 class="edu-static-title" id="edu-static-title">آڈیو ریکارڈر اور ٹرمر</h1>
     <p class="edu-intro" data-i18n="intro">اپنی آواز ریکارڈ کریں یا کوئی آڈیو فائل کھولیں، جو حصہ چاہیے وہ کاٹیں اور ڈاؤن لوڈ کریں۔ سب کچھ آپ کے ڈیوائس پر ہوتا ہے: کچھ بھی اپ لوڈ نہیں ہوتا۔</p>
 
-    <section class="card stack ar-card" id="srcCard">
+    <section class="card stack ar-card" id="srcCard" data-edu-view="src_title">
       <h2 data-i18n="src_title">قدم 1: آواز لائیں</h2>
       <div class="ar-btns" id="srcBtns">
         <button type="button" class="btn btn-primary" id="recBtn"><span aria-hidden="true">🎙️</span> <span data-i18n="btn_record">مائیکروفون سے ریکارڈ کریں</span></button>
@@ -104,7 +106,7 @@
       <p class="ar-privacy small"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">آپ کی آواز اس ڈیوائس سے باہر نہیں جاتی۔</span></p>
     </section>
 
-    <section class="card stack ar-card" id="edCard" hidden>
+    <section class="card stack ar-card" id="edCard" data-edu-view="ed_title" hidden>
       <h2 data-i18n="ed_title">قدم 2: حصہ چنیں</h2>
       <p class="muted small" data-i18n="ed_hint" style="margin-bottom:0">آواز کی تصویر پر دونوں ہینڈل کھینچیں یا سلائیڈر چلائیں، اور بتائیں کہ آپ کا حصہ کہاں شروع اور کہاں ختم ہوتا ہے۔</p>
       <div class="ar-wavewrap">
@@ -125,7 +127,7 @@
       <div class="callout" id="edMsg" role="status" hidden></div>
     </section>
 
-    <section class="card stack ar-card" id="fxCard" hidden>
+    <section class="card stack ar-card" id="fxCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="fx_title">قدم 3: آخری بہتری (ضروری نہیں)</h2>
       <div class="ar-fx">
         <div class="field"><label for="fadeIn" data-i18n="fade_in">آہستہ شروع (فیڈ اِن)</label><select id="fadeIn"></select></div>
@@ -136,7 +138,7 @@
       <p class="muted small" data-i18n="fx_note" style="margin:0">فیڈ اور آواز کی سطح سنتے اور ڈاؤن لوڈ کرتے وقت لگتے ہیں۔ ڈاؤن لوڈ میں چنا ہوا حصہ ہوتا ہے۔</p>
     </section>
 
-    <section class="card stack ar-card" id="dlCard" hidden>
+    <section class="card stack ar-card" id="dlCard" data-edu-view="dl_title" hidden>
       <h2 data-i18n="dl_title">قدم 4: ڈاؤن لوڈ</h2>
       <div class="field">
         <label for="fileName" data-i18n="file_name">فائل کا نام</label>

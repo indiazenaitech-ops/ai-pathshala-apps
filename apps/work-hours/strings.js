@@ -685,3 +685,18 @@ window.APP_STRINGS = {
     next_month: "اگلا مہینہ"
   }
 };
+/* names of the parts of the screen */
+(function (S, add) { for (var l in add) for (var k in add[l]) S[l][k] = add[l][k]; })(window.APP_STRINGS, {
+  en: { vw_month: 'Month' },
+  hi: { vw_month: 'महीना' },
+  bn: { vw_month: 'মাস' },
+  mr: { vw_month: 'महिना' },
+  gu: { vw_month: 'મહિનો' },
+  pa: { vw_month: 'ਮਹੀਨਾ' },
+  or: { vw_month: 'ମାସ' },
+  ta: { vw_month: 'மாதம்' },
+  te: { vw_month: 'నెల' },
+  kn: { vw_month: 'ತಿಂಗಳು' },
+  ml: { vw_month: 'മാസം' },
+  ur: { vw_month: 'مہینہ' }
+});

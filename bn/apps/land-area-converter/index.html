@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/bn/apps/land-area-converter/">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../../../apps/land-area-converter/../../shared/edu.css">
   <style>
     .la-ltr, .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: -6px 0 14px; padding: 8px 12px; border-radius: var(--radius-sm);
+    .la-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 6px 12px; border-radius: var(--radius-sm);
       background: var(--success-soft); color: var(--text); font-size: .92rem; font-weight: 600; max-width: 75ch; }
 
     .la-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
@@ -136,6 +137,9 @@
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
     }
+    .la-two .edu-views { margin-bottom: 4px; }
+    @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
+    @media screen and (max-width: 640px) { :root:is([lang="ta"], [lang="ml"]) .la-tabs button { font-size: .8rem; padding-inline: 2px; } }        /* long words stay inside their buttons */
   </style>
 </head>
 <body>
@@ -154,7 +158,7 @@
     <section id="p-convert" role="tabpanel" aria-labelledby="tab-convert" class="la-panel" hidden>
       <div class="la-two">
         <div class="stack">
-          <section class="card stack">
+          <section class="card stack" data-edu-view="result">
             <div class="field">
               <label for="state" class="la-lbl" data-i18n="state_label">আপনার রাজ্য / কেন্দ্রশাসিত অঞ্চল</label>
               <select id="state"></select>
@@ -183,7 +187,7 @@
             </div>
             <p class="la-err" id="err" role="alert"></p>
           </section>
-          <section class="card la-result" aria-live="polite" id="conv-result">
+          <section class="card la-result" aria-live="polite" id="conv-result" data-edu-view="result">
             <div class="la-from" id="headline-from"></div>
             <div class="la-big" id="headline"></div>
             <div class="la-also" id="headline-also"></div>
@@ -194,20 +198,20 @@
               <button type="button" class="btn btn-sm" id="share-btn">🔗 <span data-i18n="share"></span></button>
             </div>
           </section>
-          <section class="card">
+          <section class="card" data-edu-view="size_title">
             <h2 data-i18n="size_title">এটা কত বড়?</h2>
             <ul class="la-size" id="size"></ul>
             <p class="la-note" style="margin-top:8px" data-i18n="cmp_note">মাপ: ক্রিকেট পিচ 22 গজ × 10 ফুট (660 বর্গফুট), ব্যাডমিন্টন কোর্ট 13.4 মি × 6.1 মি, 2BHK ফ্ল্যাট প্রায় 900 বর্গফুট, কাবাডি কোর্ট 13 মি × 10 মি, ফুটবল মাঠ 105 মি × 68 মি।</p>
           </section>
         </div>
         <div class="stack">
-          <section class="card">
+          <section class="card" data-edu-view="table_title">
             <h2 data-i18n="table_title">একই জমি সব এককে</h2>
             <table class="table la-tbl" id="conv-table"></table>
             <p class="la-how" id="how"></p>
           </section>
-          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note">মনে রাখবেন: বিঘা, কাঠা, নালির মতো পুরোনো মাপ রাজ্যভেদে, এমনকি জেলাভেদেও আলাদা হয়। দলিল বা রেজিস্ট্রির জন্য আপনার জমির রেকর্ড (খতিয়ান, পরচা, পাট্টা, জমাবন্দি) মানুন আর স্থানীয় ভূমি ও ভূমি সংস্কার অফিসে জিজ্ঞেস করুন।</p>
-          <section class="card la-hist-card">
+          <p class="callout warning la-note" style="color:var(--text)" data-i18n="honest_note" data-edu-view="table_title">মনে রাখবেন: বিঘা, কাঠা, নালির মতো পুরোনো মাপ রাজ্যভেদে, এমনকি জেলাভেদেও আলাদা হয়। দলিল বা রেজিস্ট্রির জন্য আপনার জমির রেকর্ড (খতিয়ান, পরচা, পাট্টা, জমাবন্দি) মানুন আর স্থানীয় ভূমি ও ভূমি সংস্কার অফিসে জিজ্ঞেস করুন।</p>
+          <section class="card la-hist-card" data-edu-view="history_title">
             <div class="row spread">
               <h2 class="mb0" data-i18n="history_title">সাম্প্রতিক</h2>
               <button type="button" class="btn btn-sm btn-ghost" id="hist-clear" data-i18n="clear"></button>
@@ -337,7 +341,7 @@
         <li data-i18n="tip_buyer">প্লট কিনছেন? কাগজের মাপ লিখুন, রাজ্য বেছে নিন আর বর্গফুট, গজ ও একরে দেখুন। &quot;দাম&quot;-এ দর লিখে মোট টাকা লাখ-কোটিতে দেখুন আর দুটি প্লটের প্রতি বর্গফুট দর মেলান।</li><li data-i18n="tip_farmer">কৃষকেরা: আপনার বিঘা, কাঠা বা শতক বেছে নিন আর একই জমি একর ও হেক্টরে দেখুন (সরকারি প্রকল্প আর রেকর্ডে প্রায়ই হেক্টর থাকে)।</li><li data-i18n="tip_custom">আপনার গ্রামের বিঘা (বা কাঠা …) আলাদা হলে &quot;আমার নিজের মাপ&quot; বেছে নিন আর লিখুন সেটা কত বর্গফুট। অ্যাপ সেটা মনে রাখে।</li><li data-i18n="tip_plot">বাঁকা বাহুর প্লট? &quot;চার বাহু&quot; বেছে নিন আর ফিতে দিয়ে চারটি বাহু আর একটি কর্ণ মাপুন। অ্যাপ সেটাকে দুটি ত্রিভুজে ভাগ করে যোগ করে দেয়।</li><li data-i18n="tip_class">ক্লাসের কাজ: দলে ভাগ হয়ে ফিতে দিয়ে স্কুলের মাঠ বা ক্লাসঘর মাপো। ক্ষেত্রফল বের করো, ক্রিকেট পিচের সঙ্গে তুলনা করো, আর দেখো এমন কতগুলো মাঠে এক একর হয়।</li><li data-i18n="tip_share">ফলাফল কপি করুন বা WhatsApp-এ পাঠান। লিংকটি অন্য ফোনে একই হিসাব খোলে।</li>
       </ul>
     </details>
-    <div class="row no-print">
+    <div class="row no-print" style="margin-top:14px">
       <button type="button" class="btn" id="print-btn">🖨 <span data-i18n="print"></span></button>
       <button type="button" class="btn btn-danger" id="reset-btn" data-i18n="reset"></button>
     </div>

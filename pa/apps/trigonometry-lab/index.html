@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/trigonometry-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/trigonometry-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/trigonometry-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/trigonometry-lab/">
@@ -171,6 +172,12 @@
     .ws-table .blank { height: 30px; }
     .ws-key { break-before: page; padding-top: 3mm; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) {
+      .uc-top, .tbl-grid, .hd-grid, .pr-grid { gap: 10px; } #app > section .card { padding: 12px; } #app .card.stack > * + * { margin-top: 10px; }
+      .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       .tabs, #howto, #words, #inside, .edu-intro, .no-print, .uc-hint { display: none !important; }
@@ -181,6 +188,14 @@
       body.printing-ws #app > :not(#worksheet) { display: none !important; }
       body.printing-ws #worksheet { display: block !important; }
       .ws-table tr { break-inside: avoid; }
+    }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (min-width: 900px) { #hd-svg { max-height: calc(var(--edu-h) * .5); } }
+    @media screen and (max-width: 899px) {
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .tabs button { flex: none; padding: 9px 10px; font-size: .95rem; }
+      /* the four tables and calculators side by side to swipe, and so the word problems */
+      #panel-table .tbl-grid, #problem-list { display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; align-items: start; padding-bottom: 6px; } #panel-table .tbl-grid > .stack { display: contents; } #panel-table .tbl-grid { grid-auto-columns: min(94%, 360px); } #std-table th, #std-table td { padding: 8px 3px; font-size: .88rem; }
+      #panel-table .tbl-grid .card, #problem-list > * { min-width: 0; margin: 0; scroll-snap-align: center; }
     }
   </style>
 </head>
@@ -193,6 +208,7 @@
       <button type="button" role="tab" id="tab-circle" data-panel="panel-circle" aria-controls="panel-circle" aria-selected="true">⭕ <span data-i18n="tab_circle">ਇਕਾਈ ਚੱਕਰ</span></button>
       <button type="button" role="tab" id="tab-table" data-panel="panel-table" aria-controls="panel-table" aria-selected="false">📋 <span data-i18n="tab_table">ਸਾਰਣੀ ਅਤੇ ਕੈਲਕੁਲੇਟਰ</span></button>
       <button type="button" role="tab" id="tab-hd" data-panel="panel-hd" aria-controls="panel-hd" aria-selected="false">🗼 <span data-i18n="tab_hd">ਉਚਾਈ ਅਤੇ ਦੂਰੀ</span></button>
+      <button type="button" role="tab" id="tab-problems" data-panel="panel-problems" aria-controls="panel-problems" aria-selected="false">📝 <span data-i18n="problems_title">ਸ਼ਬਦਾਂ ਵਾਲੇ ਸਵਾਲ (NCERT ਢੰਗ)</span></button>
       <button type="button" role="tab" id="tab-practice" data-panel="panel-practice" aria-controls="panel-practice" aria-selected="false">🧠 <span data-i18n="tab_practice">ਅਭਿਆਸ</span></button>
     </div>
 
@@ -201,7 +217,7 @@
       <div class="uc-top" id="uc-top">
         <div class="card uc-stagecard">
           <div class="stage uc-stage"><canvas id="cv" dir="ltr" role="img" tabindex="0" data-i18n-aria-label="cv_aria"></canvas></div>
-          <p class="muted small uc-hint" data-i18n="uc_hint">ਸੰਤਰੀ ਬਿੰਦੂ ਖਿੱਚੋ, ਜਾਂ ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ (Shift = 15° ਦੇ ਕਦਮ)।</p>
+          <p class="muted small uc-hint" data-edu-pane="how" data-i18n="uc_hint">ਸੰਤਰੀ ਬਿੰਦੂ ਖਿੱਚੋ, ਜਾਂ ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ (Shift = 15° ਦੇ ਕਦਮ)।</p>
         </div>
 
         <div class="card stack uc-ctrl">
@@ -219,8 +235,8 @@
             <button type="button" class="btn" id="uc-snap" aria-pressed="true">🧲 <span data-i18n="snap">ਮਿਆਰੀ ਕੋਣਾਂ 'ਤੇ ਰੁਕੋ</span></button>
             <button type="button" class="btn" id="uc-next" data-i18n-aria-label="next_std" data-i18n-title="next_std"><span aria-hidden="true">▶</span></button>
           </div>
-          <label class="check"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan">ਸਪਰਸ਼ ਰੇਖਾ ਦਿਖਾਓ (tan θ)</span></label>
-          <label class="check"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values">ਚਿੱਤਰ 'ਤੇ ਮੁੱਲ ਦਿਖਾਓ</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="uc-tan" checked> <span data-i18n="show_tan">ਸਪਰਸ਼ ਰੇਖਾ ਦਿਖਾਓ (tan θ)</span></label>
+          <label class="check" data-edu-pane="settings"><input type="checkbox" id="uc-labels" checked> <span data-i18n="show_values">ਚਿੱਤਰ 'ਤੇ ਮੁੱਲ ਦਿਖਾਓ</span></label>
           <div class="row">
             <button type="button" class="btn" id="uc-fs">⛶ <span data-i18n="fullscreen">ਪ੍ਰੋਜੈਕਟਰ (ਪੂਰੀ ਸਕ੍ਰੀਨ)</span></button>
           </div>
@@ -256,7 +272,7 @@
         </div>
       </div>
 
-      <details class="card" id="inside" style="margin-top:16px">
+      <details class="card" id="inside" data-edu-pane="how" style="margin-top:16px">
         <summary><strong data-i18n="inside_title">ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਹੈ</strong></summary>
         <ol class="stack" style="padding-inline-start:20px;margin-top:12px">
           <li data-i18n="inside_1">P ਅਰਧ ਵਿਆਸ 1 ਵਾਲੇ ਚੱਕਰ 'ਤੇ ਇੱਕ ਬਿੰਦੂ ਹੈ। ਇਸਦਾ x-ਨਿਰਦੇਸ਼ਾਂਕ cos θ ਅਤੇ y-ਨਿਰਦੇਸ਼ਾਂਕ sin θ ਹੈ: ਕਰਣ 1 ਵਾਲਾ ਸਮਕੋਣ ਤਿਕੋਣ।</li>
@@ -276,11 +292,11 @@
             <div class="scroll-x"><table class="table std-table no-i18n" id="std-table"></table></div>
             <p class="small muted mb0" data-i18n="table_note">ਉਹ ਕੋਣ ਇਕਾਈ ਚੱਕਰ 'ਤੇ ਦੇਖਣ ਲਈ ਕਾਲਮ ਦੇ ਸਿਰਲੇਖ 'ਤੇ ਟੈਪ ਕਰੋ।</p>
           </div>
-          <div class="card stack">
+          <div data-edu-pane="how" class="card stack">
             <h3 data-i18n="trick_title">ਯਾਦ ਰੱਖਣ ਦੀ ਜੁਗਤ: √0/2 ਤੋਂ √4/2</h3>
             <p class="mb0" data-i18n="trick_text">sin ਲਈ 0°, 30°, 45°, 60°, 90° ਹੇਠਾਂ √0/2, √1/2, √2/2, √3/2, √4/2 ਲਿਖੋ: ਇਹੀ 0, 1/2, 1/√2, √3/2, 1 ਹਨ। cos ਉਹੀ ਕਤਾਰ ਉਲਟੀ ਹੈ, ਅਤੇ tan = sin ÷ cos।</p>
           </div>
-          <div class="card stack">
+          <div data-edu-pane="how" class="card stack">
             <h3 data-i18n="comp_title">ਪੂਰਕ ਕੋਣ</h3>
             <p class="mb0" data-i18n="comp_text">sin (90° − θ) = cos θ, tan (90° − θ) = cot θ, sec (90° − θ) = cosec θ। ਇਸੇ ਲਈ sin ਦਾ ਕਾਲਮ ਹੇਠੋਂ ਉੱਪਰ ਪੜ੍ਹਨ 'ਤੇ cos ਦਾ ਕਾਲਮ ਬਣ ਜਾਂਦਾ ਹੈ।</p>
             <div class="comp-f no-i18n ltr fx" id="comp-list"></div>
@@ -356,7 +372,11 @@
           <div class="card stack" id="hd-result" aria-live="polite"></div>
         </div>
       </div>
-      <section class="card stack" id="problems" style="margin-top:16px">
+    </section>
+
+    <!-- ===================== WORD PROBLEMS ===================== -->
+    <section id="panel-problems" role="tabpanel" aria-labelledby="tab-problems" hidden>
+      <section class="card stack" id="problems">
         <h2 data-i18n="problems_title">ਸ਼ਬਦਾਂ ਵਾਲੇ ਸਵਾਲ (NCERT ਢੰਗ)</h2>
         <p class="muted small" data-i18n="problems_hint">ਪਹਿਲਾਂ ਹਰ ਸਵਾਲ ਕਾਗਜ਼ 'ਤੇ ਕਰੋ, ਫਿਰ ਜਵਾਬ ਖੋਲ੍ਹੋ ਜਾਂ ਕਦਮ ਦੇਖਣ ਲਈ ਹੱਲ-ਕਰਤਾ ਵਿੱਚ ਲੋਡ ਕਰੋ।</p>
         <div class="grid" id="problem-list"></div>
@@ -395,7 +415,7 @@
         <li data-i18n="how4">ਕੈਲਕੁਲੇਟਰ: 150, 210 ਜਾਂ -45 ਲਿਖੋ ਅਤੇ ਦੇਖੋ ਕਿ ਹਵਾਲਾ ਕੋਣ ਮੁੱਲ ਦਿੰਦਾ ਹੈ ਅਤੇ ਚੌਥਾਈ ਚਿੰਨ੍ਹ। ਰੇਡੀਅਨ ਲਈ pi/6 ਜਾਂ 2pi/3 ਅਜ਼ਮਾਓ।</li><li data-i18n="how5">ਉਚਾਈ ਅਤੇ ਦੂਰੀ: ਕੋਈ ਸ਼ਬਦਾਂ ਵਾਲਾ ਸਵਾਲ ਲੋਡ ਕਰੋ, ਇੱਕ ਸੰਖਿਆ ਬਦਲੋ ਅਤੇ ਦੇਖਣ ਤੋਂ ਪਹਿਲਾਂ ਜਵਾਬ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ। ਕਦਮ ਉਵੇਂ ਹੀ ਉਤਾਰੋ ਜਿਵੇਂ ਇਮਤਿਹਾਨ ਵਿੱਚ ਲਿਖੇ ਜਾਂਦੇ ਹਨ।</li><li data-i18n="how6">ਜਮਾਤ ਦੀ ਗਤੀਵਿਧੀ: ਚਾਂਦੇ ਅਤੇ ਸਟ੍ਰਾ ਨਾਲ ਆਪਣੀ ਸਕੂਲ ਦੀ ਇਮਾਰਤ ਦਾ ਉੱਚਾਣ ਕੋਣ ਮਾਪੋ, ਕਦਮਾਂ ਨਾਲ ਦੂਰੀ ਗਿਣੋ, ਅਤੇ ਹੱਲ-ਕਰਤਾ ਤੋਂ ਉਚਾਈ ਕਢਵਾਓ।</li>
       </ol>
     </details>
-    <details class="card" id="words" style="margin-top:16px">
+    <details class="card" id="words" data-edu-pane="how" style="margin-top:16px">
       <summary><strong data-i18n="words_title">ਜਾਣਨ ਯੋਗ ਸ਼ਬਦ</strong></summary>
       <dl class="stack" style="margin:12px 0 0">
         <div><dt data-i18n="w1_t">ਇਕਾਈ ਚੱਕਰ</dt><dd data-i18n="w1_d">ਮੂਲ ਬਿੰਦੂ 'ਤੇ ਕੇਂਦਰ ਵਾਲਾ ਅਰਧ ਵਿਆਸ 1 ਦਾ ਚੱਕਰ। ਇਸ 'ਤੇ ਹਰ ਬਿੰਦੂ (cos θ, sin θ) ਹੈ।</dd></div>

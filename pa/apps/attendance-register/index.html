@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/attendance-register/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/attendance-register/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/attendance-register/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/pa/apps/attendance-register/">
@@ -230,6 +231,12 @@
       .sign-row { display: flex !important; justify-content: space-between; gap: 40px; margin-top: 16mm; font-size: 9pt; color: #000; }
       .sign-row span { flex: 0 1 60mm; border-top: .5pt solid #000; padding-top: 3px; text-align: center; }
     }
+    @media screen and (max-width: 620px) {      /* phones: the names start on the first screen; what one does less often is below them */
+      .bar { padding: 8px 10px; margin-bottom: 8px; } .day-card { gap: 10px; } #sample-note { padding: 8px 12px; }
+      .day-long { font-size: 1rem; } .sum { gap: 5px; } .sum-chip { padding: 3px 8px; font-size: .86rem; }
+      #day-work { display: flex; flex-direction: column; gap: 8px; } #day-work > * { margin-block: 0; }
+      .day-actions { display: contents; } .day-actions > .btn { order: 9; } .day-actions > #all-present { order: 0; min-height: 48px; }
+    }
   </style>
 </head>
 <body>
@@ -264,7 +271,7 @@
           <button type="button" class="btn" id="day-today" data-i18n="today">ਅੱਜ</button>
         </div>
         <p class="day-long" id="day-long"></p>
-        <div class="callout" id="sample-note" hidden><span data-i18n="sample_note">ਇਹ ਨਮੂਨੇ ਦੀ ਜਮਾਤ ਹੈ, ਇਸ ਦੀ ਹਾਜ਼ਰੀ ਬਣਾਉਟੀ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਐਪ ਵਰਤ ਕੇ ਦੇਖ ਸਕੋ। “ਵਿਦਿਆਰਥੀ” ਟੈਬ ਵਿੱਚ ਆਪਣੀ ਜਮਾਤ ਜੋੜੋ, ਫਿਰ ਨਮੂਨਾ ਮਿਟਾ ਦਿਓ।</span></div>
+        <div class="callout small" id="sample-note" hidden><span data-i18n="sample_note">ਇਹ ਨਮੂਨੇ ਦੀ ਜਮਾਤ ਹੈ, ਇਸ ਦੀ ਹਾਜ਼ਰੀ ਬਣਾਉਟੀ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਐਪ ਵਰਤ ਕੇ ਦੇਖ ਸਕੋ। “ਵਿਦਿਆਰਥੀ” ਟੈਬ ਵਿੱਚ ਆਪਣੀ ਜਮਾਤ ਜੋੜੋ, ਫਿਰ ਨਮੂਨਾ ਮਿਟਾ ਦਿਓ।</span></div>
         <div class="callout warning" id="day-future" hidden><span data-i18n="future_note">ਇਹ ਤਾਰੀਖ਼ ਅਜੇ ਆਉਣੀ ਹੈ।</span></div>
         <div class="callout accent row spread" id="day-holiday" hidden>
           <strong id="day-holiday-txt"></strong>

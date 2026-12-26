@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ray-optics-lab/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ray-optics-lab/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ray-optics-lab/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/or/apps/ray-optics-lab/">
@@ -146,6 +147,17 @@
 
     /* ---------- print: diagram, results, formula, NCERT table, sign convention ---------- */
     .rl-print-cap { font-weight: 700; font-size: 1.1rem; margin: 0 0 8px; }
+
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    .rl-mid { grid-template-columns: minmax(0, 1fr) !important; }
+    @media screen { .rl-mid:not(:has(> :not(.edu-view-off))), .rl-bottom:not(:has(> :not(.edu-view-off))) { display: none; } }
+    @media screen and (min-width: 900px) { .rl-bottom { grid-template-columns: minmax(0, 1fr); } }
+    @media screen and (max-width: 899px) {
+      .rl-wrap .card { padding: 12px; } .rl-top { gap: 10px; } .rl-dev { min-height: 44px; } .rl-devs { gap: 6px; margin-bottom: 8px; } .rl-scale { margin: 4px 0 0; } .rl-sliders { gap: 6px; margin-top: 8px; }
+      .rl-rays { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .rl-rays > * { flex: none; }
+    }
+    @media screen and (max-width: 620px) { .rl-sl #far { grid-column: auto; } .rl-sl label { font-size: .9rem; } .rl-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } }
+
     @media print {
       /* edu.css resets only some tokens for print; keep dark-theme accents off paper too */
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -164,15 +176,17 @@
       .rl-rowbtn { color: #000; text-decoration: none; }
       .rl-formula { overflow: visible; }
     }
+    /* the frame, second look: less above the tool, long lists to swipe */
+    @media screen and (max-width: 620px) { .rl-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rl-stat { padding: 6px 8px; } .rl-stat .val { font-size: 1.15rem; } .rl-stat .k { overflow-wrap: anywhere; } .rl-sl:has(#far) { display: flex; flex-wrap: wrap; } .rl-sl:has(#far) label { flex: 1 1 40%; } .rl-sl:has(#far) input[type="range"] { order: 1; flex: 1 1 52%; min-width: 0; } .rl-sl:has(#far) .rl-numwrap { order: 2; } }
   </style>
 </head>
 <body>
-  <main id="app" class="rl-wrap">
+  <main id="app" class="rl-wrap" data-edu-views="wide">
 <h1 class="edu-static-title" id="edu-static-title">ଲେନ୍ସ ଓ ଦର୍ପଣ ରଶ୍ମି ଲ୍ୟାବ୍</h1>
     <p class="edu-intro" data-i18n="intro">ଦର୍ପଣ ବା ଲେନ୍ସ ସାମ୍ନାରେ ବସ୍ତୁକୁ ଘୁଞ୍ଚାନ୍ତୁ ଏବଂ ଦେଖନ୍ତୁ ରଶ୍ମିଗୁଡ଼ିକ କିପରି ପ୍ରତିବିମ୍ବ ତିଆରି କରନ୍ତି। ଚିହ୍ନ ନିୟମ, ଦର୍ପଣ ଓ ଲେନ୍ସ ସୂତ୍ର ଏବଂ NCERTର ପ୍ରତିବିମ୍ବ ସାରଣୀ ଶିଖନ୍ତୁ।</p>
     <p class="print-only rl-print-cap" id="print-cap"></p>
 
-    <div class="rl-top">
+    <div class="rl-top" data-edu-view="v_lab">
       <section class="card rl-lab" id="lab">
         <div class="rl-devs" role="group" id="devs" data-i18n-aria-label="dev_label">
           <button type="button" class="rl-dev" id="dev-concave_mirror" data-dev="concave_mirror" aria-pressed="true">
@@ -193,7 +207,7 @@
           <canvas id="rl-canvas" tabindex="0" role="slider" data-i18n-aria-label="canvas_label"></canvas>
         </div>
         <p class="rl-note" id="note" aria-live="polite"></p>
-        <p class="tiny muted rl-scale"><span class="no-print" data-i18n="drag_hint">କମଳା ରଙ୍ଗର ବସ୍ତୁକୁ ଅକ୍ଷ ଉପରେ ଟାଣନ୍ତୁ, କିମ୍ବା ଚିତ୍ରରେ କ୍ଲିକ୍ କରି ← → ଚାବି ଦବାନ୍ତୁ।</span> <span data-i18n="not_to_scale">ରଶ୍ମି ସ୍ପଷ୍ଟ ଦେଖାଯିବା ପାଇଁ ଉଚ୍ଚତାକୁ ଦୂରତାଠାରୁ ବଡ଼ କରି ଅଙ୍କାଯାଇଛି।</span></p>
+        <p class="tiny muted rl-scale" data-edu-pane="how"><span class="no-print" data-i18n="drag_hint">କମଳା ରଙ୍ଗର ବସ୍ତୁକୁ ଅକ୍ଷ ଉପରେ ଟାଣନ୍ତୁ, କିମ୍ବା ଚିତ୍ରରେ କ୍ଲିକ୍ କରି ← → ଚାବି ଦବାନ୍ତୁ।</span> <span data-i18n="not_to_scale">ରଶ୍ମି ସ୍ପଷ୍ଟ ଦେଖାଯିବା ପାଇଁ ଉଚ୍ଚତାକୁ ଦୂରତାଠାରୁ ବଡ଼ କରି ଅଙ୍କାଯାଇଛି।</span></p>
 
         <div class="rl-rays no-print" id="rays" role="group" aria-labelledby="rays-lbl">
           <span class="rl-lbl" id="rays-lbl" data-i18n="rays_label">ରଶ୍ମି:</span>
@@ -218,7 +232,7 @@
           </div>
         </div>
 
-        <div class="row rl-actions no-print">
+        <div data-edu-pane="settings" class="row rl-actions no-print">
           <button type="button" class="btn btn-sm" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           <button type="button" class="btn btn-sm" id="png-btn"><span aria-hidden="true">⬇</span> <span data-i18n="save_png">ଚିତ୍ର ସେଭ୍ କରନ୍ତୁ</span></button>
           <button type="button" class="btn btn-sm" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
@@ -238,7 +252,7 @@
     </div>
 
     <div class="rl-mid">
-      <section class="card rl-table-card" id="table-card" aria-labelledby="table-h">
+      <section data-edu-view="v_table" class="card rl-table-card" id="table-card" aria-labelledby="table-h">
         <h2 id="table-h"><span data-i18n="table_h">NCERT ସାରଣୀ: ପ୍ରତିବିମ୍ବ କେଉଁଠି ହେବ?</span> <span class="badge primary" id="table-dev"></span></h2>
         <p class="small muted no-print" data-i18n="table_tip">ବସ୍ତୁକୁ ସେହି ସ୍ଥିତିରେ ରଖିବାକୁ କୌଣସି ଧାଡ଼ିରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।</p>
         <div class="scroll-x">
@@ -248,7 +262,7 @@
           </table>
         </div>
       </section>
-      <section class="card rl-sign" aria-labelledby="sign-h">
+      <section data-edu-pane="how" class="card rl-sign" aria-labelledby="sign-h">
         <h2 id="sign-h" data-i18n="sign_h">ନୂଆ କାର୍ଟେସୀୟ ଚିହ୍ନ ନିୟମ</h2>
         <ul>
           <li data-i18n="sign_1">ପ୍ରତ୍ୟେକ ଦୂରତା ଦର୍ପଣର ମେରୁ P କିମ୍ବା ଲେନ୍ସର ଆଲୋକ କେନ୍ଦ୍ର O ଠାରୁ ମାପନ୍ତୁ।</li>
@@ -261,7 +275,7 @@
     </div>
 
     <div class="rl-bottom no-print">
-      <section class="card rl-quiz" id="quiz" aria-labelledby="quiz-h">
+      <section data-edu-view="v_quiz" class="card rl-quiz" id="quiz" aria-labelledby="quiz-h">
         <div class="rl-qhead">
           <h2 id="quiz-h" class="mb0" data-i18n="quiz_h">କୁଇଜ୍: ପ୍ରତିବିମ୍ବ ଅନୁମାନ କରନ୍ତୁ</h2>
           <span class="badge" id="q-score"></span>
@@ -294,7 +308,7 @@
         <div id="q-feedback" aria-live="polite"></div>
       </section>
 
-      <section class="card rl-uses" aria-labelledby="uses-h">
+      <section data-edu-view="uses_h" class="card rl-uses" aria-labelledby="uses-h">
         <h2 id="uses-h" data-i18n="uses_h">ଏଗୁଡ଼ିକର ବ୍ୟବହାର କେଉଁଠି ହୁଏ?</h2>
         <div class="rl-use-list" id="uses"></div>
       </section>

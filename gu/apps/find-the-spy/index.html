@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/find-the-spy/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/find-the-spy/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/find-the-spy/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/gu/apps/find-the-spy/">
@@ -84,6 +85,7 @@
     @media (max-width: 700px) { .bar { position: static; } }
     @media (max-width: 480px) { .path li:not([aria-current]) { padding: 3px 9px; } .path li:not([aria-current]) span { display: none; } .stage { padding: 16px 12px; } .deal { gap: 6px; } .deal > div { font-size: .92rem; } }
     @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } }
   </style>
 </head>
 <body>
@@ -93,10 +95,10 @@
       <div class="lead">
         <p class="edu-intro" data-i18n="intro">બધાને એક જ ગુપ્ત શબ્દ મળે છે, ફક્ત જાસૂસને નહીં. નાના ઇશારા આપો, વાત કરો અને મત આપો: જાસૂસ કોણ છે? કૉલ પરની ટીમ માટે, અથવા એક જ રૂમમાં બેસીને.</p>
         <div class="deal no-i18n" id="deal" aria-hidden="true"></div>
-        <div class="facts"><span class="fact">👥 <span data-i18n="f_people">3 થી 20 લોકો</span></span><span class="fact">⏱️ <span data-i18n="f_time">એક રાઉન્ડમાં 5 થી 10 મિનિટ</span></span><span class="fact">🔗 <span data-i18n="f_link">બધા માટે એક જ લિંક</span></span></div>
+        <div class="facts" data-edu-pane="how"><span class="fact">👥 <span data-i18n="f_people">3 થી 20 લોકો</span></span><span class="fact">⏱️ <span data-i18n="f_time">એક રાઉન્ડમાં 5 થી 10 મિનિટ</span></span><span class="fact">🔗 <span data-i18n="f_link">બધા માટે એક જ લિંક</span></span></div>
       </div>
       <div class="setup">
-        <form class="card" id="form">
+        <form class="card" id="form" data-edu-view="names_h">
           <h2><label for="names" data-i18n="names_h">કોણ કોણ રમે છે?</label></h2>
           <p class="muted small" id="names-p" data-i18n="names_p">દરેક લીટીમાં એક નામ લખો, અથવા અલ્પવિરામ મૂકો. કૉલની યાદી પણ પેસ્ટ કરી શકો. તમે પણ રમતા હો તો તમારું નામ પણ લખો.</p>
           <textarea id="names" class="no-i18n" spellcheck="false" autocomplete="off" aria-describedby="names-p" maxlength="8000" data-i18n-placeholder="names_ph"></textarea>
@@ -105,7 +107,7 @@
           <button class="btn btn-primary big" id="go" data-i18n="start_game">રમત શરૂ કરો</button>
           <div id="live-box"></div>
         </form>
-        <section class="card" id="set"></section>
+        <section class="card" id="set" data-edu-view="settings"></section>
       </div>
     </div>
     <div id="view" hidden></div>

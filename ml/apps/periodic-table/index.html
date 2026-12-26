@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/periodic-table/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/periodic-table/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/periodic-table/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/periodic-table/">
@@ -219,6 +220,9 @@
     #ws .ws-key { break-before: page; }
     #ws .ws-key .ws-table td { height: auto; padding: 3px 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) { #tabs { margin-top: 0 !important; } .pt-card, .pt-detail, #app > section .card { padding: 12px; } .pt-search-f { flex: 1 1 100%; } .pt-legend { gap: 6px; } .cbse-gap { margin-top: 10px; } }
+
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -267,14 +271,14 @@
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
-      <div class="card pt-card" id="pt-card">
+      <div class="card pt-card" id="pt-card" data-edu-view="tab_table">
         <h2 class="pt-print-title" data-i18n="app_title">ആവർത്തനപ്പട്ടിക എക്സ്പ്ലോറർ</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
             <label for="pt-search" data-i18n="search_label">മൂലകം തിരയുക</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <span id="lbl-colour" data-i18n="colour_by">നിറം എന്തിനനുസരിച്ച്</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
               <button type="button" data-v="family" data-i18n="by_family">കുടുംബം</button>
@@ -282,11 +286,11 @@
               <button type="button" data-v="state" data-i18n="by_state">അവസ്ഥ</button>
             </div>
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <label for="pt-hl" data-i18n="highlight">എടുത്തുകാട്ടുക</label>
             <select id="pt-hl"></select>
           </div>
-          <div class="row pt-actions">
+          <div class="row pt-actions" data-edu-pane="settings">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
             <button type="button" class="btn" id="pt-print" data-i18n="print_table">പട്ടിക പ്രിന്റ് ചെയ്യുക</button>
           </div>
@@ -301,7 +305,7 @@
         <div class="pt-legend" id="pt-legend"></div>
         <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">ഒരു നിറത്തിൽ ടാപ്പ് ചെയ്താൽ ആ കൂട്ടം എടുത്തുകാട്ടും. വീണ്ടും ടാപ്പ് ചെയ്താൽ എല്ലാം കാണാം.</p>
       </div>
-      <div class="card pt-detail" id="detail" aria-live="polite"></div>
+      <div data-edu-view="v_element" class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
 
     <!-- ===== Quiz ===== -->
@@ -359,7 +363,7 @@
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
-          <div class="card">
+          <div data-edu-pane="how" class="card">
             <h3 data-i18n="how_valency_title">സംയോജകത കണ്ടെത്തുന്ന വിധം</h3>
             <p data-i18n="how_valency">ഏറ്റവും പുറത്തെ ഷെല്ലിലെ ഇലക്ട്രോണുകൾ എണ്ണുക. 1, 2, 3 അല്ലെങ്കിൽ 4 ആണെങ്കിൽ സംയോജകത അതേ സംഖ്യ. 5, 6 അല്ലെങ്കിൽ 7 ആണെങ്കിൽ 8 ൽ നിന്ന് ആ സംഖ്യ കുറച്ചാൽ സംയോജകത കിട്ടും. ഷെൽ നിറഞ്ഞതാണെങ്കിൽ (ഹീലിയത്തിൽ 2, മറ്റുള്ളവയിൽ 8) സംയോജകത 0.</p>
             <p class="callout mb0" data-i18n="valency_eg">ഉദാഹരണം: ക്ലോറിൻ 2, 8, 7. ബാഹ്യ ഷെല്ലിൽ 7 ഇലക്ട്രോണുകൾ, അതിനാൽ സംയോജകത 8 − 7 = 1. സോഡിയത്തിന്റെ (2, 8, 1) സംയോജകതയും 1, അതുകൊണ്ടാണ് ഉപ്പ് NaCl ആകുന്നത്.</p>
@@ -370,12 +374,12 @@
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
-        <div class="card">
+        <div data-edu-pane="how" class="card">
           <h3 data-i18n="trends_title">ഓർത്തിരിക്കേണ്ട പ്രവണതകൾ</h3>
           <ul id="trends"></ul>
         </div>
       </div>
-      <div class="card cbse-gap">
+      <div data-edu-pane="how" class="card cbse-gap">
         <h2 data-i18n="mend_title">മെൻഡലീഫിന്റെ പട്ടികയും ആധുനിക ആവർത്തനപ്പട്ടികയും</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>

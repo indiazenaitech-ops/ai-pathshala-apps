@@ -404,6 +404,7 @@
       b.addEventListener('click', function () {
         if (!thinkOn()) { prefs.think = true; savePrefs(); $('#thinkToggle').checked = true; renderChat(true); }
         send(tr[i]);
+        EDU.pane.reveal('#chatCard');
         var r = $('#chatCard').getBoundingClientRect();
         if (r.top < 0 || r.top > window.innerHeight - 120) $('#chatCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/indian-typing/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/indian-typing/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/indian-typing/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ta/apps/indian-typing/">
@@ -111,6 +112,14 @@
       #printArea .it-ggrid { display: block; }
       #printArea .card { margin-bottom: 10px; }
     }
+    /* phones: both boxes on one screen, the buttons or the letter keyboard under them */
+    @media (max-width: 899px) {
+      .it-priv { margin-bottom: 8px; } .it-bar { padding: 10px 12px; } .it-bar .field { flex: 1 1 100%; flex-direction: row; align-items: center; gap: 10px; } .it-bar select { flex: 1 1 0; min-width: 0; }
+      .tabs { margin: 8px 0 10px; } .it-pane, .it-boxes { gap: 10px; } .it-pane .card { padding: 12px; }
+      textarea.it-roman, textarea.it-out { min-height: 0; height: 104px; } .it-boxes.inline textarea.it-out { height: 200px; }
+      .it-pal > h2 { display: none; } #palette { max-height: calc(var(--edu-h) * .4); overflow-y: auto; }
+      #panel-type .edu-views { position: static; margin: 0; padding: 0; } #panel-type .edu-views-mark { position: absolute; }
+    }
   </style>
 </head>
 <body>
@@ -123,7 +132,7 @@
       <label class="field"><span data-i18n="lang_label">இந்த மொழியில் தட்டச்சு</span>
         <select id="lang"></select>
       </label>
-      <div class="it-opts" role="group" aria-labelledby="optsTitle">
+      <div class="it-opts" data-edu-pane="settings" role="group" aria-labelledby="optsTitle">
         <span id="optsTitle" data-i18n="opts_title" hidden>விருப்பங்கள்</span>
         <label class="check" id="smartWrap"><input type="checkbox" id="optSmart"> <span data-i18n="opt_smart">அன்றாடச் சொற்களுக்கு ஸ்மார்ட் எழுத்துக்கூட்டல்</span></label>
         <label class="check"><input type="checkbox" id="optCap"> <span data-i18n="opt_cap">சொல்லின் முதல் பெரிய எழுத்தைச் சிறியதாகக் கொள் (Namaste = namaste)</span></label>
@@ -145,7 +154,6 @@
           <button type="button" id="modeLive" data-i18n="mode_live" aria-pressed="true">இரண்டு பெட்டிகள்</button>
           <button type="button" id="modeInline" data-i18n="mode_inline" aria-pressed="false">ஒரு பெட்டி</button>
         </div>
-        <p class="small muted mb0" id="modeHelp" style="flex:1 1 260px"></p>
       </div>
       <div class="it-boxes" id="boxes">
         <div class="card it-box" id="romanCard">
@@ -156,7 +164,7 @@
         <div class="card it-box">
           <div class="it-head"><h2 id="outTitle"></h2><span class="it-stats" id="stats" aria-live="polite"></span></div>
           <textarea id="out" class="it-out no-i18n" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-labelledby="outTitle" readonly></textarea>
-          <div class="it-tools no-print">
+          <div class="it-tools no-print" data-edu-view="share">
             <button type="button" class="btn btn-primary" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_text">உரையை நகலெடு</span></button>
             <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener"><span data-i18n="send_wa">WhatsApp-இல் அனுப்பு</span></a>
             <button type="button" class="btn" id="dlBtn"><span aria-hidden="true">⬇</span> <span data-i18n="dl_txt">.txt பதிவிறக்கு</span></button>
@@ -173,7 +181,7 @@
         </div>
       </div>
 
-      <section class="card it-pal no-print" aria-labelledby="palTitle">
+      <section class="card it-pal no-print" data-edu-view="pal_title" aria-labelledby="palTitle">
         <h2 id="palTitle" data-i18n="pal_title">எழுத்து விசைப்பலகை</h2>
         <p class="small muted mb0" id="palHelp"></p>
         <div id="palette"></div>
@@ -230,6 +238,7 @@
       <p data-i18n="inside_2">உருது தவிர எல்லா இந்திய எழுத்து முறைகளும் யூனிகோடில் ஒரே வரிசையில் உள்ளன, அதனால் ஒரே ஒலி ஒவ்வொரு எழுத்து முறையிலும் சரியான எழுத்தைக் கண்டுபிடிக்கும். பிறகு விதிகள் உயிர்க் குறிகளைச் சேர்த்து, புள்ளியால் மெய்களை இணைத்து, ஒவ்வொரு எழுத்து முறையின் சிறப்பு எழுத்துகளையும் கையாளும்.</p>
       <p class="mb0" data-i18n="inside_3">விடை சாதாரண யூனிகோட் உரை; எல்லா போன்களும் கணினிகளும் அதைக் காட்டவும் தேடவும் பகிரவும் முடியும்.</p>
     </details>
+    <p class="small muted" data-edu-pane="how" id="modeHelp"></p>
 
     <div class="row no-print" style="margin-top:16px; justify-content:space-between">
       <span class="tiny muted" data-i18n="saved_local"></span>

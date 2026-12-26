@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/ai-project-cycle/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/ai-project-cycle/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/ai-project-cycle/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ml/apps/ai-project-cycle/">
@@ -244,6 +245,11 @@
       :root:not([lang="ur"]) #canvas .cv-ps-text { line-height: 1.55; }
       :root[lang="ur"] #canvas .q { font-size: .9em; }
     }
+    @media (max-width: 899px) {
+      #proj-card, #stepper-card, #work { padding: 12px; margin-bottom: 10px; } #sample-note { margin-top: 8px; padding: 8px 10px; }
+      .proj-row { gap: 8px; } .proj-pick { flex: 1 1 100%; } .proj-pick label { display: none; } .stepper { margin-top: 8px; }
+      .proj-foot { border-top: 0; padding-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -287,12 +293,12 @@
         <button type="button" class="btn btn-primary" id="btn-new"><span aria-hidden="true">＋</span> <span data-i18n="new_project">പുതിയ പ്രോജക്റ്റ്</span></button>
         <button type="button" class="btn btn-danger" id="btn-del"><span aria-hidden="true">🗑</span> <span data-i18n="delete_project">പ്രോജക്റ്റ് ഇല്ലാതാക്കുക</span></button>
       </div>
-      <div class="samples-row">
+      <div data-edu-pane="settings" class="samples-row">
         <span class="lbl" data-i18n="samples_label">മാതൃക കാണുക:</span>
         <span class="row" id="samples" style="gap:8px"></span>
       </div>
       <div class="callout accent small" id="sample-note" hidden><span data-i18n="sample_note">ഇതൊരു മാതൃകാ പ്രോജക്റ്റാണ്. എല്ലാ ഘട്ടങ്ങളും കാണുക, പിന്നെ സ്വന്തം പ്രോജക്റ്റിനായി “പുതിയ പ്രോജക്റ്റ്” അമർത്തുക.</span></div>
-      <div class="proj-foot">
+      <div data-edu-pane="settings" class="proj-foot">
         <div class="row">
           <button type="button" class="btn btn-sm" id="btn-export"><span aria-hidden="true">⬇</span> <span data-i18n="export_json">ഫയൽ എക്സ്പോർട്ട് ചെയ്യുക</span></button>
           <button type="button" class="btn btn-sm" id="btn-import"><span aria-hidden="true">⬆</span> <span data-i18n="import_json">ഫയൽ ഇംപോർട്ട് ചെയ്യുക</span></button>

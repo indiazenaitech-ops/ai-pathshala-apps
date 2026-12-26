@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/periodic-table/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/periodic-table/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/periodic-table/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/kn/apps/periodic-table/">
@@ -219,6 +220,9 @@
     #ws .ws-key { break-before: page; }
     #ws .ws-key .ws-table td { height: auto; padding: 3px 6px; }
 
+    /* ---------- the frame: one screen per part (AGENTS.md) ---------- */
+    @media screen and (max-width: 899px) { #tabs { margin-top: 0 !important; } .pt-card, .pt-detail, #app > section .card { padding: 12px; } .pt-search-f { flex: 1 1 100%; } .pt-legend { gap: 6px; } .cbse-gap { margin-top: 10px; } }
+
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
@@ -267,14 +271,14 @@
 
     <!-- ===== Periodic table ===== -->
     <section id="p-table" role="tabpanel" aria-labelledby="tab-table">
-      <div class="card pt-card" id="pt-card">
+      <div class="card pt-card" id="pt-card" data-edu-view="tab_table">
         <h2 class="pt-print-title" data-i18n="app_title">ಆವರ್ತ ಕೋಷ್ಟಕ ಎಕ್ಸ್‌ಪ್ಲೋರರ್</h2>
         <div class="pt-toolbar no-print">
           <div class="field pt-search-f">
             <label for="pt-search" data-i18n="search_label">ಧಾತುವನ್ನು ಹುಡುಕಿ</label>
             <input type="search" id="pt-search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph">
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <span id="lbl-colour" data-i18n="colour_by">ಬಣ್ಣ ಯಾವುದರ ಪ್ರಕಾರ</span>
             <div class="seg" role="group" aria-labelledby="lbl-colour" id="pt-colour">
               <button type="button" data-v="family" data-i18n="by_family">ಕುಟುಂಬ</button>
@@ -282,11 +286,11 @@
               <button type="button" data-v="state" data-i18n="by_state">ಸ್ಥಿತಿ</button>
             </div>
           </div>
-          <div class="field">
+          <div data-edu-pane="settings" class="field">
             <label for="pt-hl" data-i18n="highlight">ಎದ್ದು ಕಾಣಿಸಿ</label>
             <select id="pt-hl"></select>
           </div>
-          <div class="row pt-actions">
+          <div class="row pt-actions" data-edu-pane="settings">
             <button type="button" class="btn" id="pt-fs" data-i18n="fullscreen"></button>
             <button type="button" class="btn" id="pt-print" data-i18n="print_table">ಕೋಷ್ಟಕ ಮುದ್ರಿಸಿ</button>
           </div>
@@ -301,7 +305,7 @@
         <div class="pt-legend" id="pt-legend"></div>
         <p class="tiny muted no-print" data-i18n="legend_hint" style="margin:6px 0 0">ಒಂದು ಬಣ್ಣದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಆ ಗುಂಪು ಎದ್ದು ಕಾಣುತ್ತದೆ. ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಎಲ್ಲವೂ ಕಾಣುತ್ತವೆ.</p>
       </div>
-      <div class="card pt-detail" id="detail" aria-live="polite"></div>
+      <div data-edu-view="v_element" class="card pt-detail" id="detail" aria-live="polite"></div>
     </section>
 
     <!-- ===== Quiz ===== -->
@@ -359,7 +363,7 @@
       </div>
       <div class="grid-2 cbse-gap">
         <div class="stack">
-          <div class="card">
+          <div data-edu-pane="how" class="card">
             <h3 data-i18n="how_valency_title">ಸಂಯೋಜಕತೆ ಕಂಡುಹಿಡಿಯುವುದು ಹೇಗೆ</h3>
             <p data-i18n="how_valency">ಹೊರಗಿನ ಕವಚದ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು ಎಣಿಸಿ. 1, 2, 3 ಅಥವಾ 4 ಇದ್ದರೆ ಸಂಯೋಜಕತೆ ಅದೇ ಸಂಖ್ಯೆ. 5, 6 ಅಥವಾ 7 ಇದ್ದರೆ 8 ರಿಂದ ಆ ಸಂಖ್ಯೆ ಕಳೆದಾಗ ಸಂಯೋಜಕತೆ ಸಿಗುತ್ತದೆ. ಕವಚ ತುಂಬಿದ್ದರೆ (ಹೀಲಿಯಂನಲ್ಲಿ 2, ಉಳಿದವುಗಳಲ್ಲಿ 8) ಸಂಯೋಜಕತೆ 0.</p>
             <p class="callout mb0" data-i18n="valency_eg">ಉದಾಹರಣೆ: ಕ್ಲೋರಿನ್ 2, 8, 7. ಹೊರ ಕವಚದಲ್ಲಿ 7 ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳು, ಆದ್ದರಿಂದ ಸಂಯೋಜಕತೆ 8 − 7 = 1. ಸೋಡಿಯಂ (2, 8, 1) ಸಂಯೋಜಕತೆಯೂ 1, ಅದಕ್ಕೇ ಉಪ್ಪು NaCl.</p>
@@ -370,12 +374,12 @@
             <div class="scroll-x"><table class="table" id="triads"></table></div>
           </div>
         </div>
-        <div class="card">
+        <div data-edu-pane="how" class="card">
           <h3 data-i18n="trends_title">ನೆನಪಿಡಬೇಕಾದ ಪ್ರವೃತ್ತಿಗಳು</h3>
           <ul id="trends"></ul>
         </div>
       </div>
-      <div class="card cbse-gap">
+      <div data-edu-pane="how" class="card cbse-gap">
         <h2 data-i18n="mend_title">ಮೆಂಡಲೀವ್ ಕೋಷ್ಟಕ ಮತ್ತು ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕ</h2>
         <div class="scroll-x"><table class="table" id="mend"></table></div>
       </div>

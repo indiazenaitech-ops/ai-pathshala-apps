@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/find-the-spy/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/find-the-spy/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/find-the-spy/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/ur/apps/find-the-spy/">
@@ -84,6 +85,7 @@
     @media (max-width: 700px) { .bar { position: static; } }
     @media (max-width: 480px) { .path li:not([aria-current]) { padding: 3px 9px; } .path li:not([aria-current]) span { display: none; } .stage { padding: 16px 12px; } .deal { gap: 6px; } .deal > div { font-size: .92rem; } }
     @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } }
   </style>
 </head>
 <body>
@@ -93,10 +95,10 @@
       <div class="lead">
         <p class="edu-intro" data-i18n="intro">سب کو ایک ہی خفیہ لفظ ملتا ہے، بس جاسوس کو نہیں۔ چھوٹے اشارے دیجیے، آپس میں بات کیجیے اور ووٹ دیجیے: جاسوس کون ہے؟ کال پر جڑی ٹیم کے لیے، یا ایک ہی کمرے میں بیٹھ کر۔</p>
         <div class="deal no-i18n" id="deal" aria-hidden="true"></div>
-        <div class="facts"><span class="fact">👥 <span data-i18n="f_people">3 سے 20 لوگ</span></span><span class="fact">⏱️ <span data-i18n="f_time">ایک راؤنڈ میں 5 سے 10 منٹ</span></span><span class="fact">🔗 <span data-i18n="f_link">سب کے لیے ایک ہی لنک</span></span></div>
+        <div class="facts" data-edu-pane="how"><span class="fact">👥 <span data-i18n="f_people">3 سے 20 لوگ</span></span><span class="fact">⏱️ <span data-i18n="f_time">ایک راؤنڈ میں 5 سے 10 منٹ</span></span><span class="fact">🔗 <span data-i18n="f_link">سب کے لیے ایک ہی لنک</span></span></div>
       </div>
       <div class="setup">
-        <form class="card" id="form">
+        <form class="card" id="form" data-edu-view="names_h">
           <h2><label for="names" data-i18n="names_h">کون کون کھیل رہا ہے؟</label></h2>
           <p class="muted small" id="names-p" data-i18n="names_p">ہر لائن میں ایک نام لکھیے، یا کوما لگائیے۔ کال کی فہرست بھی پیسٹ کر سکتے ہیں۔ آپ بھی کھیل رہے ہیں تو اپنا نام بھی لکھیے۔</p>
           <textarea id="names" class="no-i18n" spellcheck="false" autocomplete="off" aria-describedby="names-p" maxlength="8000" data-i18n-placeholder="names_ph"></textarea>
@@ -105,7 +107,7 @@
           <button class="btn btn-primary big" id="go" data-i18n="start_game">کھیل شروع کریں</button>
           <div id="live-box"></div>
         </form>
-        <section class="card" id="set"></section>
+        <section class="card" id="set" data-edu-view="settings"></section>
       </div>
     </div>
     <div id="view" hidden></div>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/printable-calendar-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/printable-calendar-maker/">
   <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/printable-calendar-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/hi/apps/printable-calendar-maker/">
@@ -139,6 +140,7 @@
       .cm-sheet { transform: none !important; margin: 0 !important; break-inside: avoid; }
       .cm-sheet.cm-list { break-inside: auto; width: auto; }
     }
+    @media (max-width: 899px) { .cm-layout { gap: 0; } .cm-side > * + * { margin-top: 0; } .cm-side .card { padding: 12px 14px; } .cm-side .card > * + * { margin-top: 9px; } .cm-seg.col { flex-direction: row; } .cm-seg.col button + button { border-top: 0; border-inline-start: 1px solid var(--border); } .cm-seg button { font-size: .92rem; } .cm-seg.col button { font-size: .86rem; padding-inline: 4px; } .cm-side .card:first-child .cm-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cm-year .btn { width: 40px; } }
   </style>
 </head>
 <body>
@@ -147,7 +149,7 @@
     <p class="edu-intro no-print" data-i18n="intro">प्रिंट करने के लिए कैलेंडर बनाएँ: एक महीना, पूरा साल एक पन्ने पर, या 12 महीनों के 12 पन्ने। अपने कार्यक्रम, छुट्टियाँ और जन्मदिन जोड़ें, फिर प्रिंट करें या PDF में सेव करें। कुछ भी आपके डिवाइस से बाहर नहीं जाता।</p>
     <div class="cm-layout">
       <div class="cm-side no-print">
-        <section class="card" aria-labelledby="setH">
+        <section class="card" aria-labelledby="setH" data-edu-view="settings">
           <h2 id="setH" data-i18n="settings"></h2>
           <div>
             <span class="cm-lbl" id="layL" data-i18n="lay_label">क्या प्रिंट करना है</span>
@@ -204,9 +206,9 @@
           <label class="check cm-check"><input type="checkbox" id="showList"><span data-i18n="opt_list">कार्यक्रमों की सूची भी प्रिंट करें</span></label>
         </section>
 
-        <section class="card" aria-labelledby="evH">
+        <section class="card" aria-labelledby="evH" data-edu-view="vw_events">
           <h2 id="evH" data-i18n="ev_h">आपके कार्यक्रम, छुट्टियाँ और जन्मदिन</h2>
-          <p class="callout small" id="noHolidays" data-i18n="ev_note">इस टूल में त्योहारों या सरकारी छुट्टियों की कोई बनी-बनाई सूची नहीं है, क्योंकि तारीख़ें हर राज्य और हर साल बदलती हैं। जो तारीख़ें आप मानते हैं, उन्हें अपनी आधिकारिक सूची से देखकर जोड़ें।</p>
+          <p class="callout small" id="noHolidays" data-edu-pane="how" data-i18n="ev_note">इस टूल में त्योहारों या सरकारी छुट्टियों की कोई बनी-बनाई सूची नहीं है, क्योंकि तारीख़ें हर राज्य और हर साल बदलती हैं। जो तारीख़ें आप मानते हैं, उन्हें अपनी आधिकारिक सूची से देखकर जोड़ें।</p>
           <div class="cm-two">
             <div><label class="cm-lbl" for="evDate" data-i18n="lbl_date">तारीख़</label><input type="date" id="evDate" min="1900-01-01" max="2100-12-31"></div>
             <div><label class="cm-lbl" for="evLabel" data-i18n="lbl_label">कार्यक्रम का नाम</label><input type="text" id="evLabel" class="no-i18n" maxlength="60" autocomplete="off" data-i18n-placeholder="label_ph"></div>
@@ -226,7 +228,7 @@
         </section>
       </div>
 
-      <div class="cm-main">
+      <div class="cm-main" data-edu-view="preview_h">
         <div class="cm-pre-h no-print">
           <h2><span data-i18n="preview_h">झलक</span> <span class="badge" id="pageCount"></span></h2>
           <button type="button" class="btn btn-primary btn-lg" id="printBtn">🖨️ <span data-i18n="print_btn">प्रिंट करें या PDF में सेव करें</span></button>

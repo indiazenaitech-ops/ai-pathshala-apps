@@ -89,6 +89,6 @@
 
   function langs() { $('to').replaceChildren(...EDU.LANGS.map((l) => el('option', { value: l.code, text: l.native + (l.code === 'en' ? '' : ' (' + l.name + ')') }))); $('to').value = target(); }
   EDU.onLang(() => { gone = ''; before = null; langs(); show(); });
-  langs(); show();
+  langs(); show(); if (!L.length && EDU.pane) EDU.pane.view('pick_h');        /* nothing on the list yet: start at the shelves */
   window.__appTest = { list: () => L, text, count: Object.keys(ALL).length };
 })();
