@@ -359,6 +359,14 @@ async function run() {
         judge(`${L}/mobile tab ${tab}`, { console: [], pageErrors: [], failed: [], missing: [] }, await page.evaluate(analyze).catch(() => null), { lang: L, mobile: true, width: 390 });
       }
       if (!isHome) await page.evaluate(() => { EDU.pane.show('tool'); }).catch(() => { });
+      /* the parts of a long tool (data-edu-view): each has something in it and fits the phone */
+      if (!isHome) for (const v of await page.evaluate(() => EDU.pane.views).catch(() => [])) {
+        const seen = await page.evaluate(v => { EDU.pane.view(v); return [...document.querySelectorAll('[data-edu-view]')].some(e => !e.classList.contains('edu-view-off') && e.getBoundingClientRect().height > 30); }, v).catch(() => false);
+        if (!seen) err(`${L}/mobile: part "${v}" is empty`);
+        await page.waitForTimeout(60);
+        judge(`${L}/mobile part ${v}`, { console: [], pageErrors: [], failed: [], missing: [] }, await page.evaluate(analyze).catch(() => null), { lang: L, mobile: true, width: 390 });
+        if (!NO_SHOTS && L === 'ta') await page.screenshot({ path: path.join(shotsDir, `ta-part-${v}.png`) }).catch(() => { });
+      }
       if (!NO_SHOTS && ['hi', 'ta', 'ur', 'bn'].includes(L)) await page.screenshot({ path: path.join(shotsDir, `${L}-mobile.png`), fullPage: true }).catch(() => { });
       await ctx.close();
     }));

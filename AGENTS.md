@@ -98,6 +98,22 @@ Tokens: `--bg --surface --surface-2 --text --muted --border --primary --primary-
 - Add print styles for anything teachers print (worksheets, certificates, report cards, plans).
 - Accessibility: real `<button>`s, `<label>` for inputs, `aria-live` on results, works from the keyboard.
 
+## The frame: the tool fills the screen (26 December 2026)
+`shared/edu.js` builds one frame around every app: the header, the tool, and a bar of tabs (a dock at the bottom of a phone, in the header on a wide screen):
+Home, Tool, How to use, Settings (only when the app has one), More (related tools, about, links). The first screen belongs to the tool.
+- **Instructions never sit in the page.** `.edu-intro` and help `<details>` directly under `<main>` go into "How to use" by themselves. Anything else that explains
+  (nested help, "What is happening inside?", ideas for the classroom, discussion questions, long notes): `data-edu-pane="how"` on it.
+- **Settings** (names, level, number of players, sound, colours ...; things people set once): `data-edu-pane="settings"` on the block. On a phone it moves into the Settings
+  tab; on a wide screen it stays where it is. Never for something needed on every turn, or for the main input of a tool.
+- **A long tool in parts**: `data-edu-view="string key"` on two or more blocks shows them one at a time on a phone, with a row of buttons (blocks with the same key belong
+  together; no key = the block's own `<h2 data-i18n>`). `<main data-edu-views="wide">`: on a wide screen too. A block that the script un-hides, scrolls to
+  (`scrollIntoView`) or reveals (`EDU.pane.reveal(el)`) comes to the front. An input and the answer it changes belong in the same part.
+- **Sizes**: `--edu-h` = the free height for a tool; a board: `width: min(100%, calc(var(--edu-h) - 180px))`. Anything fixed or sticky at the bottom: `bottom: calc(8px + var(--edu-dock, 0px))`.
+- **Look**: dark glass is the standard, light for those who pick it: colours only through the tokens of `edu.css` (`--surface`, `--text`, `--holo` = the colour of the
+  category ...), never a fixed `#fff` or `#000` on a surface. Paper is white: `edu.js` puts the light look on while printing.
+- **Checks**: `node tools/tests/_frame.check.js [--only a,b] [--shots] [--full]` (every app, phone and desktop, 20 s for 25 apps; pictures in `tools/shots/frame/`). In an
+  interaction test `page.click('#x')` opens the tab or part that holds `#x` first; `page.locator(...)` and `page.evaluate` do not: call `EDU.pane.reveal('#x')`.
+
 ## Pedagogy and quality bar
 - It's a **complete, genuinely useful app**, not a demo. Sensible defaults and sample data make it useful
   within 5 seconds. Edge cases (empty input, huge numbers, bad files) never crash it.

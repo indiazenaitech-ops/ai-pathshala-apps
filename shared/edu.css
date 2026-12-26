@@ -603,6 +603,26 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .edu-tab { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; padding: 2px; font-size: .72rem; } .edu-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .edu-sheet { inset: var(--edu-head) 0 var(--edu-dock) 0; width: auto; border: 0; border-radius: 0; background: color-mix(in srgb, var(--holo) 4%, color-mix(in srgb, var(--bg) 93%, transparent)); }
 }
+/* the parts of a long tool, one at a time on a phone (data-edu-view) */
+.edu-views, .edu-views-mark { display: none; }
+@media screen and (max-width: 899px) {
+  .edu-view-off { display: none !important; }
+  .edu-views-mark { display: block; height: 0; grid-column: 1 / -1; }
+  .edu-views { display: flex; gap: 6px; grid-column: 1 / -1; position: sticky; top: var(--edu-head); z-index: 30; margin: 0 0 12px; padding: 8px 0; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .edu-views::-webkit-scrollbar { display: none; }
+  .edu-views button { flex: 1 0 auto; max-width: 58vw; overflow: hidden; text-overflow: ellipsis; min-height: 42px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: .92rem; white-space: nowrap; cursor: pointer; }
+  .edu-views button[aria-pressed="true"] { color: var(--holo-ink); border-color: var(--glass-line); background: color-mix(in srgb, var(--holo) 14%, transparent); }
+  .edu-fullscreen-on:not(.edu-fs-page) .edu-views { display: none; }
+}
+/* <main data-edu-views="wide">: one part at a time on a wide screen too */
+@media screen and (min-width: 900px) {
+  .edu-views-wide .edu-view-off { display: none !important; } .edu-views-wide .edu-views-mark { display: block; height: 0; grid-column: 1 / -1; }
+  .edu-views-wide .edu-views { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; position: sticky; top: var(--edu-head); z-index: 30; margin: 0 0 14px; padding: 8px 0; }
+  .edu-views button { min-height: 42px; padding: 6px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+  .edu-views button:hover { color: var(--text); } .edu-views button[aria-pressed="true"] { color: var(--holo-ink); border-color: var(--glass-line); background: color-mix(in srgb, var(--holo) 14%, var(--surface)); }
+  .edu-fullscreen-on:not(.edu-fs-page) .edu-views { display: none !important; }
+}
 :root[lang="ur"] .edu-tab { line-height: 1.75; } @media (max-width: 899px) { :root[lang="ur"] .edu-app { --edu-dock: calc(66px + env(safe-area-inset-bottom, 0px)); } :root[lang="ur"] .edu-tab { gap: 0; } :root[lang="ur"] .edu-tab span { overflow: visible; line-height: 2; } }
 :root[lang="ur"] .edu-app .edu-title { line-height: 1.7; max-height: 3.4em; padding: 0; }
 .edu-fullscreen-on:not(.edu-fs-page) .edu-tabs, body:has(.present:not([hidden]), .presenting) .edu-tabs { display: none; } .edu-app:has(.present:not([hidden]), .presenting) { --edu-dock: 0px; }

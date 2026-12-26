@@ -1027,6 +1027,48 @@
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'), to = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1)); if (to) paneReveal(to); });
     document.documentElement.classList.add('edu-panes');
   }
+  /* ---- parts of a long tool, one at a time on a phone: data-edu-view="string key" on two or more blocks (blocks with the same key belong together; no key =
+     the block's own heading). A row of buttons stays at the top. On a wide screen nothing changes: everything is in sight. A block the script un-hides comes to
+     the front by itself, and so does one it scrolls to. By hand: EDU.pane.reveal(element). */
+  var views = { list: [], now: '', bar: null };
+  function viewKey(e) { var k = e.getAttribute('data-edu-view'), h = !k && e.querySelector('h2[data-i18n], h3[data-i18n], h2 [data-i18n], h3 [data-i18n]'); return k || (h && h.getAttribute('data-i18n')) || ''; }
+  function viewThere(e) { return !e.hidden && e.style.display !== 'none'; }
+  function viewShow(k, by) {
+    if (!views.bar) return; var was = views.now; views.now = k;
+    views.list.forEach(function (v) { v.el.classList.toggle('edu-view-off', v.key !== k); });
+    $$('button', views.bar).forEach(function (b) {
+      var bk = b.getAttribute('data-view'), on = bk === k; b.setAttribute('aria-pressed', String(on));
+      b.hidden = !views.list.some(function (v) { return v.key === bk && viewThere(v.el); });
+      if (on && by && b.offsetParent) views.bar.scrollLeft += b.getBoundingClientRect().left - views.bar.getBoundingClientRect().left - 40;
+    });
+    if (was === k || !by) return;
+    var top = views.mark.getBoundingClientRect().top, head = shell.top ? shell.top.offsetHeight : 0;
+    if (views.bar.offsetParent && top < head) window.scrollTo(0, window.pageYOffset + top - head);
+    try { window.dispatchEvent(new Event('resize')); } catch (e) { }        /* drawings measure their place again */
+  }
+  function viewReveal(e) { for (var i = 0; i < views.list.length; i++) if (views.list[i].el.contains(e)) { if (views.list[i].key !== views.now) viewShow(views.list[i].key, true); return; } }
+  function viewsInit(main) {
+    var list = $$('[data-edu-view]', main).filter(function (e) { return !e.closest('.edu-sheet'); }).map(function (e) { return { el: e, key: viewKey(e), on: viewThere(e) }; }).filter(function (v) { return v.key; }), keys = [];
+    list.forEach(function (v) { if (keys.indexOf(v.key) < 0) keys.push(v.key); });
+    if (keys.length < 2) return;
+    var at = list[0].el, box = at.parentNode;
+    while (box !== main && !list.every(function (v) { return box.contains(v.el); })) { at = box; box = box.parentNode; }
+    views.list = list; views.mark = el('i', { class: 'edu-views-mark', 'aria-hidden': 'true' });
+    views.bar = el('div', { class: 'edu-views no-print', role: 'group', 'data-i18n-aria-label': 'pane_label', 'aria-label': t('pane_label') });
+    keys.forEach(function (k) { views.bar.appendChild(el('button', { type: 'button', 'data-view': k, onclick: function () { viewShow(k, true); } }, el('span', { 'data-i18n': k, text: t(k) }))); });
+    box.insertBefore(views.mark, at); box.insertBefore(views.bar, at);
+    if (main.getAttribute('data-edu-views') === 'wide') document.documentElement.classList.add('edu-views-wide');        /* parts one at a time on a wide screen too */
+    function first() { var v = list.filter(function (x) { return viewThere(x.el); })[0]; return v ? v.key : keys[0]; }
+    viewShow(first());
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        var come = null; list.forEach(function (v) { var on = viewThere(v.el); if (on && !v.on) come = come || v; v.on = on; });
+        if (come) viewShow(come.key, true); else viewShow(list.some(function (v) { return v.key === views.now && v.on; }) ? views.now : first());
+      });
+      list.forEach(function (v) { mo.observe(v.el, { attributes: true, attributeFilter: ['hidden', 'style'] }); });
+    }
+    var into = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { viewReveal(this); return into.apply(this, arguments); };
+  }
   function paneShow(name, moveFocus) {
     if (name !== 'tool' && !pane.sheets[name]) return;
     var was = pane.now; pane.now = name; document.body.setAttribute('data-edu-tab', name);
@@ -1039,7 +1081,7 @@
   function paneReveal(e) {
     if (typeof e === 'string') e = document.querySelector(e); if (!e || !pane.tabs.tool) return false;
     for (var k in pane.sheets) if (pane.sheets[k].el.contains(e)) { if (pane.now !== k) paneShow(k); return true; }
-    if (pane.now !== 'tool' && !(shell.top && shell.top.contains(e)) && !e.closest('.edu-tabs')) paneShow('tool'); return false;
+    if (pane.now !== 'tool' && !(shell.top && shell.top.contains(e)) && !e.closest('.edu-tabs')) paneShow('tool'); viewReveal(e); return false;
   }
 
   /* EDU.init({ slug, title:'app_title', wide:false, home:false, onLang: fn, waKey: 'shell_wa_msg', sharePath: '' })
@@ -1061,7 +1103,7 @@
     main.classList.add('edu-main');
     if (opts.wide) { main.classList.add('edu-wide'); document.body.classList.add('edu-wide-page'); }
     buildShell(opts);
-    try { paneInit(main); } catch (e) { console.error(e); }
+    try { paneInit(main); viewsInit(main); } catch (e) { console.error(e); }
     apply(document);
     refreshShell();
     if (opts.onLang) onLang(opts.onLang);
@@ -1087,7 +1129,7 @@
     get lang() { return state.lang; },
     langInfo: langInfo,
     store: store, el: el, $: $, $$: $$, esc: esc,
-    pane: { show: paneShow, reveal: paneReveal, get now() { return pane.now; } },
+    pane: { show: paneShow, reveal: paneReveal, get now() { return pane.now; }, view: function (k) { viewShow(k, true); }, get views() { return views.bar ? $$('button:not([hidden])', views.bar).map(function (b) { return b.getAttribute('data-view'); }) : []; } },
     toast: toast, modal: modal,
     download: download, downloadCanvas: downloadCanvas, pickFile: pickFile, readText: readText,
     copy: copy, share: share, pack: pack, unpack: unpack, csv: csv,
