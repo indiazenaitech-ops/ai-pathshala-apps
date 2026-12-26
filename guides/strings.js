@@ -83,7 +83,7 @@ window.GUIDES_STRINGS = {
     tch_shot1: "Prompt Builder: pick a template, then fill in the class, subject and chapter.",
     tch_shot2: "Maths Worksheet Generator: a printable worksheet with an answer key.",
     quiz_short: "Make an online quiz",
-    quiz_doc: "Free Quiz Maker for Teachers: Class Quiz, Live Quiz, WhatsApp Link",
+    quiz_doc: "Free Quiz Maker for Teachers: Class, Live and WhatsApp Quiz",
     quiz_desc: "Make an MCQ quiz in minutes, play it on the projector with team scores, run a live quiz where students join with a code, or send a practice link on WhatsApp. Free, no student login.",
     quiz_h1: "How to make an online quiz for your class (free)",
     quiz_lead: "One quiz, three ways to use it: a team contest on the projector, a live quiz on students' phones and a practice link for homework. No student needs an account or an email address.",

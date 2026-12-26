@@ -51,6 +51,12 @@
     window.print();
   });
 
+  /* ---- every tool tile gets its own moving drawing, after the page is there (shared/tiles.js) ---- */
+  if ($('.hub-app[data-art]')) (function () {
+    function load() { var s = document.createElement('script'); s.src = up + 'shared/tiles.js'; s.async = true; document.head.appendChild(s); }
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+
   /* ---- search in this list ---- */
   var cards = $$('.hub-apps > li'), form = $('#hub-filter'), q = $('#hub-q'), nBox = $('#hub-n'), none = $('#hub-none');
   if (form && q && cards.length >= 10) {

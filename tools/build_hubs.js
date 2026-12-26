@@ -52,7 +52,7 @@ const guideTitle = (slug, l) => {
     return m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
   } catch (e) { return ''; }
 };
-const appCard = (a, l) => `<li><a class="hub-app" href="../../apps/${a.slug}/" data-k="${esc((a.title.en + ' ' + (a.tags || []).join(' ') + ' ' + a.slug).toLowerCase())}">` +
+const appCard = (a, l) => `<li><a class="hub-app art" data-cat="${a.category}" data-art="${a.slug}" href="../../apps/${a.slug}/" data-k="${esc((a.title.en + ' ' + (a.tags || []).join(' ') + ' ' + a.slug).toLowerCase())}">` +
   `${B.ic3d(a, l === 'en' ? '../../' : '../../../', 'ic')}<span class="tx"><b>${esc(loc(a.title, l))}</b><span>${esc(loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
 const list = (items, l) => `<ul class="hub-apps">\n        ${items.map(a => appCard(a, l)).join('\n        ')}\n      </ul>`;
 

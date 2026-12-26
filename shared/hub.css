@@ -171,3 +171,37 @@
 .nt-who .nt-ic.nt-3d { width: 66px; height: 66px; margin: 0 0 auto; }
 .nt-who .nt-tx b { font-size: 1.12rem; font-weight: 600; }
 @media (max-width: 600px) { .nt-who .nav-tile { min-height: 128px; } .nt-who .nt-ic.nt-3d { width: 52px; height: 52px; } }
+
+/* Glass tiles with the tool's own drawing (26 Dec 2026, shared/tiles.js): the drawing on top, name and one sentence below; on a phone the drawing is at the
+   side. Until the drawing is there (or without scripts) the tile shows the tool's icon in the same place, so nothing jumps. */
+.hub-apps:has(> li > .art) { grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
+.hub-app.art { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; border-color: color-mix(in srgb, var(--holo) 24%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--holo) 9%, var(--surface)), var(--surface) 72%); }
+.hub-app.art:hover, .hub-app.art:focus-visible { border-color: color-mix(in srgb, var(--holo) 60%, var(--border)); }
+.hub-app.art .ic { position: relative; width: 100%; height: 148px; border-radius: 0; background: radial-gradient(75% 85% at 50% 46%, color-mix(in srgb, var(--holo) 13%, transparent), transparent 72%), radial-gradient(circle, color-mix(in srgb, var(--holo) 26%, transparent) .7px, transparent 1.1px) 50% 50% / 17px 17px;
+  border-bottom: 1px solid color-mix(in srgb, var(--holo) 16%, var(--border)); }
+.hub-app.art .ic img { width: 62px; height: 62px; transition: opacity .3s; }
+.hub-app.art .ic canvas { position: absolute; inset: 0; margin: auto; height: 86%; width: auto; aspect-ratio: 1; animation: art-in .5s both; }
+.hub-app.art-on .ic img { opacity: 0; }
+.hub-app.art:hover .ic { transform: none; }
+.hub-app.art .tx { padding: 13px 16px 16px; gap: 4px; }
+.hub-app.art .tx b { font-size: 1.04rem; } .hub-app.art .tx span { -webkit-line-clamp: 2; }
+.hub-app.art .go { position: absolute; inset-block-start: 10px; inset-inline-end: 12px; color: var(--holo-ink); opacity: 0; transition: opacity .2s; }
+.hub-app.art:hover .go { opacity: 1; }
+:root[data-theme="light"] .hub-app.art { background: linear-gradient(180deg, color-mix(in srgb, var(--holo) 10%, #fff), #fff 72%); }
+@keyframes art-in { from { opacity: 0; } }
+@media (max-width: 600px) {
+  .hub-apps:has(> li > .art) { grid-template-columns: 1fr; gap: 10px; }
+  .hub-app.art { flex-direction: row; min-height: 104px; background: linear-gradient(90deg, color-mix(in srgb, var(--holo) 10%, var(--surface)), var(--surface) 60%); }
+  :root[lang="ur"] .hub-app.art { background: linear-gradient(270deg, color-mix(in srgb, var(--holo) 10%, var(--surface)), var(--surface) 60%); }
+  .hub-app.art .ic { flex: 0 0 104px; width: 104px; height: auto; min-height: 104px; border-bottom: 0; border-inline-end: 1px solid color-mix(in srgb, var(--holo) 16%, var(--border)); }
+  .hub-app.art .ic img { width: 48px; height: 48px; }
+  .hub-app.art .ic canvas { width: 92px; height: 92px; }
+  .hub-app.art .tx { align-self: center; padding: 10px 14px; } .hub-app.art .go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-app.art .ic canvas { animation: none; } }
+@media print { .hub-app.art .ic { height: 60px; } .hub-app.art .ic canvas { display: none; } .hub-app.art-on .ic img { opacity: 1; } }
+
+/* the other tiles and blocks of these pages: the same glass */
+.hub-head { background: linear-gradient(140deg, color-mix(in srgb, var(--holo) 12%, var(--surface)), color-mix(in srgb, var(--surface) 80%, transparent) 65%); border-color: color-mix(in srgb, var(--holo) 28%, var(--border)); }
+.nav-tile, .hub-app:not(.art), .hub-guides a { background: linear-gradient(180deg, color-mix(in srgb, var(--cat, var(--primary)) 7%, var(--surface)), var(--surface)); border-color: color-mix(in srgb, var(--cat, var(--primary)) 20%, var(--border)); }

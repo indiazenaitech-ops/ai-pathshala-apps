@@ -563,6 +563,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   background: radial-gradient(56rem 34rem at 92% -12%, color-mix(in srgb, var(--holo) 17%, transparent), transparent 66%), radial-gradient(46rem 32rem at -12% 108%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 66%), radial-gradient(circle, var(--dot) .8px, transparent 1.2px) 0 0 / 25px 25px; }
 .edu-app .card { background: var(--glass); border-color: var(--glass-line); box-shadow: var(--glass-in); }
 
+/* the site's own pages: the same glass on their cards and on the header */
+.edu-site .card, .hub-page .card, .edu-site .vid-card { background: var(--glass); border-color: var(--glass-line); box-shadow: var(--glass-in); }
+.edu-site .edu-top, .hub-page .edu-top { border-bottom-color: var(--glass-line); }
+
 /* ---- app pages: one slim header, the tool, a bar of tabs ---- */
 @media (scripting: enabled) { html[data-app]:not(.edu-ready) body { padding-top: var(--edu-head); } html[data-app]:not(.edu-panes) :is(.edu-intro, .edu-about, .edu-related) { display: none; } }
 .edu-app .edu-top { background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom-color: var(--glass-line); }
@@ -629,3 +633,14 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-reduced-motion: reduce) { .edu-sheet { transform: none; } }
 @media (prefers-reduced-transparency: reduce) { .edu-sheet, .edu-tabs, .edu-app .edu-top { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media print { body::before, .edu-sheet, .edu-tabs { display: none !important; } .edu-app { padding-bottom: 0; } .edu-app .card { background: #fff; border-color: #bbb; box-shadow: none; } }
+
+/* the site's own pages on a phone: a slim header and the home page's bar at the bottom */
+.edu-dockbar { display: none; }
+@media screen and (max-width: 899px) {
+  .edu-docked { --edu-dock: calc(60px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--edu-dock); }
+  .edu-docked .edu-nav { display: none; }
+  .edu-dockbar { display: flex; position: fixed; z-index: 49; inset-inline: 0; bottom: 0; height: var(--edu-dock); padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 2px; border-top: 1px solid var(--glass-line); background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+  .edu-dockbar .edu-tab { text-decoration: none; } :root:not([lang="en"]) .edu-dockbar .edu-tab { font-size: .64rem; letter-spacing: -.01em; } .edu-dockbar .edu-tab span { white-space: normal; text-align: center; line-height: 1.12; max-height: 2.3em; } :root[lang="ur"] .edu-dockbar .edu-tab span { white-space: nowrap; line-height: 2; max-height: none; } .edu-dockbar .edu-tab[aria-current] { color: var(--primary); }
+  .edu-docked .edu-toast-wrap, .edu-docked .to-top { bottom: calc(var(--edu-dock) + 12px); }
+  :root[lang="ur"] .edu-docked { --edu-dock: calc(66px + env(safe-area-inset-bottom, 0px)); }
+}

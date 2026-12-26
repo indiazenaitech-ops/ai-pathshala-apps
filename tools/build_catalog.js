@@ -195,7 +195,7 @@ const hubFiles = ['tools/hubs.js', 'tools/hub-strings.json', 'tools/build_hubs.j
 for (const h of HUB.HUBS) if (fs.existsSync(path.join(ROOT, HUB.path(h.id, 'en'), 'index.html'))) add(HUB.path(h.id, 'en'), '0.9', ...hubFiles);
 for (const [pg, str] of [['about.html', 'about-strings.js'], ['contact.html', 'contact-strings.js'], ['videos.html', 'videos-strings.js'], ['login.html', 'login-strings.js']]) if (fs.existsSync(path.join(ROOT, pg))) add(pg, '0.6', pg, 'shared/' + str);
 for (const pg of ['legal/privacy.html', 'legal/terms.html']) if (fs.existsSync(path.join(ROOT, pg))) add(pg, '0.3', pg, pg.replace('.html', '-strings.js'));
-if (press && press.kit) add(press.kit, '0.5', 'press/');
+if (press && press.kit) add('press/', '0.5', 'press/');
 for (const a of apps) add(`apps/${a.slug}/`, '0.8', `apps/${a.slug}/`);
 /* language pages made by tools/build_lang_pages.js and tools/build_hubs.js (only those that exist) */
 for (const l of OTHER) {

@@ -101,7 +101,7 @@ for (const a of apps) {
       `<meta name="description" content="${esc(desc)}">`,
       `<meta name="edu-title-lang" content="${l}">`,
       `<link rel="canonical" href="${L.url(l)}">`, ...L.tags,
-      `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(brandOf[l])}">`,
+      '<meta name="robots" content="index, follow, max-image-preview:large">', `<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(brandOf[l])}">`,
       `<meta property="og:url" content="${L.url(l)}">`, `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:image" content="${img}">`,
       `<meta property="og:locale" content="${LOCALE[l]}">`, `<meta name="twitter:card" content="summary_large_image">`,

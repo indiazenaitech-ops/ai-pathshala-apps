@@ -78,7 +78,7 @@ function ld(o) {
 }
 
 /* tools of the site as cards */
-const toolCards = (apps, l, up, href) => `<ul class="hub-apps">${apps.map(a => `<li><a class="hub-app" href="${href(a)}">${B.ic3d(a, up, 'ic')}<span class="tx"><b>${esc(B.loc(a.title, l))}</b><span>${esc(B.loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`).join('\n      ')}</ul>`;
+const toolCards = (apps, l, up, href) => `<ul class="hub-apps">${apps.map(a => `<li><a class="hub-app art" data-cat="${a.category}" data-art="${a.slug}" href="${href(a)}">${B.ic3d(a, up, 'ic')}<span class="tx"><b>${esc(B.loc(a.title, l))}</b><span>${esc(B.loc(a.desc, l))}</span></span><span class="go" aria-hidden="true">→</span></a></li>`).join('\n      ')}</ul>`;
 
 /* writes only what changed; returns 1 when it did */
 function put(rel, html) {

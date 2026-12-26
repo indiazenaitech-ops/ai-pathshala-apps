@@ -116,6 +116,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   Cards (25 Dec): the ring on the talking screen shows the categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
   the card (`button()` in `scene.js`), never below it: on a category or an answer in front, and on the back of a tool card in Explore (first touch turns
   it over, second opens it). The same links exist for keyboards and screen readers (`#hits`, `.peek`).
+  Glass cards (26 Dec, the look for everyone: the owner said yes): see-through panels with a live drawing, `ai/js/holo.js`: one drawing per category in the ring,
+  the tool's own drawing on a tool's card (`shared/art/`, below). A new category needs a drawing and a colour there (`HOLO`, `drawing()`).
   Language by location: `ai/js/place.js` finds the language from a list of towns on the device. It runs only when someone presses the button (opening screen
   on a first visit, More > languages) or has already allowed it; never ask by itself, and never look a visitor's address up with an outside service (privacy rule).
   Share pictures: `node tools/make_og_ai.js`. Speed: the Start button must not wait for the tools or the 3D world, and no
@@ -172,6 +174,16 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `ai/js/main.js`, `CAT_LOOK` in `scene.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
 - **Live rooms** (25 Dec): team games with a room code, and `live-survey` (anonymous answers): `shared/live.js`, `room.js`, `room-ui.js`, `room-strings.js`. The switch is `var LIVE`
   in `shared/live.js`: it stays `false` until the owner has published `firebase/firestore.rules` (steps: `firebase/SETUP.md`, 4d). Data and costs: `firebase/API.md`, 10b.
+- **One look for the whole site** (26 Dec): dark glass is the standard (`data-theme="dark"` in every page's HTML; a person's own choice of light is kept and set
+  by the one-line `SEO.THEME` script). Each category has its light colour (`--holo`, `[data-cat]` in `edu.css`; glass tokens `--glass`, `--glass-line`, `--glass-in`).
+  Printing always uses the light colours.
+  * **Own drawing for every tool**: `shared/art/<category>.js`, engine `shared/art.js`, how to draw one: `tools/art.md`, check `node tools/art_sheet.js --check`.
+    **A new tool needs its drawing.** Used by the home page's cards and by the tiles (`<a class="hub-app art" data-cat data-art>`, `shared/tiles.js`: only tiles
+    in sight move, four at a time, they rest after 20 s without a touch, and nothing moves with reduced motion or data saver).
+  * **Apps fill the screen**: the tool alone, with tabs for How to use, Settings and More (`paneInit` in `edu.js`; rules in AGENTS.md, "The frame").
+    Nothing leaves the HTML: the tab texts are in the page for search engines. Check: `node tools/tests/_frame.check.js [--only a,b]`.
+  * **Phones**: every page has a bar at the bottom: apps their tabs, the site's pages Home, All apps, AI course, Videos, More (`.edu-dockbar`).
+  * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -187,6 +199,8 @@ node tools/tests/_ai_langs.check.js         # the home page in the other ten lan
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
+node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
+node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)

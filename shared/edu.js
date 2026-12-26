@@ -561,6 +561,7 @@
     function wear(th) { document.documentElement.setAttribute('data-theme', th); themeListeners.forEach(function (fn) { try { fn(th); } catch (e) { console.error(e); } }); }
     function on() { if (!was && effectiveTheme() === 'dark') { was = 'dark'; wear('light'); } }
     function off() { if (was) { was = ''; wear('dark'); } }
+    if (!window.addEventListener) return;
     window.addEventListener('beforeprint', on); window.addEventListener('afterprint', off);
     try { matchMedia('print').addEventListener('change', function (e) { if (e.matches) on(); else off(); }); } catch (e) { }
   })();
@@ -793,6 +794,17 @@
     }
     document.body.appendChild(foot);
 
+    /* The site's own pages on a phone: the same bar at the bottom as the home page has (apps have their own tabs, see paneInit). */
+    if (opts.nav || /\/(guides|legal|press)\//.test(location.pathname)) {
+      var dock = el('nav', { class: 'edu-dockbar no-print', id: 'edu-dockbar', 'aria-label': t('brand') });
+      [['home', 'index.html', 'pane_home'], ['explore', 'index.html', 'library', '#explore', 'apps'], ['course', 'course.html', 'nav_course'], ['learn', 'videos.html', 'nav_videos', '', 'videos'], ['more', 'index.html', 'pane_more', '#more']].forEach(function (d) {
+        var a = el('a', { class: 'edu-tab', href: pageHref(d[1], d[3]), html: icon(d[0]) }, el('span', { 'data-i18n': d[2], text: t(d[2]) }));
+        if (opts.nav === (d[4] || d[0])) a.setAttribute('aria-current', d[4] === 'apps' ? 'true' : 'page');
+        langLinks.push([a, d[1], d[3]]); dock.appendChild(a);
+      });
+      document.body.appendChild(dock); document.body.classList.add('edu-docked');
+    }
+
     shell = { popLinks: popLinks, top: top, title: title, langSel: langSel, themeBtn: themeBtn, waBtn: waBtn, srcBtn: srcBtn, schoolsLink: schoolsLink, businessLink: businessLink, brand: brand, back: back, nav: nav, langLinks: langLinks, updateThemeIcon: updateThemeIcon, favBtn: favBtn, acctBtn: acctBtn };
   }
 
@@ -830,7 +842,7 @@
     if (shell.back) shell.back.href = homeHref;
     if (shell.schoolsLink) shell.schoolsLink.href = pageHref('schools.html');
     if (shell.businessLink) shell.businessLink.href = pageHref('business.html');
-    (shell.langLinks || []).forEach(function (p) { p[0].href = pageHref(p[1]); });
+    (shell.langLinks || []).forEach(function (p) { p[0].href = pageHref(p[1], p[2]); });
     /* topic pages exist per language at <lang>/free/<id>/ (tools/build_hubs.js), also on a local copy */
     (shell.popLinks || []).forEach(function (p) {
       var HS = window.HOME_STRINGS || {}, S = HS[state.lang] || HS.en || {};
@@ -974,7 +986,8 @@
      data-edu-pane="settings", on narrow screens only (on wide ones it stays beside the tool); "More" = related tools, about, page links.
      On a phone a tab covers the tool, which stays as it is underneath; on a wide screen it opens beside it. */
   var ICONS = { home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', tool: 'M5 5h14v14H5zM5 9.500h14M9.500 9.500V19', how: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.800v.1',
-    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 7m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0', more: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', close: 'M6 6l12 12M18 6 6 18' };
+    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 7m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0', more: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', close: 'M6 6l12 12M18 6 6 18',
+    learn: 'M3 5h18v14H3zM10 9l5 3-5 3z', course: 'M12 4 2 9l10 5 10-5zM6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500', explore: 'M8 4h8v16H8zM5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7' };
   function icon(name) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>'; }
   var HELP = /(^|[ _-])(help|how|howto|guide|tips?|rules?|learn|inside|teacher|about)/i;
   var pane = { now: 'tool', sheets: {}, tabs: {} };

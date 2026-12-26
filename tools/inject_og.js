@@ -63,6 +63,7 @@ function block(m, html) {
     START,
     SEO.THEME,
     `<link rel="canonical" href="${url}">`,
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
     /* the static <title> is written for search engines in English: shared/edu.js keeps it while the page is in English */
     `<meta name="edu-title-lang" content="en">`,
     /* hreflang: this app in all 12 languages (pages made by tools/build_lang_pages.js) + the language picker's URL map */
