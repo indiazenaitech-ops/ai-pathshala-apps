@@ -109,9 +109,9 @@ EDU_ART.add({
     var K = [[.7, .72, .34, .72, .34, 0, .34, -1.6], [-.72, -.62, -.72, .22, -.2, .22, 1.6, .22], [-.4, -.24, -.4, -.68, -.05, -.68, 1.6, -.68], [.02, .5, .02, .76, -.42, .76, -1.6, .76]], len = [1.08, 1.36, .79, .7], u = g.loop(8.4), i;
     for (i = 0; i < 5; i++) for (var j = 0; j < 5; j++) g.disc(-.72 + i * .36, -.7 + j * .36, .014, { a: .35 });
     K.forEach(function (p, i) {
-      var total = 0, k, q = [], v = Math.max(0, (u - .05 - i * .19) / .26), go = v * v * 2.3, a = u > .88 ? g.ease((u - .88) * 9) : 1; if (u > .88) go = 0; for (k = 2; k < p.length; k += 2) total += Math.hypot(p[k] - p[k - 2], p[k + 1] - p[k - 1]);
+      var total = 0, k, q = [], v = Math.max(0, (u - .05 - i * .19) / .26), go = v * v * 2.3, back = .7 + i * .055, a = u > back ? g.ease((u - back) * 9) : 1; if (u > back) go = 0; for (k = 2; k < p.length; k += 2) total += Math.hypot(p[k] - p[k - 2], p[k + 1] - p[k - 1]);
       for (k = 0; k <= 16; k++) { var e = g.trace(p, (go + len[i] * k / 16) / total, null); q.push(e[0], e[1]); } var room = Math.min(1, Math.max(0, (.86 - Math.max(Math.abs(e[0]), Math.abs(e[1]))) * 9)), fly = go > 0;
-      a *= u > .88 ? 1 : Math.min(1, Math.max(0, (.95 + len[i] - go) * 3)); g.clip(0, 0, 1.82, 1.82, function () { g.line(q, { w: .035, hi: fly, a: a }); if (room > 0) g.at(e[0], e[1], e[2], 1, function () { g.poly(-.15, 0, .02, -.14, .19, 0, .02, .14, { hi: fly, w: .035, fill: fly ? .5 : .25, a: a * room }).line(-.13, 0, .17, 0, { w: .02, hi: fly, a: a * room }).line(.02, -.12, .02, .12, { w: .02, hi: fly, a: a * room }); }); });
+      a *= u > back ? 1 : Math.min(1, Math.max(0, (.95 + len[i] - go) * 3)); g.clip(0, 0, 1.82, 1.82, function () { g.line(q, { w: .035, hi: fly, a: a }); if (room > 0) g.at(e[0], e[1], e[2], 1, function () { g.poly(-.15, 0, .02, -.14, .19, 0, .02, .14, { hi: fly, w: .035, fill: fly ? .5 : .25, a: a * room }).line(-.13, 0, .17, 0, { w: .02, hi: fly, a: a * room }).line(.02, -.12, .02, .12, { w: .02, hi: fly, a: a * room }); }); });
     });
   },
   'ludo': function (g) {
@@ -241,9 +241,8 @@ EDU_ART.add({
     /* where the frame is: 1, 2, 3, 1, 3 and it stays there */
     var way = [1, 2, 3, 1, 3], h = Math.max(0, Math.min(4, (k - 2.1) / .55)), a = Math.min(3, Math.floor(h)), f = Math.min(1, (h - a) * 2.2), p = P[way[a]], q = P[way[a + 1]], u = h >= 4 ? 1 : g.ease(f), on = span(1.9, 2.05) * shutAll;
     for (i = 0; i < 4; i++) {
-      var down = span(i * .2, i * .2 + .5), o = openOf(i), fade = Math.min(1, down * 1.6) * (1 - away), s = g.mix(.55, 1, down) * g.mix(1, .8, away);
-      if (fade <= 0) continue;
-      g.at(P[i][0], P[i][1], P[i][2] + (1 - down) * .9, s, function () {
+      var down = span(i * .2, i * .2 + .5), o = openOf(i), fade = g.mix(.4, 1, Math.min(1, down * 1.6)) * g.mix(1, .4, away), s = g.mix(.55, 1, down) * g.mix(1, .55, away);   /* never quite gone: a tile may come to rest at any moment */
+      g.at(P[i][0], P[i][1], P[i][2] + (1 - down + away) * .9, s, function () {
         var w = S * (1 - .6 * Math.sin(Math.PI * o)), lit = i === 0 || i === 3 ? o : 0;
         g.box(0, 0, w * 2, S * 2, .035, { w: .045, a: fade, fill: .1 + .06 * lit, hi: lit > .5 });
         if (o < .5) { g.line(-w, -S, w, S, { w: .03, a: fade * .75 }); g.line(w, -S, -w, S, { w: .03, a: fade * .75 }); return; }

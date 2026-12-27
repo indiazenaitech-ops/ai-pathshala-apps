@@ -24,7 +24,7 @@
       g.line(-.84, .88, .84, .88, { w: .045, a: .7 }).text('₹' + n * 500, 0, -.68, .42, { hi: 1, a: i === 5 ? out : i ? 1 : g.ease(s[1] * 4) });
       for (k = 0; k < Math.min(4, i); k++) g.box(0, .78 - k * .17, 1.5, .12, .03, { w: .035, fill: .3, a: out });
       function note(y, h, a) { g.box(0, y, 1.5, h, .05, { w: .04, fill: .12, a: a }); g.x.save(); g.x.translate(0, y); g.x.scale(1, h / .74); g.ring(0, 0, .22, { hi: 1, a: a }).text('₹', 0, 0, .28, { hi: 1, a: a }).ring(-.55, 0, .06, { a: a }).ring(.55, 0, .06, { a: a }); g.x.restore(); }
-      if (i < 4) note(g.mix(-.04, .78 - i * .17, u), g.mix(.74, .12, u), i ? 1 : Math.min(1, s[1] * 6)); if (i < 3) note(-.04, .74, Math.max(0, s[1] - .6) * 2.5);
+      if (i < 4) note(g.mix(-.04, .78 - i * .17, u), g.mix(.74, .12, u), 1); if (i < 3 || i === 5) note(-.04, .74, i ? Math.max(0, s[1] - .4) * 1.7 : Math.max(0, s[1] - .6) * 2.5);
     },
     'gst-calculator': function (g) {
       var u = g.loop(7), e = part(g, u, .06, .22) * (1 - part(g, u, .86, .98)), f = part(g, u, .26, .4) * (1 - part(g, u, .74, .86)), a = -1.35, b = -.2, m = (a + b) / 2, X = -.14, Y = .16, R = .7;
