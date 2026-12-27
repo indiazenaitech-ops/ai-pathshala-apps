@@ -20,7 +20,7 @@ export const LINES = {
     explore: ['Here’s the whole library. Give it a spin.'], learn: [E.learn], course: [E.course], menu: [E.menu],
     hello: [E.hello, 'Hi there! What are we working on?'], thanks: [E.thanks, 'Any time. Anything else?', 'You’re welcome!'], who: [E.who], can: [E.can(179)],
     more: [E.more, 'Sure. Have a look at these.'], noMore: [E.noMore], opening: [E.opening, 'On it.', 'Right away.'],
-    unknown: [E.unknown], empty: [E.empty], notHeard: [E.notHeard, 'Sorry, I missed that. Tap the mic and say it again.'], micBlocked: [E.micBlocked], micNone: [E.micNone], micNet: [E.micNet], switched: [E.switched], divZero: [E.divZero]
+    unknown: [E.unknown], nearly: [E.nearly], empty: [E.empty], notHeard: [E.notHeard, 'Sorry, I missed that. Tap the mic and say it again.'], micBlocked: [E.micBlocked], micNone: [E.micNone], micNet: [E.micNet], switched: [E.switched], divZero: [E.divZero]
   },
   hi: {
     intro_morning: [introH('सुप्रभात!')], intro_afternoon: [introH('नमस्ते!')], intro_evening: [introH('शुभ संध्या!')], intro_late: [introH('इतनी रात को भी काम? मैं भी जाग रहा हूँ।')],
@@ -34,7 +34,7 @@ export const LINES = {
     explore: ['यह रही पूरी लाइब्रेरी। घुमाकर देखिए।'], learn: [H.learn], course: [H.course], menu: [H.menu],
     hello: [H.hello, 'नमस्ते! आज किस काम में मदद करूँ?'], thanks: [H.thanks, 'कोई बात नहीं। कुछ और?'], who: [H.who], can: [H.can(179)],
     more: [H.more, 'ज़रूर। इन्हें भी देखिए।'], noMore: [H.noMore], opening: [H.opening, 'जी, अभी।'],
-    unknown: [H.unknown], empty: [H.empty], notHeard: [H.notHeard, 'माफ़ कीजिए, समझ नहीं आया। माइक दबाकर फिर से बोलिए।'], micBlocked: [H.micBlocked], micNone: [H.micNone], micNet: [H.micNet], switched: [H.switched], divZero: [H.divZero]
+    unknown: [H.unknown], nearly: [H.nearly], empty: [H.empty], notHeard: [H.notHeard, 'माफ़ कीजिए, समझ नहीं आया। माइक दबाकर फिर से बोलिए।'], micBlocked: [H.micBlocked], micNone: [H.micNone], micNet: [H.micNet], switched: [H.switched], divZero: [H.divZero]
   }
 };
 

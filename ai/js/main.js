@@ -79,12 +79,12 @@ function present(r, said, held) {
     if (!scene) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', () => home(true)));
     r.items.forEach(it => { const li = document.createElement('li'), a = link(it, name(it)); a.onfocus = () => scene && scene.focus(it.slug || it.id); a.onblur = () => scene && scene.focus(null); li.append(a); hits.append(li); });
   } else if (said) acts.append(button(L().ui.clear, 'quiet', () => home(true)));
-  if (r.retry) acts.prepend(...retry());
+  if (r.retry) acts.replaceChildren(...acts.querySelectorAll('.late'), ...retry());        /* two buttons fit beside each other on a phone, three do not */
   tries(!r.items.length); measure();
 }
 function plainOpen() { const it = last[0]; if (it && !$('#acts .late')) $('#acts').prepend(link(it, it.type === 'video' ? L().ui.watch : L().ui.open_x(name(it)), 'btn hot late')); }
 function home(aloud) {
-  job++; endIntro(); voice.hush(); voice.stopListening(); talking = false; last = []; shown = []; lastQuery = ''; setState('idle'); if (gated) return gate();
+  ear = ''; job++; endIntro(); voice.hush(); voice.stopListening(); talking = false; last = []; shown = []; lastQuery = ''; setState('idle'); if (gated) return gate();
   const clip = aloud === true && loud ? voice.take(lang, 'home') : null; present({ say: clip ? clip.t : L().greet(new Date().getHours()), items: [] }, '', !!clip); if (clip) reply(clip.t, false, null, clip, true);
 }
 /* clip: a recorded take. held: the words on screen are the words being said */
