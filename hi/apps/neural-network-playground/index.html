@@ -86,6 +86,7 @@
     .ds-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
     .ds-btn canvas, .ds-btn .ds-ico { width: 52px; height: 52px; border-radius: 8px; display: block; }
     .ds-btn .ds-ico { display: grid; place-items: center; font-size: 1.7rem; background: var(--surface-2); }
+    .xy-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 8px; } .xy-row label { min-width: 0; font-size: .82rem; color: var(--muted); } .xy-row input { width: 100%; min-width: 0; }
     .draw-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; flex: none; }
     .sw-orange { background: var(--c2); }
@@ -254,8 +255,9 @@
                 <button type="button" data-tool="erase" id="tool-erase"><span aria-hidden="true">⌫</span> <span data-i18n="tool_erase">रबर</span></button>
               </div>
             </div>
+            <form class="xy-row no-print" id="xy-form"><label><span id="pt-xl">x</span><input type="number" id="pt-x" step="any" inputmode="decimal" required></label><label><span id="pt-yl">y</span><input type="number" id="pt-y" step="any" inputmode="decimal" required></label><button class="btn btn-sm" type="submit" id="pt-go"></button></form>
             <div class="row spread">
-              <span class="badge" id="point-count" data-value="0"></span>
+              <span class="badge" id="point-count" role="status" data-value="0"></span>
               <button class="btn btn-sm btn-danger" type="button" id="clear-points" data-i18n="clear_points">बिंदु मिटाएँ</button>
             </div>
           </div>

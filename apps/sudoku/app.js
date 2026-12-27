@@ -175,18 +175,19 @@
     board.style.setProperty('--n', n);
     board.textContent = '';
     cells = [];
-    for (var i = 0; i < n * n; i++) {
+    for (var i = 0, row; i < n * n; i++) {
       var r = (i / n) | 0, c = i % n, cls = 'cell';
+      if (!c) board.appendChild(row = el('div', { role: 'row', style: { display: 'contents' } }));        /* only for a screen reader: a grid is read row by row */
       if (c === n - 1) cls += ' lc'; else if ((c + 1) % b[1] === 0) cls += ' br';
       if (r === n - 1) cls += ' lr'; else if ((r + 1) % b[0] === 0) cls += ' bb';
       var cell = el('button', { type: 'button', class: cls, role: 'gridcell', tabindex: '-1', dataset: { i: String(i) } });
       cells.push(cell);
-      board.appendChild(cell);
+      row.appendChild(cell);
     }
     var pc = n === 9 ? 5 : n + 1, pad = $('#pad');
     pad.style.setProperty('--pc', pc);
     pad.textContent = '';
-    for (var d = 1; d <= n; d++) pad.appendChild(el('button', { type: 'button', class: 'pk', dataset: { d: String(d) } }, el('span', { text: String(d) }), el('span', { class: 'rem' })));
+    for (var d = 1; d <= n; d++) pad.appendChild(el('button', { type: 'button', class: 'pk', dataset: { d: String(d) } }, el('span', { text: String(d) }), el('span', { class: 'rem', 'aria-hidden': 'true' })));
     pad.appendChild(el('button', { type: 'button', class: 'pk erase', id: 'btn-erase', dataset: { d: '0' } }, el('span', { 'aria-hidden': 'true', text: '⌫' })));
   }
   function posName(i) { return t('cell_name', { r: Math.floor(i / game.n) + 1, c: i % game.n + 1 }); }

@@ -160,7 +160,7 @@
     var pos = o.generic ? t('yes') : c.pos, neg = o.generic ? t('no') : c.neg;
     tbl.innerHTML = '';
     var head = el('tr', {},
-      el('th', { class: 'corner', scope: 'col' },
+      el('td', { class: 'corner' },
         el('span', { class: 'lbl' }, t('reality') + ' ', el('span', { class: 'flip', 'aria-hidden': 'true', text: '→' })),
         el('span', { class: 'sub' }, t('prediction') + ' ↓')),
       colHead(t('yes'), o.generic ? null : pos), colHead(t('no'), o.generic ? null : neg));

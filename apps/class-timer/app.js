@@ -649,7 +649,7 @@
   /* ------------------------------------------------------------ build dynamic controls */
   PRESETS.forEach(function (m) {
     var b = EDU.el('button', { type: 'button', class: 'btn ct-preset', 'data-min': m, 'aria-pressed': 'false' },
-      EDU.el('b', { text: EDU.fmt(m) }), EDU.el('small', { 'data-i18n': 'min_short', text: t('min_short') }));
+      EDU.el('b', { text: EDU.fmt(m) }), ' ', EDU.el('small', { 'data-i18n': 'min_short', text: t('min_short') }));
     b.addEventListener('click', function () { cdSet(m * MIN); });
     E.cdPresets.appendChild(b);
   });
@@ -670,7 +670,6 @@
   function labelDynamic() {
     $$('.ct-preset').forEach(function (b) {
       var m = +b.dataset.min;
-      b.setAttribute('aria-label', t('min_n', { n: EDU.fmt(m) }));
       b.setAttribute('aria-pressed', String(cd.base === m * MIN));
     });
   }

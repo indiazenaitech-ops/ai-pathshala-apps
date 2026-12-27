@@ -192,7 +192,7 @@
 
     /* character types */
     box.appendChild(el('div', { class: 'stack' },
-      el('h3', { class: 'h-sec', text: t('types_label') }),
+      el('h3', { class: 'h-sec', 'aria-level': '2', text: t('types_label') }),
       el('div', { class: 'types', id: 'types' }, TYPES.map(function (ty) {
         var on = !!res.classes[ty[0]];
         return el('span', { class: 'ctype' + (on ? ' on' : ''), dataset: { type: ty[0] } }, (on ? '✓ ' : '') + t(ty[1]), el('b', { dir: 'ltr', text: '+' + EDU.fmt(ty[2]) }));
@@ -206,21 +206,21 @@
         el('span', { class: 'gx', text: '×' + fmtCount(s.g) }));
     }));
     box.appendChild(el('div', { class: 'stack' },
-      el('h3', { class: 'h-sec', text: t('pieces_title') }),
+      el('h3', { class: 'h-sec', 'aria-level': '2', text: t('pieces_title') }),
       el('p', { class: 'small muted mb0', text: t('pieces_hint') + (state.show ? '' : ' ' + t('pieces_hidden')) }),
       pieces));
 
     /* feedback */
     var fb = feedback(res, lvl), fbBox = el('div', { class: 'stack', id: 'feedback' });
-    if (fb.probs.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', text: t('fb_problems') }), fbList('fbx-bad', '⚠️', fb.probs)));
-    if (fb.good.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', text: t('fb_good') }), fbList('fbx-good', '✅', fb.good)));
-    if (fb.tips.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', text: t('fb_tips') }), fbList('fbx-tip', '💡', fb.tips)));
+    if (fb.probs.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', 'aria-level': '2', text: t('fb_problems') }), fbList('fbx-bad', '⚠️', fb.probs)));
+    if (fb.good.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', 'aria-level': '2', text: t('fb_good') }), fbList('fbx-good', '✅', fb.good)));
+    if (fb.tips.length) fbBox.appendChild(el('div', { class: 'stack' }, el('h3', { class: 'h-sec', 'aria-level': '2', text: t('fb_tips') }), fbList('fbx-tip', '💡', fb.tips)));
     box.appendChild(fbBox);
 
     /* simple maths vs patterns */
     var max = Math.max(res.simpleBits, 1);
     box.appendChild(el('div', { class: 'bars', id: 'compare' },
-      el('h3', { class: 'h-sec', text: t('compare_title') }),
+      el('h3', { class: 'h-sec', 'aria-level': '2', text: t('compare_title') }),
       el('div', { class: 'bar-lbl' }, el('span', { text: t('compare_simple', { pool: EDU.fmt(res.pool), len: EDU.fmt(res.length) }) }), el('b', { text: t('compare_bits', { n: bitsText(res.simpleBits) }) })),
       el('div', { class: 'bar simple' }, el('span', { style: { width: '100%' } })),
       el('div', { class: 'bar-lbl' }, el('span', { text: t('compare_real') }), el('b', { id: 'real-bits', text: t('compare_bits', { n: bitsText(res.bits) }) })),

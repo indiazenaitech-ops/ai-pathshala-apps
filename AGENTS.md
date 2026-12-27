@@ -96,7 +96,9 @@ Tokens: `--bg --surface --surface-2 --text --muted --border --primary --primary-
 - It must also look good on a projector or smartboard: big, high-contrast, and fullscreen-friendly
   (`EDU.fullscreen()`) where useful.
 - Add print styles for anything teachers print (worksheets, certificates, report cards, plans).
-- Accessibility: real `<button>`s, `<label>` for inputs, `aria-live` on results, works from the keyboard.
+- Accessibility: real `<button>`s, `<label>` for inputs, `aria-live` on results, works from the keyboard. What a finger does on a picture (drag, tap a spot) needs a second way:
+  buttons, a slider or number boxes; where that cannot be (drawing), say on the page that it needs sight. `aria-pressed` only on a button; a `role="grid"` has rows; a box that scrolls has
+  `tabindex="0"`, a role and a name; small grey text reaches 4.5 : 1. Check: `node tools/tests/_access.check.js --only apps/<slug>/`.
 
 ## The frame: the tool fills the screen (26 December 2026)
 `shared/edu.js` builds one frame around every app: the header, the tool, and a bar of tabs (a dock at the bottom of a phone, in the header on a wide screen):

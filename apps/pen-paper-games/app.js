@@ -190,14 +190,15 @@
     var n = g.size, r = wantRate(g) ? rateCache[rateKey(g)] : null, cpuNow = isCpu(g, g.turn) || !!busy.ttt;
     var grid = el('div', { class: 'ttt n' + n, id: 'ttt-board', role: 'grid', 'aria-label': t('tab_ttt'), style: { gridTemplateColumns: 'repeat(' + n + ', minmax(0, 1fr))' } });
     if (focusCell >= n * n) focusCell = 0;
-    for (var i = 0; i < n * n; i++) {
+    for (var i = 0, row; i < n * n; i++) {
+      if (!(i % n)) grid.appendChild(row = el('div', { role: 'row', style: { display: 'contents' } }));
       var v = g.board[i], cat = r && !v ? r.res.cats[i] : null;
       var lbl = t('cell_label', { r: fmt(Math.floor(i / n) + 1), c: fmt(i % n + 1), v: v ? mark(v) : t('cell_empty') }) + (cat ? ' (' + t('rate_' + cat) + ')' : '');
       var b = el('button', { type: 'button', class: (v ? 'm' + v : '') + (g.line && g.line.indexOf(i) >= 0 ? ' win' : '') + (i === g.last ? ' last' : '') + (cat ? ' r-' + cat : ''),
-        'data-cell': i, 'aria-label': lbl, tabindex: i === focusCell ? '0' : '-1' }, v ? mark(v) : '');
+        role: 'gridcell', 'data-cell': i, 'aria-label': lbl, tabindex: i === focusCell ? '0' : '-1' }, v ? mark(v) : '');
       if (cat) b.appendChild(el('span', { class: 'rt', 'aria-hidden': 'true', text: RATE_SYM[cat] }));
       if (v || g.over || cpuNow) b.disabled = !!(v || g.over);
-      grid.appendChild(b);
+      row.appendChild(b);
     }
     host.appendChild(grid);
     if (wantRate(g) && !r) requestRate(g);

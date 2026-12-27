@@ -337,7 +337,7 @@
     var many = state.mode === 'many';
     $$('[data-type]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === state.type)); });
     $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)); });
-    $$('[data-orient]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.orient === state.orient)); });
+    $$('button[data-orient]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.orient === state.orient)); });
     $$('#swatches .sw').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === state.theme)); b.setAttribute('aria-label', t('theme_n', { n: i + 1 })); });
     $('#oneBox').hidden = many; $('#manyBox').hidden = !many; $('#copiesBox').hidden = many;
     $('#lblClass').textContent = t('f_' + clsKey());

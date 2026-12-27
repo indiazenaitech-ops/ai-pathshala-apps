@@ -189,7 +189,7 @@
     row.appendChild(copyBtn); row.appendChild(printBtn);
     return row;
   }
-  function h3(key) { return el('h3', { class: 'mt0 mb0', text: t(key) }); }
+  function h3(key) { return el('h3', { class: 'mt0 mb0', 'aria-level': '2', text: t(key) }); }
 
   /* ------------------------------------------------------------ LINEAR */
   function solveLinear() {

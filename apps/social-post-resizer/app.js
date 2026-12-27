@@ -525,7 +525,7 @@
       $$('#editorCard [data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === v.mode)); });
       $('#zoom').value = Math.round(v.zoom * 100); $('#zoomOut').textContent = Math.round(v.zoom * 100) + '%';
     }
-    $$('#bgChips [data-bg]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.bg === S.bg)); });
+    $$('#bgChips [data-bg]').forEach(function (b) { var on = b.dataset.bg === S.bg; if (b.tagName === 'LABEL') b.classList.toggle('active', on); else b.setAttribute('aria-pressed', String(on)); });
     $('#bgColor').value = S.bgColor;
     $('#safeOn').checked = S.safe;
     $('#capOn').checked = S.cap.on; $('#capText').value = S.cap.text;

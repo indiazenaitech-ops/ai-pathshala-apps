@@ -202,7 +202,7 @@
       c.font = '700 ' + Math.floor(P.k * 0.36) + 'px ui-monospace, Consolas, monospace';   // "255" still fits in one cell
       for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
         j = y * n + x;
-        c.fillStyle = I.ink(I.grey(A[0][j], A[1][j], A[2][j]));
+        c.fillStyle = I.ink(A[0][j], A[1][j], A[2][j]);
         c.fillText(String(nums[j]), (x + 0.5) * P.k, (y + 0.5) * P.k);
       }
       c.restore();
@@ -236,7 +236,7 @@
       el.textContent = String(v);
       el.setAttribute('data-value', String(v));
       el.style.background = 'rgb(' + nbR[k] + ',' + nbG[k] + ',' + nbB[k] + ')';
-      el.style.color = I.ink(I.grey(nbR[k], nbG[k], nbB[k]));
+      el.style.color = I.ink(nbR[k], nbG[k], nbB[k]);
     });
     $('#nb-hint').textContent = ch === 'rgb' || ch === 'grey' ? t('nb_hint_grey') : t('nb_hint_ch', { ch: t('ch_' + ch) });
 

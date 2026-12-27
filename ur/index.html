@@ -56,18 +56,19 @@
   <link rel="stylesheet" href="/ai/app.css">
   <link rel="modulepreload" href="/ai/js/brain.js"><link rel="modulepreload" href="/ai/js/sound.js"><link rel="modulepreload" href="/ai/js/strings.js"><link rel="modulepreload" href="/ai/js/lang/ur.js"><link rel="modulepreload" href="/ai/js/voice.js"><link rel="modulepreload" href="/ai/js/place.js"><link rel="modulepreload" href="/ai/js/pages.js">
   <link rel="modulepreload" href="/ai/js/scene.js" fetchpriority="low"><link rel="modulepreload" href="/ai/js/holo.js" fetchpriority="low"><link rel="modulepreload" href="/ai/vendor/three.module.min.js" fetchpriority="low"><link rel="modulepreload" href="/ai/vendor/three.core.min.js" fetchpriority="low">
-  <noscript><style>body { overflow: auto; } #world, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
+  <noscript><style>body { overflow: auto; } #world, #reader, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
 </head>
 <body data-view="talk" data-state="idle" data-n="229" data-title-en="225+ Free AI Tools in 12 Indian Languages | AI Pathshala" data-title-ur="225+ مفت AI ٹولز، 12 ہندوستانی زبانوں میں | AI پاٹھ شالہ">
   <canvas id="world" aria-hidden="true"></canvas>
 
   <header class="top">
+    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button>
     <a class="brand" href="#talk"><img src="/shared/img/icon-96.png" alt="" width="34" height="34"><span>AI Pathshala</span></a>
     <nav class="menu" aria-label="Main">
       <a href="#talk" data-go="talk" data-t="talk">بات کریں</a><a href="#explore" data-go="explore" data-t="explore">دیکھیں</a><a href="#learn" data-go="learn" data-t="learn">سیکھیں</a><a href="#more" data-go="more" data-t="more">مینو</a>
     </nav>
     <div class="top-r">
-      <button type="button" id="sound" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+      <button type="button" id="sound" class="ib" aria-pressed="false" aria-label="بول کر جواب چالو" data-l="sound_on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
       <button type="button" id="theme" class="ib" aria-label="لائٹ / ڈارک تھیم" title="لائٹ / ڈارک تھیم"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="to-light"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600 7 7m10 10 1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></g><path class="to-dark" d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg></button>
       <div class="lang" role="group" aria-label="یہ سائٹ آپ کی زبان میں"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ur" lang="ur" aria-label="اردو">اردو</button></div>
       <a class="ib" id="more-langs" href="#languages" aria-label="یہ سائٹ آپ کی زبان میں" title="یہ سائٹ آپ کی زبان میں"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg></a>
@@ -79,8 +80,8 @@
     <div class="stage" id="stage-talk"></div>
     <div class="say">
       <h1 id="site-h" data-en="229 free AI tools for everyone" data-ur="سب کے لیے 229 مفت AI ٹولز">سب کے لیے 229 مفت AI ٹولز</h1>
-      <p class="you" id="you" hidden></p>
-      <p id="reply" aria-live="polite">آداب! کام بتائیں، صحیح ٹول ابھی سامنے آ جائے گا۔</p>
+      <p class="you" id="you" tabindex="-1" hidden></p>
+      <p id="reply" tabindex="-1">آداب! کام بتائیں، صحیح ٹول ابھی سامنے آ جائے گا۔</p>
       <div class="acts" id="acts"></div>
       <ul class="sr" id="hits"></ul>
     </div>
@@ -89,14 +90,16 @@
       <form class="ask" id="ask">
         <input id="q" type="text" autocomplete="off" enterkeyhint="send" maxlength="200" aria-label="لکھیں، یا مائیک دبا کر بولیں">
         <button type="submit" class="send ib" id="send" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5.500-6 6 6-6 6"/></svg></button>
-        <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+        <button type="button" class="mic" id="mic" aria-label="بولیں" data-l="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
       </form>
       <p class="note" id="note" hidden></p>
     </div>
+    <!-- the reply once more, only for a screen reader and only when the page does not say it aloud itself: tell() in main.js -->
+    <p class="sr" id="tell" role="status"></p>
   </main>
 
   <!-- EXPLORE -->
-  <section class="view explore" id="v-explore" aria-label="دیکھیں" hidden>
+  <section class="view explore" id="v-explore" role="main" aria-label="دیکھیں" hidden>
     <div class="shelves" id="shelves" role="group"></div>
     <div class="list-top"><h2 id="list-h">تمام ⁦229⁩ ٹولز</h2><button type="button" class="btn" id="x-cards" data-t="as_cards">کارڈ میں دیکھیں</button></div>
     <div class="list" id="list" tabindex="-1">
@@ -375,7 +378,7 @@
   </section>
 
   <!-- LEARN -->
-  <section class="view sheet" id="v-learn" aria-labelledby="learn-h" hidden>
+  <section class="view sheet" id="v-learn" role="main" aria-labelledby="learn-h" hidden>
     <div class="sheet-in">
       <h2 id="learn-h" data-t="learn_h">AI اصل میں کیسے کام کرتا ہے</h2><p class="lead" data-t="learn_p">آسان زبان میں پورے سبق، ہمارے YouTube چینل پر مفت۔</p>
       <a class="course" href="course.html" data-page="course.html"><b data-t="course">مفت AI کورس شروع کریں</b><span data-t="course_p">قدم بہ قدم، خود کر کے سیکھیں۔ آخر میں سرٹیفکیٹ۔</span></a>
@@ -400,11 +403,11 @@
   </section>
 
   <!-- MORE -->
-  <section class="view sheet" id="v-more" aria-labelledby="more-h" hidden>
+  <section class="view sheet" id="v-more" role="main" aria-labelledby="more-h" hidden>
     <div class="sheet-in">
       <h2 id="more-h" data-t="more_h">AI پاٹھ شالہ</h2><p class="lead" data-t="more_p">⁦12⁩ ہندوستانی زبانوں میں 229 مفت ٹولز۔ نہ سائن اپ، نہ اشتہار۔ آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں۔</p>
       <ul class="links">
-        <li><button type="button" id="m-list" data-t="all_tools">تمام ٹولز، فہرست میں</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">اسکولوں کے لیے</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">کاروبار کے لیے</a></li>
+        <li><button type="button" id="m-list" data-t="all_tools">تمام ٹولز، فہرست میں</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">اسکولوں کے لیے</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">کاروبار کے لیے</a></li>
         <li><a href="about.html" data-page="about.html" data-in="about" data-t="about">ہمارے بارے میں</a></li><li><a href="contact.html" data-page="contact.html" data-in="contact" data-t="contact">رابطہ</a></li><li><a href="login.html" data-page="login.html" data-in="signin" data-t="signin">سائن اِن</a></li><li><a href="/legal/privacy.html" data-in="privacy" data-t="privacy">رازداری</a></li><li><a href="library.html" data-page="library.html" data-t="classic">سب موضوعات ایک صفحے پر</a></li><li><button type="button" id="replay" data-t="replay">تعارف سنیں</button></li>
       </ul>
       <div class="page"><section id="mine" aria-labelledby="mine-h" hidden><h3 id="mine-h" data-t="my_tools">میرے ٹولز</h3><ul class="chips" id="mine-l"></ul></section>
@@ -432,13 +435,13 @@
   </section>
 
   <!-- the pages behind MORE, drawn by js/pages.js -->
-  <section class="view sheet" id="v-page" aria-labelledby="page-h" hidden></section>
+  <section class="view sheet" id="v-page" role="main" aria-labelledby="page-h" hidden></section>
 
   <!-- phone: the menu sits under the thumb, with the mic in the middle -->
   <nav class="dock" aria-label="Main">
     <a href="#talk" data-go="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-9L6.500 20v-4H4z"/></svg><span data-t="talk">بات کریں</span></a>
     <a href="#explore" data-go="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="1.500"/><path d="M5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7"/></svg><span data-t="explore">دیکھیں</span></a>
-    <button type="button" class="mic" id="mic2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <button type="button" class="mic" id="mic2" aria-label="بولیں" data-l="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
     <a href="#learn" data-go="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10.300 9.300 4.700 2.700-4.700 2.700z"/></svg><span data-t="learn">سیکھیں</span></a>
     <a href="#more" data-go="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-t="more">مینو</span></a>
   </nav>

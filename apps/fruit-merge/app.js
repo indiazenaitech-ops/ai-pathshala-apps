@@ -66,7 +66,7 @@
   function shout(s) { const m = $('msg'); m.textContent = s; m.classList.remove('on'); void m.offsetWidth; m.classList.add('on'); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove('on'), 1100); }
   function labels() {
     const b = Math.max(meta.best, S.score); $('score').textContent = num(S.score); $('best').textContent = t('best_n', { n: num(b) }); $('btn-undo').disabled = !prev; $('btn-sound').textContent = (meta.snd ? '🔊 ' : '🔇 ') + t(meta.snd ? 'snd_on' : 'snd_off'); cv.setAttribute('aria-label', t('board_aria'));
-    $('next').setAttribute('aria-label', t('next_f') + ': ' + t('f' + (S.next + 1))); if ($('next').dataset.k !== String(S.next)) { $('next').dataset.k = S.next; $('next').src = pic(S.next); }
+    $('next').alt = t('f' + (S.next + 1)); if ($('next').dataset.k !== String(S.next)) { $('next').dataset.k = S.next; $('next').src = pic(S.next); }
     $('over-p').textContent = t('over_p', { n: num(S.score) }); $('over-best').textContent = S.score && S.score >= b ? t('best_new') : t('best_n', { n: num(b) }); const top = Math.max(S.top, S.cur);
     [...$('chain').children].forEach((li, k) => { li.lastElementChild.textContent = t('f' + (k + 1)); li.classList.toggle('far', k > Math.max(top, meta.top)); });
   }

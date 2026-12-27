@@ -164,7 +164,7 @@
   function renderTopics() {
     var box = $('#topics'); box.innerHTML = '';
     TOPICS.forEach(function (tp) {
-      var b = el('button', { class: 'chip', role: 'tab', 'aria-pressed': String(tp.id === topic && !search), 'aria-selected': String(tp.id === topic && !search), dataset: { topic: tp.id } },
+      var b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(tp.id === topic && !search), dataset: { topic: tp.id } },
         el('span', { class: 'ic', 'aria-hidden': 'true', text: tp.icon }), ' ', el('span', { text: topicName(tp.id) }));
       b.addEventListener('click', function () { topic = tp.id; search = ''; $('#search').value = ''; saveAll(); renderPhrases(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
       box.appendChild(b);

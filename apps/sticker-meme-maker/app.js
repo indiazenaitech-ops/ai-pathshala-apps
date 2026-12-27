@@ -179,6 +179,10 @@
     var top = $('#topText'), bot = $('#botText');
     if (document.activeElement !== top) top.value = S.top === null ? t('sample_top') : S.top;
     if (document.activeElement !== bot) bot.value = S.bot === null ? t('sample_bottom') : S.bot;
+    $('#panRow').hidden = !st;
+    var box = $('#itList'), had = box.contains(document.activeElement); box.hidden = !list.length; box.textContent = '';
+    list.forEach(function (o, i) { box.appendChild(EDU.el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === S.sel), text: itemText(o) || '…', onclick: function () { S.sel = i; refresh(); } })); });
+    if (had && box.children[S.sel]) box.children[S.sel].focus({ preventScroll: true });
     $('#itemEd').hidden = !it; $('#selNone').hidden = !!it || !list.length;
     if (it) {
       $('#itTextField').hidden = !!it.emoji; $('#itColors').hidden = !!it.emoji;
@@ -331,10 +335,20 @@
   EMOJIS.forEach(function (em) {
     $('#emojiRow').appendChild(EDU.el('button', { type: 'button', text: em, 'aria-label': em, onclick: function () { addItem({ text: em, emoji: true }); } }));
   });
-  $('#itText').addEventListener('input', function () { var it = selItem(); if (it) { it.key = null; it.text = this.value; render(); } });
+  $('#itText').addEventListener('input', function () { var it = selItem(); if (it) { it.key = null; it.text = this.value; refresh(); } });
   $('#itSize').addEventListener('input', function () { var it = selItem(); if (it) { it.size = (+this.value || 12) / 100; render(); } });
   $('#itColor').addEventListener('input', function () { var it = selItem(); if (it) { it.color = this.value; render(); } });
   $('#itStroke').addEventListener('input', function () { var it = selItem(); if (it) { it.stroke = this.value; render(); } });
+  /* the same moves as dragging, with buttons: for a keyboard, a screen reader or an unsteady hand */
+  function movers(box, by) {
+    [['l', '←', -1, 0], ['r', '→', 1, 0], ['u', '↑', 0, -1], ['d', '↓', 0, 1]].forEach(function (m) {
+      var k = 'move_' + m[0]; box.appendChild(EDU.el('button', { type: 'button', class: 'btn btn-sm', 'data-i18n-aria-label': k, 'aria-label': t(k), 'data-i18n-title': k, title: t(k), text: m[1], onclick: function () { by(m[2], m[3]); render(); } }));
+    });
+  }
+  var where = EDU.el('span', { class: 'small muted ltr no-i18n', id: 'itPos', role: 'status' });
+  movers($('#itMove'), function (x, y) { var it = selItem(); if (!it) return; it.x = EDU.clamp(it.x + x * 0.05, 0.02, 0.98); it.y = EDU.clamp(it.y + y * 0.05, 0.03, 0.97); where.textContent = '↔ ' + Math.round(it.x * 100) + '%  ↕ ' + Math.round(it.y * 100) + '%'; });
+  $('#itMove').appendChild(where);
+  movers($('#panRow'), function (x, y) { S.px += x * D * 0.05; S.py += y * D * 0.05; });
   $('#itDel').addEventListener('click', function () { if (selItem()) { S.items[S.mode].splice(S.sel, 1); S.sel = -1; refresh(); } });
   $('#dlPng').addEventListener('click', function () { if (S.mode === 'sticker') exportSticker('png'); else exportMeme('png'); });
   $('#dlWebp').addEventListener('click', function () { exportSticker('webp'); });

@@ -16,7 +16,9 @@ let lang = document.documentElement.lang || 'en';        /* each language has it
 /* the two languages this page changes between in place: English and its own (Hindi on the English page). Any other one is a page to open */
 const PAIR = ['en', lang === 'en' ? 'hi' : lang], OWN = PAIR[1];
 const speak = l => { edu.set('lang', l); if (PAIR.includes(l)) return false; location.href = '/' + l + '/'; return true; };
-let loud = keep.get('sound', '1') === '1', gated = false, introOn = false, view = 'talk', state = 'idle', last = [], shown = [], lastQuery = '', lastSaid = null, frontAt = 0, talking = false, job = 0;
+/* "I use a screen reader": the page keeps its own voice off, leaves the 3D world out (the tools are a plain list) and moves the focus to what is new */
+let reader = keep.get('reader', '') === '1'; if (reader) body.classList.add('no3d');
+let loud = !reader && keep.get('sound', '1') === '1', gated = false, introOn = false, view = 'talk', state = 'idle', last = [], shown = [], lastQuery = '', lastSaid = null, frontAt = 0, talking = false, job = 0;
 let scene = null, brain = null, apps = [], videos = [], bySlug = new Map(), byVid = new Map(), shelves = [], centre = null, floorNow = 0;
 const L = () => STR[lang], base = () => (lang === 'en' ? '/' : '/' + lang + '/');
 /* a category is a card too (type 'cat'): its topic page, for whoever opens it as a link, and its picture */
@@ -55,11 +57,20 @@ const ring = () => shelves.map(s => ({ type: 'cat', id: 'cat-' + s.cat, cat: s.c
 function setState(s) { state = s; body.dataset.state = s; if (scene) scene.setState(s); const t = s === 'listening' ? L().ui.listening + '…' : L().ui.speak; $$('.mic').forEach(b => b.setAttribute('aria-label', t)); $('#q').placeholder = s === 'listening' ? L().ui.listening + '…' : L().ui.placeholder; }
 function write(text, held) {        /* held: the words wait for the recorded voice, which shows each one as it is said */
   const h = $('#reply'); h.classList.toggle('long', text.length > 95); h.classList.toggle('held', !!held); h.classList.toggle('brief', !!last[frontAt] && text.startsWith(name(last[frontAt]))); h.textContent = '';
+  if (reader) { h.textContent = text; return; }        /* one piece, not a stop at every word */
   text.split(' ').forEach((w, i) => { const s = document.createElement('i'); s.style.setProperty('--i', held ? 0 : i); s.textContent = w; h.append(s, ' '); });
 }
+/* What a screen reader is told. The words on screen are not a live region: when the page says them aloud itself, two voices would talk at once.
+   tell: for what is NOT said aloud. follow: the button that was pressed is gone, or the question was sent, so the person's place moves on with them */
+let telling = 0; function tell(text) { const p = $('#tell'); p.textContent = ''; clearTimeout(telling); telling = setTimeout(() => { p.textContent = text; telling = setTimeout(() => { p.textContent = ''; }, 9000); }, 80); }
+const lost = () => { const a = document.activeElement; return !a || a === body || !a.getClientRects().length; };
+function follow(to) { const e = (reader || lost()) && $(to); if (e) e.focus({ preventScroll: true }); return !!e; }
+/* a view opened with the keyboard or by a screen reader (their press has no pointer behind it): on to its heading */
+const byHand = e => reader || !e.detail;
+function toView() { const h = $(view === 'talk' ? '#reply' : view !== 'explore' ? '#' + view + '-h' : listing ? '#list-h' : '#stage-explore'); if (!h) return; if (!h.hasAttribute('tabindex')) h.tabIndex = -1; h.focus({ preventScroll: true }); }
 function reveal(k) { $$('#reply i').forEach((e, i) => { if (i <= k) e.classList.add('on'); }); }
 function button(label, cls, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = label; b.onclick = fn; return b; }
-function link(it, label, cls) { const a = document.createElement('a'); a.className = cls || ''; a.href = href(it); a.textContent = label; if (it.type === 'video') { a.target = '_blank'; a.rel = 'noopener'; a.title = L().ui.new_tab; } if (it.type === 'cat') a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go('explore', it.cat); }); return a; }
+function link(it, label, cls) { const a = document.createElement('a'); a.className = cls || ''; a.href = href(it); a.textContent = label; if (it.type === 'video') { a.target = '_blank'; a.rel = 'noopener'; a.title = L().ui.new_tab; } if (it.type === 'cat') a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go('explore', it.cat); if (byHand(e)) toView(); }); return a; }
 function open(it) { const a = link(it, ''); a.style.display = 'none'; body.append(a); a.click(); a.remove(); }
 function tries(on) { const box = $('#try'); box.hidden = !on; box.textContent = ''; if (on) L().try.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); box.append(b); }); }
 
@@ -68,7 +79,8 @@ const phone = () => innerWidth < 560;
 let firstSay = '', swiped = 0;
 function onFront(it, i) {
   if (!last.length || i === frontAt) return;
-  { frontAt = i; voice.hush(); if (state === 'speaking') setState('idle'); write(i ? (it.type !== 'tool' ? name(it) : L().only(name(it), bySlug.get(it.slug).desc[lang])) : firstSay); clearTimeout(swiped); const id = job; swiped = setTimeout(() => { if (id !== job || frontAt !== i || !loud || state !== 'idle') return; const c = toolClip(it); if (c) { write(c.t, true); setState('speaking'); heard.push(c.key); voice.play(c, { word: reveal }).then(ok => { if (!ok) { reveal(1e3); setState('idle'); } }); } }, 450); }
+  { frontAt = i; voice.hush(); if (state === 'speaking') setState('idle'); write(i ? (it.type !== 'tool' ? name(it) : L().only(name(it), bySlug.get(it.slug).desc[lang])) : firstSay); clearTimeout(swiped); const id = job; swiped = setTimeout(() => { if (id !== job || frontAt !== i || !loud || state !== 'idle' || $('#hits').contains(document.activeElement)) return;        /* a link with the focus is read by the screen reader */
+    const c = toolClip(it); if (c) { write(c.t, true); setState('speaking'); heard.push(c.key); voice.play(c, { word: reveal }).then(ok => { if (!ok) { reveal(1e3); setState('idle'); } }); } }, 450); }
 }
 function present(r, said, held) {
   body.classList.toggle('answered', !!(r.items.length || said)); last = r.items; const you = $('#you'); you.hidden = !said; you.textContent = said || '';
@@ -76,13 +88,14 @@ function present(r, said, held) {
   const acts = $('#acts'), hits = $('#hits'); acts.textContent = ''; hits.textContent = '';
   if (r.items.length) {
     /* the cards carry the button. Only where the 3D world cannot be, or is still not here after a while, there is an ordinary one */
-    if (!scene) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', () => home(true)));
+    if (!scene || reader) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', clear));
     r.items.forEach(it => { const li = document.createElement('li'), a = link(it, name(it)); a.onfocus = () => scene && scene.focus(it.slug || it.id); a.onblur = () => scene && scene.focus(null); li.append(a); hits.append(li); });
-  } else if (said) acts.append(button(L().ui.clear, 'quiet', () => home(true)));
+  } else if (said) acts.append(button(L().ui.clear, 'quiet', clear));
   if (r.retry) acts.replaceChildren(...acts.querySelectorAll('.late'), ...retry());        /* two buttons fit beside each other on a phone, three do not */
   tries(!r.items.length); measure();
 }
 function plainOpen() { const it = last[0]; if (it && !$('#acts .late')) $('#acts').prepend(link(it, it.type === 'video' ? L().ui.watch : L().ui.open_x(name(it)), 'btn hot late')); }
+function clear() { home(true); follow(state === 'speaking' ? '#try button' : '#reply'); }
 function home(aloud) {
   ear = ''; job++; endIntro(); voice.hush(); voice.stopListening(); talking = false; last = []; shown = []; lastQuery = ''; setState('idle'); if (gated) return gate();
   const clip = aloud === true && loud ? voice.take(lang, 'home') : null; present({ say: clip ? clip.t : L().greet(new Date().getHours()), items: [] }, '', !!clip); if (clip) reply(clip.t, false, null, clip, true);
@@ -91,9 +104,9 @@ function home(aloud) {
 /* the recorded line of a tool, if it still says what the page says (the site's wording may have changed since) */
 function toolClip(it) { if (!it || it.type !== 'tool') return null; const a = bySlug.get(it.slug), c = voice.tool(lang, it.slug); return c && c.t === L().only(a.title[lang], a.desc[lang]) ? c : null; }
 function reply(text, spoken, then, clip, held) {
-  if (!spoken && !loud) { setState('idle'); if (then) then(); return; }
+  if (!loud && (!spoken || reader)) { setState('idle'); if (then) then(); return; }
   setState('speaking'); if (!clip) { voice.speak(text, lang, then); return; } heard.push(clip.key); const id = job;
-  voice.play(clip, { word: held ? reveal : null, done: then }).then(ok => { if (ok || id !== job) return; reveal(1e3); setState('idle'); if (then) then(); });
+  voice.play(clip, { word: held ? reveal : null, done: held || spoken ? then : () => { tell(text); if (then) then(); } }).then(ok => { if (ok || id !== job) return; reveal(1e3); setState('idle'); tell(text); if (then) then(); });        /* not held: the recording said something shorter than the words on screen */
 }
 const heard = [];
 
@@ -102,7 +115,7 @@ const met = { get now() { try { return sessionStorage.getItem('aip.agent.on') ==
 function introKey() { const h = new Date().getHours(); return keep.get('met', '') ? 'back' : 'intro_' + (h < 5 ? 'late' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'); }
 function gate() {
   gated = true; body.classList.add('gate'); body.classList.remove('answered'); $('#you').hidden = true; tries(false); write(L().ui.gate_h); const acts = $('#acts'); acts.textContent = '';
-  acts.append(button(L().ui.start, 'hot go', () => begin(true)), button(L().ui.start_quiet, 'quiet', () => begin(false))); if (firstTime()) acts.append(button(L().ui.loc, 'quiet loc', () => byPlace(write))); measure();
+  acts.append(button(L().ui.start, 'hot go', () => begin(true)), button(L().ui.start_quiet, 'quiet', () => begin(false))); if (firstTime()) acts.append(button(L().ui.loc, 'quiet loc', () => byPlace(x => { write(x); tell(x); }))); measure();
 }
 /* the language of the place: only when it is asked for, and worked out on this device (place.js). Then it is remembered like any other choice */
 async function byPlace(tell, quiet) {
@@ -113,16 +126,16 @@ async function byPlace(tell, quiet) {
 }
 const firstTime = () => !edu.get('lang') && !keep.get('met', '');
 function ungate() { gated = false; body.classList.remove('gate'); met.set(); }
-function begin(sound) { ungate(); loud = sound; keep.set('sound', sound ? '1' : '0'); soundLabel(); if (sound) introduce(introKey()).then(ok => { if (!ok) home(); }); else home(); }
+function begin(sound) { ungate(); loud = sound; keep.set('sound', sound ? '1' : '0'); soundLabel(); if (sound) introduce(introKey(), true).then(ok => { if (!ok) { home(); follow('#reply'); } }); else { home(); follow('#reply'); } }
 /* the introduction, one sentence on the screen at a time */
-function introduce(key) {
+function introduce(key, pressed) {
   const clip = voice.take(lang, key); if (!clip) { home(); return Promise.resolve(false); }
   job++; voice.stopListening(); const id = job, all = clip.t.split(' '), parts = []; let cur = [];
   all.forEach((w, i) => { cur.push(i); if (/[.!?।۔؟]$/.test(w) && cur.map(k => all[k]).join(' ').length > 15) { parts.push(cur); cur = []; } }); if (cur.length) parts.push(cur);
   let at = -1; const show = k => { if (id !== job) return; k = Math.min(k, all.length - 1); if (k < 0) return; const p = parts.findIndex(x => x.includes(k)); if (p !== at) { at = p; write(parts[p].map(i => all[i]).join(' '), true); } reveal(k - parts[p][0]); };
-  return voice.play(clip, { word: show, done: () => { if (id !== job) return; endIntro(); setState('idle'); } }).then(ok => {
+  return voice.play(clip, { word: show, done: () => { if (id !== job) return; endIntro(); setState('idle'); if (pressed) follow('#try button'); } }).then(ok => {
     if (!ok || id !== job) return ok; heard.push(clip.key); if (gated) ungate(); keep.set('met', '1'); introOn = true; $('#you').hidden = true; if (scene) scene.results([]); last = []; setState('speaking'); tries(false);
-    const acts = $('#acts'); acts.textContent = ''; if (parts.length > 2) acts.append(button(L().ui.skip, 'quiet', () => home())); measure(); voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'home', 'notHeard']); return true;
+    const acts = $('#acts'); acts.textContent = ''; if (parts.length > 2) acts.append(button(L().ui.skip, 'quiet', () => { home(); follow('#reply'); })); if (pressed) follow('#acts button'); measure(); voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'home', 'notHeard']); return true;
   });
 }
 function endIntro() { if (!introOn) return; introOn = false; $('#acts').textContent = ''; tries(true); measure(); }
@@ -138,19 +151,20 @@ function ask(text, spoken, guesses) {        /* guesses: what else the microphon
     if (a.stop) return home();
     if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
     if (r.query) { shown = r.query === lastQuery ? shown.concat(r.items) : r.items; lastQuery = r.query; lastSaid = r.said; }
-    const named = (spoken || loud) && /^(found|one|surprise)$/.test(r.cue || '') ? toolClip(r.items[0]) : null, clip = named || (spoken || loud ? voice.take(lang, r.cue || r.say) : null), held = !!clip && (!!named || !r.cue); if (held) r.say = clip.t;
-    if (a.go) { last = []; present({ say: L().greet(new Date().getHours()), items: [] }); go(a.go, a.cat); reply(r.say, spoken, null, clip); return; }
+    const aloud = loud || (spoken && !reader), named = aloud && /^(found|one|surprise)$/.test(r.cue || '') ? toolClip(r.items[0]) : null, clip = named || (aloud ? voice.take(lang, r.cue || r.say) : null), held = !!clip && (!!named || !r.cue); if (held) r.say = clip.t;
+    if (a.go) { last = []; present({ say: L().greet(new Date().getHours()), items: [] }); go(a.go, a.cat); if (reader || lost()) toView(); reply(r.say, spoken, null, clip); return; }
     present(r, text, held);
     const leave = a.open ? href(a.open) : a.href ? base() + a.href : '';
     if (leave) { let gone = false; const out = () => { if (!gone && id === job) { gone = true; location.href = leave; } }; reply(r.say, spoken, () => setTimeout(out, clip ? 80 : 700), clip, held); setTimeout(out, 2600); return; }
     /* spoken to? then answer aloud and listen for what comes next, like a conversation */
-    reply(r.say, spoken, spoken ? () => { if (id === job && talking && view === 'talk') voice.listen(tongue(), true); } : null, clip, held);
+    reply(r.say, spoken, spoken && !reader ? () => { if (id === job && talking && view === 'talk') voice.listen(tongue(), true); } : null, clip, held);
+    const now = state === 'speaking'; if (!follow(now ? '#you' : '#reply') && !now) tell(r.say);
   }, calm ? 60 : 520);
 }
 const voice = createVoice({
   state: s => { if (s === 'listening') { if (view !== 'talk') go('talk'); $('#q').value = ''; } setState(s); }, beat: () => scene && scene.pulse(.3), level: v => scene && scene.voice(v), said: () => { if (state === 'speaking') setState('idle'); },
   interim: t => { $('#q').value = t; }, final: (t, more) => ask(t, true, more),
-  problem: k => { talking = false; setState('idle'); if (view !== 'talk') go('talk'); $('#you').hidden = true; const t = k === 'blocked' ? L().micBlocked : k === 'none' ? L().micNone : k === 'net' ? L().micNet : L().notHeard, clip = loud ? voice.take(lang, t) : null; write(clip ? clip.t : t, !!clip); if (k === 'silence' || k === 'net') { $('#acts').replaceChildren(...retry()); measure(); } if (clip) reply(clip.t, true, null, clip, true); }
+  problem: k => { talking = false; setState('idle'); if (view !== 'talk') go('talk'); $('#you').hidden = true; const t = k === 'blocked' ? L().micBlocked : k === 'none' ? L().micNone : k === 'net' ? L().micNet : L().notHeard, clip = loud ? voice.take(lang, t) : null; write(clip ? clip.t : t, !!clip); if (k === 'silence' || k === 'net') { $('#acts').replaceChildren(...retry()); measure(); } if (clip) reply(clip.t, true, null, clip, true); else tell(t); }
 });
 function mic() {
   if (state === 'listening') return voice.finish(); job++; endIntro(); if (gated) { ungate(); home(); } reveal(1e3);
@@ -160,13 +174,13 @@ function mic() {
 
 /* ---------- views ---------- */
 let ready = Promise.resolve(), listing = false, page = '', back = false;       /* back: arriving by the browser's Back button or an address, not by a tap */
-const titleNow = () => body.dataset['title' + lang[0].toUpperCase() + lang[1]], still = () => document.hidden || listing || view === 'page';
+const titleNow = () => body.dataset['title' + lang[0].toUpperCase() + lang[1]], still = () => document.hidden || listing || reader || view === 'page';
 const pages = createPages({ box: $('#v-page'), L, lang: () => lang, base, apps: () => apps, title: s => bySlug.get(s).title[lang], href: s => base() + 'apps/' + s + '/', go: (v, x) => go(v, x) });
 function showPage(o) { const id = page; pages.show(id, o).then(t => { if (t && page === id) document.title = t + ' | AI Pathshala'; }); }
 function arrive() { back = true; go(location.hash.slice(1) || 'talk'); back = false; }
 function go(v, cat) {
   const tongues = v === 'languages'; if (tongues) v = 'more'; const was = page; page = PAGES.includes(v) ? v : ''; if (page) v = 'page';
-  if (v === 'explore' && !scene && body.classList.contains('no3d')) v = 'list';          /* no 3D here: the list is the library */
+  if (v === 'explore' && (!scene || reader) && body.classList.contains('no3d')) v = 'list';          /* no 3D here: the list is the library */
   const list = v === 'list'; if (list) v = 'explore'; if (!['talk', 'explore', 'learn', 'more', 'page'].includes(v)) v = 'talk'; view = v;
   if (list !== listing) { listing = list; body.classList.toggle('listing', list); } if (reading && (v !== 'explore' || list)) hush(); if (scene) scene.pause(still()); body.dataset.view = v;
   ['talk', 'explore', 'learn', 'more', 'page'].forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('[data-go]').forEach(a => a.dataset.go === (page ? 'more' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -256,6 +270,14 @@ function setLang(l, silent) {
 const isLight = () => document.documentElement.dataset.theme === 'light';
 function theme(light) { document.documentElement.dataset.theme = light ? 'light' : 'dark'; $('meta[name=theme-color]').content = light ? '#f6f4ef' : '#08090b'; if (scene) scene.light(light); }
 function themeLabel() { const b = $('#theme'); b.title = L().ui.theme; b.setAttribute('aria-label', L().ui.theme); }
+/* the button at the very top (seen only when the Tab key reaches it) and the one under "More" */
+function readerLabel() { ['#reader', '#m-reader'].forEach(q => $(q).setAttribute('aria-pressed', String(reader))); }
+function setReader(on) {
+  reader = on; keep.set('reader', on ? '1' : ''); if (!on && !scene) { location.reload(); return; }        /* the 3D world was never loaded */
+  loud = !on && keep.get('sound', '1') === '1'; soundLabel(); readerLabel(); hush(); body.classList.toggle('no3d', on);
+  if (!on) { if (view === 'talk') home(); else if (listing) go('explore'); scene.pause(still()); return; }
+  if (gated) ungate(); if (view !== 'talk') go('talk'); home(); if (scene) scene.pause(true); write(L().ui.reader_on.replace('{explore}', L().ui.explore)); follow('#reply');
+}
 function soundLabel() { const b = $('#sound'); b.setAttribute('aria-pressed', String(loud)); b.setAttribute('aria-label', loud ? L().ui.sound_on : L().ui.sound_off); b.title = b.getAttribute('aria-label'); }
 function sendable() { $('#send').hidden = !$('#q').value.trim(); }
 
@@ -283,24 +305,25 @@ let looks = {};
   $('#q').addEventListener('input', () => { sendable(); if (state === 'listening') { voice.stopListening(); setState('idle'); } if (scene) scene.pulse(.12); });
   $('#q').addEventListener('focus', () => { body.classList.add('typing'); measure(); }); $('#q').addEventListener('blur', () => setTimeout(() => { body.classList.remove('typing'); measure(); }, 120));
   addEventListener('click', () => voice.unlock(), { capture: true });
-  $('#replay').onclick = () => { keep.set('met', ''); loud = true; keep.set('sound', '1'); soundLabel(); go('talk'); introduce(introKey()); };
+  $('#replay').onclick = () => { keep.set('met', ''); if (!reader) { loud = true; keep.set('sound', '1'); soundLabel(); } go('talk'); introduce(introKey(), true); };
+  $('#reader').onclick = $('#m-reader').onclick = () => setReader(!reader); readerLabel();
   $('#mic').onclick = mic; $('#mic2').onclick = mic;
   $('#theme').onclick = () => { theme(!isLight()); edu.set('theme', isLight() ? 'light' : 'dark'); }; if (isLight()) theme(true);
   { const again = () => { const want = edu.get('theme') === 'light'; if (want !== isLight()) theme(want); }; addEventListener('pageshow', e => { if (e.persisted) again(); }); addEventListener('storage', e => { if (e.key === 'edu.theme') again(); }); }      /* changed on another page */
   $('#sound').onclick = () => { loud = !loud; keep.set('sound', loud ? '1' : '0'); soundLabel(); if (!loud) { hush(); if (introOn) home(); reveal(1e3); if (state === 'speaking') setState('idle'); } };
   $$('[data-lang]').forEach(b => { b.onclick = () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang, view !== 'talk'); }; });
-  $$('[data-go], .brand').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const v = a.dataset.go || 'talk'; if (v === 'talk' && view === 'talk') home(true); else go(v); }));
-  addEventListener('popstate', arrive); $$('[data-in]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.in); }));
+  $$('[data-go], .brand').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const v = a.dataset.go || 'talk'; if (v === 'talk' && view === 'talk') home(true); else go(v); if (byHand(e) && state !== 'speaking') toView(); }));
+  addEventListener('popstate', () => { arrive(); if (reader || lost()) toView(); }); $$('[data-in]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.in); }));
   /* the ring waits while someone reads or reaches for a button */
   [['pointerenter', true], ['pointerdown', true], ['focusin', true], ['pointerleave', false], ['focusout', false]].forEach(([t, on]) => $('.cap').addEventListener(t, () => scene && scene.hold(on)));
-  $('#x-list').onclick = () => go('list', shelves[floorNow]?.cat); $('#m-list').onclick = () => { $('#list').scrollTop = 0; go('list'); };
-  $('#x-cards').onclick = () => go('explore', shelves[floorNow].cat); $('#x-cards').hidden = true;
+  $('#x-list').onclick = e => { go('list', shelves[floorNow]?.cat); if (byHand(e)) toView(); }; $('#m-list').onclick = e => { $('#list').scrollTop = 0; go('list'); if (byHand(e)) toView(); };
+  $('#x-cards').onclick = e => { go('explore', shelves[floorNow].cat); if (byHand(e)) toView(); }; $('#x-cards').hidden = true;
   $('#list').addEventListener('scroll', () => { if (!listing) return; markShelf(); try { sessionStorage.setItem('aip.agent.list', Math.round($('#list').scrollTop)); } catch (e) { } }, { passive: true });
   $('#x-prev').onclick = () => scene?.step(-1); $('#x-next').onclick = () => scene?.step(1); $('#x-up').onclick = () => scene?.setFloor(floorNow - 1); $('#x-down').onclick = () => scene?.setFloor(floorNow + 1); $('#x-say').onclick = hearCard;
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; } if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); go('talk'); $('#q').focus(); return; }
-    if (e.key === 'Escape' && view === 'talk') return home(); if (view !== 'explore' || !scene || listing) return;
+    if (e.key === 'Escape' && view === 'talk') { home(); follow('#reply'); return; } if (view !== 'explore' || !scene || listing) return;
     const k = { ArrowLeft: () => scene.step(-1), ArrowRight: () => scene.step(1), ArrowUp: () => scene.setFloor(floorNow - 1), ArrowDown: () => scene.setFloor(floorNow + 1), Enter: () => centre && open(centre) }[e.key];
     if (k && !(e.key === 'Enter' && /^(A|BUTTON)$/.test(e.target.tagName))) { e.preventDefault(); k(); }
   });
@@ -313,11 +336,11 @@ let looks = {};
   const greeting = RECORDED.includes(lang) ? within(voice.loadClips(), 5000, 0) : Promise.resolve(), clipsIn = within(Promise.all([greeting, voice.loadTools(lang)]), 8000, 0), data = load(); ready = data.catch(() => { });
   /* the first screen does not wait for the tools or the 3D world: as soon as there is a voice to greet with, there is a Start button */
   await greeting; const first = (location.hash.slice(1) || 'talk') === 'talk' && loud && !question && !met.now && !!voice.take(lang, 'back'), early = first && view === 'talk' && state === 'idle' && !job; if (early) { setState('idle'); gate(); }
-  try { await data; } catch (e) { console.error(e); $('#reply').textContent = L().ui.load_fail; return; }
+  try { await data; } catch (e) { console.error(e); $('#reply').textContent = L().ui.load_fail; tell(L().ui.load_fail); return; }
   await fontsIn;
-  try {
+  if (reader) plainOpen(); else try {
     const [m, h] = await within(Promise.all([import('./scene.js'), import('./holo.js')]), 25000); looks = h.HOLO;
-    scene = m.createScene($('#world'), { calm, light: isLight(), lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; body.classList.add('has3d'); if (last.length) { scene.results(last); $('#acts .late')?.remove(); } scene.setState(state);
+    scene = m.createScene($('#world'), { calm, light: isLight(), lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; body.classList.add('has3d'); if (last.length) { scene.results(last); if (!reader) $('#acts .late')?.remove(); } scene.setState(state); if (reader) scene.pause(true);
   } catch (e) { console.error(e); body.classList.add('no3d'); plainOpen(); }
   await clipsIn; const waiting = early && gated;      /* or has someone started already? then nothing they see is changed */
   setLang(lang, early || !!job); arrive(); if (question) ask(question); else if (waiting) introduce(introKey()); else voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'notHeard']);      /* where the browser allows it, it simply starts talking */
