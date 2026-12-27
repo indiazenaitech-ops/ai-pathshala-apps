@@ -165,4 +165,21 @@ module.exports = async function ({ page, lang, expect, log }) {
   await page.setViewportSize(vp);
   await page.click('#ds-blobs3');
   await page.click('#step');
+
+  // 16) without a finger: the form with x and y adds and erases a point, in the units of the axes
+  const put = async (x, y) => { await page.fill('#pt-x', String(x)); await page.fill('#pt-y', String(y)); await page.click('#pt-go'); await page.waitForTimeout(120); return dbg(); };
+  await page.click('#tool-add');
+  s = await put(50, 3);
+  let last = s.points[s.points.length - 1];
+  expect(s.points.length === 151 && Math.abs(last.x - 50) < .01 && Math.abs(last.y - 3) < .01, 'form adds a point at 50, 3 (got ' + JSON.stringify(last) + ' of ' + s.points.length + ')');
+  await page.click('#tool-erase');
+  s = await put(50, 3);
+  expect(s.points.length <= 150 && !s.points.some(p => Math.abs(p.x - 50) < .01 && Math.abs(p.y - 3) < .01), 'form erases that point (left ' + s.points.length + ')');
+  await page.click('#ds-customers');
+  await page.click('#tool-add');
+  s = await put(40, 5000);
+  last = s.points[s.points.length - 1];
+  expect(s.points.length === 171 && Math.abs(last.y - 50) < .01, 'form takes age and rupees on the shoppers board (got ' + JSON.stringify(last) + ')');
+  await page.click('#ds-blobs3');
+  await page.click('#step');
 };

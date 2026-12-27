@@ -63,6 +63,7 @@
     .board-wrap { display: flex; justify-content: center; }
     #board { display: block; width: min(100%, calc(100vh - 290px)); min-width: min(100%, 280px); aspect-ratio: 1 / 1; height: auto;
       border-radius: 12px; border: 1px solid var(--border); touch-action: none; cursor: crosshair; background: var(--surface); }
+    .xy-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 8px; } .xy-row label { min-width: 0; font-size: .82rem; color: var(--muted); } .xy-row input { width: 100%; min-width: 0; }
     #board.erase { cursor: cell; }
     .km:fullscreen #board { width: min(100%, calc(100vh - 330px)); }   /* leaves room for the buttons and the step message */
 
@@ -250,6 +251,7 @@
               <button type="button" id="tool-add" data-tool="add"><span aria-hidden="true">➕</span> <span data-i18n="tool_add">బిందువులు జోడించు</span></button>
               <button type="button" id="tool-erase" data-tool="erase"><span aria-hidden="true">🧽</span> <span data-i18n="tool_erase">చెరిపివేయి</span></button>
             </div>
+            <form class="xy-row no-print" id="xy-form"><label><span id="pt-xl">x</span><input type="number" id="pt-x" step="any" inputmode="decimal" required></label><label><span id="pt-yl">y</span><input type="number" id="pt-y" step="any" inputmode="decimal" required></label><button class="btn btn-sm" type="submit" id="pt-go"></button></form>
             <p class="hint" data-i18n="drag_tip">చిట్కా: పెద్ద క్రాస్‌ను లాగి కేంద్రాన్ని మీరే కదపండి.</p>
           </div>
           <div class="count-line">

@@ -325,8 +325,6 @@
     b.addEventListener('click', function () { S.lab.rate = +b.dataset.r; save(); $$('#rate button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
   });
   $('#fs').addEventListener('click', function () { EDU.fullscreen($('#stage-card')); });
-  cv.tabIndex = 0;
-  cv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#play').click(); } });
 
   /* ---- slope tool ---- */
   function renderSlope() {

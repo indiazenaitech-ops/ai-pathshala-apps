@@ -55,18 +55,19 @@
   <link rel="stylesheet" href="/ai/app.css">
   <link rel="modulepreload" href="/ai/js/brain.js"><link rel="modulepreload" href="/ai/js/strings.js"><link rel="modulepreload" href="/ai/js/lang/te.js"><link rel="modulepreload" href="/ai/js/voice.js"><link rel="modulepreload" href="/ai/js/place.js"><link rel="modulepreload" href="/ai/js/pages.js">
   <link rel="modulepreload" href="/ai/js/scene.js" fetchpriority="low"><link rel="modulepreload" href="/ai/js/holo.js" fetchpriority="low"><link rel="modulepreload" href="/ai/vendor/three.module.min.js" fetchpriority="low"><link rel="modulepreload" href="/ai/vendor/three.core.min.js" fetchpriority="low">
-  <noscript><style>body { overflow: auto; } #world, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
+  <noscript><style>body { overflow: auto; } #world, #reader, .dock, .menu, .top-r, .stage, .cap, .ask-wrap, .shelves, #x-cards { display: none !important; } .view { position: static; display: block !important; } .top { position: static; } .list, .list-top { display: block !important; padding: 0 16px; }</style></noscript>
 </head>
 <body data-view="talk" data-state="idle" data-n="229" data-title-en="225+ Free AI Tools in 12 Indian Languages | AI Pathshala" data-title-te="225+ ఉచిత AI టూల్స్, 12 భారతీయ భాషల్లో | AI పాఠశాల">
   <canvas id="world" aria-hidden="true"></canvas>
 
   <header class="top">
+    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">నేను స్క్రీన్ రీడర్ వాడుతున్నాను</button>
     <a class="brand" href="#talk"><img src="/shared/img/icon-96.png" alt="" width="34" height="34"><span>AI Pathshala</span></a>
     <nav class="menu" aria-label="Main">
       <a href="#talk" data-go="talk" data-t="talk">మాట్లాడండి</a><a href="#explore" data-go="explore" data-t="explore">చూడండి</a><a href="#learn" data-go="learn" data-t="learn">నేర్చుకోండి</a><a href="#more" data-go="more" data-t="more">మెనూ</a>
     </nav>
     <div class="top-r">
-      <button type="button" id="sound" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+      <button type="button" id="sound" class="ib" aria-pressed="false" aria-label="వాయిస్ జవాబులు ఆన్" data-l="sound_on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
       <div class="lang" role="group" aria-label="ఈ సైట్ మీ భాషలో"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="te" lang="te" aria-label="తెలుగు">తెలు</button></div>
       <a class="ib" id="more-langs" href="#languages" aria-label="ఈ సైట్ మీ భాషలో" title="ఈ సైట్ మీ భాషలో"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg></a>
     </div>
@@ -77,8 +78,8 @@
     <div class="stage" id="stage-talk"></div>
     <div class="say">
       <h1 id="site-h" data-en="229 free AI tools for everyone" data-te="అందరికీ 229 ఉచిత AI టూల్స్">అందరికీ 229 ఉచిత AI టూల్స్</h1>
-      <p class="you" id="you" hidden></p>
-      <p id="reply" aria-live="polite">నమస్కారం! ఏ పని చేయాలో చెప్పండి, సరైన టూల్ చూపిస్తాను.</p>
+      <p class="you" id="you" tabindex="-1" hidden></p>
+      <p id="reply" tabindex="-1">నమస్కారం! ఏ పని చేయాలో చెప్పండి, సరైన టూల్ చూపిస్తాను.</p>
       <div class="acts" id="acts"></div>
       <ul class="sr" id="hits"></ul>
     </div>
@@ -87,14 +88,16 @@
       <form class="ask" id="ask">
         <input id="q" type="text" autocomplete="off" enterkeyhint="send" maxlength="200" aria-label="అడగండి, లేదా మైక్ నొక్కండి">
         <button type="submit" class="send ib" id="send" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5.500-6 6 6-6 6"/></svg></button>
-        <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+        <button type="button" class="mic" id="mic" aria-label="మాట్లాడండి" data-l="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
       </form>
       <p class="note" id="note" hidden></p>
     </div>
+    <!-- the reply once more, only for a screen reader and only when the page does not say it aloud itself: tell() in main.js -->
+    <p class="sr" id="tell" role="status"></p>
   </main>
 
   <!-- EXPLORE -->
-  <section class="view explore" id="v-explore" aria-label="చూడండి" hidden>
+  <section class="view explore" id="v-explore" role="main" aria-label="చూడండి" hidden>
     <div class="shelves" id="shelves" role="group"></div>
     <div class="list-top"><h2 id="list-h">మొత్తం 229 టూల్స్</h2><button type="button" class="btn" id="x-cards" data-t="as_cards">కార్డులుగా చూడండి</button></div>
     <div class="list" id="list" tabindex="-1">
@@ -373,7 +376,7 @@
   </section>
 
   <!-- LEARN -->
-  <section class="view sheet" id="v-learn" aria-labelledby="learn-h" hidden>
+  <section class="view sheet" id="v-learn" role="main" aria-labelledby="learn-h" hidden>
     <div class="sheet-in">
       <h2 id="learn-h" data-t="learn_h">AI నిజంగా ఎలా పనిచేస్తుందో తెలుసుకోండి</h2><p class="lead" data-t="learn_p">సులభమైన మాటల్లో పూర్తి పాఠాలు, మా YouTube ఛానెల్‌లో ఉచితంగా.</p>
       <a class="course" href="course.html" data-page="course.html"><b data-t="course">ఉచిత AI కోర్సు మొదలుపెట్టండి</b><span data-t="course_p">ఒక్కో అడుగు వేస్తూ, మీరే చేసి నేర్చుకోండి. చివర్లో సర్టిఫికెట్ వస్తుంది.</span></a>
@@ -398,11 +401,11 @@
   </section>
 
   <!-- MORE -->
-  <section class="view sheet" id="v-more" aria-labelledby="more-h" hidden>
+  <section class="view sheet" id="v-more" role="main" aria-labelledby="more-h" hidden>
     <div class="sheet-in">
       <h2 id="more-h" data-t="more_h">AI పాఠశాల</h2><p class="lead" data-t="more_p">12 భారతీయ భాషల్లో 229 ఉచిత టూల్స్. సైన్-అప్ లేదు, ప్రకటనలు లేవు. మీ ఫైళ్లు మీ పరికరంలోనే ఉంటాయి.</p>
       <ul class="links">
-        <li><button type="button" id="m-list" data-t="all_tools">అన్ని టూల్స్, జాబితాగా</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">పాఠశాలల కోసం</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">వ్యాపారాల కోసం</a></li>
+        <li><button type="button" id="m-list" data-t="all_tools">అన్ని టూల్స్, జాబితాగా</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">నేను స్క్రీన్ రీడర్ వాడుతున్నాను</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">పాఠశాలల కోసం</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">వ్యాపారాల కోసం</a></li>
         <li><a href="about.html" data-page="about.html" data-in="about" data-t="about">మా గురించి</a></li><li><a href="contact.html" data-page="contact.html" data-in="contact" data-t="contact">సంప్రదించండి</a></li><li><a href="login.html" data-page="login.html" data-in="signin" data-t="signin">సైన్ ఇన్</a></li><li><a href="/legal/privacy.html" data-in="privacy" data-t="privacy">గోప్యత</a></li><li><a href="library.html" data-page="library.html" data-t="classic">అన్ని అంశాలు ఒకే పేజీలో</a></li><li><button type="button" id="replay" data-t="replay">పరిచయం వినండి</button></li>
       </ul>
       <div class="page"><section id="mine" aria-labelledby="mine-h" hidden><h3 id="mine-h" data-t="my_tools">నా టూల్స్</h3><ul class="chips" id="mine-l"></ul></section>
@@ -430,13 +433,13 @@
   </section>
 
   <!-- the pages behind MORE, drawn by js/pages.js -->
-  <section class="view sheet" id="v-page" aria-labelledby="page-h" hidden></section>
+  <section class="view sheet" id="v-page" role="main" aria-labelledby="page-h" hidden></section>
 
   <!-- phone: the menu sits under the thumb, with the mic in the middle -->
   <nav class="dock" aria-label="Main">
     <a href="#talk" data-go="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-9L6.500 20v-4H4z"/></svg><span data-t="talk">మాట్లాడండి</span></a>
     <a href="#explore" data-go="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="1.500"/><path d="M5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7"/></svg><span data-t="explore">చూడండి</span></a>
-    <button type="button" class="mic" id="mic2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <button type="button" class="mic" id="mic2" aria-label="మాట్లాడండి" data-l="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
     <a href="#learn" data-go="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10.300 9.300 4.700 2.700-4.700 2.700z"/></svg><span data-t="learn">నేర్చుకోండి</span></a>
     <a href="#more" data-go="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-t="more">మెనూ</span></a>
   </nav>

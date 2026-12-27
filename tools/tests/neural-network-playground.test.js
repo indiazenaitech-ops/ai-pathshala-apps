@@ -134,4 +134,11 @@ module.exports = async function ({ page, expect, t, log }) {
   expect(await page.getAttribute('#ds-spiral', 'aria-pressed') === 'true', 'shared setup remembered after reload');
   await page.click('#ds-draw');
   expect(await val('#point-count') === 4, 'the student\'s own drawn points are kept');
+
+  // without a finger: the form with x and y adds a point, and the eraser takes it away
+  await page.click('#tool-blue');
+  await page.fill('#pt-x', '5.5'); await page.fill('#pt-y', '-5.5'); await page.click('#pt-go'); await page.waitForTimeout(150);
+  expect(await val('#point-count') === 5, 'form adds a point, got ' + (await val('#point-count')));
+  await page.click('#tool-erase'); await page.click('#pt-go'); await page.waitForTimeout(150);
+  expect(await val('#point-count') === 4, 'form erases it, got ' + (await val('#point-count')));
 };

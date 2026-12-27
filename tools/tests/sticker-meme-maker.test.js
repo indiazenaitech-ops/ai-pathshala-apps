@@ -72,6 +72,17 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   expect(s1 !== s0, 'the picture changes when text is added');
   await page.evaluate(() => { const e = document.getElementById('itSize'); e.value = 30; e.dispatchEvent(new Event('input', { bubbles: true })); });
   expect((await sig()) !== s1, 'changing the size redraws the text');
+  /* without a finger: buttons pick a text and move it, and move the photo */
+  let m0 = await sig();
+  await page.click('#itMove button:nth-child(3)'); await page.waitForTimeout(60);        /* up: a text as wide as the picture has no room sideways */
+  expect((await sig()) !== m0 && /\d+%/.test(await page.textContent('#itPos')), 'a button moves the text, and its place is written');
+  expect(await page.locator('#itList button').count() === 2 && await page.getAttribute('#itList button:nth-child(2)', 'aria-pressed') === 'true', 'the texts on the picture are in a list');
+  await page.click('#itList button:nth-child(1)');
+  expect(await page.getAttribute('#itList button:nth-child(1)', 'aria-pressed') === 'true' && await page.isVisible('#itemEd'), 'a text is picked from the list');
+  await page.click('#itList button:nth-child(2)'); m0 = await sig();
+  await page.click('#panRow button:nth-child(1)'); await page.waitForTimeout(60);
+  expect((await sig()) !== m0, 'a button moves the photo');
+  await page.click('#panRow button:nth-child(2)');
   await page.click('#emojiRow button');
   expect(await attr('data-items') === '3', 'emoji is added');
   await page.click('#itDel');

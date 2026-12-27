@@ -357,7 +357,7 @@
     var C = palette(forExport);
     var lay = F.layout(P, { measure: measure, labels: labels() });
     if (!forExport) lastLayout = lay;
-    var svg = svgEl('svg', { xmlns: SVGNS, viewBox: '0 0 ' + lay.width + ' ' + lay.height, width: lay.width, height: lay.height, 'font-family': fontFamily(), 'font-size': 14, class: 'fc-svg no-i18n', role: 'img' });
+    var svg = svgEl('svg', { xmlns: SVGNS, viewBox: '0 0 ' + lay.width + ' ' + lay.height, width: lay.width, height: lay.height, 'font-family': fontFamily(), 'font-size': 14, class: 'fc-svg no-i18n', role: forExport ? 'img' : 'group' });        /* on the page its blocks are buttons */
     svg.setAttribute('aria-label', t('tab_flow') + ': ' + (P.name || ''));
     var defs = svgEl('defs');
     var mk = svgEl('marker', { id: forExport ? 'arrow-x' : 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' });

@@ -397,7 +397,7 @@
     var running = G.times && !status().over && view === null && G.game.moves.length > 0 && G.game.pos.turn === color;
     var tm = G.times ? G.times[color >> 3] : 0;
     host.innerHTML = '<span class="who"><span class="dot ' + (color ? 'b' : 'w') + '" aria-hidden="true"></span><span class="nm">' + EDU.esc(who) + '</span></span>' +
-      '<span class="caps" aria-label="' + EDU.esc(t('captured_aria', { n: fmt(caps.length) })) + '">' + caps.map(function (c) { return pieceSvg(c); }).join('') +
+      '<span class="caps" role="img" aria-label="' + EDU.esc(t('captured_aria', { n: fmt(caps.length) })) + '">' + caps.map(function (c) { return pieceSvg(c); }).join('') +
       (lead > 0 ? '<span class="adv">+' + lead + '</span>' : '') + '</span>' +
       '<span class="clock' + (running ? ' run' : '') + (tm < 20000 ? ' low' : '') + '" id="clock-' + (color ? 'b' : 'w') + '"' + (G.times ? '' : ' hidden') + ' role="timer">' + clockText(tm) + '</span>';
   }

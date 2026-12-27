@@ -349,7 +349,7 @@
     diag.nodes = [];
     pos.forEach(function (col, l) {
       col.forEach(function (p, i) {
-        var cv = el('canvas', { width: GRID, height: GRID });
+        var cv = el('canvas', { width: GRID, height: GRID, 'aria-hidden': 'true' });
         var btn = el('button', {
           class: 'nn-node' + (l === cols - 1 ? ' is-out' : ''), type: 'button', 'aria-label': nodeLabel(l, i), 'aria-pressed': 'false',
           dataset: { l: l, i: i },
@@ -607,8 +607,9 @@
     var r = outCv.getBoundingClientRect();
     return { x: EDU.clamp(((e.clientX - r.left) / r.width) * 2 * R - R, -R, R), y: EDU.clamp(R - ((e.clientY - r.top) / r.height) * 2 * R, -R, R) };
   }
-  function drawAt(e) {
-    var p = dataPos(e), changed = false;
+  function drawAt(e) { drawPoint(dataPos(e)); }
+  function drawPoint(p) {
+    var changed = false;
     if (cfg.tool === 'erase') {
       var before = cfg.draw.length;
       cfg.draw = cfg.draw.filter(function (q) { return (q[0] - p.x) * (q[0] - p.x) + (q[1] - p.y) * (q[1] - p.y) > 0.36; });
@@ -621,6 +622,12 @@
     }
     if (changed) { buildData(); evaluate(); syncLabels(); drawAll(); }
   }
+  /* the same with numbers, for a keyboard or a screen reader */
+  ['#pt-x', '#pt-y'].forEach(function (q) { $(q).min = -R; $(q).max = R; });
+  $('#xy-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var x = parseFloat($('#pt-x').value), y = parseFloat($('#pt-y').value); if (!isFinite(x) || !isFinite(y)) return;
+    lastPt = null; drawPoint({ x: EDU.clamp(x, -R, R), y: EDU.clamp(y, -R, R) }); lastPt = null; save();
+  });
   outCv.addEventListener('pointerdown', function (e) {
     if (cfg.ds !== 'draw') return;
     e.preventDefault();
@@ -712,6 +719,7 @@
     $('#gen-box').hidden = isDraw;
     $('#show-test-lbl').hidden = isDraw;        /* drawn points are all training points: no test points to show */
     outCv.classList.toggle('drawing', isDraw);
+    $('#pt-go').textContent = cfg.tool === 'erase' ? t('tool_erase') : t('add_point') + ' (' + t('tool_' + cfg.tool) + ')';
     EDU.$$('#tools button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tool') === cfg.tool ? 'true' : 'false'); });
     EDU.$$('#speed button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-speed') === cfg.speed ? 'true' : 'false'); });
     NN.FEATURES.forEach(function (f) { $('#feat-' + f.id).setAttribute('aria-pressed', cfg.feats.indexOf(f.id) >= 0 ? 'true' : 'false'); });

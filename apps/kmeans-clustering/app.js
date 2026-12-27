@@ -528,6 +528,9 @@
     if (!note.hidden) note.textContent = EDU.t('customers_note', { n: EDU.fmt(S.points.length) });
     EDU.$$('#tools button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tool === S.tool ? 'true' : 'false'); });
     EDU.$('#board').classList.toggle('erase', S.tool === 'erase');
+    var cu = S.axis === 'customers', tk = ticks(), px = EDU.$('#pt-x'), py = EDU.$('#pt-y');
+    EDU.$('#pt-xl').textContent = tk.xt; EDU.$('#pt-yl').textContent = tk.yt; EDU.$('#pt-go').textContent = EDU.t('tool_' + S.tool);
+    px.min = cu ? tk.x[0].t : 0; px.max = cu ? 70 : 100; py.min = 0; py.max = cu ? 10000 : 100;
     EDU.$('#count-line').textContent = EDU.t('points_count', { n: EDU.fmt(S.points.length) });
     EDU.$('#clear-pts').disabled = !S.points.length;
     EDU.$('#k-val').textContent = EDU.fmt(S.k);
@@ -819,6 +822,12 @@
   window.addEventListener('pagehide', flushSave);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushSave(); });
 
+  /* the same with numbers, for a keyboard or a screen reader */
+  EDU.$('#xy-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var x = parseFloat(EDU.$('#pt-x').value), y = parseFloat(EDU.$('#pt-y').value), cu = S.axis === 'customers';
+    if (!isFinite(x) || !isFinite(y)) return;
+    stopRun(); anim = null; maxWarned = false; toolDown(clampData({ x: cu ? C.ageToX(x) : x, y: cu ? C.rupeesToY(y) : y })); drag = null;
+  });
   var cv = EDU.$('#board');
   cv.addEventListener('pointerdown', onDown);
   cv.addEventListener('pointermove', onMove);

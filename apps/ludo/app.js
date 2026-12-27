@@ -382,7 +382,7 @@
         var ok = showMoves && i === S.turn && can[k];
         g.classList.toggle('can', !!ok);
         if (ok) { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); }
-        else { g.removeAttribute('tabindex'); g.removeAttribute('role'); }
+        else { g.removeAttribute('tabindex'); g.setAttribute('role', 'img'); }
         g.setAttribute('aria-label', t('tok_label', { color: t('color_' + Q.c), n: k + 1 }));
       }
     });

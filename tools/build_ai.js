@@ -134,6 +134,7 @@ function morePages() {
       langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });
     h = h.replace(/(<([a-z][a-z0-9]*)\b[^>]*\sdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (m, open, tag, k, close) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return open + esc(put(ui[k])) + close; });
+    h = h.replace(/aria-label="[^"]*" data-l="(\w+)"/g, (m, k) => { if (typeof ui[k] !== 'string') throw new Error(l + ': no text for ' + k); return 'aria-label="' + esc(put(ui[k])).replace(/"/g, '&quot;') + '" data-l="' + k + '"'; });        /* the name of a button that shows only a picture: there before the script is */
     write((l === 'en' ? '' : l + '/') + 'index.html', h);
     if (l !== 'en' && l !== 'hi') continue;
     const to = l === 'en' ? '/' : '/' + l + '/';

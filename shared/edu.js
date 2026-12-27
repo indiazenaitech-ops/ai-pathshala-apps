@@ -770,7 +770,7 @@
     updateThemeIcon();
 
     var isHome = !!opts.home;
-    var brand = el('a', { class: 'edu-brand', href: pageHref('index.html') },
+    var brand = el('a', { class: 'edu-brand', href: pageHref('index.html'), 'data-i18n-aria-label': 'brand', 'aria-label': t('brand') },        /* named here: on a phone its words are not shown */
       el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }),
       el('span', { class: 'edu-brand-txt', 'data-i18n': 'brand', text: t('brand') }));
     var back = isHome || opts.nav ? null : el('a', { class: 'edu-back', href: pageHref('index.html'), id: 'edu-back' }, el('span', { class: 'edu-back-arrow', 'aria-hidden': 'true', text: '← ' }), el('span', { 'data-i18n': 'library', text: t('library') }));
@@ -1058,7 +1058,7 @@
   var pane = { now: 'tool', sheets: {}, tabs: {} };
   function paneInit(main) {
     if (!state.slug || !document.body.classList.contains('edu-app') || !document.querySelector('.edu-related')) return;
-    var narrow = window.matchMedia ? matchMedia('(max-width: 899px)') : { matches: false };
+    var narrow = pane.narrow = window.matchMedia ? matchMedia('(max-width: 899px)') : { matches: false }; pane.main = main;
     function sheet(name, key) {
       var body = el('div', { class: 'edu-sheet-in' }), s = el('section', { class: 'edu-sheet no-print', id: 'edu-sheet-' + name, 'aria-labelledby': 'edu-sheet-h-' + name },
         el('div', { class: 'edu-sheet-top' }, el('h2', { id: 'edu-sheet-h-' + name, tabindex: '-1', 'data-i18n': key, text: t(key) }),
@@ -1100,7 +1100,7 @@
       [shell.waBtn, shell.themeBtn, full, shell.acctBtn].forEach(function (b) { if (b) (n && !(phone && b === full) ? tools : b === shell.acctBtn ? head : right).appendChild(b); });
       sets.forEach(function (x) { var e = x[0], mark = x[1]; if (n && !mark.parentNode) { e.parentNode.insertBefore(mark, e); pane.sheets.settings.body.appendChild(e); } else if (!n && mark.parentNode) { mark.parentNode.insertBefore(e, mark); mark.parentNode.removeChild(mark); } });
       if (pane.tabs.how) { var w = pane.tabs.how.lastChild; w.setAttribute('data-i18n', n ? 'pane_help' : 'help'); w.textContent = t(n ? 'pane_help' : 'help'); }
-      if (pane.tabs.settings) pane.tabs.settings.hidden = !n; if (!n && pane.now === 'settings') paneShow('tool');
+      if (pane.tabs.settings) pane.tabs.settings.hidden = !n; if (!n && pane.now === 'settings') paneShow('tool'); paneCover();
     }
     place(); if (narrow.addEventListener) narrow.addEventListener('change', place);
     paneShow('tool');
@@ -1160,10 +1160,18 @@
     var foc = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function () { if (Date.now() - touched < 1500) viewReveal(this); return foc.apply(this, arguments); };        /* "this field is missing": bring its part to the front first */
     var into = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { viewReveal(this); return into.apply(this, arguments); };
   }
+  /* on a phone an open tab covers the tool: what lies under it is out of reach for the Tab key and for a screen reader too, until the tab closes */
+  function paneCover() {
+    var on = pane.now !== 'tool' && pane.narrow && pane.narrow.matches;
+    Array.prototype.forEach.call(pane.main ? pane.main.children : [], function (e) {
+      if (e.classList.contains('edu-sheet')) return;
+      if (on && !e.inert) { e.inert = true; e.setAttribute('data-edu-under', ''); } else if (!on && e.hasAttribute('data-edu-under')) { e.inert = false; e.removeAttribute('data-edu-under'); }
+    });
+  }
   function paneShow(name, moveFocus) {
     if (name !== 'tool' && !pane.sheets[name]) return;
     var was = pane.now; pane.now = name; document.body.setAttribute('data-edu-tab', name);
-    Object.keys(pane.sheets).forEach(function (k) { var on = k === name, s = pane.sheets[k].el; s.classList.toggle('is-on', on); s.inert = !on; });
+    Object.keys(pane.sheets).forEach(function (k) { var on = k === name, s = pane.sheets[k].el; s.classList.toggle('is-on', on); s.inert = !on; }); paneCover();
     Object.keys(pane.tabs).forEach(function (k) { var b = pane.tabs[k]; if (k === 'tool') { if (name === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); } else b.setAttribute('aria-expanded', String(k === name)); });
     if (moveFocus && name !== 'tool') { pane.sheets[name].body.parentNode.querySelector('h2').focus({ preventScroll: true }); }
     else if (moveFocus && was !== 'tool' && pane.tabs[was]) pane.tabs[was].focus({ preventScroll: true });

@@ -860,7 +860,6 @@
   $('#pickBtn').addEventListener('click', function (e) { e.stopPropagation(); pick(); });
   $('#sampleBtn').addEventListener('click', function (e) { e.stopPropagation(); loadSample(); });
   drop.addEventListener('click', pick);
-  drop.addEventListener('keydown', function (e) { if (e.target === drop && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(); } });
   fileInput.addEventListener('change', function () { loadFile(fileInput.files && fileInput.files[0]); });
   function hasFiles(e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0; }
   var dragDepth = 0;

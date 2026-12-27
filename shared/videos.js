@@ -156,7 +156,7 @@
   }
 
   function card(v) {
-    var btn = el('button', { class: 'vid-play', type: 'button', 'aria-label': t('vid_play', { title: v.title }) },
+    var btn = el('button', { class: 'vid-play', type: 'button', 'aria-label': t('vid_play', { title: v.title }) + (v.min ? ', ' + t('vid_min', { n: v.min }) : '') },
       thumb(v),
       el('span', { class: 'vid-btn', 'aria-hidden': 'true', html: '<svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6c1.4-5.2 1.4-16.3 1.4-16.3s0-11.1-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>' }),
       v.min ? el('span', { class: 'vid-dur', text: t('vid_min', { n: v.min }) }) : null);
@@ -223,7 +223,7 @@
         if (shorts.length) {
           if (long.length) sec.appendChild(el('h3', { class: 'vid-sub-h' }, catIcon('shorts'), el('span', { text: t('vid_shorts') })));
           var row = el('div', { class: 'vid-row', tabindex: '0', role: 'list', 'aria-label': catName(g.c) + ': ' + t('vid_shorts') });
-          shorts.forEach(function (v) { var c = card(v); c.setAttribute('role', 'listitem'); row.appendChild(c); });
+          shorts.forEach(function (v) { row.appendChild(el('div', { role: 'listitem' }, card(v))); });
           sec.appendChild(row);
         }
         box.appendChild(sec);

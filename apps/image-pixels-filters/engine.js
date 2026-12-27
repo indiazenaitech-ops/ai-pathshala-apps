@@ -259,7 +259,9 @@
     c.lineWidth = lw; c.strokeStyle = EDU.css('--accent') || '#d9501c'; c.strokeRect(x * p.k, y * p.k, w * p.k, h * p.k);
     c.restore();
   }
-  function ink(v) { return v > 140 ? '#000000' : '#ffffff'; }
+  /* black or white letters on a colour, whichever is easier to read (the light a screen really gives, WCAG) */
+  function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function ink(r, g, b) { return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.179 ? '#000000' : '#ffffff'; }
 
   /* ------------------------------------------------------------ selection */
   var slidePos = null;                 // where the "slide the filter" window is; the saved selection stays untouched

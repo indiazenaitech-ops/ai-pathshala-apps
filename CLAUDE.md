@@ -198,6 +198,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * **Nothing jumps while a page loads** (Google's layout shift, limit 0.1): a tool's name stands in the header at once and the tool comes into sight when its script
     has put it together (`html.edu-shown`, `pageShow` in `edu.js`). The other pages are complete in the HTML and keep the header's place free (`--edu-top` at the end of
     `edu.css`: measure it again after a change in the menu). A text a page's script writes by id belongs in `BY_ID` in `build_lang_pages.js`. Check: `node tools/tests/_shift.check.js`.
+  * **Blind people use the site** (27 Dec 2026): the home page's first button is "I use a screen reader" (`setReader` in `ai/js/main.js`, kept as `aip.agent.reader`): our own voice off, no 3D, Explore as a
+    plain list, and after every answer the place is the answer. Without it: whatever the page says itself is not announced a second time (`tell()`), and the place is never lost (`follow()`, `lost()`).
+    In a tool, an open sheet makes the rest `inert` (`paneCover` in `edu.js`). A button with only a picture has its name in the HTML (`data-l` in `tools/ai-page.html`). Check: `node tools/tests/_access.check.js`.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
@@ -218,6 +221,7 @@ node tools/tests/_frame.check.js            # every app: tabs, width, nothing un
 node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
 node tools/tests/_full.check.js             # the whole screen on a phone (--part use|views|header at once)
 node tools/tests/_late.check.js             # what arrives a moment later still ends up right: the cursor, Urdu letters in canvas pictures, practice sheets
+node tools/tests/_access.check.js           # screen readers and keys: every tool and main page (--part 1/2 and 2/2 at once, --only apps/chess/; the live site: --base https://apnipathshala.ai/)
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
 node tools/tests/_back.check.js             # Back leads out of our pages
