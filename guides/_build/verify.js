@@ -71,7 +71,7 @@ for (const p of sel) {
   const langsBuilt = S.LANGS.filter(L => STR[L]);
   if (alts.length !== langsBuilt.length + 1) err(`${where}: ${alts.length} hreflang links`);
   for (const [, hl, href] of alts) if (href !== S.pageUrl(p.id, hl === 'x-default' ? 'en' : hl)) err(`${where}: hreflang ${hl} → ${href}`);
-  if (!new RegExp(`<html lang="${p.L}" dir="${p.L === 'ur' ? 'rtl' : 'ltr'}">`).test(html)) err(`${where}: <html lang/dir>`);
+  if (!new RegExp(`<html lang="${p.L}" dir="${p.L === 'ur' ? 'rtl' : 'ltr'}"[ >]`).test(html)) err(`${where}: <html lang/dir>`);
   const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '';
   if (!og.startsWith(S.SITE)) err(`${where}: og:image ${og}`);
   else if (!fs.existsSync(path.join(ROOT, og.slice(S.SITE.length)))) err(`${where}: og:image file missing ${og}`);
@@ -204,7 +204,7 @@ if (argv.includes('--static')) return finish();
       if (a.rawKeys.length) err(`${where} (switched to ta): raw keys ${a.rawKeys.slice(0, 5).join(' | ')}`);
       const taTitle = String(STR.ta && STR.ta[(p.id || 'g_ix') + '_doc'] || '').replace(/<\/?(b|i)>/g, '');
       if (STR.ta && a.title !== taTitle) err(`${where} (switched to ta): title "${a.title}"`);
-      const other = await page.$$eval('main a[href]', as => as.map(x => x.href).filter(h => h.startsWith(location.origin) && !/\/ta\/|\/pdf\//.test(h) && !/hreflang/.test(h)));
+      const other = await page.$$eval('main a[href]', as => as.map(x => x.href).filter(h => h.startsWith(location.origin) && !/\/ta\/|\/pdf\/|\/(forms|letters)\/files\/[a-z0-9-]+-ta\.\w+$/.test(h) && !/hreflang/.test(h)));
       const langs = await page.$$eval('.g-langs a', as => as.length);
       if (other.length !== langs) err(`${where} (switched to ta): links not in ta ${other.slice(0, 14).join(' ')}`);
       for (const l of log) err(`${where} (desktop/switch): ${l}`);
