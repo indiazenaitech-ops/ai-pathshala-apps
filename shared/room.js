@@ -16,7 +16,7 @@
  * EDURoom.host.watch(code, cb({room, people, sent, slips}), onError) → stop()     people: [{id, name, team, at}], sent: [{id, k, v, at}], slips: [{k, v}]
  * EDURoom.host.set(code, {pub, board, show, ask, locked, title}) · .cards(code, {uid: value}) · .change(code, uid, {team, name}) · .remove(code, uid)
  * EDURoom.host.end(code) · .del(code) · .list(app) → [{code, title, app, at, closeAt, live}] · .purge()
- * EDURoom.join(code, name, team) → Promise<{id}> · EDURoom.watch(code, cb({room, me, card, sent}), onError) → stop() · EDURoom.send(code, k, value) · .leave(code)
+ * EDURoom.join(code, name, team) → Promise<{id}> · EDURoom.watch(code, cb({room, me, card, sent}), onError, light) → stop() · EDURoom.send(code, k, value) · .leave(code)
  * EDURoom.anon.watch(code, cb({room, done:{k:true}}), onError) → stop() · EDURoom.anon.send(code, k, value)
  * EDURoom.board(show, rows, names, by) → what the host's page may publish for that choice (see there)
  * room = {code, app, title, anon, live, locked, ask, show, pub, board, closeAt}. pub, board, card and v are plain values (JSON).
@@ -247,8 +247,9 @@
     });
   }
   /* cb gets me === null for somebody who has not joined (or was taken out), sent = the steps this device has answered here */
-  function watch(code, cb, onError) {
-    var c = codeOk(code), st = { room: undefined, me: undefined, card: null }, sent = {}, offs = [], dead = false;
+  /* light: many steps one after the other (a board game): only the steps that are open when the page opens are looked up, not every new one (each look is a paid read) */
+  function watch(code, cb, onError, light) {
+    var looked = false, c = codeOk(code), st = { room: undefined, me: undefined, card: null }, sent = {}, offs = [], dead = false;
     function stop() { dead = true; offs.forEach(function (f) { f(); }); }
     function bad(e) { if (dead) return; if (e.code === 'permission-denied' && st.room) { st.room.live = false; return out(); } stop(); (onError || function () { })(e.code === 'permission-denied' ? err('session-ended', 'This room is closed.') : e); }
     function out() { if (!dead && st.room !== undefined && st.me !== undefined) cb({ room: st.room, me: st.me, card: st.card, sent: sent }); }
@@ -259,12 +260,12 @@
         if (!r) return bad(err('not-found', 'No room with this code.'));
         KEEP[c] = r.expireAt; st.room = roomOf(c, r); out();
         /* after a reload: which of the open steps has this device answered already? */
-        if (st.me) r.ask.forEach(function (k) { if (seen[k]) return; seen[k] = 1; if (k in sent) return; D.get('guest', p + '/sent/' + uid + '_' + k).then(function (x) { if (x) { sent[k] = parse(x.v); out(); } }, function () { }); });
+        if (st.me && !(light && looked)) { looked = true; r.ask.forEach(function (k) { if (seen[k]) return; seen[k] = 1; if (k in sent) return; D.get('guest', p + '/sent/' + uid + '_' + k).then(function (x) { if (x) { sent[k] = parse(x.v); out(); } }, function () { }); }); }
       }, bad));
       offs.push(D.watch('guest', p + '/people/' + uid, function (m) {
         st.me = m && { id: uid, name: m.name, team: m.team };
         if (m && !cardOff) { cardOff = D.watch('guest', p + '/cards/' + uid, function (x) { st.card = x && parse(x.v); out(); }, function () { }); offs.push(cardOff);
-          if (st.room) st.room.ask.forEach(function (k) { seen[k] = 1; D.get('guest', p + '/sent/' + uid + '_' + k).then(function (x) { if (x && !(k in sent)) { sent[k] = parse(x.v); out(); } }, function () { }); }); }
+          if (st.room) { looked = true; st.room.ask.forEach(function (k) { seen[k] = 1; D.get('guest', p + '/sent/' + uid + '_' + k).then(function (x) { if (x && !(k in sent)) { sent[k] = parse(x.v); out(); } }, function () { }); }); } }
         out();
       }, bad));
       offs.push(onSend(function (cc, k, v) { if (cc === c) { sent[k] = v; out(); } }));

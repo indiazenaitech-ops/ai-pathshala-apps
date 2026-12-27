@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snakes &amp; Ladders: Free online game | AI Pathshala</title>
+  <title>Snakes and Ladders Online Free: Play with Friends</title>
   <meta name="description" content="Play Snakes &amp; Ladders (Saanp-Seedhi) with 2 to 4 players or the computer, plus the Moksha Patam values board. Free, offline, no ads.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
@@ -104,7 +104,7 @@
     .msg { margin: 0; min-height: 3.2em; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-weight: 600; overflow-wrap: anywhere; }
     .msg.up { background: var(--success-soft); }
     .msg.down { background: var(--danger-soft); }
-    .msg.win { background: var(--warning-soft); }
+    .msg.won { background: var(--warning-soft); }
     .msg .big { display: block; font-size: 1.12rem; font-weight: 800; }
     .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .plist li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); min-width: 0; }
@@ -253,14 +253,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/snakes-ladders/">
-  <meta property="og:title" content="Snakes &amp; Ladders: Free online game | AI Pathshala">
+  <meta property="og:title" content="Snakes and Ladders Online Free: Play with Friends">
   <meta property="og:description" content="Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Snakes &amp; Ladders: Free online game | AI Pathshala">
+  <meta name="twitter:title" content="Snakes and Ladders Online Free: Play with Friends">
   <meta name="twitter:description" content="Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Snakes & Ladders","alternateName":"साँप-सीढ़ी","url":"https://apnipathshala.ai/apps/snakes-ladders/","description":"Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
@@ -273,7 +273,7 @@
     <p class="edu-intro" data-i18n="intro">Play Saanp-Seedhi with 2 to 4 players or the computer, on a classic board, the Moksha Patam values board or a fair random board.</p>
 
     <!-- ===================== GAME ===================== -->
-    <section class="card game" id="gameCard" data-state="idle" aria-labelledby="bannerName">
+    <section class="card game tb-game" id="gameCard" data-state="idle" aria-labelledby="bannerName">
       <h2 class="print-only" id="printTitle"></h2>
       <div class="g-head">
         <div class="banner" id="banner">
@@ -308,8 +308,8 @@
               <p id="winSub"></p>
               <ol class="win-list" id="winList"></ol>
               <div class="row">
-                <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">Play again</span></button>
-                <button type="button" class="btn" id="toSetupBtn" data-i18n="change_setup">Change players or board</button>
+                <button type="button" class="btn btn-primary btn-lg no-table" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">Play again</span></button>
+                <button type="button" class="btn no-table" id="toSetupBtn" data-i18n="change_setup">Change players or board</button>
               </div>
             </div>
           </div>
@@ -335,6 +335,7 @@
           <p class="msg" id="msg" aria-live="polite" aria-atomic="true"></p>
           <ul class="plist" id="players"></ul>
           <p class="muted tiny rule-line" id="ruleLine"></p>
+          <div class="tb-door no-table" id="tbDoor"></div>
           <div class="hist">
             <h2 data-i18n="history_title">Moves</h2>
             <ol id="history"></ol>
@@ -381,8 +382,8 @@
 
         <p class="callout warning small" id="dirtyNote" hidden data-i18n="setup_dirty">Your changes will be used in the next game. Press "Start new game".</p>
         <div class="row start-row">
-          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game">Start new game</span></button>
-          <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset_all">Reset everything</button>
+          <button type="button" class="btn btn-primary btn-lg no-table" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game">Start new game</span></button>
+          <button type="button" class="btn btn-danger no-table" id="resetBtn" data-i18n="reset_all">Reset everything</button>
         </div>
         <p class="tiny muted mb0" style="margin-top:10px"><span aria-hidden="true">🔒 </span><span data-i18n="saved_note">The game saves itself on this device, so you can close it and continue later.</span></p>
       </section>
@@ -439,6 +440,7 @@
   <script src="content.js"></script>
   <script src="engine.js"></script>
   <script src="board.js"></script>
+  <script src="../../shared/live.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

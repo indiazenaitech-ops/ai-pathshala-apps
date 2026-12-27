@@ -152,8 +152,14 @@ do not edit: say in your report which of those pages your app belongs on.
 Apps in `games`:
 - `"grades": "all"`, `"audience": ["student", "teacher"]`. Family-friendly content only (children use the site).
 - No gambling or betting mechanics (no Teen Patti/Rummy for stakes, no coins or points that look like money, no loot
-  boxes), no online play or chat, no endless-play hooks: every game has a natural end (a match, a level, a puzzle).
+  boxes), no endless-play hooks: every game has a natural end (a match, a level, a puzzle). Online play only with friends who have the room code
+  (the owner's wish, 27 Dec 2026): never with strangers, no public list of rooms, no chat.
 - Pass-and-play on one device and a computer opponent where the game needs one; works with touch, mouse and keyboard.
+- **One game on several phones** (`shared/table.js`; examples `apps/ludo`, `apps/snakes-ladders`): a turn-by-turn game gets it by giving `window.EDU_TABLE_GAME`, the hook
+  described at the top of `shared/table.js`, and one line `EDULive.table({ slug, game, button, before })`. The host's page keeps the game and checks every turn against the rules;
+  dice come from one seed per turn, so nobody can throw twice. `state()` must be the same JSON on every phone. In the HTML: `tb-game` on the game's section, `tb-door no-table` on the
+  place for the button, `no-table` on what does not belong in a room. Then one entry in `GAMES` of `tools/tests/_table.check.js`. A group game with secret roles or answers uses the
+  room itself (`EDULive`, as in `apps/team-race`). The game on one phone must keep working.
 - Share message: define your own key in strings.js, e.g. `wa_game: "{title}: a free game from AI Pathshala. No sign-up,
   no ads, works offline, in 12 Indian languages. Play here: {url}"` (all 12 languages) and pass
   `EDU.init({ ..., waKey: 'wa_game' })`.

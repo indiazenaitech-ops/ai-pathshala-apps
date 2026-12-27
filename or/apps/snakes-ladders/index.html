@@ -133,7 +133,7 @@
     .msg { margin: 0; min-height: 3.2em; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-weight: 600; overflow-wrap: anywhere; }
     .msg.up { background: var(--success-soft); }
     .msg.down { background: var(--danger-soft); }
-    .msg.win { background: var(--warning-soft); }
+    .msg.won { background: var(--warning-soft); }
     .msg .big { display: block; font-size: 1.12rem; font-weight: 800; }
     .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .plist li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); min-width: 0; }
@@ -267,7 +267,7 @@
     <p class="edu-intro" data-i18n="intro">2 ରୁ 4 ଜଣ ଖେଳାଳି ବା କମ୍ପ୍ୟୁଟର ସହ ସାପ-ସିଡ଼ି ଖେଳନ୍ତୁ: କ୍ଲାସିକ୍ ବୋର୍ଡ, ମୋକ୍ଷ ପଟମ (ସଦ୍‌ଗୁଣର) ବୋର୍ଡ କିମ୍ବା ନିରପେକ୍ଷ ରାଣ୍ଡମ୍ ବୋର୍ଡରେ।</p>
 
     <!-- ===================== GAME ===================== -->
-    <section class="card game" id="gameCard" data-state="idle" aria-labelledby="bannerName">
+    <section class="card game tb-game" id="gameCard" data-state="idle" aria-labelledby="bannerName">
       <h2 class="print-only" id="printTitle"></h2>
       <div class="g-head">
         <div class="banner" id="banner">
@@ -302,8 +302,8 @@
               <p id="winSub"></p>
               <ol class="win-list" id="winList"></ol>
               <div class="row">
-                <button type="button" class="btn btn-primary btn-lg" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">ପୁଣି ଖେଳନ୍ତୁ</span></button>
-                <button type="button" class="btn" id="toSetupBtn" data-i18n="change_setup">ଖେଳାଳି ବା ବୋର୍ଡ ବଦଳାନ୍ତୁ</button>
+                <button type="button" class="btn btn-primary btn-lg no-table" id="againBtn"><span aria-hidden="true">🔁</span><span data-i18n="play_again">ପୁଣି ଖେଳନ୍ତୁ</span></button>
+                <button type="button" class="btn no-table" id="toSetupBtn" data-i18n="change_setup">ଖେଳାଳି ବା ବୋର୍ଡ ବଦଳାନ୍ତୁ</button>
               </div>
             </div>
           </div>
@@ -329,6 +329,7 @@
           <p class="msg" id="msg" aria-live="polite" aria-atomic="true"></p>
           <ul class="plist" id="players"></ul>
           <p class="muted tiny rule-line" id="ruleLine"></p>
+          <div class="tb-door no-table" id="tbDoor"></div>
           <div class="hist">
             <h2 data-i18n="history_title">ଚାଲ</h2>
             <ol id="history"></ol>
@@ -375,8 +376,8 @@
 
         <p class="callout warning small" id="dirtyNote" hidden data-i18n="setup_dirty">ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ପରବର୍ତ୍ତୀ ଖେଳରେ ଲାଗୁ ହେବ। &quot;ନୂଆ ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ&quot; ଦବାନ୍ତୁ।</p>
         <div class="row start-row">
-          <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game">ନୂଆ ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ</span></button>
-          <button type="button" class="btn btn-danger" id="resetBtn" data-i18n="reset_all">ସବୁକିଛି ରିସେଟ୍ କରନ୍ତୁ</button>
+          <button type="button" class="btn btn-primary btn-lg no-table" id="startBtn"><span aria-hidden="true">▶</span><span data-i18n="start_game">ନୂଆ ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ</span></button>
+          <button type="button" class="btn btn-danger no-table" id="resetBtn" data-i18n="reset_all">ସବୁକିଛି ରିସେଟ୍ କରନ୍ତୁ</button>
         </div>
         <p class="tiny muted mb0" style="margin-top:10px"><span aria-hidden="true">🔒 </span><span data-i18n="saved_note">ଖେଳ ଏହି ଡିଭାଇସରେ ନିଜେ ସେଭ୍ ହୁଏ, ତେଣୁ ବନ୍ଦ କରି ପରେ ଆଗକୁ ଖେଳିପାରିବେ।</span></p>
       </section>
@@ -433,6 +434,7 @@
   <script src="../../../apps/snakes-ladders/content.js"></script>
   <script src="../../../apps/snakes-ladders/engine.js"></script>
   <script src="../../../apps/snakes-ladders/board.js"></script>
+  <script src="../../../apps/snakes-ladders/../../shared/live.js"></script>
   <script src="../../../apps/snakes-ladders/app.js"></script>
 </body>
 </html>

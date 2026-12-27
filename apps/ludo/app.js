@@ -42,11 +42,14 @@
 
   var S = E.revive(store.get('game', null)) || E.newGame(gameCfg(setup));
   var busy = false, gen = 0, rollQueue = [], fast = false, subFn = null;
-  function save() { store.set('game', S); }
+  var TB = null;                                              /* a game on several phones is on: {kinds, acts, script, done}; the hook is at the end */
+  function save() { if (!TB) store.set('game', S); }
+  function mine() { return TB ? TB.kinds[S.turn] === 'me' : cur().type === 'human'; }
+  function cpuTurn() { return TB ? TB.kinds[S.turn] === 'cpu' : cur().type === 'cpu'; }
 
   /* ---------------- helpers ---------------- */
   function reducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function noAnim() { return fast || reducedMotion(); }
+  function noAnim() { return fast || document.hidden || reducedMotion(); }
   function wait(kind) {
     if (fast) return 15;
     var ms = { think: 700, pick: 480, auto: 260, results: 700 }[kind] || 400;
@@ -57,6 +60,7 @@
   function placeText(n) { return t('place_' + Math.min(4, Math.max(1, n))); }
   function rollDie() {
     if (rollQueue.length) return rollQueue.shift();
+    if (TB && TABLE.rnd) return 1 + Math.floor(TABLE.rnd() * 6);
     try {
       var a = new Uint8Array(1);
       do { crypto.getRandomValues(a); } while (a[0] >= 252);   /* 252 = 6 x 42: no bias */
@@ -220,7 +224,7 @@
   function doRoll() {
     if (busy || S.phase !== 'roll') return;
     busy = true;
-    var my = gen, v = rollDie();
+    var my = gen, no = S.turnNo, v = TB && TB.script ? TB.script[0][0] : rollDie();
     subFn = null;
     render();
     sfx('roll');
@@ -228,9 +232,10 @@
       if (my !== gen) return;
       var res = E.roll(S, v);
       S = res.state; save(); busy = false;
+      if (TB) { TB.acts.push([v, -1]); if (TB.script && S.phase !== 'move') TB.script.shift(); }
       handleEvents(res.events);
       render();
-      schedule();
+      goOn(no);
     });
   }
   function doMove(tk) {
@@ -239,7 +244,7 @@
     S.moves.forEach(function (x) { if (x.t === tk) m = x; });
     if (!m) return;
     busy = true;
-    var my = gen, pl = S.turn, c = S.players[pl].c, res = E.move(S, tk), g = tokEl(pl, tk), pts = [];
+    var my = gen, no = S.turnNo, pl = S.turn, c = S.players[pl].c, res = E.move(S, tk), g = tokEl(pl, tk), pts = [];
     render();
     if (m.from === -1) pts.push(pos(c, 0, tk));
     else for (var p = m.from + 1; p <= m.to; p++) pts.push(pos(c, p, tk));
@@ -257,28 +262,40 @@
     function finish() {
       if (my !== gen) return;
       S = res.state; save(); busy = false;
+      if (TB) { TB.acts[TB.acts.length - 1][1] = tk; if (TB.script) TB.script.shift(); }
       handleEvents(res.events);
       render();
       if (S.phase === 'over') { var mg = gen; setTimeout(function () { if (mg === gen) showResults(); }, wait('results')); }
-      else schedule();
+      goOn(no);
     }
+  }
+  /* after every throw and move: the same turn goes on, or it is over */
+  function goOn(no) {
+    if (TB && (S.turnNo !== no || S.phase === 'over')) {
+      var a = TB.acts, d = TB.done, my = gen; TB.acts = []; TB.done = TB.script = null;
+      if (d) d(true); else if (TABLE.onTurn) TABLE.onTurn(a, TABLE.state());
+      if (my !== gen || !TB || TB.script) return;               /* the next turn is already on its way */
+    }
+    schedule();
   }
   function schedule() {
     if (S.phase === 'over') return;
-    var P = cur(), my = gen;
-    if (P.type === 'cpu') {
+    var my = gen;
+    if (TB && TB.script) {
+      setTimeout(function () { if (my !== gen || busy || !TB.script) return; if (S.phase === 'roll') doRoll(); else doMove(TB.script[0][1]); }, wait(S.phase === 'roll' ? 'auto' : 'pick'));
+    } else if (cpuTurn()) {
       setTimeout(function () {
         if (my !== gen || busy) return;
         if (S.phase === 'roll') doRoll();
         else if (S.phase === 'move') { var m = E.choose(S, cur().level); if (m) doMove(m.t); }
       }, wait(S.phase === 'roll' ? 'think' : 'pick'));
-    } else if (S.phase === 'move' && prefs.auto) {
+    } else if (S.phase === 'move' && prefs.auto && mine()) {
       var d = E.distinct(S.moves);
       if (d.length === 1) setTimeout(function () { if (my === gen && !busy && S.phase === 'move') doMove(d[0].t); }, wait('auto'));
     }
   }
-  function humanRoll() { if (S.phase === 'roll' && cur().type === 'human') doRoll(); }
-  function humanPick(tk) { if (!busy && S.phase === 'move' && cur().type === 'human') doMove(tk); }
+  function humanRoll() { if (S.phase === 'roll' && mine()) doRoll(); }
+  function humanPick(tk) { if (!busy && S.phase === 'move' && mine()) doMove(tk); }
 
   function handleEvents(evs) {
     var parts = [];
@@ -335,7 +352,7 @@
     game.style.setProperty('--pc', CVAR[P.c]);
     game.setAttribute('data-phase', S.phase);
     game.setAttribute('data-turn', S.turn);
-    var humanTurn = !over && P.type === 'human';
+    var humanTurn = !over && mine();
     var btn = $('#rollBtn'), canRoll = humanTurn && S.phase === 'roll' && !busy;
     btn.disabled = !canRoll;
     btn.classList.toggle('ready', canRoll);
@@ -343,7 +360,7 @@
 
     var main;
     if (over) main = t('msg_over', { name: pname(S.places[0]) });
-    else if (P.type === 'cpu') main = t('msg_cpu', { name: pname(S.turn) });
+    else if (!humanTurn) main = TB ? EDUTable.tr('away', { name: pname(S.turn) }) : t('msg_cpu', { name: pname(S.turn) });
     else if (S.phase === 'move' && !busy) main = t('msg_pick', { name: pname(S.turn), r: S.dice });
     else main = t('msg_roll', { name: pname(S.turn) });
     $('#msgMain').textContent = main;
@@ -358,7 +375,7 @@
         chip(Q.c),
         el('span', { class: 'ld-pinfo' },
           el('span', { class: 'ld-pn no-i18n', text: pname(i) }),
-          el('span', { class: 'ld-pt', text: Q.type === 'cpu' ? t('type_cpu_' + Q.level) : t('type_human') })),
+          el('span', { class: 'ld-pt', text: (TB && EDUTable.tag(i)) || (Q.type === 'cpu' ? t('type_cpu_' + Q.level) : t('type_human')) })),
         Q.place ? el('span', { class: 'ld-place', text: (Q.place <= 3 ? MEDALS[Q.place - 1] + ' ' : '') + placeText(Q.place) })
           : el('span', { class: 'ld-ph', text: t('home_n', { n: home }) }),
         el('div', { class: 'progress', 'aria-hidden': 'true' }, el('span', { style: { width: Math.round(E.progressSum(Q) / (4 * 57) * 100) + '%' } })));
@@ -471,6 +488,7 @@
     openDlg($('#setupDlg'));
   }
   function startGame(su) {
+    if (TB) return;
     setup = normSetup(su);
     store.set('setup', setup);
     gen++; busy = false; rollQueue = rollQueue.slice(); subFn = null;
@@ -484,7 +502,7 @@
     return S.phase !== 'over' && S.players.some(function (P) { return P.tokens.some(function (p) { return p >= 0; }); });
   }
   function showResults() {
-    if (S.phase !== 'over') return;
+    if (S.phase !== 'over' || document.body.classList.contains('table-lobby')) return;
     $('#resWin').textContent = '🏆 ' + t('win_text', { name: pname(S.places[0]) });
     var ol = $('#resPlaces'); ol.innerHTML = '';
     S.places.forEach(function (i, k) {
@@ -550,6 +568,54 @@
     if ($('#resultsDlg').open) showResults();
   });
 
+  /* ---------------- one game on several phones: what shared/table.js needs (it explains each part) ---------------- */
+  /* the position between two turns, the same on every phone */
+  function plain(s) {
+    var o = JSON.parse(JSON.stringify(s)); o.log = o.log.slice(-10);
+    o.players.forEach(function (P) { P.type = 'human'; P.level = 'medium'; });
+    return o;
+  }
+  /* the state after a whole turn, or null: acts = [[number thrown, token moved or -1], ...] */
+  function wholeTurn(s, acts, rnd) {
+    var C = E.revive(s), no = C && C.turnNo, i, r, k;
+    if (!C || C.phase !== 'roll' || !Array.isArray(acts) || !acts.length) return null;
+    for (i = 0; i < acts.length; i++) {
+      r = acts[i] && acts[i][0]; k = acts[i] && acts[i][1];
+      if (C.phase !== 'roll' || C.turnNo !== no || [1, 2, 3, 4, 5, 6].indexOf(r) < 0 || (rnd && 1 + Math.floor(rnd() * 6) !== r)) return null;
+      C = E.roll(C, r).state;
+      if (C.phase === 'move') { if (!C.moves.some(function (m) { return m.t === k; })) return null; C = E.move(C, k).state; } else if (k !== -1) return null;
+    }
+    return C.turnNo !== no || C.phase === 'over' ? plain(C) : null;
+  }
+  function putTable(s, kinds) {
+    gen++; busy = false; subFn = null; S = s; TB = { kinds: kinds.slice(), acts: [], script: null, done: null };
+    if (S.phase !== 'over') closeDlg($('#resultsDlg'));
+    buildTokens(); render(); schedule();
+  }
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 4, rnd: null, onTurn: null,
+    start: function (seats) {
+      var c = seats.length === 2 ? [0, 2] : [0, 1, 2, 3];       /* two players sit opposite each other */
+      closeDlg($('#setupDlg'));
+      putTable(E.newGame({ seats: seats.map(function (x, i) { return { c: c[i], name: x.name, type: 'human', level: 'medium' }; }), rules: setup.rules }), seats.map(function (x) { return x.kind; }));
+    },
+    load: function (s, kinds) { var R = E.revive(s); if (!R || R.phase === 'move' || kinds.length !== R.players.length) return false; closeDlg($('#setupDlg')); putTable(R, kinds); return true; },
+    kinds: function (kinds) { if (TB) { TB.kinds = kinds.slice(); if (!busy) render(); } },
+    state: function () { return plain(S); },
+    turn: function (s) { return s.phase === 'over' ? -1 : s.turn; },
+    check: wholeTurn,
+    play: function (acts, done) {
+      if (!TB || busy || TB.script || !wholeTurn(S, acts)) return done(false);
+      TB.script = acts.slice(); TB.done = done; schedule();
+    },
+    leave: function () {
+      if (!TB) return;
+      TB = null; gen++; busy = false; subFn = null; closeDlg($('#resultsDlg'));
+      S = E.revive(store.get('game', null)) || E.newGame(gameCfg(setup));
+      buildTokens(); render(); schedule();
+    }
+  };
+
   /* Test hook (tools/tests/ludo.test.js): queue dice values, skip waits, load a position. Normal play never uses it. */
   window.__gameTest = {
     setRolls: function (a) { rollQueue = (a || []).map(Number).filter(function (v) { return v >= 1 && v <= 6; }); },
@@ -565,4 +631,5 @@
   buildTokens();
   render();
   schedule();
+  EDULive.table({ slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('#game') });
 })();

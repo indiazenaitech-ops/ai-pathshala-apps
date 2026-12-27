@@ -190,6 +190,8 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `ai/js/main.js`, `HOLO` + `drawing()` in `ai/js/holo.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
 - **Live rooms** (25 Dec): team games with a room code, and `live-survey` (anonymous answers): `shared/live.js`, `room.js`, `room-ui.js`, `room-strings.js`. The switch is `var LIVE`
   in `shared/live.js`: it stays `false` until the owner has published `firebase/firestore.rules` (steps: `firebase/SETUP.md`, 4d). Data and costs: `firebase/API.md`, 10b.
+  **Board games on several phones** (27 Dec, the owner's wish; friends with the code only, no strangers, no chat): `shared/table.js` + `table-strings.js`, used by Ludo, Snakes & Ladders and
+  Chowka Bara; how a game takes part: AGENTS.md, "Apps in `games`". It hides behind the same `LIVE` switch. Check: `node tools/tests/_table.check.js` (`--only <slug>`, two at once).
 - **One look for the whole site** (26 Dec): dark glass is the standard (`data-theme="dark"` in every page's HTML; a person's own choice of light is kept and set
   by the one-line `SEO.THEME` script). Each category has its light colour (`--holo`, `[data-cat]` in `edu.css`; glass tokens `--glass`, `--glass-line`, `--glass-in`).
   Printing always uses the light colours.

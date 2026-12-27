@@ -27,3 +27,14 @@ body.room-on .no-room { display: none; } .room-in input[type=text], #room-name {
 .room-rows .sc { grid-column: 5; font-weight: 800; font-variant-numeric: tabular-nums; } .room-rows .mine { outline: 2px solid var(--primary); }
 @media (max-width: 480px) { .room-qr { width: 128px; } .room-rows li { grid-template-columns: 1.6em minmax(0, 1fr) auto auto; } .room-rows .bar { display: none; } .room-rows .sc { grid-column: 4; } }
 .is-busy { opacity: .6; }
+/* A board game on several phones (shared/table.js) */
+#table { margin-bottom: 14px; } .table-on #table { margin-bottom: 8px; }
+.tb-slim .room-panel, .tb-slim .room-bar { display: none; } .table-on .room-bar { margin-bottom: 4px; }
+.tb > * + * { margin-top: 10px; } .tb > [hidden] + *, .tb > :empty + * { margin-top: 0; }
+.tb-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.tb-seats { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tb-seats li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 10px; background: var(--surface-2); }
+.tb-seats li b { overflow-wrap: anywhere; min-width: 0; } .tb-seats li .btn { margin-inline-start: auto; }
+.tb-opts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; } .tb-opts .field { margin: 0; flex: 1 1 170px; } .tb-opts .check { min-height: 44px; }
+.tb-setup h2, .tb-ctl h2 { margin: 0 0 10px; font-size: 1.15rem; } .tb-setup p { margin-bottom: 0; }
+.tb-say .callout { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .tb-say .callout p { margin: 0; flex: 1 1 200px; }

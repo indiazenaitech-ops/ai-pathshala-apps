@@ -1,4 +1,4 @@
-# App list (229)
+# App list (232)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -209,6 +209,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
+| 🐚 | [Chowka Bara (Ashta Chamma)](https://apnipathshala.ai/apps/chowka-bara/) | games | all | The old Indian cowrie game, a cousin of Ludo: 5 x 5 board, 2 to 4 players, family or computer, with your own house rules. |
 | 🖍️ | [Colouring Book for Kids](https://apnipathshala.ai/apps/colouring-book/) | games | all | Free online colouring book with 24 pictures: touch to colour, colour by number, save the picture or print empty pages. Works offline. |
 | 🧺 | [Four Baskets](https://apnipathshala.ai/apps/four-baskets/) | games | all | Daily word game in 12 languages: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline. |
 | 🍉 | [Fruit Merge](https://apnipathshala.ai/apps/fruit-merge/) | games | all | Drop fruits, join two equal ones and grow from a jamun to a watermelon. No ads, works offline, fruit names in 12 languages. |
@@ -218,7 +219,9 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |
 | 🃏 | [Memory Card Game](https://apnipathshala.ai/apps/memory-match/) | games | all | Flip cards and find the pairs: picture decks for little ones, plus numbers, letters, words and sums in your language. Solo or 2–4 players. |
+| 🔤 | [Name, Place, Animal, Thing](https://apnipathshala.ai/apps/name-place-animal-thing/) | games | all | Name, Place, Animal, Thing: letter, clock and points for 2 to 10 players on paper, or alone on the phone. With answer sheets to print. |
 | 🎉 | [Party Games: Dumb Charades](https://apnipathshala.ai/apps/party-games/) | games | all | Dumb Charades, Antakshari, Draw & Guess and icebreakers with a timer and team scores. Word cards in 12 languages, works offline. |
+| 👑 | [Raja Mantri Chor Sipahi](https://apnipathshala.ai/apps/raja-mantri/) | games | all | Play the family slip game Raja Mantri Chor Sipahi on one phone: 1 to 8 players, folded slips, find the thief, score sheet. |
 | 🪔 | [Rangoli & Kolam Maker](https://apnipathshala.ai/apps/rangoli-maker/) | games | all | Design rangoli and kolam with mirror and turning symmetry, colour in mandala patterns, then print or save them. Works offline. |
 | 🏵️ | [Rangoli Blocks](https://apnipathshala.ai/apps/rangoli-blocks/) | games | all | Ad-free 8×8 block puzzle: fill rows and columns to clear them and colour a rangoli petal by petal. Works offline. |
 | 📝 | [Score Sheet for Cards & Games](https://apnipathshala.ai/apps/score-sheet/) | games | all | Free score sheet for rummy 101 and 201 and any card or board game: totals, who is out, who deals, winner. No ads, works offline. |

@@ -4,11 +4,11 @@
  *
  * EDURoomUI.code()                      the code in the address (#room=123456), or null
  * EDURoomUI.host(mount, o) → {stop()}   o = {slug, title, teams: () => [names] or null, make: () => ({pub, ask, show}), anon, hours, scores: true,
- *                                            onState(state, api, box), onClose()}
+ *                                            onState(state, api, box), onClose(), lead: key of the line above the button}
  *     state = {room, people, sent, slips, hidden}: hidden = the host hides scores on their own screen. onState runs on every change: draw into box.
  *     api = {code, set(x), deal({id: secret}), publish(rows, names, 'avg'), change(id, x), t}: deal() = something only that person sees; publish() = the scores of
  *     everyone, rows [{id, name, team, score}]: what leaves this page follows "Who sees the scores?", also when the host changes it later.
- * EDURoomUI.player(mount, o) → {stop()} o = {slug, title, onState(state, api, box)}: state = {room, me, card, own, sent}, api = {code, send(k, v), t}
+ * EDURoomUI.player(mount, o) → {stop()} o = {slug, title, onState(state, api, box), nameNote, light (see EDURoom.watch)}: state = {room, me, card, own, sent}, api = {code, send(k, v), t}
  * EDURoomUI.scores(room, me, own)       the scores a person may see (or the line that says the host is not showing them)
  * EDURoomUI.table(rows, names)          the host's own table · .errText(e) · .tr(key, vars) · .signin(mount, onHost) */
 (function () {
@@ -40,12 +40,12 @@
   function busy(b, p) { b.disabled = true; b.classList.add('is-busy'); return p.then(function (v) { b.disabled = false; b.classList.remove('is-busy'); return v; }, function (e) { b.disabled = false; b.classList.remove('is-busy'); throw e; }); }
 
   /* ---------------------------------------------------------------- sign-in of the host */
-  function signin(mount, onHost) {
+  function signin(mount, onHost, lead) {
     var dead = false, had = false, off = C.onTeacher(function (u) {
       if (dead) return; if (u) { if (!had) { had = true; onHost(u); } return; } had = false;
       var box = el('section', { class: 'card stack room-in' }), b = el('button', { type: 'button', class: 'btn btn-primary btn-lg', id: 'room-signin', text: tr('signin') });
       b.onclick = function () { busy(b, C.signInTeacher()).catch(function (e) { if (!e.cancelled) note(box, errText(e), true); }); };
-      box.append(el('p', { text: tr('live_p') }), el('div', { class: 'row' }, b), el('p', { class: 'muted small', text: tr('signin_p') }));
+      box.append(el('p', { text: tr(lead || 'live_p') }), el('div', { class: 'row' }, b), el('p', { class: 'muted small', text: tr('signin_p') }));
       if (IN_APP && !C.isDemo) box.append(el('p', { class: 'callout warning', text: tr('inapp') }));
       if (R.isDemo) box.append(el('p', { class: 'muted small', id: 'room-demo', text: tr('demo') }));
       mount.replaceChildren(box);
@@ -70,7 +70,7 @@
       var bx = el('section', { class: 'card stack room-in' }), b = el('button', { type: 'button', class: 'btn btn-primary btn-lg', id: 'room-open', text: tr('open_room') });
       b.onclick = function () { note(bx, tr('opening')); var m = o.make(); if (!m) { note(bx, ''); return; }
         busy(b, R.host.create({ app: o.slug, title: o.title(), anon: !!o.anon, hours: m.hours || o.hours || 12, pub: m.pub, ask: m.ask, show: m.show || 'all', board: m.board || null })).then(function (c2) { store.set('room', c2); enter(c2); }, function (e) { note(bx, errText(e), true); }); };
-      bx.append(el('p', { text: tr('live_p') }), el('div', { class: 'row' }, b), el('p', { class: 'muted small', text: tr('keep_note') })); if (R.isDemo) bx.append(el('p', { class: 'muted small', text: tr('demo') }));
+      bx.append(el('p', { text: tr(o.lead || 'live_p') }), el('div', { class: 'row' }, b), el('p', { class: 'muted small', text: tr('keep_note') })); if (R.isDemo) bx.append(el('p', { class: 'muted small', text: tr('demo') }));
       mount.replaceChildren(bx);
       R.host.purge().catch(function () { });
     }
@@ -137,8 +137,8 @@
       var n = panel.querySelector('.room-note'); panel.replaceChildren.apply(panel, (n ? [n] : []).concat(kids)); if (focus && document.getElementById(focus)) document.getElementById(focus).focus();
       st.hidden = hidden; o.onState(st, api, box); if (rows) soon(); else cards();
     }
-    var offIn = signin(mount, first);
-    EDU.onLang(function () { if (dead) return; if (st) draw(); else if (C) { offIn(); offIn = signin(mount, first); } });
+    var offIn = signin(mount, first, o.lead);
+    EDU.onLang(function () { if (dead) return; if (st) draw(); else if (C) { offIn(); offIn = signin(mount, first, o.lead); } });
     return { stop: function () { dead = true; document.body.classList.remove('room-on'); offIn(); if (stopWatch) stopWatch(); }, redraw: draw };
   }
 
@@ -154,7 +154,7 @@
       var b = el('button', { type: 'submit', class: 'btn btn-primary btn-lg', id: 'room-join', text: tr('join_btn') });
       var f = el('form', { class: 'stack', onsubmit: function (e) { e.preventDefault(); if (!R.normalizeName(name.value)) { note(bx, tr('e_name'), true); name.focus(); return; } joining = true; note(bx, ''); store.set('nick', name.value);
         busy(b, R.join(code, name.value, team)).then(function () { joining = false; }, function (x) { joining = false; note(bx, errText(x), true); }); } },
-        el('h2', { tabindex: '-1', text: tr('join_h') }), user(r.title || '', 'p', 'muted'), el('label', { for: 'room-name', text: tr('name_l') }), name, el('p', { class: 'small muted', text: tr('name_p') }), tn ? el('p', { text: tr('team_l') }) : null, picks, el('div', { class: 'row' }, b), el('p', { class: 'small muted', text: tr('keep_note') }));
+        el('h2', { tabindex: '-1', text: tr('join_h') }), user(r.title || '', 'p', 'muted'), el('label', { for: 'room-name', text: tr('name_l') }), name, el('p', { class: 'small muted', text: o.nameNote || tr('name_p') }), tn ? el('p', { text: tr('team_l') }) : null, picks, el('div', { class: 'row' }, b), el('p', { class: 'small muted', text: tr('keep_note') }));
       bx.append(f); if (R.isDemo) bx.append(el('p', { class: 'muted small', text: tr('demo') })); mount.replaceChildren(bx); if (err) note(bx, err, true);
     }
     function draw() {
@@ -167,7 +167,7 @@
     }
     if (!code) { message('e_nf'); return { stop: function () { } }; }
     message(tr('opening'), false); mount.querySelector('#room-msg').className = 'muted';
-    stopWatch = R.watch(code, function (s) { if (s.room.app !== o.slug) { stopWatch(); return message('e_nf'); } st = s; draw(); }, function (e) { message(errText(e), false); });
+    stopWatch = R.watch(code, function (s) { if (s.room.app !== o.slug) { stopWatch(); return message('e_nf'); } st = s; draw(); }, function (e) { message(errText(e), false); }, o.light);
     EDU.onLang(function () { if (dead || !st) return; if (!st.me && !was) { mount.replaceChildren(); } draw(); });
     return { stop: function () { dead = true; document.body.classList.remove('room-on'); stopWatch(); } };
   }

@@ -20,7 +20,7 @@ const HUBS = [
     more: ['learn-ai', 'maths-tools', 'science-labs', 'coding-practice', 'study-tools', 'language-learning', 'quiz-exam-tools', 'games'] },
   { id: 'for-teachers', kind: 'who', icon: '🧑‍🏫', color: '--c2',
     pick: ['quiz-maker', 'live-quiz', 'question-paper-maker', 'worksheet-generator', 'lesson-plan-maker', 'marks-report-card', 'report-card-remarks', 'attendance-register', 'timetable-maker', 'seating-chart-maker',
-      'certificate-maker', 'id-card-maker', 'class-timer', 'name-picker', 'whiteboard', 'omr-sheet-maker', 'handwriting-practice-sheets', 'colouring-book', 'notice-circular-maker'],
+      'certificate-maker', 'id-card-maker', 'class-timer', 'name-picker', 'whiteboard', 'omr-sheet-maker', 'handwriting-practice-sheets', 'colouring-book', 'name-place-animal-thing', 'notice-circular-maker'],
     more: ['teacher-tools', 'quiz-exam-tools', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
   { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
@@ -36,7 +36,7 @@ const HUBS = [
     more: ['marketing-tools', 'photo-tools', 'poster-card-makers', 'voice-audio-tools'] },
   { id: 'for-home', kind: 'who', icon: '🏠', color: '--c4',
     pick: ['monthly-hisab', 'monthly-budget-planner', 'shagun-register', 'electricity-bill-calculator', 'gold-silver-calculator', 'emi-savings-calculator', 'age-date-calculator', 'health-calculators', 'emergency-card', 'size-finder', 'recipe-finder', 'split-bill',
-      'invitation-card-maker', 'biodata-maker', 'printable-calendar-maker', 'land-area-converter', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'colouring-book', 'tambola-housie', 'japa-counter'],
+      'invitation-card-maker', 'biodata-maker', 'printable-calendar-maker', 'land-area-converter', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'raja-mantri', 'name-place-animal-thing', 'colouring-book', 'tambola-housie', 'japa-counter'],
     more: ['everyday-tools', 'calculators', 'games', 'photo-tools', 'pdf-tools', 'online-safety'] },
 
   /* ---- what do you want to do? ---- */
@@ -88,8 +88,8 @@ const HUBS = [
   { id: 'data-tools', kind: 'cat', cat: 'data', icon: '📊', more: ['business-tools', 'coding-practice', 'calculators', 'for-office'] },
   { id: 'online-safety', kind: 'cat', cat: 'digital-safety', icon: '🛡️', more: ['learn-ai', 'everyday-tools', 'for-home', 'for-office'] },
   { id: 'games', kind: 'cat', cat: 'games', icon: '🎮', more: ['team-games', 'quiz-exam-tools', 'maths-tools', 'for-home', 'for-students'] },
-  /* also: tools of other categories that are shown after the category's own */
-  { id: 'team-games', kind: 'cat', cat: 'team', icon: '🤝', also: ['live-quiz', 'live-poll', 'party-games', 'tambola-housie', 'gift-draw', 'workplace-scam-drill', 'name-picker'], more: ['games', 'for-office', 'business-tools', 'quiz-exam-tools'], needs: ['secret-words', 'find-the-spy', 'team-bingo', 'team-race'] },
+  /* also: tools of other categories that are shown after the category's own. When live rooms are on (LIVE in shared/live.js): add 'raja-mantri', 'ludo', 'snakes-ladders', 'chowka-bara' to team-games */
+  { id: 'team-games', kind: 'cat', cat: 'team', icon: '🤝', also: ['live-quiz', 'live-poll', 'name-place-animal-thing', 'party-games', 'tambola-housie', 'gift-draw', 'workplace-scam-drill', 'name-picker'], more: ['games', 'for-office', 'business-tools', 'quiz-exam-tools'], needs: ['secret-words', 'find-the-spy', 'team-bingo', 'team-race'] },
 
   /* ---- everything ---- */
   { id: 'all-tools', kind: 'all', icon: '🗂️', color: '--c1', more: [] }

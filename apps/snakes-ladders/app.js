@@ -13,7 +13,7 @@
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game' });
 
   function fmt(n) { return EDU.fmt(n); }
-  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function reduced() { return document.hidden || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function content() { return CONTENT[EDU.lang] || CONTENT.en; }
   function clampInt(v, lo, hi, d) { v = parseInt(v, 10); return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); }
 
@@ -21,6 +21,7 @@
   var testRolls = [];
   function rollValue() {
     if (testRolls.length) return testRolls.shift();
+    if (TB && TABLE.rnd) return 1 + Math.floor(TABLE.rnd() * 6);
     var c = window.crypto || window.msCrypto;
     if (c && c.getRandomValues) { var a = new Uint8Array(1); do { c.getRandomValues(a); } while (a[0] >= 252); return a[0] % 6 + 1; }
     return 1 + Math.floor(Math.random() * 6);
@@ -69,7 +70,9 @@
     return g;
   }
   if (!game) game = makeGame();
-  function saveGame() { store.set('game', game); }
+  var TB = null;                                              // a game on several phones is on: {kinds, acts, script, done}; the hook is at the end
+  function saveGame() { if (!TB) store.set('game', game); }
+  function mine() { return TB ? TB.kinds[game.turn] === 'me' : game.players[game.turn].type !== 'cpu'; }
   saveGame();
 
   function pname(i) {
@@ -281,11 +284,11 @@
     m.textContent = '';
     if (e.type === 'roll') {
       var big = e.res.won ? t('big_win', { name: pname(e.res.player) }) : virtueLine(e.res);
-      if (e.res.won) m.classList.add('win'); else if (e.res.via) m.classList.add(e.res.via.type === 'ladder' ? 'up' : 'down');
+      if (e.res.won) m.classList.add('won'); else if (e.res.via) m.classList.add(e.res.via.type === 'ladder' ? 'up' : 'down');
       if (big) m.appendChild(el('span', { class: 'big', text: big }));
       m.appendChild(document.createTextNode(describe(e.res)));
     } else if (game.status === 'won') {
-      m.classList.add('win');
+      m.classList.add('won');
       m.textContent = t('msg_win', { name: pname(game.winner) });
     } else {
       m.textContent = t(e.type === 'resumed' ? 'msg_resumed' : 'msg_ready', { name: pname(game.turn) });
@@ -293,19 +296,22 @@
   }
 
   /* ---------------- side panel ---------------- */
+  var roller = 0;                                             // who threw last: "You rolled 5" is only right for the person at this phone
+  function rolled(n) { return TB && TB.kinds[roller] !== 'me' ? '🎲 ' + fmt(n) : t('rolled_n', { n: fmt(n) }); }
   function renderBanner() {
     var i = game.status === 'won' ? game.winner : game.turn, ban = $('#banner');
     ban.style.setProperty('--pc', pcolor(i));
     $('#gameCard').style.setProperty('--pc', pcolor(i));
     var ic = $('#bannerIcon'); ic.textContent = ''; ic.appendChild(B.tokenIcon(pcolor(i), pshape(i), 34));
     $('#bannerName').textContent = pname(i);
-    var cpu = game.players[i].type === 'cpu';
-    $('#bannerSub').textContent = game.status === 'won' ? t('turn_won') : (cpu ? t('turn_cpu') : t('turn_human'));
+    var cpu = !mine(), wait = cpu && TB ? EDUTable.tag(i) : t('turn_cpu');
+    $('#bannerSub').textContent = game.status === 'won' ? t('turn_won') : (cpu ? wait : t('turn_human'));
     var canRoll = game.status === 'playing' && !busy && !cpu;
     $('#rollBtn').disabled = !canRoll;
     $('#gameCard').setAttribute('data-state', game.status === 'won' ? 'won' : (busy ? 'busy' : (cpu ? 'cpu' : 'ready')));
-    $('#diceLbl').textContent = lastRoll ? t('rolled_n', { n: fmt(lastRoll) }) : t('roll_btn');
-    $('#diceHint').textContent = game.status === 'won' ? '' : (cpu ? t('turn_cpu') : t('dice_hint'));
+    var away = TB && cpu && game.status !== 'won' ? EDUTable.tr('away', { name: pname(i) }) : '';
+    $('#diceLbl').textContent = lastRoll ? rolled(lastRoll) : away || t('roll_btn');
+    $('#diceHint').textContent = game.status === 'won' ? '' : (cpu ? (TB ? (lastRoll ? away : '') : t('turn_cpu')) : t('dice_hint'));
   }
   function renderPlayers() {
     var ul = $('#players'); ul.textContent = '';
@@ -314,7 +320,7 @@
         B.tokenIcon(pcolor(i), pshape(i), 28),
         el('span', { class: 'p-txt' },
           el('span', { class: 'p-name no-i18n', text: pname(i) + (p.type === 'cpu' && p.name.trim() ? ' (' + t('type_cpu') + ')' : '') }),
-          el('span', { class: 'p-pos', text: posText(game.pos[i]) })));
+          el('span', { class: 'p-pos', text: posText(game.pos[i]) + (TB ? ' · ' + EDUTable.tag(i) : '') })));
       ul.appendChild(li);
     });
   }
@@ -405,10 +411,10 @@
   /* ---------------- playing ---------------- */
   function roll(fromCpu) {
     if (busy || game.status !== 'playing') return;
-    if (!fromCpu && game.players[game.turn].type === 'cpu') return;
+    if (!fromCpu && !mine()) return;
     busy = true;
     clearTimeout(cpuTimer);
-    var value = rollValue(), my = gen;
+    var value = TB && TB.script ? TB.script.shift() : rollValue(), my = gen, who = game.turn;
     lastRoll = 0;
     renderBanner();
     animateDice(value).then(function () {
@@ -416,7 +422,8 @@
       lastRoll = value;
       var res = SL.applyRoll(game, value);
       saveGame();                                             // a reload mid-animation shows the finished move
-      $('#diceLbl').textContent = t('rolled_n', { n: fmt(value) });
+      if (TB) TB.acts.push(value);
+      roller = who; $('#diceLbl').textContent = rolled(value);
       if (res.kind === 'exact' || res.kind === 'need6' || res.kind === 'three') sfx.bump();
       // keep the moving token at its old square while it walks
       var final = game.pos.slice();
@@ -429,17 +436,28 @@
         lastEvent = { type: 'roll', res: res };
         placeAll();
         renderPanel();
-        if (res.won) { sfx.win(); confetti(); var again = $('#againBtn'); if (again && !reduced()) setTimeout(function () { try { again.focus({ preventScroll: true }); } catch (e) { } }, 50); }
-        scheduleCpu();
+        if (res.won) { sfx.win(); confetti(); var again = $('#againBtn'); if (again && !TB && !reduced()) setTimeout(function () { try { again.focus({ preventScroll: true }); } catch (e) { } }, 50); }
+        goOn(who);
       });
     });
   }
+  /* after every throw: the same turn goes on, or it is over */
+  function goOn(who) {
+    if (TB && (game.turn !== who || game.status === 'won')) {
+      var a = TB.acts, d = TB.done, my = gen; TB.acts = []; TB.done = TB.script = null;
+      if (d) d(true); else if (TABLE.onTurn) TABLE.onTurn(a, TABLE.state());
+      if (my !== gen || !TB || TB.script) return;               // the next turn is already on its way
+    }
+    scheduleCpu();
+  }
   function scheduleCpu() {
     clearTimeout(cpuTimer);
-    if (game.status !== 'playing' || busy || game.players[game.turn].type !== 'cpu') return;
-    cpuTimer = setTimeout(function () { roll(true); }, reduced() ? 350 : 900);
+    if (game.status !== 'playing' || busy) return;
+    if (TB ? !TB.script && TB.kinds[game.turn] !== 'cpu' : game.players[game.turn].type !== 'cpu') return;
+    cpuTimer = setTimeout(function () { roll(true); }, TB && TB.script ? (reduced() ? 0 : 300) : reduced() ? 350 : 900);
   }
   function restart() {
+    if (TB) return;
     gen++;
     busy = false;
     clearTimeout(cpuTimer);
@@ -500,7 +518,7 @@
   }
   /* does the set-up differ from the game on the board? (changes start with the next game) */
   function renderDirty() {
-    var g = game, s = settings, dirty = g.board !== s.board || g.players.length !== s.count ||
+    var g = game, s = settings, dirty = !TB && g.board !== s.board || g.players.length !== s.count ||
       JSON.stringify(Object.keys(SL.DEFAULT_RULES).map(function (k) { return !!g.rules[k]; })) !== JSON.stringify(Object.keys(SL.DEFAULT_RULES).map(function (k) { return !!s.rules[k]; })) ||
       g.players.some(function (p, i) { var q = s.players[i]; return !q || p.type !== q.type || p.color !== q.color || p.shape !== q.shape || (p.name || '') !== (q.name || ''); });
     $('#dirtyNote').hidden = !dirty;
@@ -558,6 +576,55 @@
 
   EDU.onLang(function () { drawBoard(); renderPanel(); renderSetup(); });
 
+  /* ---------------- one game on several phones: what shared/table.js needs (it explains each part) ---------------- */
+  /* the position between two turns, the same on every phone */
+  function plain(g) {
+    var o = JSON.parse(JSON.stringify(g)); o.history = o.history.slice(-10); delete o.startedAt;
+    return o;
+  }
+  /* the state after a whole turn, or null: acts = [number thrown, ...] */
+  function wholeTurn(s, acts, rnd) {
+    if (!SL.validGame(s) || s.status !== 'playing' || !Array.isArray(acts) || !acts.length) return null;
+    var g = plain(s), who = g.turn, i;
+    for (i = 0; i < acts.length; i++) {
+      if (g.turn !== who || g.status !== 'playing' || [1, 2, 3, 4, 5, 6].indexOf(acts[i]) < 0 || (rnd && 1 + Math.floor(rnd() * 6) !== acts[i])) return null;
+      SL.applyRoll(g, acts[i]);
+    }
+    return g.turn !== who || g.status === 'won' ? plain(g) : null;
+  }
+  function putTable(g, kinds) {
+    gen++; busy = false; clearTimeout(cpuTimer); game = g; TB = { kinds: kinds.slice(), acts: [], script: null, done: null };
+    lastRoll = 0; lastEvent = { type: g.moves ? 'resumed' : 'ready' }; showFace(6);
+    drawBoard(); renderPanel(); renderDirty(); scheduleCpu();
+  }
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 4, rnd: null, onTurn: null,
+    start: function (seats) {
+      var seed = settings.board === 'random' ? newSeed() : 0;
+      putTable(SL.newGame(seats.map(function (x, i) { return { name: x.name, type: 'human', color: DEF_PLAYERS[i].color, shape: DEF_PLAYERS[i].shape }; }), SL.layoutFor(settings.board, seed), settings.rules, settings.board, seed), seats.map(function (x) { return x.kind; }));
+    },
+    load: function (s, kinds) {
+      if (!SL.validGame(s) || kinds.length !== s.players.length) return false;
+      var g = plain(s); g.players = g.players.map(function (p, i) { var c = cleanPlayer(p, i); c.type = 'human'; return c; });
+      putTable(g, kinds); return true;
+    },
+    kinds: function (kinds) { if (TB) { TB.kinds = kinds.slice(); if (!busy) renderPanel(); } },
+    state: function () { return plain(game); },
+    turn: function (s) { return s.status === 'won' ? -1 : s.turn; },
+    check: wholeTurn,
+    play: function (acts, done) {
+      if (!TB || busy || TB.script || !wholeTurn(game, acts)) return done(false);
+      TB.script = acts.slice(); TB.done = done; scheduleCpu();
+    },
+    leave: function () {
+      if (!TB) return;
+      TB = null; gen++; busy = false; clearTimeout(cpuTimer);
+      game = store.get('game', null); if (!SL.validGame(game)) game = makeGame();
+      lastRoll = 0; lastEvent = { type: game.status === 'playing' && game.moves > 0 ? 'resumed' : 'ready' }; showFace(6);
+      drawBoard(); renderPanel(); renderDirty(); scheduleCpu();
+    }
+  };
+
   /* test hook (the interaction test makes the dice deterministic); normal play never uses it */
   window.__gameTest = {
     setRolls: function (a) { testRolls = (a || []).map(function (x) { return clampInt(x, 1, 6, 1); }); },
@@ -569,4 +636,5 @@
   renderSetup();
   renderPanel();
   scheduleCpu();
+  EDULive.table({ slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('#gameCard') });
 })();

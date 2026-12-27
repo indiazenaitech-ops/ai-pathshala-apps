@@ -250,7 +250,7 @@ const n = await EDUCloud.signupCount();   // → whole number ≥ 0, or null whe
   (real SDK + real rules in the emulator: batch, count, form, fallback), `firebase/tests/firebase_mode.sim.js` (part G),
   `node tools/tests/_signup.check.js` (Demo mode, 12 languages, social proof, Starter Pack links).
 
-## 10b. Live rooms (team games, Live Survey)
+## 10b. Live rooms (games, Live Survey)
 
 Apps do not call EDUCloud for these. They load `shared/live.js` (`EDULive`), which loads `shared/room.js` (`EDURoom`: data) and
 `shared/room-ui.js` (`EDURoomUI`: sign-in, code, QR, people, "Who sees the scores?") when somebody opens a room. The top comment of each file is its manual;
@@ -264,6 +264,9 @@ Apps do not call EDUCloud for these. They load `shared/live.js` (`EDULive`), whi
 | `cards/{uid}` | what the host deals to one person (a secret word) | that person, the host |
 | `slips/{hash}_{step}` | anonymous answers, only in rooms made with `anon: true`: step and answer, nothing else | the host |
 
+- Turn-by-turn games (Ludo, Snakes & Ladders ...) use the same paths through `shared/table.js`: `pub` holds the seats, the whole position and the last turn; a turn of another
+  phone is one `sent` step `t<number>`; "I am back" is a step `b...`. Estimate, not measured: about 2 writes and 7 reads a turn with four phones, so about 20 to 30 games of Ludo
+  a day fit the free plan.
 - Scores the host hides are never written to the room, so they cannot be found in the browser's tools either. `board` holds only what others may see.
 - The hash of a slip is SHA-256 of the device's random id, the room code and the step: one answer per device and question, and two answers of one device do
   not look alike. Do not add a time, a name or a counter to slips.

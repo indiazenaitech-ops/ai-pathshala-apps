@@ -207,5 +207,79 @@ EDU_ART.add({
     var R = ['कमलपश', 'रबगनह', 'जटतकद', 'सडचखम', 'नगरयव'], W = [[0, 0, 2, 0], [1, 1, 3, 3], [4, 0, 4, 2], [0, 4, 2, 4]], u = g.loop(9) * 5, a = Math.min(1, (5 - u) * 4), C = function (n) { return (n - 2) * .355; }, r, c;
     W.forEach(function (w, i) { var v = g.ease((u - .15 - i) * 1.5); if (v <= 0) return; var x = C(w[0]), y = C(w[1]), X = C(w[2]), Y = C(w[3]), d = Math.atan2(Y - y, X - x), L = Math.hypot(X - x, Y - y) * v, hot = u < i + 1; g.at(x, y, d, 1, function () { g.box(L / 2, 0, L + .3, .3, .15, { hi: hot, w: .04, fill: hot ? .28 : .22, a: a }); }); });
     for (r = 0; r < 5; r++) for (c = 0; c < 5; c++) { var on = W.some(function (w, i) { var n = Math.max(w[2] - w[0], w[3] - w[1]), dx = Math.sign(w[2] - w[0]), dy = Math.sign(w[3] - w[1]); for (var k = 0; k <= n; k++) if (u > i + .2 && w[0] + dx * k === c && w[1] + dy * k === r && g.ease((u - .15 - i) * 1.5) >= k / n) return true; }); g.text(R[r][c], C(c), C(r), .22, { a: .75 }); if (on) g.text(R[r][c], C(c), C(r), .22, { hi: 1, a: a }); }
+  },
+  /* Chowka Bara: the 5 x 5 board with its crossed squares, a pawn on its way round the ring and into the middle, and four cowries that open and close below */
+  'chowka-bara': function (g) {
+    var T = 8, k = g.loop(T), s = 0.245, cx = 0, cy = -0.22, i, a, b;
+    function X(c) { return cx + (c - 2) * s; } function Y(r) { return cy + (r - 2) * s; }
+    /* the board */
+    g.box(cx, cy, s * 5, s * 5, 0.04, { w: 0.045 });
+    for (i = 1; i < 5; i++) { a = X(i) - s / 2; b = Y(i) - s / 2; g.line(a, cy - s * 2.5, a, cy + s * 2.5, { w: 0.02, a: 0.45 }); g.line(cx - s * 2.5, b, cx + s * 2.5, b, { w: 0.02, a: 0.45 }); }
+    [[2, 0], [0, 2], [4, 2], [2, 4], [2, 2]].forEach(function (q) {
+      var h = s * 0.36, x = X(q[0]), y = Y(q[1]); g.line(x - h, y - h, x + h, y + h, { w: 0.034 }); g.line(x + h, y - h, x - h, y + h, { w: 0.034 });
+    });
+    /* the way: bottom X square, round the outer ring against the clock, then the inner ring, then the middle */
+    var way = [[2, 4], [3, 4], [4, 4], [4, 3], [4, 2], [4, 1], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [1, 4], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 2]];
+    var n = way.length - 1, p = Math.min(1, k / 0.86) * n, at = Math.min(n - 1, Math.floor(p)), f = p - at, x, y;
+    f = f * f * (3 - 2 * f);
+    x = X(g.mix(way[at][0], way[at + 1][0], f)); y = Y(g.mix(way[at][1], way[at + 1][1], f)) - Math.sin(f * Math.PI) * 0.05;
+    for (i = Math.max(0, at - 5); i < at; i++) g.disc(X(way[i][0]), Y(way[i][1]), 0.022, { hi: 1, a: 0.25 + 0.12 * (i - at + 5) });
+    g.ring(x, y, 0.1, { hi: 1, w: 0.05 }); g.disc(x, y, 0.04, { hi: 1 });
+    /* four cowries: another throw every two seconds */
+    var th = Math.floor(k * 4) % 4, u = k * 4 - Math.floor(k * 4), fly = u < 0.3 ? Math.sin(u / 0.3 * Math.PI) : 0, open = [[1, 0, 1, 0], [1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1]][th];
+    for (i = 0; i < 4; i++) {
+      var sx = (i - 1.5) * 0.4, sy = 0.72 - fly * 0.05, w = 0.13 * (1 - 0.7 * fly), h2 = 0.165;
+      g.oval(sx, sy, w, h2, { w: 0.04 });
+      if (open[i]) { g.line(sx, sy - h2 * 0.66, sx, sy + h2 * 0.66, { w: 0.045 }); if (!fly) [-0.07, 0, 0.07].forEach(function (d) { g.line(sx - 0.06, sy + d, sx + 0.06, sy + d, { w: 0.02 }); }); }
+    }
+  },
+  /* Raja Mantri Chor Sipahi: four folded paper slips fall on the mat; the one with the crown opens, a bright frame goes round the others, and stops at the thief */
+  'raja-mantri': function (g) {
+    var T = 7.5, k = g.loop(T) * T, P = [[-.44, -.44, -.07], [.44, -.44, .06], [-.44, .44, .05], [.44, .44, -.06]], i, S = .345;
+    var span = function (a, b) { return g.ease(Math.max(0, Math.min(1, (k - a) / (b - a)))); }, shutAll = 1 - span(6.5, 6.8), away = span(7.05, 7.45);
+    var openOf = function (i) { return (i === 0 ? span(1.35, 1.75) : i === 3 ? span(4.35, 4.68) : 0) * shutAll; };
+    /* where the frame is: 1, 2, 3, 1, 3 and it stays there */
+    var way = [1, 2, 3, 1, 3], h = Math.max(0, Math.min(4, (k - 2.1) / .55)), a = Math.min(3, Math.floor(h)), f = Math.min(1, (h - a) * 2.2), p = P[way[a]], q = P[way[a + 1]], u = h >= 4 ? 1 : g.ease(f), on = span(1.9, 2.05) * shutAll;
+    for (i = 0; i < 4; i++) {
+      var down = span(i * .2, i * .2 + .5), o = openOf(i), fade = Math.min(1, down * 1.6) * (1 - away), s = g.mix(.55, 1, down) * g.mix(1, .8, away);
+      if (fade <= 0) continue;
+      g.at(P[i][0], P[i][1], P[i][2] + (1 - down) * .9, s, function () {
+        var w = S * (1 - .6 * Math.sin(Math.PI * o)), lit = i === 0 || i === 3 ? o : 0;
+        g.box(0, 0, w * 2, S * 2, .035, { w: .045, a: fade, fill: .1 + .06 * lit, hi: lit > .5 });
+        if (o < .5) { g.line(-w, -S, w, S, { w: .03, a: fade * .75 }); g.line(w, -S, -w, S, { w: .03, a: fade * .75 }); return; }
+        var z = w / S; g.at(0, 0, 0, 1, function () {
+          if (i === 0) { g.poly(-.24 * z, .14, -.27 * z, -.14, -.12 * z, .0, 0, -.22, .12 * z, .0, .27 * z, -.14, .24 * z, .14, { hi: 1, w: .045, fill: .35, a: fade }); g.disc(0, -.23, .035, { hi: 1, a: fade }); g.disc(-.27 * z, -.16, .03, { hi: 1, a: fade }); g.disc(.27 * z, -.16, .03, { hi: 1, a: fade }); g.line(-.24 * z, .23, .24 * z, .23, { hi: 1, w: .045, a: fade }); return; }
+          /* a round face with a mask over the eyes */
+          g.arc(0, .02, .25 * z, .15, Math.PI - .15, { hi: 1, w: .035, a: fade }); g.arc(0, .0, .25 * z, Math.PI + .3, 2 * Math.PI - .3, { hi: 1, w: .035, a: fade });
+          g.box(0, -.02, .56 * z, .17, .08, { hi: 1, w: .035, fill: .18, a: fade }); g.disc(-.12 * z, -.02, .036, { hi: 1, a: fade }); g.disc(.12 * z, -.02, .036, { hi: 1, a: fade });
+        });
+      });
+    }
+    if (on > 0) { var x = g.mix(p[0], q[0], u), y = g.mix(p[1], q[1], u), r = S * 2 + .1 + .03 * g.wave(1.2); g.at(x, y, g.mix(p[2], q[2], u), 1, function () { g.box(0, 0, r, r, .09, { hi: 1, w: .045, a: on * .95, dash: [.13, .09], off: -g.t * .25 }); }); }
+  },
+  /* Name, Place, Animal, Thing: a letter tile tumbles from one letter to the next, and the four boxes of the sheet below fill one after the other: a face, a house, a cat, a cup */
+  'name-place-animal-thing': function (g) {
+    var T = 8, u = g.loop(T) * T, n = Math.floor(g.t / T) % 3, L = ['A', 'क', 'M'], B = ['R', 'त', 'S'], X = [-.66, -.22, .22, .66], i;
+    var span = function (a, b) { return g.ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); }, off = span(7.1, 7.7);
+    /* the tile: three quick turns, then the letter stays */
+    var turn = Math.min(1, u / 1.3), k = turn * 3, flip = turn < 1 ? Math.abs(Math.cos(Math.PI * k)) : 1, still = turn >= 1, s = still ? L[n] : k < .5 ? L[(n + 2) % 3] : k < 1.5 ? B[n] : k < 2.5 ? B[(n + 1) % 3] : L[n];
+    g.at(0, -.4, 0, 1, function () {
+      var h = .96 * Math.max(.28, flip); g.box(0, 0, .96, h, Math.min(.16, h / 3), { w: .055, fill: .14 });
+      if (flip > .45) g.text(s, 0, .03, .66 * flip, { hi: 1, a: Math.min(1, (flip - .4) * 2.5) });
+      /* the clock runs round the tile */
+      var q = still ? Math.min(1, (u - 1.3) / 5) : 0; if (q > 0) g.trace([0, -.48, .32, -.48, .45, -.42, .48, -.32, .48, .32, .45, .42, .32, .48, -.32, .48, -.45, .42, -.48, .32, -.48, -.32, -.45, -.42, -.32, -.48, 0, -.48], q, { hi: 1, w: .055, a: 1 - off });
+    });
+    /* the sheet with four boxes */
+    for (i = 0; i < 4; i++) {
+      var v = span(1.8 + i * .95, 2.35 + i * .95), a = v * (1 - off); g.box(X[i], .55, .37, .56, .06, { w: .04, fill: .05 + .1 * a, a: .55 + .45 * a });
+      if (a <= .02) continue;
+      g.at(X[i], .55, 0, g.mix(.5, 1, v), function () {
+        var O = { hi: 1, w: .04, a: a };
+        if (i === 0) { g.ring(0, -.08, .085, O); g.arc(0, .2, .13, Math.PI, 2 * Math.PI, O); }
+        if (i === 1) { g.line(-.14, -.02, 0, -.17, .14, -.02, O); g.line(-.1, -.03, -.1, .17, .1, .17, .1, -.03, O); g.line(0, .17, 0, .06, O); }
+        if (i === 2) { g.poly(-.12, -.17, -.05, -.09, .05, -.09, .12, -.17, .13, .06, .06, .15, -.06, .15, -.13, .06, O); g.disc(-.05, .02, .02, O); g.disc(.05, .02, .02, O); }
+        if (i === 3) { g.poly(-.12, -.08, .07, -.08, .05, .16, -.1, .16, O); g.arc(.075, .03, .06, -1.5, 1.6, O); g.line(-.03, -.13, -.03 + .02 * g.wave(2), -.2, O); }
+      });
+    }
   }
 });
