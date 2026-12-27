@@ -10,6 +10,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
 const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F0 = require('./forms'), X0 = require('./letters'), Y0 = require('./speeches'), K0 = require('./calendar'), V0 = require('./maths'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const SEO = require('./seo');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
 /* a list written inside a page's script: var NAME = [ ... ]; */
@@ -128,8 +129,8 @@ function morePages() {
     const today = new Date(), full = videos.filter(v => v.min && (!v.from || new Date(v.from) <= today)).sort((x, y) => (y.lang === l) - (x.lang === l));
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
     const own = l === 'en' ? 'hi' : l;        /* the page changes between English and this one without loading (PAIR in ai/js/main.js) */
-    const fill = { lang: l, dir: l === 'ur' ? 'rtl' : 'ltr', n, head, up, ai, router: router(l), h1: esc(h1), h1_en: esc(home.en.h1), h1_own: esc(home[own].h1), title_en: esc(home.en.title), title_own: esc(home[own].title), first: esc(RECORDED.includes(l) ? ui.gate_h : S.hello),
-      own, own_name: B.NATIVE[own], own_mark: MARK[own], font: FONTS[own].replace(/ /g, '+'), words: own === 'hi' ? '' : `<link rel="modulepreload" href="${ai}js/lang/${own}.js">`, langs_h: esc(ui.langs_h), talk: esc(ui.talk), explore: esc(ui.explore), ask: esc(ui.placeholder),
+    const fill = { lang: l, dir: l === 'ur' ? 'rtl' : 'ltr', n, head, up, ai, router: router(l), theme_js: SEO.THEME, theme: esc(ui.theme), h1: esc(h1), h1_en: esc(home.en.h1), h1_own: esc(home[own].h1), title_en: esc(home.en.title), title_own: esc(home[own].title), first: esc(RECORDED.includes(l) ? ui.gate_h : S.hello),
+      own, own_name: B.NATIVE[own], own_mark: MARK[own], font: FONTS[own].replace(/ /g, '+'), words: l === 'en' ? '' : own === 'hi' ? `<link rel="modulepreload" href="${ai}js/lang/hi-words.js" fetchpriority="low">` : `<link rel="modulepreload" href="${ai}js/lang/${own}.js">`, langs_h: esc(ui.langs_h), talk: esc(ui.talk), explore: esc(ui.explore), ask: esc(ui.placeholder),
       topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([to, name, pic]) => `<li><a href="${to}"><img src="${up}shared/img/${pic}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
       langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });

@@ -1,17 +1,21 @@
 /* The glass cards: a dark, half see-through panel with a live drawing behind the glass: of what the category is for (a neural net, an atom, a rising
  * chart ...), drawn by this small program on the graphics chip, or a tool's own drawing (`art`, painted by shared/art.js). No pictures, no video.
+ * In the light look the same drawings are ink on white glass (`lite`).
  * scene.js puts the words on top (`map`). `kind` = place of the category in KINDS. With "reduce motion" the time stands still and the drawings are still pictures. */
 export const HOLO = {   /* light colours: they have to glow on dark glass */
   'learn-ai': '#ff9a4d', everyday: '#ffd23f', business: '#35d6e8', marketing: '#ff8fbc', 'teacher-tools': '#ff7a58', 'study-skills': '#8ccbf2', math: '#7f9dff', science: '#4fe08a',
   coding: '#b3a8ff', languages: '#ff6da2', data: '#3df0b4', 'digital-safety': '#f1e6cc', games: '#c98aff', team: '#cdf04a', video: '#ff6a5e'
 };
 const KINDS = Object.keys(HOLO);
+/* the same colours as ink on white glass, for the light look: as dark as white letters on them need (contrast 5.2) */
+const dim = (c, k) => [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * k)), lum = r => r.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
+export const INK = Object.fromEntries(Object.entries(HOLO).map(([n, c]) => { let k = 1; while (1.05 / (lum(dim(c, k)) + .05) < 5.2) k -= .01; return [n, '#' + dim(c, k).map(v => v.toString(16).padStart(2, '0')).join('')]; }));
 
 const VERT = `varying vec2 vP; varying vec3 vV; varying float vZ;
 void main(){ vP=position.xy; vV=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz-position; vec4 m=modelViewMatrix*vec4(position,1.); vZ=-m.z; gl_Position=projectionMatrix*m; }`;
 
 const FRAG = `precision highp float;
-uniform sampler2D map, atlas, art; uniform float t, seed, on, hot, words, foot, low, more, own; uniform int kind; uniform vec3 col, back; uniform vec4 area; uniform vec2 fogR;
+uniform sampler2D map, atlas, art; uniform float t, seed, on, hot, words, foot, low, more, own, lite; uniform int kind; uniform vec3 col, back, ink; uniform vec4 area; uniform vec2 fogR;
 varying vec2 vP; varying vec3 vV; varying float vZ;
 float AA;
 float h1(float n){ return fract(sin(n*91.345+17.13)*47453.55); }
@@ -77,33 +81,42 @@ void main(){
   bool behind=!gl_FrontFacing; vec2 p=vP, par=clamp(vV.xy/max(abs(vV.z),.35),-1.,1.); AA=max(length(fwidth(p))*.62,.0006);
   float e=-box(p,vec2(.37,.5),.062);
   /* the drawing floats behind the glass: it moves against the frame when the card turns */
-  vec2 at=mix(area.xy,area.zw,more), d=(p-vec2(0.,at.x)-par*.075)/at.y; vec2 m=vec2(0.); vec3 pic=vec3(0.);      /* at: the middle and the half size of the drawing */
+  vec2 at=mix(area.xy,area.zw,more), d=(p-vec2(0.,at.x)-par*.075)/at.y; vec2 m=vec2(0.); vec4 pic=vec4(0.);      /* at: the middle and the half size of the drawing */
   if(own<.999){ float A0=AA, k=at.y/.33; AA/=k; m=min(drawing(d*.33),vec2(1.5))*(1.-own); AA=A0; }
-  if(own>0.){ vec2 e2=abs(d); pic=texture2D(art,d*.5+.5).rgb*smoothstep(1.,.95,max(e2.x,e2.y))*own; }
+  if(own>0.){ vec2 e2=abs(d); pic=texture2D(art,d*.5+.5)*smoothstep(1.,.95,max(e2.x,e2.y))*own; }
   float under=mix(.14,1.,smoothstep(foot+.015,foot-.1*min(1.,at.y*3.),p.y))*mix(1.,smoothstep(low-.03,low+.035,p.y)*.88+.12,more); m*=under; pic*=under;
   vec2 g=fract((p-par*.16)*19.)-.5; float grid=smoothstep(.1,.02,length(g))*.16;
   float s=fract(t*.075+seed)*1.5-.75, dy=p.y+s, sweep=exp(-max(dy,0.)*13.)*step(0.,dy)*.13+exp(-abs(dy)*170.)*.35;
   float rim=ln(abs(e-.006),.0022)*.75+exp(-max(e,0.)*24.)*.24;
   vec2 k=abs(p); float corner=step(.37-.115,k.x)*step(.5-.115,k.y)*fill(abs(e-.026)-.0024); float tick=step(k.x,.345)*step(.337,k.x)*step(k.y,.17)*step(.78,fract(p.y*26.));
+  float up=mix(-.56,.62,on), wait=smoothstep(up,up-.03,p.y), line=exp(-abs(p.y-up)*60.)*step(on,.995), f=clamp((vZ-fogR.x)/(fogR.y-fogR.x),0.,1.);
+  if(lite>.5){
+    float a=.99; vec3 c=mix(vec3(1.),mix(vec3(1.),col,.2),smoothstep(.62,-.62,p.y)); vec2 k2=clamp((m-.24)*1.35,0.,1.);
+    c=mix(c,col,clamp(sweep*.5+grid*.9,0.,.5)); c=mix(c,ink,clamp(k2.x*.8+rim*.62+corner*.8+tick*.45+hot*rim*.3,0.,1.)); c=mix(c,ink*.68,k2.y*.92); c=c*(1.-pic.a)+pic.rgb;
+    if(behind) c=mix(c,back,.5); else if(words>.5){ vec4 w=texture2D(map,vec2(p.x/.74+.5,p.y+.5)); if(p.y<low) w.a*=more; c=mix(c,w.rgb,w.a); }
+    c=mix(c,ink,line); a=max(a*wait,line); gl_FragColor=vec4(mix(c,back,f)*a,a); return;
+  }
   vec3 base=mix(vec3(.018,.03,.045),col*.30,smoothstep(.62,-.62,p.y)*.62); float a=mix(.84,.60,smoothstep(.26,-.05,p.y)); a=mix(a,.93,more*smoothstep(low+.06,low-.05,p.y));
-  vec3 c=base*a+col*(m.x*.62+grid+sweep*(1.+.5*hot)+rim*(1.+hot)+corner*.95+tick*.5)+mix(col,vec3(1.),.62)*m.y*.92+pic;
+  vec3 c=base*a+col*(m.x*.62+grid+sweep*(1.+.5*hot)+rim*(1.+hot)+corner*.95+tick*.5)+mix(col,vec3(1.),.62)*m.y*.92+pic.rgb;
   if(behind) c*=.42; else if(words>.5){ vec4 w=texture2D(map,vec2(p.x/.74+.5,p.y+.5)); if(p.y<low) w.a*=more; c=c*(1.-w.a)+w.rgb*w.a; a+=(1.-a)*w.a; }
   /* switching on: a line of light runs up the card and leaves it drawn */
-  float up=mix(-.56,.62,on), wait=smoothstep(up,up-.03,p.y); c=mix(col*rim*.35,c,wait)+col*exp(-abs(p.y-up)*60.)*step(on,.995); a*=wait;
-  float f=clamp((vZ-fogR.x)/(fogR.y-fogR.x),0.,1.); gl_FragColor=vec4(mix(c,back*a,f),a);
+  c=mix(col*rim*.35,c,wait)+col*line; a*=wait;
+  gl_FragColor=vec4(mix(c,back*a,f),a);
 }`;
 
 export function createHolo(THREE, { atlas, bg, near, far, calm }) {
   const T = { value: calm ? 7.3 : 0 }, none = new THREE.DataTexture(new Uint8Array(4), 1, 1); none.needsUpdate = true;
   const back = new THREE.Color().setHex(bg, THREE.LinearSRGBColorSpace), fogR = new THREE.Vector2(near, far), rims = {}, hidden = new THREE.MeshBasicMaterial({ visible: false });
-  const tone = c => new THREE.Color().setHex(parseInt(HOLO[c].slice(1), 16), THREE.LinearSRGBColorSpace);      /* the program works in screen colours, like the canvas the words come from */
+  const L = { value: 0 }, tone = (c, set = HOLO) => new THREE.Color().setHex(parseInt(set[c].slice(1), 16), THREE.LinearSRGBColorSpace);      /* the program works in screen colours, like the canvas the words come from */
+  const rim = c => { const m = rims[c][1]; m.color.set(L.value ? INK[c] : HOLO[c]); m.blending = L.value ? THREE.NormalBlending : THREE.AdditiveBlending; m.opacity = L.value ? .22 : .3; m.needsUpdate = true; };
   return {
+    light(on, bg) { L.value = on ? 1 : 0; back.setHex(bg, THREE.LinearSRGBColorSpace); Object.keys(rims).forEach(rim); },
     tick(dt) { if (!calm) T.value = (T.value + dt) % 3600; },
     material(cat) {
       return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true, side: THREE.DoubleSide,
-        uniforms: { t: T, map: { value: none }, atlas: { value: atlas }, seed: { value: Math.random() }, on: { value: calm ? 1 : 0 }, hot: { value: 0 }, words: { value: 0 }, foot: { value: .3 }, low: { value: -1 }, more: { value: 0 }, area: { value: new THREE.Vector4(-.045, .343, -.045, .343) }, art: { value: none }, own: { value: 0 }, kind: { value: Math.max(0, KINDS.indexOf(cat)) }, col: { value: tone(cat) }, back: { value: back }, fogR: { value: fogR } } });
+        uniforms: { t: T, map: { value: none }, atlas: { value: atlas }, seed: { value: Math.random() }, on: { value: calm ? 1 : 0 }, hot: { value: 0 }, words: { value: 0 }, foot: { value: .3 }, low: { value: -1 }, more: { value: 0 }, area: { value: new THREE.Vector4(-.045, .343, -.045, .343) }, art: { value: none }, own: { value: 0 }, kind: { value: Math.max(0, KINDS.indexOf(cat)) }, col: { value: tone(cat) }, ink: { value: tone(cat, INK) }, lite: L, back: { value: back }, fogR: { value: fogR } } });
     },
-    edge: cat => rims[cat] || (rims[cat] = [hidden, new THREE.MeshBasicMaterial({ color: HOLO[cat], transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })]),
+    edge(cat) { if (!rims[cat]) { rims[cat] = [hidden, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })]; rim(cat); } return rims[cat]; },
     /* the words of a card and where they leave room: foot = end of the title, low = top of what is only shown on the card in the middle, area = place of the drawing without and with it */
     print(mat, tex, at) { const u = mat.uniforms; if (at) { u.foot.value = at.foot; u.low.value = at.low; u.area.value.fromArray(at.area); } u.map.value = tex || none; u.words.value = tex ? 1 : 0; },
     picture(mat, tex) { mat.uniforms.art.value = tex || none; if (!tex) mat.uniforms.own.value = 0; }

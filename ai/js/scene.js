@@ -6,9 +6,9 @@
    Everything is placed inside a "stage", a rectangle of the page that main.js measures, so the same code fits a phone
    and a wide screen. */
 import * as THREE from '../vendor/three.module.min.js';
-import { HOLO, createHolo } from './holo.js';
+import { HOLO, INK, createHolo } from './holo.js';
 
-const BG = 0x08090b, FOV = 32, CAMZ = 14, ASPECT = .74, THICK = .042;
+const DARK = 0x08090b, PAPER = 0xf6f4ef, FOV = 32, CAMZ = 14, ASPECT = .74, THICK = .042;
 const GLYPHS = ['अ', 'A', 'আ', 'ਅ', 'અ', 'ଅ', 'அ', 'అ', 'ಅ', 'അ', 'ا', 'म', 'क', 'ப', 'క', '?'];
 const damp = (l, dt) => 1 - Math.exp(-l * dt), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -20,7 +20,7 @@ const art = (() => {
   return {
     want(cat) { const f = files[cat] || (files[cat] = { is: '', n: 0, at: 0 }); if (f.is === 'wait' || f.is === 'in' || f.n > 2 || performance.now() < f.at) return; if (!f.is) f.is = 'wait'; f.n++; f.at = performance.now() + 8000; get().then(() => EDU_ART.load(cat)).then(ok => { f.is = ok ? 'in' : 'out'; }, () => { f.is = 'out'; }); },
     state(d) { const f = files[d.cat]; return failed.has(d.slug) ? 'none' : window.EDU_ART && EDU_ART.has && EDU_ART.has(d.slug) ? 'own' : f && f.is !== 'wait' && f.is ? 'none' : 'wait'; },
-    paint(canvas, d, t) { const ok = EDU_ART.paint(canvas, d.slug, t, HOLO[d.cat]); if (!ok) failed.add(d.slug); return ok; }
+    paint(canvas, d, t, light) { const ok = EDU_ART.paint(canvas, d.slug, t, HOLO[d.cat], light); if (!ok) failed.add(d.slug); return ok; }
   };
 })();
 
@@ -28,8 +28,10 @@ export function createScene(canvas, opt) {
   const calm = opt.calm, small = Math.min(innerWidth, innerHeight) < 600, dpr = Math.min(devicePixelRatio || 1, 2);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(dpr);
-  renderer.setClearColor(BG, 1);
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, CAMZ + .5, CAMZ + 13);
+  /* the light look: paper behind, white glass, ink instead of light (light() below) */
+  let lite = !!opt.light; const ground = () => (lite ? PAPER : DARK), tint = c => (lite ? INK : HOLO)[c], WORDS = () => (lite ? '#14181d' : '#fff'), GLOW = () => (lite ? 'rgba(255,255,255,.95)' : 'rgba(2,6,10,.95)');
+  renderer.setClearColor(ground(), 1);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(ground(), CAMZ + .5, CAMZ + 13);
   const camera = new THREE.PerspectiveCamera(FOV, 1, .5, 60); camera.position.z = CAMZ;
 
   /* ---- the core ---- */
@@ -45,7 +47,7 @@ export function createScene(canvas, opt) {
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('seed', new THREE.BufferAttribute(seed, 2));
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { atlas: { value: atlas }, t: { value: 0 }, level: { value: 0 }, swirl: { value: 0 }, listen: { value: 0 }, form: { value: calm ? 1 : 0 }, px: { value: 100 }, dim: { value: 1 } },
+      uniforms: { atlas: { value: atlas }, t: { value: 0 }, level: { value: 0 }, swirl: { value: 0 }, listen: { value: 0 }, form: { value: calm ? 1 : 0 }, px: { value: 100 }, dim: { value: 1 }, lite: { value: 0 } },
       vertexShader: `attribute vec2 seed; uniform float t,level,swirl,listen,form,px; varying float vA,vMix; varying vec2 vCell;
         void main(){ vec3 p=position; float s=seed.x;
           float a=swirl*(1.4-abs(p.y))*2.2; p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
@@ -58,9 +60,9 @@ export function createScene(canvas, opt) {
           float face=normalize(normalMatrix*p).z; vA=mix(.10,.95,smoothstep(-.7,.9,face))*(.35+.65*f); vMix=clamp(.5+.6*w*2.+level*.4+(s-.5)*.5,0.,1.);
           vCell=vec2(mod(seed.y,4.),floor(seed.y/4.));
           gl_PointSize=px*(.085+.07*s)*(1.+level*.5+listen*.18)/-mv.z; }`,
-      fragmentShader: `uniform sampler2D atlas; uniform float listen,dim; varying float vA,vMix; varying vec2 vCell;
+      fragmentShader: `uniform sampler2D atlas; uniform float listen,dim,lite; varying float vA,vMix; varying vec2 vCell;
         void main(){ float a=texture2D(atlas,(vCell+gl_PointCoord)/4.).a; if(a<.08) discard;
-          vec3 saffron=vec3(1.,.44,.13), pale=vec3(1.,.86,.66), teal=vec3(.25,.80,.88);
+          vec3 saffron=vec3(1.,.44,.13), pale=vec3(1.,.86,.66), teal=vec3(.25,.80,.88); if(lite>.5){ saffron=vec3(.72,.22,.03); pale=vec3(.90,.45,.10); teal=vec3(.04,.42,.48); }
           vec3 c=mix(saffron,pale,vMix); c=mix(c,mix(teal,pale,vMix*.7),listen); gl_FragColor=vec4(c,a*vA*dim); }`
     });
     const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 2;
@@ -71,7 +73,7 @@ export function createScene(canvas, opt) {
     return { group, pts, halo, atlas, u: mat.uniforms, r: 1 };
   })();
 
-  const holo = createHolo(THREE, { atlas: core.atlas, bg: BG, near: CAMZ + .5, far: CAMZ + 13, calm });
+  const holo = createHolo(THREE, { atlas: core.atlas, bg: ground(), near: CAMZ + .5, far: CAMZ + 13, calm });
 
   /* ---- a card: a glowing edge and a glass front with words on it ---- */
   const shape = (function () { const w = ASPECT / 2, h = .5, r = .062, s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; })();
@@ -94,27 +96,27 @@ export function createScene(canvas, opt) {
 
   /* the button on a card: across its foot, in the card's colour */
   function button(x, d, y, h) {
-    x.save(); x.shadowBlur = 0; x.fillStyle = HOLO[d.cat]; x.beginPath(); x.roundRect(32, y, 380, h, h * .3); x.fill(); x.fillStyle = '#0a0d11'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (rtl()) x.direction = 'rtl';
+    x.save(); x.shadowBlur = 0; x.fillStyle = tint(d.cat); x.beginPath(); x.roundRect(32, y, 380, h, h * .3); x.fill(); x.fillStyle = lite ? '#fff' : '#0a0d11'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (rtl()) x.direction = 'rtl';
     let z = Math.round(h * tight(.5, .5, .4)); do x.font = '700 ' + z + 'px ' + FONT(); while (x.measureText(d.open).width > 340 && (z -= 2) > 22); x.fillText(d.open, 222, y + h / 2 + tight(3, 5, 9)); x.restore();
   }
   /* the icon as a small emblem on a ring of light */
-  const emblem = (x, d, tex, z, foot) => image(d.icon, im => { const cx = 408 - z / 2, col = HOLO[d.cat]; x.save(); x.imageSmoothingQuality = 'high'; x.shadowBlur = 0; x.strokeStyle = col; x.lineWidth = 3; [1, .74].forEach((k, i) => { x.globalAlpha = i ? .45 : .9; x.beginPath(); x.ellipse(cx, foot - 8, z * .52 * k, z * .13 * k, 0, 0, 7); x.stroke(); }); x.globalAlpha = 1; x.shadowColor = col; x.shadowBlur = 26; x.drawImage(im, cx - z / 2, foot - z - 12, z, z); x.restore(); tex.needsUpdate = true; });
+  const emblem = (x, d, tex, z, foot) => image(d.icon, im => { const cx = 408 - z / 2, col = tint(d.cat); x.save(); x.imageSmoothingQuality = 'high'; x.shadowBlur = 0; x.strokeStyle = col; x.lineWidth = 3; [1, .74].forEach((k, i) => { x.globalAlpha = i ? .45 : .9; x.beginPath(); x.ellipse(cx, foot - 8, z * .52 * k, z * .13 * k, 0, 0, 7); x.stroke(); }); x.globalAlpha = 1; x.shadowColor = lite ? 'rgba(20,24,29,.3)' : col; x.shadowBlur = lite ? 14 : 26; x.drawImage(im, cx - z / 2, foot - z - 12, z, z); x.restore(); tex.needsUpdate = true; });
   /* a category or a lesson: white words, and the button when it stands in front. The drawing behind is holo.js */
   const WHOLE = [-.045, .343, -.045, .343];
   function drawFront(card, open) {
     const d = card.info; if (d.type === 'tool') return drawTool(card);
     const [c, x] = sheet(open ? Math.max(TW, look.w) : TW), tex = texture(c), cat = d.type === 'cat';
-    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(2,6,10,.95)'; x.shadowBlur = 16 * c.width / 444;
+    x.fillStyle = WORDS(); x.textBaseline = 'alphabetic'; x.shadowColor = GLOW(); x.shadowBlur = 16 * c.width / 444;
     const f = fit(x, d.title, 372, cat ? tight(3, 3, 2) : 4, cat ? tight(54, 54, 42) : 42, 700, tight(30, 30, 24)), lh = f.s * (cat ? tight(1.06, 1.22, 1.95) : 1.2), y0 = 46 + f.s * tight(.82, .82, 1.2), end = y0 + (f.l.length - 1) * lh;
     f.l.forEach((t, i) => cat ? print(x, t, y0 + i * lh) : x.fillText(t, 36, y0 + i * lh)); card.at = { foot: .5 - (end + (cat ? tight(56, 64, 90) : tight(10, 16, 26))) / 600, low: -1, area: WHOLE };      /* where the words end: the drawing fades out below them */
-    if (d.note && (cat || open)) { x.font = '600 30px ' + FONT(); x.fillStyle = HOLO[d.cat]; if (cat) print(x, d.note, end + tight(48, 54, 78)); else { x.direction = rtl() ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.fillText(d.note, 36, 462); } }
+    if (d.note && (cat || open)) { x.font = '600 30px ' + FONT(); x.fillStyle = tint(d.cat); if (cat) print(x, d.note, end + tight(48, 54, 78)); else { x.direction = rtl() ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.fillText(d.note, 36, 462); } }
     if (open) button(x, d, 490, 80); if (cat) emblem(x, d, tex, 116, open ? 470 : 566);
     return tex;
   }
   /* a tool: title, its drawing, what it does, Open. All of it is on every card; what stands below `low` is only seen on the card in the middle (holo.js) */
   function drawTool(card) {
     const d = card.info, [c, x] = sheet(look.w), tex = texture(c), gk = tight(1.32, 1.4, 2), set = (t, z) => { x.font = '500 ' + z + 'px ' + FONT(); return wrap(x, t, 374); };
-    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(2,6,10,.95)'; x.shadowBlur = 14 * c.width / 444;
+    x.fillStyle = WORDS(); x.textBaseline = 'alphabetic'; x.shadowColor = GLOW(); x.shadowBlur = 14 * c.width / 444;
     let f = fit(x, d.title, 374, 2, tight(48, 46, 34), 700, tight(38, 34, 28)); if (f.cut) f = fit(x, d.title, 374, 3, tight(38, 34, 28), 700, tight(28, 24, 20));
     const lh = f.s * tight(1.08, 1.24, 1.9), y0 = 42 + f.s * tight(.82, .84, 1.2), end = y0 + (f.l.length - 1) * lh + tight(12, 16, 22); f.l.forEach((t, i) => print(x, t, y0 + i * lh));
     /* as large as four lines allow, never smaller than look.z. What is too long loses whole sentences first */
@@ -123,7 +125,7 @@ export function createScene(canvas, opt) {
       const all = g, parts = d.desc.match(/.+?(?:[.!?।۔](?=\s|$)|$)/g).map(t => t.trim()).filter(Boolean); let t; do { parts.pop(); t = parts.join(' '); g = set(t, z); } while (parts.length && (g.length > most || /\b(incl|e\.g|i\.e|etc|vs|approx|no|rs)\.$/i.test(t)));
       if (t.length < 36) { g = all.slice(0, most); let l = g[most - 1]; while (x.measureText(l + '…').width > 374 && / /.test(l)) l = l.replace(/ \S*$/, ''); g[most - 1] = l.replace(/[\s,;:،.]+$/, '') + (l.split('\u2066').length > l.split('\u2069').length ? '\u2069' : '') + '…'; }
     }
-    const top = 488 - g.length * z * gk; x.fillStyle = '#e4ebf0'; x.shadowBlur = 8 * c.width / 444; g.forEach((t, i) => print(x, t, top + z * tight(.98, 1.02, 1.4) + i * z * gk)); button(x, d, 504, 68);
+    const top = 488 - g.length * z * gk; x.fillStyle = lite ? '#3a4048' : '#e4ebf0'; x.shadowBlur = 8 * c.width / 444; g.forEach((t, i) => print(x, t, top + z * tight(.98, 1.02, 1.4) + i * z * gk)); button(x, d, 504, 68);
     if (art.state(d) === 'none') emblem(x, d, tex, 92, top - 10);
     const spot = (a, b, k) => [.5 - (a + b) / 1200, Math.min(.35, (b - a) / 1200 * k)]; card.at = { foot: .5 - end / 600, low: .5 - (top - 4) / 600, area: [...spot(end, 574, 1.04), ...spot(end, top - 6, 1.1)] };
     return tex;
@@ -157,7 +159,7 @@ export function createScene(canvas, opt) {
     due.sort((a, b) => b.late - a.late); const t0 = performance.now(); let n = 0;
     for (const c of due) {
       const t1 = performance.now(); if (n && (n > 2 || t1 - t0 > 4)) break; n++; const px = Math.max(c.pic ? c.pic.image.width : 0, c.rate < 50 && !small ? 320 : 256), cv = brush(px); c.painted = now;
-      if (!art.paint(cv, c.info, calm ? EDU_ART.STILL : now / 1000)) continue;
+      if (!art.paint(cv, c.info, calm ? EDU_ART.STILL : now / 1000, lite)) continue;
       if (!c.pic || c.pic.image !== cv) { if (c.pic) c.pic.dispose(); else pics++; const p = c.pic = new THREE.CanvasTexture(cv); p.colorSpace = THREE.NoColorSpace; p.premultiplyAlpha = true; p.generateMipmaps = false; p.minFilter = THREE.LinearFilter; holo.picture(c.front.material, p); }
       c.pic.needsUpdate = true; renderer.initTexture(c.pic); cost += (Math.min(8, performance.now() - t1) - cost) * .05;
     }
@@ -276,7 +278,7 @@ export function createScene(canvas, opt) {
     kick *= Math.exp(-5 * dt); const base = voiceLevel !== null ? voiceLevel * .75 : state === 'speaking' ? .28 + .16 * Math.sin(now * .013) * Math.sin(now * .0051) : state === 'listening' ? .12 + .05 * Math.sin(now * .004) : .03;
     level += (Math.min(1, base + kick) - level) * damp(12, dt); const U = core.u, tr = damp(5, dt);
     U.t.value += dt * (calm ? .15 : .6 + level * 2); U.level.value = calm ? level * .3 : level; U.listen.value += ((state === 'listening' ? 1 : 0) - U.listen.value) * tr; U.swirl.value += ((state === 'thinking' && !calm ? 1.5 : 0) - U.swirl.value) * damp(3.5, dt); U.form.value = Math.min(1, U.form.value + dt / 1.9);
-    U.px.value = renderer.domElement.height / (2 * Math.tan(FOV * Math.PI / 360)) * core.r; U.dim.value += ((results.length ? .5 : 1) - U.dim.value) * tr; core.halo.material.opacity = .55 * U.dim.value + level * .35; if (!calm) core.pts.rotation.y += dt * (.12 + level * .3);
+    U.px.value = renderer.domElement.height / (2 * Math.tan(FOV * Math.PI / 360)) * core.r; U.dim.value += ((results.length ? .5 : 1) - U.dim.value) * tr; core.halo.material.opacity = (.55 * U.dim.value + level * .35) * core.haze; if (!calm) core.pts.rotation.y += dt * (.12 + level * .3);
     holo.tick(dt); place(dt, now); paint(now); report(); renderer.render(scene, camera);
   }
   let told = ''; function report() {
@@ -308,6 +310,13 @@ export function createScene(canvas, opt) {
     if (now < wheelLock) return; wheelSum += e.deltaY; if (Math.abs(wheelSum) > 50) { api.setFloor(floor + Math.sign(wheelSum)); wheelSum = 0; wheelLock = now + 420; }
   }, { passive: false });
 
+  /* everything that is not on a card: the ground, the mist, the letters of the core and the light around it */
+  function dressWorld() {
+    const mix = lite ? THREE.NormalBlending : THREE.AdditiveBlending; renderer.setClearColor(ground(), 1); scene.fog.color.set(ground()); holo.light(lite, ground()); core.u.lite.value = lite ? 1 : 0;
+    [core.pts.material, core.halo.material].forEach(m => { m.blending = mix; m.needsUpdate = true; }); core.haze = lite ? .5 : 1;
+  }
+  dressWorld();
+
   const api = {
     resize(rect) { if (innerWidth !== W || innerHeight !== H) { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); } stage = rect; },
     setOrbit(list) { orbit = list; loop.items = list; }, setFloors(list) { floors = list.map(items => ({ items, pos: 0, goal: 0, v: 0 })); },
@@ -318,6 +327,7 @@ export function createScene(canvas, opt) {
     results(list) { results = list; row.items = list; row.pos = row.goal = row.v = 0; told = ''; focus = null; wake(); }, focus(id) { focus = id; const i = row.items.findIndex(x => (x.slug || x.id) === id); if (i >= 0) row.goal = i; },
     front(i) { row.goal = i; ends(row); }, voice(v) { voiceLevel = v; },
     setState(s) { state = s; }, pulse(k) { kick = Math.min(.8, kick + k); },
+    light(on) { if (on !== lite) { lite = on; cards.forEach(undress); } dressWorld(); wake(); },
     relabel() { cards.forEach(c => { c.info = opt.info(c.item); undress(c); }); },
     pause(on) { if (on) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
     where(id) { const c = cards.get(id); if (!c || !c.g.visible) return null; V.copy(c.g.position).project(camera); return { x: (V.x + 1) * W / 2, y: (1 - V.y) * H / 2, button: c.open && c.front.material.uniforms.more.value > .6 || c.drawn === 'open', art: c.pic ? c.front.material.uniforms.own.value : 0 }; },      /* where a card is on the screen, for the checks */

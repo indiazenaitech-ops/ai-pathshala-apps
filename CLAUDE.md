@@ -122,7 +122,14 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   on a first visit, More > languages) or has already allowed it; never ask by itself, and never look a visitor's address up with an outside service (privacy rule).
   Share pictures: `node tools/make_og_ai.js`. Speed: the Start button must not wait for the tools or the 3D world, and no
   single file may hold the page up.
-  Checks: `node tools/tests/_ai_brain.check.mjs` (questions, English + Hindi), `node tools/tests/_ai_lang.check.mjs [codes]` (texts and questions of the
+  Listening (27 Dec): `voice.js` asks the recogniser for five guesses; `brain.hear()` takes the first and uses another one only when the first leads nowhere (never to change the
+  language or to stop). On a computer it listens until 1.5 s of silence, a phone ends by itself; a lost connection is tried once more; "Say it again" and "Speak in English / Hindi" stand under
+  what was not understood. A weak match is offered as a question (`nearly`), not as an answer. Spoken Hindi has its own table, `ai/js/lang/hi-words.js` (same form as `words` in the ten
+  files; the English page loads it only when it is needed), and in all languages `ai/js/sound.js` matches words that were written down differently (किराया / किराये, typing mistakes, English words in Indian letters).
+  Light and dark (27 Dec): the button in the header, the same choice as on every other page (`edu.theme`). Page colours: the tokens at the top of `ai/app.css` (never a fixed colour further down);
+  3D: `light()` in `scene.js` (paper, white glass, `INK` colours in `holo.js`, drawings through `EDU_ART.paint(..., light)`). Look at both after a change in the cards.
+  Checks: `node tools/tests/_ai_voice.check.mjs` (about 1,950 independent spoken Hindi questions; the shares must not fall; `--show` lists the misses), `node tools/tests/_ai_mic.check.js` (microphone and
+  light look in the browser), `node tools/tests/_ai_brain.check.mjs` (questions, English + Hindi), `node tools/tests/_ai_lang.check.mjs [codes]` (texts and questions of the
   ten; `ta --ask "..."` tries one), `node tools/tests/_place.check.mjs` (towns and their language), `node tools/tests/_ai.check.js` and `node tools/tests/_ai_langs.check.js [codes]` (browser).
 
 - **One address per page and language** (24 Dec): online, links never carry `?lang=` or `index.html` (search engines listed them as
@@ -210,6 +217,7 @@ cd tools && npm ci && cd ..                 # playwright-core
 node tools/verify.js <slug>                 # one app: 12 languages at 390 px, interaction test, file://, screenshots
 node tools/verify.js home                   # library.html, the navigation home
 node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
+node tools/tests/_ai_mic.check.js           # its microphone (a stand-in recogniser) and its light look; one part alone: --part light-phone
 node tools/tests/_ai_langs.check.js         # the home page in the other ten languages (phone + desktop); some only: ta ur
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms

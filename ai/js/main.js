@@ -35,8 +35,13 @@ async function load() {
   bySlug = new Map(apps.map(a => [a.slug, a]));
   videos = list.filter(v => !v.from || Date.parse(v.from) <= Date.now()); byVid = new Map(videos.map(v => [v.id, v]));
   shelves = SHELVES.map(c => ({ cat: c, items: apps.filter(a => a.cat === c).map(a => ({ type: 'tool', slug: a.slug })) })).filter(s => s.items.length);
-  brain = createBrain({ apps, videos, popular: en.pop, strings: STR });
+  brain = createBrain({ apps, videos, popular: en.pop, strings: STR }); if (lang === 'hi') hindi();
 }
+/* the table of spoken Hindi (32 KB): at once on the Hindi page, on the English page when somebody speaks or asks something the rules do not know */
+let table = null; const hindi = () => table || (table = L().words ? Promise.resolve() : import('./lang/hi-words.js').then(m => brain.learn(m.default)).catch(() => { table = null; }));
+/* the language the microphone listens in: the page's own, or the other one the person chose with the button */
+let ear = ''; const tongue = () => ear || lang, other = () => (ear ? lang : lang === 'en' ? 'hi' : 'en');
+function retry() { const l = other(); return [button(L().ui.again, 'hot again', () => mic()), button(STR[l].ui.speak_in, 'quiet other', () => { ear = l === lang ? '' : l; mic(); })]; }
 /* what a card shows */
 function info(it) {
   if (it.type === 'cat') return { type: 'cat', cat: it.cat, title: name(it), desc: '', note: L().ui.list_h(shelves.find(s => s.cat === it.cat).items.length), icon: '/shared/img/hub3d/' + HUB[it.cat] + '.webp', open: L().ui.open };
@@ -74,6 +79,7 @@ function present(r, said, held) {
     if (!scene) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', () => home(true)));
     r.items.forEach(it => { const li = document.createElement('li'), a = link(it, name(it)); a.onfocus = () => scene && scene.focus(it.slug || it.id); a.onblur = () => scene && scene.focus(null); li.append(a); hits.append(li); });
   } else if (said) acts.append(button(L().ui.clear, 'quiet', () => home(true)));
+  if (r.retry) acts.prepend(...retry());
   tries(!r.items.length); measure();
 }
 function plainOpen() { const it = last[0]; if (it && !$('#acts .late')) $('#acts').prepend(link(it, it.type === 'video' ? L().ui.watch : L().ui.open_x(name(it)), 'btn hot late')); }
@@ -120,12 +126,15 @@ function introduce(key) {
   });
 }
 function endIntro() { if (!introOn) return; introOn = false; $('#acts').textContent = ''; tries(true); measure(); }
-function ask(text, spoken) {
-  text = text.trim(); if (!text) return; if (!brain) { const id = job; ready.then(() => { if (id === job && brain) ask(text, spoken); }); return; } endIntro(); if (gated) ungate(); const id = ++job; voice.hush(); $('#q').value = ''; sendable(); talking = !!spoken;
+function ask(text, spoken, guesses) {        /* guesses: what else the microphone may have heard */
+  text = text.trim(); if (!text) return; if (!brain) { const id = job; ready.then(() => { if (id === job && brain) ask(text, spoken, guesses); }); return; } endIntro(); if (gated) ungate(); const id = ++job; voice.hush(); $('#q').value = ''; sendable(); talking = !!spoken;
   const you = $('#you'); you.hidden = false; you.textContent = text; setState('thinking');
   if (view !== 'talk') go('talk');
-  setTimeout(() => {
-    if (id !== job) return; const r = brain.ask(text, { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 }), a = r.action || {};
+  setTimeout(async () => {
+    if (id !== job) return; const look = () => brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 });
+    if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
+    if (r.hint && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
+    if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } r.retry = spoken && r.hint;
     if (a.stop) return home();
     if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
     if (r.query) { shown = r.query === lastQuery ? shown.concat(r.items) : r.items; lastQuery = r.query; lastSaid = r.said; }
@@ -135,18 +144,18 @@ function ask(text, spoken) {
     const leave = a.open ? href(a.open) : a.href ? base() + a.href : '';
     if (leave) { let gone = false; const out = () => { if (!gone && id === job) { gone = true; location.href = leave; } }; reply(r.say, spoken, () => setTimeout(out, clip ? 80 : 700), clip, held); setTimeout(out, 2600); return; }
     /* spoken to? then answer aloud and listen for what comes next, like a conversation */
-    reply(r.say, spoken, spoken ? () => { if (id === job && talking && view === 'talk') voice.listen(lang, true); } : null, clip, held);
+    reply(r.say, spoken, spoken ? () => { if (id === job && talking && view === 'talk') voice.listen(tongue(), true); } : null, clip, held);
   }, calm ? 60 : 520);
 }
 const voice = createVoice({
   state: s => { if (s === 'listening') { if (view !== 'talk') go('talk'); $('#q').value = ''; } setState(s); }, beat: () => scene && scene.pulse(.3), level: v => scene && scene.voice(v), said: () => { if (state === 'speaking') setState('idle'); },
-  interim: t => { $('#q').value = t; }, final: t => ask(t, true),
-  problem: k => { talking = false; setState('idle'); if (view !== 'talk') go('talk'); $('#you').hidden = true; const t = k === 'blocked' ? L().micBlocked : k === 'none' ? L().micNone : k === 'net' ? L().micNet : L().notHeard, clip = loud ? voice.take(lang, t) : null; write(clip ? clip.t : t, !!clip); if (clip) reply(clip.t, true, null, clip, true); }
+  interim: t => { $('#q').value = t; }, final: (t, more) => ask(t, true, more),
+  problem: k => { talking = false; setState('idle'); if (view !== 'talk') go('talk'); $('#you').hidden = true; const t = k === 'blocked' ? L().micBlocked : k === 'none' ? L().micNone : k === 'net' ? L().micNet : L().notHeard, clip = loud ? voice.take(lang, t) : null; write(clip ? clip.t : t, !!clip); if (k === 'silence' || k === 'net') { $('#acts').replaceChildren(...retry()); measure(); } if (clip) reply(clip.t, true, null, clip, true); }
 });
 function mic() {
   if (state === 'listening') return voice.finish(); job++; endIntro(); if (gated) { ungate(); home(); } reveal(1e3);
   if (!keep.get('told', '')) { keep.set('told', '1'); const n = $('#note'); n.textContent = L().ui.voice_note; n.hidden = false; setTimeout(() => { n.hidden = true; measure(); }, 12000); }
-  voice.listen(lang);
+  if (brain) hindi(); voice.listen(tongue());
 }
 
 /* ---------- views ---------- */
@@ -231,11 +240,11 @@ function onTap(it, role) {
 /* ---------- language ---------- */
 const count = () => apps.length || Number(body.dataset.n);
 function setLang(l, silent) {
-  if (l !== lang) edu.set('lang', l); lang = l; if (RECORDED.includes(l)) voice.loadClips(); voice.loadTools(l); $('#replay').parentNode.hidden = !RECORDED.includes(l); document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr'; if (!page) document.title = titleNow(); $('#site-h').textContent = $('#site-h').dataset[l]; topics(); mine(); seen();
+  if (l !== lang) { edu.set('lang', l); ear = ''; } lang = l; if (RECORDED.includes(l)) voice.loadClips(); voice.loadTools(l); $('#replay').parentNode.hidden = !RECORDED.includes(l); document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr'; if (!page) document.title = titleNow(); $('#site-h').textContent = $('#site-h').dataset[l]; topics(); mine(); seen();
   if (location.pathname !== base()) history.replaceState(history.state, '', base() + location.search + location.hash); document.documentElement.lang = l; $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $$('[data-t]').forEach(e => { e.textContent = L().ui[e.dataset.t].replace('{n}', count()); }); [...$('#faq').children].forEach((d, i) => { d.children[0].textContent = L().faq[i][0]; d.children[1].textContent = L().faq[i][1].replace('{n}', count()); }); $$('[data-page]').forEach(a => { a.href = base() + a.dataset.page; }); $('#guides').href = '/guides/' + (l === 'en' ? '' : l + '/');
   $('#send').setAttribute('aria-label', L().ui.send); $('#x-prev').setAttribute('aria-label', L().ui.prev); $('#x-next').setAttribute('aria-label', L().ui.next); $('#x-up').setAttribute('aria-label', L().ui.up); $('#x-down').setAttribute('aria-label', L().ui.down); $('#x-say').setAttribute('aria-label', L().ui.hear); $('#x-say').title = L().ui.hear; $('#stage-explore').setAttribute('aria-label', L().ui.explore);
-  $('#q').setAttribute('aria-label', L().ui.placeholder); soundLabel(); setState(state);
+  $('#q').setAttribute('aria-label', L().ui.placeholder); soundLabel(); themeLabel(); setState(state);
   const box = $('#shelves'); box.textContent = ''; shelves.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = L().cats[s.cat]; b.style.setProperty('--c', looks[s.cat] || '#a9abb2'); b.setAttribute('aria-pressed', String(i === floorNow)); b.onclick = () => listing ? toShelf(i) : scene ? scene.setFloor(i) : onCentre(i, 0, s.items[0]); box.append(b); });
   const ol = $('#lessons'); ol.textContent = ''; videos.filter(v => v.min).sort((a, b) => (b.lang === l) - (a.lang === l)).forEach(v => { const li = document.createElement('li'), a = link({ type: 'video', id: v.id }, ''), th = document.createElement('span'), im = document.createElement('img'), m = document.createElement('i'), t = document.createElement('b'); th.className = 'th'; im.loading = 'lazy'; im.width = 320; im.height = 180; im.alt = ''; im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; m.textContent = L().ui.min(v.min); t.textContent = v.title; t.lang = v.lang; t.dir = 'auto'; th.append(im, m); a.append(th, t); li.append(a); ol.append(li); });
   if (scene) scene.relabel(); if (centre) { const s = shelves.findIndex(x => x.items.some(i => i.slug === centre.slug)); onCentre(s, shelves[s].items.findIndex(i => i.slug === centre.slug), centre); }
@@ -243,6 +252,10 @@ function setLang(l, silent) {
   if (page) showPage({ keep: true });
   if (!silent) home();
 }
+/* light or dark: the same choice as on every other page of the site (edu.theme) */
+const isLight = () => document.documentElement.dataset.theme === 'light';
+function theme(light) { document.documentElement.dataset.theme = light ? 'light' : 'dark'; $('meta[name=theme-color]').content = light ? '#f6f4ef' : '#08090b'; if (scene) scene.light(light); }
+function themeLabel() { const b = $('#theme'); b.title = L().ui.theme; b.setAttribute('aria-label', L().ui.theme); }
 function soundLabel() { const b = $('#sound'); b.setAttribute('aria-pressed', String(loud)); b.setAttribute('aria-label', loud ? L().ui.sound_on : L().ui.sound_off); b.title = b.getAttribute('aria-label'); }
 function sendable() { $('#send').hidden = !$('#q').value.trim(); }
 
@@ -272,6 +285,8 @@ let looks = {};
   addEventListener('click', () => voice.unlock(), { capture: true });
   $('#replay').onclick = () => { keep.set('met', ''); loud = true; keep.set('sound', '1'); soundLabel(); go('talk'); introduce(introKey()); };
   $('#mic').onclick = mic; $('#mic2').onclick = mic;
+  $('#theme').onclick = () => { theme(!isLight()); edu.set('theme', isLight() ? 'light' : 'dark'); }; if (isLight()) theme(true);
+  { const again = () => { const want = edu.get('theme') === 'light'; if (want !== isLight()) theme(want); }; addEventListener('pageshow', e => { if (e.persisted) again(); }); addEventListener('storage', e => { if (e.key === 'edu.theme') again(); }); }      /* changed on another page */
   $('#sound').onclick = () => { loud = !loud; keep.set('sound', loud ? '1' : '0'); soundLabel(); if (!loud) { hush(); if (introOn) home(); reveal(1e3); if (state === 'speaking') setState('idle'); } };
   $$('[data-lang]').forEach(b => { b.onclick = () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang, view !== 'talk'); }; });
   $$('[data-go], .brand').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const v = a.dataset.go || 'talk'; if (v === 'talk' && view === 'talk') home(true); else go(v); }));
@@ -302,7 +317,7 @@ let looks = {};
   await fontsIn;
   try {
     const [m, h] = await within(Promise.all([import('./scene.js'), import('./holo.js')]), 25000); looks = h.HOLO;
-    scene = m.createScene($('#world'), { calm, lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; body.classList.add('has3d'); if (last.length) { scene.results(last); $('#acts .late')?.remove(); } scene.setState(state);
+    scene = m.createScene($('#world'), { calm, light: isLight(), lang: () => lang, font: () => FONTS[lang], info, onTap, onCentre, onFront }); scene.setOrbit(ring()); scene.setFloors(shelves.map(s => s.items)); $('#x-cards').hidden = false; body.classList.add('has3d'); if (last.length) { scene.results(last); $('#acts .late')?.remove(); } scene.setState(state);
   } catch (e) { console.error(e); body.classList.add('no3d'); plainOpen(); }
   await clipsIn; const waiting = early && gated;      /* or has someone started already? then nothing they see is changed */
   setLang(lang, early || !!job); arrive(); if (question) ask(question); else if (waiting) introduce(introKey()); else voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'notHeard']);      /* where the browser allows it, it simply starts talking */

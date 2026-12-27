@@ -80,3 +80,14 @@ first; `"slug|slug"` when two are just as right.
 - "4 hazar 500" is 4,500; "15 pratishat 2000 ka", "2000 se 15 pratishat" and "1000 par 18 pratishat" are sums. "25 me se 10 reduce" is a minus; "reduce" alone stays a job for a photo or a PDF.
 - The key `something` stands for things the site does not do (songs, tickets, phone numbers): the answer is then "no tool yet" and not a card that only looks like it.
 - `_tools` in the questions file may have a third part: what the answer must say, e.g. `["...", "percentage-calculator", "300"]`.
+
+## Hindi, and how words are matched by sound
+English and Hindi texts are in `strings.js`. The words of spoken Hindi are in `lang/hi-words.js` (`words`, `ends`, `nums`, the same form as here), in Devanagari and in
+Latin letters ("kiraya"). To add what people say: put the wording under the key it belongs to. A wording may stand under one key only: `node tools/tests/_ai_voice.check.mjs` tells.
+
+A word that no table knows is compared by its sound (`sound.js`) with the words of the table and the names of the tools, in all languages: another spelling of the same word, two words
+that are one, a small typing mistake. So a table needs the word once, not every way of writing it. Under the key `something` stand things the site has no tool for (tickets, pizza, the
+weather): they stop a near word from being taken for them.
+
+Four texts belong to listening: `ui.again` (say it again), `ui.speak_in` ("Speak in <this language>", in this language), `nearly` (not sure, did you mean one of these?) and
+`notHeard`. `ui.theme` is the name of the light/dark button.

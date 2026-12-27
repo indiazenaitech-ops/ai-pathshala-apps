@@ -7,7 +7,15 @@ export const RECORDED = ['en', 'hi'];
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const synth = window.speechSynthesis, FILES = new URL('../voice/', import.meta.url);
 
-export function createVoice(on) {   /* on: { interim(text), final(text), state('listening'|'idle'), problem(kind), beat(), said(), level(0..1 or null) } */
+/* a computer listens until the person has finished (a short pause in the middle is not the end); phones end by themselves */
+const PHONE = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /mac/i.test(navigator.platform || '')), PAUSE = 1500;
+/* everything the recogniser thinks it may have been, the likeliest first */
+export function guesses(results) {
+  const parts = [...results].map(r => [...r].map(a => a.transcript.trim()).filter(Boolean)), join = f => parts.map((p, i) => f(p, i) || '').join(' ').replace(/\s+/g, ' ').trim(), out = [join(p => p[0])];
+  parts.forEach((p, i) => p.slice(1).forEach(a => out.push(join((q, k) => (k === i ? a : q[0]))))); return [...new Set(out)].filter(Boolean).slice(0, 8);
+}
+
+export function createVoice(on) {   /* on: { interim(text), final(text, other guesses), state('listening'|'idle'), problem(kind), beat(), said(), level(0..1 or null) } */
   let rec = null, voices = [], turn = 0;
   const load = () => { voices = synth ? synth.getVoices() : []; }; load(); if (synth) synth.addEventListener && synth.addEventListener('voiceschanged', load);
 
@@ -38,16 +46,19 @@ export function createVoice(on) {   /* on: { interim(text), final(text), state('
     return Promise.resolve(el.play()).then(() => { unlocked = true; tick(); return true; }, e => { if (id === turn) { turn++; playing = null; on.level(null); } return false; });
   }
 
-  function listen(lang, quiet) {
+  function listen(lang, quiet, again) {
     if (!SR) { on.problem('none'); return; }
     stopListening(); hush();
-    const r = rec = new SR(); let text = '', failed = false;
-    r.lang = lang === 'pa' ? 'pa-Guru-IN' : lang + '-IN'; r.interimResults = true; r.maxAlternatives = 1;
-    r.onstart = () => on.state('listening');
-    r.onresult = e => { if (rec !== r) return; text = ''; for (const x of e.results) text += x[0].transcript; on.interim(text.trim()); on.beat(); };
+    const r = rec = new SR(); let all = [], failed = false, wait = 0; const most = r => setTimeout(() => { if (rec === r) finish(); }, 25000);
+    r.lang = lang === 'pa' ? 'pa-Guru-IN' : lang + '-IN'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = !PHONE;
+    let end = 0; r.onstart = () => { on.state('listening'); end = most(r); };      /* other people talking must not keep the microphone open for ever */
+    r.onresult = e => { if (rec !== r) return; all = guesses(e.results); on.interim(all[0] || ''); on.beat(); clearTimeout(wait); if (r.continuous && all.length) wait = setTimeout(() => { if (rec === r) finish(); }, e.results[e.results.length - 1].isFinal ? PAUSE : PAUSE * 1.7); };
     r.onspeechstart = () => on.beat();
-    r.onerror = e => { if (rec !== r) return; failed = true; if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') on.problem('blocked'); else if (e.error === 'network') on.problem('net'); else if (e.error === 'language-not-supported') on.problem('none'); else if (e.error === 'no-speech' && !quiet) on.problem('silence'); };
-    r.onend = () => { if (rec !== r) return; rec = null; if (text.trim()) on.final(text.trim()); else { on.state('idle'); if (!failed && !quiet) on.problem('silence'); } };
+    r.onerror = e => {
+      if (rec !== r) return; if (e.error === 'network' && !again && !all.length) { rec = null; setTimeout(() => { if (!rec) listen(lang, quiet, true); }, 500); return; }      /* a short break in the connection: once more, without a word */
+      failed = true; if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') on.problem('blocked'); else if (e.error === 'network') on.problem('net'); else if (e.error === 'language-not-supported') on.problem('none'); else if (e.error === 'no-speech' && !quiet) on.problem('silence');
+    };
+    r.onend = () => { clearTimeout(wait); clearTimeout(end); if (rec !== r) return; rec = null; if (all.length) on.final(all[0], all.slice(1)); else { on.state('idle'); if (!failed && !quiet) on.problem('silence'); } };
     try { r.start(); } catch (e) { rec = null; on.state('idle'); }
   }
   function stopListening() { if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) { } } }
