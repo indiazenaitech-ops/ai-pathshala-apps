@@ -128,7 +128,8 @@ const ORG = { '@type': 'Organization', '@id': S.SITE + '#org', name: 'AI Pathsha
 const dateOf = id => { const gd = id && S.GUIDES.find(x => x.id === id); return gd && gd.date ? { pub: gd.date, mod: gd.mod || gd.date } : { pub: S.PUBLISHED, mod: S.UPDATED }; };
 const NEWEST = S.GUIDES.reduce((m, x) => ((x.mod || x.date || '') > m ? (x.mod || x.date) : m), S.UPDATED);
 
-function head(id, L, P, title, desc, og, jsonld) {
+function head(id, L, P, title, about, og, jsonld) {
+  const desc = require('../../tools/site_blocks').short(about);
   const alts = LANGS.map(x => `  <link rel="alternate" hreflang="${x}" href="${S.pageUrl(id, x)}">`).join('\n') +
     `\n  <link rel="alternate" hreflang="x-default" href="${S.pageUrl(id, 'en')}">`;
   return `<!doctype html>
@@ -232,11 +233,13 @@ function shareBlock(id, L, P) {
 function lettersBlock(gd, L, P) {
   const w = LET.T[L], list = LET.lettersOf(L), pdf = 'guides/pdf/' + LET.pdfName(L);
   if (!fs.existsSync(path.join(ROOT, pdf))) problems.push(`${pdf} missing: run node guides/_build/pdf.js`);
-  const print = LAB[L].al_print;
+  const print = LAB[L].al_print, X = require('../../tools/letters'), aka = X.aka(4, L);        /* four pages with one kind of leave each (tools/leave/) */
+  const more = X.LEAVE_PAGES.map(p => `<li><a href="${P.up}${X.pathOf(p.id, L)}"><span aria-hidden="true">${p.icon}</span> ${esc(X.name(p, L))}</a></li>`).join('');
   return `    <section class="g-sec g-letters" id="letters" aria-labelledby="g-let-h">
       <h2 id="g-let-h">${esc(w.h)}</h2>
       <p class="g-let-p">${esc(w.p)}</p>
       <ol class="g-let-toc">${list.map(l => `<li><a href="#letter-${l.n}">${esc(l.title)}</a></li>`).join('')}</ol>
+      <ul class="g-let-more">${more}</ul>
       <p class="g-btns"><a class="btn" href="${P.up}${pdf}" download><span aria-hidden="true">📄</span> ${esc(w.pdf)}</a> <a class="btn" href="${P.up}${L === 'en' ? '' : L + '/'}letters/"><span aria-hidden="true">✉️</span> ${esc(require('../../tools/letter-strings').T[L].more)}</a></p>
       <div class="g-let-grid">${list.map(l => `
         <article class="card g-letter" id="letter-${l.n}">
@@ -249,6 +252,7 @@ function lettersBlock(gd, L, P) {
           </div>
         </article>`).join('')}
       </div>
+      <p class="g-let-p">${esc(aka.label)}: <span dir="ltr" lang="en">${esc(aka.names)}</span></p>
     </section>
 `;
 }

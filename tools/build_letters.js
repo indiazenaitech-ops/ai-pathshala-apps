@@ -45,7 +45,8 @@ function page(p, l) {
     </section>
     <section class="let-tips no-print" aria-labelledby="let-tips-h">
       <h2 class="hub-h" id="let-tips-h">${esc(S.tips)}</h2>
-      <ul>${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul>${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.leave === undefined ? '' : `
+      <p class="let-aka">${esc(X.aka(p.leave, l).label)}: <span dir="ltr" lang="en">${esc(X.aka(p.leave, l).names)}</span></p>`}
     </section>
     <section class="ch-tools no-print" aria-labelledby="ch-tools-h">
       <h2 class="hub-h" id="ch-tools-h">${esc(F.T[l].fill)}</h2>

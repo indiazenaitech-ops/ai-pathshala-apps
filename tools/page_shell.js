@@ -10,7 +10,7 @@ const has = f => fs.existsSync(path.join(ROOT, f));
 /* o: l, url, L (B.langLinks), up, root, by (file that made it), title, desc, og, ld, conf, color, cls, css [], js [], icon,
       crumbs [[name, href]] after the home page (the last one is this page), h1, intro, act (under the intro), body, langs [codes] */
 function shell(o) {
-  const { l, up, url, L, title, desc, og } = o, last = o.crumbs.length - 1, sep = ' <span aria-hidden="true">›</span> ';
+  const { l, up, url, L, title, og } = o, desc = B.short(o.desc), last = o.crumbs.length - 1, sep = ' <span aria-hidden="true">›</span> ';
   const others = o.langs.filter(x => x !== l).map(x => `<a href="${L.url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${NATIVE[x]}</a>`).join(' ');
   return `<!doctype html>
 ${SEO.htmlTag(l, { cat: o.cat })}

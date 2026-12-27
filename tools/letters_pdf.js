@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /* Prints the ready letters of tools/letters.js: letters/files/<id>-<lang>.pdf (one A4 page per letter), .jpg (1200 x 630 for shares), and runs
  * tools/forms_docx.py for the Word files. Then run tools/build_letters.js. Needs the network (Google Fonts: Noto) and python (python-docx).
- *   node tools/letters_pdf.js [--lang hi,ta] [--set speeches]      a letter that needs a second page or a missing font = exit 1 */
+ *   node tools/letters_pdf.js [--lang hi,ta] [--set speeches] [--only sick-leave-application,...]      a letter that needs a second page or a missing font = exit 1 */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { chromium } = require('playwright-core'), SET = process.argv.includes('speeches') ? 'speeches' : 'letters', X = require('./' + SET), OUT = path.resolve(__dirname, '..', SET, 'files');
 const title = x => SET === 'speeches' ? `<h2>${esc(x.title)}</h2>` : '';      /* a letter has no headline */
 const at = process.argv.indexOf('--lang'), langs = at < 0 ? X.LANGS : process.argv[at + 1].split(',');
+const o1 = process.argv.indexOf('--only'), only = o1 < 0 ? null : process.argv[o1 + 1].split(',');
 const FONT = { en: 'Noto Sans', hi: 'Noto Sans Devanagari', mr: 'Noto Sans Devanagari', bn: 'Noto Sans Bengali', gu: 'Noto Sans Gujarati', pa: 'Noto Sans Gurmukhi', or: 'Noto Sans Oriya', ta: 'Noto Sans Tamil', te: 'Noto Sans Telugu', kn: 'Noto Sans Kannada', ml: 'Noto Sans Malayalam', ur: 'Noto Nastaliq Urdu' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const head = l => `<!doctype html><html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>apnipathshala.ai</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${[...new Set(['Noto Sans', FONT[l]])].map(f => 'family=' + f.replace(/ /g, '+') + ':wght@400;700').join('&amp;')}&amp;display=block">`;
@@ -17,10 +18,11 @@ const share = (p, l, png) => `${head(l)}<style>* { box-sizing: border-box; margi
 div { position: absolute; inset-inline-start: 60px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; gap: 22px } h1 { font-size: 58px; line-height: ${l === 'ur' ? 1.9 : 1.25}; color: #0b4f5c } p { font-size: 27px; line-height: ${l === 'ur' ? 1.9 : 1.45} } b { font-size: 28px; color: #0b4f5c; align-self: flex-start }
 img { position: absolute; inset-inline-end: 80px; top: 40px; width: 460px; border-radius: 8px; box-shadow: 0 18px 50px rgba(0,0,0,.25); transform: rotate(${l === 'ur' ? -3 : 3}deg) }</style></head><body><div><h1>${esc(X.name(p, l))}</h1><p>${esc(SET === 'speeches' ? X.texts(p, l).names[0] : X.T[l].crumb)} · PDF + Word</p><b dir="ltr">apnipathshala.ai</b></div><img src="data:image/png;base64,${png}"></body></html>`;
 
+const words = j => { const d = JSON.parse(j); for (const l in d) if (!langs.includes(l)) delete d[l]; else for (const k in d[l]) if (only && !only.includes(k.split(':')[1])) delete d[l][k]; return JSON.stringify(d); };        /* only what was asked for: a Word file gets other bytes every time */
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const jobs = [], b = await chromium.launch({ executablePath: require('./chrome-path')(), headless: true }); let bad = 0;
-  for (const p of X.PAGES) for (const l of langs) jobs.push([p, l]);
+  for (const p of X.PAGES.filter(p => !only || only.includes(p.id))) for (const l of langs) jobs.push([p, l]);
   const work = async () => {
     const c = await b.newContext({ viewport: { width: 1200, height: 1200 } }), g = await c.newPage(), q = await c.newPage(); await q.setViewportSize({ width: 1200, height: 630 });
     for (let j; (j = jobs.shift());) {
@@ -39,6 +41,6 @@ img { position: absolute; inset-inline-end: 80px; top: 40px; width: 460px; borde
     await c.close();
   };
   await Promise.all(Array.from({ length: 5 }, work)); await b.close();
-  const y = cp.spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'forms_docx.py'), OUT], { input: cp.execFileSync(process.execPath, [path.join(__dirname, SET + '.js'), '--json-word']), encoding: 'utf8' }); console.log((y.stdout + y.stderr).trim()); if (y.status) bad++;
+  const y = cp.spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'forms_docx.py'), OUT], { input: words(cp.execFileSync(process.execPath, [path.join(__dirname, SET + '.js'), '--json-word'], { encoding: 'utf8', maxBuffer: 1 << 26 })), encoding: 'utf8' }); console.log((y.stdout + y.stderr).trim()); if (y.status) bad++;
   process.exit(bad ? 1 : 0);
 })();

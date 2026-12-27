@@ -215,7 +215,7 @@ for (const l of OTHER) {
 { const F = require('./forms'), files = ['tools/forms.js', 'tools/form-strings.js', 'forms/files/'];
   for (const l of LANGS) for (const id of ['', ...F.IDS]) if (fs.existsSync(path.join(ROOT, F.pathOf(id, l), 'index.html'))) add(F.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
 /* ready letters (tools/build_letters.js) */
-{ const X = require('./letters'), files = ['tools/letters.js', 'tools/letter-strings.js', 'letters/files/', 'apps/application-letter-writer/content.js'];
+{ const X = require('./letters'), files = ['tools/letters.js', 'tools/leave/', 'tools/letter-strings.js', 'letters/files/', 'apps/application-letter-writer/content.js'];
   for (const l of LANGS) for (const id of ['', ...X.IDS]) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
 /* ready speeches (tools/build_speeches.js) */
 { const X = require('./speeches'); for (const l of LANGS) for (const id of X.IDS) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', 'tools/speeches.js', 'tools/speech-strings.js', 'tools/speech-farewell-strings.js', 'speeches/files/'); }

@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+/* The leave letters by situation (tools/leave/<lang>.json), from disk: node tools/tests/_leave.check.js [--print kn]
+ * Every language has the same pages, letters and lines to fill in as English, the same numbers in the names, its own letters, titles that fit Google's line, and no text twice. */
+'use strict';
+const X = require('../letters'), { LV, LANGS, LEAVE_PAGES } = X, bad = [], say = m => bad.push(m), at = process.argv.indexOf('--print');
+if (at > 0) { for (const p of LEAVE_PAGES) { const t = X.texts(p, process.argv[at + 1]); console.log(`\n######## ${t.title}\n${t.intro}\n- ${t.tips.join('\n- ')}`); for (const x of X.lettersOf(p, process.argv[at + 1])) console.log(`\n=== ${x.title}\n${x.text}`); } process.exit(0); }
+const RANGE = { hi: '\u0900-\u097f', mr: '\u0900-\u097f', bn: '\u0980-\u09ff', gu: '\u0a80-\u0aff', pa: '\u0a00-\u0a7f', or: '\u0b00-\u0b7f', ta: '\u0b80-\u0bff', te: '\u0c00-\u0c7f', kn: '\u0c80-\u0cff', ml: '\u0d00-\u0d7f', ur: '\u0600-\u06ff' };
+const holes = s => (s.match(/\{\w\}/g) || []).sort().join(''), nums = s => (s.match(/\d+/g) || []).join(' '), abbr = s => (s.match(/\b(CL|RH|WhatsApp)\b/g) || []).sort().join(' '), E = LV.en; let n = 0;
+for (const l of LANGS) {
+  const V = LV[l], seen = new Map(), own = (s, w) => { n++; if (l === 'en') return; if (!new RegExp('[' + RANGE[l] + ']').test(s)) say(`${l} ${w}: not translated: ${s}`); for (const [o, r] of Object.entries(RANGE)) if (r !== RANGE[l]) { const m = s.replace(/[।॥‌‍]/g, '').match(new RegExp('[' + r + ']')); if (m) say(`${l} ${w}: a letter of ${o}: ${m[0]} in ${s.slice(0, 60)}`); } };
+  if (V.aka.length !== 6 || V.p.length !== 4 || V.p.some(p => p.length !== 6) || V.l.length !== 16 || V.l.some(x => x.length !== 4)) { say(l + ': a text is missing'); continue; }
+  own(V.aka[0], 'aka'); V.aka.slice(1).forEach((s, i) => { if (!/^[A-Za-z0-9 ,'-]+$/.test(s)) say(`${l} aka ${i}: only Latin letters here: ${s}`); });
+  V.p.forEach((p, i) => { p.forEach((s, j) => { own(s, `page ${i}.${j}`); if (/[{}]|\s{2}|\s$|^\s/.test(s)) say(`${l} page ${i}.${j}: braces or blanks`); }); if ([...p[1]].length > 62) say(`${l} page ${i}: title has ${[...p[1]].length} letters: ${p[1]}`); for (const j of [2, 3]) if (nums(p[j]) !== nums(E.p[i][j])) say(`${l} page ${i}.${j}: other numbers than English: ${p[j]}`); });
+  V.l.forEach((x, i) => { x.forEach((s, j) => { own(s, `letter ${i}.${j}`); if (holes(s) !== holes(E.l[i][j])) say(`${l} letter ${i}.${j}: lines to fill in: ${holes(s)} instead of ${holes(E.l[i][j])}`); if (/\s{2}|\s$|^\s/.test(s) || (i !== 2 && /[\p{L}\p{M}]\/\p{L}/u.test(s)))   /* 2: a parent's letter may say son/daughter */ say(`${l} letter ${i}.${j}: blanks or a slash: ${s}`); if (abbr(s) !== abbr(E.l[i][j]) && j < 2) say(`${l} letter ${i}.${j}: ${abbr(E.l[i][j])} is missing: ${s}`); }); if (nums(x[0]) !== nums(E.l[i][0])) say(`${l} letter ${i}: other numbers in the name: ${x[0]}`); });
+  for (const s of [...V.p.map(p => p[0]), ...V.p.map(p => p[1]), ...V.l.map(x => x[0]), ...X.PAGES.filter(p => p.leave === undefined).map(p => X.name(p, l))]) { if (seen.has(s)) say(`${l}: used twice: ${s}`); seen.set(s, 1); }
+  for (const p of LEAVE_PAGES) for (const y of X.lettersOf(p, l)) { n++; if (/[{}]|undefined/.test(y.text)) say(`${l} ${p.id} ${y.n}: unfilled`); if (y.text.length < 180 || y.text.length > 900) say(`${l} ${p.id} ${y.n}: ${y.text.length} characters`); }
+}
+bad.forEach(m => console.log('FAIL  ' + m)); console.log(`=== leave letters: ${bad.length ? 'FAIL ' + bad.length : 'PASS'} (${n} texts, ${LANGS.length} languages) ===`); process.exit(bad.length ? 1 : 0);

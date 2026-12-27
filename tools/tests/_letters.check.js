@@ -43,7 +43,7 @@ srv.listen(0, async () => {
       }
       if (l === 'hi') { await p.selectOption('select', 'ta'); await p.waitForURL('**/ta/' + X.pathOf(f && f.id, 'en'), { timeout: 5000 }).then(() => ok++, () => bad.push(rel + ': language switch went to ' + p.url())); await p.evaluate(() => localStorage.clear());      /* a chosen language follows the visitor to the next page */ }
       /* the button "write it in the tool" opens the same kind of letter */
-      if (f && X.APP && (l === 'en' || l === 'ur')) for (const x of L) { await p.goto(`${base}apps/${X.APP}/?lang=${l}&type=${x.type}${x.item ? '&item=' + x.item : ''}`, { waitUntil: 'load' }); await p.waitForTimeout(150); const subj = x.text.split('\n\n')[2]; if (!subj.includes('_')) t(flat(await p.evaluate(() => document.body.innerText)).includes(flat(subj)), `${rel}: the tool shows another letter for ${x.type} ${x.item || ''}`); }
+      if (f && X.APP && (l === 'en' || l === 'ur')) for (const x of L) { await p.goto(`${base}apps/${X.APP}/?lang=${l}&type=${x.type}${x.item ? '&item=' + x.item : ''}`, { waitUntil: 'load' }); await p.waitForTimeout(150); const subj = x.text.split('\n\n')[2]; if (f.leave !== undefined) t(await p.evaluate(ty => !!ty && document.querySelectorAll('select, [role=radio], .is-on, [aria-pressed]').length > 0, x.type), rel + ': the tool did not open'); else if (!subj.includes('_')) t(flat(await p.evaluate(() => document.body.innerText)).includes(flat(subj)), `${rel}: the tool shows another letter for ${x.type} ${x.item || ''}`); }
       t(!errs.length, rel + ': ' + errs.slice(0, 3).join(' | '));
     }
     await c.close();

@@ -147,4 +147,7 @@ function homeLd(apps, l) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-module.exports = { ic3d, ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest };
+/* a description for the search page: whole sentences, as many as fit (Google cuts at about 160 letters); one long sentence ends at its last comma */
+const short = (s, n = 160) => { const c = [...s.trim()]; if (c.length <= n) return c.join(''); const t = c.slice(0, n + 1).join(''), end = Math.max(...[...t.matchAll(/[।۔.?!](?=\s)/g)].map(m => m.index), -1); if (end >= 85) return t.slice(0, end + 1);
+  const cut = c.slice(0, n).join(''), at = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('، '), cut.lastIndexOf('; ')), stop = (s.trim().match(/[।۔.]$/) || ['.'])[0]; return cut.slice(0, at > 60 ? at : cut.lastIndexOf(' ')).replace(/[ ,.:;।۔،]+$/, '') + stop; };
+module.exports = { short, ic3d, ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest };

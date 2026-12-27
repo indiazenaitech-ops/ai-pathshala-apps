@@ -151,7 +151,10 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
 - **Ready letters** (24 Dec): `letters/` and `letters/<id>/` in 12 languages: bank, school, job, resignation, complaint; 16 letters to copy or print, each page also
   as PDF and Word. The wording comes from the Application & Letter Writer (`apps/application-letter-writer/content.js`), so page and tool say the same. Which letters:
   `tools/letters.js`, texts `tools/letter-strings.js`, pages `tools/build_letters.js` (part of `build_all.js`), files `node tools/letters_pdf.js [--lang codes]`
-  (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters stay in their guide; the home pages (More, Ready letters) and the letter tool link to it (`leaveOf` in `tools/letters.js`).
+  (run it after a change in the wording, then `build_all.js`). Our address is not on the Word files. Check: `tools/tests/_letters.check.js`. Leave letters: seven stay in their guide, linked from the home pages and the letter tool (`leaveOf` in `tools/letters.js`), and since
+  27 Dec four more pages by situation (sick leave, 1/2/3 days, teacher, office; 16 letters), chosen from what Search Console shows people type: all their words are in `tools/leave/<lang>.json`
+  (check: `node tools/tests/_leave.check.js`, `--print kn` shows the finished letters; files: `node tools/letters_pdf.js --only <ids> --lang <codes>`).
+- **Descriptions**: `short()` in `tools/site_blocks.js` keeps whole sentences up to 160 letters; page shells and guides use it.
 - **Ready speeches** (24 Dec): `speeches/republic-day-speech/` (10 lines, 1 minute, 2 to 3 minutes) and `speeches/farewell-speech/` (three speeches) in 12 languages, to copy, print or download (PDF, Word).
   Texts `tools/speech-strings.js`, data `tools/speeches.js` (set `YEAR` to the next year after each 26 January), pages `tools/build_speeches.js` (part of `build_all.js`),
   files `node tools/letters_pdf.js --set speeches`. A new speech (15 August, Teachers' Day ...) = texts + one entry in `PAGES` and `TX`. Check: `tools/tests/_letters.check.js`.
