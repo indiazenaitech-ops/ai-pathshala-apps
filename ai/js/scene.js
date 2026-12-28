@@ -5,7 +5,7 @@
    to read, the core shines above it, and answers are a row to swipe.
    Everything is placed inside a "stage", a rectangle of the page that main.js measures, so the same code fits a phone
    and a wide screen. */
-import * as THREE from '../vendor/three.module.min.js';
+import * as THREE from '../vendor/three.module.min.js';        /* in three.core.min.js the six `static{X.prototype.isY=!0}` are written as `get isY(){return!0}`: an iPhone before iOS 16.4 cannot read the first form. Do the same after an update */
 import { HOLO, INK, createHolo } from './holo.js';
 
 const DARK = 0x08090b, PAPER = 0xf6f4ef, FOV = 32, CAMZ = 14, ASPECT = .74, THICK = .042;
@@ -23,6 +23,9 @@ const art = (() => {
     paint(canvas, d, t, light) { const ok = EDU_ART.paint(canvas, d.slug, t, HOLO[d.cat], light); if (!ok) failed.add(d.slug); return ok; }
   };
 })();
+
+/* an iPhone before iOS 16 has no round corners on a canvas (the same line in shared/art.js) */
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 
 export function createScene(canvas, opt) {
   const calm = opt.calm, small = Math.min(innerWidth, innerHeight) < 600, dpr = Math.min(devicePixelRatio || 1, 2);

@@ -5,6 +5,8 @@
  * How to write one, and how to look at it: tools/art.md. */
 (function () {
   'use strict';
+  /* an iPhone before iOS 16 has no round corners on a canvas */
+  if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
   var A = window.EDU_ART = window.EDU_ART || {}; if (A.paint) return;
   var made = A.made = {}, loads = {}, HERE = (document.currentScript && document.currentScript.src || '/shared/art.js').replace(/art\.js.*$/, '');
   A.add = function (set) { for (var k in set) made[k] = set[k]; };
