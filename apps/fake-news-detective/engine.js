@@ -66,12 +66,12 @@ window.FND = (function () {
     var t = term.trim(), openEnd = /\*$/.test(t);
     var latinStart = /^[a-z0-9]/i.test(t), latinEnd = /[a-z0-9]$/i.test(t);
     var body = esc(t).replace(/\\\*/g, '[a-z]*').replace(/\\#/g, '#').replace(/#/g, '\\d[\\d,.]*').replace(/\s+/g, '\\s+');
-    var re = (latinStart ? '(?<![a-z0-9])' : '') + body + (latinEnd && !openEnd ? '(?![a-z0-9\'\u2019])' : '');
-    cache[term] = new RegExp(re, 'giu');
+    var re = body + (latinEnd && !openEnd ? '(?![a-z0-9\'\u2019])' : '');
+    cache[term] = new RegExp(re, 'giu'); cache[term].startsWord = latinStart;      /* looked at in findTerms: an iPhone before iOS 16.4 knows no (?<!...) and could not run the tool */
     return cache[term];
   }
   /* "never share your OTP" is advice, not a request: a hit right after a negation is dropped */
-  var NEG_RE = /(?<!\p{L})(never|do not|don't|dont|won't|will not|not|no one|nobody|without|kabhi|nahi|nahin|mat|कभी|नहीं|मत|না|কখনো|नका|कधीही|नाही|ક્યારેય|નહીં|નહિ|ਕਦੇ|ਨਾ|ਨਹੀਂ|କେବେ|ନାହିଁ|ஒருபோதும்|வேண்டாம்|கூடாது|ఎప్పుడూ|వద్దు|కాదు|ಎಂದಿಗೂ|ಬೇಡ|ಬಾರದು|ഒരിക്കലും|വേണ്ട|അരുത്|کبھی|نہ|مت|نہیں)(?!\p{L})[^\p{L}]*(?:\p{L}+[^\p{L}]+){0,3}$/iu;
+  var NEG_RE = /(?:^|[^\p{L}])(never|do not|don't|dont|won't|will not|not|no one|nobody|without|kabhi|nahi|nahin|mat|कभी|नहीं|मत|না|কখনো|नका|कधीही|नाही|ક્યારેય|નહીં|નહિ|ਕਦੇ|ਨਾ|ਨਹੀਂ|କେବେ|ନାହିଁ|ஒருபோதும்|வேண்டாம்|கூடாது|ఎప్పుడూ|వద్దు|కాదు|ಎಂದಿಗೂ|ಬೇಡ|ಬಾರದು|ഒരിക്കലും|വേണ്ട|അരുത്|کبھی|نہ|مت|نہیں)(?!\p{L})[^\p{L}]*(?:\p{L}+[^\p{L}]+){0,3}$/iu;
   function negated(text, s) { return NEG_RE.test(text.slice(Math.max(0, s - 40), s)); }
 
   function splitList(s) { return String(s || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -92,6 +92,7 @@ window.FND = (function () {
       var re = termRegex(term), m;
       re.lastIndex = 0;
       while ((m = re.exec(text))) {
+        if (re.startsWord && /[a-z0-9]/i.test(text.charAt(m.index - 1))) { re.lastIndex = m.index + 1; continue; }
         var key = m.index + ':' + m[0].length;
         if (!seen[key] && m[0].length) { seen[key] = 1; hits.push({ s: m.index, e: m.index + m[0].length, txt: m[0] }); }
         if (m[0].length === 0) re.lastIndex++;

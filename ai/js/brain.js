@@ -144,7 +144,7 @@ function findDate(s) {
 }
 /* "2000 august 15", "15 august, 2000", "2000 ke 15 august": one year, one month's name and one day in any order */
 function looseDate(s) {
-  const y = s.match(/(?<![\d.])(?:19|20)\d\d(?![\d.])/g) || [], d = s.match(/(?<![\d.])[0-3]?\d(?![\d.])/g) || [];
+  const alone = re => [...s.matchAll(re)].map(m => m[1]), y = alone(/(?:^|[^\d.])((?:19|20)\d\d)(?![\d.])/g), d = alone(/(?:^|[^\d.])([0-3]?\d)(?![\d.])/g);      /* no (?<!...) in this folder: an iPhone before iOS 16.4 cannot read the file then, and the whole page stands still */
   const mo = [...new Set(words(s).map(w => MONTHS.findIndex((a, i) => a.slice(1).includes(w) || (w.length >= 3 && FULL_MONTHS[i].indexOf(w) === 0))).filter(i => i >= 0))];
   return y.length === 1 && d.length === 1 && mo.length === 1 ? day(+y[0], mo[0] + 1, +d[0]) : null;
 }

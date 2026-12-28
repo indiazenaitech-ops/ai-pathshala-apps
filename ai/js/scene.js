@@ -166,13 +166,13 @@ export function createScene(canvas, opt) {
   }
 
   /* ---- state ---- */
-  let W = 1, H = 1, stage = { x: 0, y: 0, w: 1, h: 1 }, mode = 'talk', orbit = [], results = [], floors = [], floor = 0, floorAt = 0, spin = 0, spinV = calm ? 0 : 2.4, focus = null, hover = null, changed = 0;
+  let W = 1, H = 1, stage = { x: 0, y: 0, w: 1, h: 1 }, mode = 'talk', orbit = [], results = [], floors = [], lib = [], hall = [], floor = 0, floorAt = 0, spin = 0, spinV = calm ? 0 : 2.4, focus = null, hover = null, changed = 0;
   let state = 'idle', level = 0, kick = 0, voiceLevel = null;
   /* the phone's two swipeable rows, in the same form as a library ring */
   const SLOTS = 9, loop = { items: [], pos: 0, goal: 0, v: 0 }, row = { items: [], pos: 0, goal: 0, v: 0 };
   /* the rings turn by themselves from the first moment. The categories glide past, about three seconds a card; in the library each card stands still long
      enough to be read, then the next one comes. A touch stops them, and they go on a little later */
-  const GLIDE = .34, STAND = 4600; let glide = 2.2, stepped = 0, touched = -1e9, held = false, read = false, alone = false; const touch = (rest = 0) => { touched = performance.now() - rest; };
+  const GLIDE = .34, STAND = 4600, STAND_CAT = 2600; let glide = 2.2, stepped = 0, touched = -1e9, held = false, read = false, alone = false; const touch = (rest = 0) => { touched = performance.now() - rest; };
   const narrow = () => stage.w < 560, strip = () => (mode === 'explore' ? floors[floor] : narrow() ? (results.length ? row : loop) : null);
   const ends = f => { if (f === row) f.goal = clamp(f.goal, 0, Math.max(0, row.items.length - 1)); };
   const E = new THREE.Euler(), Q = new THREE.Quaternion(), QT = new THREE.Quaternion(), V = new THREE.Vector3(), corePos = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0);
@@ -274,7 +274,7 @@ export function createScene(canvas, opt) {
     const run = strip();
     alone = !!run && run !== row && !drag && !calm && now - touched > (run === loop ? 2200 : 4500) && (run === loop ? state !== 'listening' : !read && !held); if (!alone) stepped = now; glide += ((alone ? GLIDE : 0) - glide) * damp(alone ? 1.6 : 9, dt);
     if (mode === 'talk' && !run) { if (!drag) { spinV += ((calm ? 0 : state === 'thinking' ? 1.5 : results.length ? .11 : .2) - spinV) * damp(1.6, dt); spin += spinV * dt; } }
-    else if (run && !drag) { const f = run; if (Math.abs(f.v) > .6 && f !== row) { f.pos += f.v * dt; f.v *= Math.exp(-3.2 * dt); f.goal = Math.round(f.pos + f.v * .12); } else if (alone && f === loop && Math.abs(f.goal - f.pos) < .6) { f.v = 0; f.pos += glide * dt; f.goal = Math.round(f.pos); } else { if (alone && f !== loop && now - stepped > STAND) { stepped = now; f.goal = Math.round(f.goal) + 1; } f.v = 0; f.pos += (f.goal - f.pos) * damp(calm ? 40 : f === loop ? 5 : alone ? 3.4 : 9, dt); } }
+    else if (run && !drag) { const f = run; if (Math.abs(f.v) > .6 && f !== row) { f.pos += f.v * dt; f.v *= Math.exp(-3.2 * dt); f.goal = Math.round(f.pos + f.v * .12); } else if (alone && f === loop && Math.abs(f.goal - f.pos) < .6) { f.v = 0; f.pos += glide * dt; f.goal = Math.round(f.pos); } else { if (alone && f !== loop && now - stepped > (floors === hall ? STAND_CAT : STAND)) { stepped = now; f.goal = Math.round(f.goal) + 1; } f.v = 0; f.pos += (f.goal - f.pos) * damp(calm ? 40 : f === loop ? 5 : alone ? 3.4 : 9, dt); } }
     kick *= Math.exp(-5 * dt); const base = voiceLevel !== null ? voiceLevel * .75 : state === 'speaking' ? .28 + .16 * Math.sin(now * .013) * Math.sin(now * .0051) : state === 'listening' ? .12 + .05 * Math.sin(now * .004) : .03;
     level += (Math.min(1, base + kick) - level) * damp(12, dt); const U = core.u, tr = damp(5, dt);
     U.t.value += dt * (calm ? .15 : .6 + level * 2); U.level.value = calm ? level * .3 : level; U.listen.value += ((state === 'listening' ? 1 : 0) - U.listen.value) * tr; U.swirl.value += ((state === 'thinking' && !calm ? 1.5 : 0) - U.swirl.value) * damp(3.5, dt); U.form.value = Math.min(1, U.form.value + dt / 1.9);
@@ -299,7 +299,7 @@ export function createScene(canvas, opt) {
   function up(e) {
     if (!drag) return; const d = drag; drag = null; canvas.style.cursor = 'grab'; touch(); if (e.type === 'pointercancel') { const f = strip(); if (f) { f.goal = Math.round(f.pos); f.v = 0; ends(f); } return; }
     if (d.far <= 8) { if (d.rush) return;        /* a touch on a ring in full swing only stops it: nobody chose that card */
-      const c = hit(e); if (c && c.role === 'floor' && mode === 'explore') { const fi = floors.findIndex(f => f.items.some(i => (i.slug || i.id) === c.id)); if (fi !== floor) return api.setFloor(fi); const f = floors[floor], n = f.items.length, i = f.items.findIndex(i => i.slug === c.id); let k = i - f.pos; k -= Math.round(k / n) * n; if (Math.abs(k) < .5) opt.onTap(c.item, 'centre'); else { f.goal = Math.round(f.pos + k); f.v = 0; } } else if (c && c.role === 'result' && narrow() && !c.near) row.goal = row.items.indexOf(c.item); else if (c && c.role) opt.onTap(c.item, c.role); else if (!c) opt.onTap(null, 'space'); return; }
+      const c = hit(e); if (c && c.role === 'floor' && mode === 'explore') { const fi = floors.findIndex(f => f.items.some(i => (i.slug || i.id) === c.id)); if (fi !== floor) return api.setFloor(fi); const f = floors[floor], n = f.items.length, i = f.items.findIndex(i => (i.slug || i.id) === c.id); let k = i - f.pos; k -= Math.round(k / n) * n; if (Math.abs(k) < .5) opt.onTap(c.item, 'centre'); else { f.goal = Math.round(f.pos + k); f.v = 0; } } else if (c && c.role === 'result' && narrow() && !c.near) row.goal = row.items.indexOf(c.item); else if (c && c.role) opt.onTap(c.item, c.role); else if (!c) opt.onTap(null, 'space'); return; }
     if (mode === 'talk' && strip()) { const f = strip(); if (d.axis !== 'x') return; if (performance.now() - d.t > 90) f.v = 0; const was = f.goal; f.goal = Math.round(f.pos + clamp(f.v * .12, -.9, .9)); if (f.goal === was && Math.abs(e.clientX - d.x) > 36) f.goal += e.clientX < d.x ? 1 : -1; f.v = 0; ends(f); return; }
     if (mode === 'explore' && floors[floor]) { if (d.axis === 'y') { const ty = e.clientY - d.y; if (Math.abs(ty) > 40) api.setFloor(floor + (ty < 0 ? 1 : -1)); } else { const f = floors[floor]; if (performance.now() - d.t > 90) f.v = 0; f.goal = Math.round(f.pos + f.v * .12); } }
   }
@@ -307,7 +307,7 @@ export function createScene(canvas, opt) {
   canvas.addEventListener('wheel', e => {
     e.preventDefault(); touch(); if (mode === 'talk') { spinV = clamp(spinV + (e.deltaY + e.deltaX) * .004, -5, 5); return; } const f = floors[floor], now = performance.now(); if (!f) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { f.pos += (e.deltaX || e.deltaY) * .006; f.goal = Math.round(f.pos); f.v = 0; return; }
-    if (now < wheelLock) return; wheelSum += e.deltaY; if (Math.abs(wheelSum) > 50) { api.setFloor(floor + Math.sign(wheelSum)); wheelSum = 0; wheelLock = now + 420; }
+    if (now < wheelLock) return; wheelSum += e.deltaY; if (Math.abs(wheelSum) > 50) { if (floors === hall) api.step(Math.sign(wheelSum)); else api.setFloor(floor + Math.sign(wheelSum)); wheelSum = 0; wheelLock = now + 420; }
   }, { passive: false });
 
   /* everything that is not on a card: the ground, the mist, the letters of the core and the light around it */
@@ -317,10 +317,18 @@ export function createScene(canvas, opt) {
   }
   dressWorld();
 
+  /* a new room, or back from talking: the ring swings into place */
+  function enter() { told = ''; hover = null; held = false; touched = -1e9; glide = calm ? 0 : 1.6; stepped = performance.now(); if (mode === 'explore' && floors[floor] && !calm) floors[floor].pos = floors[floor].goal - 1.3; wake(); }
+  /* a phone may take the graphics memory away while the page is in the background: afterwards every card is printed again */
+  canvas.addEventListener('webglcontextrestored', () => { cards.forEach(undress); dressWorld(); wake(); });
+
   const api = {
     resize(rect) { if (innerWidth !== W || innerHeight !== H) { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); } stage = rect; },
-    setOrbit(list) { orbit = list; loop.items = list; }, setFloors(list) { floors = list.map(items => ({ items, pos: 0, goal: 0, v: 0 })); },
-    setMode(m) { if (m === mode) return; mode = m; told = ''; hover = null; held = false; touched = -1e9; glide = calm ? 0 : 1.6; stepped = performance.now(); if (m === 'explore' && floors[floor] && !calm) floors[floor].pos = floors[floor].goal - 1.3; wake(); },      /* the library swings into place */
+    setOrbit(list) { orbit = list; loop.items = list; }, /* Explore has two rooms: the hall, one ring with the categories, and the library, a tower with one ring of tools for each category */
+    setFloors(list, cats) { const ring = items => ({ items, pos: 0, goal: 0, v: 0 }); lib = list.map(ring); hall = [ring(cats)]; floors = hall; },
+    showHall() { if (floors === hall) return; floors = hall; floor = floorAt = 0; enter(); },
+    showShelf(i) { if (floors === lib) return api.setFloor(i); floors = lib; floor = floorAt = clamp(i, 0, lib.length - 1); enter(); },
+    setMode(m) { if (m === mode) return; mode = m; enter(); },
     setFloor(i) { i = clamp(i, 0, floors.length - 1); if (i === floor) return; touch(3000); floor = i; if (calm) floorAt = i; },
     step(d) { const f = floors[floor]; if (!f) return; touch(); f.v = 0; f.goal = Math.round(f.goal) + d; },
     hold(on) { held = on; if (!on) touch(); }, reading(on) { read = on; touch(); },      /* the ring waits while its card is read aloud */
@@ -329,9 +337,9 @@ export function createScene(canvas, opt) {
     setState(s) { state = s; }, pulse(k) { kick = Math.min(.8, kick + k); },
     light(on) { if (on !== lite) { lite = on; cards.forEach(undress); } dressWorld(); wake(); },
     relabel() { cards.forEach(c => { c.info = opt.info(c.item); undress(c); }); },
-    pause(on) { if (on) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
+    pause(on) { if (on) { cancelAnimationFrame(raf); raf = 0; drag = null; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
     where(id) { const c = cards.get(id); if (!c || !c.g.visible) return null; V.copy(c.g.position).project(camera); return { x: (V.x + 1) * W / 2, y: (1 - V.y) * H / 2, button: c.open && c.front.material.uniforms.more.value > .6 || c.drawn === 'open', art: c.pic ? c.front.material.uniforms.own.value : 0 }; },      /* where a card is on the screen, for the checks */
-    debug: () => ({ fps: Math.round(fps), dpr: renderer.getPixelRatio(), mode, floor, results: results.length, row: +row.pos.toFixed(2), loop: +loop.pos.toFixed(2), ring: floors[floor] ? +floors[floor].pos.toFixed(2) : 0, spin: +spin.toFixed(2), card: Math.round(geometry().w / geometry().u), calls: renderer.info.render.calls, textures: renderer.info.memory.textures, pics, paint: +cost.toFixed(2), letters: +(look.z * geometry().w / geometry().u / 444).toFixed(1), roles: [...cards.values()].reduce((o, c) => (o[c.role || 'none'] = (o[c.role || 'none'] || 0) + 1, o), {}) })
+    debug: () => ({ fps: Math.round(fps), calm, hall: floors === hall, dpr: renderer.getPixelRatio(), mode, floor, results: results.length, row: +row.pos.toFixed(2), loop: +loop.pos.toFixed(2), ring: floors[floor] ? +floors[floor].pos.toFixed(2) : 0, spin: +spin.toFixed(2), card: Math.round(geometry().w / geometry().u), calls: renderer.info.render.calls, textures: renderer.info.memory.textures, pics, paint: +cost.toFixed(2), letters: +(look.z * geometry().w / geometry().u / 444).toFixed(1), roles: [...cards.values()].reduce((o, c) => (o[c.role || 'none'] = (o[c.role || 'none'] || 0) + 1, o), {}) })
   };
   raf = requestAnimationFrame(frame);
   return api;

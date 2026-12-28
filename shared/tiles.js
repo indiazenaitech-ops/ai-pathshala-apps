@@ -11,7 +11,9 @@
   function engine() {
     return eng || (eng = window.EDU_ART && EDU_ART.paint ? Promise.resolve() : new Promise(function (done, no) { var s = document.createElement('script'); s.src = HERE + 'art.js'; s.async = true; s.onload = done; s.onerror = function () { eng = null; no(); }; document.head.appendChild(s); }));
   }
-  function still() { return calm.matches || save; }
+  /* a person can choose for themselves on the home page (More > moving cards and pictures); without a choice the device decides */
+  var own = null; try { own = localStorage.getItem('edu.motion'); } catch (e) { }
+  function still() { return save || (own === 'on' ? false : own === 'off' || calm.matches); }
   function paint(o, t) { return EDU_ART.paint(o.canvas, o.slug, t, o.color, o.light); }
   function dress(o) { o.light = light(); o.color = getComputedStyle(o.a).getPropertyValue('--holo').trim() || '#ff9a4d'; }
   function ready(o) {

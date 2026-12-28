@@ -116,6 +116,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   Cards (25 Dec): the ring on the talking screen shows the categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
   the card (`button()` in `scene.js`), never below it. The card in front shows title, drawing, description and Open, and one touch opens it (cards no longer
   turn over). The same links exist for keyboards and screen readers (`#hits`, `.peek`); an ordinary Open button appears only when the 3D failed or is late.
+  Explore (29 Dec, the owner's wish) opens with the categories: one ring, `#explore` (`showHall` in `scene.js`). A category opens its tools, `#explore/<category>` (`showShelf`: the tower,
+  one ring per category); the Categories button in front of the names, and Back, lead to the categories again. Without 3D and for screen readers Explore is the list, as before.
+  iPhone (29 Dec): no `(?<=` / `(?<!` in any script (before iOS 16.4 the whole file fails, `git grep -nE "\(\?<[!=]"`), and in the 3D programs no `pow()` of a negative number and no
+  `smoothstep()` with its limits the wrong way round (`sq()`, `ss()` in `holo.js`): Apple's graphics chip may draw a blank white card. "Reduce Motion" on a phone holds everything still; the person can
+  choose otherwise (`edu.motion`, More > moving cards and pictures; a button on the first screen on the first visits), and `shared/tiles.js` follows the same choice.
   Glass cards (26 Dec, the look for everyone: the owner said yes): see-through panels with a live drawing, `ai/js/holo.js`: one drawing per category in the ring,
   the tool's own drawing on a tool's card (`shared/art/`, below). A new category needs a drawing and a colour there (`HOLO`, `drawing()`).
   Language by location: `ai/js/place.js` finds the language from a list of towns on the device. It runs only when someone presses the button (opening screen

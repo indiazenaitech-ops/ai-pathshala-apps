@@ -85,13 +85,16 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---- explore ---- */
 [data-view="explore"] .top, [data-view="learn"] .top, [data-view="more"] .top, [data-view="page"] .top { background: var(--bg); }
-:not(:lang(en)) :is(.btn, .try button, .shelves button, .menu a) { padding-top: 11px; }
-.shelves { pointer-events: auto; flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px var(--pad) 28px; margin-bottom: -18px; background: linear-gradient(var(--bg) 62px, rgba(var(--veil), 0)); scrollbar-width: none; } .shelves::-webkit-scrollbar { display: none; }
-.shelves button { flex: none; display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px; border: 1px solid transparent; border-radius: 10px; background: rgba(var(--veil), .72); color: var(--muted); font-weight: 550; white-space: nowrap; }
-.shelves button::before { content: ""; width: 11px; height: 15px; border-radius: 2.5px; background: var(--c); } .shelves button:hover { color: var(--text); } .shelves button[aria-pressed="true"] { color: var(--text); background: var(--lift); border-color: var(--c); }
-@media (min-width: 1500px) { .shelves { justify-content: center; } }
+:not(:lang(en)) :is(.btn, .try button, .shelves button, #x-hall, .menu a) { padding-top: 11px; }
+/* the way back to all categories stays in sight; the shelves beside it are swiped */
+.shelf-bar { flex: none; display: flex; align-items: flex-start; gap: 6px; padding: 8px 0 28px; padding-inline-start: var(--pad); margin-bottom: -18px; background: linear-gradient(var(--bg) 62px, rgba(var(--veil), 0)); }
+.shelves { position: relative; pointer-events: auto; flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding-inline-end: var(--pad); scrollbar-width: none; } .shelves::-webkit-scrollbar { display: none; }
+#x-hall { pointer-events: auto; } .shelves button, #x-hall { flex: none; display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px; border: 1px solid transparent; border-radius: 10px; background: rgba(var(--veil), .72); color: var(--muted); font-weight: 550; white-space: nowrap; }
+.shelves button::before { content: ""; width: 11px; height: 15px; border-radius: 2.5px; background: var(--c); } :is(.shelves button, #x-hall):hover { color: var(--text); } :is(.shelves button, #x-hall)[aria-pressed="true"] { color: var(--text); background: var(--lift); border-color: var(--c, var(--saffron)); }
+#x-hall { border-color: var(--line); } #x-hall::before { content: ""; width: 14px; height: 14px; --sq: linear-gradient(currentColor 0 0); background: var(--sq) 0 0, var(--sq) 100% 0, var(--sq) 0 100%, var(--sq) 100% 100%; background-size: 6px 6px; background-repeat: no-repeat; }
+@media (min-width: 1700px) { .shelf-bar { justify-content: center; } }
 .explore .stage { position: relative; }
-.list, .list-top { display: none; } .listing .explore { background: var(--bg); } .listing .explore :is(.stage, .cap) { display: none; } .listing .shelves { margin-bottom: 0; padding-bottom: 8px; background: none; }
+.list, .list-top { display: none; } .listing .explore { background: var(--bg); } .listing .explore :is(.stage, .cap) { display: none; } .listing .shelf-bar { margin-bottom: 0; padding-bottom: 8px; background: none; }
 .listing .list-top { pointer-events: auto; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(1180px, 100%); margin: 0 auto; padding: 8px var(--pad) 12px; } .list-top h2 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.2; }
 .listing .list { pointer-events: auto; position: relative; flex: 1 1 auto; min-height: 0; display: block; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); padding: 0 max(var(--pad), calc((100% - 1180px) / 2 + var(--pad))) 48px; outline: 0; }
 .list h3 { margin: 0; padding: 26px 0 8px; color: var(--c); font-size: 1.15rem; font-weight: 600; } [data-theme="light"] .list h3 { color: color-mix(in srgb, var(--c) 45%, #14181d); } .list h3::before { content: ""; display: inline-block; width: 11px; height: 15px; margin-inline-end: 10px; border-radius: 2.5px; background: var(--c); vertical-align: -1px; } .list h3 span { color: var(--muted); font-weight: 450; font-variant-numeric: tabular-nums; }
@@ -159,8 +162,9 @@ body:not(.has3d, .no3d) #stage-explore::before { content: ""; position: absolute
 @media (max-height: 640px) { .say { min-height: 96px; } .try { display: none; } }
 
 /* no WebGL: the answers become ordinary links */
-.no3d #world, .no3d .arrow, .no3d #x-cards { display: none; } .no3d #hits li { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; } .no3d #hits { position: static; width: auto; height: auto; clip-path: none; display: grid; gap: 8px; } .no3d #hits a { pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { #reply i { animation: none; opacity: 1; } .mic, #stage-explore::before { animation: none !important; } }
+.no3d #world, .no3d .arrow, .no3d #x-cards, .no3d #x-hall { display: none; } .no3d #hits li { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; } .no3d #hits { position: static; width: auto; height: auto; clip-path: none; display: grid; gap: 8px; } .no3d #hits a { pointer-events: auto; }
+/* data-motion: set by main.js, the person's own choice or else the device's setting */
+[data-motion="off"] #reply i { animation: none; opacity: 1; } [data-motion="off"] :is(.mic, #stage-explore::before) { animation: none !important; } [data-motion="off"] #stage-explore::before { animation: none !important; }
 
 /* the hint in the question box is one line: smaller where the words are long */
 @media (max-width: 760px) { :is(:lang(ta), :lang(ml), :lang(or), :lang(bn)) .ask input::placeholder { font-size: .92em; } } .ask input::placeholder { text-overflow: ellipsis; }

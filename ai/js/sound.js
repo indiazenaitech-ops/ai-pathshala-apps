@@ -15,7 +15,7 @@ export function sound(w) {
   let s = '';
   if (/^[a-z0-9']+$/.test(w)) { s = w.replace(/'/g, ''); LATIN.forEach(([a, b]) => { s = s.replace(a, b); }); }
   else for (const ch of w) { const c = ch.charCodeAt(0); s += c >= 0x900 && c < 0xd80 ? PLAN[c & 0x7f] || '' : c >= 0x600 && c < 0x700 ? URDU[ch] || '' : /[a-z0-9]/.test(ch) ? ch : ''; }
-  return s.replace(/M$/, '').replace(/M/g, 'n').replace(/m(?=[pfbB])/g, 'n').replace(/(?<=[ie])y|y(?=[ie])/g, '').replace(/(.)\1+/g, '$1');
+  return s.replace(/M$/, '').replace(/M/g, 'n').replace(/m(?=[pfbB])/g, 'n').replace(/([ie])y|y(?=[ie])/g, '$1').replace(/(.)\1+/g, '$1');
 }
 /* the bones of a word, for Hindi written in Latin letters: "hatana" is हटाना. No a, and t and d are one with their hard sisters */
 export function bones(w) { return sound(w.replace(/^([a-z]{2,}[b-df-hj-np-tv-z])e$/, '$1')).replace(/a/g, '').replace(/T/g, 't').replace(/D/g, 'd').replace(/H/g, 'W').replace(/X/g, 'Y').replace(/n(?=[^iueo])/g, 'n').replace(/e/g, 'i').replace(/o/g, 'u').replace(/(.)\1+/g, '$1'); }
