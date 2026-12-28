@@ -8,6 +8,7 @@
  *   node tools/indexnow.js --local              use the local sitemap.xml instead of the live one
  *   node tools/indexnow.js --only home          the 12 home pages
  *   node tools/indexnow.js --only guides/       submit only sitemap URLs whose path starts with guides/
+ *   node tools/indexnow.js --only apps/chess/,guides/kruti   several at once, one request
  *
  * Safety: it submits only URLs on apnipathshala.ai that are in the sitemap, checks first that the key file is live,
  * and sends one request (up to 10,000 URLs). Do not run it in a loop: submit only when pages are new or changed.
@@ -55,7 +56,8 @@ async function get(url) {
   let urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => decode(m[1]));
   urls = [...new Set(urls)].filter(u => { try { return new URL(u).host === HOST; } catch (e) { return false; } });
   if (ONLY === 'home') urls = urls.filter(u => /^((hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\/)?$/.test(u.slice(SITE.length)));      /* the home page in every language */
-  else if (ONLY) urls = urls.filter(u => u.slice(SITE.length).startsWith(ONLY) || u.slice(SITE.length).replace(/^(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\//, '').startsWith(ONLY));      /* the page in every language */
+  else if (ONLY) { const L = '(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)', want = ONLY.split(',').filter(Boolean);      /* the page in every language: hi/apps/x/, guides/hi/x/ */
+    urls = urls.filter(u => { const a = u.slice(SITE.length), en = a.replace(new RegExp('^' + L + '/'), '').replace(new RegExp('^guides/' + L + '/'), 'guides/'); return want.some(w => a.startsWith(w) || en.startsWith(w)); }); }
   if (!urls.length) { console.error('No URLs to submit.'); process.exit(1); }
   if (urls.length > 10000) urls = urls.slice(0, 10000);
 
