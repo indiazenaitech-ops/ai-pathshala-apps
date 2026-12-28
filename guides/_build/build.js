@@ -9,7 +9,7 @@
 'use strict'; const SEO = require('../../tools/seo.js');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const S = require('./structure.js');
-const LET = require('./letters.js'); const FILES = require('./files.js');
+const LET = require('./letters.js'); const FILES = require('./files.js'), KD = require('./kruti.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const G = path.join(ROOT, 'guides');
 const argv = process.argv.slice(2);
@@ -178,7 +178,9 @@ function foot(P, id, L) {
   const s = { g_title: txt(L, id ? id + '_short' : 'g_ix_short'), g_wa: t(L, 'g_wa', { title: '{title}', url: '{url}' }) };
   return `  <script src="${P.up}shared/edu.js"></script>
   <script>window.GUIDE = ${JSON.stringify({ id: id || '', slug: id ? SLUGS[id] : '', s }).replace(/</g, '\\u003c')};</script>
-  <script src="${P.gbase}guides.js"></script>
+  <script src="${P.gbase}guides.js"></script>${id && S.GUIDES.find(x => x.id === id).convert ? `
+  <script src="${P.up}apps/krutidev-unicode/convert.js"></script>
+  <script src="${P.gbase}kruti.js"></script>` : ''}
 </body>
 </html>
 `;
@@ -345,10 +347,10 @@ function guidePage(gd, L) {
         ${ctaApp
       ? `<a class="btn btn-primary btn-lg" href="${esc(appHref(P, ctaApp, L))}"><span aria-hidden="true">${icon(ctaApp)}</span> ${g('span', L, 'g_open', '', { app: '@' + appKey(ctaApp) })}</a>`
       : `<a class="btn btn-primary btn-lg" href="${esc(`${P.up}${L === 'en' ? '' : L + '/'}free/${gd.cta.home}/`)}"><span aria-hidden="true">📚</span> ${g('span', L, 'g_open_lib')}</a>`}
-        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : gd.files ? `<a class="btn btn-lg" href="#files"><span>${esc(FILES.T[id][L].see)}</span> <span aria-hidden="true">↓</span></a>` : GUIDE_FORMS[id] ? `<a class="btn btn-lg" href="#forms"><span>${esc(FORMS.T[L].crumb)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
+        ${gd.letters ? `<a class="btn btn-lg" href="#letters"><span>${esc(LET.T[L].see)}</span> <span aria-hidden="true">↓</span></a>` : gd.files ? `<a class="btn btn-lg" href="#files"><span>${esc(FILES.T[id][L].see)}</span> <span aria-hidden="true">↓</span></a>` : GUIDE_FORMS[id] ? `<a class="btn btn-lg" href="#forms"><span>${esc(FORMS.T[L].crumb)}</span> <span aria-hidden="true">↓</span></a>` : gd.convert ? `<a class="btn btn-lg" href="#keys"><span>${esc(KD.T[L].cheat_title)}</span> <span aria-hidden="true">↓</span></a>` : `<a class="btn btn-lg" href="#steps">${g('span', L, 'g_see_steps')} <span aria-hidden="true">↓</span></a>`}
       </div>
     </header>
-${gd.letters ? lettersBlock(gd, L, P) : ''}${gd.files ? filesBlock(gd, L, P) : ''}${GUIDE_FORMS[id] ? formsBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
+${gd.convert ? KD.block(L, P, esc, appHref(P, ctaApp, L)) : ''}${gd.letters ? lettersBlock(gd, L, P) : ''}${gd.files ? filesBlock(gd, L, P) : ''}${GUIDE_FORMS[id] ? formsBlock(gd, L, P) : ''}    <section class="card g-quick" aria-labelledby="g-quick-h">
       ${g('h2', L, 'g_quick_h', 'id="g-quick-h"')}
       ${g('p', L, id + '_quick')}
     </section>

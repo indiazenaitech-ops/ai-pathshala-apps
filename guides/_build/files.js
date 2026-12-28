@@ -7,6 +7,14 @@ const OWN = { hi: 'deva_hi', mr: 'deva_mr', bn: 'beng', gu: 'gujr', pa: 'guru', 
 
 const SCRIPT = { hi: 'hindi', mr: 'marathi', bn: 'bengali', gu: 'gujarati', pa: 'punjabi', or: 'odia', ta: 'tamil', te: 'telugu', kn: 'kannada', ml: 'malayalam', ur: 'urdu' };
 
+/* 16 short words without joined letters, from the word lists of the charts (tools/chart-words.js); the language's own numerals where schools teach them */
+const WORDS = { en: 'cat dog hen cow fox pig bus sun cup bag pen hat bed box jar fan', hi: 'आम सेब केला अनार मोर गाय शेर बाघ हाथी ऊँट कान नाक हाथ पैर आलू मटर', bn: 'আম জাম কলা লিচু কাক বক গরু বাঘ হাতি সাপ কান নাক হাত পা আলু আতা',
+  mr: 'आंबा केळे पेरू फणस मोर बदक गाय वाघ ससा साप कान नाक हात पाय कोबी मका', gu: 'કેરી દાડમ ફણસ મોર પોપટ બતક ગાય વાઘ હાથી સાપ કાન નાક હાથ પગ કોબી મકાઈ', pa: 'ਅੰਬ ਕੇਲਾ ਸੇਬ ਅਨਾਰ ਮੋਰ ਤੋਤਾ ਕਾਂ ਗਾਂ ਸ਼ੇਰ ਬਾਘ ਹਾਥੀ ਭੇਡ ਕੰਨ ਪੈਰ ਆਲੂ ਮਟਰ',
+  or: 'କଦଳୀ ସେଓ ପଣସ ଆତ କାଉ ବଗ ପେଚା ଶୁଆ ଗାଈ ବାଘ ହାତୀ ସାପ କାନ ନାକ ହାତ ଆଳୁ', ta: 'பசு ஆடு நாய் பூனை யானை புலி நரி முயல் எலி ஆமை மயில் கிளி தலை காது கை கால்', te: 'ఆవు మేక పులి కోతి పాము జింక జామ కాకి కోడి బాతు హంస తల మెడ చెవి వేలు కాలు',
+  kn: 'ಹಸು ಕುರಿ ನಾಯಿ ಆನೆ ಹುಲಿ ನರಿ ಮೊಲ ಇಲಿ ಹಾವು ಆಮೆ ಸೇಬು ಗಿಳಿ ಕಾಗೆ ತಲೆ ಕಿವಿ ಕೈ', ml: 'പശു ആട് നായ ആന കടുവ കരടി എലി ആമ മുതല മയിൽ ചെറി തല മുടി ചെവി കൈ ചീര', ur: 'آم سیب کیلا انار مور طوطا کوا گائے شیر بکری کان ناک ہاتھ پیٹ آلو مٹر' };
+const DIGITS = { hi: '०१२३४५६७८९', mr: '०१२३४५६७८९', bn: '০১২৩৪৫৬৭৮৯', gu: '૦૧૨૩૪૫૬૭૮૯', pa: '੦੧੨੩੪੫੬੭੮੯', or: '୦୧୨୩୪୫୬୭୮୯', te: '౦౧౨౩౪౫౬౭౮౯', kn: '೦೧೨೩೪೫೬೭೮೯', ur: '۰۱۲۳۴۵۶۷۸۹' };
+const column = s => s.split(' ').join('\n'), oneToTen = l => [...DIGITS[l]].slice(1).concat(DIGITS[l][1] + DIGITS[l][0]).join('\n');
+
 /* guide id -> { app, files(L) }; a file: id (its name in T), name (of the PDF, says what is inside), lang + state (how the app
    prints it). Sheets that are the same for everyone (A to Z, numbers) are shared by all languages. */
 const SETS = {
@@ -16,7 +24,11 @@ const SETS = {
       const o = L === 'en' ? 'hi' : L, own = { id: 'alphabet', name: `handwriting-${SCRIPT[o]}-alphabet`, lang: o, state: { script: OWN[o] } };
       const abc = [['abc-capital', 'handwriting-english-capital-letters', 'en_caps'], ['abc-small', 'handwriting-english-small-letters', 'en_small'], ['numbers', 'handwriting-numbers-0-to-9', 'nums']]
         .map(([id, name, script]) => ({ id, name, lang: 'en', state: { script } }));
-      return L === 'en' ? [...abc, own] : [own, ...abc];
+      const sheet = (id, l, name, state) => ({ id, name: `handwriting-${name}`, lang: l, state: Object.assign({ title: T.hw[l].n[id] }, state) }), typed = text => ({ script: 'custom', custom: text });
+      const words = sheet('words', o, SCRIPT[o] + '-first-words', Object.assign(typed(column(WORDS[o])), { size: ['or', 'ta', 'te', 'kn', 'ml'].includes(o) ? 'm' : 'l' }));
+      const more = [sheet('en-words', 'en', 'english-first-words', Object.assign(typed(column(WORDS.en)), { size: 'l' })), sheet('four', 'en', 'english-four-line-page', typed(''))];
+      if (L === 'en') return [abc[0], sheet('abc-big', 'en', 'english-capital-letters-big', { script: 'en_caps', size: 'xl' }), ...abc.slice(1), ...more, own, words];
+      return [own, sheet('big', L, SCRIPT[L] + '-letters-big', { script: OWN[L], size: 'xl' }), words, ...(DIGITS[L] ? [sheet('digits', L, SCRIPT[L] + '-numbers', typed(oneToTen(L)))] : []), sheet('blank', L, SCRIPT[L] + '-blank-page', typed('')), ...abc, ...more];
     }
   }
 };
@@ -51,4 +63,20 @@ const T = {
       n: { alphabet: 'اردو حروف تہجی (ا سے ے)', 'abc-capital': 'انگریزی کے بڑے حروف A سے Z', 'abc-small': 'انگریزی کے چھوٹے حروف a سے z', numbers: 'گنتی کے ہندسے 0 سے 9' } }
   }
 };
+/* the sheets of 29 Dec 2026 (Search Console: the Bengali and Marathi sheets are opened by one searcher in ten) */
+const MORE = {
+  en: { 'abc-big': 'Capital letters A to Z, very big', words: 'First Hindi words (आम, सेब ...)', 'en-words': 'First English words (cat, dog ...)', four: 'Blank four-line page' },
+  hi: { big: 'हिंदी वर्णमाला, बहुत बड़े अक्षर', words: 'पहले शब्द: आम, सेब, केला', digits: 'हिंदी गिनती १ से १०', blank: 'ख़ाली लाइन वाला पन्ना (हिंदी)', 'en-words': 'अंग्रेज़ी के पहले शब्द: cat, dog', four: 'चार लाइन वाला ख़ाली पन्ना (अंग्रेज़ी)' },
+  bn: { big: 'বাংলা বর্ণমালা, খুব বড় অক্ষর', words: 'প্রথম শব্দ: আম, জাম, কলা', digits: 'বাংলা সংখ্যা ১ থেকে ১০', blank: 'ফাঁকা দাগ টানা পাতা (বাংলা)', 'en-words': 'ইংরেজি প্রথম শব্দ: cat, dog', four: 'চার লাইনের ফাঁকা পাতা (ইংরেজি)' },
+  mr: { big: 'मराठी मुळाक्षरे, खूप मोठी अक्षरे', words: 'पहिले शब्द: आंबा, केळे, पेरू', digits: 'मराठी अंक १ ते १०', blank: 'रिकामे रेघांचे पान (मराठी)', 'en-words': 'इंग्रजी पहिले शब्द: cat, dog', four: 'चार रेघांचे रिकामे पान (इंग्रजी)' },
+  gu: { big: 'ગુજરાતી મૂળાક્ષરો, ખૂબ મોટા અક્ષર', words: 'પહેલા શબ્દો: કેરી, દાડમ, મોર', digits: 'ગુજરાતી અંક ૧ થી ૧૦', blank: 'ખાલી લીટીવાળું પાનું (ગુજરાતી)', 'en-words': 'અંગ્રેજી પહેલા શબ્દો: cat, dog', four: 'ચાર લીટીનું ખાલી પાનું (અંગ્રેજી)' },
+  pa: { big: 'ਪੰਜਾਬੀ ਵਰਣਮਾਲਾ, ਬਹੁਤ ਵੱਡੇ ਅੱਖਰ', words: 'ਪਹਿਲੇ ਸ਼ਬਦ: ਅੰਬ, ਕੇਲਾ, ਸੇਬ', digits: 'ਪੰਜਾਬੀ ਗਿਣਤੀ ੧ ਤੋਂ ੧੦', blank: 'ਖ਼ਾਲੀ ਲਾਈਨਾਂ ਵਾਲਾ ਪੰਨਾ (ਪੰਜਾਬੀ)', 'en-words': 'ਅੰਗਰੇਜ਼ੀ ਦੇ ਪਹਿਲੇ ਸ਼ਬਦ: cat, dog', four: 'ਚਾਰ ਲਾਈਨਾਂ ਵਾਲਾ ਖ਼ਾਲੀ ਪੰਨਾ (ਅੰਗਰੇਜ਼ੀ)' },
+  or: { big: 'ଓଡ଼ିଆ ବର୍ଣ୍ଣମାଳା, ବହୁତ ବଡ଼ ଅକ୍ଷର', words: 'ପ୍ରଥମ ଶବ୍ଦ: କଦଳୀ, ସେଓ, ପଣସ', digits: 'ଓଡ଼ିଆ ସଂଖ୍ୟା ୧ ରୁ ୧୦', blank: 'ଖାଲି ଗାର ଟଣା ପୃଷ୍ଠା (ଓଡ଼ିଆ)', 'en-words': 'ଇଂରାଜୀ ପ୍ରଥମ ଶବ୍ଦ: cat, dog', four: 'ଚାରି ଗାର ଥିବା ଖାଲି ପୃଷ୍ଠା (ଇଂରାଜୀ)' },
+  ta: { big: 'தமிழ் எழுத்துகள், மிகப் பெரிய அளவு', words: 'முதல் சொற்கள்: பசு, ஆடு, நாய்', blank: 'வெற்றுக் கோடிட்ட தாள் (தமிழ்)', 'en-words': 'ஆங்கில முதல் சொற்கள்: cat, dog', four: 'நான்கு கோடு வெற்றுத் தாள் (ஆங்கிலம்)' },
+  te: { big: 'తెలుగు వర్ణమాల, చాలా పెద్ద అక్షరాలు', words: 'మొదటి పదాలు: ఆవు, మేక, పులి', digits: 'తెలుగు అంకెలు ౧ నుండి ౧౦', blank: 'ఖాళీ గీతల పేజీ (తెలుగు)', 'en-words': 'ఇంగ్లీష్ మొదటి పదాలు: cat, dog', four: 'నాలుగు గీతల ఖాళీ పేజీ (ఇంగ్లీష్)' },
+  kn: { big: 'ಕನ್ನಡ ವರ್ಣಮಾಲೆ, ತುಂಬಾ ದೊಡ್ಡ ಅಕ್ಷರಗಳು', words: 'ಮೊದಲ ಪದಗಳು: ಹಸು, ಕುರಿ, ನಾಯಿ', digits: 'ಕನ್ನಡ ಅಂಕಿಗಳು ೧ ರಿಂದ ೧೦', blank: 'ಖಾಲಿ ಗೆರೆಗಳ ಹಾಳೆ (ಕನ್ನಡ)', 'en-words': 'ಇಂಗ್ಲಿಷ್ ಮೊದಲ ಪದಗಳು: cat, dog', four: 'ನಾಲ್ಕು ಗೆರೆಗಳ ಖಾಲಿ ಹಾಳೆ (ಇಂಗ್ಲಿಷ್)' },
+  ml: { big: 'മലയാളം അക്ഷരമാല, വളരെ വലിയ അക്ഷരങ്ങൾ', words: 'ആദ്യ വാക്കുകൾ: പശു, ആട്, നായ', blank: 'വരയിട്ട ഒഴിഞ്ഞ പേജ് (മലയാളം)', 'en-words': 'ഇംഗ്ലീഷ് ആദ്യ വാക്കുകൾ: cat, dog', four: 'നാലുവര ഒഴിഞ്ഞ പേജ് (ഇംഗ്ലീഷ്)' },
+  ur: { big: 'اردو حروف تہجی، بہت بڑے حروف', words: 'پہلے الفاظ: آم، سیب، کیلا', digits: 'اردو گنتی ۱ سے ۱۰', blank: 'خالی لکیروں والا صفحہ (اردو)', 'en-words': 'انگریزی کے پہلے الفاظ: cat, dog', four: 'چار لکیروں والا خالی صفحہ (انگریزی)' }
+};
+for (const l of LANGS) Object.assign(T.hw[l].n, MORE[l]);
 module.exports = { LANGS, SETS, T };

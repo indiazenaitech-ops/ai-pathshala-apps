@@ -2,7 +2,7 @@
 /* Prints the ready sheets of guides/_build/files.js from the site's own apps: guides/pdf/<name>.pdf + a picture of the first
  * page guides/pdf/<name>.webp, and the number of pages in guides/_build/files.json.
  * Fonts: Google Noto and Comic Neue (letters as children write them) (Open Font License), loaded while building only.
- *   node guides/_build/files_pdf.js [--only hw] [--lang bn,kn]   then   node guides/_build/build.js */
+ *   node guides/_build/files_pdf.js [--only hw] [--lang bn,kn] [--new: only sheets that are not there yet]   then   node guides/_build/build.js */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.join(ROOT, 'guides', 'pdf'), INFO = path.join(__dirname, 'files.json');
@@ -35,7 +35,7 @@ const srv = http.createServer((q, r) => {
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const base = 'http://127.0.0.1:' + srv.address().port + '/', info = fs.existsSync(INFO) ? JSON.parse(fs.readFileSync(INFO, 'utf8')) : {};
   const jobs = [], seen = new Set();
-  for (const g of arg('--only') || Object.keys(F.SETS)) for (const L of arg('--lang') || F.LANGS) for (const f of F.SETS[g].files(L)) if (!seen.has(f.name)) { seen.add(f.name); jobs.push([g, f]); }
+  for (const g of arg('--only') || Object.keys(F.SETS)) for (const L of arg('--lang') || F.LANGS) for (const f of F.SETS[g].files(L)) if (!seen.has(f.name) && !(process.argv.includes('--new') && fs.existsSync(path.join(OUT, f.name + '.pdf')))) { seen.add(f.name); jobs.push([g, f]); }
   const browser = await chromium.launch({ executablePath: require('../../tools/chrome-path')(), headless: true });
   let bad = 0;
   const work = async () => {
@@ -46,6 +46,7 @@ const srv = http.createServer((q, r) => {
         await page.goto(`${base}${L === 'en' ? '' : L + '/'}apps/${S.app}/?sheet=${encodeURIComponent(JSON.stringify(f.state))}`);
         await page.waitForFunction(() => window.SHEET_READY); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700);
         const n = await page.evaluate(() => { const p = [...document.querySelectorAll('svg.page')]; p.forEach(s => { const d = document.createElement('div'); d.style.cssText = 'position:relative;break-inside:avoid;break-after:' + (s === p[p.length - 1] ? 'auto' : 'page'); s.style.breakAfter = 'auto'; s.replaceWith(d); const a = document.createElement('a'); a.href = 'https://apnipathshala.ai/'; a.textContent = ' '; a.style.cssText = 'position:absolute;z-index:1;left:60mm;right:60mm;bottom:0;height:9mm'; d.append(a, s); }); return p.length; });
+        const lone = await page.evaluate(() => [...document.querySelectorAll('g.row')].filter(r => r.dataset.text && r.dataset.traces === '0').map(r => r.dataset.text)); if (lone.length) { bad++; console.log('FAIL', name, 'nothing to trace beside', lone.join(' ')); }
         await page.locator('svg.page').first().screenshot({ path: path.join(OUT, name + '.png') });
         await page.pdf({ path: path.join(OUT, name + '.pdf'), preferCSSPageSize: true, printBackground: true });
         const got = (fs.readFileSync(path.join(OUT, name + '.pdf'), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;

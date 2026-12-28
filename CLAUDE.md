@@ -187,7 +187,12 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   (print only the pairs that changed: all of them are 66 MB in git). The page that teaches Tamil has no Tamil version: its language
   link goes to `/ta/learn/` (`EDU_HUB.none`). Charts and lessons share one page frame, `tools/page_shell.js`.
 - **Ready practice sheets** (24 Dec): the handwriting guide starts with PDF sheets: `guides/_build/files.js` + `files_pdf.js` +
-  `files_shrink.py` (makes the PDFs small), list in `guides/_build/files.json`.
+  `files_shrink.py` (makes the PDFs small), list in `guides/_build/files.json`. Since 29 Dec ten sheets per language (very big letters, first words, own numerals, blank ruled and
+  four-line pages): `node guides/_build/files_pdf.js --new` prints only the missing ones and refuses a row with nothing to trace.
+- **The converter stands in the Kruti Dev guide** (29 Dec): people search "kruti dev to mangal" to convert. Box and key chart: `guides/_build/kruti.js`, script `guides/kruti.js`; engine, words
+  and key tables are the tool's own (`apps/krutidev-unicode/`). Check: `node tools/tests/_kruti_guide.check.js`.
+- **Titles for search results**: `titles` in `tools/seo-strings.json` (46 of the tools, 12 languages, at most about 60 letters, say what the tool does in the words people type). The others end in
+  "Free online tool": write one when Search Console shows a tool often and nobody clicks.
 - **Team games** (25 Dec): the category `team` (page `free/team-games/`), made for companies' online calls: `secret-words`, `find-the-spy`, `team-bingo`,
   `team-race`. No server: one link carries the game, results come back through the call chat (rules in AGENTS.md, "Apps in `team`"). `also` in
   `tools/hubs.js` adds tools of other categories to a category's page (live quiz, live poll, party games, tambola ...).
