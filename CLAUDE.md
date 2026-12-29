@@ -133,6 +133,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   files; the English page loads it only when it is needed), and in all languages `ai/js/sound.js` matches words that were written down differently (किराया / किराये, typing mistakes, English words in Indian letters).
   Light and dark (27 Dec): the button in the header, the same choice as on every other page (`edu.theme`). Page colours: the tokens at the top of `ai/app.css` (never a fixed colour further down);
   3D: `light()` in `scene.js` (paper, white glass, `INK` colours in `holo.js`, drawings through `EDU_ART.paint(..., light)`). Look at both after a change in the cards.
+  Spoken answers (29 Dec): `ai/js/facts.js` answers everyday questions itself, before a tool is looked for: dates, days left, festivals and government holidays, units, helplines, time in other cities, discount,
+  sharing a bill, price per kilo, simple interest, tables, spelling, coin and dice. It answers only when it understood every word that matters (else null, and the search goes on): a wrong answer is worse than none.
+  Sentences and words per language: `ai/js/facts/<code>.js` (`say`, `words`; `a+b` = one word with two meanings, `not` = words of other sums), numbers and `_` words also from `lang/<code>.js`; names of holidays, helplines,
+  units and cities come from the tools' own lists into `ai/data/facts-<code>.json` (`build_ai.js`). GST, EMI, age and sums stay in `brain.js`. Check: `node tools/tests/_ai_facts.check.mjs [codes] [--show]`
+  (about 4,000 questions in 12 languages; set 2 was written later and unseen: 82 to 96% were understood at first sight; no native speaker has read the ten languages). A new holiday year or helpline: change the planner or the Emergency Card.
   Checks: `node tools/tests/_ai_voice.check.mjs` (about 1,950 independent spoken Hindi questions; the shares must not fall; `--show` lists the misses), `node tools/tests/_ai_mic.check.js` (microphone and
   light look in the browser), `node tools/tests/_ai_brain.check.mjs` (questions, English + Hindi), `node tools/tests/_ai_lang.check.mjs [codes]` (texts and questions of the
   ten; `ta --ask "..."` tries one), `node tools/tests/_place.check.mjs` (towns and their language), `node tools/tests/_ai.check.js` and `node tools/tests/_ai_langs.check.js [codes]` (browser).
@@ -220,6 +225,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * **Blind people use the site** (27 Dec 2026): the home page's first button is "I use a screen reader" (`setReader` in `ai/js/main.js`, kept as `aip.agent.reader`): our own voice off, no 3D, Explore as a
     plain list, and after every answer the place is the answer. Without it: whatever the page says itself is not announced a second time (`tell()`), and the place is never lost (`follow()`, `lost()`).
     In a tool, an open sheet makes the rest `inert` (`paneCover` in `edu.js`). A button with only a picture has its name in the HTML (`data-l` in `tools/ai-page.html`). Check: `node tools/tests/_access.check.js`.
+  * **Talk only, for people who cannot see** (29 Dec 2026, the owner's yes): `#voice` on the home page (`ai/js/talk.js`): the whole screen is one button; touch, speak, hear the answer; "again", "slower", "next", "open", "close" are
+    commands. The way in: the second hidden button at the top, More > Talk only, saying "I cannot see", or the address `/#voice` (`/hi/#voice` ...). It is kept until the person leaves, never listens or speaks before a touch, builds no
+    3D, and always speaks with the device's own voice (no voice for a language: Hindi reads it, or the text is announced). One stray touch on Close only warns. Check: `node tools/tests/_ai_only.check.js`.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
@@ -233,6 +241,8 @@ node tools/verify.js <slug>                 # one app: 12 languages at 390 px, i
 node tools/verify.js home                   # library.html, the navigation home
 node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
 node tools/tests/_ai_mic.check.js           # its microphone (a stand-in recogniser) and its light look; one part alone: --part light-phone
+node tools/tests/_ai_only.check.js          # talk only (#voice), with a stand-in microphone and voice; four parts at once, one alone: --part phone
+node tools/tests/_ai_facts.check.mjs        # the spoken answers in 12 languages (from disk; --show lists what is not understood)
 node tools/tests/_ai_langs.check.js         # the home page in the other ten languages (phone + desktop); some only: ta ur
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
 node tools/tests/_legal.check.js            # privacy + terms

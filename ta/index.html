@@ -62,7 +62,7 @@
   <canvas id="world" aria-hidden="true"></canvas>
 
   <header class="top">
-    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">நான் ஸ்கிரீன் ரீடர் பயன்படுத்துகிறேன்</button>
+    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">நான் ஸ்கிரீன் ரீடர் பயன்படுத்துகிறேன்</button><button type="button" class="to-reader" id="to-only" data-t="only">பேச்சு மட்டும் (பார்வையற்றோருக்கு)</button>
     <a class="brand" href="#talk"><img src="/shared/img/icon-96.png" alt="" width="34" height="34"><span>AI Pathshala</span></a>
     <nav class="menu" aria-label="Main">
       <a href="#talk" data-go="talk" data-t="talk">பேசு</a><a href="#explore" data-go="explore" data-t="explore">பார்</a><a href="#learn" data-go="learn" data-t="learn">கற்போம்</a><a href="#more" data-go="more" data-t="more">மேலும்</a>
@@ -410,7 +410,7 @@
     <div class="sheet-in">
       <h2 id="more-h" data-t="more_h">AI பாடசாலை</h2><p class="lead" data-t="more_p">12 இந்திய மொழிகளில் 232 இலவசக் கருவிகள். பதிவு தேவையில்லை, விளம்பரம் இல்லை. உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.</p>
       <ul class="links">
-        <li><button type="button" id="m-list" data-t="all_tools">எல்லா கருவிகளும், பட்டியலாக</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">நான் ஸ்கிரீன் ரீடர் பயன்படுத்துகிறேன்</button></li><li><button type="button" id="m-motion" aria-pressed="true" data-t="motion">நகரும் கார்டுகளும் படங்களும்</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">பள்ளிகளுக்கு</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">வணிகங்களுக்கு</a></li>
+        <li><button type="button" id="m-list" data-t="all_tools">எல்லா கருவிகளும், பட்டியலாக</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">நான் ஸ்கிரீன் ரீடர் பயன்படுத்துகிறேன்</button></li><li><button type="button" id="m-only" data-t="only">பேச்சு மட்டும் (பார்வையற்றோருக்கு)</button></li><li><button type="button" id="m-motion" aria-pressed="true" data-t="motion">நகரும் கார்டுகளும் படங்களும்</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">பள்ளிகளுக்கு</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">வணிகங்களுக்கு</a></li>
         <li><a href="about.html" data-page="about.html" data-in="about" data-t="about">எங்களைப் பற்றி</a></li><li><a href="contact.html" data-page="contact.html" data-in="contact" data-t="contact">தொடர்பு</a></li><li><a href="login.html" data-page="login.html" data-in="signin" data-t="signin">உள்நுழைக</a></li><li><a href="/legal/privacy.html" data-in="privacy" data-t="privacy">தனியுரிமை</a></li><li><a href="library.html" data-page="library.html" data-t="classic">எல்லா தலைப்புகளும் ஒரே பக்கத்தில்</a></li><li><button type="button" id="replay" data-t="replay">அறிமுகத்தைக் கேளுங்கள்</button></li>
       </ul>
       <div class="page"><section id="mine" aria-labelledby="mine-h" hidden><h3 id="mine-h" data-t="my_tools">என் கருவிகள்</h3><ul class="chips" id="mine-l"></ul></section>
@@ -439,6 +439,13 @@
 
   <!-- the pages behind MORE, drawn by js/pages.js -->
   <section class="view sheet" id="v-page" role="main" aria-labelledby="page-h" hidden></section>
+
+  <!-- talk only: the whole screen is one button, for people who cannot see it (js/talk.js). The words lie over it and let every touch through -->
+  <section class="view only" id="v-voice" role="main" aria-label="பேச்சு மட்டும் (பார்வையற்றோருக்கு)" data-state="idle" hidden>
+    <button type="button" class="only-b" id="only" aria-label="தொட்டுப் பேசுங்கள்" data-l="only_touch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <div class="only-w"><p id="only-you"></p><p id="only-text"></p></div>
+    <button type="button" class="btn" id="only-x" data-t="only_x">மூடு</button>
+  </section>
 
   <!-- phone: the menu sits under the thumb, with the mic in the middle -->
   <nav class="dock" aria-label="Main">

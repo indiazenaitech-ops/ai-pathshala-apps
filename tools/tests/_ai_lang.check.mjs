@@ -4,7 +4,7 @@
       ("en" = the question in English, and what must happen). --all prints every answer.   en : the intents themselves, in English
    Any other question:  node tools/tests/_ai_lang.check.mjs ta --ask "..." */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createBrain, translator, fold } from '../../ai/js/brain.js'; import { STR, addLang } from '../../ai/js/strings.js';
+import { createBrain, translator, fold } from '../../ai/js/brain.js'; import { STR, addLang } from '../../ai/js/strings.js'; import { loadFacts } from './_facts_load.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '../..'), json = f => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'));
 const cat = l => { const w = {}; new Function('window', fs.readFileSync(path.join(root, 'catalog', l + '.js'), 'utf8'))(w); return w.EDU_CAT; };
 const args = process.argv.slice(2), at = args.indexOf('--ask'), ASK = at >= 0 ? args.splice(at)[1] : '', all = args.includes('--all'), codes = args.filter(a => /^[a-z]{2}$/.test(a));
@@ -42,7 +42,7 @@ for (const l of LANGS) {
     const seen = new Map(); for (const [to, from] of Object.entries(D.words || {})) from.split('|').forEach(p => { const f = fold(p).trim(); if (!f) return no('words: an empty entry under "' + to + '"'); if (seen.has(f) && seen.get(f) !== to) no(`words: "${p}" stands under "${seen.get(f)}" and "${to}"`); seen.set(f, to); if (/^[a-z]/.test(to) === false && to !== '_') no('words: "' + to + '" is not in English letters'); if (/^.{1,2}\*$/.test(f)) no('words: "' + p + '" is too short for a star'); });
   }
   const en = cat('en'), own = l === 'en' ? en : cat(l), H = new Map(own.apps.map(a => [a.s, a])), apps = en.apps.map(a => { const h = H.get(a.s) || a; return { slug: a.s, cat: a.c, title: { en: a.t, [l]: h.t }, desc: { en: a.d, [l]: h.d }, tags: a.k + ' ' + h.k }; });
-  const brain = createBrain({ apps, videos, popular: en.pop, strings: STR }), S = STR[l], ctx = { lang: l, now };
+  const brain = createBrain({ apps, videos, popular: en.pop, strings: STR }); brain.facts(await loadFacts(l)); const S = STR[l], ctx = { lang: l, now };
   if (ASK) { const r = brain.ask(ASK, ctx); console.log(`${l}: ${ASK}\n   in known words: ${brain.inWords(ASK, l)}\n   says: ${r.say}\n   ${r.items.map(i => i.slug || i.id).join(', ')} ${r.action ? JSON.stringify(r.action) : ''}`); continue; }
   const last = [{ type: 'tool', slug: 'pdf-merge-split' }, { type: 'tool', slug: 'pdf-compress-convert' }], Q = l === 'en' ? Object.fromEntries(Object.entries(INTENTS).map(([k, v]) => [k, [v.en]])) : json('ai-questions/' + l + '.json');
   for (const [id, I] of Object.entries(INTENTS)) {

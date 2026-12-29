@@ -15,6 +15,14 @@ export function guesses(results) {
   parts.forEach((p, i) => p.slice(1).forEach(a => out.push(join((q, k) => (k === i ? a : q[0]))))); return [...new Set(out)].filter(Boolean).slice(0, 8);
 }
 
+/* The scripts of India are laid out alike in Unicode: a Hindi voice can read the others where the device has no voice for them (often Odia). The same letter, moved to Devanagari */
+const BLOCK = { bn: 0x980, pa: 0xa00, gu: 0xa80, or: 0xb00, ta: 0xb80, te: 0xc00, kn: 0xc80, ml: 0xd00 };
+const ODD = { '\u09ce': 'त्', '\u09f0': 'र', '\u09f1': 'व', '\u0a70': 'ं', '\u0a71': '', '\u0a72': '', '\u0a73': '', '\u0b71': 'व', '\u0b83': '', '\u0d7a': 'ण्', '\u0d7b': 'न्', '\u0d7c': 'र्', '\u0d7d': 'ल्', '\u0d7e': 'ळ्', '\u0d7f': 'क्', '\u200c': '', '\u200d': '' };
+export function inDevanagari(text, lang) {
+  const b = BLOCK[lang]; if (!b) return text;
+  return [...text.replace(/\u0b83\u0baa/g, 'फ')].map(c => { if (c in ODD) return ODD[c]; const n = c.codePointAt(0) - b; return n >= 0 && n < 128 ? String.fromCodePoint(0x900 + n) : c; }).join('').replace(/[ऎऒॆॊऩऱऴ]/g, c => ({ 'ऎ': 'ए', 'ऒ': 'ओ', 'ॆ': 'े', 'ॊ': 'ो', 'ऩ': 'न', 'ऱ': 'र', 'ऴ': 'ळ' })[c]).replace(/य़/g, 'य');
+}
+
 export function createVoice(on) {   /* on: { interim(text), final(text, other guesses), state('listening'|'idle'), problem(kind), beat(), said(), level(0..1 or null) } */
   let rec = null, voices = [], turn = 0;
   const load = () => { voices = synth ? synth.getVoices() : []; }; load(); if (synth) synth.addEventListener && synth.addEventListener('voiceschanged', load);
@@ -69,15 +77,28 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
     for (const w of want) { const m = voices.filter(v => n(v).indexOf(w) === 0 || n(v) === lang); if (m.length) return m.find(v => /natural|online|google/i.test(v.name)) || m[0]; }
     return null;
   }
+  /* signs and numbers the way a voice should read them */
+  const aloud = (text, lang) => text.replace(/₹\s?([\d,.]*\d)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / ');
+  /* for the talk-only screen (talk.js): always the device's own voice, at the person's own speed, a sentence at a time (some voices stop in the middle of a long text) */
+  const way = lang => !synth ? 'none' : lang === 'en' || !voices.length || pickVoice(lang) ? 'own' : lang !== 'ur' && pickVoice('hi') ? 'hindi' : 'none';
+  let line = [];        /* kept: a browser may throw a sentence away that nobody holds, and never say that it is over */
+  function say(text, lang, o = {}) {
+    hush(); const id = ++turn, w = way(lang), v = synth && pickVoice(w === 'hindi' ? 'hi' : lang), end = () => { if (id === turn) { turn++; on.said(); if (o.done) o.done(); } };
+    const t = aloud(text, lang), parts = (w === 'hindi' ? inDevanagari(t, lang) : t).match(/.+?(?:[.!?।۔؟]+(?=\s|$)|$)/g) || []; if (w === 'none' || !parts.length) { setTimeout(end, 0); return; }
+    line = parts.map(p => { const u = new SpeechSynthesisUtterance(p.trim()); if (v) u.voice = v; u.lang = v ? v.lang : lang === 'en' ? 'en-US' : lang + '-IN'; u.rate = o.rate || 1; return u; }); const z = line[line.length - 1]; z.onend = end; z.onerror = end; line.forEach(u => synth.speak(u));
+    let idle = 0; const look = setInterval(() => { if (id !== turn) return clearInterval(look); idle = synth.speaking || synth.pending ? 0 : idle + 1; if (idle > 2) { clearInterval(look); end(); } }, 700);      /* some browsers drop the request without a word */
+  }
+  /* an iPhone speaks only after it has spoken once in answer to a touch: one silent word does */
+  let primed = false; function prime() { if (primed || !synth) return; primed = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { } }
   function speak(text, lang, done) {
     hush(); const id = ++turn, v = synth && pickVoice(lang), end = () => { if (id === turn) { turn++; on.said(); if (done) done(); } };
     if (!synth || (!v && lang !== 'en') || !text) { end(); return; }          /* no voice for this language on the device: the words on screen are enough */
-    const u = new SpeechSynthesisUtterance(text.replace(/₹\s?([\d,.]+)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / '));
+    const u = new SpeechSynthesisUtterance(aloud(text, lang));
     if (v) u.voice = v; u.lang = v ? v.lang : 'en-US'; u.rate = 1.04;
     u.onboundary = () => on.beat(); u.onend = end; u.onerror = end;
     synth.speak(u);
     setTimeout(() => { if (id === turn && !synth.speaking && !synth.pending) end(); }, 1500);      /* some browsers drop the request without a word */
   }
   function hush() { turn++; if (synth) synth.cancel(); if (playing) { playing = null; el.pause(); on.level(null); } }
-  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, hush, get listening() { return !!rec; }, supported: !!SR };
+  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, say, way, prime, hush, get listening() { return !!rec; }, supported: !!SR };
 }

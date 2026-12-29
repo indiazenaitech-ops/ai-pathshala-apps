@@ -1,11 +1,11 @@
 /* node tools/tests/_ai_brain.check.mjs : asks the assistant real questions in English, Hindi and Hinglish and checks the answers. */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { createBrain, arithmetic, ageOn } from '../../ai/js/brain.js'; import { STR } from '../../ai/js/strings.js';
+import { createBrain, arithmetic, ageOn } from '../../ai/js/brain.js'; import { STR } from '../../ai/js/strings.js'; import { loadFacts } from './_facts_load.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), cat = l => { const w = {}; new Function('window', fs.readFileSync(path.join(here, '../../catalog/' + l + '.js'), 'utf8'))(w); return w.EDU_CAT; };
 const en = cat('en'), hi = cat('hi'), H = new Map(hi.apps.map(a => [a.s, a]));
 const apps = en.apps.map(a => ({ slug: a.s, cat: a.c, title: { en: a.t, hi: H.get(a.s).t }, desc: { en: a.d, hi: H.get(a.s).d }, tags: a.k + ' ' + H.get(a.s).k }));
 const videos = JSON.parse(fs.readFileSync(path.join(here, '../../ai/data/videos.json'), 'utf8'));
-const brain = createBrain({ apps, videos, popular: en.pop, strings: STR });
+const brain = createBrain({ apps, videos, popular: en.pop, strings: STR }); brain.facts(await loadFacts('hi'));
 const now = new Date(2026, 11, 22, 18, 5); let bad = 0, n = 0;
 const T = (q, want, ctx = {}) => {
   const r = brain.ask(q, { lang: 'en', now, ...ctx }); n++;

@@ -62,7 +62,7 @@
   <canvas id="world" aria-hidden="true"></canvas>
 
   <header class="top">
-    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button>
+    <button type="button" class="to-reader" id="reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button><button type="button" class="to-reader" id="to-only" data-t="only">صرف بات چیت (نابیناؤں کے لیے)</button>
     <a class="brand" href="#talk"><img src="/shared/img/icon-96.png" alt="" width="34" height="34"><span>AI Pathshala</span></a>
     <nav class="menu" aria-label="Main">
       <a href="#talk" data-go="talk" data-t="talk">بات کریں</a><a href="#explore" data-go="explore" data-t="explore">دیکھیں</a><a href="#learn" data-go="learn" data-t="learn">سیکھیں</a><a href="#more" data-go="more" data-t="more">مینو</a>
@@ -410,7 +410,7 @@
     <div class="sheet-in">
       <h2 id="more-h" data-t="more_h">AI پاٹھ شالہ</h2><p class="lead" data-t="more_p">⁦12⁩ ہندوستانی زبانوں میں 232 مفت ٹولز۔ نہ سائن اپ، نہ اشتہار۔ آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں۔</p>
       <ul class="links">
-        <li><button type="button" id="m-list" data-t="all_tools">تمام ٹولز، فہرست میں</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button></li><li><button type="button" id="m-motion" aria-pressed="true" data-t="motion">حرکت کرتے کارڈ اور تصویریں</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">اسکولوں کے لیے</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">کاروبار کے لیے</a></li>
+        <li><button type="button" id="m-list" data-t="all_tools">تمام ٹولز، فہرست میں</button></li><li><button type="button" id="m-reader" aria-pressed="false" data-t="reader">میرا اسکرین ریڈر چالو ہے</button></li><li><button type="button" id="m-only" data-t="only">صرف بات چیت (نابیناؤں کے لیے)</button></li><li><button type="button" id="m-motion" aria-pressed="true" data-t="motion">حرکت کرتے کارڈ اور تصویریں</button></li><li><a href="schools.html" data-page="schools.html" data-in="schools" data-t="schools">اسکولوں کے لیے</a></li><li><a href="business.html" data-page="business.html" data-in="business" data-t="business">کاروبار کے لیے</a></li>
         <li><a href="about.html" data-page="about.html" data-in="about" data-t="about">ہمارے بارے میں</a></li><li><a href="contact.html" data-page="contact.html" data-in="contact" data-t="contact">رابطہ</a></li><li><a href="login.html" data-page="login.html" data-in="signin" data-t="signin">سائن اِن</a></li><li><a href="/legal/privacy.html" data-in="privacy" data-t="privacy">رازداری</a></li><li><a href="library.html" data-page="library.html" data-t="classic">سب موضوعات ایک صفحے پر</a></li><li><button type="button" id="replay" data-t="replay">تعارف سنیں</button></li>
       </ul>
       <div class="page"><section id="mine" aria-labelledby="mine-h" hidden><h3 id="mine-h" data-t="my_tools">میرے ٹولز</h3><ul class="chips" id="mine-l"></ul></section>
@@ -439,6 +439,13 @@
 
   <!-- the pages behind MORE, drawn by js/pages.js -->
   <section class="view sheet" id="v-page" role="main" aria-labelledby="page-h" hidden></section>
+
+  <!-- talk only: the whole screen is one button, for people who cannot see it (js/talk.js). The words lie over it and let every touch through -->
+  <section class="view only" id="v-voice" role="main" aria-label="صرف بات چیت (نابیناؤں کے لیے)" data-state="idle" hidden>
+    <button type="button" class="only-b" id="only" aria-label="چھو کر بولیں" data-l="only_touch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    <div class="only-w"><p id="only-you"></p><p id="only-text"></p></div>
+    <button type="button" class="btn" id="only-x" data-t="only_x">بند کریں</button>
+  </section>
 
   <!-- phone: the menu sits under the thumb, with the mic in the middle -->
   <nav class="dock" aria-label="Main">

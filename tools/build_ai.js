@@ -6,6 +6,7 @@
  *         ai/index.html, hi/ai/index.html      its first address (22 December 2026): these only lead to the home page
  *         ai/data/videos.json                  the lessons, from shared/videos.js
  *         ai/data/pages-<language>.json        the pages behind "More", from shared/*-strings.js and legal/
+ *         ai/data/facts-<language>.json        what it answers by itself (ai/js/facts.js): holidays, units, cities, helplines, days and months, from the tools' own tables
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
@@ -84,6 +85,20 @@ function morePages() {
   }
 }
 
+/* ---------- what the assistant answers by itself (ai/js/facts.js) ---------- */
+function facts(STR, UNITS) {
+  const HOLI = load('apps/holiday-planner/engine.js', 'HOLI'), W = require('./chart-words'), S = (f, g) => load('apps/' + f, g || 'APP_STRINGS');
+  const names = S('holiday-planner/strings.js'), unit = S('unit-converter/strings.js'), city = S('timezone-meeting-planner/content.js', 'APP_CONTENT'), help = S('emergency-card/strings.js');
+  for (const l of PAGES_L) {
+    const N = names[l].names.split('|'), [week, year] = W.words('days-and-months', l, ['', '', '']).map(g => g.items.map(x => x.w)), short = [week[6], ...week.slice(0, 6)], units = {}, helps = {}, cities = Object.assign({}, city[l].cities); delete cities.UTC;
+    if (N.length !== HOLI.LIST.length || week.length !== 7 || year.length !== 12) throw new Error(l + ': names of the holidays, days or months');
+    for (const u in UNITS) if (u !== 'mon') { units[u] = unit[l]['u_' + u]; if (!units[u]) throw new Error(l + ': no name for the unit ' + u); }
+    for (const k in help[l]) if (/^h\d+$/.test(k)) helps[k.slice(1)] = [help[l][k], help[l]['w' + k.slice(1)]];
+    const hol = HOLI.LIST.map((x, i) => [x.id, new Date(Date.UTC(HOLI.YEAR, 0, x.d + 1)).toISOString().slice(5, 10), x.moon ? 1 : 0, x.g ? 1 : 0, N[i]]);
+    write('ai/data/facts-' + l + '.json', JSON.stringify({ year: HOLI.YEAR, hol, days: STR[l].days || short, short, months: STR[l].months || year, units, help: helps, cities }) + '\n');
+  }
+}
+
 /* ---------- the page itself ---------- */
 (async () => {
   const { STR, SHELVES, FONTS, MARK, addLang } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href), { HOLO } = await import(pathToFileURL(path.join(ROOT, 'ai/js/holo.js')).href);      /* HOLO: the colour of each category */
@@ -92,7 +107,7 @@ function morePages() {
   const apps = load('catalog.js', 'EDU_CATALOG'), n = apps.length, about = roundCount(n);
   const videos = listIn('shared/videos.js', 'VIDEOS').map(v => ({ id: v.id, lang: v.lang, cat: v.cat, title: v.title, min: v.min || 0, app: v.app || '', from: v.from || '' }));
   write('ai/data/videos.json', '[\n' + videos.map(v => JSON.stringify(v)).join(',\n') + '\n]\n');
-  morePages();
+  morePages(); facts(STR, (await import(pathToFileURL(path.join(ROOT, 'ai/js/facts.js')).href)).UNITS);
   const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); const plain = SHELVES.filter(c => !HOLO[c]); if (plain.length) throw new Error('no colour in HOLO (ai/js/holo.js) for ' + plain.join(', ')); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
 
   const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/');
@@ -130,7 +145,7 @@ function morePages() {
     const lessons = full.map(v => `        <li><a href="https://www.youtube.com/watch?v=${v.id}"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i>${esc(ui.min(v.min))}</i></span><b>${esc(v.title)}</b></a></li>`).join('\n');
     const own = l === 'en' ? 'hi' : l;        /* the page changes between English and this one without loading (PAIR in ai/js/main.js) */
     const fill = { lang: l, dir: l === 'ur' ? 'rtl' : 'ltr', n, head, up, ai, router: router(l), theme_js: SEO.THEME, theme: esc(ui.theme), h1: esc(h1), h1_en: esc(home.en.h1), h1_own: esc(home[own].h1), title_en: esc(home.en.title), title_own: esc(home[own].title), first: esc(RECORDED.includes(l) ? ui.gate_h : S.hello),
-      own, own_name: B.NATIVE[own], own_mark: MARK[own], font: FONTS[own].replace(/ /g, '+'), words: l === 'en' ? '' : own === 'hi' ? `<link rel="modulepreload" href="${ai}js/lang/hi-words.js" fetchpriority="low">` : `<link rel="modulepreload" href="${ai}js/lang/${own}.js">`, langs_h: esc(ui.langs_h), talk: esc(ui.talk), explore: esc(ui.explore), ask: esc(ui.placeholder),
+      own, own_name: B.NATIVE[own], own_mark: MARK[own], font: FONTS[own].replace(/ /g, '+'), words: l === 'en' ? '' : own === 'hi' ? `<link rel="modulepreload" href="${ai}js/lang/hi-words.js" fetchpriority="low">` : `<link rel="modulepreload" href="${ai}js/lang/${own}.js">`, langs_h: esc(ui.langs_h), talk: esc(ui.talk), only: esc(ui.only), explore: esc(ui.explore), ask: esc(ui.placeholder),
       topics: topicsOf(l).map(t => `        <section><h3>${esc(t.h)}</h3><ul class="chips">` + t.items.map(([to, name, pic]) => `<li><a href="${to}"><img src="${up}shared/img/${pic}.webp" alt="" width="24" height="24" loading="lazy">${esc(name)}</a></li>`).join('') + '</ul></section>').join('\n'),
       langs: B.LANGS.map(x => `<li><a href="${url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${B.NATIVE[x]}</a></li>`).join(''), list_h: esc(ui.list_h(n)), list, lessons, faq: faq.map(([q, a], i) => `<details class="ask-a"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ') };
     let h = src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in fill)) throw new Error('tools/ai-page.html: ' + m); return fill[k]; });

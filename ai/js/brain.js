@@ -4,6 +4,7 @@
    The other ten languages: lang/<code>.js says which English or Hinglish word each of their words stands for (translator, below);
    what was asked is put into those words, and then the same rules answer it.
      const brain = createBrain({ apps, videos });     brain.learn(words): the table for Hindi (lang/hi-words.js), which comes a moment later
+     brain.facts(createFacts(...)): what it answers by itself, without a tool (facts.js): dates, holidays, units, helplines ...; comes a moment later too
      brain.ask('18% GST on 4500', { lang: 'en', last: [...] })  ->  { say, items, action, query }
    apps:   [{ slug, cat, title:{en,hi}, desc:{en,hi}, tags }]     videos: [{ id, title, lang, min, app }]
    items:  [{ type:'tool', slug } | { type:'video', id }]
@@ -49,6 +50,11 @@ export function fold(s) {
 }
 function words(s) { return fold(s).replace(/[^\p{L}\p{M}\p{N}%+.]+/gu, ' ').split(/\s+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(Boolean); }
 function stem(w) { return /^[a-z]{3,}s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w; }
+
+/* The words that tools are about: a question with one of them is a wish for a tool, not one of the everyday questions in facts.js */
+export function toolWords(texts) {
+  const out = new Set(words('pdf format chart print download image photo video card template sheet list letter application form app apps tool website maker generator song songs story status essay speech wishes message recipe quotes wallpaper')); texts.forEach(t => words(String(t)).forEach(w => { if (w.length > 2 && !STOP.has(w)) out.add(w); })); return out;
+}
 
 /* ---------- the other ten languages ---------- */
 /* W.words: { 'rent receipt': 'ভাড়ার রসিদ|...', _: 'words that carry no meaning here' }: what the rules below know, and the ways people say it.
@@ -270,7 +276,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
 
   function pick(hits, max) { if (!hits.length) return []; const top = hits[0].sc; return hits.filter(h => h.sc >= top * .5).slice(0, max).map(h => h.d.ref); }
 
-  const turn = {}; let said = null;
+  const turn = {}; let said = null, facts = null, about = null;
   /* the words of the tools' names and tags, in the languages of this page */
   const names = l => { const s = new Set(), own = apps.map(a => a.title[l] || '').join('').match(/(?![a-z])\p{L}/giu) || ['अ'], sheet = own[0].charCodeAt(0) >> 7, ok = w => w.length > 2 && w !== 'iphone' && !/^\d/.test(w) && (/^[a-z]/.test(w) || w.charCodeAt(0) >> 7 === sheet || (l === 'ur' && w.charCodeAt(0) >> 8 === 6)); apps.forEach(a => words(Object.values(a.title).join(' ') + ' ' + a.slug.replace(/-/g, ' ')).forEach(w => s.add(w))); apps.forEach(a => words(a.tags).forEach(w => s.add(w))); return [...s].filter(ok); };
   const inWords = (text, L, lang) => { const W = L.words ? L : lang === 'hindi' ? hindi : null; if (!W) return { text, said: null, hits: 0 }; if (!turn[lang]) turn[lang] = translator(W, names(lang === 'hindi' ? 'hi' : lang).concat(lang === 'hindi' ? words(Object.keys(W.words).join(' ')).filter(w => w.length > 3) : [])); return turn[lang](text); };
@@ -287,7 +293,8 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
   }
   /* English and Hindi: the rules first look at the question as it is. What they do not know is asked once more in known words (lang/hi-words.js) */
   function ask(text, ctx) {
-    const lang = strings[ctx.lang] ? ctx.lang : 'en', L = strings[lang]; if (!L.words) text = digits(text); const first = answer(L.words ? inWords(text, L, lang) : { text, said: null }, lang, ctx);
+    const lang = strings[ctx.lang] ? ctx.lang : 'en', L = strings[lang], fact = facts && facts.answer(text, lang, Object.assign({ today: L.date, tool: w => (about = about || toolWords(apps.flatMap(a => [a.title.en, a.title[lang] || '', a.title.hi || '', a.tags || '']))).has(w) }, ctx)); if (fact) return fact;
+    if (!L.words) text = digits(text); const first = answer(L.words ? inWords(text, L, lang) : { text, said: null }, lang, ctx);
     if (L.words || !hindi || first.sc === undefined) return first;
     const t = inWords(text, L, 'hindi'); if (!t.hits) return first; const second = answer(t, lang, ctx);
     return second.sc === 0 && !second.sure && !(second.near && second.near.length) ? first : second;
@@ -439,8 +446,8 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
   function hear(texts, ctx) {
     const worth = r => (r.sc === undefined ? 40 : r.sc * r.cover || 0), best = ask(texts[0], ctx); best.heard = texts[0]; if (texts.length < 2 || best.sc === undefined || best.sure || best.cover >= .7) return best;
     let top = best, most = worth(best) * 1.3 + 4;
-    texts.slice(1).forEach(t => { const r = ask(t, ctx), a = r.action || {}; if (a.lang || a.stop || r.hint || !(r.items.length || a.href || a.go || a.open)) { if (!top.items.length && !(top.near || []).length && (r.near || []).length) { top = r; top.heard = t; } return; } if (worth(r) > most) { most = worth(r); top = r; top.heard = t; } });
+    texts.slice(1).forEach(t => { const r = ask(t, ctx), a = r.action || {}; if (a.lang || a.stop || r.hint || !(r.items.length || r.fact || a.href || a.go || a.open)) { if (!top.items.length && !(top.near || []).length && (r.near || []).length) { top = r; top.heard = t; } return; } if (worth(r) > most) { most = worth(r); top = r; top.heard = t; } });
     return top;
   }
-  return { ask, hear, learn: W => { hindi = W; delete turn.hindi; }, tool: slug => bySlug.get(slug), inWords: (text, lang) => inWords(text, strings[lang], strings[lang].words ? lang : 'hindi').text };
+  return { ask, hear, learn: W => { hindi = W; delete turn.hindi; }, facts: f => { facts = f; }, tool: slug => bySlug.get(slug), inWords: (text, lang) => inWords(text, strings[lang], strings[lang].words ? lang : 'hindi').text };
 }
