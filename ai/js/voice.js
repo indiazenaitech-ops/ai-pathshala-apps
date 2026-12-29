@@ -1,6 +1,6 @@
 /* Listening with what the browser has. Speaking: recorded lines (voice/, made by record.py) where there is one, and the
    device's own voice for what cannot be recorded in advance, such as the answer to a sum, and for the ten languages without
-   recordings. */
+   recordings. The talk-only screen has its own recordings in all 12 languages, joined word by word: clips.js. */
 import { STR } from './strings.js';
 /* the languages with recorded lines in ai/voice/ */
 export const RECORDED = ['en', 'hi'];
@@ -50,7 +50,7 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
       if (playing !== me) return; const t = el.currentTime; on.level(Number(c.e[Math.floor(t * 20)] || 0) / 9);
       if (o.word) { let k = w; while (c.w && k + 1 < c.w.length && c.w[k + 1] <= t * 1000 + 60) k++; if (!c.w) k = 1e3; if (k !== w) o.word(w = k); } requestAnimationFrame(tick);
     };
-    el.onended = over; el.onerror = over; el.src = ready.get(c.f) || new URL(c.f, FILES);
+    el.onended = over; el.onerror = over; el.src = ready.get(c.f) || new URL(c.f, FILES); el.defaultPlaybackRate = el.playbackRate = 1;
     return Promise.resolve(el.play()).then(() => { unlocked = true; tick(); return true; }, e => { if (id === turn) { turn++; playing = null; on.level(null); } return false; });
   }
 
@@ -79,7 +79,20 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
   }
   /* signs and numbers the way a voice should read them */
   const aloud = (text, lang) => text.replace(/₹\s?([\d,.]*\d)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / ');
-  /* for the talk-only screen (talk.js): always the device's own voice, at the person's own speed, a sentence at a time (some voices stop in the middle of a long text) */
+  /* ---- the talk-only screen (talk.js) ---- */
+  /* the recorded voice (clips.js) when everything in the text is recorded and there within `wait`; else the whole text in the device's own voice. o: { rate, line: a tool's recorded line, done, none: nothing on this device can say it } */
+  let joined = null, url = ''; const clips12 = () => joined || (joined = import('./clips.js').then(m => m.createClips(async l => { const s = await import('./strings.js'); return STR[l] || s.addLang(l); })).catch(() => { joined = null; return null; }));
+  const thrifty = () => !!(navigator.connection && navigator.connection.saveData);        /* data saver: only where the device has no voice of its own */
+  async function tell(text, lang, o = {}) {
+    hush(); const id = ++turn, w = way(lang), b = w === 'own' && thrifty() ? null : await Promise.race([clips12().then(c => c && c.make(text, lang, o.line)).catch(() => null), new Promise(r => setTimeout(r, w === 'own' ? 2600 : 9000, null))]); if (id !== turn) return;
+    if (b && await sounds(b, id, o)) return; if (id !== turn) return; if (w === 'none' && o.none) return o.none(); say(text, lang, o);
+  }
+  function sounds(b, id, o) {        /* an ordinary player: an iPhone's ring switch does not silence it */
+    const me = playing = { c: null }, over = () => { if (id !== turn || playing !== me) return; turn++; playing = null; on.said(); if (o.done) o.done(); }; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
+    el.onended = over; el.onerror = over; el.src = url; el.defaultPlaybackRate = el.playbackRate = o.rate || 1; return Promise.resolve(el.play()).then(() => { unlocked = true; return true; }, () => { if (playing === me) playing = null; return id !== turn; });
+  }
+  const warmTalk = (lang, texts) => { if (!(way(lang) === 'own' && thrifty())) clips12().then(c => c && c.warm(lang, texts)).catch(() => { }); };
+  /* the device's own voice, at the person's own speed, a sentence at a time (some voices stop in the middle of a long text) */
   const way = lang => !synth ? 'none' : lang === 'en' || !voices.length || pickVoice(lang) ? 'own' : lang !== 'ur' && pickVoice('hi') ? 'hindi' : 'none';
   let line = [];        /* kept: a browser may throw a sentence away that nobody holds, and never say that it is over */
   function say(text, lang, o = {}) {
@@ -100,5 +113,5 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
     setTimeout(() => { if (id === turn && !synth.speaking && !synth.pending) end(); }, 1500);      /* some browsers drop the request without a word */
   }
   function hush() { turn++; if (synth) synth.cancel(); if (playing) { playing = null; el.pause(); on.level(null); } }
-  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, say, way, prime, hush, get listening() { return !!rec; }, supported: !!SR };
+  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, say, tell, warmTalk, way, prime, hush, get listening() { return !!rec; }, supported: !!SR };
 }

@@ -1,8 +1,9 @@
 /* The talk-only screen (#voice), for people who cannot see: the whole screen is one button. Touch, speak after the sound, hear the answer; touch while it speaks, and it is
    quiet and listens. It never listens by itself. Loaded by main.js the first time somebody opens it (More, the hidden button at the top, "I cannot see", or the address with #voice).
-   Its sentences and commands ("repeat", "slower", "open", "close" ...): `say` and `words` in facts/<language>.js. Everything is said with the device's own voice, so that nothing on
-   this screen depends on a recording. Check: tools/tests/_ai_only.check.js */
-export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts(), think(text, guesses, last), name(item), about(item), open(item), way(action), tongue(code), leave() } */
+   Its sentences and commands ("repeat", "slower", "open", "close" ...): `say` and `words` in facts/<language>.js. It speaks with a recorded voice, joined word by word (clips.js), and
+   whenever something in a sentence is not recorded or does not arrive in time, says that whole sentence with the device's own voice. Checks: tools/tests/_ai_only.check.js (own voice),
+   _ai_clips.check.js (recorded voice) */
+export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts(), think(text, guesses, last), name(item), about(item), line(item), open(item), way(action), tongue(code), leave() } */
   const $ = s => document.querySelector(s), box = $('#v-voice'), btn = $('#only'), text = $('#only-text'), you = $('#only-you'), { voice, keep } = o;
   let state = 'idle', job = 0, items = [], at = 0, way = null, last = null, sure = 0, fresh = true, S = null, warned = false, asked = null, lastQ = '', told = false, rate = Math.min(2, Math.max(.5, Number(keep.get('rate', '1')) || 1));
 
@@ -18,13 +19,11 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   let snd = null; const canSend = () => !!(snd && (snd.HELPER || snd.SAVE) && navigator.onLine !== false);
   const words = async () => { const [f, s] = await Promise.all([o.facts(), snd || import('./send.js').catch(() => null)]), l = o.lang(); snd = s; S = f ? f.say(l) : null; return f; };
   /* t: what is shown, aloud: how it is said where that is different (1 0 8). keepIt: "repeat" says it again */
-  function out(t, aloud, keepIt = true, then) {
-    const id = ++job, silent = voice.way(o.lang()) === 'none'; if (keepIt) last = [t, aloud]; set('speaking');
-    /* no voice for this language on the device: the text is all there is, so a screen reader is told about it */
-    if (silent) text.setAttribute('aria-live', 'assertive'); else text.removeAttribute('aria-live');
-    show(silent && !warned && S ? t + ' ' + S.novoice : t); const over = () => { if (id !== job) return; set('idle'); if (then) then(); };
-    if (silent) { const first = !warned; warned = true; return first ? voice.say('This device has no voice for this language. The answers are only written on the screen.', 'en', { rate, done: over }) : over(); }
-    voice.say(aloud || t, o.lang(), { rate, done: over });
+  function out(t, aloud, keepIt = true, then, line) {
+    const id = ++job; if (keepIt) last = [t, aloud, true, null, line]; set('speaking'); text.removeAttribute('aria-live'); show(t); const over = () => { if (id !== job) return; set('idle'); if (then) then(); };
+    /* neither a recording nor a voice for this language on the device: the text is all there is, so a screen reader is told about it */
+    const none = () => { if (id !== job) return; const first = !warned; warned = true; text.setAttribute('aria-live', 'assertive'); show(first && S ? t + ' ' + S.novoice : t + '\u00a0'); return first ? voice.say('This device has no voice for this language. The answers are only written on the screen.', 'en', { rate, done: over }) : over(); };
+    voice.tell(aloud || t, o.lang(), { rate, line, done: over, none });
   }
   async function hello() {
     const id = ++job; set('thinking'); await words(); if (id !== job) return; if (!S) return out(o.L().ui.only_touch, '', false); keep.set('only.' + o.lang(), '1'); fresh = false;
@@ -33,7 +32,7 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
 
   /* ---------- the one button ---------- */
   function touch() {
-    wake(); voice.prime(); buzz(15);
+    wake(); voice.prime(); voice.unlock(); buzz(15);
     if (state === 'listening') return voice.finish();
     if (fresh && !keep.get('only.' + o.lang(), '')) return hello();        /* the first touch ever, in this language */
     fresh = false; listen();
@@ -48,8 +47,8 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   };
 
   /* ---------- answering ---------- */
-  const offer = (t, n) => out(t + ' ' + S.offer[n > 1 ? 1 : 0] + (canSend() ? ' ' + S.notit : ''));
-  const tool = i => { at = i; offer(o.about(items[i]), items.length - i); };
+  const offer = (t, n, line) => out(t + ' ' + S.offer[n > 1 ? 1 : 0] + (canSend() ? ' ' + S.notit : ''), '', true, null, line);
+  const tool = i => { at = i; const line = o.line(items[i]); offer(line ? line.t : o.about(items[i]), items.length - i, line); };
   /* ---------- what nobody here can answer: the AI helper, or a note for the makers. Nothing leaves the device before a clear yes to that one question (send.js) ---------- */
   function lost(q, more, skip) {
     const s = snd, w = s ? s.clean(q) : ''; if (!canSend() || w.split(' ').length < 2) return out(S.unknown, '', false);
@@ -60,7 +59,7 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   async function send(a) {
     const s = snd, id = ++job;
     if (a.kind === 'save') { set('thinking'); show('…'); let ok = true; try { await s.save(a.q, o.lang()); } catch (e) { ok = false; } if (id === job) out(ok ? S.saved : S.save_fail, '', false); return; }
-    set('thinking'); show(S.asking); voice.say(S.asking, o.lang(), { rate }); let r = null; try { r = await s.ask(a.q, o.lang(), a.more); } catch (e) { } if (id !== job) return; voice.hush();
+    set('thinking'); show(S.asking); voice.tell(S.asking, o.lang(), { rate }); let r = null; try { r = await s.ask(a.q, o.lang(), a.more); } catch (e) { } if (id !== job) return; voice.hush();
     if (!r) return out(S.ai_fail, '', false, () => lost(a.q, a.more, true)); const t = S.ai[0].replace('{text}', () => r.answer) + (send.said ? '' : ' ' + S.ai[1]); send.said = true;
     out(t, '', true, r.known ? null : () => lost(a.q, a.more, true));
   }
@@ -88,17 +87,19 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   }
   /* an ordinary page opens: say so first, and go when that is said (or after a while, if the voice does not come) */
   function leaveTo(go) { let gone = false; const id = job + 1, on = () => { if (!gone && id === job) { gone = true; go(); } }; out(S.opening, '', false, on); setTimeout(on, 9000); }
-  function bye() { const t = S ? S.ended : ''; o.leave(); if (t) voice.say(t, o.lang(), { rate }); }
+  function bye() { const t = S ? S.ended : ''; o.leave(); if (t) voice.tell(t, o.lang(), { rate }); }
   /* the small button to leave: a finger that only came by must not end it, so a touch counts the second time. Keys and screen readers press what they mean */
-  async function exit(e) { wake(); voice.prime(); if (e.detail && Date.now() - sure > 9000) { sure = Date.now(); const id = ++job; voice.stopListening(); await words(); if (id === job && S) out(S.leave, '', false); return; } await words(); bye(); }
+  async function exit(e) { wake(); voice.prime(); voice.unlock(); if (e.detail && Date.now() - sure > 9000) { sure = Date.now(); const id = ++job; voice.stopListening(); await words(); if (id === job && S) out(S.leave, '', false); return; } await words(); bye(); }
 
   btn.onclick = touch; $('.only-w').onclick = touch;        /* the words lie over the button; long ones can be scrolled */ $('#only-x').onclick = exit;
   document.addEventListener('visibilitychange', () => { if (document.hidden && !box.hidden) quiet(); });
+  /* the sentences everybody hears are fetched before the first touch */
+  const ready = async () => { const l = o.lang(); await words(); if (S) voice.warmTalk(l, [...(keep.get('only.' + l, '') ? [] : [S.hello + ' ' + S.allow]), S.silence, S.unknown, S.offer[0], S.notit]); };
   function quiet() { job++; voice.stopListening(); voice.hush(); if (state !== 'idle') set('idle'); }
   return {
     heard, quiet, hello,
     /* pressed: somebody has just touched the button that leads here, so the page may speak at once */
-    enter(pressed) { asked = null; items = []; way = null; sure = 0; you.textContent = ''; set('idle'); show(o.L().ui.only_touch); btn.focus({ preventScroll: true }); if (pressed) { wake(); hello(); } else { fresh = true; words(); } },
+    enter(pressed) { asked = null; items = []; way = null; sure = 0; you.textContent = ''; set('idle'); show(o.L().ui.only_touch); btn.focus({ preventScroll: true }); if (pressed) { wake(); hello(); } else { fresh = true; words(); } ready(); },
     get rate() { return rate; }, get last() { return last; }
   };
 }

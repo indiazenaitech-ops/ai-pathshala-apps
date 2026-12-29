@@ -188,7 +188,7 @@ function mic() {
 /* ---------- the talk-only screen (#voice, talk.js): nothing to look at, the whole screen is one button. Kept until the person leaves it ---------- */
 let only = null, coming = null;
 const talkOnly = () => coming || (coming = import('./talk.js').then(m => only = m.createTalk({
-  voice, keep, lang: () => lang, L, facts: () => within(facts(), 8000, null), name, about: it => it.type === 'video' ? L().lesson(name(it), byVid.get(it.id).min) : L().only(name(it), bySlug.get(it.slug).desc[lang]),
+  voice, keep, lang: () => lang, L, facts: () => within(facts(), 8000, null), name, about: it => it.type === 'video' ? L().lesson(name(it), byVid.get(it.id).min) : L().only(name(it), bySlug.get(it.slug).desc[lang]), line: it => it.type === 'video' ? null : voice.tool(lang, it.slug),
   think: async (t, more, last) => { await within(Promise.all([ready, facts()]), 20000, null); if (!brain) return null; if (!L().words) await within(hindi(), 2500, null); return brain.hear([t].concat(more), { lang, last, shown: [], query: '', said: null, max: 5, talk: true }); },
   open: it => { location.href = href(it); }, way: a => { if (a.href) location.href = base() + a.href; else { go(a.go, a.cat); toView(); } }, tongue: l => { if (speak(l)) return; setLang(l, true); only.hello(); },
   leave: () => { back = true; go('talk'); back = false; home(); toView(); }

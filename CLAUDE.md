@@ -112,7 +112,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `node tools/build_ai.js` (part of `build_all.js`): `index.html`, `<lang>/index.html`, `ai/data/`, and `ai/index.html` +
   `hi/ai/index.html`, which only lead to the home page (its first address). A small script at the top of the page (`router`
   in `build_ai.js`) sends people to their own language's home, and old links to `library.html`.
-  Voices are recorded clips in `ai/voice/`, English and Hindi only (`RECORDED` in `voice.js`); the ten others speak with the device's own voice (lines in `tools/ai-lines.mjs`; recorded only on the owner's PC; a new tool
+  Voices are recorded clips in `ai/voice/`, English and Hindi only (`RECORDED` in `voice.js`); the ten others speak with the device's own voice (the talk-only screen has its own recordings in all 12, see below; lines in `tools/ai-lines.mjs`; recorded only on the owner's PC; a new tool
   without a clip is read by the device's own voice). A new catalog category needs a place in `SHELVES` in `strings.js`.
   Cards (25 Dec): the ring on the talking screen shows the categories (`ring()` in `main.js`), answers show tools. The Open button is drawn ON
   the card (`button()` in `scene.js`), never below it. The card in front shows title, drawing, description and Open, and one touch opens it (cards no longer
@@ -228,7 +228,12 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     In a tool, an open sheet makes the rest `inert` (`paneCover` in `edu.js`). A button with only a picture has its name in the HTML (`data-l` in `tools/ai-page.html`). Check: `node tools/tests/_access.check.js`.
   * **Talk only, for people who cannot see** (29 Dec 2026, the owner's yes): `#voice` on the home page (`ai/js/talk.js`): the whole screen is one button; touch, speak, hear the answer; "again", "slower", "next", "open", "close" are
     commands. The way in: the second hidden button at the top, More > Talk only, saying "I cannot see", or the address `/#voice` (`/hi/#voice` ...). It is kept until the person leaves, never listens or speaks before a touch, builds no
-    3D, and always speaks with the device's own voice (no voice for a language: Hindi reads it, or the text is announced). One stray touch on Close only warns. Check: `node tools/tests/_ai_only.check.js`.
+    3D. One stray touch on Close only warns. Check: `node tools/tests/_ai_only.check.js`.
+    **Its voice** (29 Dec 2026): recorded, in all 12 languages, joined word by word like a speaking clock: `ai/js/clips.js` (reads an answer as words, finds the longest recorded pieces, joins them), files
+    `ai/voice/talk/<code>/` + `<code>.json` (about 190 sentences per language, each its own small file, fetched when needed). Anything not recorded, missing or slower than 2.6 s: the whole sentence comes from the
+    device's own voice, never a mixture. **A sentence changed in `ai/js/facts/<code>.js`, a new holiday or unit is said by the device's voice until it is recorded** (owner's PC, ElevenLabs credits):
+    `node tools/talk-lines.mjs --out tools/reports/vt/lines.json` (which sentences), `python tools/talk-record.py say|align|cut <codes>` (pays only for what is new; a changed list changes the groups, so look at the
+    estimate it prints). Checks: `node tools/tests/_talk_voice.check.mjs` (from disk), `node tools/tests/_ai_clips.check.js` (browser). No native speaker has listened to the ten languages yet.
     **Asking first** (29 Dec 2026): what nobody here can answer may be sent on, `ai/js/send.js`: `save()` puts words + language into Firestore `asks` (create only; rule published 29 Dec; the owner reads them in the Firebase
     console and deletes them within a year, as the privacy page `#asks` promises), `ask()` goes to the AI helper (Claude, Anthropic's AI; a small Cloudflare Worker in `helper/`, its README has the owner's steps). `HELPER` in `send.js` is empty = off until the owner's
     key is in; the key never enters this repo. `talk.js` asks aloud, `consent()` in `facts.js` accepts only a sentence that is nothing but a yes; `clean()` takes out long numbers and addresses. Any new way of sending needs the same question and a line in the
@@ -246,7 +251,9 @@ node tools/verify.js <slug>                 # one app: 12 languages at 390 px, i
 node tools/verify.js home                   # library.html, the navigation home
 node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
 node tools/tests/_ai_mic.check.js           # its microphone (a stand-in recogniser) and its light look; one part alone: --part light-phone
-node tools/tests/_ai_only.check.js          # talk only (#voice), with a stand-in microphone and voice; four parts at once, one alone: --part phone
+node tools/tests/_ai_only.check.js          # talk only (#voice), with a stand-in microphone and the device's voice (recordings switched off); four parts at once, one alone: --part phone
+node tools/tests/_talk_voice.check.mjs      # the recorded voice of talk only: every sentence and file, 12 languages (from disk)
+node tools/tests/_ai_clips.check.js         # the same in the browser: joined answers, fallback to the device's voice; some only: ta ur
 node tools/tests/_ai_send.check.js          # nothing leaves the device before a spoken yes (stand-in addresses; some only: ta ur)
 node tools/tests/_ai_facts.check.mjs        # the spoken answers in 12 languages (from disk; --show lists what is not understood)
 node tools/tests/_ai_langs.check.js         # the home page in the other ten languages (phone + desktop); some only: ta ur
