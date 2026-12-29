@@ -553,3 +553,9 @@ window.APP_STRINGS = {
     tip4: "دوستوں کے ساتھ گھومنے جا رہے ہیں؟ فاصلہ بھریں اور ایندھن کا خرچ برابر بانٹ لیں۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  l_mrp: "Full price (printed price)",
+  err_flat: "The amount off cannot be more than the full price.",
+  err_paid: "The price paid cannot be more than the full price."
+};

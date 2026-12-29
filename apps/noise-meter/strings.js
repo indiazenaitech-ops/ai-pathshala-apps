@@ -1237,3 +1237,7 @@ window.APP_STRINGS = {
     db_note: '80 dB سے زیادہ شور جسم کے لیے تکلیف دہ ہوتا ہے، اور دیر تک سننے سے سننے کی صلاحیت کو نقصان پہنچ سکتا ہے۔ پڑھائی کے لیے WHO کا مشورہ ہے کہ کلاس روم میں پس منظر کا شور تقریباً 35 dB رہے۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  db_title: "Real sound levels"
+};

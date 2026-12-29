@@ -614,3 +614,23 @@ window.APP_STRINGS = {
     ex_i1: 'فش تھالی', ex_i2: 'ویج تھالی', ex_i3: 'لائم سوڈا'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  ex_group: "Beach trip",
+  ex_i1: "Grilled fish",
+  ex_i2: "Vegetable curry",
+  ph_group_name: "e.g. Weekend trip, Flat 302, Office lunch",
+  ph_title: "e.g. Hotel, Fuel, Dinner",
+  ph_item: "e.g. Pizza",
+  intro: "Share trip, dinner and room costs with friends or family: note who paid, see who owes whom, and settle up with the fewest payments.",
+  privacy: "Everything stays on this device. No account, no upload: your friends’ names and amounts never leave your phone.",
+  hint_items: "List the dishes, choose who had each one, and tax and service charge are shared in the same proportion.",
+  f_gst: "Tax %",
+  gst_hint: "Leave 0 when the prices already include tax.",
+  lbl_gst_n: "Tax {p}%",
+  err_tax: "Tax and service charge must be numbers between 0 and 100.",
+  err_amount_big: "That amount is too large (maximum ₹1 billion).",
+  csv_amount: "Amount",
+  tip_3: "Restaurant bill: type the dishes and tap who had each one. Tax and service charge are shared fairly, and the totals match to the last cent.",
+  tip_4: "Settle up shows the fewest payments. Send a WhatsApp reminder with one tap."
+};

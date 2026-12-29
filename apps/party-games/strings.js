@@ -1477,3 +1477,8 @@ window.APP_STRINGS = {
     help_6: "انتاکشری اور تصویر بناؤ پہچانو میں بھی یہی ٹیمیں چلتی ہیں۔ اسکور اور استعمال ہوئے کارڈ مٹانے کے لیے \"نیا گیم\" دبائیں؛ ٹیموں کے نام رہتے ہیں۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Charades, Draw & Guess, song games and icebreakers for parties, weddings, family evenings and school events: word cards, a round timer and one team scoreboard.",
+  app_title: "Party Games: Charades"
+};

@@ -1148,3 +1148,9 @@ window.APP_STRINGS = {
     w7_t: 'بنیادی قیمت', w7_d: 'معکوس تفاعل کا ایک طے شدہ جواب، جیسے sin⁻¹(1/2) = 30°، نہ کہ 150°۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  inv_note: "Principal values: sin⁻¹, tan⁻¹, cosec⁻¹ give −90° to 90°; cos⁻¹, sec⁻¹ give 0° to 180°; cot⁻¹ gives 0° to 180°.",
+  hd_exact_note: "With a standard angle (30°, 45°, 60°) the answer is also shown exactly, with surds.",
+  problems_title: "Word problems"
+};

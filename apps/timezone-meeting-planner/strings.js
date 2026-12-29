@@ -446,3 +446,8 @@ window.APP_STRINGS = {
     reset_done: 'ڈیفالٹ شہر واپس آ گئے۔', err_time: 'درست تاریخ اور وقت درج کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Plan a meeting across time zones: see the local time in every city, find hours that suit everyone, and share the invite or a calendar file. Everything runs on your device.",
+  tip2: "Type a time and pick the city it belongs to: for example 3 pm in New York shows your own time at once."
+};

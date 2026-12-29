@@ -529,3 +529,14 @@ window.APP_STRINGS.ur = { v_list: 'فہرست',
   aria_table: 'صاف کی گئی کانٹیکٹ فہرست',
   sample_tsv: 'نام\tموبائل\tای میل\tکمپنی\tگروپ\nرمیش کمار\t098765-43210\tramesh@example.com\tکمار کریانہ اسٹور\tگاہک\nپریا شرما\t+91 91234 56789\tpriya@example.com\tشرما ٹیوشن\tگاہک\nرمیش کمار\t9876543210\t\t\tگاہک\nانل مہتا\t9.87654E+09\t\tمہتا ٹریڈرز\tسپلائر\nفاطمہ خان\t98989 89898 / 97979 79797\tfatima@example.com\tخان بوتیک\tگاہک\nراجیش دفتر\t011-23456789\t\tراجیش اینڈ سنز\tسپلائر\nسنیتا دیوی\t12345\t\tدیوی ڈیری\tگاہک'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  suffix_ph: "e.g. (Spring 2027)",
+  opt_title: "Fix capital letters in names (daniel FISHER → Daniel Fisher)",
+  help_2: "Spaces, dashes and brackets are cleaned, and your country code is added to numbers without one. Two numbers in one cell (one / two) become two numbers of the same contact.",
+  help_3: "WhatsApp broadcast: add a prefix like “Offer -”, download the VCF in parts of 256, import on the phone, then make a broadcast list and pick everyone starting with “Offer -”.",
+  paste_ph: "Name    Mobile    Email    Company    Group\nDaniel Fisher    555 010 0123    daniel@example.com    Fisher Books    Customers",
+  sample_tsv: "Name\tMobile\tEmail\tCompany\tGroup\nDaniel Fisher\t555-010-0123\tdaniel@example.com\tFisher Books\tCustomers\nemma baker\t555 010 0145\temma@example.com\tBaker Music School\tCustomers\nDaniel Fisher\t5550100123\t\t\tCustomers\nAnna Carter\t5.5501E+09\t\tCarter Traders\tSuppliers\nFatima Khan\t555 010 0178 / 555 010 0179\tfatima@example.com\tKhan Boutique\tCustomers\nVictor Office\t555 010 0190\t\tVictor and Sons\tSuppliers\nSofia Reed\t12345\t\tReed Dairy\tCustomers",
+  privacy: "Your customer list never leaves this device: nothing is uploaded. You are responsible for protecting your customers’ personal data, so share these files only with people who need them and delete them when the work is done.",
+  cc_hint: "USA and Canada 1 · UK 44 · Australia 61 · India 91 · UAE 971"
+};

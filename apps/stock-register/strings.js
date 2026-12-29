@@ -806,3 +806,11 @@ window.APP_STRINGS = {
     idea3: 'چھوٹا گودام یا ورکشاپ: خام مال آمد، تیار مال روانگی، اکاؤنٹنٹ کے لیے ماہانہ رپورٹ۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  idea1: "Corner shop or pharmacy: daily sales out, weekly purchases in, low-stock order list.",
+  col_gst: "Tax %",
+  f_gst: "Tax %",
+  bad_number: "Please check the numbers: prices, stock, minimum and tax must be 0 or more.",
+  default_gst: "Default tax % for new items"
+};

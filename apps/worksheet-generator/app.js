@@ -84,7 +84,7 @@
 
   /* ---------------- formatting ---------------- */
   function content() { var C = window.APP_CONTENT || {}; return C[EDU.lang] || C.en || { names: [], items: [] }; }
-  function fmtMoney(v) { return '₹' + (v % 1 ? v.toFixed(2) : G.fmtInt(v)); }
+  function fmtMoney(v) { return EDU.cur + (v % 1 ? v.toFixed(2) : G.fmtInt(v)); }
   function fmtTime(m) {
     var h = Math.floor(m / 60), s = (h % 12 || 12) + ':' + ('0' + (m % 60)).slice(-2);
     return t(h < 12 ? 'tm_morning' : h < 16 ? 'tm_afternoon' : h < 20 ? 'tm_evening' : 'tm_night', { t: s });
@@ -153,7 +153,7 @@
         return '<span class="pair">' + unit(t('div_q')) + inp(qi, 0, { w: Math.max(3, q.w + 1), label: label + ' · ' + t('div_q') }) +
           unit(t('div_r')) + inp(qi, 1, { w: 2.5, label: label + ' · ' + t('div_r') }) + '</span>';
     }
-    var pre = a.rs ? unit('₹') : '', post = a.unit === '%' ? unit('%') : a.unit === 'min' ? unit(t('u_min')) : '';
+    var pre = a.rs ? unit(EDU.cur) : '', post = a.unit === '%' ? unit('%') : a.unit === 'min' ? unit(t('u_min')) : '';
     return '<span class="pair" dir="ltr">' + pre + inp(qi, 0, { w: w, label: label, mode: q.neg ? 'text' : 'decimal' }) + post + '</span>';
   }
 

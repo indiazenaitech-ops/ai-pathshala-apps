@@ -16,7 +16,7 @@
       var code = c.charCodeAt(0);
       for (var i = 0; i < ZEROS.length; i++) if (code >= ZEROS[i] && code <= ZEROS[i] + 9) return String(code - ZEROS[i]);
       return c;
-    }).replace(/[−﹣－]/g, '-').replace(/٫/g, '.').replace(/٬/g, ',').replace(/[₹%]/g, '');
+    }).replace(/[−﹣－]/g, '-').replace(/٫/g, '.').replace(/٬/g, ',').replace(/[₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾%]/g, '');
   }
 
   var NUM_RE = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i;

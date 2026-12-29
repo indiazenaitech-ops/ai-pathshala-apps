@@ -247,6 +247,14 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     Checks: `node tools/tests/_vapps.check.mjs [codes]` (whole conversations from disk, about 18,000 checks in seconds; sentences in `tools/tests/vapps-said/`, the hard ones in `_hard.json`: add a sentence there when somebody is
     misunderstood), `node tools/tests/_vapps.check.js` (browser with real downloads); try one by hand: `node tools/tests/_vapps_load.mjs hi "नोट्स" "कल बाज़ार जाना है" "सेव करो"`. No native speaker has read the ten languages, no blind person has tried it yet.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
+- **World version** (29 Dec 2026, the owner's yes; a preview for now): `world/` in English, for visitors outside India. The same tools, not a copy: a visitor
+  chooses a country there (132; kept in `edu.region` on the device, suggested from the device's clock, never looked up), and every tool then writes that country's money, numbers, dates and dialling code.
+  * One place for the name, the switch and the tools that make sense only in India: `WORLD` in `shared/edu.js` (`open: false` = nobody is asked anything in a tool and `world/` is noindex and not in the sitemap; only the owner
+    decides when it opens). In a tool from that list, and on every page that is not a tool, the region has no effect.
+  * Countries `tools/world/regions.js`, texts and categories of the page `tools/world/index.js`, its script `page.js`, the choice `region.js`; built by `tools/build_world.js` (part of `build_all.js`; never edit `world/`, `shared/region.js`,
+    `shared/world.js`).
+  * How a tool takes part: AGENTS.md, "Outside India". A new tool works abroad or goes into the list. Check: `node tools/tests/_world.check.js` (parts `us de gb jp page ask sums use`, two at once; one tool: `--only <slug>`).
+  * Example amounts abroad are rough (`EDU.sample`), never a conversion of somebody's money. Nobody abroad has tried it yet.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -279,6 +287,7 @@ node tools/tests/_words.check.js            # no word runs out of its button (Ta
 node tools/tests/_print_help.check.js       # the help prints where it was written
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
+node tools/tests/_world.check.js --part us  # the tools as a visitor from another country sees them (us, de, gb, jp, page, ask, sums, use)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)

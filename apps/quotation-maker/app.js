@@ -23,7 +23,7 @@
   }
   /* "1,18,000.50" -> whole number of (value x scale), e.g. scale 100 = paise. null = empty, NaN = not a number. */
   function parseScaled(s, scale) {
-    s = asciiDigits(s).replace(/[\s,₹]/g, '').replace(/^rs\.?/i, '');
+    s = asciiDigits(s).replace(/[\s,₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, '').replace(/^rs\.?/i, '');
     if (s === '') return null;
     if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
     var neg = s.charAt(0) === '-';
@@ -50,7 +50,7 @@
     var r = String(Math.floor(p / 100)), ps = p % 100;
     var last = r.slice(-3), rest = r.slice(0, -3);
     if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
-    return (neg ? '-' : '') + last + '.' + pad2(ps);
+    return EDU.local((neg ? '-' : '') + last + '.' + pad2(ps));
   }
   function scaledStr(v, scale) {                                    // thousandths -> "2.5", hundredths -> "18"
     var s = Math.floor(v / scale) + (v % scale ? '.' + String(scale + v % scale).slice(1).replace(/0+$/, '') : '');
@@ -60,11 +60,11 @@
   /* ---------------- the quotation ---------------- */
   function iso(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function today(plus) { var d = new Date(); d.setDate(d.getDate() + (plus || 0)); return iso(d); }
-  function showDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+  function showDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? EDU.abroad ? EDU.dayText(m[1], m[2], m[3]) : m[3] + '-' + m[2] + '-' + m[1] : ''; }
   function blankLine() { return { desc: '', qty: '', unit: '', rate: '', disc: '', gst: '' }; }
   function blankDoc() {
     return { sample: false, biz: { name: '', addr: '', phone: '', email: '', gstin: '', logo: '' }, cust: { name: '', addr: '', phone: '', gstin: '' },
-      no: '', date: today(), valid: today(15), mode: 'intra', round: true, enLabels: false, lines: [blankLine()], terms: '', notes: '' };
+      no: '', date: today(), valid: today(15), mode: EDU.abroad ? 'inter' : 'intra', round: !EDU.abroad, enLabels: false, lines: [blankLine()], terms: '', notes: '' };
   }
   /* clearly made-up sample: no real-looking names, phone numbers or GSTINs */
   function sampleDoc() {
@@ -74,9 +74,9 @@
     d.cust = { name: t('s_cust'), addr: t('s_cust_addr'), phone: '', gstin: '' };
     d.no = 'Q-001';
     d.lines = [
-      { desc: t('s_i1'), qty: '450', unit: t('s_u1'), rate: '18', disc: '5%', gst: '18' },
-      { desc: t('s_i2'), qty: '3', unit: t('s_u2'), rate: '2350', disc: '150', gst: '18' },
-      { desc: t('s_i3'), qty: '1', unit: t('s_u3'), rate: '2499.50', disc: '', gst: '' }
+      { desc: t('s_i1'), qty: '450', unit: t('s_u1'), rate: String(EDU.sample(18)), disc: '5%', gst: EDU.abroad ? '10' : '18' },
+      { desc: t('s_i2'), qty: '3', unit: t('s_u2'), rate: String(EDU.sample(2350)), disc: String(EDU.sample(150)), gst: EDU.abroad ? '10' : '18' },
+      { desc: t('s_i3'), qty: '1', unit: t('s_u3'), rate: EDU.abroad ? String(EDU.sample(2500)) : '2499.50', disc: '', gst: '' }
     ];
     d.terms = t('s_terms'); d.notes = t('s_notes');
     return d;
@@ -169,8 +169,18 @@
     if (v == null) return t(key, vars);
     return String(v).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
   }
+  /* outside India: "One thousand two hundred and 50/100 US dollars" */
+  function sayMoney(n, cents) {
+    var A = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), T = '  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+    function low(x) { return x >= 100 ? A[Math.floor(x / 100)] + ' hundred' + (x % 100 ? ' ' + low(x % 100) : '') : x < 20 ? A[x] : T[Math.floor(x / 10)] + (x % 10 ? '-' + A[x % 10] : ''); }
+    var out = [], v = n; [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']].forEach(function (g) { var k = Math.floor(v / g[0]); if (k) { out.push(low(Math.min(k, 999)) + ' ' + g[1]); v %= g[0]; } });
+    if (v || !out.length) out.push(low(v));
+    var name = EDU.region.cur; try { name = new Intl.NumberFormat('en', { style: 'currency', currency: name, currencyDisplay: 'name', maximumFractionDigits: 0 }).format(n === 1 && !cents ? 1 : 5).replace(/^[\d\s]+/, ''); } catch (e) { }
+    var s = out.join(' ') + (cents ? ' and ' + pad2(cents) + '/100' : '') + ' ' + name; return s.charAt(0).toUpperCase() + s.slice(1);
+  }
   function wordsFor(paise) {
     var lang = docLang(), r = Math.floor(paise / 100), p = paise % 100;
+    if (EDU.abroad) return sayMoney(r, p);
     return tl(p ? 'words_rs_paise' : 'words_rs').replace('{w}', GST_WORDS.say(r, lang)).replace('{p}', GST_WORDS.say(p, lang));
   }
   function signed(p) { return (p > 0 ? '+' : '') + money(p); }
@@ -203,7 +213,7 @@
     h.push('</div>');
 
     h.push('<table><thead><tr><th>' + esc(tl('d_no')) + '</th><th>' + esc(tl('col_desc')) + '</th><th class="r">' + esc(tl('col_qty')) + '</th><th>' + esc(tl('col_unit')) + '</th><th class="r">' + esc(tl('col_rate')) + '</th>' +
-      (R.hasDisc ? '<th class="r">' + esc(tl('col_disc')) + '</th>' : '') + (R.hasGst ? '<th class="r">' + esc(tl('col_gst')) + '</th>' : '') + '<th class="r">' + esc(tl('col_amount')) + ' ₹</th></tr></thead><tbody>');
+      (R.hasDisc ? '<th class="r">' + esc(tl('col_disc')) + '</th>' : '') + (R.hasGst ? '<th class="r">' + esc(tl('col_gst')) + '</th>' : '') + '<th class="r">' + esc(tl('col_amount')) + ' ' + EDU.cur.trim() + '</th></tr></thead><tbody>');
     var k = 0;
     R.lines.forEach(function (o, i) {
       if (!o.ok) return;
@@ -216,12 +226,12 @@
     h.push('</tbody></table>');
 
     h.push('<div class="q-bottom"><div class="q-words"><div class="q-lbl">' + esc(tl('amount_words')) + '</div><div class="w">' + bdi(wordsFor(R.total)) + '</div>');
-    if (R.disc) h.push('<div class="q-small" style="margin-top:6px">' + esc(tl('disc_given', { amt: '@@' })).replace('₹@@', '<bdi dir="ltr">₹' + money(R.disc) + '</bdi>') + '</div>');
+    if (R.disc) h.push('<div class="q-small" style="margin-top:6px">' + esc(tl('disc_given', { amt: '@@' })).replace(/[^\s>:]*\s?@@/, function () { return '<bdi dir="ltr">' + EDU.cur + money(R.disc) + '</bdi>'; }) + '</div>');
     h.push('</div><div class="q-tot"><div><span>' + esc(tl('subtotal')) + '</span><span>' + money(R.sub) + '</span></div>');
     if (R.hasGst && d.mode === 'intra') h.push('<div><span>' + esc(tl('cgst')) + '</span><span>' + money(R.cgst) + '</span></div><div><span>' + esc(tl('sgst')) + '</span><span>' + money(R.sgst) + '</span></div>');
     if (R.hasGst && d.mode === 'inter') h.push('<div><span>' + esc(tl('igst')) + '</span><span>' + money(R.igst) + '</span></div>');
     if (R.roundOff) h.push('<div><span>' + esc(tl('round_off')) + '</span><span>' + signed(R.roundOff) + '</span></div>');
-    h.push('<div class="g"><span>' + esc(tl('grand')) + '</span><span>₹' + money(R.total) + '</span></div></div></div>');
+    h.push('<div class="g"><span>' + esc(tl('grand')) + '</span><span>' + EDU.cur + money(R.total) + '</span></div></div></div>');
 
     if (d.terms.trim()) h.push('<div class="q-sec"><div class="q-lbl">' + esc(tl('terms')) + '</div><div class="q-small">' + bdi(d.terms.trim()) + '</div></div>');
     if (d.notes.trim()) h.push('<div class="q-sec"><div class="q-lbl">' + esc(tl('notes')) + '</div><div class="q-small">' + bdi(d.notes.trim()) + '</div></div>');
@@ -276,17 +286,17 @@
     var R = calc(doc);
     $$('#lines .ln').forEach(function (row, i) {
       var o = R.lines[i] || {};
-      $('.amt', row).textContent = o.ok ? '₹' + money(o.taxable) : '';
+      $('.amt', row).textContent = o.ok ? EDU.cur + money(o.taxable) : '';
       $$('input', row).forEach(function (inp) { if (o.bad && o.bad[inp.dataset.f]) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); });
     });
     var errs = $('#errs'); errs.innerHTML = '';
     R.errors.forEach(function (e) { errs.appendChild(el('p', { text: e })); });
-    $('#tSub').textContent = '₹' + money(R.sub);
-    $('#tC').textContent = '₹' + money(R.cgst); $('#tS').textContent = '₹' + money(R.sgst); $('#tI').textContent = '₹' + money(R.igst);
+    $('#tSub').textContent = EDU.cur + money(R.sub);
+    $('#tC').textContent = EDU.cur + money(R.cgst); $('#tS').textContent = EDU.cur + money(R.sgst); $('#tI').textContent = EDU.cur + money(R.igst);
     $('#rowC').hidden = $('#rowS').hidden = !(R.hasGst && doc.mode === 'intra');
     $('#rowI').hidden = !(R.hasGst && doc.mode === 'inter');
     $('#tR').textContent = signed(R.roundOff); $('#rowR').hidden = !R.roundOff;
-    $('#tTotal').textContent = '₹' + money(R.total);
+    $('#tTotal').textContent = EDU.cur + money(R.total);
     $('#tWords').textContent = wordsFor(R.total);
     $('#sampleBanner').hidden = !doc.sample;
     renderSheet(R);

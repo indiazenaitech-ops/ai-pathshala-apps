@@ -2126,3 +2126,7 @@ window.APP_STRINGS.ur = {
   help_4: 'پلان پرنٹ کر کے پڑھائی کی میز کے پاس لگائیں، یا Google Calendar کے لیے کیلنڈر فائل (.ics) ڈاؤن لوڈ کریں۔ آپ کا پلان صرف اسی ڈیوائس پر محفوظ ہوتا ہے۔',
   help_5: 'کلاس سرگرمی: کلاس ٹیچر ڈیٹ شیٹ بتائیں؛ ہر طالب علم اپنا پلان بنا کر پرنٹ کرے۔ ایک ہفتے بعد جوڑوں میں بات کریں کہ کیا کام آیا اور کیا بدلیں گے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip_food: "Eat light, home-cooked food: vegetables, rice or bread, fruits, nuts. Too much tea, coffee, energy drinks or junk food makes you restless."
+};

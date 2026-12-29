@@ -745,3 +745,7 @@ window.APP_STRINGS.ur = {
   tip5: 'کلاس کی سرگرمی: ہر گروپ کو ایک اصلی چیز دیں (بالٹی، ٹین کا ڈبا، مٹھائی کا ڈبا)۔ وہ اسے ناپیں، حجم کا اندازہ لگائیں اور پھر یہاں جانچیں۔',
   tip6: 'مشق میں ہر بار نئے سوال آتے ہیں۔ ہوم ورک یا کلاس ٹیسٹ کے لیے جوابی کلید والی ورک شیٹ بنائیں۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  ex_circle: "a pizza, a coin, a round park"
+};

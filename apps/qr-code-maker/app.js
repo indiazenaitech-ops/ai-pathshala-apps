@@ -191,9 +191,10 @@
       case 'wa': {
         var raw = asciiDigits(v('num')).trim(), d = raw.replace(/\D/g, ''), msg = String(v('msg')).trim();
         if (!d) { r.missing = 'f_wa_num'; if (raw) r.warns.push('warn_phone'); break; }
+        if (EDU.abroad) d = EDU.phoneAbroad(raw) || d; else {
         if (d.slice(0, 2) === '00') d = d.slice(2);        // 0091 98765 43210: 00 is the international prefix
         if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
-        if (d.length === 10 && raw.charAt(0) !== '+') d = '91' + d;
+        if (d.length === 10 && raw.charAt(0) !== '+') d = '91' + d; }
         if (!/^\d{10,15}$/.test(d)) r.warns.push('warn_phone');
         r.payload = 'https://wa.me/' + d + (msg ? '?text=' + encodeURIComponent(msg) : '');
         r.summary = 'WhatsApp: +' + d;

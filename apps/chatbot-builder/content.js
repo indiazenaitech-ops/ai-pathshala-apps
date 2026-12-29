@@ -361,3 +361,7 @@ window.APP_CONTENT = {
     }
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  window.APP_CONTENT.en = JSON.parse(JSON.stringify(window.APP_CONTENT.en).replace('cash, cheque or UPI', 'cash or card').replace(/15 November/g, '15 May').replace(/5 November/g, '5 May').replace(/kabaddi and kho-kho/g, 'high jump and tug of war').replace(/diwali vacation/g, 'summer break').replace(/Diwali vacation is for 5 days\. /g, ''));
+})();

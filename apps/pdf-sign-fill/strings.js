@@ -1064,3 +1064,10 @@ ur: {
 },
 
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  drop_hint: "or open one from your phone or computer. Offer letter, agreement or application form.",
+  self_help: "Some offices ask for “self attested” copies of ID cards and certificates: write it, sign and date each copy. This adds all three together.",
+  legal_body: "This puts a picture of your signature on the PDF. It is not a certified digital signature. Many offices accept it for everyday papers, but some official papers need a certified one. Check what the receiver needs.",
+  sample_addr: "12 River Street · hr@example.com"
+};

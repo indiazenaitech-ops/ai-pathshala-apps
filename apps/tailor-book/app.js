@@ -6,7 +6,7 @@
   let D = B.clean(store.get('book', null)) || { people: [], orders: [] }, tab = store.get('tab', 'o') === 'c' ? 'c' : 'o', before = null, note = null;
   let C = null, O = null;                                            /* the customer and the order in the open form */
   const save = () => store.set('book', D), uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7), copy = (x) => JSON.parse(JSON.stringify(x));
-  const person = (id) => D.people.find((p) => p.id === id), rs = (n) => '\u2066₹' + new Intl.NumberFormat('en-IN').format(n) + '\u2069', tel = (p) => (p.tel ? '\u2066' + p.tel + '\u2069' : ''), unit = (p) => t(p.unit === 'cm' ? 'cm' : 'inch');
+  const person = (id) => D.people.find((p) => p.id === id), rs = (n) => '\u2066' + EDU.cur + new Intl.NumberFormat(EDU.tag).format(n) + '\u2069', tel = (p) => (p.tel ? '\u2066' + p.tel + '\u2069' : ''), unit = (p) => t(p.unit === 'cm' ? 'cm' : 'inch');
   const nice = (s) => new Intl.DateTimeFormat(EDU.lang + '-IN', { numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s + 'T00:00:00Z'));
   const when = (g) => (g === 0 ? t('today') : g === 1 ? t('tomorrow') : g === -1 ? t('yesterday') : g > 0 ? t('in_n', { n: g }) : t('ago_n', { n: -g }));
   const btn = (text, fn, cls, more) => { const b = el('button', Object.assign({ class: 'btn' + (cls ? ' ' + cls : ''), type: 'button', text }, more)); b.onclick = fn; return b; };

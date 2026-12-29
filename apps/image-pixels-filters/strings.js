@@ -1549,3 +1549,7 @@ window.APP_STRINGS.ur = {
   help_5: 'چیلنج: "میرا فلٹر" ایسا بناؤ جو صرف ترچھی لکیریں ڈھونڈے، اور اسے شکلوں یا ترنگے پر آزماؤ۔',
   help_6: 'اسمارٹ بورڈ پر "پوری اسکرین" استعمال کریں۔ ایک بار کھلنے کے بعد ایپ انٹرنیٹ کے بغیر بھی چلتی ہے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  count_fact: "A 12-megapixel phone photo has about 36 million numbers!"
+};

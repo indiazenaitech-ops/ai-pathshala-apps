@@ -1058,3 +1058,7 @@ window.APP_STRINGS = {
     inside5: 'آسان درستیاں AI نہیں، سیدھا حساب استعمال کرتی ہیں: اندھیرے اور چمکیلے حصوں کو پھیلاتی ہیں، رنگوں کا توازن ٹھیک کرتی ہیں، دانے کم کرتی ہیں اور کنارے شارپ کرتی ہیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  inside2: "The AI model (Swin2SR) has learned from hundreds of thousands of pairs of small and big photos what sharp edges and textures usually look like. It studies small windows of 8 × 8 pixels and draws the most likely details."
+};

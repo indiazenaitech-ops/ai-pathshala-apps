@@ -1033,3 +1033,7 @@ window.APP_STRINGS.ur = {
   inside_title: 'اندر کیا ہو رہا ہے؟ (اسپیسڈ ریپیٹیشن)',
   inside_text: 'ہر کارڈ 5 میں سے کسی ایک بکس میں رہتا ہے۔ نئے اور بھولے ہوئے کارڈ بکس 1 میں رہتے ہیں اور روز آتے ہیں۔ ہر بار یاد رہنے پر کارڈ ایک بکس اوپر جاتا ہے اور زیادہ دنوں بعد لوٹتا ہے: 2 دن، 4 دن، ایک ہفتہ، پھر 2 ہفتے۔ اس سے آپ کا وقت ان چیزوں پر لگتا ہے جو ابھی یاد نہیں، اور بھولنے سے ذرا پہلے یاد کرنے سے یادداشت بہت پکی ہو جاتی ہے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  bulk_ph: "France - Paris\nJapan - Tokyo\nKenya - Nairobi"
+};

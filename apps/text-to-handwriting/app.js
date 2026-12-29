@@ -42,7 +42,7 @@
   EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
 
   function pad(x) { return (x < 10 ? '0' : '') + x; }
-  function today() { var d = new Date(); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function today() { var d = new Date(); return EDU.mdy ? pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear() : pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); }
   function textVal() { return s.text === null ? t('sample_text') : s.text; }
   function headVal() { return s.heading === null ? t('sample_heading') : s.heading; }
   function dateVal() { return s.date === null ? today() : s.date; }

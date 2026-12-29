@@ -12,7 +12,7 @@
   const day = (s) => (/^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) ? s : ''), num = (v) => { const n = Math.round(Number(v)); return n > 0 && n <= 1e8 ? n : 0; };
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const gap = (s, now) => Math.round((Date.parse(s) - Date.parse(iso(now || new Date()))) / 864e5);
-  const phone = (s) => { const n = String(s).replace(/\D/g, '').replace(/^0+/, ''); return n.length === 10 ? '91' + n : n.length > 10 && n.length <= 15 ? n : ''; };
+  const phone = (s) => { if (typeof window !== 'undefined' && window.EDU && EDU.abroad) return EDU.phoneAbroad(s); const n = String(s).replace(/\D/g, '').replace(/^0+/, ''); return n.length === 10 ? '91' + n : n.length > 10 && n.length <= 15 ? n : ''; };
   /* saved or restored data can be anything: keep only what this app understands; null = not a book at all */
   function clean(x) {
     if (!x || typeof x !== 'object' || !Array.isArray(x.people) || !Array.isArray(x.orders)) return null;

@@ -586,7 +586,7 @@
         case 'cost':
           var pw = P([500, 1000, 1500, 2000]), h = P([2, 3]), d = P([10, 15, 30]), rate = P([5, 6, 7, 8]);
           var kwh = pw / 1000 * h * d, cost = kwh * rate;
-          return { type: type, vars: { P: pw, h: h, d: d, rate: rate }, ans: cost, unit: '₹',
+          return { type: type, vars: { P: pw, h: h, d: d, rate: rate }, ans: cost, unit: EDU.cur,
             sol: ['t = ' + nf(h) + ' h × ' + nf(d) + ' = ' + nf(h * d) + ' h', 'E = P × t = ' + nf(pw / 1000) + ' kW × ' + nf(h * d) + ' h = ' + nf(kwh) + ' kWh', nf(kwh) + ' kWh × ₹' + nf(rate) + ' = ₹' + nf(cost)], lab: null };
       }
     }
@@ -597,7 +597,7 @@
     return t('q_' + p.type, v).replace(/(\d) (?=(Ω|V|A|W)(?![A-Za-z]))/g, '$1 ');
   }
   /* number + unit kept together (and left-to-right inside Urdu text) */
-  function ansStr(p) { return '⁦' + (p.unit === '₹' ? '₹' + nf(p.ans) : nf(p.ans) + ' ' + p.unit) + '⁩'; }
+  function ansStr(p) { return '⁦' + (p.unit === EDU.cur ? EDU.cur + nf(p.ans) : nf(p.ans) + ' ' + p.unit) + '⁩'; }
 
   var DIGIT_ZERO = [0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x06F0, 0x0660];
   function parseNum(str) {
@@ -606,7 +606,7 @@
       for (var i = 0; i < DIGIT_ZERO.length; i++) if (c >= DIGIT_ZERO[i] && c <= DIGIT_ZERO[i] + 9) return String(c - DIGIT_ZERO[i]);
       return ch;
     });
-    s = s.replace(/[\s₹]/g, '').replace(/[٫]/g, '.').replace(/[−–]/g, '-').replace(/[÷⁄]/g, '/');
+    s = s.replace(/[\s₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, '').replace(/[٫]/g, '.').replace(/[−–]/g, '-').replace(/[÷⁄]/g, '/');
     /* "R = 40", "I=0.15", "Rs 50": drop a short label in front of the number */
     s = s.replace(/^(rs\.?|inr|[A-Za-zΩ₀-₉]{0,4}=)/i, '');
     if (/^-?[1-9]\d{0,2}(,\d{2,3})+(\.\d+)?/.test(s)) s = s.replace(/,/g, '');   /* 1,440 · 1,44,000 */

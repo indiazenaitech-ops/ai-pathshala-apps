@@ -23,7 +23,7 @@
     var data = {
       status: 'ok', page: 1, total: 3,
       orders: [
-        { id: 5001, date: '2026-09-14', customer: { name: c.names[0], phone: '+91 98765 43210', address: { city: c.cities[0], pin: '411001' } },
+        { id: 5001, date: '2026-09-14', customer: { name: c.names[0], phone: EDU.local('+91 98765 43210'), address: { city: c.cities[0], pin: '411001' } },
           items: [{ name: c.items[0], qty: 2, price: 45 }, { name: c.items[1], qty: 1, price: 120 }], paid: true, coupon: null, tags: ['new', 'upi'] },
         { id: 5002, date: '2026-09-15', customer: { name: c.names[1], phone: '+91 91234 56780', address: { city: c.cities[1], pin: '302001' } },
           items: [{ name: c.items[2], qty: 5, price: 30 }], paid: false, coupon: 'DIWALI10', tags: [] },
@@ -36,7 +36,7 @@
   }
   function sampleCsv() {
     var c = C().contacts;
-    var phones = ['09876543210', '9823012345', '+91 94440 12345', '9988776655', '9814012345', '9437012345'];
+    var phones = EDU.abroad ? ['05550100123', '5550100145', '+' + EDU.region.tel + ' 555 010 0178', '5550100179', '5550100190', '5550100199'] : ['09876543210', '9823012345', '+91 94440 12345', '9988776655', '9814012345', '9437012345'];
     var ages = ['34', '29', '41', '', '38', '45.5'], pins = ['600001', '682001', '226001', '440001', '143001', '751001'];
     var wa = ['true', 'false', 'TRUE', 'true', 'false', 'true'];
     var rows = [c.headers.slice()];

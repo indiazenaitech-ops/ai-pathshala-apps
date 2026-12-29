@@ -318,7 +318,7 @@
     show(EDU.$('#f-a-wrap'), op !== 'missing' && op !== 'notmissing');
     show(EDU.$('#f-b-wrap'), op === 'between');
     EDU.$('#f-a-lbl').textContent = EDU.t(op === 'between' ? 'f_from' : 'f_value');
-    var ph = type === 'date' ? 'DD-MM-YYYY' : '';
+    var ph = type === 'date' ? EDU.mdy ? 'MM/DD/YYYY' : 'DD-MM-YYYY' : '';
     EDU.$('#f-a').placeholder = ph; EDU.$('#f-b').placeholder = ph;
   }
   function addFilter() {

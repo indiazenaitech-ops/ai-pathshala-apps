@@ -1526,3 +1526,9 @@ window.APP_STRINGS = {
     sample_off: '20% رعایت'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  caption_ph: "e.g. Corner Bakery · New Year offer · 20% off",
+  sample_shop: "Corner Bakery",
+  sample_offer: "Weekend special · fresh every morning"
+};

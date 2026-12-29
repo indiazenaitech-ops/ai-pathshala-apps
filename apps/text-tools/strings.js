@@ -2885,3 +2885,8 @@ window.APP_STRINGS = {
   ml: { vw_compare: 'താരതമ്യം ചെയ്യുക' },
   ur: { vw_compare: 'موازنہ کریں' }
 });
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Clean up and change any text in one place: change case, remove extra spaces and duplicate lines, sort lists, find and replace, pull out e-mails, and compare two texts.",
+  case_caps: "Keep short words in capitals (USA, NASA, TV) as they are"
+};

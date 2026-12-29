@@ -1381,3 +1381,18 @@ window.APP_STRINGS = {
     confirm_clear: "فہرست سے ساری پروڈکٹس ہٹا دیں؟"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  mfd_ph: "e.g. Riverside Foods, 12 River Street",
+  app_title: "Barcode & Price Label Maker",
+  intro: "Make price labels with a barcode for your shop or small brand: EAN-13 (check digit added for you) or Code 128, with price, net quantity, batch and maker's details. Print on A4 label sheets or a label roll, or save a PNG.",
+  mrp_label: "Price (₹)",
+  qr_ph: "Website link or text",
+  incl_label: "Show \"(incl. of all taxes)\" after the price",
+  col_mrp: "Price",
+  lb_mrp: "Price",
+  help_2: "To sell through big stores you need your own EAN numbers from GS1 in your country; for your own shop, any Code 128 code like RICE-1KG is enough.",
+  help_3: "Packaged food usually needs the net quantity, a best-before date and the maker's name and address. Leave a box empty if a line does not apply.",
+  err_c128_chars: "Code 128 here takes only English letters, digits and simple symbols.",
+  ean_890: "Numbers starting with 890 belong to companies registered with GS1 in India."
+};

@@ -7,12 +7,13 @@
   var MAX = 1e12, MAX_PACKS = 5, MIN_PACKS = 2;
 
   function defaults() {
+    var S = function (n) { return String(EDU.sample(n)); };
     return {
       tab: 'disc',
-      d: { mode: 'pct', mrp: '1999', pct: '40', extra: '10', flat: '500', paid: '1299' },
-      packs: [{ p: '62', q: '500', u: 'g' }, { p: '115', q: '1', u: 'kg' }],
-      o: { mode: 'bogo', price: '120', x: '2', y: '1', z: '50' },
-      f: { mode: 'trip', unit: 'l', dist: '280', mil: '18', price: '104.5', n: '4', odo1: '12450', odo2: '12890', fuel: '25' }
+      d: { mode: 'pct', mrp: S(1999), pct: '40', extra: '10', flat: S(500), paid: S(1299) },
+      packs: [{ p: S(62), q: '500', u: 'g' }, { p: S(115), q: '1', u: 'kg' }],
+      o: { mode: 'bogo', price: S(120), x: '2', y: '1', z: '50' },
+      f: { mode: 'trip', unit: 'l', dist: '280', mil: '18', price: EDU.abroad ? S(35) : '104.5', n: '4', odo1: '12450', odo2: '12890', fuel: '25' }
     };
   }
   var state;
@@ -77,7 +78,7 @@
     }).replace(/٫/g, '.');
   }
   function num(s) {
-    s = westernDigits(String(s == null ? '' : s)).replace(/[,\s₹%٪٬،]/g, '');
+    s = westernDigits(String(s == null ? '' : s)).replace(/[,\s₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾%٪٬،]/g, '');
     if (s === '') return null;
     if (!/^[-−]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
     return Number(s.replace('−', '-'));
@@ -91,20 +92,20 @@
     if (v > MAX) return 'err_big';
     return '';
   }
-  function n2(x, max) { return Number(x).toLocaleString('en-IN', { maximumFractionDigits: max == null ? 2 : max }); }
+  function n2(x, max) { return Number(x).toLocaleString(EDU.tag, { maximumFractionDigits: max == null ? 2 : max }); }
   function money(x) {
     x = r2(x);
-    return '₹' + x.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2 });
+    return EDU.cur + x.toLocaleString(EDU.tag, { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2 });
   }
   /* a rate below ₹1 (pins, paper cups) keeps up to 4 decimals, so ₹0.03 and ₹0.034 per piece do not both show as ₹0.03 */
   function rate(x) {
-    if (x > 0 && x < 1) return '₹' + x.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    if (x > 0 && x < 1) return EDU.cur + x.toLocaleString(EDU.tag, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
     return money(x);
   }
   /* In Urdu (right to left) keep every run of numbers and maths reading left to right. */
   function T(key, vars) {
     var s = EDU.t(key, vars);
-    if (EDU.lang === 'ur') s = s.replace(/[0-9A-Za-z₹(][0-9A-Za-z₹%÷×=+−.,:()\/ -]*[0-9A-Za-z%)]|[0-9]/g, function (m) { return '⁦' + m + '⁩'; });
+    if (EDU.lang === 'ur') s = s.replace(/[0-9A-Za-z₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾(][0-9A-Za-z₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾%÷×=+−.,:()\/ -]*[0-9A-Za-z%)]|[0-9]/g, function (m) { return '⁦' + m + '⁩'; });
     return s;
   }
   function setText(id, txt) { var e = $('#' + id); e.textContent = txt || ''; e.hidden = !txt; }

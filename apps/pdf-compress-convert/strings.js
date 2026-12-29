@@ -2108,3 +2108,12 @@ window.APP_STRINGS = {
     settings_saved: 'آپ کی سیٹنگز اسی ڈیوائس پر محفوظ رہتی ہیں۔ آپ کی فائلیں کبھی محفوظ نہیں ہوتیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  pw_hint: "The password you use to open the file. Bank statements often use your date of birth or customer number.",
+  i_card: "Real ID-card size (8.56 × 5.4 cm)",
+  u_desc: "Save a copy of your own password-protected PDF (bank statement, payslip) that opens without a password.",
+  tip1: "A form says “PDF under 200 KB”? Choose the file, tap 200 KB and press Compress PDF.",
+  tip2: "Copy of an ID card: photograph the front and the back, open “JPG to PDF”, choose 2 photos per page and real ID-card size, then print or send the PDF.",
+  tip5: "Bank statements often use your date of birth or customer number as the password; the bank’s email says which."
+};

@@ -1297,3 +1297,7 @@ window.APP_STRINGS = {
     how_h: "کیسے کھیلیں اور مشورے"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  p_chai: "Tea and a snack"
+};

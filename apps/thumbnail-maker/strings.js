@@ -531,3 +531,7 @@ window.APP_STRINGS = {
     tip6: 'وہی وعدہ کریں جو ویڈیو میں واقعی ہے۔ کلک بیٹ سے آج کلک ملتے ہیں، مگر کل واچ ٹائم اور بھروسا کم ہوتا ہے۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Make a click-worthy YouTube thumbnail or Shorts cover: your photo, a big headline in your language, one highlighted word, stickers and your channel name. Exports a PNG or JPG under 2 MB."
+};

@@ -9,8 +9,8 @@
   const west = (s) => String(s).replace(/\p{Nd}/gu, (c) => { let z = c.codePointAt(0); while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && z > 48 && c.codePointAt(0) - z < 9) z--; return String(c.codePointAt(0) - z); });
   const count = (v) => Math.min(999, Math.max(1, Math.round(Number(west(v))) || 1));
   /* money is kept in paise; an empty box stays empty */
-  const money = (v) => { const s = west(v === undefined || v === null ? '' : v).replace(/[,\s₹]/g, ''); return s === '' || !/^\d{0,11}(\.\d*)?$/.test(s) || s === '.' ? '' : Math.round(Number(s) * 100); };
-  const paise = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : ''), plain = (v) => (v === '' ? '' : String(v / 100)), rs = (p) => { const s = '₹' + (p / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }); return EDU.lang === 'ur' ? '\u2066' + s + '\u2069' : s; };
+  const money = (v) => { const s = west(v === undefined || v === null ? '' : v).replace(/[,\s₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, ''); return s === '' || !/^\d{0,11}(\.\d*)?$/.test(s) || s === '.' ? '' : Math.round(Number(s) * 100); };
+  const paise = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : ''), plain = (v) => (v === '' ? '' : String(v / 100)), rs = (p) => { const s = EDU.cur + (p / 100).toLocaleString(EDU.tag, { maximumFractionDigits: 2 }); return EDU.lang === 'ur' ? '\u2066' + s + '\u2069' : s; };
 
   /* ---------- the plan ---------- */
   function clean(x) {

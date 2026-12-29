@@ -2450,3 +2450,7 @@ window.APP_STRINGS.ur = {
   tip5: 'کلاس کی سرگرمی: طلبہ سے اپنا پڑھائی ٹائم ٹیبل بنوائیں (نیا ٹائم ٹیبل ← طالب علم کا پڑھائی ٹائم ٹیبل)، پھر خلاصے میں دیکھیں کہ مضامین، کھیل اور آرام میں توازن ہے یا نہیں۔',
   tip6: 'نوٹس بورڈ کے لیے لینڈ اسکیپ میں پرنٹ کریں، یا کلاس کے WhatsApp گروپ کے لیے متن کاپی کریں۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  school_ph: "e.g. Riverside School"
+};

@@ -2342,3 +2342,7 @@ window.APP_STRINGS = {
     made_with: "AI پاٹھ شالہ سے بنایا گیا · {date}"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Plan your own AI project step by step: scope the problem with the 4Ws, plan the data, model and evaluation, check the ethics, then print your canvas."
+};

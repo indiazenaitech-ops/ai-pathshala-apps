@@ -5,9 +5,10 @@
 (function () {
   'use strict';
   var SLUG = 'timezone-meeting-planner';
-  var HOME = 'Asia/Kolkata';
+  /* outside India (world version) home is the place this device's clock is set to */
+  var HOME = EDU.abroad ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' : 'Asia/Kolkata', LABEL = EDU.abroad ? '' : ' IST';
   var MAX_ZONES = 12;
-  var DEFAULT_ZONES = ['America/New_York', 'Europe/London', 'Asia/Dubai'];
+  var DEFAULT_ZONES = ['America/New_York', 'Europe/London', EDU.abroad ? 'Asia/Kolkata' : 'Asia/Dubai'].filter(function (z) { return z !== HOME; });
   var QUICK = ['America/New_York', 'Europe/London', 'Asia/Dubai', 'Asia/Singapore', 'America/Los_Angeles', 'Europe/Berlin', 'Australia/Sydney', 'America/Toronto', 'Asia/Tokyo', 'Asia/Riyadh', 'Asia/Kathmandu'];
   var ABBR = { ist: 'Asia/Kolkata', est: 'America/New_York', edt: 'America/New_York', et: 'America/New_York', cst: 'America/Chicago', cdt: 'America/Chicago', ct: 'America/Chicago', mst: 'America/Denver', mdt: 'America/Denver', pst: 'America/Los_Angeles', pdt: 'America/Los_Angeles', pt: 'America/Los_Angeles', gmt: 'Europe/London', bst: 'Europe/London', cet: 'Europe/Berlin', cest: 'Europe/Berlin', eet: 'Europe/Athens', gst: 'Asia/Dubai', ast: 'Asia/Riyadh', pkt: 'Asia/Karachi', npt: 'Asia/Kathmandu', sgt: 'Asia/Singapore', hkt: 'Asia/Hong_Kong', jst: 'Asia/Tokyo', kst: 'Asia/Seoul', aest: 'Australia/Sydney', aedt: 'Australia/Sydney', awst: 'Australia/Perth', acst: 'Australia/Adelaide', nzst: 'Pacific/Auckland', nzdt: 'Pacific/Auckland', utc: 'UTC', msk: 'Europe/Moscow', sast: 'Africa/Johannesburg', eat: 'Africa/Nairobi', hst: 'Pacific/Honolulu', akst: 'America/Anchorage', brt: 'America/Sao_Paulo', wib: 'Asia/Jakarta', ict: 'Asia/Bangkok' };
   var DURS = [30, 45, 60, 90, 120, 180];
@@ -111,7 +112,7 @@
     var k = locale() + JSON.stringify(opts);
     if (!dtfCache[k]) {
       try { dtfCache[k] = new Intl.DateTimeFormat(locale(), Object.assign({ numberingSystem: 'latn' }, opts)); }
-      catch (e) { dtfCache[k] = new Intl.DateTimeFormat('en-IN', opts); }
+      catch (e) { dtfCache[k] = new Intl.DateTimeFormat(EDU.tag, opts); }
     }
     return dtfCache[k];
   }
@@ -426,10 +427,10 @@
     top.forEach(function (x) {
       var all = x.good === n;
       var li = el('li', { class: all ? 'all' : '' },
-        el('span', { class: 'bt num', text: fmtRange(x.st, x.en, HOME) + ' IST' }),
+        el('span', { class: 'bt num', text: fmtRange(x.st, x.en, HOME) + LABEL }),
         el('span', { class: 'dots', 'aria-hidden': 'true' }, x.rates.map(function (r, i) { return el('span', { class: 'dot ' + RATE[r], title: cityName(c.people[i].tz) }); })),
         el('span', { class: 'bn', text: all ? t('best_all') : t('best_some', { n: EDU.fmt(x.good), total: EDU.fmt(n) }) }),
-        el('button', { type: 'button', class: 'btn btn-sm use', text: t('use_slot'), 'aria-label': t('use_slot') + ': ' + fmtRange(x.st, x.en, HOME) + ' IST', onclick: function () { setSlotIST(c.dayStart, Math.round((x.st - c.dayStart) / MIN)); } }));
+        el('button', { type: 'button', class: 'btn btn-sm use', text: t('use_slot'), 'aria-label': t('use_slot') + ': ' + fmtRange(x.st, x.en, HOME) + LABEL, onclick: function () { setSlotIST(c.dayStart, Math.round((x.st - c.dayStart) / MIN)); } }));
       ul.appendChild(li);
     });
     box.appendChild(ul);
@@ -449,7 +450,7 @@
     return lines.join('\n');
   }
   function shareLink() {
-    var o = { v: 1, d: state.date, t: state.time, z: state.from, u: state.dur, h: [state.home.ws, state.home.we], p: state.zones.map(function (z) { return [z.tz, z.ws, z.we]; }), c: state.h24 ? 1 : 0, n: state.title };
+    var o = { v: 1, d: state.date, t: state.time, z: state.from, u: state.dur, h: [state.home.ws, state.home.we], p: (EDU.abroad ? [[HOME, state.home.ws, state.home.we]] : []).concat(state.zones.map(function (z) { return [z.tz, z.ws, z.we]; })), c: state.h24 ? 1 : 0, n: state.title };
     return siteUrl() + '?s=' + EDU.pack(o) + (EDU.lang !== 'en' ? '&lang=' + EDU.lang : '');
   }
   function renderInvite(c) {

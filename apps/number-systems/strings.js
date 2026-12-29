@@ -1910,3 +1910,7 @@ window.APP_STRINGS = {
     help_5: 'مشق: جماعت 6–8 کے لیے “آسان” اور جماعت 11 کے لیے “مشکل” یا “کسور” چنیں۔ ہوم ورک کے لیے جوابات کی کلید کے ساتھ ورک شیٹ پرنٹ کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  enc_sample: "Hello नमस्ते € 😀"
+};

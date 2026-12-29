@@ -1861,3 +1861,7 @@ window.APP_STRINGS.ur = {
   tip6: 'کھائی کا کنارہ: ٹریننگ کے دوران روبوٹ اکثر گرتا ہے (رینڈم چالیں)، مگر سیکھا ہوا راستہ بالکل کنارے سے جاتا ہے۔ بحث کیجیے: کیا سب سے چھوٹا راستہ ہمیشہ سب سے محفوظ ہوتا ہے؟',
   print_sum: 'سکھائے گئے ایپی سوڈ: {n} · α = {a} · γ = {g} · ε = {e} · قدم کی سزا = {c}'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  l7: "Exploit = use the best move you already know. Explore = try something random and maybe find something better. Like always ordering your favourite snack in the canteen, or trying a new dish. ε decides how often the robot explores."
+};

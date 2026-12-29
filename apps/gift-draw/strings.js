@@ -553,3 +553,7 @@ window.APP_STRINGS = {
     how_h: "استعمال کا طریقہ اور مشورے"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip5: "It also works for New Year, a farewell, a class party or a family get-together."
+};

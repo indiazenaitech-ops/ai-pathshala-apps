@@ -339,3 +339,7 @@
   LANGS.forEach(function (L) { out[L] = {}; Object.keys(S).forEach(function (k) { out[L][k] = S[k][L]; }); });
   window.APP_STRINGS = out;
 })();
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  caption_ph: "For example: Happy New Year!"
+};

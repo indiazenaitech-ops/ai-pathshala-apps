@@ -58,7 +58,7 @@
   function fmtInt(n) {
     var neg = n < 0, s = String(Math.abs(Math.round(n)));
     if (s.length > 3) s = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3);
-    return (neg ? MINUS : '') + s;
+    s = (neg ? MINUS : '') + s; return window.EDU && EDU.local ? EDU.local(s) : s;
   }
   /* scaled integer → decimal string with exactly dp places: (1235, 2) → "12.35" */
   function decStr(i, dp) {

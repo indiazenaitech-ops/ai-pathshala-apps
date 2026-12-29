@@ -170,3 +170,9 @@ window.APP_CONTENT = {
     h: { roll: 'رول نمبر', name: 'نام', gender: 'جنس', dob: 'تاریخ پیدائش', attend: 'حاضری (%)', passed: 'پاس', date: 'تاریخ', bill: 'بل نمبر', item: 'سامان', category: 'زمرہ', qty: 'مقدار', price: 'قیمت (₹)', amount: 'رقم (₹)', payment: 'ادائیگی', state: 'ریاست', region: 'علاقہ', mm: 'ملی میٹر', total: 'کل', month: 'مہینہ', product: 'پروڈکٹ', person: 'سیلز پرسن', height: 'قد (سینٹی میٹر)', weight: 'وزن (کلو)', students: 'طلبہ', marks: 'نمبر', fruit: 'پھل', sales: 'فروخت (₹)', subject: 'مضمون' }
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var E = window.APP_CONTENT.en; E.names = ['Liam', 'Emma', 'Noah', 'Sofia', 'Lucas', 'Amara', 'Oliver', 'Aisha', 'Mateo', 'Mei', 'Omar', 'Hannah', 'David', 'Chloe', 'Leo', 'Ana'];
+  E.states = ['Riverton', 'Hillview', 'Oakdale', 'Lakeside', 'Greenfield', 'Seaport', 'Fairmont', 'Westbrook', 'Palm Bay', 'Eastgate', 'Stonebridge', 'Meadowlands']; E.h.state = 'Town'; E.items = ['Rice', 'Flour', 'Sugar', 'Tea', 'Soap', 'Cooking oil', 'Lentils', 'Biscuits'];
+  E.payments = ['Cash', 'Phone', 'Card']; E.fruits = ['Orange', 'Banana', 'Apple', 'Grapes', 'Pear']; E.subjects = ['Maths', 'Science', 'English', 'Art', 'History']; window.APP_CONTENT = EDU.local(window.APP_CONTENT);
+})();

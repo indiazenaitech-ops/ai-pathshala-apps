@@ -1562,3 +1562,7 @@ window.APP_STRINGS = {
     how6: 'اسمارٹ بورڈ پر ٹیموں میں گراف کوئز کھیلیں، یا ہوم ورک کے لیے ورک شیٹ (جوابی کلید سمیت) پرنٹ کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  w4_e: "Example: two cities are 200 km apart. Done in 2.5 hours, the average speed is 200 ÷ 2.5 = 80 km/h (about 22 m/s)."
+};

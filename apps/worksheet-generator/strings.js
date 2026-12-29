@@ -938,3 +938,7 @@ window.APP_STRINGS = {
     reset_done: 'شروع کی ترتیبات واپس آ گئیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  school_ph: "e.g. Riverside Primary School"
+};

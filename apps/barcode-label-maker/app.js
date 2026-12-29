@@ -19,10 +19,11 @@
   };
   var CUSTOM_DEF = { page: 'a4', w: 48.5, h: 25.4, cols: 4, rows: 10, top: 21.5, left: 8, gx: 0, gy: 0 };
 
+  var RICE = EDU.abroad ? 'Long Grain Rice' : 'Basmati Rice Premium', TEA = EDU.abroad ? ['MT-250-MINT', 'Mint Tea'] : ['MT-250-ELAICHI', 'Masala Tea Elaichi'];
   function sampleItems() {
     return [
-      { id: uid(), type: 'auto', code: '890123456789', name: 'Basmati Rice Premium', mrp: '145', qty: '1 kg', batch: 'B-2610', copies: 10 },
-      { id: uid(), type: 'auto', code: 'MT-250-ELAICHI', name: 'Masala Tea Elaichi', mrp: '120', qty: '250 g', batch: 'T-118', copies: 5 }
+      { id: uid(), type: 'auto', code: '890123456789', name: RICE, mrp: String(EDU.sample(145)), qty: '1 kg', batch: 'B-2610', copies: 10 },
+      { id: uid(), type: 'auto', code: TEA[0], name: TEA[1], mrp: String(EDU.sample(120)), qty: '250 g', batch: 'T-118', copies: 5 }
     ];
   }
   function uid() { return Math.random().toString(36).slice(2, 9); }
@@ -33,7 +34,7 @@
   function load() {
     var g = store.get('state', null);
     var def = {
-      cur: { id: '', type: 'auto', code: '890123456789', name: 'Basmati Rice Premium', mrp: '145', qty: '1 kg', batch: 'B-2610', copies: 1 },
+      cur: { id: '', type: 'auto', code: '890123456789', name: RICE, mrp: String(EDU.sample(145)), qty: '1 kg', batch: 'B-2610', copies: 1 },
       editing: '',
       items: sampleItems(),
       common: { pkd: '', bb: '', fssai: '', mfd: '', qr: '', incl: true },
@@ -100,9 +101,9 @@
     return v;
   }
   function money(v) {
-    var x = parseFloat(String(v).replace(/[,₹\s]/g, ''));
+    var x = parseFloat(String(v).replace(/[,₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾\s]/g, ''));
     if (!isFinite(x) || x < 0) return '';
-    return '₹' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+    return EDU.cur + new Intl.NumberFormat(EDU.tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
   }
   function monthText(v) { var m = /^(\d{4})-(\d{2})$/.exec(v || ''); return m ? m[2] + '/' + m[1] : ''; }
 
@@ -463,7 +464,7 @@
     var n = 0;
     rows.slice(0, 2000).forEach(function (r) {
       function get(k) { return map[k] >= 0 ? String(r[map[k]] == null ? '' : r[map[k]]).trim().replace(/^'(?=[=+\-@\d])/, '') : ''; }
-      var it = cleanItem({ type: 'auto', name: get('name'), code: get('code'), mrp: get('mrp').replace(/[₹,]|rs\.?/gi, '').trim(), qty: get('qty'), batch: get('batch'), copies: get('copies') || 1 });
+      var it = cleanItem({ type: 'auto', name: get('name'), code: get('code'), mrp: get('mrp').replace(/[₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾,]|rs\.?/gi, '').trim(), qty: get('qty'), batch: get('batch'), copies: get('copies') || 1 });
       if (!it.code && !it.name) return;
       S.items.push(it); n++;
     });
@@ -483,9 +484,9 @@
   $('#btnSampleCsv').addEventListener('click', function () {
     EDU.download('labels-sample.csv', EDU.csv.stringify([
       ['name', 'code', 'mrp', 'qty', 'batch', 'copies'],
-      ['Basmati Rice Premium', '890123456789', '145', '1 kg', 'B-2610', '10'],
-      ['Haldi Powder', '8901234567012', '45', '100 g', 'H-07', '5'],
-      ['Masala Tea Elaichi', 'MT-250-ELAICHI', '120', '250 g', 'T-118', '5']
+      [RICE, '890123456789', String(EDU.sample(145)), '1 kg', 'B-2610', '10'],
+      [EDU.abroad ? 'Black Pepper' : 'Haldi Powder', '8901234567012', String(EDU.sample(45)), '100 g', 'H-07', '5'],
+      [TEA[1], TEA[0], String(EDU.sample(120)), '250 g', 'T-118', '5']
     ]), 'text/csv');
   });
   $('#btnClear').addEventListener('click', function () {

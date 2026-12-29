@@ -74,3 +74,9 @@ window.APP_CONTENT = {
     birds: ['مور', 'طوطا', 'چڑیا', 'باز', 'مینا', 'کوئل', 'سارس', 'بلبل', 'ہنس', 'کبوتر', 'بطخ', 'کٹھ پھوڑا']
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var E = window.APP_CONTENT.en;
+  E.names = ["Emma","Liam","Sofia","Noah","Amara","Lucas","Aisha","Oliver","Mei","Mateo","Hannah","Omar","Chloe","David","Priya","Kenji","Ana","Samuel","Zara","Leo"];
+  E.rivers = ["Amazon","Nile","Danube","Rhine","Thames","Ganges","Mississippi","Congo","Mekong","Yangtze","Volga","Zambezi"];
+})();

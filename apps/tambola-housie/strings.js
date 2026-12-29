@@ -916,3 +916,8 @@ window.APP_STRINGS.ur = {
   ml: { vw_tickets: 'ടിക്കറ്റുകൾ', vw_send: 'അയയ്ക്കുക' },
   ur: { vw_tickets: 'ٹکٹ', vw_send: 'بھیجیں' }
 });
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  def_party: "Family Bingo Night",
+  app_title: "Bingo 90 (Housie): Tickets & Caller"
+};

@@ -675,3 +675,7 @@ window.APP_CONTENT = {
     ]
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  window.APP_CONTENT.en = JSON.parse(JSON.stringify(window.APP_CONTENT.en).replace(/Rs 10 lakh/g, '₹1,000,000').replace(/Rs 5 lakh/g, '₹50,000').replace(/Rs 1 lakh/g, '₹10,000').replace(/10 lakh lottery/g, '₹1,000,000 lottery').replace(/Rs (?=[0-9])/g, '₹').replace(/Your KYC is expiring/g, 'Your ID check is expiring').replace(/Nani is/g, 'Grandma is').replace(/Your tiffin is/g, 'Your lunch is').replace(/Love, Mummy/g, 'Love, Mum')); window.APP_CONTENT.en = EDU.local(window.APP_CONTENT.en);
+})();

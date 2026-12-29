@@ -170,3 +170,10 @@ window.APP_CONTENT = {
     body: "آنکھ, انگلی, انگوٹھا, ایڑی, بال, بازو, پیر, پیٹ, پیٹھ, پلک, ٹانگ, ٹخنہ, جبڑا, چہرہ, دانت, دل, دماغ, رخسار, زبان, سر, سینہ, کان, کندھا, کہنی, کمر, کلائی, گردن, گال, گھٹنا, گلا, ماتھا, منہ, ناک, ناخن, ہاتھ, ہونٹ, ہتھیلی"
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var E = window.APP_CONTENT.en, add = { name: 'Adam, Bella, Carlos, Diana, Emma, Felix, Grace, Hannah, Ivan, James, Kate, Lucas, Maria, Noah, Oscar, Paul, Rosa, Sofia, Thomas, Una, Victoria, William, Xavier, Yusuf, Zoe',
+    place: 'Argentina, Berlin, Canada, Denmark, Egypt, France, Ghana, Hungary, Italy, Japan, Kenya, London, Mexico, Norway, Oslo, Paris, Rome, Spain, Tokyo, Uganda, Venice, Warsaw, Yemen, Zambia',
+    food: 'Avocado toast, Burger, Cheese, Doughnut, Egg, Fish and chips, Goulash, Hot dog, Ice cream, Jelly, Kebab, Lasagne, Muffin, Noodles, Omelette, Pizza, Risotto, Soup, Taco, Vegetable soup, Waffle, Yoghurt' };
+  E.name = add.name; E.place = add.place; E.food = add.food;
+})();

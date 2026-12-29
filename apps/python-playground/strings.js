@@ -1509,3 +1509,8 @@ window.APP_STRINGS = {
     if (typeof v === 'string' && v.indexOf('<') < 0) ur[k] = v.replace(RE, wrap);
   });
 })(window.APP_STRINGS.ur);
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Write and run real Python in your browser, with ready examples, input(), pandas and charts. Nothing to install.",
+  ex_ifelse: "if–elif–else: grade"
+};

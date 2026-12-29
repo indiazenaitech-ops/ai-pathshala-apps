@@ -722,3 +722,9 @@ window.APP_STRINGS = {
     tip6: 'NCERT آواز کے باب کے آخر میں کوئز کرائیں۔ اسمارٹ بورڈ پر لہریں دکھانے کے لیے فل اسکرین استعمال کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Make a tone and see its wave, hear beats and echoes, find your hearing range and learn how pitch, loudness and wavelength work.",
+  quiz_title: "Sound quiz",
+  tip6: "Use the Quiz at the end of the chapter on sound. Use Full screen on a smartboard to show the waves."
+};

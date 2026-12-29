@@ -1370,3 +1370,10 @@ window.APP_STRINGS = {
     help_6: 'کلاس کی سرگرمی: اسمارٹ بورڈ پر فل اسکرین میں مشق کا ایک تعامل دکھائیں۔ ٹیمیں 2 منٹ میں کاغذ پر اسے متوازن کریں، پھر ایک ٹیم اپنے مراحل سمجھائے۔ ہوم ورک کے لیے ورک شیٹ پرنٹ کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Balance any chemical equation step by step, count the atoms on both sides, and practise 15 common reactions.",
+  tab_practice: "Practice",
+  help_3: "Read \"How it is solved\": the app writes one equation for each element and solves them. Compare it with the hit-and-trial method in your textbook.",
+  help_5: "Practice has 15 common school reactions. Fill the boxes, press Check, use Hint when stuck, and name the type of reaction."
+};

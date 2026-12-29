@@ -13,7 +13,7 @@
   var RTL_RE = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
   var INDIC_RE = /[ऀ-෿]/;
   var EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji"';
-  var SAMPLE_PHONE = '+91 98765 43210';
+  var SAMPLE_PHONE = EDU.local('+91 98765 43210');
   var PREVIEW_MAX = 1500;
   var TEXT_FIELDS = ['heading', 'invite', 'n1', 'join', 'n2', 'sub', 'closing', 'family', 'schedule'];
   var SYM_DEFAULT = { wedding: 'ganesh', engagement: 'ganesh', reception: 'none', birthday: 'none', anniversary: 'none', housewarming: 'ganesh',
@@ -96,7 +96,7 @@
     if (!hm || !/^\d{2}:\d{2}/.test(hm)) return '';
     var dt = new Date(2026, 0, 1, +hm.slice(0, 2), +hm.slice(3, 5)), s;
     var o = { hour: 'numeric', minute: '2-digit' };
-    try { s = new Intl.DateTimeFormat(localeTag(lang), o).format(dt); } catch (e) { s = new Intl.DateTimeFormat('en-IN', o).format(dt); }
+    try { s = new Intl.DateTimeFormat(localeTag(lang), o).format(dt); } catch (e) { s = new Intl.DateTimeFormat(EDU.tag, o).format(dt); }
     /* "7:00 PM" stays in that order inside an Urdu (right-to-left) line */
     return lang === 'ur' ? '⁦' + s + '⁩' : s;
   }
@@ -778,7 +778,7 @@
   function renderDrafts() {
     var box = $('#draftList'), list = drafts(); box.textContent = '';
     if (!list.length) { box.appendChild(el('p', { class: 'small muted mb0', text: t('drafts_none') })); return; }
-    var fmt; try { fmt = new Intl.DateTimeFormat(localeTag(EDU.lang), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { fmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' }); }
+    var fmt; try { fmt = new Intl.DateTimeFormat(localeTag(EDU.lang), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { fmt = new Intl.DateTimeFormat(EDU.tag, { day: 'numeric', month: 'short' }); }
     list.forEach(function (d) {
       var occName = defaults(d.state && d.state.occ || 'wedding', EDU.lang).name;
       box.appendChild(el('div', { class: 'draft-row', dataset: { id: d.id } },

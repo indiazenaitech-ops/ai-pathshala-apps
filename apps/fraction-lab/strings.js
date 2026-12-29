@@ -2162,3 +2162,8 @@ window.APP_STRINGS = {
     tip6: 'مشق: سوالوں کی قسمیں اور درجہ چنیں، یا گھر کے کام کے لیے جوابات کے ساتھ 20 سوالوں کی ورک شیٹ پرنٹ کریں۔ اسکور صرف اسی آلے پر محفوظ ہوتے ہیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  sq_paise: "₹1 = 100 cents. What fraction of ₹1 is {n} cents?",
+  paise_how: "There are 100 cents in ₹1."
+};

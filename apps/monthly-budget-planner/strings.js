@@ -325,3 +325,7 @@ window.APP_STRINGS = {
     tip4: "وقتاً فوقتاً بیک اپ فائل محفوظ کرتے رہیں۔ براؤزر کا ڈیٹا مٹ جائے تو اس ڈیوائس کا بجٹ ختم ہو جاتا ہے۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  cat_emi: "Loan payment"
+};

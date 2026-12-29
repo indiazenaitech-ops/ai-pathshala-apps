@@ -349,3 +349,7 @@ window.APP_CONTENT.ur = { items: {
   street_light: { name: "اندھیرا ہونے پر خود جلنے والی اسٹریٹ لائٹ", why: "ایک روشنی کا سینسر اور ایک پکا اصول: اندھیرا یعنی چالو۔ صرف سینسر ہونے سے کوئی چیز AI نہیں بن جاتی۔" },
   weighing_scale: { name: "دکان کا ڈیجیٹل ترازو", why: "سینسر وزن ناپتا ہے اور ایک مقررہ فارمولا نمبر دکھاتا ہے۔ یہ نہ کبھی سیکھتا ہے، نہ اندازہ لگاتا ہے۔" }
 } };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var f = window.APP_CONTENT.en, k = f.fraud ? f : Object.keys(f).map(function (x) { return f[x]; }).filter(function (x) { return x && x.fraud; })[0]; k.fraud.name = 'Bank fraud alert on card payments';
+})();

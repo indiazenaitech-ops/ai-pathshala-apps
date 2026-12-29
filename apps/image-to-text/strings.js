@@ -997,3 +997,11 @@ window.APP_STRINGS.ur = {
   storage_clear: 'محفوظ زبانیں مٹائیں', confirm_storage_clear: 'محفوظ کیا ہوا زبان کا ڈیٹا مٹا دیں؟ اگلی بار استعمال کرنے پر یہ دوبارہ ڈاؤن لوڈ ہوگا۔',
   storage_cleared: 'محفوظ کیا ہوا زبان کا ڈیٹا مٹا دیا گیا۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  privacy_body: "ID cards, bills, notices and contracts are read inside your browser. Nothing is uploaded, unlike most free OCR websites.",
+  lang_hint: "Pick every language on the page, up to 3.",
+  honest_good: "Works well: printed English and Hindi, clear scans and screenshots.",
+  tip2: "Pick the languages that are really on the page; each extra language makes it slower.",
+  ideas_body: "Type up old letters and notices in minutes, copy text from screenshots and WhatsApp images, turn printed price lists into Excel, save a pile of visiting cards after a trade fair, or pull quotes from a book for a social media post. Private papers such as ID cards, bills and agreements stay on your device, so you can even switch on airplane mode after the first use."
+};

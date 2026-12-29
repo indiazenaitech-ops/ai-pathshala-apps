@@ -1309,3 +1309,7 @@ ur: {
   how6: 'اساتذہ: مشق ٹیب سے ورک شیٹ چھاپیں (10 سوال + جوابی کلید)۔ سب کچھ آف لائن چلتا ہے، کچھ بھی اپ لوڈ نہیں ہوتا۔'
 }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Type an equation and see every step, the way you would write it in your notebook: linear equations, pairs of linear equations and quadratic equations, with a check at the end."
+};

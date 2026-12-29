@@ -298,7 +298,7 @@
     $('#stage-title').textContent = t('st' + s);
     var en = $('#stage-en');
     en.hidden = EDU.lang === 'en';
-    en.textContent = 'CBSE: ' + EN_TERMS[s];
+    en.textContent = (EDU.abroad ? '' : 'CBSE: ') + EN_TERMS[s];
     $('#stage-desc').textContent = t('st' + s + '_d');
     $('#btn-prev').disabled = s === 1;
     $('#btn-next').hidden = s === STEPS;

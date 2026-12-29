@@ -1874,3 +1874,9 @@ window.APP_STRINGS = {
     tip6: 'کوئی بھی نتیجہ "نتیجہ کاپی کریں" یا "WhatsApp" سے سادہ ٹیکسٹ میں والدین، طلبہ یا ساتھیوں کو بھیجیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  c_name_ph: "e.g. Exam, holiday, wedding",
+  c_empty: "No saved events yet. Add exam dates, holidays, bills or birthdays.",
+  tip5: "Countdown: save exam dates, holidays, bills or birthdays in the list and see how many days are left at a glance."
+};

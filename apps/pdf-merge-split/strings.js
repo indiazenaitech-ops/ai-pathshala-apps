@@ -2137,3 +2137,12 @@ window.APP_STRINGS = {
     reset_help: '“ری سیٹ” سارے صفحے ہٹا دیتا ہے اور ہر سیٹنگ پہلے جیسی کر دیتا ہے۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  privacy_body: "ID cards, bank statements, payslips and contracts are processed right here in your browser. Nothing is uploaded, and nothing is kept after you close this page.",
+  kyc_title: "Copy of an ID card",
+  kyc_help: "Before you hand over a copy of your passport or ID card, write on it who it is for and the date. Then nobody can reuse the copy somewhere else.",
+  kyc_org_ph: "e.g. City Bank",
+  tip4: "ID copy: add photos of the front and back, turn on the ID watermark with the name of the bank or office and today’s date, and save one PDF.",
+  tip5: "Office work: join an invoice, its receipt and the payment screenshot into one PDF before emailing, or add page numbers to a contract."
+};

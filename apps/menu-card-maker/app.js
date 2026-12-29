@@ -32,7 +32,7 @@
       cats: cats, items: items, design: DESIGNS.indexOf(m.design) >= 0 ? m.design : 'classic', layout: LAYOUTS.indexOf(m.layout) >= 0 ? m.layout : 'a4-1' };
   }
   function sampleMenu(name) {
-    var C = CONTENT[EDU.lang] || CONTENT.en, m = { id: uid(), name: name || t('menu_default_name'), biz: { name: C.biz.name, tagline: C.biz.tagline, address: C.biz.address, phone: '98765 43210', fssai: '', gst: true, upi: '', waQr: true, link: '', note: '', logo: '' },
+    var C = CONTENT[EDU.lang] || CONTENT.en, m = { id: uid(), name: name || t('menu_default_name'), biz: { name: C.biz.name, tagline: C.biz.tagline, address: C.biz.address, phone: EDU.local('98765 43210'), fssai: '', gst: true, upi: '', waQr: true, link: '', note: '', logo: '' },
       cats: [], items: [], design: 'classic', layout: 'a4-1' };
     fillSample(m);
     return cleanMenu(m);
@@ -56,8 +56,8 @@
 
   /* ---------------- helpers ---------------- */
   function isRtl() { return document.documentElement.dir === 'rtl'; }
-  function fmtPrice(n) { return '₹' + EDU.fmt(n, { maximumFractionDigits: 2 }); }
-  function phoneDigits(p) { var d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; if (d.length === 12 && d.slice(0, 2) === '91') return d; if (d.length === 11 && d[0] === '0') return '91' + d.slice(1); return d.length >= 8 ? d : ''; }
+  function fmtPrice(n) { return EDU.cur + EDU.fmt(n, { maximumFractionDigits: 2 }); }
+  function phoneDigits(p) { if (EDU.abroad) return EDU.phoneAbroad(p); var d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; if (d.length === 12 && d.slice(0, 2) === '91') return d; if (d.length === 11 && d[0] === '0') return '91' + d.slice(1); return d.length >= 8 ? d : ''; }
   function upiOk(u) { return /^[a-z0-9._-]{2,}@[a-z][a-z0-9.-]{1,}$/i.test(u); }
   function upiLink(m) { var b = m.biz; return 'upi://pay?pa=' + encodeURIComponent(b.upi) + '&pn=' + encodeURIComponent((b.name || 'Menu').slice(0, 40)) + '&cu=INR&tn=' + encodeURIComponent(t('upi_note', { name: b.name || '' }).slice(0, 50)); }
   function waLink(m) { var d = phoneDigits(m.biz.phone); return d ? 'https://wa.me/' + d + '?text=' + encodeURIComponent(t('wa_order_msg', { name: m.biz.name || '' })) : ''; }
@@ -332,7 +332,7 @@
     var m = cur(); ui.designList.innerHTML = '';
     DESIGNS.forEach(function (d) {
       ui.designList.appendChild(el('button', { type: 'button', class: 'dchip', dataset: { design: d }, 'aria-pressed': m.design === d ? 'true' : 'false', onclick: function () { m.design = d; save(); renderDesign(); renderPreview(); } },
-        el('span', { class: 'sw', style: { background: SW[d][0], color: SW[d][1] }, text: '₹' }), el('span', { text: t('d_' + d) })));
+        el('span', { class: 'sw', style: { background: SW[d][0], color: SW[d][1] }, text: EDU.cur }), el('span', { text: t('d_' + d) })));
     });
     ui.layoutSeg.innerHTML = '';
     LAYOUTS.forEach(function (l) {

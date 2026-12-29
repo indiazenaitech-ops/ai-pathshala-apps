@@ -9,7 +9,7 @@
   /* the draw: kept folded so that a look at the saved data does not give it away */
   function load() { const d = obj(EDU.unpack(String(store.get('d', '') || '')) || {}), n = Array.isArray(d.n) ? d.n.map((x) => str(x, 40)) : [], to = Array.isArray(d.to) ? d.to : []; if (n.length < 3 || to.length !== n.length || new Set(to).size !== n.length || !to.every((x, i) => Number.isInteger(x) && x >= 0 && x < n.length && x !== i)) return null; return { n, to, sent: n.map((_, i) => !!(d.sent || [])[i]), seen: n.map((_, i) => !!(d.seen || [])[i]) }; }
   let D = load(); const keep = () => store.set('p', P), keepD = () => (D ? store.set('d', EDU.pack(D)) : store.remove('d'));
-  const date = (s) => new Intl.DateTimeFormat(EDU.lang + '-IN', { numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s + 'T00:00:00Z')), money = (n) => '\u2066₹' + new Intl.NumberFormat('en-IN').format(n) + '\u2069';
+  const date = (s) => new Intl.DateTimeFormat(EDU.lang + '-IN', { numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s + 'T00:00:00Z')), money = (n) => '\u2066' + EDU.cur + new Intl.NumberFormat(EDU.tag).format(n) + '\u2069';
 
   /* ---------- the secret, on its own link or on the phone that goes round ---------- */
   const inside = (x) => el('div', { class: 'inside' }, el('p', { text: t('give', { name: x.f }) }), el('p', { class: 'who no-i18n', text: x.t }), ...[x.p, x.b ? t('bud', { a: money(x.b) }) : '', x.d ? t('day', { d: date(x.d) }) : '', x.m].filter(Boolean).map((s) => el('p', { class: 'more no-i18n', text: s })), el('p', { class: 'muted', text: '🤫 ' + t('secret') }));

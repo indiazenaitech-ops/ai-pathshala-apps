@@ -36,7 +36,7 @@ const common = () => {
     const sb = { window: {}, document: { currentScript: null, addEventListener() { }, documentElement: { setAttribute() { }, getAttribute() { }, classList: { toggle() { } } } }, navigator: {}, location: { search: '' }, URLSearchParams, matchMedia: () => ({ matches: false, addEventListener() { } }) };
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'shared', 'edu.js'), 'utf8').replace(/document\.currentScript[^;]*;/, 'null;'), sb);
     COMMON = sb.window.EDU.COMMON || {};
-  } catch (e) { COMMON = {}; }
+  } catch (e) { throw new Error('shared/edu.js does not load in the page builders, every page would lose its shared words: ' + e.message); }
   return COMMON;
 };
 /* a string of the home table in one language (then the shell's strings), English when that language does not have it yet */

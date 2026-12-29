@@ -2270,3 +2270,7 @@ window.APP_STRINGS = {
     frac_none: "اس جواب کا کوئی سادہ کسر نہیں ہے۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  st_note: "Population SD (σ) divides by n. Sample SD (s) divides by n − 1."
+};

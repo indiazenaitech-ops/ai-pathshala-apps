@@ -3,7 +3,7 @@
   'use strict';
   const H = window.HOMEMAT, store = EDU.store('home-materials'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), JOBS = ['paint', 'tiles', 'wall', 'plaster', 'slab'];
   EDU.init({ slug: 'home-materials', title: 'app_title', waKey: 'shell_wa_tool' });
-  const str = (s, n) => String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n), ltr = (s) => '\u2066' + s + '\u2069', nf = (n, d) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: d || 0 }).format(n), rs = (n) => ltr('₹' + nf(n));
+  const str = (s, n) => String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n), ltr = (s) => '\u2066' + s + '\u2069', nf = (n, d) => new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: d || 0 }).format(n), rs = (n) => ltr(EDU.cur + nf(n));
   const D0 = { job: 'paint', unit: 'ft', l: 12, w: 10, h: 10, doors: 1, wins: 1, ceil: false, cov: 130, size: '600x600', tl: 600, tw: 600, per: 4, extra: 10, brick: 'mod', full: false, wmix: 6, pt: 12, pmix: 6, both: false, st: 100, grade: '20' };
   const OPT = { size: ['300x300', '300x450', '300x600', '400x400', '600x600', '800x800', '600x1200', 'own'], wmix: [4, 5, 6], pmix: [3, 4, 5, 6], pt: [12, 15, 20], st: [100, 125, 150], grade: ['20', '15'], brick: ['mod', 'trad'], full: [false, true], unit: ['ft', 'm'] };
   const NUM = ['l', 'w', 'h', 'doors', 'wins', 'cov', 'tl', 'tw', 'per', 'extra'], BOOL = ['ceil', 'both'], num = (v) => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) && n >= 0 && n < 1e6 ? n : 0; };

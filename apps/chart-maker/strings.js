@@ -901,3 +901,9 @@ window.APP_STRINGS = {
     confirm_clear: 'ٹیبل خالی کریں؟'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip_4: "Office idea: paste monthly sales, choose bar or line, format as ₹ or thousand/million and download a 1200×675 PNG for slides or a 1080×1080 one for WhatsApp and Instagram.",
+  fmt_lakh: "Thousand / million (K, M, B)",
+  fmt_inr: "Money (₹)"
+};

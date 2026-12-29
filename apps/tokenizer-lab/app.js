@@ -306,7 +306,7 @@
   }
 
   function renderBytes() {
-    var def = 'A' + (EDU.lang === 'en' ? C.en.letter : content(EDU.lang).letter) + '₹😊';
+    var def = 'A' + (EDU.lang === 'en' ? C.en.letter : content(EDU.lang).letter) + (EDU.abroad ? '€' : '₹') + '😊';
     var s = state.bytesDemo === null ? def : state.bytesDemo;
     if (document.activeElement !== byteEl && byteEl.value !== s) byteEl.value = s;
     var body = $('#byte-body'), chars = Array.from(s).slice(0, 24), total = 0;

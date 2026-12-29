@@ -564,7 +564,7 @@
   var SCRIPT_RANGES = [[0x0900, 0x097F, 'deva'], [0xA8E0, 0xA8FF, 'deva'], [0x1CD0, 0x1CFF, 'deva'], [0x0980, 0x09FF, 'beng'], [0x0A00, 0x0A7F, 'guru'],
     [0x0A80, 0x0AFF, 'gujr'], [0x0B00, 0x0B7F, 'orya'], [0x0B80, 0x0BFF, 'taml'], [0x0C00, 0x0C7F, 'telu'], [0x0C80, 0x0CFF, 'knda'],
     [0x0D00, 0x0D7F, 'mlym'], [0x0600, 0x06FF, 'arab'], [0x0750, 0x077F, 'arab'], [0xFB50, 0xFDFF, 'arab'], [0xFE70, 0xFEFF, 'arab']];
-  var SAMPLES = ['Hello', 'नमस्ते', 'নমস্কার', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'નમસ્તે', 'ନମସ୍କାର', 'வணக்கம்', 'నమస్తే', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'آداب', '₹ 100 😀'];
+  var SAMPLES = ['Hello', 'नमस्ते', 'নমস্কার', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'નમસ્તે', 'ନମସ୍କାର', 'வணக்கம்', 'నమస్తే', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'آداب', (EDU.abroad ? '€' : '₹') + ' 100 😀'];
   var MATRA = { en: 'कि', hi: 'कि', mr: 'कि', bn: 'কি', pa: 'ਕਿ', gu: 'કિ', or: 'କି', ta: 'கி', te: 'కి', kn: 'ಕಿ', ml: 'കി', ur: 'کِ' };
   var PFX = { 1: [1], 2: [3, 2], 3: [4, 2, 2], 4: [5, 2, 2, 2] };          /* UTF-8 marker bits per byte */
   var SPLIT = { 1: [7], 2: [5, 6], 3: [4, 6, 6], 4: [3, 6, 6, 6] };       /* code-point bits per byte */
@@ -663,7 +663,7 @@
     $('#matra-note').textContent = t('matra_note', { x: ex, parts: Array.from(ex).map(function (c) { var cp = c.codePointAt(0); return glyph(c, cp) + ' (' + uPlus(cp) + ')'; }).join(' + ') });
   }
   function renderRules() {
-    var rows = [['U+0000 – U+007F', 1, 'A 7 @'], ['U+0080 – U+07FF', 2, 'é ب'], ['U+0800 – U+FFFF', 3, 'क க ₹'], ['U+10000 – U+10FFFF', 4, '😀']];
+    var rows = [['U+0000 – U+007F', 1, 'A 7 @'], ['U+0080 – U+07FF', 2, 'é ب'], ['U+0800 – U+FFFF', 3, EDU.abroad ? 'क க €' : 'क க ₹'], ['U+10000 – U+10FFFF', 4, '😀']];
     var body = $('#utf8-rules tbody'); body.innerHTML = '';
     rows.forEach(function (r) {
       body.appendChild(el('tr', { style: r[1] === 3 ? { background: 'var(--accent-soft)' } : null },

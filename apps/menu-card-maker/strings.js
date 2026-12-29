@@ -590,3 +590,13 @@ window.APP_STRINGS = {
     fssai_note: 'FSSAI قواعد (اکتوبر 2026، ہاتھ سے جانچے گئے): لائسنس نمبر مینو کارڈ پر دکھانا چاہیے، اور ویج / نان ویج نشانات ہرا دائرہ اور بھوری تکون ہیں۔ اپنے کاروبار کے لیے FSSAI کا تازہ نوٹس ضرور دیکھیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  ph_biz: "e.g. Riverside Kitchen",
+  intro: "Make a printed menu card, a WhatsApp status menu image or a \"Scan for menu\" poster for your restaurant, café, canteen, food truck or bakery, with vegetarian marks.",
+  privacy: "Everything stays on this device. Your menu, logo and phone number are never uploaded.",
+  chk_gst: "Show \"All prices include tax\"",
+  m_gst_incl: "All prices include tax.",
+  tip_2: "Vegetarian dishes have a green circle in a green square, other dishes a brown triangle in a brown square. Mark \"Out of stock\" instead of deleting a dish for the day.",
+  tip_3: "Add your phone number for an \"Order on WhatsApp\" QR. It works offline; the QR is drawn on your device."
+};

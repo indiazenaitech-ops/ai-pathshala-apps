@@ -615,3 +615,7 @@ window.APP_CONTENT = {
     ]
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  window.APP_CONTENT = EDU.local(window.APP_CONTENT);
+})();

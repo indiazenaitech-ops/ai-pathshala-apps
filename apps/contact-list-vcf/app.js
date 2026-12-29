@@ -10,11 +10,11 @@
 
   var ROLES = ['name', 'last', 'phone', 'phone2', 'email', 'company', 'label', 'note'];
   var PAGE = 150;
-  var DEFAULTS = { cc: '91', titleCase: true, dedupe: true, landline: true, intl: true, prefix: '', suffix: '', splitN: 256, fname: 'contacts' };
+  var DEFAULTS = { cc: EDU.region.tel, titleCase: true, dedupe: true, landline: true, intl: true, prefix: '', suffix: '', splitN: 256, fname: 'contacts' };
 
   function loadOpts() {
     var o = Object.assign({}, DEFAULTS, store.get('opts', {}) || {});
-    o.cc = String(o.cc || '').replace(/\D/g, '').slice(0, 4) || '91';
+    o.cc = String(o.cc || '').replace(/\D/g, '').slice(0, 4) || EDU.region.tel;
     o.splitN = EDU.clamp(parseInt(o.splitN, 10) || 256, 1, 100000);
     o.prefix = String(o.prefix || '').slice(0, 30); o.suffix = String(o.suffix || '').slice(0, 30);
     o.fname = String(o.fname || 'contacts').slice(0, 40);
@@ -597,7 +597,7 @@
   bindCheck('#opt-title', 'titleCase'); bindCheck('#opt-dedupe', 'dedupe'); bindCheck('#opt-landline', 'landline'); bindCheck('#opt-intl', 'intl');
   $('#cc').value = opts.cc;
   $('#cc').addEventListener('input', function () {
-    opts.cc = asciiDigits(this.value).replace(/\D/g, '').slice(0, 4) || '91'; saveOpts();
+    opts.cc = asciiDigits(this.value).replace(/\D/g, '').slice(0, 4) || EDU.region.tel; saveOpts();
     clearTimeout(timer); timer = setTimeout(function () { if (S.rows.length) startJob(); }, 300);
   });
   var optTimer = null;

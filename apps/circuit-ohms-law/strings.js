@@ -2018,3 +2018,7 @@ window.APP_STRINGS = {
     tip6: "نقطے صرف سمت دکھاتے ہیں اور رو کا موازنہ کرتے ہیں۔ اصلی الیکٹران بہت آہستہ سرکتے ہیں (ایک سیکنڈ میں ایک ملی میٹر سے بھی کم)۔ اسمارٹ بورڈ پر فل اسکرین بٹن استعمال کریں۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip4: "Classroom activity: in the V–I experiment, take readings with 1, 2, 3 and 4 cells, plot the graph and find R from its slope. Give each group a mystery wire and see whose answer is closest."
+};

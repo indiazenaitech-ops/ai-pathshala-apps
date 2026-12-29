@@ -197,14 +197,15 @@
   var NFC = {};
   function nf(v, d) {
     d = d || 0;
-    var f = NFC[d] || (NFC[d] = new Intl.NumberFormat('en-IN', { maximumFractionDigits: d, minimumFractionDigits: 0 }));
+    var f = NFC[d] || (NFC[d] = new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: d, minimumFractionDigits: 0 }));
     return f.format(v);
   }
-  function rs(v) { v = Math.round(v); return (v < 0 ? '−' : '') + '₹' + nf(Math.abs(v)); }
+  function rs(v) { v = Math.round(v); return (v < 0 ? '−' : '') + EDU.cur + nf(Math.abs(v)); }
   function pc(v, d) { return nf(v, d === undefined ? 2 : d) + '%'; }
   function trimNum(v, d) { return nf(Math.round(v * Math.pow(10, d)) / Math.pow(10, d), d); }
   function words(v) {
     var a = Math.abs(v);
+    if (EDU.abroad) return a >= 1e9 ? trimNum(v / 1e9, 2) + ' billion' : a >= 1e6 ? trimNum(v / 1e6, 2) + ' million' : a >= 1e3 ? trimNum(v / 1e3, 2) + ' thousand' : '';
     if (a >= 1e7) return t('w_cr', { n: trimNum(v / 1e7, 2) });
     if (a >= 1e5) return t('w_l', { n: trimNum(v / 1e5, 2) });
     if (a >= 1e3) return t('w_k', { n: trimNum(v / 1e3, 2) });
@@ -212,12 +213,13 @@
   }
   function short(v) {
     var a = Math.abs(v);
+    if (EDU.abroad && a >= 1e3) return EDU.cur + (a >= 1e12 ? trimNum(v / 1e12, 1) + 'T' : a >= 1e9 ? trimNum(v / 1e9, 1) + 'B' : a >= 1e6 ? trimNum(v / 1e6, a >= 1e8 ? 0 : 2) + 'M' : trimNum(v / 1e3, 1) + 'K');
     /* 1 lakh crore and above: "₹5.1L Cr" / "₹5.1 लाख करोड़" keeps chart labels short */
-    if (a >= 1e12) return '₹' + t('s_l', { n: trimNum(v / 1e12, a >= 1e14 ? 0 : 1) }) + ' ' + plain(t('s_cr', { n: '' })).trim();
-    if (a >= 1e7) return '₹' + t('s_cr', { n: trimNum(v / 1e7, a >= 1e9 ? 0 : 2) });
-    if (a >= 1e5) return '₹' + t('s_l', { n: trimNum(v / 1e5, 1) });
-    if (a >= 1e3) return '₹' + t('s_k', { n: trimNum(v / 1e3, 1) });
-    return '₹' + nf(v);
+    if (a >= 1e12) return EDU.cur + t('s_l', { n: trimNum(v / 1e12, a >= 1e14 ? 0 : 1) }) + ' ' + plain(t('s_cr', { n: '' })).trim();
+    if (a >= 1e7) return EDU.cur + t('s_cr', { n: trimNum(v / 1e7, a >= 1e9 ? 0 : 2) });
+    if (a >= 1e5) return EDU.cur + t('s_l', { n: trimNum(v / 1e5, 1) });
+    if (a >= 1e3) return EDU.cur + t('s_k', { n: trimNum(v / 1e3, 1) });
+    return EDU.cur + nf(v);
   }
   function tenureTxt(months) {
     var y = Math.floor(months / 12), m = months % 12;
@@ -230,11 +232,11 @@
     var L = EDU.lang;
     if (!DTF[L]) {
       try { DTF[L] = new Intl.DateTimeFormat(EDU.langInfo(L).tag, { month: 'short', year: 'numeric', numberingSystem: 'latn' }); }
-      catch (e) { DTF[L] = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric' }); }
+      catch (e) { DTF[L] = new Intl.DateTimeFormat(EDU.tag, { month: 'short', year: 'numeric' }); }
     }
     return DTF[L].format(new Date(Math.floor(idx / 12), idx % 12, 1));
   }
-  function fyOf(idx) { var y = Math.floor(idx / 12), mo = idx % 12; return mo >= 3 ? y : y - 1; }
+  function fyOf(idx) { var y = Math.floor(idx / 12), mo = idx % 12; if (EDU.abroad) return y; return mo >= 3 ? y : y - 1; }
   function fyLabel(a) { return t('fy_lbl', { a: a, b: String(a + 1).slice(-2) }); }
 
   /* digits typed on an Indian-language keyboard -> 0-9; "10L", "1.5cr", "50k" shorthands for money */
@@ -246,9 +248,9 @@
       return c;
     });
   }
-  var MULT = { k: 1e3, th: 1e3, l: 1e5, lac: 1e5, lacs: 1e5, lakh: 1e5, lakhs: 1e5, cr: 1e7, crore: 1e7, crores: 1e7 };
+  var MULT = { k: 1e3, th: 1e3, m: 1e6, mn: 1e6, b: 1e9, bn: 1e9, l: 1e5, lac: 1e5, lacs: 1e5, lakh: 1e5, lakhs: 1e5, cr: 1e7, crore: 1e7, crores: 1e7 };
   function parseNum(s, money) {
-    s = toLatin(s).replace(/[\s,₹_'%]/g, '').replace(/[٫]/g, '.').replace(/[−–]/g, '-').toLowerCase();
+    s = toLatin(s).replace(/[\s,₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾_'%]/g, '').replace(/[٫]/g, '.').replace(/[−–]/g, '-').toLowerCase();
     if (s === '') return null;
     var m = /^(-?(?:\d+\.?\d*|\.\d+))([a-z]*)$/.exec(s);
     if (!m) return NaN;
@@ -271,6 +273,7 @@
     fdKind: 'fd', fdAmt: '1,00,000', fdRate: '7', fdYrs: '5', fdMos: '0', fdPayout: 'cum', fdSenior: false, rdAmt: '5,000', rdRate: '6.5', rdN: '60',
     ppfAmt: '1,50,000', ppfRate: '7.1', ppfMode: 'yearly', ppfExt: '0', ppfExtDep: true
   };
+  if (EDU.abroad) ['emiAmt', 'aprOther', 'flAmt', 'ncPrice', 'ncFee', 'afInc', 'sipAmt', 'sipGoal', 'fdAmt', 'rdAmt', 'ppfAmt'].forEach(function (k) { DEF[k] = nf(EDU.sample(+DEF[k].replace(/,/g, '')), 2); });
   var ENUMS = {
     tab: ['emi', 'sip', 'fd', 'ppf'], preset: ['home', 'car', 'bike', 'personal', 'edu', ''], ppMode: ['tenure', 'emi'], rcMode: ['tenure', 'emi'],
     view: ['monthly', 'yearly', 'fy'], chart: ['balance', 'split'], flPer: ['month', 'year'], sipMode: ['grow', 'goal'],
@@ -299,6 +302,8 @@
       s[k] = v;
     });
     if (!/^\d{4}-\d{2}$/.test(s.emiStart)) s.emiStart = nextMonth();
+    if (EDU.abroad && s.tab === 'ppf') s.tab = 'emi';        /* PPF exists only in India */
+    if (EDU.abroad) Object.keys(s).forEach(function (k) { if (typeof s[k] === 'string') s[k] = EDU.local(s[k]); });        /* kept from India: 30,00,000 is 3,000,000 here */
     return s;
   }
   var S = clean(store.get('s', null));
@@ -368,6 +373,10 @@
     personal: { emiAmt: 500000, emiRate: 12, emiYrs: 3, emiMos: 0 },
     edu: { emiAmt: 1000000, emiRate: 9.5, emiYrs: 7, emiMos: 0 }
   };
+  if (EDU.abroad) {
+    Object.keys(PRESETS).forEach(function (k) { PRESETS[k].emiAmt = EDU.sample(PRESETS[k].emiAmt); });
+    Object.keys(FIELDS).forEach(function (k) { var f = FIELDS[k], s = f.slider; if (!f.money) return; f.step = Math.max(1, EDU.sample(f.step)); if (s) { s[0] = Math.max(1, EDU.sample(s[0])); s[1] = EDU.sample(s[1]); if (s[2] !== 'log') s[2] = Math.max(1, EDU.sample(s[2])); } });
+  }
 
   /* value of a field: number, or NaN when empty / not a number / out of range (optional fields: empty = 0) */
   function num(id) {
@@ -403,7 +412,7 @@
     var inp = el('input', { id: id, class: 'nf-in', type: 'text', inputmode: f.dec || (!f.money && f.step < 1) ? 'decimal' : 'numeric', autocomplete: 'off', spellcheck: 'false', 'aria-describedby': id + '-h' });
     if (f.aria) { inp.setAttribute('data-i18n-aria-label', f.aria); inp.setAttribute('aria-label', t(f.aria)); }
     var box = el('div', { class: 'nf' },
-      f.money ? el('span', { class: 'nf-pfx', 'aria-hidden': 'true', text: '₹' }) : null,
+      f.money ? el('span', { class: 'nf-pfx', 'aria-hidden': 'true', text: EDU.cur }) : null,
       inp,
       f.sfx ? (f.sfx === '%' ? el('span', { class: 'nf-sfx', 'aria-hidden': 'true', text: '%' }) : el('span', { class: 'nf-sfx', 'aria-hidden': 'true', i18n: f.sfx })) : null);
     host.classList.add('field');
@@ -796,7 +805,7 @@
           else items.push(['c1', t('ch_left'), rs(bv[k])]);
           return { title: k === 0 ? t('ch_start') : t('ch_after', { n: nf(k), date: monthName(L.start + k - 1) }), items: items };
         },
-        aria: t('ch_balance_t') + ': ' + rs(L.P) + ' → ₹0, ' + tenureTxt(plan.months)
+        aria: t('ch_balance_t') + ': ' + rs(L.P) + ' → ' + EDU.cur + '0, ' + tenureTxt(plan.months)
       });
       legend('emiLegend', hasChg ? [['c8', t('cmp_orig'), 'dash'], ['c1', t('cmp_plan'), 'line']] : [['c1', t('ch_left'), 'line']]);
     } else {
@@ -876,7 +885,7 @@
     if (!L) aprOut.appendChild(el('p', { class: 'muted mb0', text: t('need_loan') }));
     else if (isNaN(fee) || isNaN(other)) errBox(aprOut);
     else {
-      var gstM = S.aprGst ? 1.18 : 1, fees = (L.P * fee / 100 + other) * gstM, net = L.P - fees;
+      var gstM = S.aprGst && !EDU.abroad ? 1.18 : 1, fees = (L.P * fee / 100 + other) * gstM, net = L.P - fees;
       if (net <= 0) aprOut.appendChild(el('p', { class: 'fc-err mb0', text: t('apr_too_high') }));
       else {
         var i = F.rateFor(net, base.emi0, L.n), apr = i * 1200, eff = (Math.pow(1 + i, 12) - 1) * 100;
@@ -958,7 +967,7 @@
     inp.addEventListener('keydown', function (e) { stepKey(e, inp, f, function (v) { inp.value = money ? nf(v) : String(+v.toFixed(2)); onInput(inp.value); }); });
     return el('div', { class: 'field' },
       el('label', { for: id, i18n: lblKey }),
-      el('div', { class: 'nf' }, money ? el('span', { class: 'nf-pfx', 'aria-hidden': 'true', text: '₹' }) : null, inp, sfx ? el('span', { class: 'nf-sfx', 'aria-hidden': 'true', text: sfx }) : null),
+      el('div', { class: 'nf' }, money ? el('span', { class: 'nf-pfx', 'aria-hidden': 'true', text: EDU.cur }) : null, inp, sfx ? el('span', { class: 'nf-sfx', 'aria-hidden': 'true', text: sfx }) : null),
       el('span', { class: 'nf-hint', id: id + '-h' }));
   }
   function buildRows() {

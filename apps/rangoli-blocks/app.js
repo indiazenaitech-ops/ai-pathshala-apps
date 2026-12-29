@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { SH, fits, anyFit, lines, cellsOf, put, deal } = window.RangoliEngine, store = EDU.store('rangoli-blocks'), t = EDU.t;
-  const $ = (i) => document.getElementById(i), bd = $('board'), num = (n) => n.toLocaleString('en-IN');
+  const $ = (i) => document.getElementById(i), bd = $('board'), num = (n) => n.toLocaleString(EDU.tag);
   EDU.init({ slug: 'rangoli-blocks', title: 'app_title', waKey: 'shell_wa_tool' });
   const COL = ['#e6166d', '#ff9a0d', '#0f9d8a', '#2b6fe0', '#8b3fd1', '#d9b400', '#4aa02c'];
   const PAL = [['#e6166d', '#ffc21a', '#0fb39d'], ['#ff7a0d', '#3f8cff', '#ffe14d'], ['#b05cff', '#ffc21a', '#ff5b8d'], ['#18b86b', '#ff4f3d', '#ffd23d']];

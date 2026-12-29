@@ -108,11 +108,11 @@ window.DATACORE = (function () {
       var f = s.charAt(0);
       if (f === '-' || f === '−') { neg = !neg; s = s.slice(1); continue; }
       if (f === '+') { s = s.slice(1); continue; }
-      var m = /^(₹|rs\.?|inr|\$|€|£)/i.exec(s);
+      var m = /^(₹|rs\.?|inr|[A-Z]{3}(?=\d)|r\$|[$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]|(?:ksh|tsh|ush|rm|rp|chf|kr|zł|kč|ft|lei|r)(?=\d))/i.exec(s);
       if (m) { s = s.slice(m[0].length); continue; }
       break;
     }
-    s = s.replace(/(\/-|%|₹)$/, '');
+    s = s.replace(/(\/-|%|[₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾])$/, '');
     var mult = 1, um = /(lakhs?|lacs?|crores?|cr)\.?$/i.exec(s);
     if (um) { mult = /^c/i.test(um[1]) ? 1e7 : 1e5; s = s.slice(0, um.index); }
     if (s.indexOf(',') >= 0) { if (GROUPED.test(s)) s = s.replace(/,/g, ''); else return NaN; }
@@ -131,12 +131,12 @@ window.DATACORE = (function () {
   function parseDate(s) {
     if (s == null) return NaN;
     s = String(s).trim();
-    var m = DMY.exec(s); if (m) return mk(+m[3], +m[2], +m[1]);
+    var m = DMY.exec(s), US = window.EDU && EDU.mdy; if (m) { var x = US ? mk(+m[3], +m[1], +m[2]) : mk(+m[3], +m[2], +m[1]); return US && isNaN(x) ? mk(+m[3], +m[2], +m[1]) : x; }
     m = YMD.exec(s); if (m) return mk(+m[1], +m[2], +m[3]);
     return NaN;
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function fmtDate(t) { if (!isFinite(t)) return ''; var d = new Date(t); return pad2(d.getUTCDate()) + '-' + pad2(d.getUTCMonth() + 1) + '-' + d.getUTCFullYear(); }
+  function fmtDate(t) { if (!isFinite(t)) return ''; var d = new Date(t); if (window.EDU && EDU.mdy) return pad2(d.getUTCMonth() + 1) + '/' + pad2(d.getUTCDate()) + '/' + d.getUTCFullYear(); return pad2(d.getUTCDate()) + '-' + pad2(d.getUTCMonth() + 1) + '-' + d.getUTCFullYear(); }
 
   /* ---------- yes / no (English plus the yes/no words of all 12 languages) ---------- */
   var BOOL = { yes: 1, y: 1, 'true': 1, no: 0, n: 0, 'false': 0, haan: 1, han: 1, nahi: 0, nahin: 0 };
@@ -236,7 +236,7 @@ window.DATACORE = (function () {
   function inr(n) {           /* 120000 → "₹1,20,000" (Indian grouping, always Latin digits) */
     var s = String(Math.round(Math.abs(n))), last = s.slice(-3), rest = s.slice(0, -3);
     if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
-    return (n < 0 ? '-' : '') + '₹' + last;
+    return EDU.local((n < 0 ? '-' : '') + EDU.cur + last);
   }
 
   /* ---------- fictional samples, built in the current language (V = APP_CONTENT[lang]) ---------- */

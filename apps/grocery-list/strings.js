@@ -421,3 +421,7 @@ window.APP_STRINGS = {
     f_ml: "ملی"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  app_title: "Grocery List"
+};

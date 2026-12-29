@@ -2125,3 +2125,10 @@ window.APP_STRINGS.ur = {
   err_group_many: 'اس جماعتی چوڑائی سے {n} سے زیادہ جماعتیں بن جائیں گی۔ بڑی جماعتی چوڑائی چنیں۔',
   mode_unequal: 'سب جماعتوں کی چوڑائی برابر نہیں ہے، جبکہ یہ فارمولا برابر چوڑائی مان کر چلتا ہے۔ اس لیے اس عادہ کو تخمینی قیمت سمجھیں۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Find mean, median, mode, quartiles, variance and standard deviation with step-by-step working, and draw histograms, frequency polygons and ogives.",
+  ex_temp: "Highest temperature in a desert town on 15 days of May (°C)",
+  unequal_note: "The class widths are not all equal. The histogram uses adjusted frequency = f × (smallest width ÷ class width).",
+  q_note: "Books use slightly different rules for the quartiles of a list. This app uses the (n + 1) ÷ 4 position rule."
+};

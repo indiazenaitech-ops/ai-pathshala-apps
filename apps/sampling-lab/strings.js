@@ -1621,3 +1621,14 @@ window.APP_STRINGS = {
     tip6: "کام پر: تنخواہ، دکانوں کی فروخت یا مکان کی قیمت بتاتے وقت اوسط کے ساتھ وسطانیہ بھی دکھائیں۔ اوسط بمقابلہ وسطانیہ والا ٹیب وجہ دکھاتا ہے۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  mm_intro: "Monthly incomes (₹) of 15 people in a village. What happens to the mean and the median when one millionaire moves in?",
+  mm_mean_before: "Mean without the millionaire",
+  mm_median_before: "Median without the millionaire",
+  mm_mean_after: "Mean with the millionaire",
+  mm_median_after: "Median with the millionaire",
+  mm_rich_add: "A millionaire moves in (₹10,00,000 a month)",
+  mm_rich_remove: "The millionaire moves away",
+  d_outlier: "A value far away from the rest, like one millionaire in a village."
+};

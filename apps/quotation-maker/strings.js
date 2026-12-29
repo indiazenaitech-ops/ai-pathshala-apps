@@ -1178,3 +1178,18 @@ window.APP_STRINGS = {
     col_customer: "گاہک"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Make a neat quotation or estimate for a customer: items, discount, tax, total and amount in words. Print it or save it as a PDF.",
+  disclaimer: "This tool only helps with the format. It is not tax or legal advice. Check tax rates and rules with your accountant.",
+  tax_type: "Tax",
+  line_hint: "Discount: type 10% or an amount in ₹. Leave Tax % empty if you do not charge tax. An empty quantity counts as 1.",
+  tip2: "Add one line for each item or service. The amount, tax and total are worked out for you.",
+  tip3: "Sales tax or VAT: type your rate in “Tax %” for each line. No tax: leave it empty.",
+  gstin: "Tax number",
+  col_gst: "Tax %",
+  igst: "Tax",
+  err_gst: "Line {n}: a tax rate must be between 0 and 100%.",
+  opt_round: "Round off to a whole amount",
+  s_biz_addr: "Shop no. 0, Example Road\nYour town"
+};

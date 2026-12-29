@@ -188,6 +188,7 @@
     if (S.cfg.show !== 'value') return EDU.fmt(v, { maximumFractionDigits: 1 }) + '%';
     if (S.cfg.lakh) {
       var a = Math.abs(v), sg = v < 0 ? '-' : '';
+      if (EDU.abroad) return a >= 1e9 ? sg + EDU.fmt(a / 1e9, { maximumFractionDigits: 2 }) + 'B' : a >= 1e6 ? sg + EDU.fmt(a / 1e6, { maximumFractionDigits: 2 }) + 'M' : a >= 1e3 ? sg + EDU.fmt(a / 1e3, { maximumFractionDigits: 2 }) + 'K' : EDU.fmt(v, { maximumFractionDigits: 2 });
       if (a >= 1e7) return sg + EDU.fmt(a / 1e7, { maximumFractionDigits: 2 }) + ' ' + EDU.t('crore');
       if (a >= 1e5) return sg + EDU.fmt(a / 1e5, { maximumFractionDigits: 2 }) + ' ' + EDU.t('lakh');
     }

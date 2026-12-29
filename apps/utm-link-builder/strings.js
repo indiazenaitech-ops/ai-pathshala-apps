@@ -1187,4 +1187,9 @@ window.APP_STRINGS.ur = {
   inside_title: 'اندر کیا ہو رہا ہے',
   inside_text: 'UTM ٹیگ لنک میں ? کے بعد لکھا سادہ ٹیکسٹ ہے، جیسے utm_source=whatsapp۔ آپ کی ویب سائٹ اسے وصول کرتی ہے اور اینالٹکس اسکرپٹ اسے وزٹ کے ساتھ محفوظ کر لیتا ہے۔ ٹیگ کو شخص کے بارے میں کچھ معلوم نہیں ہوتا؛ وہ صرف اس جگہ کا نام بتاتا ہے جہاں لنک شیئر ہوا۔'
 };
-
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  ph_offer: "New Year 20% off",
+  ph_place: "Main Street",
+  note_ph: "Note, e.g. posted 12 Oct, Main Street store"
+};

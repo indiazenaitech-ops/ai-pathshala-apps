@@ -83,6 +83,7 @@
   }
   function today() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (EDU.abroad) return EDU.dayText(d.getFullYear(), d.getMonth() + 1, d.getDate());
     return p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear();
   }
   function isAscii(s) { return /^[\x20-\x7e]*$/.test(s); }

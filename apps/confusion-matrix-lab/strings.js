@@ -1394,3 +1394,10 @@ window.APP_STRINGS = {
     help_6: "آف لائن، فون پر اور اسمارٹ بورڈ پر چلتی ہے (پوری اسکرین استعمال کریں)۔ کچھ بھی اپ لوڈ نہیں ہوتا؛ آپ کا اسکور صرف اسی آلے پر محفوظ ہوتا ہے۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Check how good an AI model is. Move the threshold and watch the confusion matrix, Accuracy, Precision, Recall and F1 score change.",
+  matrix_note: "Rows = what the AI predicted. Columns = what was real. (Some books turn the table round.)",
+  learn_h_cases: "The 4 cases: the forest fire example",
+  learn_matrix: "Count how many test cases fall in each box and write the counts in a 2 × 2 table. Here, rows show the Prediction and columns show the Reality. The matrix is not a score by itself; it is a record that helps us calculate the scores."
+};

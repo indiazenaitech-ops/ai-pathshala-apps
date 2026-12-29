@@ -71,9 +71,9 @@
   function money(v) {
     if (v === null || v === undefined || !isFinite(v)) return '—';
     v = clean(v);
-    if (Math.abs(v) >= 1e15) return '₹' + sci(v);
+    if (Math.abs(v) >= 1e15) return EDU.cur + sci(v);
     var a = Math.abs(v), whole = Math.abs(a - Math.round(a)) < 0.005;
-    return (v < 0 ? '−' : '') + '₹' + EDU.fmt(a, whole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (v < 0 ? '−' : '') + EDU.cur + EDU.fmt(a, whole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   /* a typed decimal as an exact fraction n / d with d = 10^k (k <= 6) */
   function dec10(v) {
@@ -959,7 +959,7 @@
         el('h3', { text: t('pack_n', { n: 'ABC'.charAt(i) }) }),
         el('div', { class: 'pc-qu' },
           el('div', { class: 'field' }, el('label', { for: 'su-p-' + i, text: t('un_price') }),
-            el('div', { class: 'pc-in' }, el('span', { class: 'pc-pre', 'aria-hidden': 'true', text: '₹' }), num('p', 'su-p-' + i))),
+            el('div', { class: 'pc-in' }, el('span', { class: 'pc-pre', 'aria-hidden': 'true', text: EDU.cur }), num('p', 'su-p-' + i))),
           el('div', { class: 'field' }, el('label', { for: 'su-q-' + i, text: t('un_qty') }), el('div', { class: 'pc-in' }, num('q', 'su-q-' + i))),
           el('div', { class: 'field' }, el('label', { for: 'su-u-' + i, text: t('un_unit') }), sel))));
     });

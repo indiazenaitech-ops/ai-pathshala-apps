@@ -145,7 +145,7 @@
   function statusP(cls, key, vars) { return el('p', { class: 'status ' + cls, text: t(key, vars) }); }
   function fill(node, kids) { node.textContent = ''; (kids || []).forEach(function (k) { if (k) node.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); }); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function dmy(iso) { var d = new Date(iso); if (isNaN(d)) return ''; return pad2(d.getDate()) + '-' + pad2(d.getMonth() + 1) + '-' + d.getFullYear(); }
+  function dmy(iso) { var d = new Date(iso); if (isNaN(d)) return ''; if (EDU.abroad) return EDU.dayText(d.getFullYear(), d.getMonth() + 1, d.getDate()); return pad2(d.getDate()) + '-' + pad2(d.getMonth() + 1) + '-' + d.getFullYear(); }
   function iconBtn(sym, labelKey, onclick) {
     var b = el('button', { type: 'button', class: 'edu-iconbtn', 'aria-label': t(labelKey), title: t(labelKey), onclick: onclick }, sym);
     b.setAttribute('data-i18n-aria-label', labelKey); b.setAttribute('data-i18n-title', labelKey);

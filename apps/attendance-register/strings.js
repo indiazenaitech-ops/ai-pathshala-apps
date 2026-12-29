@@ -1381,3 +1381,8 @@ window.APP_STRINGS.ur = {
   wd_min: 'ات,پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ',
   months: 'جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  school_ph: "e.g. Riverside Primary School",
+  help_3: "The Monthly tab shows each student’s attendance %. Rows in red are below the minimum, so you can talk to parents early."
+};

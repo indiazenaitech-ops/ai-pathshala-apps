@@ -394,3 +394,10 @@ window.APP_CONTENT = {
     ]
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var E = window.APP_CONTENT.en, N = ['Tomato Soup|Slow-cooked tomatoes with basil', 'Garlic Bread|Toasted, with herb butter', 'Chicken Wings|Oven-roasted, smoky and juicy', 'Mushroom Risotto|Creamy rice with mushrooms and herbs', 'Margherita Pizza|Tomato, mozzarella and basil', 'Grilled Chicken|With lemon, herbs and vegetables', 'Vegetable Pasta|Seasonal vegetables in tomato sauce', 'White Bread|Baked this morning', 'Butter Roll|Soft roll brushed with butter', 'Focaccia|Olive oil and rosemary', 'Vegetable Fried Rice|Rice tossed with vegetables', 'Chicken Rice Bowl|Rice, chicken and salad', 'Steamed Rice|Plain, light and hot', 'Vegetable Noodles|Wok-tossed noodles with vegetables', 'Chilli Chicken|Spicy, dry-fried chicken with peppers', 'Vegetable Curry|Coconut curry with vegetables', 'Lentil Soup|With lemon and warm bread', 'Falafel|Crisp chickpea balls, four pieces', 'Vegetarian Platter|Three small dishes, rice, bread, salad', 'Meat Platter|Chicken, rice, bread, salad', 'Chocolate Cake|Served warm', 'Fruit Salad|Fresh fruit of the day', 'Tea|Black, green or mint', 'Fresh Lemonade|Cold, with mint'];
+  E.biz = { name: 'Riverside Kitchen', tagline: 'Cooked fresh every day', address: '12 River Street' }; E.cats.breads = 'Bread'; E.cats.rice = 'Rice'; E.cats.chinese = 'Noodles & wok'; E.cats.south = 'Curries & lentils'; E.cats.thali = 'Platters';
+  E.items = E.items.map(function (x, i) { var p = (N[i] || x.name + '|' + x.desc).split('|'); return { name: p[0], desc: p[1] }; });
+  window.APP_SAMPLE.items.forEach(function (x) { x.price = EDU.sample(x.price); x.half = EDU.sample(x.half); });
+})();

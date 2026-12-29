@@ -21,11 +21,11 @@
   function iso(x) { return '⁦' + x + '⁩'; }
   function fv(v, extra) {                 /* a value of the current population, with its unit */
     if (!isFinite(v)) return '—';
-    if (st.pop === 'income') return iso('₹' + EDU.fmt(Math.round(v)));
+    if (st.pop === 'income') return iso(EDU.cur + EDU.fmt(Math.round(v)));
     if (st.pop === 'heights') return t('u_cm', { v: iso(num(v, 1 + (extra || 0))) });
     return iso(num(v, 2 + (extra || 0)));
   }
-  function rupees(v) { return '₹' + EDU.fmt(Math.round(v)); }
+  function rupees(v) { return EDU.cur + EDU.fmt(Math.round(v)); }
 
   /* ---------- random streams (one per experiment, all from the seed) ---------- */
   var R = {};

@@ -122,3 +122,7 @@ window.APP_CONTENT = {
     { name: 'ٹوتھ پیسٹ 200 g', cat: 'ذاتی نگہداشت', supplier: 'مہتا ایجنسیز' }
   ] }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  window.APP_CONTENT.en.samples = ['Table salt 1 kg|Grocery|Green Distributors', 'Sunflower oil 1 L|Grocery|Green Distributors', 'Butter 500 g|Dairy|Dairy depot', 'Biscuits 800 g|Snacks|Northside Supplies', 'Instant noodles 70 g|Snacks|Northside Supplies', 'Tea 500 g|Beverages|Northside Supplies', 'Rice (loose)|Grocery|Local market', 'Toothpaste 200 g|Personal care|Northside Supplies'].map(function (x) { var a = x.split('|'); return { name: a[0], cat: a[1], supplier: a[2] }; });
+})();

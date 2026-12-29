@@ -1802,3 +1802,8 @@ window.APP_STRINGS = {
     tip6: 'بحث کریں: “مبارک ہو، تم نے کوئز جیتا!” جیسے اصلی پیغام کا کیا ہوگا؟ غلطی سے روکے گئے پیغام (false positive) کی کیا قیمت ہے؟ نکل جانے والے اسپام (false negative) کی کیا قیمت ہے؟'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  msg_ph: "For example: You won a big lottery, click link",
+  tip2: "Open “Step by step: the maths” and check one fraction by hand with the counts from “Peek inside”."
+};

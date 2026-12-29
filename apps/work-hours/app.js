@@ -4,11 +4,11 @@
   'use strict';
   const E = window.HoursEngine, store = EDU.store('work-hours'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
   EDU.init({ slug: 'work-hours', title: 'app_title', waKey: 'shell_wa_tool' });
-  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP' }, OT = [1, 1.5, 2];
+  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP', [EDU.region.cur]: EDU.tag }, OT = [1, 1.5, 2];
   const DAY = /^\d{4}-\d\d-\d\d$/, TIME = /^([01]\d|2[0-3]):[0-5]\d$/, p2 = (n) => String(n).padStart(2, '0');
   const okWork = (e) => e && e.id && DAY.test(e.date) && TIME.test(e.from) && TIME.test(e.to) && e.from !== e.to && Number.isInteger(e.brk) && e.brk >= 0 && E.work(e) > 0, okGot = (g) => g && g.id && DAY.test(g.date) && g.amt > 0;
-  let W = (store.get('work', []) || []).filter(okWork), G = (store.get('got', []) || []).filter(okGot), S = Object.assign({ by: 'hour', rate: 0, norm: 8, ot: 2, cur: 'INR' }, store.get('settings', {})), run = store.get('run', null), edit = null, before = null, gone = '';
-  if (!CUR[S.cur]) S.cur = 'INR'; if (!(S.norm > 0 && S.norm <= 24)) S.norm = 8; if (!(S.rate >= 0)) S.rate = 0; if (!OT.includes(S.ot)) S.ot = 2;
+  let W = (store.get('work', []) || []).filter(okWork), G = (store.get('got', []) || []).filter(okGot), S = Object.assign({ by: 'hour', rate: 0, norm: 8, ot: 2, cur: EDU.region.cur }, store.get('settings', {})), run = store.get('run', null), edit = null, before = null, gone = '';
+  if (!CUR[S.cur]) S.cur = EDU.region.cur; if (!(S.norm > 0 && S.norm <= 24)) S.norm = 8; if (!(S.rate >= 0)) S.rate = 0; if (!OT.includes(S.ot)) S.ot = 2;
   if (!run || !DAY.test(run.date) || !TIME.test(run.from)) run = null;
   const now = () => { const d = new Date(); return { date: d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()), time: p2(d.getHours()) + ':' + p2(d.getMinutes()) }; };
   let month = now().date.slice(0, 7);

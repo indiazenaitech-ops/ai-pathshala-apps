@@ -1082,3 +1082,8 @@ window.APP_STRINGS = {
     sample_credit: "نمونہ تصویر: مہارانی گرلز اسکول، میسور کی طالبات، 1895 (پبلک ڈومین، Wikimedia Commons)۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  dpdp_title: "Ask first: consent",
+  dpdp_body: "In many countries a photo that shows who someone is counts as their personal data. Schools, offices and businesses often need consent to use it, and for children a parent’s consent. A simple rule for everyone: ask before you post, and hide the face when you cannot ask."
+};

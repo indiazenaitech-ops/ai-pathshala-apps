@@ -841,3 +841,7 @@ window.APP_STRINGS = {
     remove_filter: 'فلٹر ہٹائیں'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  f_lakh: "Show thousand / million (K, M, B)"
+};

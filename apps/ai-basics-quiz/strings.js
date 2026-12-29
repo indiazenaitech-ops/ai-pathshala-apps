@@ -1585,3 +1585,8 @@ window.APP_STRINGS = {
     made_with: 'AI پاٹھ شالہ ایپس سے بنایا گیا: ہر اسکول کے لیے مفت۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Practise the basics of Artificial Intelligence: AI, ML and DL, AI domains, the AI project cycle, types of learning, evaluation, AI ethics and generative AI.",
+  school_ph: "e.g. Class 9 B, Riverside School"
+};

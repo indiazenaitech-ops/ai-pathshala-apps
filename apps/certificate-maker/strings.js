@@ -1166,3 +1166,7 @@ window.APP_STRINGS.ur = {
   sample_sig2_name: 'ڈاکٹر راجیش مہتا',
   sample_sig2_role: 'پرنسپل'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  sample_school: "Riverside School"
+};

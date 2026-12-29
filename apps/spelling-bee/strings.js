@@ -859,3 +859,9 @@ window.APP_STRINGS = {
     test_instr: 'استاد کو غور سے سنیں اور ہر لفظ لکھیں۔ اشارے کے لیے معنی دیے گئے ہیں۔', answer_key: 'جوابات (استاد کے لیے)'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  fb_alt: "“{alt}” is the American spelling. This list uses the British one: “{w}”.",
+  tip6: "No English voice? The app shows the meaning, the sentence with a blank and the jumbled letters, so children can still play. On Windows, add an English voice in Settings → Time &amp; language → Speech.",
+  nv_help: "You can still play: the meaning, the sentence and the jumbled letters are shown. Chrome on Android usually has an English voice; on a computer add one in the speech settings."
+};

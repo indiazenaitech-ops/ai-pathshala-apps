@@ -1382,3 +1382,7 @@ window.APP_STRINGS = {
     s_principal: "پرنسپل"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip2: "ID card or certificate for a form: choose Colour, then tap “Under 200 KB” before saving, so the website accepts the file."
+};

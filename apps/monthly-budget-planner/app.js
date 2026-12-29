@@ -16,12 +16,12 @@
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
 
   /* ---------------- money ---------------- */
-  var NF0 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-  var NF2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var NF0 = new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: 0 });
+  var NF2 = new Intl.NumberFormat(EDU.tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function rs(p) {
     p = Math.round(p || 0);
     var neg = p < 0; p = Math.abs(p);
-    return (neg ? '−' : '') + '₹' + (p % 100 === 0 ? NF0.format(p / 100) : NF2.format(p / 100));
+    return (neg ? '−' : '') + EDU.cur + (p % 100 === 0 ? NF0.format(p / 100) : NF2.format(p / 100));
   }
   function plainAmt(p) { return p ? String(p / 100) : ''; }
   var ZEROS = [0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6, 0xD66, 0x660, 0x6F0];
@@ -34,7 +34,7 @@
   }
   /* "1,00,000.50" -> paise; null when it is not a plain amount of 0 or more */
   function parseAmt(s) {
-    s = toLatin(s).replace(/[,\s₹]/g, '');
+    s = toLatin(s).replace(/[,\s₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, '');
     if (s === '') return 0;
     if (!/^\d*\.?\d*$/.test(s) || s === '.') return null;
     var n = Number(s);
@@ -74,11 +74,11 @@
   function sampleMonth(ym) {
     var plan = { rent: 12000, groceries: 8000, school: 5000, travel: 2500, bills: 3000, emi: 4000, medical: 1500, savings: 5000, other: 2000 };
     var mo = blankMonth();
-    mo.income = [{ id: 'i1', key: 'inc_salary', name: '', amt: 4200000 }, { id: 'i2', key: 'inc_other', name: '', amt: 300000 }];
-    mo.cats.forEach(function (c) { c.plan = plan[c.id] * 100; });
+    mo.income = [{ id: 'i1', key: 'inc_salary', name: '', amt: EDU.sample(42000) * 100 }, { id: 'i2', key: 'inc_other', name: '', amt: EDU.sample(3000) * 100 }];
+    mo.cats.forEach(function (c) { c.plan = EDU.sample(plan[c.id]) * 100; });
     var tx = [['rent', 12000, 1], ['school', 5000, 2], ['emi', 4000, 3], ['savings', 3000, 3], ['groceries', 2350, 4], ['bills', 1450, 5], ['travel', 640, 6], ['groceries', 1800, 9]];
-    mo.tx = tx.map(function (x, i) { return { id: 's' + i, cat: x[0], amt: x[1] * 100, note: '', d: ym + '-' + pad(x[2]) }; });
-    mo.goal = 500000;
+    mo.tx = tx.map(function (x, i) { return { id: 's' + i, cat: x[0], amt: EDU.sample(x[1]) * 100, note: '', d: ym + '-' + pad(x[2]) }; });
+    mo.goal = EDU.sample(5000) * 100;
     return mo;
   }
   function loadSample() {

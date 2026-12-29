@@ -15,7 +15,7 @@
   var st = {
     angle: pick(store.get('angle', 'deg'), ANGLES, 'deg'),
     note: pick(store.get('note', 'norm'), NOTES, 'norm'),
-    group: pick(store.get('group', 'in'), GROUPS, 'in'),
+    group: pick(store.get('group', EDU.tag === 'en-IN' ? 'in' : 'intl'), GROUPS, 'in'),
     tab: pick(store.get('tab', 'calc'), TABS, 'calc'),
     ans: numOr(store.get('ans', 0), 0),
     mem: numOr(store.get('mem', 0), 0),

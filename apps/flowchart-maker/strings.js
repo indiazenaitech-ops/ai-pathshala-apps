@@ -866,3 +866,7 @@ window.APP_STRINGS = {
     how6: 'اسے توڑ کر دیکھیں: ایسا لوپ بنائیں جو کبھی ختم نہ ہو، یا صفر سے تقسیم کریں، اور پروگرام کا پیغام پڑھیں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Build a program from blocks and watch it become a flowchart, pseudocode and Python at the same time. Then run it step by step and fill a dry-run table."
+};

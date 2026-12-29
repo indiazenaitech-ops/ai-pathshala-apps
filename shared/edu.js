@@ -74,6 +74,72 @@
     { code: 'ur', name: 'Urdu', native: 'اردو', tag: 'ur-IN', font: 'Noto Nastaliq Urdu', dir: 'rtl' }
   ];
   var CODES = LANGS.map(function (l) { return l.code; });
+
+  /* ---------------- the visitor's country (the world version, 29 Dec 2026) ----------------
+     India is the home country, and nothing here changes anything until a person has chosen another one: on the world page, or in the bar regionAsk() shows under a tool that writes amounts.
+     The choice is a small record in this browser (edu.region, written by shared/region.js, which also has the table of countries). Tools write money with EDU.cur (the sign "₹") and numbers with
+     EDU.tag ("en-IN"); texts with ₹ in them get the country's sign in t(), texts that are different abroad stand in window.APP_WORLD (strings.js), and an element with data-in shows only in India.
+     Only the tools and the world page follow the choice; the tools in WORLD.india (their rules or rates exist only in India) and all other pages stay as they are.
+     WORLD is the one place for the name of the world version and for this list (tools/world/index.js reads it here). */
+  /* open: false = a preview: only who opens world/ and chooses a country sees anything of it. true = tools also ask visitors abroad (the bar, the button in the More tab). The owner decides when. */
+  var WORLD = { name: 'Tools for Everyone', dir: 'world/', open: false, india: 'ai-dictionary ai-ethics-dilemmas biodata-maker bonafide-certificate-maker byaj-calculator cash-counter cgpa-percentage-calculator data-cleaning-lab electricity-bill-calculator emergency-card fake-news-detective fee-receipt-maker festival-poster-maker form-photo-resizer gold-silver-calculator gst-calculator gst-invoice-maker holiday-planner hr-letter-maker krutidev-unicode land-area-converter lesson-plan-maker marks-report-card monthly-hisab omr-sheet-maker phishing-spotter prompt-builder recipe-finder rent-receipt-maker resume-builder salary-slip-maker salary-tax-calculator savings-growth shagun-register size-finder udhaar-khata upi-qr-standee vaccine-dates visiting-card-maker weekly-menu whatsapp-business-kit workplace-scam-drill' };
+  var REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
+  try {
+    var rec = JSON.parse(window.localStorage.getItem('edu.region') || 'null');
+    if (rec && rec.c !== 'IN' && /^[A-Z]{2}$/.test(rec.c) && /^[A-Z]{3}$/.test(rec.cur) && /^en-[A-Z]{2}$/.test(rec.tag) && /^\d{1,4}$/.test(rec.tel) && typeof rec.n === 'string' && typeof rec.s === 'string' && rec.s && rec.s.length < 6 && !/[<>&"\d]/.test(rec.s)) REGION = rec;
+  } catch (e) { }
+  var ONAPP = (/\/apps\/([^\/]+)\//.exec((window.location || {}).pathname || '') || [])[1], WORLDPAGE = !!window.EDU_WORLD;
+  function onlyIndia(slug) { return (' ' + WORLD.india + ' ').indexOf(' ' + slug + ' ') >= 0; }
+  if (!WORLDPAGE && (!ONAPP || onlyIndia(ONAPP))) REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
+  /* FRAME: the page wears the name of the world version */
+  var ABROAD = REGION.c !== 'IN', FRAME = ABROAD || WORLDPAGE, usedMoney = false;
+  /* in front of a number: "$1,250", but "AED 1,250" */
+  function curOf(r) { return r.s + (/[A-Za-z.]$/.test(r.s) && !/^(R|R\$)$/.test(r.s) ? '\u00a0' : ''); }
+  var CUR = curOf(REGION);
+  if (ABROAD) { LANGS[0].tag = REGION.tag; document.documentElement.setAttribute('data-region', REGION.c); }
+  /* a written text for another country: its sign for ₹, and 1,18,000 becomes 118,000 */
+  function local(v) {
+    if (!ABROAD || !v) return v;
+    if (Array.isArray(v)) return v.map(local);
+    if (typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) { var o = {}; Object.keys(v).forEach(function (k) { o[k] = local(v[k]); }); return o; }
+    if (typeof v !== 'string') return v;
+    if (REGION.tag !== 'en-IN') v = v.replace(/(^|[^\d,.])(\d{1,2}(?:,\d{2})+,\d{3})(?![\d,])/g, function (m, a, n) { return a + n.replace(/,/g, '').replace(/\B(?=(\d{3})+$)/g, ','); });
+    v = v.replace(/(\+91 ?)?\b(0?98765[ -]?43210)\b/g, function (m, cc) { return (cc ? '+' + REGION.tel + ' ' : '') + '555 010 0123'; });
+    return v.indexOf('₹') < 0 ? v : v.replace(/₹\s?(?=[\d{*@])/g, function () { return CUR; }).replace(/₹/g, function () { return REGION.s; });
+  }
+  /* an example amount written in rupees -> one that sounds right in the country's money, rounded ("a dish for ₹220" is $11 or ¥1,100). Only for examples, never to convert somebody's money. */
+  var SCALE = '0.02 KWD BHD OMR JOD|0.05 USD EUR GBP CAD AUD NZD SGD BND CHF BSD BBD BZD FJD|0.1 TND|0.2 AED SAR QAR BRL PLN MYR ILS RON GEL AZN PEN BAM GTQ TTD CNY PGK MAD GHS BOB|0.5 HKD SEK NOK DKK BWP NAD ZAR SLE|2 PKR KES BDT NPR ETB JMD LRD ZMW DZD RSD ALL VES|4 LKR ISK JPY AMD|10 HUF NGN CRC KZT XOF XAF MWK RWF GYD ARS|30 CLP KRW TZS|100 COP UGX MMK MNT KHR PYG|300 UZS IDR LAK VND LBP';
+  function sample(n) {
+    if (!ABROAD) return n; var m = SCALE.split('|').filter(function (g) { return (g + ' ').indexOf(' ' + REGION.cur + ' ') > 0; })[0], x = n * (m ? parseFloat(m) : 1);
+    var step = x < 10 ? (REGION.d ? 0.5 : 1) : Math.pow(10, Math.floor(Math.log(x) / Math.LN10 + 1e-9) - 1); return n ? Math.max(step, Math.round(x / step) * step) : 0;
+  }
+  /* English texts abroad: our name there, "Grade 7" for "Class 7", first names and shops everybody knows in the examples */
+  var NAMES = { Aarav: 'Liam', Ananya: 'Sofia', Priya: 'Emma', Rohan: 'Noah', Arjun: 'Lucas', Ramesh: 'Daniel', Suresh: 'Peter', Kumar: 'Fisher', Sharma: 'Baker', Gupta: 'Cook', Verma: 'Miller', Mehta: 'Carter', Patel: 'Porter', Iyer: 'Hughes', Nair: 'Turner', Rahul: 'Oliver', Meera: 'Clara', Sneha: 'Hannah', Kavya: 'Alice', Vikram: 'Victor' }, NAMERX = new RegExp('\\b(' + Object.keys(NAMES).join('|') + ')\\b', 'g');
+  function plainAbroad(v) {
+    return v.replace(/AI Pathshala/g, WORLD.name).replace(/\bClass(es)? (?=\d)/g, function (m, many) { return many ? 'Grades ' : 'Grade '; }).replace(NAMERX, function (n) { return NAMES[n]; });
+  }
+  /* a date that nobody can read the wrong way round (03-04-2027 is March or April): "3 Apr 2027", "Apr 3, 2027" */
+  function dayText(y, m, d) { return new Intl.DateTimeFormat(REGION.tag, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(+y, m - 1, +d)); }
+  /* what stands written in the page itself */
+  function localPage(root) {
+    if (!ABROAD) return; var w = document.createTreeWalker(root, 4, null), n;
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('₹') >= 0 && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = local(n.nodeValue);
+    ['placeholder', 'title', 'aria-label'].forEach(function (a) { Array.prototype.forEach.call(root.querySelectorAll('[' + a + '*="₹"]'), function (e) { e.setAttribute(a, local(e.getAttribute(a))); }); });
+  }
+  /* a phone number as people write it at home -> digits with the country's dialling code, '' when it cannot be one (India: each tool has its own rule) */
+  function phoneAbroad(raw) {
+    var s = String(raw || ''), d = s.replace(/\D/g, ''), all = /^\s*(\+|00)/.test(s); if (all) d = d.replace(/^00/, ''); else if (d.length > 10 && d.indexOf(REGION.tel) === 0) all = true;
+    if (!all) d = REGION.tel + d.replace(/^0+/, ''); return d.length >= 8 && d.length <= 15 ? d : '';
+  }
+  /* where people write 12,50: the comma they type is the point of an English number (every tool takes commas out, so 12,50 would become 1250) */
+  if (ABROAD && REGION.k) document.addEventListener('input', function (e) {
+    var i = e.target; if (!i || i.nodeName !== 'INPUT' || i.type !== 'text' || !/^(decimal|numeric)$/.test(i.inputMode || i.getAttribute('inputmode') || '')) return;
+    var at = i.selectionStart, v = i.value;
+    if (e.data === ',' && v.indexOf('.') < 0) i.value = v.slice(0, at - 1).replace(/,/g, '') + '.' + v.slice(at).replace(/,/g, '');
+    else if (e.data === ',' && /^\D*\d{1,3}(\.\d{3})+,\d{0,2}\D*$/.test(v)) { i.value = v.replace(/\./g, '').replace(',', '.'); at = i.value.indexOf('.') + 1; }        /* 1.234, */
+    else if (e.inputType === 'insertFromPaste' && /^\D*\d{1,3}(\.?\d{3})*,\d{1,2}\D*$/.test(v)) i.value = v.replace(/\./g, '').replace(',', '.');
+    else return; try { i.setSelectionRange(at, at); } catch (x) { }
+  }, true);
   var YOUTUBE = 'https://www.youtube.com/@Apni_Pathshala_AI';
   var FACEBOOK = 'https://www.facebook.com/profile.php?id=61595329859117';
   /* Site-wide settings: ONE place for the domain, links and the contact address.
@@ -123,6 +189,25 @@
     ur: { acct_signin: 'سائن ان', acct_me: 'میرا اکاؤنٹ', my_tools: 'میرے ٹولز', fav_add: 'میرے ٹولز میں محفوظ کریں', fav_on: 'میرے ٹولز میں محفوظ ہو گیا', fav_off: 'میرے ٹولز سے ہٹا دیا گیا', rel_title: 'ایسے مزید مفت ٹولز', rel_all: 'تمام مفت ٹولز دیکھیں', nav_course: 'AI کورس', footer_free: 'سب کے لیے مفت · سائن اپ ضروری نہیں · کوئی اشتہار نہیں · آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں (صرف اختیاری لائیو کوئز، لائیو روم اور سائن اِن آن لائن جاتے ہیں)' }
   };
   Object.keys(COMMON_MORE).forEach(function (c) { if (COMMON[c]) Object.keys(COMMON_MORE[c]).forEach(function (k) { COMMON[c][k] = COMMON_MORE[c][k]; }); });
+
+  var COMMON_REGION = {
+    en: { country: 'Country', region_h: 'Country and money', region_note: 'Amounts, numbers and dates follow the country you choose. The choice stays on this device.', region_ask: 'Show amounts in {cur} ({country})?' },
+    hi: { country: 'देश', region_h: 'देश और रुपये-पैसे', region_note: 'रकम, संख्या और तारीख आपके चुने हुए देश के हिसाब से दिखती हैं। यह चुनाव इसी डिवाइस पर रहता है।', region_ask: 'रकम {cur} ({country}) में दिखाएँ?' },
+    bn: { country: 'দেশ', region_h: 'দেশ ও টাকা', region_note: 'টাকার অঙ্ক, সংখ্যা আর তারিখ আপনার বেছে নেওয়া দেশ অনুযায়ী দেখায়। এই পছন্দ এই ডিভাইসেই থাকে।', region_ask: 'টাকার অঙ্ক {cur} ({country})-এ দেখাব?' },
+    mr: { country: 'देश', region_h: 'देश आणि पैसे', region_note: 'रक्कम, संख्या आणि तारखा तुम्ही निवडलेल्या देशाप्रमाणे दिसतात. ही निवड याच डिव्हाइसवर राहते.', region_ask: 'रक्कम {cur} ({country}) मध्ये दाखवायची का?' },
+    gu: { country: 'દેશ', region_h: 'દેશ અને પૈસા', region_note: 'રકમ, સંખ્યા અને તારીખ તમે પસંદ કરેલા દેશ પ્રમાણે દેખાય છે. આ પસંદગી આ ડિવાઇસ પર જ રહે છે.', region_ask: 'રકમ {cur} ({country}) માં બતાવું?' },
+    pa: { country: 'ਦੇਸ਼', region_h: 'ਦੇਸ਼ ਅਤੇ ਪੈਸੇ', region_note: 'ਰਕਮ, ਗਿਣਤੀ ਅਤੇ ਤਾਰੀਖ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਦੇਸ਼ ਮੁਤਾਬਕ ਦਿਸਦੀਆਂ ਹਨ। ਇਹ ਚੋਣ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ।', region_ask: 'ਰਕਮ {cur} ({country}) ਵਿੱਚ ਦਿਖਾਈਏ?' },
+    or: { country: 'ଦେଶ', region_h: 'ଦେଶ ଓ ଟଙ୍କା', region_note: 'ଟଙ୍କା ପରିମାଣ, ସଂଖ୍ୟା ଓ ତାରିଖ ଆପଣ ବାଛିଥିବା ଦେଶ ଅନୁସାରେ ଦେଖାଯାଏ। ଏହି ପସନ୍ଦ ଏହି ଡିଭାଇସରେ ରହେ।', region_ask: 'ଟଙ୍କା ପରିମାଣ {cur} ({country})ରେ ଦେଖାଇବୁ କି?' },
+    ta: { country: 'நாடு', region_h: 'நாடும் பணமும்', region_note: 'தொகை, எண்கள், தேதிகள் நீங்கள் தேர்ந்தெடுக்கும் நாட்டின்படி காட்டப்படும். இந்தத் தேர்வு இந்தச் சாதனத்திலேயே இருக்கும்.', region_ask: 'தொகையை {cur} ({country}) இல் காட்டவா?' },
+    te: { country: 'దేశం', region_h: 'దేశం, డబ్బు', region_note: 'మొత్తాలు, సంఖ్యలు, తేదీలు మీరు ఎంచుకున్న దేశం ప్రకారం కనిపిస్తాయి. ఈ ఎంపిక ఈ పరికరంలోనే ఉంటుంది.', region_ask: 'మొత్తాలను {cur} ({country})లో చూపించాలా?' },
+    kn: { country: 'ದೇಶ', region_h: 'ದೇಶ ಮತ್ತು ಹಣ', region_note: 'ಮೊತ್ತ, ಸಂಖ್ಯೆ ಮತ್ತು ದಿನಾಂಕಗಳು ನೀವು ಆರಿಸಿದ ದೇಶದಂತೆ ಕಾಣುತ್ತವೆ. ಈ ಆಯ್ಕೆ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.', region_ask: 'ಮೊತ್ತವನ್ನು {cur} ({country}) ನಲ್ಲಿ ತೋರಿಸಬೇಕೆ?' },
+    ml: { country: 'രാജ്യം', region_h: 'രാജ്യവും പണവും', region_note: 'തുകയും സംഖ്യയും തീയതിയും നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന രാജ്യത്തിന് അനുസരിച്ച് കാണിക്കും. ഈ തിരഞ്ഞെടുപ്പ് ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.', region_ask: 'തുക {cur} ({country}) ൽ കാണിക്കട്ടെ?' },
+    ur: { country: 'ملک', region_h: 'ملک اور رقم', region_note: 'رقم، اعداد اور تاریخ آپ کے چنے ہوئے ملک کے مطابق دکھتے ہیں۔ یہ انتخاب اسی ڈیوائس پر رہتا ہے۔', region_ask: 'رقم {cur} ({country}) میں دکھائیں؟' }
+  };
+  Object.keys(COMMON_REGION).forEach(function (c) { Object.keys(COMMON_REGION[c]).forEach(function (k) { if (COMMON[c][k] === undefined) COMMON[c][k] = COMMON_REGION[c][k]; }); });
+  if (FRAME) (function (E) {        /* the frame in the world version; every other text is the same for everybody */
+    E.brand = WORLD.name; E.shell_wa_msg = E.shell_wa_tool = '{title}: a free tool from ' + WORLD.name + '. No sign-up, no ads, your files stay on your device. Open it here: {url}'; E.foot_tagline = 'Free tools for work, study, home and play, for everyone.'; 
+  })(COMMON.en);
 
   /* ---------------- paths ---------------- */
   var ROOT = (function () {
@@ -187,7 +272,7 @@
     return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free|charts|forms|letters|speeches|calendar-2027|vedic-maths|learn)\//.test(f) ? to + f : null;
   }
   function pageHref(file, hash) {
-    var lang = state.lang;
+    var lang = state.lang; if (FRAME && lang === 'en' && file === 'index.html') { file = WORLD.dir; hash = ''; }
     if (location.protocol === 'file:') return ROOT + file + (/\/$/.test(file) ? 'index.html' : '') + '?lang=' + lang + (hash || '');
     var own = ownPath(file, lang);
     /* English pages have no language in their address: say it only for someone whose phone would show another one */
@@ -203,7 +288,8 @@
 
   function t(key, vars) {
     var L = state.lang, S = state.strings || window.APP_STRINGS || {};
-    var v = lookup(S, L, key);
+    /* APP_WORLD (in a tool's strings.js, English): the texts that are different outside India */
+    var v = ABROAD && L === 'en' && window.APP_WORLD && window.APP_WORLD[key] !== undefined ? window.APP_WORLD[key] : lookup(S, L, key);
     if (v === undefined) v = lookup(COMMON, L, key);
     if (v === undefined) {
       if (L !== 'en' && !state.warned[L + ':' + key]) {
@@ -217,6 +303,7 @@
         v = key;
       }
     }
+    if (ABROAD) { v = local(v); if (L === 'en' && typeof v === 'string') v = plainAbroad(v); }
     if (vars) v = String(v).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
     return v;
   }
@@ -789,7 +876,8 @@
       return a;
     }
     var nav = null;
-    if (opts.nav) {
+    if (opts.nav === 'world') { document.body.classList.add('edu-site'); title.classList.add('edu-sr'); }        /* the start page of the world version: no menu, English only */
+    else if (opts.nav) {
       var here = opts.nav === true ? '' : opts.nav;
       var item = function (id, file, key) {
         var a = pageLink(file, key, { class: 'edu-nav-a', id: 'edu-nav-' + id });
@@ -821,7 +909,7 @@
     var top = el('header', { class: 'edu-top' + (favBtn ? ' edu-has-fav' : '') },
       /* site pages: the account button sits with the other header tools; apps: next to the star (on phones both share the title row) */
       el('div', { class: 'edu-top-in' }, brand, back, title, favBtn, opts.nav ? null : acctBtn, nav,
-        el('div', { class: 'edu-tools' }, langSel, waBtn, themeBtn, opts.nav ? acctBtn : null)));
+        el('div', { class: 'edu-tools' }, WORLDPAGE ? null : langSel, waBtn, themeBtn, opts.nav && !WORLDPAGE ? acctBtn : null)));
     document.body.insertBefore(top, document.body.firstChild); document.documentElement.classList.add('edu-ready');
 
     var schoolsLink = el('a', { href: ROOT + 'schools.html', id: 'edu-foot-schools' }, '🏫 ', el('span', { 'data-i18n': 'shell_schools', text: t('shell_schools') }));
@@ -843,7 +931,10 @@
       });
       return el('div', { class: 'edu-foot-col edu-foot-pop' }, el('h2', { 'data-i18n': 'foot_col_popular', text: t('foot_col_popular') }), ul);
     }
-    if (opts.nav) {
+    if (FRAME && state.lang === 'en') {        /* world version: a short footer; who makes it is said plainly */
+      foot = el('footer', { class: 'edu-foot' }, el('div', { class: 'edu-foot-in' }, el('span', { 'data-i18n': 'footer_free', text: t('footer_free') }),
+        el('span', { class: 'edu-foot-links' }, privacyLink, pageLink('legal/terms.html', 'shell_terms'), pageLink('contact.html', 'nav_contact', { id: 'edu-foot-contact' }), el('a', { href: ROOT + 'about.html', id: 'edu-foot-about', text: 'Made by AI Pathshala, India' }), srcBtn)));
+    } else if (opts.nav) {
       var col = function (key) { var ul = el('ul'); Array.prototype.slice.call(arguments, 1).forEach(function (a) { ul.appendChild(el('li', null, a)); }); return el('div', { class: 'edu-foot-col' }, el('h2', { 'data-i18n': key, text: t(key) }), ul); };
       var footBrand = el('a', { class: 'edu-brand', href: pageHref('index.html') }, el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }), el('span', { 'data-i18n': 'brand', text: t('brand') }));
       langLinks.push([footBrand, 'index.html']);
@@ -872,7 +963,7 @@
     document.body.appendChild(foot);
 
     /* The site's own pages on a phone: the same bar at the bottom as the home page has (apps have their own tabs, see paneInit). */
-    if (opts.nav || /\/(guides|legal|press)\//.test(location.pathname)) {
+    if (opts.nav !== 'world' && (opts.nav || /\/(guides|legal|press)\//.test(location.pathname))) {
       var dock = el('nav', { class: 'edu-dockbar no-print', id: 'edu-dockbar', 'aria-label': t('brand') });
       [['home', 'index.html', 'pane_home'], ['explore', 'index.html', 'library', '#explore', 'apps'], ['course', 'course.html', 'nav_course'], ['learn', 'videos.html', 'nav_videos', '', 'videos'], ['more', 'index.html', 'pane_more', '#more']].forEach(function (d) {
         var a = el('a', { class: 'edu-tab', href: pageHref(d[1], d[3]), html: icon(d[0]) }, el('span', { 'data-i18n': d[2], text: t(d[2]) }));
@@ -934,10 +1025,11 @@
     refreshRelated();
     var relAll = document.querySelector('.edu-related-all');
     /* the home page is the assistant: open it at its list of all tools */
-    if (relAll) relAll.href = homeHref + (location.protocol !== 'file:' ? '#list' : '');
+    if (relAll) relAll.href = homeHref + (location.protocol !== 'file:' && !(FRAME && state.lang === 'en') ? '#list' : '');
+    if (ABROAD) $$('.edu-related li').forEach(function (li) { var a = li.querySelector('a[href*="../"]'), m = a && /\.\.\/([^\/]+)\/(index\.html)?/.exec(a.getAttribute('href')); if (m && onlyIndia(m[1])) li.hidden = true; });
     /* A page whose static <title> was written for search engines in this language (<meta name="edu-title-lang">)
        keeps it; in any other language the title is "<app title> · <brand>" as before. */
-    document.title = state.seoTitle && state.seoLang === state.lang ? state.seoTitle : (titleText ? titleText + ' · ' : '') + t('brand');
+    document.title = state.seoTitle && state.seoLang === state.lang && (!ABROAD || state.lang !== 'en' || WORLDPAGE) ? state.seoTitle : (titleText ? titleText + ' · ' : '') + t('brand');
   }
 
   function registerSW() {
@@ -1024,7 +1116,7 @@
     var st = store('cta');
     var views = (Number(st.get('views', 0)) || 0) + 1;
     st.set('views', views);
-    if (state.home || !state.slug || CTA_SKIP.indexOf(state.slug) >= 0) return;
+    if (state.home || FRAME || !state.slug || CTA_SKIP.indexOf(state.slug) >= 0) return;
     if (!/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname)) return;
     if (document.querySelector('[data-signup]')) return;
     try { if (window.self !== window.top) return; } catch (e) { return; }
@@ -1043,6 +1135,38 @@
       stop();
       ctaShow();
     }, 3000);
+  }
+
+  /* ---------------- choosing the country (see "The visitor's country" at the top) ----------------
+     A line in the "More" tab of every tool: only for people whose device clock is not set to India, or who have chosen a country before. And a small bar that asks once, under a tool that writes
+     amounts. In India nobody sees either. shared/region.js (the table of countries) loads only when it is needed. */
+  function atHome() { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return true; } }
+  function regionTable() { return window.EDU_REGION ? Promise.resolve(window.EDU_REGION) : loadScript(ROOT + 'shared/region.js').then(function () { return window.EDU_REGION; }); }
+  function regionPick() {
+    regionTable().then(function (R) {
+      var sel = el('select', { id: 'edu-region-sel', class: 'no-i18n', 'aria-label': t('country') }), near = R.guess(); R.fill(sel, ABROAD ? REGION.c : near ? near.c : 'IN');
+      var m = modal([el('p', { class: 'mt0', text: t('region_note') }), el('label', { class: 'field' }, el('span', { text: t('country') }), sel),
+        el('p', { class: 'mb0' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-ok', text: t('save'), onclick: function () { if (R.set(sel.value)) location.reload(); } }))], { title: t('region_h') });
+      sel.focus(); return m;
+    }, function () { });
+  }
+  function regionRow() {
+    if (!/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname) || onlyIndia(ONAPP) || (!ABROAD && (!WORLD.open || atHome()))) return;
+    var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot'); if (!foot || !foot.parentNode) return;
+    foot.parentNode.insertBefore(el('p', { class: 'edu-region no-print' }, el('button', { type: 'button', class: 'btn', id: 'edu-region', onclick: regionPick }, el('span', { 'aria-hidden': 'true', text: '🌍 ' }), el('span', { 'data-i18n': 'country', text: t('country') }), ': ' + REGION.n + ' (' + REGION.s + ')')), foot);
+    if (ABROAD || !/^https?:$/.test(location.protocol) || lsGet('edu.region.no')) return;
+    try { if (window.self !== window.top) return; } catch (e) { return; }
+    var done = false; function ask() {
+      if (done || !usedMoney || ctaPresenting()) return; done = true;
+      regionTable().then(function (R) {
+        var g = R.guess(); if (!g || g.c === 'IN') return;
+        var bar = el('div', { class: 'edu-region-ask no-print', id: 'edu-region-ask', role: 'region', 'aria-label': t('region_h') }, el('span', { text: t('region_ask', { cur: g.s, country: g.n }) }),
+          el('span', { class: 'row' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-yes', text: t('yes'), onclick: function () { if (R.set(g.c)) location.reload(); } }),
+            el('button', { type: 'button', class: 'btn', id: 'edu-region-no', text: t('no'), onclick: function () { R.set('IN'); bar.remove(); } })));
+        document.body.appendChild(bar);
+      }, function () { });
+    }
+    setTimeout(ask, 2500); ['input', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (!done) setTimeout(ask, 600); }, { passive: true }); });
   }
 
   /* ---------------- app pages: the tool fills the screen, everything else is a tab (26 December 2026) ----------------
@@ -1205,6 +1329,7 @@
     setTimeout(function () { $$('[role="tablist"]', main).forEach(function (l) { var b = l.querySelector('[aria-selected="true"]'); if (b && l.scrollWidth > l.clientWidth + 4 && l.offsetParent) l.scrollLeft += b.getBoundingClientRect().left - l.getBoundingClientRect().left - 40; }); }, 400);        /* a tool that opens on a remembered tab: that tab is in sight */
     try { paneInit(main); viewsInit(main); } catch (e) { console.error(e); }
     apply(document);
+    localPage(document.body);
     refreshShell();
     if (opts.onLang) onLang(opts.onLang);
     registerSW();
@@ -1219,12 +1344,14 @@
     } catch (e) { }
     /* back from a full-page Google sign-in (popup was blocked): load the account code so the header shows the name */
     try { if (acctOnline() && window.sessionStorage.getItem('edu.acct.pending')) acctLoad().then(function (A) { if (A && A.sync) A.sync(); }, function () { }); } catch (e) { }
+    try { regionRow(); } catch (e) { }
     window.EDU_READY = true;
     pageShow();
     return main;
   }
 
   window.EDU = {
+    WORLD: WORLD, region: REGION, abroad: ABROAD, local: local, curOf: curOf, sample: sample, dayText: dayText, mdy: ABROAD && REGION.tag === 'en-US', phoneAbroad: phoneAbroad, get cur() { usedMoney = true; return CUR; }, tag: REGION.tag,
     LANGS: LANGS, COMMON: COMMON, ROOT: ROOT, ic3d: ic3d, YOUTUBE: YOUTUBE, SITE: SITE, shareUrl: shareUrl, pageHref: pageHref, waLink: waLink,
     init: init, t: t, has: has, apply: apply, setLang: setLang, onLang: onLang,
     get lang() { return state.lang; },

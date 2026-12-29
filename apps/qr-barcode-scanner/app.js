@@ -158,7 +158,7 @@
   }
   function when(ts) {
     var d = new Date(ts), p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    return (EDU.mdy ? p(d.getMonth() + 1) + '/' + p(d.getDate()) : p(d.getDate()) + '/' + p(d.getMonth() + 1)) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
   function renderHistory() {
     var box = $('#histList'); box.textContent = '';

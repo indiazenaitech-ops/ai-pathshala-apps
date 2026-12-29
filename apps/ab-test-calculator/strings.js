@@ -1345,3 +1345,7 @@ window.APP_STRINGS = {
     sum_row: "{v}: {r} ({n} میں سے {c})"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  ex_banner_note: "An online shop showed banner A or banner B to visitors at random. Conversion = the visitor bought something."
+};

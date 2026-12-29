@@ -1849,3 +1849,10 @@ window.APP_STRINGS.ur = {
   help_5: 'کلاس سرگرمی: ایک طالب علم شے کھسکائے اور باقی کلاس دیکھنے سے پہلے بولے، "حقیقی یا مجازی، سیدھا یا الٹا، بڑا یا چھوٹا"۔ پھر ٹیموں میں کوئز کھیلیں۔',
   help_6: 'گھر پر آزمائیں: چمکتے اسٹیل کے چمچ میں دیکھیں۔ اندر کا حصہ مقعر آئینے کی طرح اور پیچھے کا حصہ محدب آئینے کی طرح کام کرتا ہے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Move an object in front of a mirror or a lens and watch the rays make its image. Learn the sign convention, the mirror and lens formulas and the image tables.",
+  v_table: "Image table",
+  table_h: "Table: where is the image?",
+  help_4: "Tap a row of the table to jump to that object position. Print the page to get the diagram, the working and the table on paper."
+};

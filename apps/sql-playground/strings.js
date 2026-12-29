@@ -1274,3 +1274,8 @@ window.APP_STRINGS = {
     tp_math: 'ریاضی کے فنکشن'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  intro: "Practise SQL on a ready school database. Write a query, run it, and see the answer at once.",
+  mysql_intro: "This playground runs SQLite. Many schools and companies use MySQL. Almost everything is the same. Here is what is different:"
+};

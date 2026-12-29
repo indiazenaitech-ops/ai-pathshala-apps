@@ -914,3 +914,14 @@ window.APP_CONTENT = {
     ]
   }
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var E = window.APP_CONTENT.en, swap = function (list, o) { return list.map(function (x) { return o[x] || x; }); };
+  E.decks.foods = ["Pizza","Burger","Pancakes","Spaghetti","Sushi","Popcorn","Ice cream","Sandwich","Soup","Salad","Chocolate","Noodles","Omelette","Doughnut","Watermelon","Pineapple","Coconut","Banana","Corn on the cob","Taco","Birthday cake","Cheese","Strawberry","Lollipop","Toast"];
+  E.decks.festivals = ["New Year's Eve","Christmas","Easter","Halloween","Eid","Diwali","Hanukkah","Chinese New Year","Carnival","Valentine's Day","A birthday party","A wedding","Fireworks","Decorating a tree","Blowing out candles","Opening a present","Painting eggs","Carving a pumpkin","Lighting candles","A costume party","A parade","Singing together","A picnic","Making a wish","Throwing confetti"];
+  E.decks.places = ["Eiffel Tower","Statue of Liberty","Great Wall of China","Pyramids of Egypt","Taj Mahal","Big Ben","Colosseum","Niagara Falls","Mount Everest","Sydney Opera House","Machu Picchu","Leaning Tower of Pisa","Amazon rainforest","Sahara Desert","North Pole","Venice","Hollywood","Disneyland","A beach","An airport","A zoo","A library","A railway station","A cinema","The Moon"];
+  E.decks.jobs = swap(E.decks.jobs, { 'Auto driver': 'Taxi driver', 'Cricket umpire': 'Referee', 'Juice seller': 'Ice cream seller' });
+  E.decks.actions = swap(E.decks.actions, { 'Dancing garba': 'Dancing', 'Rolling a chapati': 'Rolling dough' });
+  E.draw = swap(E.draw, { Diya: 'Candle' });
+  E.ice = E.ice.map(function (q) { return q.replace('a famous cricketer', 'a famous footballer').replace('celebrate Diwali every month', 'have a holiday every month').replace('pani puri or jalebi', 'pizza or ice cream'); });
+})();

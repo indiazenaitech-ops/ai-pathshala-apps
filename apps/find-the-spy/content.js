@@ -98,3 +98,8 @@ window.APP_CONTENT = {
     [["ٹرین","میٹرو"],["بس","ٹیکسی"],["سائیکل","موٹر سائیکل"],["ہوائی جہاز","ہیلی کاپٹر"],["کشتی","بحری جہاز"],["آٹو رکشہ","کار"],["سوٹ کیس","بیک پیک"],["ٹکٹ","پاسپورٹ"],["کیمرا","دوربین"],["خیمہ","ہوٹل کا کمرہ"],["دیوالی","ہولی"],["عید","کرسمس"],["سالگرہ کی پارٹی","شادی"],["پتنگ","غبارہ"],["آتش بازی","دیا"],["تحفہ","گریٹنگ کارڈ"],["ڈھول","بانسری"],["ناچ","گانا"],["گاؤں کا میلہ","سرکس"],["پھولوں کا ہار","رنگولی"]]
   ]
 };
+/* outside India (the world version, English only): lists everybody knows, see shared/edu.js */
+if (window.EDU && EDU.abroad) (function () {
+  var o = { roti: 'bread', curd: 'yoghurt', samosa: 'sandwich', pakora: 'pie', paneer: 'cheese', guava: 'pear', 'tea stall': 'café', 'medicine shop': 'pharmacy', 'auto rickshaw': 'taxi', Diwali: 'New Year', Holi: 'Carnival', Eid: 'Easter', rangoli: 'painting', 'flower garland': 'bunch of flowers' };
+  window.APP_CONTENT.en = window.APP_CONTENT.en.map(function (g) { return g.map(function (p) { return p.map(function (w) { return o[w] || w; }); }); });
+})();

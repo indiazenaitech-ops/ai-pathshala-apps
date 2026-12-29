@@ -733,3 +733,9 @@ window.APP_STRINGS = {
     w_errors: '<b>عام غلطیاں</b>: آخری آئٹم کے بعد کوما، سنگل کوٹ، چھوٹا ہوا کوما، یا true کی جگہ True۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  tip3: "Phone numbers like 05550100123 and codes like 007 stay as text, because as a number they would lose the 0 at the start.",
+  e_no_quotes: "Text values must be inside double quotes, like \"Paris\".",
+  w_flat: "<b>Flatten</b>: turning nested data into columns. <code>{\"address\": {\"city\": \"Paris\"}}</code> becomes a column called <code>address.city</code>."
+};

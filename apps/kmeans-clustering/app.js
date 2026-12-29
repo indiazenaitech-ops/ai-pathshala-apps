@@ -271,7 +271,7 @@
     if (S.axis === 'customers') {
       return {
         x: [20, 30, 40, 50, 60, 70].map(function (a) { return { v: C.ageToX(a), t: EDU.fmt(a) }; }),
-        y: [0, 2000, 4000, 6000, 8000, 10000].map(function (r) { return { v: C.rupeesToY(r), t: '₹' + EDU.fmt(r) }; }),
+        y: [0, 2000, 4000, 6000, 8000, 10000].map(function (r) { return { v: C.rupeesToY(r), t: EDU.cur + EDU.fmt(r) }; }),
         xt: EDU.t('axis_age'), yt: EDU.t('axis_spend')
       };
     }
@@ -604,7 +604,7 @@
       if (cust) {
         var has = assigned && g.n > 0;
         tr.querySelector('.g-a').textContent = has ? EDU.fmt(C.xToAge(g.sx / g.n), { maximumFractionDigits: 0 }) : '–';
-        tr.querySelector('.g-b').textContent = has ? '₹' + EDU.fmt(Math.round(C.yToRupees(g.sy / g.n) / 10) * 10) : '–';
+        tr.querySelector('.g-b').textContent = has ? EDU.cur + EDU.fmt(Math.round(C.yToRupees(g.sy / g.n) / 10) * 10) : '–';
       } else {
         tr.querySelector('.g-a').textContent = '\u2066(' + EDU.fmt(c.x, { maximumFractionDigits: 1 }) + ', ' + EDU.fmt(c.y, { maximumFractionDigits: 1 }) + ')\u2069';   // isolate: keeps (x, y) order in Urdu
       }

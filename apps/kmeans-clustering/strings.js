@@ -1405,3 +1405,7 @@ window.APP_STRINGS.ur = {
   tip5: '<b>کلاس کی سرگرمی، "انسانی k-means":</b> میدان میں 3 طلبہ مرکز بنیں اور رنگین کارڈ پکڑیں۔ باقی سب اپنے سب سے قریبی مرکز کے پاس جائیں (بانٹنا)۔ پھر ہر مرکز اپنے گروپ کے بیچ میں جائے (مرکز کھسکانا)۔ تب تک دہرائیے جب تک کوئی گروپ نہ بدلے، پھر ایپ سے ملائیے!',
   tip6: '<b>دکان کے گاہک</b> کھولیے، k = 4 رکھیے اور چلائیے۔ جدول میں ہر کلسٹر کو نام دیجیے (جیسے "کالج کے طلبہ") اور بات کیجیے کہ دکان کس گروپ کو کون سی آفر بھیجے۔ تصویر کاپی میں چپکانے کے لیے <b>پرنٹ کریں</b> دبائیے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  l6: "k-means makes round groups around centres. On the <b>Ring</b> data it cuts the ring like slices of a pizza, instead of finding the inner circle and the outer ring. Far-away points (outliers) pull centres towards them. Features must be on similar scales (age in years, income in thousands)."
+};

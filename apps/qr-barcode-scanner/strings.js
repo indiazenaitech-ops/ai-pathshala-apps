@@ -373,3 +373,8 @@ window.APP_STRINGS = {
     tip4: "تاریخچہ صرف اپنے ڈیوائس پر چالو کریں، اور اسے مٹانے کے لیے “سب مٹائیں” دبائیں۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  type_upi: "Payment details (UPI, India)",
+  tip3: "A payment QR code is for paying money, not for getting it. Nobody needs you to scan a code to send you money."
+};

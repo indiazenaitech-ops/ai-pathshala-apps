@@ -1,0 +1,74 @@
+/* The world version of the site: which tools it shows, their names there, and its texts. Its name and the list of tools that make sense only in India stand in ONE place: WORLD in shared/edu.js (read here).
+   A tool belongs in that list when its rules, rates or forms exist only in India (GST, UPI, HRA, Indian helplines ...). Every other tool must work in any country: money with EDU.cur, numbers with EDU.tag,
+   a text that is different abroad in window.APP_WORLD of its strings.js (check: tools/tests/_world.check.js). */
+'use strict';
+const fs = require('fs'), path = require('path');
+const m = /var WORLD = \{ name: '([^']+)', dir: '([^']+)', open: (?:true|false), india: '([^']+)' \}/.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'shared', 'edu.js'), 'utf8'));
+const NAME = m[1], DIR = m[2];
+const INDIA = new Set(m[3].split(' '));
+/* a line under the name of a tool, where the one in the catalogue speaks only of India (names: APP_WORLD.app_title in the tool's strings.js) */
+const DESC = {
+  'ai-basics-quiz': '30 questions on AI, ML, the project cycle, evaluation, ethics and generative AI: practice, timed test, projector quiz and certificates.',
+  'ai-project-cycle': 'Plan an AI project step by step: 4Ws problem canvas, data, modelling, evaluation and ethics. 3 samples, autosave, print.',
+  'confusion-matrix-lab': 'Move a threshold, fill the confusion matrix and see Accuracy, Precision, Recall and F1 change live.',
+  'speech-lab': 'Speak and see your words, hear any text read aloud and practise pronunciation with speech AI.',
+  'tokenizer-lab': 'See how AI models cut text into tokens, train a tokenizer live, and find out why some languages need more tokens.',
+  'certificate-maker': 'Print merit, participation and other certificates for a whole class at once. 5 designs, PNG too.',
+  'handwriting-practice-sheets': "Print A4 tracing sheets with guide lines: English letters, numbers, 10 Indian scripts or a child's name.",
+  'report-card-remarks': "Kind, ready remarks for report cards. Add the student's name, join 2 or 3 remarks, save favourites. Works offline.",
+  'word-puzzle-maker': 'Make printable word search, crossword and word scramble sheets from your own words, with an answer key.',
+  'equation-solver': 'Solve linear, pair of linear and quadratic equations with every step, graphs, word problems, practice and a printable worksheet.',
+  'worksheet-generator': 'Printable maths worksheets with answer keys for ages 6 to 14: 19 topics, word problems, and on-screen practice with instant marks.',
+  'statistics-calculator': 'Mean, median, mode, quartiles, variance and SD with step-by-step working, plus histograms and ogives.',
+  'unit-converter': 'Convert length, mass, temperature, area, speed, data and more, with the factor and every step.',
+  'equation-balancer': 'Balance any chemical equation with steps and an atom table, then practise 15 common reactions.',
+  'ray-optics-lab': 'Ray diagrams for concave and convex mirrors and lenses: drag the object, see the image, signs and formulas.',
+  'sound-waves-lab': 'Make tones, see waves on an oscilloscope, hear beats and echoes, test your hearing range and take a quiz.',
+  'logic-gates': 'Play with AND, OR, NOT, NAND, NOR, XOR gates, turn Boolean expressions into truth tables and circuits, and build adders.',
+  'python-playground': 'Write and run real Python in the browser: ready examples, input(), pandas and charts. No install.',
+  'sql-playground': 'Run real SQL on a ready school database: examples, friendly error hints and practice questions.',
+  'read-aloud': 'Hear any text read aloud with word highlighting, echo reading and adjustable speed.',
+  'word-counter': 'Live word, character and sentence counts, with exam word-limit bars, long-sentence checks and format guides.',
+  'typing-tutor': 'Learn touch typing with colour-coded fingers, live speed and accuracy, and stars for every lesson.',
+  'barcode-label-maker': 'Price labels with EAN-13 or Code 128 barcodes, price and batch. A4 label sheets, rolls, CSV batch, PNG. Offline.',
+  'image-to-text': 'Turn photos, screenshots and scanned PDFs into editable text. Runs on your device: nothing is uploaded.',
+  'notice-circular-maker': 'Make a clean notice for a school, society or office: ready formats, A4 print, PDF and a picture for WhatsApp.',
+  'pdf-merge-split': 'Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or watermarks. Files never leave your device.',
+  'quotation-maker': 'Make a quotation or estimate with items, discount, tax, round-off and amount in words. A4 PDF, works offline, data stays with you.',
+  'menu-card-maker': 'Printed menu cards, status menu images and Scan-for-menu posters with vegetarian marks. Nothing is uploaded.',
+  'timezone-meeting-planner': 'Find a meeting time that works for everyone: local times, best slots, invite text and a calendar file.',
+  'thumbnail-maker': 'Click-worthy YouTube thumbnails and Shorts covers with a big headline, stickers and your photo, all on your device.',
+  'application-letter-writer': 'Ready formats for leave, bank, complaint, job and resignation letters. Fill, copy, print. Stays on your device.',
+  'cricket-scorer': 'Score street, school and office cricket ball by ball: live score, run rate, target and full scorecard. Offline.',
+  'emi-savings-calculator': 'Loan payments with a full schedule, extra payments and the true cost of fees, plus monthly investing and deposits. Private, works offline.',
+  'grocery-list': 'Make a shopping list by tapping. Send it, tick it off, use it again next week. Works offline, no sign-up.',
+  'invitation-card-maker': 'Wedding, birthday, housewarming and shop invitations to send or print on A5. Details stay on your device.',
+  'home-materials': 'How much paint, tiles, bricks, cement and sand for your room, wall or slab, with cost and a shopping list.',
+  'printable-calendar-maker': 'Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays.',
+  'private-diary': 'Daily diary with mood calendar and a real password lock. Stays on your device: no account, search, backup, print.',
+  'split-bill': 'Split trip, dinner and room expenses between friends: who paid, who owes, and the fewest payments to settle up.',
+  'four-baskets': 'Daily word game: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline.',
+  'fruit-merge': 'Drop fruits, join two equal ones and grow from a berry to a watermelon. No ads, works offline.',
+  'ludo': 'Classic Ludo for 2 to 4 players: pass-and-play with family or play the computer. No ads, works offline.',
+  'party-games': 'Charades, Draw & Guess and icebreakers with a timer and team scores. Works offline.',
+  'tile-pairs': 'Mahjong-style tile matching with big pictures: clear the board pair by pair. No ads, no timer, new daily puzzle, works offline.',
+  'word-search': 'Word search in many languages: read the list in one language and find the words in another. New daily puzzle, works offline.'
+};
+/* the categories in the order of the start page */
+const CATS = ['everyday', 'business', 'games', 'team', 'study-skills', 'learn-ai', 'math', 'science', 'coding', 'data', 'languages', 'teacher-tools', 'marketing', 'digital-safety'];
+const T = {
+  title: '{name}: {n} free online tools, no sign-up', h1: '{name}',
+  desc: '{n} free tools for work, study, home and play. No sign-up, no ads, and your files never leave your device. Money and dates follow your country.',
+  intro: '{n} free tools for work, study, home and play. No sign-up, no ads, and your files and data stay on your own device.',
+  c_h: 'Your country', c_p: 'Money, numbers and dates in the tools follow your country. The choice stays on this device; we do not look up where you are.',
+  c_btn: 'Use this country', c_look: 'Amounts look like {money}, dates like {date}.', c_ok: 'Saved. The tools now use {country}.', c_guess: 'Your device’s clock suggests {country}.', c_fail: 'This browser does not allow saving, so the choice cannot be kept.',
+  q: 'Search {n} tools…', none: 'No tool matches your search. Try another word.', found: '{n} tools',
+  voice_h: 'For people who cannot see', voice_p: '16 apps that need no screen: notes, reminders, a timer, games and more. You touch, speak and listen.', voice_a: 'Open the voice apps',
+  faq_h: 'Questions',
+  faq: [['Is it really free?', 'Yes. There are no paid plans, no ads and no sign-up. Nothing is for sale here.'],
+    ['Where do my files go?', 'Nowhere. The tools run in your browser, on your own device. Only live games and quizzes use the internet while you play.'],
+    ['Which countries does it know?', '{c} countries with their money. If yours is missing, choose one with the same currency.'],
+    ['Do the tools know the tax and law of my country?', 'No. You type the tax rate yourself, and letters and papers are general examples. For anything legal, ask someone who knows the rules where you live.'],
+    ['Who makes this?', 'It is the world edition of AI Pathshala, a free tool library from India in 12 languages.']]
+};
+module.exports = { NAME, DIR, INDIA, DESC, CATS, T };

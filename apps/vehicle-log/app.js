@@ -4,13 +4,13 @@
   'use strict';
   const E = window.VehicleEngine, store = EDU.store('vehicle-log'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
   EDU.init({ slug: 'vehicle-log', title: 'app_title', waKey: 'shell_wa_tool' });
-  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP' };
+  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP', [EDU.region.cur]: EDU.tag };
   const UNITS = ['l', 'kg', 'kwh'], TYPES = ['fuel', 'service', 'other'], DAY = /^\d{4}-\d\d-\d\d$/;
   const okNum = (n) => typeof n === 'number' && isFinite(n) && n >= 0;
   const okEntry = (e) => e && e.id && TYPES.includes(e.type) && DAY.test(e.date) && okNum(e.amt) && okNum(e.qty) && (okNum(e.odo) || e.odo === null && e.type === 'other') && (e.type !== 'fuel' || e.qty > 0);
   let V = (store.get('vehicles', []) || []).filter((v) => v && v.id && typeof v.name === 'string' && UNITS.includes(v.unit) && Array.isArray(v.list));
   V.forEach((v) => { v.list = v.list.filter(okEntry); v.every = okNum(v.every) ? v.every : 3000; });
-  let at = store.get('at', ''), cur = CUR[store.get('cur', '')] ? store.get('cur') : 'INR', edit = null, before = null, adding = !V.length;
+  let at = store.get('at', ''), cur = CUR[store.get('cur', '')] ? store.get('cur') : EDU.region.cur, edit = null, before = null, adding = !V.length;
 
   const v = () => V.find((x) => x.id === at) || V[0];
   const save = () => { store.set('vehicles', V); store.set('at', at); store.set('cur', cur); };

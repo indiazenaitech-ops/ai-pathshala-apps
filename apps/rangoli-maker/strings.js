@@ -1969,3 +1969,7 @@ window.APP_STRINGS = {
     tip6: "اسمارٹ بورڈ یا ٹیبلٹ پر پوری اسکرین اچھی چلتی ہے، پوری کلاس یا خاندان باری باری بنا سکتا ہے۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  name_ph: "e.g. My first rangoli"
+};

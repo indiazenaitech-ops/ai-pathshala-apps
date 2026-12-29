@@ -65,6 +65,15 @@ tools/tests/<slug>.test.js   Playwright interaction test for the app
 - RTL: use logical CSS (`margin-inline-start`, `padding-inline`, `inset-inline-end`, `text-align: start`)
   and never `left`/`right` for layout. Canvases aren't mirrored, and that's fine.
 
+## Outside India
+The same tool also serves visitors who chose another country (`world/`). For everybody else nothing changes. So:
+- Money: write "₹" in a text (`t()` puts the country's sign there) and `EDU.cur` in scripts, never a fixed sign; numbers with `EDU.fmt` or `new Intl.NumberFormat(EDU.tag, ...)`, never a fixed `'en-IN'`.
+- Example amounts: `EDU.sample(220)` (a believable amount there, only for examples). A date in numbers can be read the wrong way round: `EDU.dayText(y, m, d)`; `EDU.mdy` says whether people there write the month first.
+- An English text that is wrong abroad (GST, UPI, PIN code, lakh, festivals): its other version in `window.APP_WORLD = { key: '...' }` at the end of `strings.js`, with the same placeholders. A field or line only for India: `data-in` on
+  the element. In scripts: `EDU.abroad`. Common Indian first names and "Class 7" are changed by themselves in `t()`.
+- A tool that makes no sense elsewhere (GST invoice, government exams): its slug goes into `WORLD.india` in `shared/edu.js`.
+- Check: `node tools/tests/_world.check.js --only <slug>`.
+
 ## EDU runtime API (shared/edu.js)
 ```
 EDU.init({slug, title:'app_title', wide:false})   builds header (brand, ← All apps, title, language picker, theme) + footer

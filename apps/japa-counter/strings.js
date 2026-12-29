@@ -661,3 +661,7 @@ window.APP_STRINGS = {
     not_saved: "اس ڈیوائس پر محفوظ نہیں ہو سکا (پرائیویٹ ونڈو یا اسٹوریج بھرا ہوا)۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  app_title: "Prayer & Bead Counter"
+};

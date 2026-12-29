@@ -9,7 +9,7 @@
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
 
   var $ = EDU.$, $$ = EDU.$$, t = EDU.t, fmt = EDU.fmt, TT = window.TT;
-  var C = function () { var A = window.APP_CONTENT || {}; return A[EDU.lang] || A.en; };
+  var C = function () { var A = window.APP_CONTENT || {}; return EDU.local(A[EDU.lang] || A.en); };
   var loc = function () { return EDU.langInfo(EDU.lang).tag; };
   var ta = $('#text');
 

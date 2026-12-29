@@ -1201,3 +1201,10 @@ window.APP_STRINGS.ur = {
   sheet_count_one: '{n} کوڈ',
   secret_note: 'خزانے کی تلاش کے سراغ (🔒) کوڈ کے نیچے نہیں چھپتے، تاکہ کھلاڑیوں کو کوڈ اسکین کرنا ہی پڑے۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  cap_link: "Class notes (free)",
+  f_url_hint: "A chapter, a Google Form, a YouTube video… https:// is added if you leave it out.",
+  tip_4: "Add a code to a worksheet or notice that opens a chapter, a revision video or a Google Form quiz.",
+  tip_6: "Safety lesson: a QR code can hide any link. Read the link your phone shows before you open it. You never need to scan a QR code or enter a PIN to receive money; scanning is only for paying."
+};

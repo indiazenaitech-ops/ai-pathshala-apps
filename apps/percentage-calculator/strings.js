@@ -2865,3 +2865,22 @@ window.APP_STRINGS.ur = {
   tip5: 'کلاس کی سرگرمی: ہر گروپ کو ایک دکان کا بل یا مارک شیٹ دیں؛ وہ کاپی میں حل کریں اور یہاں قدم جانچیں۔',
   tip6: 'یونیورسٹی CGPA کے لیے "میری یونیورسٹی" چنیں اور مارک شیٹ والا فارمولا درج کریں۔ آپ کے نمبر اسی ڈیوائس پر محفوظ رہتے ہیں؛ ری سیٹ سے مثالیں واپس آتی ہیں۔'
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  rv_up: "X% was added (e.g. tax)",
+  gst_note: "For a tax of 18%: price + 18% gives the bill amount. To take the tax out of a bill, use \"Price before the %\" — do not just subtract 18%.",
+  best5: "Best of 5 (optional)",
+  best5_note: "When a college or employer asks for \"best of 5\", follow their rule for which subjects must be included.",
+  meth_cbse: "× 9.5 (used in India)",
+  cbse_note: "Percentage = CGPA × 9.5 is an old rule of a school board in India. For other schools and universities use their own rule.",
+  ds_price: "Price before the discount",
+  st_price: "Price before the discount",
+  sale_more: "The sale price is more than the full price, so there is no discount.",
+  s_sale1: "Money saved = full price − sale price.",
+  s_sale2: "Discount % = money saved ÷ full price × 100.",
+  s_st_real: "Real discount = money saved ÷ full price × 100.",
+  s_st_quick: "Quick way: multiply the parts you pay. You pay {k} of the full price.",
+  mm_note: "Markup vs margin: buy at ₹80, sell at ₹100. Profit ₹20 is 25% of the cost (markup) but 20% of the selling price (margin).",
+  at_rule: "Schools and colleges set their own minimum: check with yours.",
+  tip2: "Every answer shows the working step by step. Use \"Full screen\" on a smartboard, or \"Print\" for a worksheet answer key."
+};

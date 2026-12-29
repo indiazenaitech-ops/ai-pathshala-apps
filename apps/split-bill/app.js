@@ -39,15 +39,15 @@
   function nameNode(txt, cls) { return el('bdi', { class: 'no-i18n' + (cls ? ' ' + cls : ''), text: txt }); }
 
   /* ================================================================ money (paise) */
-  var NF0 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-  var NF2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var NF0 = new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: 0 });
+  var NF2 = new Intl.NumberFormat(EDU.tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function rs(p) {
     p = Math.round(p || 0);
     var neg = p < 0; p = Math.abs(p);
-    return (neg ? '−' : '') + '₹' + (p % 100 === 0 ? NF0.format(p / 100) : NF2.format(p / 100));
+    return (neg ? '−' : '') + EDU.cur + (p % 100 === 0 ? NF0.format(p / 100) : NF2.format(p / 100));
   }
   function rsNum(p) { return (Math.round(p) / 100).toFixed(2); }        /* "1598.50" for UPI am= and CSV */
-  function fmtN(v, d) { return new Intl.NumberFormat('en-IN', { maximumFractionDigits: d === undefined ? 2 : d }).format(v); }
+  function fmtN(v, d) { return new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: d === undefined ? 2 : d }).format(v); }
   var ZEROS = [0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6, 0xD66, 0x660, 0x6F0];
   function toLatin(s) {
     return String(s == null ? '' : s).replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯٠-٩۰-۹]/g, function (c) {
@@ -58,7 +58,7 @@
   }
   /* "1,250", "₹1250.5", "Rs. 1,250/-", Devanagari digits -> paise. '' -> null, junk -> NaN */
   function parseMoney(s) {
-    s = toLatin(s).replace(/[\s,₹]/g, '').replace(/^(rs\.?|inr)/i, '').replace(/\/[-=]$/, '').replace(/[٫]/g, '.');
+    s = toLatin(s).replace(/[\s,₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, '').replace(/^(rs\.?|inr)/i, '').replace(/\/[-=]$/, '').replace(/[٫]/g, '.');
     if (s === '') return null;
     if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
     return Math.round(parseFloat(s) * 100);
@@ -146,16 +146,16 @@
     var m1 = uid(), m2 = uid(), m3 = uid();
     var p = {}; p[m1] = 1; p[m2] = 1; p[m3] = 1;
     var sh = {}; sh[m1] = 2; sh[m2] = 1; sh[m3] = 1;
-    var ex = {}; ex[m1] = 120000; ex[m3] = 120000;
+    var amt = function (n) { return Math.round(EDU.sample(n) * 100); }, ex = {}; ex[m1] = amt(1200); ex[m3] = amt(1200);
     return {
       id: uid(), nameKey: 'ex_group', example: true,
       members: [{ id: m1, nameKey: 'ex_m1', upi: '' }, { id: m2, nameKey: 'ex_m2', upi: '' }, { id: m3, nameKey: 'ex_m3', upi: '' }],
       expenses: [
-        { id: uid(), kind: 'expense', titleKey: 'ex_e1', payer: m1, amountP: 600000, date: isoDaysAgo(3), mode: 'equal', parts: p, created: 1 },
-        { id: uid(), kind: 'expense', titleKey: 'ex_e2', payer: m3, amountP: 150000, date: isoDaysAgo(2), mode: 'shares', parts: sh, created: 2 },
+        { id: uid(), kind: 'expense', titleKey: 'ex_e1', payer: m1, amountP: amt(6000), date: isoDaysAgo(3), mode: 'equal', parts: p, created: 1 },
+        { id: uid(), kind: 'expense', titleKey: 'ex_e2', payer: m3, amountP: amt(1500), date: isoDaysAgo(2), mode: 'shares', parts: sh, created: 2 },
         { id: uid(), kind: 'expense', titleKey: 'ex_e3', payer: m2, amountP: 124950, date: isoDaysAgo(2), mode: 'items', gst: 5, sc: 0, created: 3,
-          items: [{ nameKey: 'ex_i1', priceP: 35000, qty: 2, who: [m1, m3] }, { nameKey: 'ex_i2', priceP: 25000, qty: 1, who: [m2] }, { nameKey: 'ex_i3', priceP: 8000, qty: 3, who: [m1, m2, m3] }] },
-        { id: uid(), kind: 'expense', titleKey: 'ex_e4', payer: m2, amountP: 240000, date: isoDaysAgo(1), mode: 'exact', parts: ex, created: 4 }
+          items: [{ nameKey: 'ex_i1', priceP: amt(350), qty: 2, who: [m1, m3] }, { nameKey: 'ex_i2', priceP: amt(250), qty: 1, who: [m2] }, { nameKey: 'ex_i3', priceP: amt(80), qty: 3, who: [m1, m2, m3] }] },
+        { id: uid(), kind: 'expense', titleKey: 'ex_e4', payer: m2, amountP: 2 * amt(1200), date: isoDaysAgo(1), mode: 'exact', parts: ex, created: 4 }
       ]
     };
   }
@@ -235,7 +235,7 @@
     if (!DTF[key]) {
       var o = { day: 'numeric', month: 'short', numberingSystem: 'latn' };
       if (key.slice(-1) === 'l') o.year = 'numeric';
-      try { DTF[key] = new Intl.DateTimeFormat(EDU.langInfo(EDU.lang).tag, o); } catch (e) { DTF[key] = new Intl.DateTimeFormat('en-IN', o); }
+      try { DTF[key] = new Intl.DateTimeFormat(EDU.langInfo(EDU.lang).tag, o); } catch (e) { DTF[key] = new Intl.DateTimeFormat(EDU.tag, o); }
     }
     return DTF[key].format(dt);
   }
@@ -330,7 +330,7 @@
         avatar(g, m),
         el('div', { class: 'mem-body' },
           el('div', { class: 'mem-name', text: mName(m) }),
-          el('div', { class: 'mem-upi' + (m.upi ? '' : ' none'), dir: m.upi ? 'ltr' : null, text: m.upi || EDU.t('no_upi') })),
+          EDU.abroad ? '' : el('div', { class: 'mem-upi' + (m.upi ? '' : ' none'), dir: m.upi ? 'ltr' : null, text: m.upi || EDU.t('no_upi') })),
         el('button', { type: 'button', class: 'iconbtn', 'aria-label': t('aria_edit_member', { name: mName(m) }), title: EDU.t('edit'), text: '✎', onclick: function () { startEditMember(m.id); } }),
         el('button', { type: 'button', class: 'iconbtn danger', 'aria-label': t('aria_remove_member', { name: mName(m) }), title: EDU.t('delete'), text: '✕', onclick: function () { removeMember(m.id); } }));
       ui.memList.appendChild(row);
@@ -487,7 +487,7 @@
           inp.setAttribute('aria-invalid', isNaN(n) ? 'true' : 'false');
           updatePreview();
         });
-        var unit = form.mode === 'exact' ? '₹' : form.mode === 'percent' ? '%' : EDU.t('unit_shares');
+        var unit = form.mode === 'exact' ? EDU.cur : form.mode === 'percent' ? '%' : EDU.t('unit_shares');
         row.appendChild(el('div', { class: 'ctl' }, form.mode === 'exact' ? el('span', { class: 'unit', text: unit }) : null, inp, form.mode !== 'exact' ? el('span', { class: 'unit', text: unit }) : null));
       }
       row.appendChild(el('div', { class: 'calc num', dataset: { calc: m.id } }));
@@ -550,7 +550,7 @@
       var row = el('div', { class: 'item', dataset: { item: idx } });
       var nameI = el('input', { type: 'text', class: 'name no-i18n', maxlength: 40, placeholder: EDU.t('ph_item'), 'aria-label': EDU.t('col_item'), value: it.name || '' });
       nameI.addEventListener('input', function () { it.name = nameI.value; });
-      var priceI = el('input', { type: 'text', class: 'price no-i18n', inputmode: 'decimal', dir: 'ltr', placeholder: '₹', 'aria-label': EDU.t('col_price'), value: it.priceP > 0 ? rsNum(it.priceP).replace(/\.00$/, '') : '' });
+      var priceI = el('input', { type: 'text', class: 'price no-i18n', inputmode: 'decimal', dir: 'ltr', placeholder: EDU.cur, 'aria-label': EDU.t('col_price'), value: it.priceP > 0 ? rsNum(it.priceP).replace(/\.00$/, '') : '' });
       priceI.addEventListener('input', function () { var n = parseMoney(priceI.value); it.priceP = n > 0 ? n : 0; priceI.setAttribute('aria-invalid', isNaN(n) ? 'true' : 'false'); updatePreview(); });
       var qtyI = el('input', { type: 'text', class: 'qty no-i18n', inputmode: 'decimal', dir: 'ltr', 'aria-label': EDU.t('col_qty'), value: it.qty > 0 ? String(it.qty) : '1' });
       qtyI.addEventListener('input', function () { var n = parseNum(qtyI.value); it.qty = n > 0 ? n : 0; updatePreview(); });
@@ -725,7 +725,7 @@
   }
   function waText(g, s) {
     var from = member(g, s.from), to = member(g, s.to);
-    var upiLine = to && to.upi ? plain(t('wa_upi_line', { upi: to.upi })) : '';
+    var upiLine = to && to.upi && !EDU.abroad ? plain(t('wa_upi_line', { upi: to.upi })) : '';
     return plain(t('wa_msg', { from: mName(from), to: mName(to), amt: rs(s.amt), group: gName(g), upi: upiLine, url: EDU.shareUrl() })).replace(/\n{3,}/g, '\n\n');
   }
   function renderSettle(b) {
@@ -743,11 +743,11 @@
       row.appendChild(el('div', { class: 'settle-txt' }, tn('settle_row', { from: nameNode(mName(from), 'b'), to: nameNode(mName(to), 'b'), amt: el('span', { class: 'amt num', text: rs(s.amt) }) })));
       var btns = el('div', { class: 'settle-btns' });
       var note = plain(t('upi_note', { group: gName(g) }));
-      if (to.upi) btns.appendChild(el('a', { class: 'btn btn-primary', href: upiLink(to, s.amt, note), text: '💳 ' + EDU.t('btn_upi_pay') }));
+      if (to.upi && !EDU.abroad) btns.appendChild(el('a', { class: 'btn btn-primary', href: upiLink(to, s.amt, note), text: '💳 ' + EDU.t('btn_upi_pay') }));
       btns.appendChild(el('a', { class: 'btn btn-wa', href: EDU.waLink(waText(g, s)), target: '_blank', rel: 'noopener', text: '💬 ' + EDU.t('btn_whatsapp') }));
       btns.appendChild(el('button', { type: 'button', class: 'btn', text: '✓ ' + EDU.t('btn_mark_paid'), onclick: function () { markPaid(s); } }));
       row.appendChild(btns);
-      if (!to.upi) row.appendChild(el('p', { class: 'settle-upi' }, tn('upi_need', { name: nameNode(mName(to)) }), document.createTextNode(' '), el('button', { type: 'button', text: EDU.t('btn_add_upi'), onclick: function () { startEditMember(to.id); ui.memUpi.focus(); } })));
+      if (!to.upi && !EDU.abroad) row.appendChild(el('p', { class: 'settle-upi' }, tn('upi_need', { name: nameNode(mName(to)) }), document.createTextNode(' '), el('button', { type: 'button', text: EDU.t('btn_add_upi'), onclick: function () { startEditMember(to.id); ui.memUpi.focus(); } })));
       ui.settleList.appendChild(row);
     });
   }

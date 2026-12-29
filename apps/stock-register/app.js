@@ -32,7 +32,7 @@
   function isoOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function todayISO() { return isoOf(new Date()); }
   function shiftISO(days) { var d = new Date(); d.setDate(d.getDate() + days); return isoOf(d); }
-  function fmtDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : (iso || ''); }
+  function fmtDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? EDU.abroad ? EDU.dayText(m[1], m[2], m[3]) : m[3] + '-' + m[2] + '-' + m[1] : (iso || ''); }
   function parseDate(s) {
     s = String(s == null ? '' : s).trim(); var m;
     function mk(y, mo, d) { y = +y; mo = +mo; d = +d; if (y < 1900 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > 31) return ''; return y + '-' + pad2(mo) + '-' + pad2(d); }
@@ -52,7 +52,7 @@
   }
   function num(s) {
     if (typeof s === 'number') return isFinite(s) ? s : NaN;
-    s = String(s == null ? '' : s).replace(/[₹,%\s]/g, '').replace(/[^\d.\-]/g, '');
+    s = String(s == null ? '' : s).replace(/[₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾,%\s]/g, '').replace(/[^\d.\-]/g, '');
     if (!s || s === '-' || s === '.') return NaN;
     var n = parseFloat(s); return isFinite(n) ? n : NaN;
   }
@@ -60,7 +60,7 @@
   function r2(n) { return Math.round(n * 100) / 100; }
   function fq(n) { return EDU.fmt(r3(n), { maximumFractionDigits: 3 }); }
   function signed(n) { n = r3(n); return (n > 0 ? '+' : n < 0 ? '−' : '') + fq(Math.abs(n)); }
-  function money(n) { return '₹' + EDU.fmt(r2(n), { maximumFractionDigits: 2 }); }
+  function money(n) { return EDU.cur + EDU.fmt(r2(n), { minimumFractionDigits: EDU.abroad && r2(n) % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function str(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200); }
   function nn(v, d, max) { var n = num(v); if (isNaN(n)) return d; if (max != null && Math.abs(n) > max) return d; return n; }
@@ -126,7 +126,7 @@
     var now = Date.now();
     SAMPLE_NUM.forEach(function (n, i) {
       var w = C.samples[i] || {}; if (!w.name) return;
-      var it = normItem({ name: w.name, sku: n.sku, cat: w.cat, unit: n.unit, buy: n.buy, sell: n.sell, gst: n.gst, min: n.min, supplier: w.supplier, expiry: n.exp ? shiftISO(n.exp) : '', sample: true, created: now - 1000 + i });
+      var it = normItem({ name: w.name, sku: n.sku, cat: w.cat, unit: n.unit, buy: EDU.sample(n.buy), sell: EDU.sample(n.sell), gst: n.gst, min: n.min, supplier: w.supplier, expiry: n.exp ? shiftISO(n.exp) : '', sample: true, created: now - 1000 + i });
       items.push(it);
       entries.push(normEntry({ item: it.id, type: 'in', qty: n.open, date: shiftISO(-14), note: t('note_opening'), sample: true, ts: now - 14 * DAY }));
       n.outs.forEach(function (o, j) { entries.push(normEntry({ item: it.id, type: 'out', qty: o[1], date: shiftISO(-o[0]), note: '', sample: true, ts: now - o[0] * DAY + j })); });

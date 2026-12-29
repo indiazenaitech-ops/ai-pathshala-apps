@@ -1489,3 +1489,12 @@ window.APP_STRINGS = {
     how6: 'کمپیوٹر لیب یا نوٹس بورڈ کے لیے “حفاظتی مشورے” پوسٹر پرنٹ کریں۔'
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  time_lakh: "about {n} hundred thousand years",
+  time_crore: "more than 10 million years",
+  scale_3: "100 years to 10 million years",
+  scale_4: "more than 10 million years",
+  help_title: "Online fraud? Get help fast",
+  help_text: "Call your bank at once on the number printed on your card, change your passwords, and report it to the police or the cybercrime office in your country."
+};

@@ -409,3 +409,7 @@ window.APP_STRINGS = {
     unsure: "یہاں سے جیت کا پکا راستہ نہیں ملا۔ یہ چال آزمائیں، یا “واپس لیں” دبائیں۔"
   }
 };
+/* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
+window.APP_WORLD = {
+  app_title: "Shop Shelves"
+};

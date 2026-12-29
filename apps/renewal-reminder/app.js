@@ -6,10 +6,10 @@
   const $ = (i) => document.getElementById(i);
   EDU.init({ slug: 'renewal-reminder', title: 'app_title', waKey: 'shell_wa_tool' });
 
-  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP' };
+  const CUR = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE', AUD: 'en-AU', CAD: 'en-CA', SGD: 'en-SG', NPR: 'en-NP', [EDU.region.cur]: EDU.tag };
   const KINDS = ['trial', 'sub', 'warranty', 'doc'], CYC = ['w', 'm', 'q', 'h', 'y', 'n'], LEAD = [0, 1, 2, 3, 7, 15, 30];
   const okItem = (i) => i && i.id && typeof i.name === 'string' && KINDS.includes(i.kind) && CYC.includes(i.cyc) && /^\d{4}-\d\d-\d\d$/.test(i.date) && i.amt >= 0 && LEAD.includes(i.lead);
-  let L = (store.get('items', []) || []).filter(okItem), cur = CUR[store.get('cur', 'INR')] ? store.get('cur', 'INR') : 'INR';
+  let L = (store.get('items', []) || []).filter(okItem), cur = CUR[store.get('cur', '')] ? store.get('cur') : EDU.region.cur;
   let edit = null, kind = 'trial', before = null;
 
   const save = () => { store.set('items', L); store.set('cur', cur); };

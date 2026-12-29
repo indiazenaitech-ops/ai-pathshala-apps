@@ -2,7 +2,7 @@
    The game is saved on this device (EDU.store('fruit-merge')). */
 (function () {
   'use strict';
-  const E = window.FruitEngine, store = EDU.store('fruit-merge'), t = EDU.t, $ = (i) => document.getElementById(i), num = (n) => n.toLocaleString('en-IN'), rnd = Math.random;
+  const E = window.FruitEngine, store = EDU.store('fruit-merge'), t = EDU.t, $ = (i) => document.getElementById(i), num = (n) => n.toLocaleString(EDU.tag), rnd = Math.random;
   EDU.init({ slug: 'fruit-merge', title: 'app_title', waKey: 'shell_wa_tool' });
   const cv = $('box'), cx = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const meta = Object.assign({ best: 0, top: 0, snd: true }, store.get('meta', {}));

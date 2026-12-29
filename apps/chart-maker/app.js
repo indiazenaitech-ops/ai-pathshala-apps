@@ -100,9 +100,9 @@
   function fmtV(v) {
     if (!isFinite(v)) return '';
     var f = S.o.fmt, a = Math.abs(v), sign = v < 0 ? '-' : '';
-    if (f === 'inr') return sign + '₹' + EDU.fmt(a, { maximumFractionDigits: 2 });
+    if (f === 'inr') return sign + EDU.cur + EDU.fmt(a, { maximumFractionDigits: 2 });
     if (f === 'pct') return EDU.fmt(v, { maximumFractionDigits: 2 }) + '%';
-    if (f === 'lakh') {
+    if (f === 'lakh' && EDU.abroad) { if (a >= 1e9) return sign + EDU.fmt(a / 1e9, { maximumFractionDigits: 2 }) + 'B'; if (a >= 1e6) return sign + EDU.fmt(a / 1e6, { maximumFractionDigits: 2 }) + 'M'; if (a >= 1e3) return sign + EDU.fmt(a / 1e3, { maximumFractionDigits: 2 }) + 'K'; } else if (f === 'lakh') {
       if (a >= 1e7) return sign + EDU.fmt(a / 1e7, { maximumFractionDigits: 2 }) + ' ' + EDU.t('crore');
       if (a >= 1e5) return sign + EDU.fmt(a / 1e5, { maximumFractionDigits: 2 }) + ' ' + EDU.t('lakh');
     }
