@@ -45,9 +45,9 @@ export function cover(words, { list, at }) {
     for (const [r, i] of occ) {
       const R = list[r].words, fit = FIT[x.p][R[i].p], same = prev && prev.find(q => q.r === r && q.i === i - 1);
       /* a new piece starts here: the pause before it, the sound before it */
-      const p0 = was ? was.p : 3, r0 = i ? R[i - 1].p : 3, open = i && list[r].t && list[r].t[2 * i - 1] === list[r].t[2 * i] ? .8 : 0, lead = open + (p0 === r0 ? 0 : p0 && r0 ? .3 : r0 ? .4 : 1) + (p0 === 0 && r0 === 0 && was.w.slice(-1) !== R[i - 1].w.slice(-1) ? .3 : 0), fresh = (best ? best.total + (p0 ? .3 : x.c ? 1.5 : 1) : 0) + lead;
+      const p0 = was ? was.p : 3, r0 = i ? R[i - 1].p : 3, open = i && list[r].t && list[r].t[2 * i - 1] === list[r].t[2 * i] ? (p0 ? 1.8 : .8) : 0, lead = open + (p0 === r0 ? 0 : p0 && r0 ? .3 : r0 ? .4 : 1) + (p0 === 0 && r0 === 0 && was.w.slice(-1) !== R[i - 1].w.slice(-1) ? .3 : 0), fresh = (best ? best.total + (p0 ? .3 : x.c ? 1.5 : 1) : 0) + lead;
       let cost = fresh, from = best && best.q; if (same && same.cost <= fresh) { cost = same.cost; from = same; }
-      now.push({ r, i, cost: cost + fit, from, run: from === same && same ? 1 : 0, out: next && R[i + 1] && list[r].t && list[r].t[2 * i + 1] === list[r].t[2 * i + 2] ? (x.p === 0 && R[i + 1].w[0] === next.w[0] ? .3 : .8) : 0 });
+      now.push({ r, i, cost: cost + fit, from, run: from === same && same ? 1 : 0, out: next && R[i + 1] && list[r].t && list[r].t[2 * i + 1] === list[r].t[2 * i + 2] ? (x.p ? 1.4 : R[i + 1].w[0] === next.w[0] ? .3 : .8) : 0 });
     }
     best = null; for (const q of now) if (!best || q.cost + q.out < best.total) best = { total: q.cost + q.out, q }; prev = now; steps.push(now);
   }

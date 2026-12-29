@@ -33,13 +33,16 @@ def groups(lang, lines, size=650):
     for x in lines[lang]:
         if now and (n + len(x['text']) > size or any((x['k'] == k) != (now[-1]['k'] == k) for k in 'xs')): out.append(now); now, n = [], 0
         now.append(x); n += len(x['text'])
-    return out + [now]
-def name(lang, g, settings): return hashlib.sha1(json.dumps([VOICE[lang], MODEL, settings, [x['text'] for x in g]], ensure_ascii=False).encode()).hexdigest()[:12]
+    return out + [now] + [[{**x, 'say': x['text'].replace(a, b)}] for x in lines[lang] for a, b in AGAIN.get(lang, {}).items() if x['text'].startswith(a)]      # recorded again, alone: the later one counts
+# a digit was left out in the long recording (found by listening to every helpline)
+AGAIN = {'kn': {'ಪೊಲೀಸ್: ಒಂದು ಸೊನ್ನೆ ಸೊನ್ನೆ': 'ಪೊಲೀಸ್: ಒಂದು, ಸೊನ್ನೆ, ಸೊನ್ನೆ'}, 'gu': {'નશો છોડવામાં મદદ:': 'નશો છોડવામાં મદદ:'}}      # its start: how it is read out
+said = lambda x: x.get('say', x['text'])
+def name(lang, g, settings): return hashlib.sha1(json.dumps([VOICE[lang], MODEL, settings, [said(x) for x in g]], ensure_ascii=False).encode()).hexdigest()[:12]
 SET = {'stability': .8, 'similarity_boost': .8}
 def record(lang, g):
     f = f'{RAW}/{lang}/{name(lang, g, SET)}'
     if os.path.exists(f + '.json'): return 0
-    r = post(f'text-to-speech/{VOICE[lang]}/with-timestamps?output_format=mp3_44100_128', json={'text': '\n\n'.join(x['text'] for x in g), 'model_id': MODEL, 'language_code': lang, 'seed': 7, 'voice_settings': SET})
+    r = post(f'text-to-speech/{VOICE[lang]}/with-timestamps?output_format=mp3_44100_128', json={'text': '\n\n'.join(said(x) for x in g), 'model_id': MODEL, 'language_code': lang, 'seed': 7, 'voice_settings': SET})
     d = r.json(); os.makedirs(os.path.dirname(f), exist_ok=True); open(f + '.mp3', 'wb').write(base64.b64decode(d['audio_base64']))
     json.dump({'texts': [x['text'] for x in g], 'at': d['alignment']}, io.open(f + '.json', 'w', encoding='utf-8'), ensure_ascii=False)
     return float(r.headers.get('character-cost') or 0)
@@ -52,7 +55,7 @@ def align(lang, g):
     """when each word starts and ends, to about 20 ms (the times that come with the recording are 80 ms steps)"""
     f = f'{RAW}/{lang}/{name(lang, g, SET)}'
     if os.path.exists(f + '.fa.json'): return 0
-    r = post('forced-alignment', data={'text': '\n\n'.join(x['text'] for x in g)}, files=f + '.mp3'); W = [[w['text'], w['start'], w['end']] for w in r.json()['words'] if w['text'].strip()]
+    r = post('forced-alignment', data={'text': '\n\n'.join(said(x) for x in g)}, files=f + '.mp3'); W = [[w['text'], w['start'], w['end']] for w in r.json()['words'] if w['text'].strip()]
     json.dump(W, io.open(f + '.fa.json', 'w', encoding='utf-8'), ensure_ascii=False); return float(r.headers.get('character-cost') or 0)
 def sound(f):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(RATE), '-'], capture_output=True, check=True).stdout, '<i2').astype(np.float32) / 32768
@@ -60,15 +63,22 @@ def sound(f):
 STEP = RATE // 200                                             # 5 ms
 def level(x): n = len(x) // STEP; return 20 * np.log10(np.sqrt((x[:n * STEP].reshape(n, STEP) ** 2).mean(1)) + 1e-5)
 def onset(x): return int(np.argmax(np.abs(x) > .08 * np.abs(x).max()))      # the same as onset() in ai/js/clips.js
+def first(L, a, b, quiet):
+    """where the first word really starts: back from its loudest moment to 120 ms of silence (the end of the sentence before may still be heard in front of it)"""
+    k = a + int(np.argmax(L[a:b + 1])); still = 0
+    for i in range(k, a - 1, -1):
+        still = still + 1 if L[i] <= quiet else 0
+        if still == 24: return i + 24
+    return a + int(np.argmax(L[a:b + 1] > quiet))
 def cut(lang, g):
     f = f'{RAW}/{lang}/{name(lang, g, SET)}'; d = json.load(io.open(f + '.json', encoding='utf-8')); FA = [w for w in json.load(io.open(f + '.fa.json', encoding='utf-8')) if any(c.isalpha() for c in w[0])]; x = sound(f + '.mp3'); L = level(x); quiet = max(np.percentile(L, 10) + 8, L.max() - 42)
     S = np.convolve(L, [.25, .5, .25], 'same'); out = []; at = lambda t: max(0, min(len(S) - 1, int(round(t * 200))))
     for s in g:
-        W, own = [(w[1], w[2]) for w in FA[:len(s['words'])]], [t for t in s['text'].split(' ') if any(c.isalpha() for c in t)]
+        W, own = [(w[1], w[2]) for w in FA[:len(s['words'])]], [t for t in said(s).split(' ') if any(c.isalpha() for c in t)]
         if [w[0] for w in FA[:len(own)]] != own: raise SystemExit(f"{lang}: other words than {s['text']}: {[w[0] for w in FA[:len(own)]]}")
         FA = FA[len(own):]; after = FA[0][1] - .06 if FA else 1e9
         st, en = [0] * len(W), [0] * len(W)
-        a = at(W[0][0] - .06); b = at(W[0][1]); st[0] = a + int(np.argmax(L[a:b + 1] > quiet)) - 4; a = at(W[-1][0]); b = at(min(W[-1][1] + .25, after)); r = L[a:b + 1] > quiet; tail = a + len(r) - int(np.argmax(r[::-1])) + 6 if r.any() else b
+        a = at(W[0][0] - .06); b = at(W[0][1]); st[0] = first(L, a, b, quiet) - 4; a = at(W[-1][0]); b = at(min(W[-1][1] + .25, after)); r = L[a:b + 1] > quiet; tail = a + len(r) - int(np.argmax(r[::-1])) + 6 if r.any() else b
         for i in range(len(W) - 1):
             a = max(st[i] + 5, at(W[i][1] - .015)); b = max(a, at(W[i + 1][0] + .015)); k = a + int(np.argmin(S[a:b + 1])); p = q = k
             while L[p - 1] <= quiet and p > max(st[i] + 5, at(W[i][0])): p -= 1
@@ -103,7 +113,7 @@ if __name__ == '__main__':
         time.sleep(5); print('timing cost', cost, 'left before and after', a, left())
     elif what == 'cut':
         for l in langs:
-            with cf.ThreadPoolExecutor(8) as p: G = list(p.map(lambda g: cut(l, g), groups(l, lines))); R = list(p.map(lambda s: write(l, s), [s for g in G for s in g]))
+            with cf.ThreadPoolExecutor(8) as p: G = list(p.map(lambda g: cut(l, g), groups(l, lines))); R = list(p.map(lambda s: write(l, s), {s['text']: s for g in G for s in g}.values()))
             keep = {r[0][0] + '.mp3' for r in R}; [os.remove(f'{OUT}/{l}/{f}') for f in os.listdir(f'{OUT}/{l}') if f not in keep]
             json.dump({'list': [r[0] for r in R]}, io.open(f'{OUT}/{l}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
             print(l, len(R), 'files', round(sum(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) / 1e6, 2), 'MB, largest', max(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) // 1000, 'KB; start of the sound moved by at most', round(max(r[1] for r in R), 1), 'ms; words list', os.path.getsize(f'{OUT}/{l}.json') // 1000, 'KB')
