@@ -95,12 +95,20 @@ def write(lang, s):
     y = sound(f); o = onset(y); m = min(len(y), len(s['x'])); c = np.fft.irfft(np.fft.rfft(y[:m], 2 * m) * np.conj(np.fft.rfft(s['x'][:m], 2 * m))); k = int(np.argmax(c)); k -= 2 * m if k > m else 0
     return [n, s['text'], [round((t + k - o) * 1000 / RATE) for t in s['t']]], abs(k) * 1000 / RATE
 # A word that starts with s or sh, right after another word: the hiss shows exactly where it starts. Cut too early, a piece "hundred ten" began with the end of the "two" before it
-# ("five thousand three two hundred ten"); cut too late, the word lost its s. Works on the finished files, changes only the times
+# ("five thousand three two hundred ten"); cut too late, the word lost its s. Works on the finished files, changes only the times,
+# and only where the word comes closer to its usual length (its middle one in at least four places): the hiss may be a second s inside the word
 S_ = tuple('सशषসশষસશષਸସଶଷసశషಸಶಷസശഷسصشs'); OPEN = re.compile(r"[\u093e-\u094c\u0902\u09be-\u09cc\u0abe-\u0acc\u0a3e-\u0a4c\u0a02\u0a70\u0b3e-\u0b4c\u0c3e-\u0c4c\u0cbe-\u0ccc\u0d3e-\u0d4c\u0c02\u0c82\u0d02\u06cc\u06d2\u0627\u0648\u06ba]$|[aiounmlrwy]$")
-def hiss(lang, row):
-    f, text, t = row[:3]; W = [w for w in (re.sub(r"[^\w'\u0900-\u0d7f-]", '', x).lower() for x in text.split(' ')) if any(c.isalpha() for c in w)]
+def spoken(text): return [w for w in (re.sub(r"[^\w'\u0900-\u0d7f-]", '', x).lower() for x in text.split(' ')) if any(c.isalpha() for c in w)]
+def usual(rows):
+    d = {}
+    for f, text, t in rows:
+        W = spoken(text)
+        if t and len(W) * 2 == len(t): [d.setdefault(w, []).append(t[2 * i + 1] - t[2 * i]) for i, w in enumerate(W)]
+    return {w: float(np.median(v)) for w, v in d.items() if len(v) > 3}
+def hiss(lang, row, mid):
+    f, text, t = row[:3]; W = spoken(text)
     if not t or len(W) * 2 != len(t): return 0
-    hits = [i for i in range(1, len(W)) if W[i].startswith(S_) and t[2 * i] == t[2 * i - 1]]; n = 0
+    hits = [i for i in range(1, len(W)) if W[i].startswith(S_) and W[i] in mid and t[2 * i] == t[2 * i - 1]]; n = 0
     if not hits: return 0
     x = sound(f'{OUT}/{lang}/{f}.mp3'); o = onset(x); H = RATE // 200; fq = np.fft.rfftfreq(4 * H, 1 / RATE); win = np.hanning(4 * H)
     def share(j): s = x[max(0, j * H - 2 * H):][:4 * H]; p = np.abs(np.fft.rfft(s * win)) ** 2 if len(s) == 4 * H else np.zeros(len(fq)); return p[fq > 3500].sum() / (p.sum() + 1e-12)
@@ -112,6 +120,8 @@ def hiss(lang, row):
             if run > best: best, at = run, j - run + 1
         if best < 6: continue                                                        # no clear hiss of 30 ms
         d = round(((lo + at) * H - o) * 1000 / RATE) - t[2 * i]
+        now = t[2 * i + 1] - t[2 * i]
+        if abs(now - d + 5 - mid[W[i]]) > abs(now - mid[W[i]]): continue
         if 40 < d < 170 and max(h[max(0, at - (d - 15) // 5):max(1, at - 2)], default=0) < .3 or -110 < d < -40 and at and OPEN.search(W[i - 1]): t[2 * i] = t[2 * i - 1] = t[2 * i] + d - 5; n += 1
     return n
 
@@ -133,13 +143,14 @@ if __name__ == '__main__':
         time.sleep(5); print('timing cost', cost, 'left before and after', a, left())
     elif what == 'hiss':
         for l in langs:
-            D = json.load(io.open(f'{OUT}/{l}.json', encoding='utf-8'))
-            with cf.ThreadPoolExecutor(8) as p: k = sum(p.map(lambda r: hiss(l, r), D['list']))
+            D = json.load(io.open(f'{OUT}/{l}.json', encoding='utf-8')); mid = usual(D['list'])
+            with cf.ThreadPoolExecutor(8) as p: k = sum(p.map(lambda r: hiss(l, r, mid), D['list']))
             print(l, k, 'starts of a word corrected'); json.dump(D, io.open(f'{OUT}/{l}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
     elif what == 'cut':
         for l in langs:
             with cf.ThreadPoolExecutor(8) as p: G = list(p.map(lambda g: cut(l, g), groups(l, lines))); R = list(p.map(lambda s: write(l, s), {s['text']: s for g in G for s in g}.values()))
             keep = {r[0][0] + '.mp3' for r in R}; [os.remove(f'{OUT}/{l}/{f}') for f in os.listdir(f'{OUT}/{l}') if f not in keep]
-            for r in R: hiss(l, r[0])
+            mid = usual([r[0] for r in R])
+            for r in R: hiss(l, r[0], mid)
             json.dump({'list': [r[0] for r in R]}, io.open(f'{OUT}/{l}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
             print(l, len(R), 'files', round(sum(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) / 1e6, 2), 'MB, largest', max(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) // 1000, 'KB; start of the sound moved by at most', round(max(r[1] for r in R), 1), 'ms; words list', os.path.getsize(f'{OUT}/{l}.json') // 1000, 'KB')
