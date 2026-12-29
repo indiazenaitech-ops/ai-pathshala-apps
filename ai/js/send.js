@@ -3,7 +3,7 @@
    ask(words, lang, guesses)  asks the AI helper (helper/worker.js): resolves to { answer, known }
    Loaded by talk.js after the yes, not before. Check: tools/tests/_ai_only.check.js */
 const T = window.AIP_SEND || {};                  /* a test's own addresses */
-export const SAVE = 'save' in T ? T.save : false;        /* true once the rule for `asks` is published in Firebase */
+export const SAVE = 'save' in T ? T.save : true;         /* the rule for `asks` is published in Firebase since 29 December 2026 */
 export const HELPER = 'helper' in T ? T.helper : '';     /* address of the helper; empty = off */
 
 /* what a person might not have meant to send: numbers of five digits and more (phone, Aadhaar, account, PIN code), mail addresses, web addresses */

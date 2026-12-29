@@ -1099,3 +1099,27 @@ describe('rooms/{code} (live rooms: shared/room.js)', () => {
     await assertSucceeds(deleteDoc(doc(teacher('tA'), `rooms/${S}/slips/${mine}`)));
   });
 });
+
+/* ================================================================== asks/{id}: questions the talk-only screen could not answer
+   What ai/js/send.js does: one plain REST commit without signing in, with the words, the language and the server's time. */
+describe('asks (questions sent after a spoken yes)', () => {
+  const crypto = require('node:crypto');
+  const ask = (over) => Object.assign({ q: 'who invented the telephone', lang: 'en', at: serverTimestamp() }, over || {}), id = () => crypto.randomBytes(10).toString('hex');
+  const at = (db, i) => doc(db, 'asks/' + (i || id()));
+  test('valid: anyone can add the words, the language and the time', async () => {
+    await assertSucceeds(setDoc(at(nobody()), ask()));
+    await assertSucceeds(setDoc(at(nobody()), ask({ q: 'टेलीफोन किसने बनाया था', lang: 'hi' })));
+    await assertSucceeds(setDoc(at(nobody()), ask({ q: 'x'.repeat(200) })));
+  });
+  test('nothing that could say who it was, no long numbers, no other shape', async () => {
+    for (const over of [{ uid: 'x' }, { name: 'Asha' }, { device: 'abc' }, { q: '' }, { q: 'a' }, { q: 'x'.repeat(201) }, { q: 5 }, { q: ['a', 'b'] }, { q: 'call 98765' }, { q: 'a\n400001' }, { lang: 'fr' }, { lang: null }, { at: Timestamp.fromMillis(Date.now() - DAY) }, { at: 'now' }]) await assertFails(setDoc(at(nobody()), ask(over)));
+    const { at: gone, ...noTime } = ask(); await assertFails(setDoc(at(nobody()), noTime));
+    for (const bad of ['short', 'A'.repeat(20), id() + 'x', '..x']) await assertFails(setDoc(at(nobody(), bad), ask()));
+  });
+  test('nobody reads, lists, changes or deletes them', async () => {
+    const i = id(); await assertSucceeds(setDoc(at(nobody(), i), ask()));
+    for (const db of [nobody(), student('s1'), teacher('tA')]) {
+      await assertFails(getDoc(at(db, i))); await assertFails(getDocs(collection(db, 'asks'))); await assertFails(setDoc(at(db, i), ask({ q: 'other words' }))); await assertFails(updateDoc(at(db, i), { q: 'other words' })); await assertFails(deleteDoc(at(db, i)));
+    }
+  });
+});

@@ -109,6 +109,15 @@ buttons stay hidden on the website (`var LIVE = false` in `shared/live.js`). Not
 
 To go back: set `LIVE` to `false` and publish the website. The rules can stay.
 
+### 4e. Questions people allowed us to keep (29 December 2026)
+
+The talk-only screen of the home page asks aloud before it sends a question it could not answer, and only a clear "yes" sends it
+(`ai/js/send.js`). For that `firestore.rules` has the block `match /asks/{id}` (create only). Publish the rules as in 4d, then set `SAVE` to `true` in `ai/js/send.js`.
+
+- **Read them:** Firebase console → Firestore Database → **Data** → collection `asks`: `q` = the words, `lang` = the language, `at` = when. Nothing says who asked.
+- **Delete them** when they are dealt with, at the latest after one year: the privacy policy promises that (section "Questions you allow us to send").
+- They count towards the free 20,000 writes a day. If somebody floods the list: set `SAVE` to `false`, publish the website, and take the block out of the published rules.
+
 ### 4c. Working with the updates list (only you, in the console)
 
 The console ignores the security rules, so you see everything. Treat the list as private: never share a screenshot.

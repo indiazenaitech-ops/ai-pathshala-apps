@@ -273,6 +273,12 @@ Apps do not call EDUCloud for these. They load `shared/live.js` (`EDULive`), whi
 - Cost, an estimate and not a measurement: a 10-round game with 20 people is roughly 2,500 reads and 300 writes, because each change of the room is read once by every
   person in it. About 20 such games a day fit the free plan, which the Live Quiz shares. At the limit both stop until the next day; games without a room go on.
 
+## 10c. Questions people allowed us to keep: `asks/{id}` (not part of `cloud.js`)
+
+`ai/js/send.js` → `save(words, lang)`: one plain REST `:commit` without the SDK and without signing in, `credentials: 'omit'`. Document id: 20 random letters and digits; fields exactly
+`q` (2 to 200 letters, no number of five digits or more), `lang` (one of the 12), `at` (the server's time). Create only: nobody can read, list, change or delete through the website. Switch: `SAVE`.
+It is called only after the person has said a clear yes to that one question (`consent()` in `ai/js/facts.js`). Checks: `tools/tests/_ai_send.check.js` (browser), suite `asks` in `tests/rules.test.js` (emulator).
+
 ## 11. Testing
 
 - `node tools/tests/_cloud_mock.e2e.js` runs the whole Demo-mode flow (host + 2 students in one browser, rule checks,

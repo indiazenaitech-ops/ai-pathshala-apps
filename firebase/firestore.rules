@@ -629,6 +629,23 @@ service cloud.firestore {
         && incoming().count == existing().count + 1;
     }
 
+    // ------------------------------------------------------------------ asks/{id}
+    // Questions the talk-only screen could not answer, sent only after the person said "yes" aloud (ai/js/send.js).
+    // Exactly three fields: the words, the language, the time. No account, no name, no device ID: nobody signs in for
+    // this, so nothing in the document says who asked. A number of five digits or more (phone, Aadhaar, PIN code) is
+    // refused here too; the page takes it out before. Nobody can read, list, change or delete them through the website:
+    // the owner reads and deletes them in the Firebase console, which ignores these rules.
+    match /asks/{id} {
+      allow create: if id.matches('^[a-z0-9]{20}$')
+        && incoming().keys().hasOnly(['q', 'lang', 'at'])
+        && incoming().keys().hasAll(['q', 'lang', 'at'])
+        && incoming().q is string
+        && incoming().q.size() >= 2 && incoming().q.size() <= 200
+        && !incoming().q.matches('(?s).*[0-9]{5}.*')
+        && isLang(incoming().lang)
+        && incoming().at == request.time;
+    }
+
     // Everything else (other collections, other paths) has no rule and is therefore denied.
   }
 }
