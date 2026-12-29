@@ -1,7 +1,7 @@
 /* The only two places from which words may leave the device, and only after the person has just said yes to exactly that (talk.js asks aloud, `consent` in facts.js decides):
    save(words, lang)          keeps a question nobody could answer for the makers of the site: words and language, no voice, no name, no account. Firestore `asks`, create only (firebase/firestore.rules)
    ask(words, lang, guesses)  asks the AI helper (helper/worker.js): resolves to { answer, known }
-   Loaded by talk.js after the yes, not before. Check: tools/tests/_ai_only.check.js */
+   Check: tools/tests/_ai_send.check.js */
 const T = window.AIP_SEND || {};                  /* a test's own addresses */
 export const SAVE = 'save' in T ? T.save : true;         /* the rule for `asks` is published in Firebase since 29 December 2026 */
 export const HELPER = 'helper' in T ? T.helper : '';     /* address of the helper; empty = off */

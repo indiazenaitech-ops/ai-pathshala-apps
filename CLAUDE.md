@@ -13,6 +13,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
 - **12 languages, always** (en hi bn mr gu pa or ta te kn ml ur; Urdu is right-to-left). Every visible string goes through
   the string tables; keys must match in all 12. Simple everyday language, Western digits.
 - **Privacy.** Files and data stay on the user's device. Never add analytics, trackers or uploads.
+  Two exceptions, the owner's yes of 29 Dec 2026, each only after the person said yes aloud to exactly that: the words of a question nobody could answer (kept for the makers) and the words for the AI helper. See "Asking first" below.
 - **Never commit secrets** (passwords, API keys other than the public Firebase web config, tokens). This repo is public.
 - Contact address for the site: support@apnipathshala.ai, set in ONE place each: `CONTACT_EMAIL` in `shared/edu.js`
   and `EDU_CONTACT_EMAIL` in `shared/firebase-config.js` (privacy/terms grievance contact).
@@ -228,6 +229,10 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * **Talk only, for people who cannot see** (29 Dec 2026, the owner's yes): `#voice` on the home page (`ai/js/talk.js`): the whole screen is one button; touch, speak, hear the answer; "again", "slower", "next", "open", "close" are
     commands. The way in: the second hidden button at the top, More > Talk only, saying "I cannot see", or the address `/#voice` (`/hi/#voice` ...). It is kept until the person leaves, never listens or speaks before a touch, builds no
     3D, and always speaks with the device's own voice (no voice for a language: Hindi reads it, or the text is announced). One stray touch on Close only warns. Check: `node tools/tests/_ai_only.check.js`.
+    **Asking first** (29 Dec 2026): what nobody here can answer may be sent on, `ai/js/send.js`: `save()` puts words + language into Firestore `asks` (create only; rule published 29 Dec; the owner reads them in the Firebase
+    console and deletes them within a year, as the privacy page `#asks` promises), `ask()` goes to the AI helper (Claude, Anthropic's AI; a small Cloudflare Worker in `helper/`, its README has the owner's steps). `HELPER` in `send.js` is empty = off until the owner's
+    key is in; the key never enters this repo. `talk.js` asks aloud, `consent()` in `facts.js` accepts only a sentence that is nothing but a yes; `clean()` takes out long numbers and addresses. Any new way of sending needs the same question and a line in the
+    privacy page. In a check always set `window.AIP_SEND` (a stand-in address), so that no test writes into the real list. Checks: `node tools/tests/_ai_send.check.js`, `node helper/check.mjs`.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
@@ -242,6 +247,7 @@ node tools/verify.js home                   # library.html, the navigation home
 node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
 node tools/tests/_ai_mic.check.js           # its microphone (a stand-in recogniser) and its light look; one part alone: --part light-phone
 node tools/tests/_ai_only.check.js          # talk only (#voice), with a stand-in microphone and voice; four parts at once, one alone: --part phone
+node tools/tests/_ai_send.check.js          # nothing leaves the device before a spoken yes (stand-in addresses; some only: ta ur)
 node tools/tests/_ai_facts.check.mjs        # the spoken answers in 12 languages (from disk; --show lists what is not understood)
 node tools/tests/_ai_langs.check.js         # the home page in the other ten languages (phone + desktop); some only: ta ur
 node tools/verify_pages.js about            # also: contact, schools, business, videos, course, login
