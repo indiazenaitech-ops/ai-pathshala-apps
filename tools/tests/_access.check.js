@@ -18,7 +18,7 @@ const LEFT = {
   'apps/math-practice/ target-size': 'only while the bar at the bottom lies over them; they scroll clear',
   'apps/acid-base-ph-lab/ target-size': 'the same choices are big buttons below the scale'
 };
-const site = ['', 'hi/', 'ur/', 'library.html', 'about.html', 'contact.html', 'schools.html', 'business.html', 'login.html', 'videos.html', 'course.html', 'charts/', 'forms/', 'letters/', 'learn/', 'calendar-2027/', 'vedic-maths/', 'vedic-maths/lattice-multiplication/', 'guides/', 'guides/leave-application-format/', 'legal/privacy.html', 'free/games/', 'hi/apps/age-date-calculator/', 'ur/apps/age-date-calculator/'].filter(u => has(file(u)));
+const site = ['', 'hi/', 'ur/', 'library.html', 'about.html', 'contact.html', 'schools.html', 'business.html', 'login.html', 'videos.html', 'course.html', 'charts/', 'forms/', 'letters/', 'learn/', 'calendar-2027/', 'vedic-maths/', 'voice-apps/', 'vedic-maths/lattice-multiplication/', 'guides/', 'guides/leave-application-format/', 'legal/privacy.html', 'free/games/', 'hi/apps/age-date-calculator/', 'ur/apps/age-date-calculator/'].filter(u => has(file(u)));
 const tools = fs.readdirSync(path.join(R, 'apps')).filter(s => s[0] !== '_' && has('apps/' + s + '/index.html')).map(s => 'apps/' + s + '/');
 const jobs = (only ? only.split(',') : [...site, ...tools]).filter((x, i) => i % of === part - 1);
 

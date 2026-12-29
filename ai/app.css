@@ -172,9 +172,9 @@ body:not(.has3d, .no3d) #stage-explore::before { content: ""; position: absolute
 #only-text { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 650; line-height: 1.28; text-wrap: balance; } #only-text.long { font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.38; } #only-text.longer { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 550; line-height: 1.5; }
 .view.only:has(.longer) { --m: clamp(72px, 10vh, 110px); --s: clamp(76px, 11vh, 110px); }
 #only-x { position: absolute; top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 12px; min-width: 88px; min-height: 56px; border: 2px solid var(--edge); font-size: 1.1rem; }
-.only[data-state="listening"] { background: var(--saffron); } .only[data-state="listening"] :is(.only-b, p) { color: var(--on-saffron); } .only[data-state="listening"] :focus-visible { outline-color: var(--on-saffron); }
+.only:is([data-state="listening"], [data-state="recording"]) { background: var(--saffron); } .only:is([data-state="listening"], [data-state="recording"]) :is(.only-b, p) { color: var(--on-saffron); } .only:is([data-state="listening"], [data-state="recording"]) :focus-visible { outline-color: var(--on-saffron); }
 .only[data-state="speaking"] .only-b { color: var(--teal); }
-.only[data-state="listening"] svg { animation: only-beat 1.1s ease-in-out infinite alternate; } .only[data-state="thinking"] svg { animation: only-wait .7s ease-in-out infinite alternate; } [data-motion="off"] .only svg { animation: none !important; }
+.only:is([data-state="listening"], [data-state="recording"]) svg { animation: only-beat 1.1s ease-in-out infinite alternate; } .only[data-state="thinking"] svg { animation: only-wait .7s ease-in-out infinite alternate; } [data-motion="off"] .only svg { animation: none !important; }
 @keyframes only-beat { to { transform: scale(1.09); } } @keyframes only-wait { to { opacity: .35; } }
 @media (max-height: 520px) { .view.only { --m: 14px; --s: 74px; } }
 

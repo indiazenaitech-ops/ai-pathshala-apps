@@ -238,6 +238,14 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     console and deletes them within a year, as the privacy page `#asks` promises), `ask()` goes to the AI helper (Claude, Anthropic's AI; a small Cloudflare Worker in `helper/`, its README has the owner's steps). `HELPER` in `send.js` is empty = off until the owner's
     key is in; the key never enters this repo. `talk.js` asks aloud, `consent()` in `facts.js` accepts only a sentence that is nothing but a yes; `clean()` takes out long numbers and addresses. Any new way of sending needs the same question and a line in the
     privacy page. In a check always set `window.AIP_SEND` (a stand-in address), so that no test writes into the real list. Checks: `node tools/tests/_ai_send.check.js`, `node helper/check.mjs`.
+    **Apps without a screen** (29 Dec 2026, the owner's wish): 16 apps inside talk only, made for blind people: notes, shopping list, money diary, phone book, reminder, letter, voice recorder, timer; mental maths, hand
+    cricket, word memory, odd one out, English words, noughts and crosses, guess the number, sharp ears. "apps" or "games" names them, an app's name opens it, "save" puts its file into the downloads (txt, csv, vcf, ics, docx,
+    wav, all made on the device: `ai/js/vapps/files.js`), "close" leads back; an address opens one at once: `/#voice/notes`. Engine and how an app is made: top of `ai/js/vapps.js`; the apps: `ai/js/vapps/keep.js` and `games.js`; every word that is
+    said or understood: `ai/js/vapps/words/<code>.js` (same keys in all 12; what stands in “ ” in a text must be understood); lists of words and the letters come from the tools into `ai/data/apps-<code>.json` (`build_ai.js`).
+    They speak with the device's own voice (nothing recorded). A time with "alarm" or "wake me" is a reminder, never a timer: the timer rings only while the page is open.
+    Their own page for search engines: `voice-apps/` in 12 languages, texts `tools/voice_apps/<code>.json`, built by `tools/build_voice_apps.js` (part of `build_all.js`; never edit the page).
+    Checks: `node tools/tests/_vapps.check.mjs [codes]` (whole conversations from disk, about 18,000 checks in seconds; sentences in `tools/tests/vapps-said/`, the hard ones in `_hard.json`: add a sentence there when somebody is
+    misunderstood), `node tools/tests/_vapps.check.js` (browser with real downloads); try one by hand: `node tools/tests/_vapps_load.mjs hi "नोट्स" "कल बाज़ार जाना है" "सेव करो"`. No native speaker has read the ten languages, no blind person has tried it yet.
   * **Back must lead out of the page** (Google treats a trapped Back button as spam): never `pushState` on load or on `popstate`. Check: `node tools/tests/_back.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
@@ -252,6 +260,8 @@ node tools/verify.js home                   # library.html, the navigation home
 node tools/tests/_ai.check.js               # the home page in English and Hindi (the AI assistant); three parts at once, one alone: --part phone
 node tools/tests/_ai_mic.check.js           # its microphone (a stand-in recogniser) and its light look; one part alone: --part light-phone
 node tools/tests/_ai_only.check.js          # talk only (#voice), with a stand-in microphone and the device's voice (recordings switched off); four parts at once, one alone: --part phone
+node tools/tests/_vapps.check.mjs           # the 16 apps without a screen: conversations in 12 languages (from disk)
+node tools/tests/_vapps.check.js            # the same in the browser with real downloads (--part phone|desktop|langs-1|langs-2)
 node tools/tests/_talk_voice.check.mjs      # the recorded voice of talk only: every sentence and file, 12 languages (from disk)
 node tools/tests/_ai_clips.check.js         # the same in the browser: joined answers, fallback to the device's voice; some only: ta ur
 node tools/tests/_ai_send.check.js          # nothing leaves the device before a spoken yes (stand-in addresses; some only: ta ur)

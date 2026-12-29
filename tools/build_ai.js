@@ -7,10 +7,11 @@
  *         ai/data/videos.json                  the lessons, from shared/videos.js
  *         ai/data/pages-<language>.json        the pages behind "More", from shared/*-strings.js and legal/
  *         ai/data/facts-<language>.json        what it answers by itself (ai/js/facts.js): holidays, units, cities, helplines, days and months, from the tools' own tables
+ *         ai/data/apps-<language>.json         for the apps without a screen (ai/js/vapps.js): letters, words and lists from the letter writer, the spelling bee and the word game
  * Written by hand: ai/js, ai/app.css, ai/vendor (three.js, MIT). Recorded: ai/voice (see "AI assistant" in CLAUDE.md). */
 'use strict';
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
-const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F0 = require('./forms'), X0 = require('./letters'), Y0 = require('./speeches'), K0 = require('./calendar'), V0 = require('./maths'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
+const H = require('./hubs'), C = require('./charts'), D = require('./learn'), F0 = require('./forms'), X0 = require('./letters'), Y0 = require('./speeches'), K0 = require('./calendar'), V0 = require('./maths'), VA = require('./voice_apps'), B = require('./site_blocks'), { ROOT, SITE, LOCALE, esc, json, load, roundCount, brandOf } = B;
 const SEO = require('./seo');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (rel, s) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch (e) { } if (old !== s) fs.writeFileSync(f, s); };
@@ -19,7 +20,7 @@ const listIn = (file, name) => { const m = new RegExp('var ' + name + ' = (\\[[\
 const ONLY = process.argv.slice(2).filter(a => /^[a-z]{2}$/.test(a)), PAGES_L = B.LANGS.filter(l => l === 'en' || !ONLY.length || ONLY.includes(l));      /* node tools/build_ai.js ta ur : only these (and English) */
 /* the topic pages, in three groups, with the names the site uses */
 /* items: [address, name, picture]; the last four groups are the language pages, the printable charts, the blank forms and the ready letters */
-const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]) }))
+const topicsOf = l => [['who_h', 'who'], ['task_h', 'task'], ['cat_h', 'cat']].map(([k, kind]) => ({ h: B.hs(l, k), items: H.HUBS.filter(h => h.kind === kind).map(h => ['free/' + h.id + '/', B.hubName(h, l), 'hub3d/' + h.id]).concat(kind === 'who' ? [[VA.DIR, VA.T[l].name, 'app3d/voice-to-text']] : []) }))
   .concat({ h: D.T[l].crumb, items: D.targets(l).map(x => ['learn/' + D.SLUG[x] + '/', D.card(l, x), 'app3d/indian-languages-phrasebook']) }, { h: V0.T[l].ui.crumb, items: ['', ...V0.TOP].map(id => V0.link(id, l)).map(x => [x.path, x.name, 'app3d/' + V0.APP]) }, { h: C.T[l].crumb, items: [[K0.DIR, K0.T[l].name, 'app3d/holiday-planner']].concat(C.CHARTS.map(c => ['charts/' + c.id + '/', C.name(c, l), 'app3d/' + c.pic])) }, { h: F0.T[l].crumb, items: F0.FORMS.map(f => ['forms/' + f.id + '/', F0.name(f, l), 'app3d/' + f.app]) }, { h: X0.T[l].crumb, items: Y0.PAGES.map(p => [`speeches/${p.id}/`, Y0.name(p, l), 'app3d/' + p.more[0]]).concat([['/' + X0.leaveOf(l).path, X0.leaveOf(l).name, 'app3d/' + X0.APP]], X0.PAGES.map(p => ['letters/' + p.id + '/', X0.name(p, l), 'app3d/' + (p.id === 'job-application' || p.id === 'resignation-letter' ? p.more[0] : X0.APP)])) });
 const YT = 'https://www.youtube.com/@Apni_Pathshala_AI';
 
@@ -99,6 +100,20 @@ function facts(STR, UNITS) {
   }
 }
 
+/* ---------- letters, words and lists for the apps without a screen (ai/js/vapps.js) ---------- */
+/* English words that can be described in one sentence; the meanings come from the spelling bee */
+const VOCAB = 'cat dog sun bus cup hen pen fish milk book tree ball frog duck star rain kite boat hand nest ship bell apple water school mango chair mother flower garden orange monkey pencil window rabbit friend bread clock river elephant holiday village kitchen festival umbrella birthday family doctor hospital island breakfast library butterfly vegetable calendar tongue scissors volcano planet seed magnet shadow'.split(' ');
+function saidApps(alike) {
+  const S = f => load('apps/' + f, /strings/.test(f) ? 'APP_STRINGS' : 'APP_CONTENT'), names = S('application-letter-writer/strings.js'), letters = S('application-letter-writer/content.js'), bee = S('spelling-bee/content.js'), npat = S('name-place-animal-thing/content.js');
+  const pick = (l, start) => Object.fromEntries(Object.keys(names.en).filter(k => k.startsWith(start) && !/^f_(letter_lang|type)$/.test(k)).map(k => { if (!names[l][k]) throw new Error(l + ': no ' + k + ' in the letter writer'); return [start === 'g_' ? k : k.slice(start.length), names[l][k]]; }));
+  for (const l of PAGES_L) {
+    const split = k => npat[l][k].split(', ').map(w => w.replace(/\s*\([^)]*\)/g, '').trim()).filter(Boolean), lists = Object.fromEntries(['animal', 'food', 'fruit', 'flower', 'colour', 'sport', 'job', 'body'].map(k => [k, split(k)]));
+    const words = [...new Set([...lists.animal, ...lists.fruit, ...split('thing'), ...lists.body])].filter(w => !/\s/.test(w) && w.length > 2 && w.length < 10);
+    const vocab = Object.fromEntries(VOCAB.map(w => { const m = bee[l].m[w]; if (!m) throw new Error(l + ': no meaning of ' + w); return [w, m.replace(/\s*\([^)]*\)/g, '').trim()]; }).filter(([w, m]) => l === 'en' || !m.split(/[ ,،]+/).some(x => alike(x, w))));        /* "केक" would give "cake" away */
+    write('ai/data/apps-' + l + '.json', JSON.stringify({ letters: { c: letters[l].c, t: letters[l].t, g: pick(l, 'g_'), ty: pick(l, 'ty_'), f: pick(l, 'f_') }, words, lists, vocab }) + '\n');
+  }
+}
+
 /* ---------- the page itself ---------- */
 (async () => {
   const { STR, SHELVES, FONTS, MARK, addLang } = await import(pathToFileURL(path.join(ROOT, 'ai/js/strings.js')).href), { HOLO } = await import(pathToFileURL(path.join(ROOT, 'ai/js/holo.js')).href);      /* HOLO: the colour of each category */
@@ -107,7 +122,7 @@ function facts(STR, UNITS) {
   const apps = load('catalog.js', 'EDU_CATALOG'), n = apps.length, about = roundCount(n);
   const videos = listIn('shared/videos.js', 'VIDEOS').map(v => ({ id: v.id, lang: v.lang, cat: v.cat, title: v.title, min: v.min || 0, app: v.app || '', from: v.from || '' }));
   write('ai/data/videos.json', '[\n' + videos.map(v => JSON.stringify(v)).join(',\n') + '\n]\n');
-  morePages(); facts(STR, (await import(pathToFileURL(path.join(ROOT, 'ai/js/facts.js')).href)).UNITS);
+  morePages(); facts(STR, (await import(pathToFileURL(path.join(ROOT, 'ai/js/facts.js')).href)).UNITS); saidApps((await import(pathToFileURL(path.join(ROOT, 'ai/js/vapps.js')).href)).alike);
   const known = new Set(SHELVES), lost = apps.filter(a => !known.has(a.category)); const plain = SHELVES.filter(c => !HOLO[c]); if (plain.length) throw new Error('no colour in HOLO (ai/js/holo.js) for ' + plain.join(', ')); if (lost.length) throw new Error('no shelf for ' + lost.map(a => a.slug + ' (' + a.category + ')').join(', '));
 
   const src = read('tools/ai-page.html'), url = l => SITE + (l === 'en' ? '' : l + '/');

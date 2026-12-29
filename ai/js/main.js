@@ -191,7 +191,7 @@ const talkOnly = () => coming || (coming = import('./talk.js').then(m => only = 
   voice, keep, lang: () => lang, L, facts: () => within(facts(), 8000, null), name, about: it => it.type === 'video' ? L().lesson(name(it), byVid.get(it.id).min) : L().only(name(it), bySlug.get(it.slug).desc[lang]), line: it => it.type === 'video' ? null : voice.tool(lang, it.slug),
   think: async (t, more, last) => { await within(Promise.all([ready, facts()]), 20000, null); if (!brain) return null; if (!L().words) await within(hindi(), 2500, null); return brain.hear([t].concat(more), { lang, last, shown: [], query: '', said: null, max: 5, talk: true }); },
   open: it => { location.href = href(it); }, way: a => { if (a.href) location.href = base() + a.href; else { go(a.go, a.cat); toView(); } }, tongue: l => { if (speak(l)) return; setLang(l, true); only.hello(); },
-  leave: () => { back = true; go('talk'); back = false; home(); toView(); }
+  data: l => fetch(new URL('data/apps-' + l + '.json', HERE)).then(r => (r.ok ? r.json() : null)).catch(() => null), leave: () => { back = true; go('talk'); back = false; home(); toView(); }
 })).catch(() => { coming = null; return null; }));
 
 /* ---------- views ---------- */
@@ -202,17 +202,18 @@ function showPage(o) { const id = page; pages.show(id, o).then(t => { if (t && p
 function arrive() { back = true; go(location.hash.slice(1) || 'talk'); back = false; }
 function go(v, cat) {
   const deep = /^explore\/([\w-]+)$/.exec(v); if (deep) { v = 'explore'; cat = deep[1]; } if (v === 'explore' && shelves.length && !shelves.some(s => s.cat === cat)) cat = '';        /* #explore: the categories, #explore/math: the tools of one */
+  const said = /^voice\/(\w+)$/.exec(v); if (said) { v = 'voice'; cat = said[1]; }        /* #voice/notes: one of the apps without a screen (vapps.js) */
   const tongues = v === 'languages'; if (tongues) v = 'more'; const was = page; page = PAGES.includes(v) ? v : ''; if (page) v = 'page';
   if (v === 'explore' && (!scene || reader) && body.classList.contains('no3d')) v = 'list';          /* no 3D here: the list is the library */
   const list = v === 'list'; if (list) v = 'explore'; if (!['talk', 'explore', 'learn', 'more', 'page', 'voice'].includes(v)) v = 'talk'; const from = view; view = v;
   if (list !== listing) { listing = list; body.classList.toggle('listing', list); } if (reading && (v !== 'explore' || list)) hush(); if (scene) scene.pause(still()); body.dataset.view = v;
   ['talk', 'explore', 'learn', 'more', 'page', 'voice'].forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('[data-go]').forEach(a => a.dataset.go === (page ? 'more' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const mark = '#' + (tongues ? 'languages' : page || (list ? 'list' : v === 'explore' && cat ? 'explore/' + cat : v)); if (location.hash !== mark && !(mark === '#talk' && !location.hash)) history[back || (/^#explore\//.test(mark) && /^#explore\//.test(location.hash)) ? 'replaceState' : 'pushState'](null, '', mark);        /* never a new step for the first view or for Back: Back must lead out of the page */
+  const mark = '#' + (tongues ? 'languages' : page || (list ? 'list' : v === 'explore' && cat ? 'explore/' + cat : v === 'voice' && typeof cat === 'string' && cat ? 'voice/' + cat : v)); if (location.hash !== mark && !(mark === '#talk' && !location.hash)) history[back || (/^#explore\//.test(mark) && /^#explore\//.test(location.hash)) ? 'replaceState' : 'pushState'](null, '', mark);        /* never a new step for the first view or for Back: Back must lead out of the page */
   if (v !== 'talk' && gated) { ungate(); home(); } if (v !== 'talk' && introOn) home();
   if (v !== 'talk' && state === 'listening') { voice.stopListening(); setState('idle'); }
   if (list) fromHall = !cat && hall; else if (v === 'explore') { hall = !cat; $('#x-up').hidden = $('#x-down').hidden = hall; if (scene) { if (hall) scene.showHall(); else scene.showShelf(shelves.findIndex(s => s.cat === cat)); } }
   if (scene) scene.setMode(v === 'explore' ? 'explore' : 'talk');
-  if (v === 'voice' && from !== v) { keep.set('voice', '1'); job++; voice.hush(); document.title = L().ui.only + ' | AI Pathshala'; $('#only').focus({ preventScroll: true }); talkOnly().then(t => { if (view !== 'voice') return; if (t) t.enter(cat === true); else go('talk'); }); }
+  if (v === 'voice' && from !== v) { keep.set('voice', '1'); job++; voice.hush(); document.title = L().ui.only + ' | AI Pathshala'; $('#only').focus({ preventScroll: true }); talkOnly().then(t => { if (view !== 'voice') return; if (t) t.enter(cat === true, typeof cat === 'string' ? cat : ''); else go('talk'); }); } else if (said && only) only.want(cat);
   if (from === 'voice' && v !== from) { keep.set('voice', ''); if (only) only.quiet(); if (!page) document.title = titleNow(); if (!scene && !reader && brain) world().then(() => { setLang(lang, true); if (view === 'explore' && !listing) go('explore', cat); }); }
   if (page) showPage({ back, at: cat }); else if (was) { pages.close(); $('#v-page').textContent = ''; document.title = titleNow(); }
   if (v === 'more') { mine(); pages.warm(); $('#v-more').scrollTop = tongues ? $('#m-langs').getBoundingClientRect().top - $('#v-more').getBoundingClientRect().top - 24 : 0; if (tongues && !back) $('#langs-h').focus({ preventScroll: true }); }
@@ -385,5 +386,5 @@ let looks = {}, built = null; const world = () => built || (built = build()); as
   document.addEventListener('visibilitychange', () => { if (scene) scene.pause(still()); if (document.hidden) { if (introOn) home(); hush(); reveal(1e3); if (state === 'speaking') setState('idle'); } });
   countVisit(); offline();
   if (firstTime() && (!location.hash || location.hash === '#talk') && gated && await allowed()) byPlace(() => { }, true);        /* the place is already known to this site: no question is needed */
-  window.AGENT = { get scene() { return scene; }, ask, heard, last: () => last };      /* for checks in the browser console */
+  window.AGENT = { get scene() { return scene; }, get only() { return only; }, ask, heard, last: () => last };      /* for checks in the browser console */
 })();

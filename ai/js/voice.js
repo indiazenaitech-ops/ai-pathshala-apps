@@ -80,17 +80,19 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
   /* signs and numbers the way a voice should read them */
   const aloud = (text, lang) => text.replace(/₹\s?([\d,.]*\d)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / ');
   /* ---- the talk-only screen (talk.js) ---- */
-  /* the recorded voice (clips.js) when everything in the text is recorded and there within `wait`; else the whole text in the device's own voice. o: { rate, line: a tool's recorded line, done, none: nothing on this device can say it } */
+  /* the recorded voice (clips.js) when everything in the text is recorded and there within `wait`; else the whole text in the device's own voice. o: { rate, line: a tool's recorded line, own: never the recorded voice where the device has one, done, none: nothing on this device can say it } */
   let joined = null, url = ''; const clips12 = () => joined || (joined = import('./clips.js').then(m => m.createClips(async l => { const s = await import('./strings.js'); return STR[l] || s.addLang(l); })).catch(() => { joined = null; return null; }));
   const thrifty = () => !!(navigator.connection && navigator.connection.saveData);        /* data saver: only where the device has no voice of its own */
   async function tell(text, lang, o = {}) {
-    hush(); const id = ++turn, w = way(lang), b = w === 'own' && thrifty() ? null : await Promise.race([clips12().then(c => c && c.make(text, lang, o.line)).catch(() => null), new Promise(r => setTimeout(r, w === 'own' ? 2600 : 9000, null))]); if (id !== turn) return;
+    hush(); const id = ++turn, w = way(lang), b = w === 'own' && (o.own || thrifty()) ? null : await Promise.race([clips12().then(c => c && c.make(text, lang, o.line)).catch(() => null), new Promise(r => setTimeout(r, w === 'own' ? 2600 : 9000, null))]); if (id !== turn) return;
     if (b && await sounds(b, id, o)) return; if (id !== turn) return; if (w === 'none' && o.none) return o.none(); say(text, lang, o);
   }
   function sounds(b, id, o) {        /* an ordinary player: an iPhone's ring switch does not silence it */
     const me = playing = { c: null }, over = () => { if (id !== turn || playing !== me) return; turn++; playing = null; on.said(); if (o.done) o.done(); }; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
     el.onended = over; el.onerror = over; el.src = url; el.defaultPlaybackRate = el.playbackRate = o.rate || 1; return Promise.resolve(el.play()).then(() => { unlocked = true; return true; }, () => { if (playing === me) playing = null; return id !== turn; });
   }
+  /* a sound made on the page (a recording, the notes of a game), after whatever is being said */
+  const blob = (b, o = {}) => { hush(); return sounds(b, ++turn, o); };
   const warmTalk = (lang, texts) => { if (!(way(lang) === 'own' && thrifty())) clips12().then(c => c && c.warm(lang, texts)).catch(() => { }); };
   /* the device's own voice, at the person's own speed, a sentence at a time (some voices stop in the middle of a long text) */
   const way = lang => !synth ? 'none' : lang === 'en' || !voices.length || pickVoice(lang) ? 'own' : lang !== 'ur' && pickVoice('hi') ? 'hindi' : 'none';
@@ -113,5 +115,5 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
     setTimeout(() => { if (id === turn && !synth.speaking && !synth.pending) end(); }, 1500);      /* some browsers drop the request without a word */
   }
   function hush() { turn++; if (synth) synth.cancel(); if (playing) { playing = null; el.pause(); on.level(null); } }
-  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, say, tell, warmTalk, way, prime, hush, get listening() { return !!rec; }, supported: !!SR };
+  return { has: lang => !!pickVoice(lang), loadClips, loadTools, tool, fetchTake, warm, take, play, unlock, listen, stopListening, finish, speak, say, tell, blob, warmTalk, way, prime, hush, get listening() { return !!rec; }, supported: !!SR };
 }

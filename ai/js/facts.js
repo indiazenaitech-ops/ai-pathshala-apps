@@ -78,13 +78,13 @@ export function createFacts(langs) {
   function numbers(T) {
     const out = [], give = T.length - 1; if (give > 0 && T[give].word && /^(do|दो|ਦੋ|دو)$/.test(T[give].src) && T[give - 1].k !== 'table') T[give].k = '_';        /* "नंबर दो": give, not two */
     for (let i = 0; i < T.length; i++) {
-      let t = T[i], add = 0; if (t.k[0] === 'p' && t.k[1] === ':' && T[i + 1] && T[i + 1].k === 'n') { add = Number(t.k.slice(2)); t = T[++i]; if (t.word && t.v >= 100 && t.v % 100 === 0) add *= t.v % 1000 ? 100 : 1000; }
+      let t = T[i], add = 0; if (t.k[0] === 'p' && t.k[1] === ':' && T[i + 1] && T[i + 1].k === 'n') { add = Number(t.k.slice(2)); const p0 = t.src; t = T[++i]; t = { ...t, src: (p0 + ' ' + (t.src || '')).trim() }; if (t.word && t.v >= 100 && t.v % 100 === 0) add *= t.v % 1000 ? 100 : 1000; }
       const lone = /^x:/.test(t.k); if (lone) { t = { k: 'n', v: 1, src: '' }; i--; } if (t.k !== 'n') { out.push(t); continue; }
       let v = t.v + add, src = t.src, j = i + 1, low = Infinity, sum = 0, times = false;
       const mult = k => (T[k] && /^x:/.test(T[k].k) ? Number(T[k].k.slice(2)) : 0);
       if (t.word && v >= 100 && v % 100 === 0 && T[j] && T[j].word && T[j].v < 100) { v += T[j].v; src += ' ' + T[j].src; j++; }        /* seven-hundred fifty, where 700 is one word */
       while (mult(j)) { v *= mult(j); low = Math.min(low, mult(j)); src += ' ' + T[j].src; j++; times = true; } sum = v;
-      if (T[j + 1] && times && T[j].src === 'and' && T[j + 1].word) j++; while (times && T[j] && T[j].k === 'n') { const m = mult(j + 1), v2 = T[j].v * (m || 1), after = T[j + (m ? 2 : 1)]; if (v2 >= low || (!m && (!(T[j].v >= 100 || T[j].word) || (after && /^(u:|day|week|month|year|pct|people)/.test(after.k))))) break; sum += v2; src += ' ' + T[j].src; low = m || 1; j += m ? 2 : 1; }
+      if (T[j + 1] && times && T[j].src === 'and' && T[j + 1].word) j++; while (times && T[j] && T[j].k === 'n') { const m = mult(j + 1), v2 = T[j].v * (m || 1), after = T[j + (m ? 2 : 1)]; if (v2 >= low || (!m && (!(T[j].v >= 100 || T[j].word) || (after && /^(u:|day|week|month|year|pct|people)/.test(after.k))))) break; sum += v2; src += ' ' + T[j].src + (m ? ' ' + T[j + 1].src : ''); low = m || 1; j += m ? 2 : 1; }
       { let h = j; while (T[h] && T[h].k === '_' && h < j + 2) h++; if (!times && Number.isInteger(sum) && T[h] && T[h].k === 'half' && T[h + 1] && /^u:/.test(T[h + 1].k)) { sum += .5; j = h + 1; } }        /* two and a half kilos */
       out.push({ k: 'n', v: clean(sum), src: src.trim(), lone, word: !!t.word }); i = j - 1;
     }
@@ -243,5 +243,19 @@ export function createFacts(langs) {
   /* 'yes' | 'no' | null: the answer to "may I send this?". Only a sentence that is nothing but a yes counts (`yn` in the language's file, English in every language); anything else is not a yes */
   const flatYn = t => ' ' + String(t || '').normalize('NFC').toLowerCase().replace(/[’']/g, '').replace(/[\s.,!?।॥۔؟،“”"-]+/g, ' ').trim() + ' ', saidIn = (list, t) => ('|' + (list || '') + '|').split('|').some(w => w && flatYn(w) === t);
   function consent(text, lang) { const t = flatYn(text), l = [langs[lang], langs.en].filter(x => x && x.yn); return l.some(x => saidIn(x.yn.no, t)) ? 'no' : l.some(x => saidIn(x.yn.yes, t)) ? 'yes' : null; }
-  return { answer, command, consent, read, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say };
+  /* ---------- for the apps without a screen (vapps.js) ---------- */
+  /* the day somebody names ("tomorrow", "Friday", "5 January", "in 3 days"), as a day number; NaN: none. past: a day that is over ("since Monday"). lone: a number alone is the day of the month */
+  function day(text, { past = false, lone = false, now = new Date() } = {}) {
+    const T = read(text), today = midnight(now); if (!T) return NaN; const has = (...k) => T.some(t => k.includes(t.k)), dt = T.find(t => t.k === 'dt'), mon = T.find(t => t.k === 'mon'), w = T.find(t => /^w:/.test(t.k)), N = T.filter(t => t.k === 'n' && Number.isInteger(t.v)), b = back(today), ago = past || has('ago', 'was');
+    const near = (m, d) => { for (let i = 0; i < 9; i++) { const n = dayOf(b.y + (past ? -i : i), m, d); if (past ? n <= today : n >= today) return n; } return NaN; };
+    if (dt) return dt.n !== undefined ? dt.n : dt.y ? dayOf(dt.y, dt.m, dt.d) : near(dt.m, dt.d); if (mon) return mon.y ? dayOf(mon.y, mon.m, 1) : near(mon.m, 1);
+    if (N.length === 1 && has('month') && !has('date')) { const m = b.m + (ago ? -1 : 1) * N[0].v, last = back(Date.UTC(b.y, m + 1, 0) / DAY).d; return Date.UTC(b.y, m, Math.min(b.d, last)) / DAY; }
+    if (N.length === 1 && has('day', 'week') && !has('date')) return today + (ago ? -1 : 1) * N[0].v * (has('week') ? 7 : 1);
+    if (has('tom2')) return today + 2; if (has('tom')) return today + 1; if (has('yest2')) return today - 2; if (has('yest')) return today - 1; if (has('kal')) return today + (ago ? -1 : 1); if (has('parso')) return today + (ago ? -2 : 2); if (has('today')) return today;
+    if (w) { const d = Number(w.k.slice(2)); return ago ? today - ((b.wd - d + 7) % 7 || 7) : today + ((d - b.wd + 7) % 7 || 7); } if (has('week') && has('next')) return today + 7;
+    if (N.length === 1 && (lone || has('date')) && N[0].v >= 1 && N[0].v <= 31) { for (let i = 0; i < 3; i++) { const m = b.m + (past ? -i : i), n = dayOf(b.y + Math.floor(m / 12), (m + 12) % 12, N[0].v); if (past ? n <= today : n >= today) return n; } } return NaN;
+  }
+  /* a day number in words: Tuesday, 5 January 2027; short: 5 January 2027 */
+  function written(n, lang, short) { const F = langs[lang] || langs.en, b = back(n); return put(short ? F.say.short : F.say.date, { day: F.data.days[b.wd], d: b.d, month: F.data.months[b.m], y: b.y }); }
+  return { answer, command, consent, read, day, written, today: () => midnight(new Date()), parts: back, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say };
 }
