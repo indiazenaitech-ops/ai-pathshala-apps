@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="team" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decide Together: Survival Game: Free online game</title>
+  <meta name="description" content="Free team building activity: rank 10 things alone, then agree together. 8 stories with explained answers, for calls, offices and classes. No sign-up.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .ts h2 { margin: 0 0 8px; font-size: 1.2rem; } .ts h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    :root[lang="ur"] .ts :is(h2, h3) { line-height: 1.95; }
+    #start { position: sticky; bottom: calc(8px + var(--edu-dock, 0px)); z-index: 2; }   /* always in sight, also on a small phone */
+    .ts .btn { min-height: 44px; } .ts .btn-lg { min-height: 54px; }
+    .ts input, .ts textarea { min-height: 46px; width: 100%; }
+    .em { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif; line-height: 1.15; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .lead { margin: 0 0 10px; line-height: 1.45; } :root[lang="ur"] .lead { line-height: 1.9; }
+    .facts { margin: 0 0 12px; font-weight: 600; font-size: .92rem; color: var(--muted); }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .btn { flex: 1 1 auto; }
+    .sk > * { margin-block: 0; } .sk > * + * { margin-top: 12px; }
+    .set { max-width: 860px; margin-inline: auto; }
+
+    /* choose a story */
+    .stories { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 195px), 1fr)); margin-bottom: 12px; }
+    .sto { display: flex; align-items: center; gap: 9px; min-height: 56px; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-weight: 650; line-height: 1.25; text-align: start; cursor: pointer; min-width: 0; }
+    .sto .em { font-size: 1.55rem; flex: none; } .sto span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    .sto[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    :root[lang="ur"] .sto { line-height: 1.7; }
+    .big-text { font-size: 1.06rem; line-height: 1.55; } :root[lang="ur"] .big-text { line-height: 2; }
+    @media (max-width: 520px) { .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .sto { font-size: .88rem; padding: 5px 7px; gap: 6px; } .sto .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .sto { font-size: .8rem; } }
+
+    /* the three steps */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .steps button { min-height: 44px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+    .steps button:disabled { cursor: default; color: var(--muted); }
+    .steps button[aria-current="step"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    .story { margin-bottom: 12px; } .story summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; min-height: 32px; }
+    .story p { margin: 6px 0 0; }
+
+    /* the list to put in order */
+    .edu-modal .acts .btn { white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+    .ends { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; margin: 6px 2px; color: var(--muted); }
+    .rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; position: relative; }
+    .rank li { display: grid; grid-template-columns: auto minmax(0, 1fr) 42px 42px; gap: 4px; align-items: center; min-height: 48px; padding: 2px 4px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
+    .grab { display: flex; align-items: center; gap: 7px; align-self: stretch; padding: 4px 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .grab b { min-width: 1.5em; text-align: center; font-size: 1.1rem; color: var(--primary); } .grab .em { font-size: 1.4rem; }
+    .rank .nm { font-weight: 600; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; } :root[lang="ur"] .rank .nm { line-height: 1.75; }
+    .rank .lt, .why .lt { display: inline-block; min-width: 1.55em; margin-inline-end: 6px; padding: 0 4px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); text-align: center; font-size: .85em; }
+    .rank button { min-height: 44px; border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 1rem; cursor: pointer; touch-action: manipulation; }
+    .rank button:disabled { opacity: .3; cursor: default; }
+    .rank li.drag { z-index: 3; position: relative; border-color: var(--primary); background: var(--surface-2); box-shadow: var(--shadow-lg); } .rank li.drag .grab { cursor: grabbing; }
+    .rank.fix li { grid-template-columns: auto minmax(0, 1fr); min-height: 42px; } .rank.fix .grab { cursor: default; touch-action: auto; }
+    @media (max-width: 520px) { .rank { margin-inline: -9px; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .rank .nm { font-size: .9rem; } .grab { padding-inline: 2px; gap: 4px; } }
+
+    /* alone */
+    .ways { display: flex; flex-wrap: wrap; gap: 6px; } .ways button { flex: 1 1 90px; min-height: 46px; padding: 4px 8px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-weight: 650; line-height: 1.2; cursor: pointer; }
+    .ways button[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); }
+    .link { display: block; overflow-wrap: anywhere; direction: ltr; text-align: start; font-family: var(--mono); font-size: .9rem; line-height: 1.5; padding: 10px; border: 1px dashed var(--border); border-radius: 10px; user-select: all; }
+    .who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; } .who li { display: flex; align-items: center; gap: 4px; padding-inline-start: 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); min-width: 0; }
+    .who span { overflow-wrap: anywhere; min-width: 0; } .who button { border: 0; background: none; color: var(--text); font: inherit; min-width: 40px; min-height: 40px; cursor: pointer; border-radius: 999px; }
+    #passBox { max-width: 640px; margin-inline: auto; }
+    .two { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; } .two > * { min-width: 0; }
+
+    /* together */
+    .clk { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .clk > b { font-size: 1.7rem; line-height: 1.1; min-width: 3em; text-align: center; } .clk select { flex: 1 1 100px; min-width: 0; min-height: 44px; }
+    .q { overflow-wrap: anywhere; font-weight: 700; font-size: 1.12rem; line-height: 1.4; margin: 0 0 8px; } :root[lang="ur"] .q { line-height: 1.9; }
+    .side .card { padding: 12px 14px; }
+    @media (min-width: 900px) {
+      .team { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: auto 1fr; } .team > .side { grid-column: 2; grid-row: 1; } .team > .main { grid-column: 1; grid-row: 1 / span 2; } .team > .diff { grid-column: 2; }
+      .alone { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .q { font-size: 1.35rem; } .rank .nm { font-size: 1.08rem; }
+    }
+
+    /* result */
+    .res { max-width: 860px; margin-inline: auto; } .res > * + * { margin-top: 12px; }
+    .bar { margin-top: 12px; } .bar p { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 4px; font-weight: 700; } .bar p b { font-size: 1.35rem; line-height: 1.1; }
+    .bar div { height: 22px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; } .bar i { display: block; height: 100%; min-width: 6px; border-radius: 999px; background: var(--c1); } .bar.t i { background: var(--primary); }
+    .scale { display: flex; justify-content: space-between; margin-top: 4px; }
+    .say { font-size: 1.2rem; font-weight: 700; line-height: 1.4; margin: 14px 0 0; } :root[lang="ur"] .say { line-height: 1.9; }
+    .why { list-style: none; margin: 0; padding: 0; } .why li { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); gap: 4px 8px; padding: 10px 0; border-top: 1px solid var(--border); } .why li:first-child { border: 0; }
+    .why > li > b { font-size: 1.25rem; color: var(--primary); text-align: center; } .why h3 { margin: 0; font-size: 1.02rem; overflow-wrap: anywhere; } .why p { margin: 3px 0 0; } .why small { color: var(--muted); font-weight: 600; font-size: .88rem; }
+    .srcs { margin: 6px 0 0; padding-inline-start: 1.3em; } .srcs li { margin: 5px 0; } .srcs a { overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; display: inline-block; padding: 3px 0; }
+    .talk { margin: 0; padding-inline-start: 1.3em; font-size: 1.06rem; } .talk li { margin: 6px 0; }
+
+    #player { max-width: 700px; margin-inline: auto; }
+    .claim { background: var(--surface); border: 1px dashed var(--primary); border-radius: 10px; padding: 12px; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+    .pform { max-width: 480px; margin-inline: auto; }
+
+    /* paper */
+    #sheet { display: none; }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      body.printing main > *:not(#sheet) { display: none !important; } body.printing #sheet { display: block; color: #000; font-size: 11pt; line-height: 1.4; }
+      #sheet h2 { font-size: 16pt; margin: 0 0 2mm; } #sheet p { margin: 0 0 3mm; } #sheet table { border-collapse: collapse; width: 100%; } #sheet td, #sheet th { border: .25mm solid #666; padding: 1.6mm 2mm; text-align: start; vertical-align: top; } #sheet .n { width: 9mm; text-align: center; font-weight: 700; } #sheet .w { width: 30mm; }
+      :root[lang="ur"] #sheet { line-height: 1.75; font-size: 10pt; }
+    }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/team-survival/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/team-survival/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/team-survival/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/team-survival/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/team-survival/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/team-survival/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/team-survival/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/team-survival/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/team-survival/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/team-survival/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/team-survival/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/team-survival/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/team-survival/">
+  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/team-survival/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/team-survival/","hi":"https://apnipathshala.ai/hi/apps/team-survival/","bn":"https://apnipathshala.ai/bn/apps/team-survival/","mr":"https://apnipathshala.ai/mr/apps/team-survival/","gu":"https://apnipathshala.ai/gu/apps/team-survival/","pa":"https://apnipathshala.ai/pa/apps/team-survival/","or":"https://apnipathshala.ai/or/apps/team-survival/","ta":"https://apnipathshala.ai/ta/apps/team-survival/","te":"https://apnipathshala.ai/te/apps/team-survival/","kn":"https://apnipathshala.ai/kn/apps/team-survival/","ml":"https://apnipathshala.ai/ml/apps/team-survival/","ur":"https://apnipathshala.ai/ur/apps/team-survival/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/team-survival/">
+  <meta property="og:title" content="Decide Together: Survival Game: Free online game">
+  <meta property="og:description" content="A free team building game: rank 10 things alone, then together, and see whether talking helped. 8 stories, no sign-up. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decide Together: Survival Game: Free online game">
+  <meta name="twitter:description" content="A free team building game: rank 10 things alone, then together, and see whether talking helped. 8 stories, no sign-up. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Decide Together: Survival Game","alternateName":"मिलकर फ़ैसला: सर्वाइवल गेम","url":"https://apnipathshala.ai/apps/team-survival/","description":"A free team building game: rank 10 things alone, then together, and see whether talking helped. 8 stories, no sign-up.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Team games","item":"https://apnipathshala.ai/free/team-games/"},{"@type":"ListItem","position":3,"name":"Decide Together: Survival Game","item":"https://apnipathshala.ai/apps/team-survival/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app" class="ts">
+<h1 class="edu-static-title" id="edu-static-title">Decide Together: Survival Game</h1>
+    <section id="bad" class="card sk pform" hidden>
+      <p class="callout warning" data-i18n="bad_link" role="alert">This link is not complete, or it is too old. Ask the host to send it again.</p>
+      <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">Start a game of my own</button>
+    </section>
+
+    <div id="setup" hidden>
+      <p class="edu-intro" data-i18n="intro">Your group is in a tight spot and has 10 things. What helps most? First everyone decides alone, then you decide together.</p>
+      <section class="card set">
+        <p class="lead" id="lead" data-i18n="intro">Your group is in a tight spot and has 10 things. What helps most? First everyone decides alone, then you decide together.</p>
+        <h2 id="pickL" data-i18n="pick_h">Choose a story</h2>
+        <div class="stories" id="stories" role="radiogroup" aria-labelledby="pickL"></div>
+        <p class="big-text" id="preview" aria-live="polite" style="margin:0 0 12px"></p>
+        <p class="facts" data-i18n="facts">3 to 12 people · 25 to 40 minutes · on a call or in one room</p>
+        <button class="btn btn-primary btn-lg" id="start" style="width:100%" data-i18n="start_b">Start</button>
+      </section>
+    </div>
+
+    <div id="host" hidden>
+      <nav class="steps" id="steps" data-i18n-aria-label="h_h"></nav>
+      <details class="card story" id="hStory"><summary id="hTitle"></summary><p class="big-text" id="hText"></p></details>
+
+      <div id="alone">
+        <p id="r1" data-i18n="r1" style="margin:0 0 12px">Everyone puts the 10 things in order alone. The most helpful one goes to the top. No talking yet.</p>
+        <div id="aloneMain" class="two alone">
+          <section class="card sk">
+            <h2 id="wayL" data-i18n="way_l">How does everyone take part?</h2>
+            <div class="ways" id="ways" role="group" aria-labelledby="wayL"></div>
+            <div id="w0" class="sk">
+              <p data-i18n="link_p">Put this link in the call chat. Everyone opens it and makes their own order.</p>
+              <span class="link no-i18n" id="link"></span>
+              <div class="acts"><button class="btn btn-primary" id="linkCopy" data-i18n="link_copy">Copy the link</button><a class="btn" id="linkWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="linkMe" target="_blank" rel="noopener" data-i18n="my_sheet">Open a sheet for me</a></div>
+              <form id="paste" class="sk"><label class="field"><span data-i18n="paste_l">Paste the lines from the chat here</span><textarea id="pasteIn" class="no-i18n" rows="3" dir="auto" maxlength="20000"></textarea></label><button class="btn" data-i18n="paste_b">Add</button></form>
+            </div>
+            <div id="w1" class="sk"><p data-i18n="pass_p">Everyone makes an order, one after the other. Please do not look at each other's screen.</p><button class="btn btn-primary btn-lg" id="passGo" data-i18n="pass_b">Next person</button></div>
+            <div id="w2" class="sk">
+              <p data-i18n="paper_p">Print one sheet for each person. Everyone writes the letters A to J in their own order. Then type them in here.</p>
+              <div class="acts"><button class="btn btn-primary" id="prSheet" data-i18n="print_b">Print the sheet</button><button class="btn" id="prAns" data-i18n="print_a">Print the explained order (only for the leader)</button></div>
+              <form id="paper" class="sk"><label class="field"><span data-i18n="pl_name">Your name</span><input id="paName" class="no-i18n" maxlength="24" dir="auto" autocomplete="off"></label><label class="field"><span data-i18n="let_l">The 10 letters in order</span><input id="paLet" class="no-i18n ltr" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CADBJEFGHI"></label><button class="btn" data-i18n="paste_b">Add</button></form>
+            </div>
+            <p class="callout warning" id="aErr" role="alert" hidden></p>
+          </section>
+          <section class="card sk">
+            <h2 id="inN" aria-live="polite"></h2>
+            <ul class="who" id="who"></ul>
+            <button class="btn btn-lg" id="goTeam" style="width:100%" data-i18n="go_team">Now decide together</button>
+            <p class="muted small" id="goNote" data-i18n="go_note">You can also go on without this step. Then there is nothing to compare the team with.</p>
+          </section>
+        </div>
+        <section class="card sk" id="passBox" hidden>
+          <label class="field"><span data-i18n="pl_name">Your name</span><input id="psName" class="no-i18n" maxlength="24" dir="auto" autocomplete="off"></label>
+          <div id="psRank"></div>
+          <div class="acts"><button class="btn btn-primary btn-lg" id="psDone" data-i18n="hand_b">Done, hand it on</button><button class="btn btn-lg" id="psSkip" data-i18n="skip_b">Skip me</button></div>
+        </section>
+      </div>
+
+      <div id="team" class="two team">
+        <section class="card sk main">
+          <h2 data-i18n="team_h">The order of the team</h2><p data-i18n="r2">Now talk, listen to each other and agree on one order.</p>
+          <div id="tmRank"></div>
+          <button class="btn btn-primary btn-lg" id="agree" style="width:100%" data-i18n="agree_b">We have agreed</button>
+        </section>
+        <div class="side two">
+          <section class="card"><h2 class="muted" style="font-size:1rem" data-i18n="ask_h">A question for the team</h2><p class="q" id="q" aria-live="polite"></p><button class="btn" id="qNext" data-i18n="next_q">Another question</button></section>
+          <section class="card"><div class="clk"><b class="ltr" id="clock"></b><button class="btn" id="ckGo"></button><select id="ckTime" data-i18n-aria-label="time_l"></select></div><p class="callout accent" id="tup" role="status" data-i18n="tup" style="margin:8px 0 0" hidden>Time is up. Take one more minute and agree.</p></section>
+        </div>
+        <p class="callout accent diff" id="diff" style="margin:0"></p>
+      </div>
+
+      <div id="result" class="res"></div>
+    </div>
+
+    <div id="player" hidden></div>
+    <section id="sheet" aria-hidden="true"></section>
+
+    <details class="card help" id="help"><summary><strong data-i18n="h_h">How to lead this game</strong></summary><ol id="hs"></ol><ul id="tips"></ul></details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Decide Together: Survival Game</h2>
+    <p>A free team building game: rank 10 things alone, then together, and see whether talking helped. 8 stories, no sign-up.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Decide Together: Survival Game free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../talk-and-fix/"><span class="ic i3d" aria-hidden="true" data-emoji="🧰"><img src="../../shared/img/app3d/talk-and-fix.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Talk &amp; Fix: Team Repair Game</span></a></li>
+      <li><a href="../secret-words/"><span class="ic i3d" aria-hidden="true" data-emoji="🗝️"><img src="../../shared/img/app3d/secret-words.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Secret Words: Team Clue Game</span></a></li>
+      <li><a href="../team-race/"><span class="ic i3d" aria-hidden="true" data-emoji="🏁"><img src="../../shared/img/app3d/team-race.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Race: Quick Brain Rounds</span></a></li>
+      <li><a href="../team-activities/"><span class="ic i3d" aria-hidden="true" data-emoji="🤝"><img src="../../shared/img/app3d/team-activities.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Building Activities</span></a></li>
+      <li><a href="../find-the-spy/"><span class="ic i3d" aria-hidden="true" data-emoji="🕵️"><img src="../../shared/img/app3d/find-the-spy.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Find the Spy: Secret Word Game</span></a></li>
+      <li><a href="../team-bingo/"><span class="ic i3d" aria-hidden="true" data-emoji="🎯"><img src="../../shared/img/app3d/team-bingo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Bingo &amp; Icebreaker Cards</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/team-games/"><span aria-hidden="true">🤝</span> Team games</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
