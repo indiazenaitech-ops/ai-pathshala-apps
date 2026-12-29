@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="team" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk &amp; Fix: Team Repair Game: Free online game</title>
+  <meta name="description" content="A free communication game for 2 to 8 people on a call or in one room. One repairs a machine, the others have the repair book. Talk, listen, fix. No sign-up.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #defs { position: absolute; width: 0; height: 0; }
+    /* the six colours of the machine: the same on both sides and in both looks, each with its own pattern */
+    .f0 { fill: #cf2b3b; } .f1 { fill: #1f66cc; } .f2 { fill: #f3c623; } .f3 { fill: #1d8a4c; } .f4 { fill: #fbfbf8; } .f5 { fill: #7437b8; } .ki { stroke: #fff; fill: none; } .kf { fill: #fff; } .kd { stroke: #2a2000; fill: none; }
+    .sw { display: block; width: 100%; height: 100%; }
+    .chipc { display: inline-block; vertical-align: middle; width: 58px; height: 34px; border-radius: 9px; overflow: hidden; border: 2px solid var(--text); background: #fff; flex: none; }
+    .ic { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .ic .s { fill: currentColor; }
+
+    .wrap { max-width: 980px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; } .wrap > * { min-width: 0; } .wrap h2 { margin: 0; font-size: 1.25rem; } .wrap h2:focus, .wrap h3:focus { outline: none; }
+    .two { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; } @media (min-width: 820px) { .two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .two.even { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .big { width: 100%; min-height: 54px; font-size: 1.12rem; } .btn { overflow-wrap: anywhere; }
+    .lead { margin: 0; text-wrap: balance; }
+    .lab { font-weight: 700; margin: 0 0 6px; } .levels, .ppl { display: grid; gap: 8px; margin-bottom: 14px; } .ppl { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 460px; }
+    .opt { font: inherit; font-weight: 700; color: var(--text); background: var(--surface-2); border: 2px solid var(--border); border-radius: 12px; min-height: 46px; padding: 7px 13px; cursor: pointer; text-align: start; min-width: 0; overflow-wrap: anywhere; } .ppl .opt { padding: 4px; text-align: center; font-size: 1.1rem; }
+    .opt small { display: block; font-weight: 400; color: var(--muted); font-size: .86rem; line-height: 1.4; } .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); } .opt[aria-pressed="true"] small { color: var(--text); } .levels .opt[aria-pressed="true"] b::before { content: "✓ "; color: var(--primary); }
+    .codein { font-size: 1.5rem !important; font-weight: 700; letter-spacing: .12em; text-align: center; width: 100%; direction: ltr; font-variant-numeric: tabular-nums; } .stackb { display: grid; gap: 8px; margin-top: 10px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; } .fact { background: var(--surface-2); border-radius: 999px; padding: 5px 13px; font-weight: 600; font-size: .92rem; } .steps { margin: 0; padding-inline-start: 1.4em; } .steps li { margin: 6px 0; }
+
+    /* ---------- handing out the book ---------- */
+    .code { direction: ltr; text-align: center; font-size: clamp(2.6rem, 13vw, 4.4rem); font-weight: 800; letter-spacing: .06em; line-height: 1.2; font-variant-numeric: tabular-nums; font-family: "Noto Sans", system-ui, sans-serif; }
+    .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .ways .opt { text-align: center; padding: 8px 5px; font-size: .92rem; line-height: 1.35; } .ways .opt span { display: block; font-size: 1.4rem; }
+    .row2 { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); } .qr { background: #fff; color: #000; border-radius: 12px; padding: 10px; width: min(230px, 70vw); margin: 0 auto; } .qr svg { display: block; width: 100%; height: auto; }
+
+    /* ---------- the machine ---------- */
+    .ptop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .ptop h2 { font-size: 1.1rem; flex: 1 1 80px; } .clock { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; direction: ltr; font-family: "Noto Sans", system-ui, sans-serif; } .clock.low { color: var(--danger); } .tools { display: flex; gap: 6px; } .icb { width: 44px; min-height: 44px; padding: 9px; }
+    .scene { display: block; width: 100%; height: auto; max-height: 120px; border-radius: 14px; background: var(--surface-2); color: var(--text); } .scene .l { stroke: currentColor; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; } .scene .b { stroke: currentColor; stroke-width: 3; fill: var(--surface-3); stroke-linejoin: round; } .scene .off { opacity: .22; } .scene .water { fill: var(--c7); } .scene .mango { fill: var(--c2); } .scene .fire { fill: var(--c6); } .scene .go { fill: var(--c4); } .scene .stop { fill: var(--c5); }
+    .chips { display: flex; gap: 6px; direction: ltr; flex-wrap: wrap; justify-content: center; } .pc { position: relative; width: 48px; height: 48px; padding: 9px; border-radius: 13px; border: 2px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; } .pc[aria-current] { border-color: var(--primary); background: var(--primary-soft); } .pc.done { color: var(--success); border-color: var(--success); } .pc.done::after { content: "✓"; position: absolute; inset-block-start: -8px; inset-inline-end: -6px; width: 21px; height: 21px; line-height: 21px; border-radius: 50%; background: var(--success); color: var(--bg); font: 800 13px/21px system-ui, sans-serif; } .pc:disabled { opacity: .5; cursor: default; } .pc.done:disabled { opacity: 1; }
+    .part { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); } .phead { display: flex; align-items: center; gap: 10px; } .phead .pi { width: 40px; height: 40px; flex: none; padding: 5px; border-radius: 10px; background: var(--primary-soft); } .phead h3 { margin: 0; flex: 1; font-size: 1.15rem; } .say { margin: 0; }
+    .plate { direction: ltr; border: 3px solid var(--border); border-radius: 18px; background: radial-gradient(circle at 12px 12px, var(--muted) 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 12px) 12px, var(--muted) 0 3px, transparent 4px), radial-gradient(circle at 12px calc(100% - 12px), var(--muted) 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--muted) 0 3px, transparent 4px), var(--surface-2); padding: 22px 16px; display: grid; gap: 14px; justify-items: center; width: 100%; max-width: 440px; margin-inline: auto; }
+    .plate button { font: inherit; color: var(--text); cursor: pointer; } .sign { width: 74px; height: 74px; padding: 10px; border-radius: 14px; background: var(--surface); border: 2px solid var(--text); }
+    .lamps { display: flex; gap: 14px; justify-content: center; align-items: center; } .lamp { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; border: 4px solid var(--text); background: #fff; box-shadow: 0 0 0 4px var(--surface), 0 0 18px 2px var(--muted); } .bulb { width: 34px; height: 34px; }
+    .wires { display: grid; gap: 4px; width: 100%; } .wire { position: relative; height: 48px; border: 2px solid transparent; border-radius: 12px; background: none; padding: 0; width: 100%; } .wire svg { width: 100%; height: 100%; display: block; } .wire .edge { stroke: var(--text); stroke-width: 19; fill: none; } .wire .core { stroke-width: 15; fill: none; } .wire[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); } .wire[aria-pressed="true"]::after { content: "✕"; position: absolute; inset: 0; margin: auto; width: 32px; height: 32px; line-height: 32px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 800; }
+    .sws { display: flex; gap: 10px; } .lever { width: 58px; height: 98px; padding: 0; border: 0; background: none; } .lv { display: block; width: 100%; height: 100%; } .lv .bx { fill: var(--surface); stroke: currentColor; stroke-width: 3; } .lv .kn { fill: currentColor; } .lv.down .kn { fill: var(--surface); stroke: currentColor; stroke-width: 3; }
+    .dial { position: relative; width: min(100%, 290px); aspect-ratio: 1; } .dial .hub { position: absolute; inset: 27%; border-radius: 50%; border: 3px solid var(--text); background: var(--surface); transition: transform .25s; } .dial .hub::before { content: ""; position: absolute; left: 50%; top: -12px; margin-left: -11px; border: 11px solid transparent; border-top: 0; border-bottom: 26px solid var(--primary); } .dial button { position: absolute; width: 60px; height: 60px; margin: -30px; padding: 7px; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); } .dial button[aria-pressed="true"] { border: 4px solid var(--primary); padding: 5px; background: var(--primary-soft); }
+    .signs { display: grid; grid-template-columns: repeat(2, 104px); gap: 12px; } .signs button { position: relative; width: 104px; height: 92px; padding: 13px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--surface); } .signs button.on { border-color: var(--primary); background: var(--primary-soft); } .no { position: absolute; inset-block-start: 5px; inset-inline-start: 6px; min-width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font: 800 14px/24px system-ui, sans-serif; text-align: center; }
+    .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); gap: 10px; } .figs > div { display: grid; gap: 6px; justify-items: center; } .fig { width: 78px; height: 78px; } .figs button { width: 64px; height: 44px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); font-weight: 800; font-size: 1.2rem; } .figs output { font: 800 2rem/1.2 "Noto Sans", system-ui, sans-serif; }
+    .meter { position: relative; width: min(100%, 320px); aspect-ratio: 2 / 1.16; } .meter .lamp { position: absolute; width: 50px; height: 50px; margin: -25px; box-shadow: none; border-width: 3px; } .meter .lamp.at { outline: 4px solid var(--primary); outline-offset: 2px; } .needle { position: absolute; left: 50%; bottom: 10%; width: 8px; height: 58%; margin-left: -4px; border-radius: 6px 6px 3px 3px; background: var(--primary); transform-origin: 50% 100%; transition: transform .22s; } .meter::after { content: ""; position: absolute; left: 50%; bottom: 10%; width: 26px; height: 26px; margin: 0 0 -13px -13px; border-radius: 50%; background: var(--text); } .arrowp { width: 66px; height: 66px; }
+    .pipes { display: grid; grid-template-columns: minmax(0, 118px) minmax(30px, 1fr) 76px; width: 100%; } .pipes > div { display: grid; align-content: space-around; gap: 8px; } .pipes button { height: 56px; padding: 4px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); position: relative; } .pipes button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); } .pipes .outs button { padding: 0; overflow: hidden; border-color: var(--text); background: #fff; } .pipes > svg { width: 100%; height: 100%; } .pipes path { stroke: var(--text); stroke-width: 7; fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .bells { display: flex; gap: 10px; align-items: end; } .bells button { border-radius: 16px; border: 2px solid var(--border); background: var(--surface); padding: 10px; width: 92px; height: 104px; display: grid; place-items: end center; } .bells .bl { display: block; } .seqs { display: flex; gap: 6px; min-height: 44px; } .slot { width: 44px; height: 44px; border: 2px dashed var(--muted); border-radius: 10px; display: grid; place-items: end center; padding: 3px; } .slot.on { border-style: solid; }
+    .acts { display: grid; gap: 8px; width: 100%; max-width: 440px; margin-inline: auto; } #msg { margin: 0; min-height: 0; } #msg:empty { display: none; }
+    .cover { min-height: min(440px, calc(var(--edu-h) - 60px)); display: grid; gap: 16px; align-content: center; justify-items: center; text-align: center; } .cover .em { font-size: 4rem; line-height: 1.3; } .cover h2 { font-size: 1.6rem; text-wrap: balance; } .cover .btn { max-width: 420px; }
+    .won { animation: tf-in .5s ease-out; } @keyframes tf-in { from { transform: scale(.96); opacity: .3; } } .scene.fin .move { animation: tf-move 2.6s ease-in-out infinite alternate; } @keyframes tf-move { to { transform: var(--to); } } @media (prefers-reduced-motion: reduce) { .scene.fin .move { animation: none; transform: var(--to); } .won { animation: none; } }
+
+    @media (min-width: 820px) { .part { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 26px; align-content: start; grid-template-rows: auto auto auto 1fr; } .part > .plate { grid-column: 1; grid-row: 1 / span 4; align-self: start; } .part > :not(.plate) { grid-column: 2; } .part .acts { margin-inline: 0; } .part #msg { align-self: start; } }
+    .setbox { max-width: 980px; margin: 14px auto 0; }
+
+    /* ---------- the repair book ---------- */
+    .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } @media (min-width: 700px) { .pages { grid-template-columns: repeat(8, minmax(0, 1fr)); } } .pages button { font: inherit; font-weight: 600; font-size: .8rem; line-height: 1.25; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 6px 3px; min-height: 68px; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 3px; overflow-wrap: anywhere; min-width: 0; } .pages button svg { width: 28px; height: 28px; } .pages button[aria-current] { border-color: var(--primary); background: var(--primary-soft); }
+    .step .st { color: var(--holo-ink); font-weight: 700; font-size: .92rem; margin: 0 0 2px; } .step h3 { margin: 0 0 10px; font-size: 1.12rem; } .tiles { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); direction: ltr; } .tiles.t3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tiles.t1 { grid-template-columns: minmax(0, 1fr); direction: inherit; }
+    .tile { display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--border); border-radius: 12px; padding: 7px 8px; background: var(--surface-2); min-width: 0; min-height: 58px; } .t1 .tile { justify-content: flex-start; padding-inline: 10px; } .tile .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tile .pic { width: 46px; height: 46px; flex: none; } .tile .ar { color: var(--muted); font-weight: 700; } .nn { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 6px; border-radius: 10px; background: var(--text); color: var(--bg); font: 800 1.25rem/1 "Noto Sans", system-ui, sans-serif; flex: none; direction: ltr; } .nn.op { background: var(--surface); color: var(--text); border: 2px solid var(--text); }
+    .mini { display: flex; gap: 4px; align-items: end; } .mini .lv { width: 25px; height: 42px; } .grid-t { border-collapse: separate; border-spacing: 5px; margin-inline: auto; direction: ltr; } .grid-t th, .grid-t td { padding: 3px; text-align: center; font-weight: 700; } .grid-t .chipc { width: 52px; } .grid-t th.side { max-width: 116px; font-size: .88rem; line-height: 1.35; overflow-wrap: anywhere; } .pipepic { width: 84px; height: 34px; flex: none; }
+    #paper { display: none; } .chipn { display: inline-grid; justify-items: center; vertical-align: middle; line-height: 1.15; } .chipn small { font-size: 8.5pt; font-weight: 600; }
+
+    @media (max-width: 480px) { .card { padding: 14px 12px; } .plate { padding: 20px 10px; } .scene { max-height: 76px; } .part { gap: 9px; } .say { padding: 7px 11px; font-size: .95rem; line-height: 1.4; } .dial { width: 236px; } .dial button { width: 54px; height: 54px; margin: -27px; } .chips { gap: 5px; } }
+    /* a low screen: the picture of the machine gives its place to the part that is being repaired */
+    @media (max-width: 819px) and (max-height: 760px) { #view > #scene { display: none; } .ptop h2 { font-size: 1rem; } }
+    @media (max-width: 480px) { .row2 .btn-lg { font-size: 1.02rem; padding-inline: 6px; } }
+    @media (max-width: 380px) { .pages { gap: 4px; } .pages button { padding: 6px 0; } .ways { gap: 4px; } .ways .opt { padding: 8px 1px; } .ptop { gap: 6px 8px; } .clock { font-size: 1.3rem; } }
+    :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ways .opt { font-size: .78rem; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .pages button { font-size: .69rem; }
+    @media (max-width: 380px) { :root[lang="ta"] .ways { grid-template-columns: 1fr 1fr 1.3fr; } :root[lang="ta"] .ways .opt { font-size: .72rem; } }
+    :root[lang="ur"] .opt small { line-height: 1.8; } :root[lang="ur"] .pages button { line-height: 1.8; }
+    @media print {
+      body.tf-paper main > *:not(#paper):not(#defs) { display: none !important; } body.tf-paper #paper { display: block !important; }
+      .f0, .f1, .f2, .f3, .f4 { fill: #fff; } .f5 { fill: #000; } .ki, .kd { stroke: #000; } .kf { fill: #000; }
+      #paper { font-size: 11pt; } #paper h1 { font-size: 16pt; margin: 0 0 2mm; } #paper .top { display: flex; justify-content: space-between; gap: 6mm; align-items: start; margin-bottom: 4mm; } #paper .code { font-size: 22pt; white-space: nowrap; } #paper .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; margin-bottom: 4mm; break-inside: avoid; } #paper .step { border: 1.5px dashed #000; border-radius: 3mm; padding: 3mm; box-shadow: none; } #paper .phead { gap: 2mm; margin-bottom: 1mm; } #paper .phead .pi { width: 9mm; height: 9mm; background: none; padding: 0; } #paper .phead h2 { font-size: 13pt; margin: 0; flex: 1; } #paper .st { color: #000; font-size: 10pt; } #paper .step h3 { font-size: 10.5pt; margin-bottom: 2mm; } #paper .tile { background: #fff; border-color: #999; min-height: 0; padding: 1mm 1.5mm; } #paper .tiles { gap: 1.5mm; } #paper .tile .pic { width: 10mm; height: 10mm; } #paper .nn { background: #fff; color: #000; border: 1.5px solid #000; } #paper .t1 .tile { font-size: 10pt; line-height: 1.35; }
+    }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/talk-and-fix/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/talk-and-fix/">
+  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/talk-and-fix/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/talk-and-fix/","hi":"https://apnipathshala.ai/hi/apps/talk-and-fix/","bn":"https://apnipathshala.ai/bn/apps/talk-and-fix/","mr":"https://apnipathshala.ai/mr/apps/talk-and-fix/","gu":"https://apnipathshala.ai/gu/apps/talk-and-fix/","pa":"https://apnipathshala.ai/pa/apps/talk-and-fix/","or":"https://apnipathshala.ai/or/apps/talk-and-fix/","ta":"https://apnipathshala.ai/ta/apps/talk-and-fix/","te":"https://apnipathshala.ai/te/apps/talk-and-fix/","kn":"https://apnipathshala.ai/kn/apps/talk-and-fix/","ml":"https://apnipathshala.ai/ml/apps/talk-and-fix/","ur":"https://apnipathshala.ai/ur/apps/talk-and-fix/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/talk-and-fix/">
+  <meta property="og:title" content="Talk &amp; Fix: Team Repair Game: Free online game">
+  <meta property="og:description" content="Free team game for 2 to 8 people: one sees a broken machine, the others have the repair book. Talk, listen and repair it together. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Talk &amp; Fix: Team Repair Game: Free online game">
+  <meta name="twitter:description" content="Free team game for 2 to 8 people: one sees a broken machine, the others have the repair book. Talk, listen and repair it together. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Talk & Fix: Team Repair Game","alternateName":"बोलो और सुधारो: टीम का खेल","url":"https://apnipathshala.ai/apps/talk-and-fix/","description":"Free team game for 2 to 8 people: one sees a broken machine, the others have the repair book. Talk, listen and repair it together.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Team games","item":"https://apnipathshala.ai/free/team-games/"},{"@type":"ListItem","position":3,"name":"Talk & Fix: Team Repair Game","item":"https://apnipathshala.ai/apps/talk-and-fix/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Talk &amp; Fix: Team Repair Game</h1>
+    <svg id="defs" aria-hidden="true" focusable="false"><defs>
+      <pattern id="p0" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f0" width="12" height="12"/><path class="ki" stroke-width="3.4" d="M-3 3L3-3M0 12L12 0M9 15L15 9"/></pattern>
+      <pattern id="p1" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f1" width="12" height="12"/><circle class="kf" cx="6" cy="6" r="3"/></pattern>
+      <pattern id="p2" width="14" height="11" patternUnits="userSpaceOnUse"><rect class="f2" width="14" height="11"/><path class="kd" stroke-width="2.6" stroke-linejoin="round" d="M-2 10L0 8L7 2L14 8L16 10"/></pattern>
+      <pattern id="p3" width="14" height="14" patternUnits="userSpaceOnUse"><rect class="f3" width="14" height="14"/><path class="kf" d="M0 0h7v7H0zM7 7h7v7H7z"/></pattern>
+      <pattern id="p4" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f4" width="12" height="12"/></pattern>
+      <pattern id="p5" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f5" width="12" height="12"/></pattern>
+    </defs></svg>
+    <div id="home" class="wrap no-print">
+      <p class="edu-intro" data-i18n="intro">One of you sees a broken machine. The others have the repair book. Only by talking and listening can you repair it together.</p>
+      <p class="lead" data-i18n="r1">One person is the mechanic and sees the machine. The others have the repair book.</p>
+      <div class="card" id="again" hidden></div>
+      <div class="two">
+        <section class="card">
+          <p class="lab" id="lv-l" data-i18n="level">Level</p>
+          <div class="levels" id="levels" role="group" aria-labelledby="lv-l"></div>
+          <p class="lab" id="pp-l" data-i18n="how_many">How many people play?</p>
+          <div class="ppl" id="people" role="group" aria-labelledby="pp-l"></div>
+          <button type="button" class="btn btn-primary big" id="go" data-i18n="go">Start as the mechanic</button>
+        </section>
+        <form class="card" id="join" novalidate>
+          <h2 id="join-h" data-i18n="code_h">Did you get a code?</h2>
+          <label for="code" data-i18n="code_l" style="display:block;margin:6px 0">The 6 digits</label>
+          <input type="text" id="code" class="codein no-i18n" inputmode="numeric" autocomplete="off" maxlength="24" aria-describedby="err">
+          <p class="callout danger" id="err" role="alert" hidden></p>
+          <div class="stackb"><button class="btn btn-accent" id="open" data-i18n="open_book">Open the repair book</button><button type="button" class="btn" id="fix" data-i18n="fix_code">Repair with this code</button></div>
+        </form>
+      </div>
+    </div>
+    <div id="view" class="wrap no-print" hidden></div>
+    <div id="paper"></div>
+    <p id="sr" class="sr" role="status"></p>
+    <section class="card no-print setbox" data-edu-pane="settings"><label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Sound</span></label></section>
+    <details data-edu-pane="how" class="card no-print" id="rules" open><summary data-i18n="rules_h">How to play</summary>
+      <div class="facts" style="margin-top:10px"><span class="fact">👥 <span data-i18n="f_people">2 to 8 people</span></span><span class="fact">⏱️ <span data-i18n="f_time">5 to 10 minutes for a machine</span></span></div>
+      <ol class="steps"><li data-i18n="r1">One person is the mechanic and sees the machine. The others have the repair book.</li><li data-i18n="r2">The mechanic describes. The helpers look in the book and say what to do.</li><li data-i18n="r3">When all parts work again, someone else is the mechanic for the next machine.</li></ol></details>
+    <details data-edu-pane="how" class="card no-print" id="tips" open><summary data-i18n="tips_h">Tips</summary>
+      <ul class="steps"><li data-i18n="tp1">On a video call: the mechanic does not share the screen.</li><li data-i18n="tp2">Everyone can choose their own language. The pictures and numbers in the book are the same.</li><li data-i18n="tp3">Say in your own words what you have heard. That way you notice early when something is not clear.</li><li data-i18n="tp4">Every colour also has a pattern. It helps to say both: red with stripes.</li><li data-i18n="tp5">Nobody has to be the mechanic. Reading the book is just as important.</li><li data-i18n="tp6">In class: groups of 3 to 5, each with a printed book and one phone for the machine.</li></ul></details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Talk &amp; Fix: Team Repair Game</h2>
+    <p>Free team game for 2 to 8 people: one sees a broken machine, the others have the repair book. Talk, listen and repair it together.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Talk &amp; Fix: Team Repair Game free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../secret-words/"><span class="ic i3d" aria-hidden="true" data-emoji="🗝️"><img src="../../shared/img/app3d/secret-words.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Secret Words: Team Clue Game</span></a></li>
+      <li><a href="../team-survival/"><span class="ic i3d" aria-hidden="true" data-emoji="🧭"><img src="../../shared/img/app3d/team-survival.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Decide Together: Survival Game</span></a></li>
+      <li><a href="../find-the-spy/"><span class="ic i3d" aria-hidden="true" data-emoji="🕵️"><img src="../../shared/img/app3d/find-the-spy.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Find the Spy: Secret Word Game</span></a></li>
+      <li><a href="../team-activities/"><span class="ic i3d" aria-hidden="true" data-emoji="🤝"><img src="../../shared/img/app3d/team-activities.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Building Activities</span></a></li>
+      <li><a href="../team-bingo/"><span class="ic i3d" aria-hidden="true" data-emoji="🎯"><img src="../../shared/img/app3d/team-bingo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Bingo &amp; Icebreaker Cards</span></a></li>
+      <li><a href="../team-race/"><span class="ic i3d" aria-hidden="true" data-emoji="🏁"><img src="../../shared/img/app3d/team-race.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Team Race: Quick Brain Rounds</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/team-games/"><span aria-hidden="true">🤝</span> Team games</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="../../shared/qr.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

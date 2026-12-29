@@ -1,4 +1,4 @@
-# App list (232)
+# App list (236)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -232,7 +232,11 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🀄 | [Tile Pairs](https://apnipathshala.ai/apps/tile-pairs/) | games | all | Mahjong-style tile matching with big Indian pictures: clear the board pair by pair. No ads, no timer, new daily puzzle, works offline. |
 | 🎭 | [Truth or Dare for Everyone](https://apnipathshala.ai/apps/truth-dare/) | games | all | Truth or Dare, Never Have I Ever and Who Is Most Likely: clean party cards for family and friends. Add names and your own cards. |
 | 🔎 | [Word Search](https://apnipathshala.ai/apps/word-search/) | games | all | Word search in 12 Indian languages. Read the list in one language and find the words in another. New daily puzzle, works offline. |
+| 🧭 | [Decide Together: Survival Game](https://apnipathshala.ai/apps/team-survival/) | team | all | A free team building game: rank 10 things alone, then together, and see whether talking helped. 8 stories, no sign-up. |
 | 🕵️ | [Find the Spy: Secret Word Game](https://apnipathshala.ai/apps/find-the-spy/) | team | all | A free word game for 3 to 20 people on a call or in one room: give short hints, talk, vote and find the spy who does not have your word. |
+| 📡 | [Same Wave: Guess My Number](https://apnipathshala.ai/apps/same-wave/) | team | all | A free team game for 2 to 20 people: see a secret number, name something that fits and guess together. In one room or on a call. |
 | 🗝️ | [Secret Words: Team Clue Game](https://apnipathshala.ai/apps/secret-words/) | team | all | Two teams, 25 words, one-word clues. Play on Zoom, Meet or Teams, or in one room: captains get a private link with the key. |
+| 🧰 | [Talk & Fix: Team Repair Game](https://apnipathshala.ai/apps/talk-and-fix/) | team | all | Free team game for 2 to 8 people: one sees a broken machine, the others have the repair book. Talk, listen and repair it together. |
 | 🎯 | [Team Bingo & Icebreaker Cards](https://apnipathshala.ai/apps/team-bingo/) | team | all | Bingo and icebreaker cards for online calls, offices and families. One link, a different card for everyone, or print the cards on A4. |
+| 🤝 | [Team Building Activities](https://apnipathshala.ai/apps/team-activities/) | team | all | 36 team building activities for office, video call, class or club, with steps, timer, team maker and a ready session plan. |
 | 🏁 | [Team Race: Quick Brain Rounds](https://apnipathshala.ai/apps/team-race/) | team | all | Free team game for video calls: 2 to 100 people race through the same 30 second brain rounds, and points go to their team. No sign-up. |
