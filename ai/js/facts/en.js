@@ -18,8 +18,19 @@ export default {
     help: 'You can ask: What day is it tomorrow? When is Diwali? What is 18% GST on 4,500? 5 kilometres in miles. The table of 7. The ambulance number. You can also name a job, such as a rent receipt, and I tell you the tool for it. Say “repeat” to hear an answer again, “slower” or “faster” for my speed, and “close” to leave this mode.',
     unknown: 'I did not understand that. Say it in other words, or say “help”.', silence: 'I did not hear anything. Touch the screen and speak once more.', offer: ['Say “open” to open it.', 'Say “open” to open it, or “next” for another one.'], page: 'There is a page for that on this site.',
     nomore: 'There is no other one.', nothing: 'There is nothing to repeat yet.', slow: 'I speak more slowly now.', fast: 'I speak faster now.', leave: 'Touch here once more to leave this mode.', ended: 'Talk-only mode is off.', opening: 'Opening it. That is an ordinary page with buttons and boxes.',
-    novoice: 'This device has no voice for this language. The answers are only written on the screen.'
+    novoice: 'This device has no voice for this language. The answers are only written on the screen.',
+    notit: 'Say “no” if that is not it.',
+    ask_ai: 'I cannot answer that myself. Shall I send your words to an AI helper on the internet? Your voice and your name are not sent. Say “yes” or “no”.',
+    ask_ai2: 'Shall I ask the AI helper? Say “yes” or “no”.',
+    asking: 'I am asking the AI helper. One moment.',
+    ai: ['The AI helper says: {text}', 'An AI can be wrong. Check important things with somebody you trust.'],
+    ai_fail: 'The AI helper does not answer just now.',
+    ask_save: 'I cannot do that yet. May I send these words to the makers of this site, so that they can add it: {q}. Your voice and your name are not sent. Say “yes” or “no”.',
+    saved: 'Thank you. The words are sent.',
+    notsent: 'All right. Nothing was sent.',
+    save_fail: 'That did not work. Nothing was sent.'
   },
+  yn: { yes: 'yes|yes please|yes send it|yes send|send it|yes you can|yes you may|yeah|yep|ok|okay|sure|of course|yes ok|yes ask|ask it|yes ask it|go ahead|haan|haan ji|ji haan|ha|haan bhejo|bhejo|bhej do|haan bhej do|haan pucho|theek hai', no: 'no|no thanks|no thank you|nope|dont|do not|dont send|dont send it|do not send|do not send it|never|nahi|nahin|mat bhejo|nahi bhejo|na|not now' },
   words: {
     'n:31': 'thirty first',
     'n:30': 'thirtieth',

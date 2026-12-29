@@ -240,5 +240,8 @@ export function createFacts(langs) {
     if (K.includes('left') && (K.includes('slow') || K.includes('fast'))) K.splice(K.indexOf('left'), 1);        /* "still slower" */
     if (K.length === 1 && ['again', 'slow', 'fast', 'help', 'next', 'open', 'leave', 'stop'].includes(K[0])) return K[0]; if (K.length === 2 && K.includes('again') && K.includes('slow')) return 'slow'; if (K.includes('talkonly') && K.includes('leave') && K.length === 2) return 'leave'; return null;
   }
-  return { answer, command, read, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say };
+  /* 'yes' | 'no' | null: the answer to "may I send this?". Only a sentence that is nothing but a yes counts (`yn` in the language's file, English in every language); anything else is not a yes */
+  const flatYn = t => ' ' + String(t || '').normalize('NFC').toLowerCase().replace(/[’']/g, '').replace(/[\s.,!?।॥۔؟،“”"-]+/g, ' ').trim() + ' ', saidIn = (list, t) => ('|' + (list || '') + '|').split('|').some(w => w && flatYn(w) === t);
+  function consent(text, lang) { const t = flatYn(text), l = [langs[lang], langs.en].filter(x => x && x.yn); return l.some(x => saidIn(x.yn.no, t)) ? 'no' : l.some(x => saidIn(x.yn.yes, t)) ? 'yes' : null; }
+  return { answer, command, consent, read, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say };
 }

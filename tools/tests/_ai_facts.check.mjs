@@ -17,6 +17,10 @@ for (const l of LANGS) {
   if (l !== 'en') { for (let i = 0; i < 4; i++) if (!S['parts.' + i]) no('say.parts.' + i + ' is missing'); for (const k in S) if (!(k in EN) && !/^parts/.test(k)) no('say.' + k + ' is not used'); }
   for (const k in S) if (/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯٠-٩۰-۹]|—|--|\ufffd/.test(S[k])) no('say.' + k + ': use 0-9 and no long dashes: ' + S[k]);
   const seen = new Map(); for (const k in D.words) for (const w of D.words[k].split('|')) { const f = fold(w).trim(); if (!f) no('words.' + k + ': an empty entry'); if (seen.has(f) && seen.get(f) !== k) no(`words: "${w}" stands under ${seen.get(f)} and ${k}`); seen.set(f, k); }
+  /* "may I send this?": the quoted words are a yes and a no, a plain yes or no is one meaning, and no ordinary question counts as an answer to it */
+  for (const k of ['ask_ai', 'ask_ai2', 'ask_save', 'notit']) { const q = (S[k].match(l === 'ur' ? /”([^”“]+)“/g : /“([^”“]+)”/g) || []).map(x => F.consent(x.slice(1, -1), l)).join(); if (q !== (k === 'notit' ? 'no' : 'yes,no')) no(`say.${k}: the quoted words mean ${q}`); }
+  if (!D.yn) no('yn is missing'); else { const y = D.yn.yes.split('|'), n = D.yn.no.split('|'); y.filter(x => n.includes(x)).forEach(x => no('yn: both yes and no: ' + x)); y.forEach(x => F.consent(x, l) === 'yes' || no('yn.yes: ' + x)); n.forEach(x => F.consent(x, l) === 'no' || no('yn.no: ' + x)); if (F.consent(y[0] + ' ' + n[0], l) || F.consent(y[0] + ' GST', l)) no('yn: more than a yes counts as a yes'); }
+  for (const a of own.apps) if (F.consent(a.t, l)) no('yn: the tool ' + a.t + ' counts as a yes or no');
   /* what the screen itself says a person can say */
   const quoted = t => [...t.matchAll(/[“”]([^“”]+)[“”]/g)].map(m => m[1].trim()).filter(x => x.length < 40), WANT = { hello: ['help', 'leave'], help: ['again', 'slow', 'fast', 'leave'], unknown: ['help'], 'offer.0': ['open'], 'offer.1': ['open', 'next'] };
   for (const k in WANT) { const q = (S[k].match(l === 'ur' ? /”([^”“]+)“/g : /“([^”“]+)”/g) || []).map(x => x.slice(1, -1)); if (q.map(x => F.command(x)).join() !== WANT[k].join()) no(`say.${k}: the quoted words mean ${q.map(x => x + ' = ' + F.command(x)).join(', ')}, not ${WANT[k].join(', ')}`); }
@@ -27,6 +31,7 @@ for (const l of LANGS) {
     for (const [id, want] of Object.entries(I)) { if (id === '_how') continue; if (!Q[id] || !Q[id].length) { no('no questions for ' + id); continue; }
       for (const q of Q[id]) {
         const r = F.answer(q, l, { now, tool, talk: !!want.talk, rand: () => .1 }), c = F.command(q);
+        if (F.consent(q, l)) no(`${id}: "${q}" counts as a yes or no to sending`);
         if (want.no) { const t = r || F.answer(q, l, { now, tool, talk: true }); if (t) no(`${id}: "${q}" must stay a search, says: ${tidy(t.say || 'talk-only mode')}`); if (c) no(`${id}: "${q}" is taken for the command ${c}`); continue; }
         n++; if (want.cmd) { if (c === want.cmd) right++; else if (c) no(`${id}: "${q}" is taken for ${c}`); else miss.push(id + ' | ' + q); continue; }
         if (want.act) { if (r && r.action && r.action.go === want.act) right++; else if (r) no(`${id}: "${q}" says ${tidy(r.say)}`); else miss.push(id + ' | ' + q); continue; }

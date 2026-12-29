@@ -4,7 +4,7 @@
    this screen depends on a recording. Check: tools/tests/_ai_only.check.js */
 export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts(), think(text, guesses, last), name(item), about(item), open(item), way(action), tongue(code), leave() } */
   const $ = s => document.querySelector(s), box = $('#v-voice'), btn = $('#only'), text = $('#only-text'), you = $('#only-you'), { voice, keep } = o;
-  let state = 'idle', job = 0, items = [], at = 0, way = null, last = null, sure = 0, fresh = true, S = null, warned = false, rate = Math.min(2, Math.max(.5, Number(keep.get('rate', '1')) || 1));
+  let state = 'idle', job = 0, items = [], at = 0, way = null, last = null, sure = 0, fresh = true, S = null, warned = false, asked = null, lastQ = '', told = false, rate = Math.min(2, Math.max(.5, Number(keep.get('rate', '1')) || 1));
 
   /* ---------- what it feels and sounds like ---------- */
   const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
@@ -15,7 +15,8 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   function show(t) { text.textContent = t.replace(/(\d) × (\d+) = (\d)/g, '$1\u00a0×\u00a0$2\u00a0=\u00a0$3'); text.classList.toggle('long', t.length > 90); text.classList.toggle('longer', t.length > 260); }
 
   /* ---------- speaking ---------- */
-  const words = async () => { const f = await o.facts(), l = o.lang(); S = f ? f.say(l) : null; return f; };
+  let snd = null; const canSend = () => !!(snd && (snd.HELPER || snd.SAVE) && navigator.onLine !== false);
+  const words = async () => { const [f, s] = await Promise.all([o.facts(), snd || import('./send.js').catch(() => null)]), l = o.lang(); snd = s; S = f ? f.say(l) : null; return f; };
   /* t: what is shown, aloud: how it is said where that is different (1 0 8). keepIt: "repeat" says it again */
   function out(t, aloud, keepIt = true, then) {
     const id = ++job, silent = voice.way(o.lang()) === 'none'; if (keepIt) last = [t, aloud]; set('speaking');
@@ -47,17 +48,34 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   };
 
   /* ---------- answering ---------- */
-  const offer = (t, n) => out(t + ' ' + S.offer[n > 1 ? 1 : 0]);
+  const offer = (t, n) => out(t + ' ' + S.offer[n > 1 ? 1 : 0] + (canSend() ? ' ' + S.notit : ''));
   const tool = i => { at = i; offer(o.about(items[i]), items.length - i); };
+  /* ---------- what nobody here can answer: the AI helper, or a note for the makers. Nothing leaves the device before a clear yes to that one question (send.js) ---------- */
+  function lost(q, more, skip) {
+    const s = snd, w = s ? s.clean(q) : ''; if (!canSend() || w.split(' ').length < 2) return out(S.unknown, '', false);
+    if (s.HELPER && !skip) { asked = { kind: 'ai', q: w, more, at: Date.now() }; const first = !told; told = true; return out(first ? S.ask_ai : S.ask_ai2); }
+    if (s.SAVE) { asked = { kind: 'save', q: w, at: Date.now() }; return out(S.ask_save.replace('{q}', () => w)); }
+    return out(S.unknown, '', false);
+  }
+  async function send(a) {
+    const s = snd, id = ++job;
+    if (a.kind === 'save') { set('thinking'); show('…'); let ok = true; try { await s.save(a.q, o.lang()); } catch (e) { ok = false; } if (id === job) out(ok ? S.saved : S.save_fail, '', false); return; }
+    set('thinking'); show(S.asking); voice.say(S.asking, o.lang(), { rate }); let r = null; try { r = await s.ask(a.q, o.lang(), a.more); } catch (e) { } if (id !== job) return; voice.hush();
+    if (!r) return out(S.ai_fail, '', false, () => lost(a.q, a.more, true)); const t = S.ai[0].replace('{text}', () => r.answer) + (send.said ? '' : ' ' + S.ai[1]); send.said = true;
+    out(t, '', true, r.known ? null : () => lost(a.q, a.more, true));
+  }
   async function answer(t, more) {
     const id = ++job; you.textContent = t; show('…'); set('thinking'); const f = await words(); if (id !== job) return; if (!S) return out(o.L().ui.load_fail || o.L().notHeard, '', false);
-    let cmd = f.command(t); if (cmd) return command(cmd);
+    let cmd = f.command(t); const yn = f.consent(t, o.lang()), a0 = asked && Date.now() - asked.at < 180000 ? asked : null; if (a0 && cmd === 'again' && !yn) return command(cmd); asked = null;
+    if (a0 && yn === 'yes') return send(a0); if (a0 && (yn === 'no' || cmd === 'stop')) return out(S.notsent, '', false);
+    if (yn === 'no' && (items.length || way) && lastQ && canSend()) { const q = lastQ; items = []; way = null; lastQ = ''; return lost(q, []); }        /* "no" to the tool that was offered */
+    if (cmd) return command(cmd); lastQ = t;
     const r = await o.think(t, more, items); if (id !== job) return; if (!r) return out(o.L().ui.load_fail, '', false); if (r.heard) you.textContent = r.heard;
     const a = r.action || {};
     if (a.stop) return command('stop'); if (a.open) return leaveTo(() => o.open(a.open)); if (a.lang) { items = []; way = null; return o.tongue(a.lang); } if (a.go === 'voice') return hello();
     if (a.go || a.href) { items = []; way = a; return offer(S.page, 1); }
     if (r.fact || !(r.cue || r.near || r.hint)) { items = []; way = null; return out(r.say, r.speech); }        /* an answer (a sum, the time), not a tool to open */
-    if (r.hint) { cmd = more.map(g => f.command(g)).find(Boolean); if (cmd) return command(cmd); if (!r.near || !r.near.length) return out(S.unknown, '', false); items = r.near; } else items = r.items;
+    if (r.hint) { cmd = more.map(g => f.command(g)).find(Boolean); if (cmd) return command(cmd); if (!r.near || !r.near.length) { items = []; return lost(t, more); } items = r.near; } else items = r.items;
     way = null; if (items.length) return tool(0); out(r.say);
   }
   function command(c) {
@@ -80,7 +98,7 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   return {
     heard, quiet, hello,
     /* pressed: somebody has just touched the button that leads here, so the page may speak at once */
-    enter(pressed) { items = []; way = null; sure = 0; you.textContent = ''; set('idle'); show(o.L().ui.only_touch); btn.focus({ preventScroll: true }); if (pressed) { wake(); hello(); } else { fresh = true; words(); } },
+    enter(pressed) { asked = null; items = []; way = null; sure = 0; you.textContent = ''; set('idle'); show(o.L().ui.only_touch); btn.focus({ preventScroll: true }); if (pressed) { wake(); hello(); } else { fresh = true; words(); } },
     get rate() { return rate; }, get last() { return last; }
   };
 }
