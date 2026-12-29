@@ -25,12 +25,14 @@ let tools = 0; const bad = [], ok = (c, m) => { console.log((c ? 'ok    ' : 'FAI
     const to = async (t, no, S) => { const a = await ask(t); if (!a.includes(S.notit)) return a; tools++; return ask(no); };
     return { p, cx, errs, sent, o, ask, to };
   };
-  const words = async l => { const D = await factFile(l), S = D.say; return { S, yes: D.yn.yes.split('|')[0], no: D.yn.no.split('|')[0] }; }, start = s => s.split(/[{]/)[0].trim().slice(0, 24);
+  const words = async l => { const D = await factFile(l), S = D.say; return { S, yes: D.yn.yes.split('|')[0], no: D.yn.no.split('|')[0], again: D.words.again.split('|')[0], slow: D.words.slow.split('|')[0] }; }, start = s => s.split(/[{]/)[0].trim().slice(0, 24);
   const saved = s => s[1].writes[0].update.fields;
   async function each(l) {
-    const { S, yes, no } = await words(l), g = await open(l, { save: true }), a = await g.to(Q[l], no, S);
+    const { S, yes, no, again, slow } = await words(l), g = await open(l, { save: true }), a = await g.to(Q[l], no, S);
     ok(a.includes(start(S.ask_save)) && a.includes(Q[l]), l + ': asks before sending and reads the words back: ' + a.slice(0, 70)); ok(!g.sent.length, l + ': nothing sent yet');
-    ok((await g.ask(no)).includes(S.notsent) && !g.sent.length, l + ': "' + no + '": nothing sent'); await g.to(Q[l], no, S); const d = await g.ask(yes); ok(d.includes(S.saved), l + ': "' + yes + '": ' + d);
+    ok((await g.ask(no)).includes(S.notsent) && !g.sent.length, l + ': "' + no + '": nothing sent'); let r = await g.ask(again); ok(r.includes(S.notsent) && !r.includes(Q[l]), l + ': "' + again + '" after a no does not ask the old question again: ' + r.slice(0, 60)); await g.ask(yes); ok(!g.sent.length, l + ': a yes after that sends nothing');
+    /* "slower" and "again" while it waits for the yes: the question is asked again, and still waits */
+    await g.to(Q[l], no, S); r = await g.ask(slow); ok(r.includes(S.slow) && r.includes(Q[l]) && !g.sent.length, l + ': "' + slow + '": the question once more, slower'); r = await g.ask(again); ok(r.includes(Q[l]) && !g.sent.length, l + ': "' + again + '": the question once more'); const d = await g.ask(yes); ok(d.includes(S.saved), l + ': "' + yes + '": ' + d);
     ok(g.sent.length === 1 && g.sent[0][0] === 'store' && saved(g.sent[0]).q.stringValue === Q[l] && saved(g.sent[0]).lang.stringValue === l && Object.keys(saved(g.sent[0])).length === 2, l + ': the words and the language are sent once, nothing else'); ok(!g.errs.length, l + ': no script errors ' + g.errs.join(' | ')); await g.cx.close();
   }
   async function ways(l) {

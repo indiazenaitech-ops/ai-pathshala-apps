@@ -6,7 +6,7 @@
   python tools/talk-record.py cut hi en          cuts, evens out the loudness, writes ai/voice/talk/<lang>/*.mp3 and <lang>.json
 
 Raw recordings: tools/reports/vt/rec/<lang>/ (not in git)."""
-import sys, os, io, json, base64, hashlib, subprocess, time, concurrent.futures as cf
+import sys, os, io, re, json, base64, hashlib, subprocess, time, concurrent.futures as cf
 import numpy as np, requests
 sys.path.insert(0, 'C:/Claude'); sys.stdout.reconfigure(encoding='utf-8')
 RAW = 'tools/reports/vt/rec'; OUT = 'ai/voice/talk'; MODEL = 'eleven_v4_turbo'; RATE = 44100
@@ -94,6 +94,26 @@ def write(lang, s):
     # times count from the first loud moment of the finished file: programs play an mp3 with more or less silence in front
     y = sound(f); o = onset(y); m = min(len(y), len(s['x'])); c = np.fft.irfft(np.fft.rfft(y[:m], 2 * m) * np.conj(np.fft.rfft(s['x'][:m], 2 * m))); k = int(np.argmax(c)); k -= 2 * m if k > m else 0
     return [n, s['text'], [round((t + k - o) * 1000 / RATE) for t in s['t']]], abs(k) * 1000 / RATE
+# A word that starts with s or sh, right after another word: the hiss shows exactly where it starts. Cut too early, a piece "hundred ten" began with the end of the "two" before it
+# ("five thousand three two hundred ten"); cut too late, the word lost its s. Works on the finished files, changes only the times
+S_ = tuple('सशषসশষસશષਸସଶଷసశషಸಶಷസശഷسصشs'); OPEN = re.compile(r"[\u093e-\u094c\u0902\u09be-\u09cc\u0abe-\u0acc\u0a3e-\u0a4c\u0a02\u0a70\u0b3e-\u0b4c\u0c3e-\u0c4c\u0cbe-\u0ccc\u0d3e-\u0d4c\u0c02\u0c82\u0d02\u06cc\u06d2\u0627\u0648\u06ba]$|[aiounmlrwy]$")
+def hiss(lang, row):
+    f, text, t = row[:3]; W = [w for w in (re.sub(r"[^\w'\u0900-\u0d7f-]", '', x).lower() for x in text.split(' ')) if any(c.isalpha() for c in w)]
+    if not t or len(W) * 2 != len(t): return 0
+    hits = [i for i in range(1, len(W)) if W[i].startswith(S_) and t[2 * i] == t[2 * i - 1]]; n = 0
+    if not hits: return 0
+    x = sound(f'{OUT}/{lang}/{f}.mp3'); o = onset(x); H = RATE // 200; fq = np.fft.rfftfreq(4 * H, 1 / RATE); win = np.hanning(4 * H)
+    def share(j): s = x[max(0, j * H - 2 * H):][:4 * H]; p = np.abs(np.fft.rfft(s * win)) ** 2 if len(s) == 4 * H else np.zeros(len(fq)); return p[fq > 3500].sum() / (p.sum() + 1e-12)
+    for i in hits:
+        ms = lambda v: (o + v * RATE / 1000) / H
+        lo, hi = max(int(ms(t[2 * i])) - 24, int(ms(t[2 * i - 2])) + 8), min(int(ms(t[2 * i])) + 34, int(ms(t[2 * i + 1])) - 10); h = [share(j) for j in range(lo, hi)]; run = best = at = 0
+        for j, v in enumerate(h + [0]):
+            run = run + 1 if v > .45 else 0
+            if run > best: best, at = run, j - run + 1
+        if best < 6: continue                                                        # no clear hiss of 30 ms
+        d = round(((lo + at) * H - o) * 1000 / RATE) - t[2 * i]
+        if 40 < d < 170 and max(h[max(0, at - (d - 15) // 5):max(1, at - 2)], default=0) < .3 or -110 < d < -40 and at and OPEN.search(W[i - 1]): t[2 * i] = t[2 * i - 1] = t[2 * i] + d - 5; n += 1
+    return n
 
 if __name__ == '__main__':
     what, langs = sys.argv[1], [a for a in sys.argv[2:] if a in VOICE]; lines = json.load(io.open('tools/reports/vt/lines.json', encoding='utf-8')); jobs = [(l, g) for l in langs for g in groups(l, lines)]
@@ -111,9 +131,15 @@ if __name__ == '__main__':
         a = left()
         with cf.ThreadPoolExecutor(WORKERS) as p: cost = sum(p.map(lambda j: align(*j), jobs))
         time.sleep(5); print('timing cost', cost, 'left before and after', a, left())
+    elif what == 'hiss':
+        for l in langs:
+            D = json.load(io.open(f'{OUT}/{l}.json', encoding='utf-8'))
+            with cf.ThreadPoolExecutor(8) as p: k = sum(p.map(lambda r: hiss(l, r), D['list']))
+            print(l, k, 'starts of a word corrected'); json.dump(D, io.open(f'{OUT}/{l}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
     elif what == 'cut':
         for l in langs:
             with cf.ThreadPoolExecutor(8) as p: G = list(p.map(lambda g: cut(l, g), groups(l, lines))); R = list(p.map(lambda s: write(l, s), {s['text']: s for g in G for s in g}.values()))
             keep = {r[0][0] + '.mp3' for r in R}; [os.remove(f'{OUT}/{l}/{f}') for f in os.listdir(f'{OUT}/{l}') if f not in keep]
+            for r in R: hiss(l, r[0])
             json.dump({'list': [r[0] for r in R]}, io.open(f'{OUT}/{l}.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
             print(l, len(R), 'files', round(sum(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) / 1e6, 2), 'MB, largest', max(os.path.getsize(f'{OUT}/{l}/{f}') for f in keep) // 1000, 'KB; start of the sound moved by at most', round(max(r[1] for r in R), 1), 'ms; words list', os.path.getsize(f'{OUT}/{l}.json') // 1000, 'KB')

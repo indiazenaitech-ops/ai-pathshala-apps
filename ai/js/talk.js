@@ -58,15 +58,16 @@ export function createTalk(o) {        /* o: { voice, keep, lang(), L(), facts()
   }
   async function send(a) {
     const s = snd, id = ++job;
-    if (a.kind === 'save') { set('thinking'); show('…'); let ok = true; try { await s.save(a.q, o.lang()); } catch (e) { ok = false; } if (id === job) out(ok ? S.saved : S.save_fail, '', false); return; }
+    if (a.kind === 'save') { set('thinking'); show('…'); let ok = true; try { await s.save(a.q, o.lang()); } catch (e) { ok = false; } if (id === job) out(ok ? S.saved : S.save_fail); return; }
     set('thinking'); show(S.asking); voice.tell(S.asking, o.lang(), { rate }); let r = null; try { r = await s.ask(a.q, o.lang(), a.more); } catch (e) { } if (id !== job) return; voice.hush();
     if (!r) return out(S.ai_fail, '', false, () => lost(a.q, a.more, true)); const t = S.ai[0].replace('{text}', () => r.answer) + (send.said ? '' : ' ' + S.ai[1]); send.said = true;
     out(t, '', true, r.known ? null : () => lost(a.q, a.more, true));
   }
   async function answer(t, more) {
     const id = ++job; you.textContent = t; show('…'); set('thinking'); const f = await words(); if (id !== job) return; if (!S) return out(o.L().ui.load_fail || o.L().notHeard, '', false);
-    let cmd = f.command(t); const yn = f.consent(t, o.lang()), a0 = asked && Date.now() - asked.at < 180000 ? asked : null; if (a0 && cmd === 'again' && !yn) return command(cmd); asked = null;
-    if (a0 && yn === 'yes') return send(a0); if (a0 && (yn === 'no' || cmd === 'stop')) return out(S.notsent, '', false);
+    let cmd = f.command(t); const yn = f.consent(t, o.lang()), a0 = asked && Date.now() - asked.at < 180000 ? asked : null; if (asked && !yn && ['again', 'slow', 'fast'].includes(cmd)) { asked.at = Date.now(); return command(cmd); }        /* the question is asked once more and still waits for its answer */
+    if (asked) last = null; asked = null;        /* a question that is over is never repeated: a yes to it would count for nothing */
+    if (a0 && yn === 'yes') return send(a0); if (a0 && (yn === 'no' || cmd === 'stop')) return out(S.notsent);
     if (yn === 'no' && (items.length || way) && lastQ && canSend()) { const q = lastQ; items = []; way = null; lastQ = ''; return lost(q, []); }        /* "no" to the tool that was offered */
     if (cmd) return command(cmd); lastQ = t;
     const r = await o.think(t, more, items); if (id !== job) return; if (!r) return out(o.L().ui.load_fail, '', false); if (r.heard) you.textContent = r.heard;
