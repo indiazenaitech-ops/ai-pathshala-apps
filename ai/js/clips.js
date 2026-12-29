@@ -27,7 +27,7 @@ export function speakable(text, lang, w) {
     const year = y => (y % 100 > 9 && (y < 2000 || y > 2009) ? ' ' + one(n(Math.floor(y / 100)) + ' ' + n(y % 100)) + ' ' : ' ' + one(n(y)) + ' '), ord = d => { const a = n(d).split(' '), z = a.pop(); return one([...a, ORD[z] || z + 'th'].join(' ')); };
     s = s.replace(new RegExp('\\b(\\d{1,2}) (?=(?:' + MONTHS + ')\\b)', 'g'), (m, d) => 'the ' + ord(Number(d)) + ' of ').replace(/(^|[^\d,.])((?:19|20)\d\d)(?![\d,]*\d|\.\d)/g, (m, a, y) => a + year(Number(y)));
   }
-  s = s.replace(/₹\s?(\d[\d,]*(?:\.\d+)?)/g, '$1 ' + w.rupees + ' ').replace(/(\d)\s?%/g, '$1 ' + pct + ' ').replace(/×/g, ' ' + w.times + ' ').replace(/(^|[\s=])[-−](?=\d)/g, '$1' + minus + ' ').replace(/ \+ (?=\d)/g, ' ' + plus + ' ').replace(/ [-−] (?=\S*\d)/g, ' ' + minus + ' ').replace(/ ?÷ ?/g, ' ' + div + ' ').replace(/(\d)\s*=\s*(?=\S)/g, '$1 ' + eq + ' ').replace(/\d+(?:,\d+)*(?:\.\d+)?/g, number)
+  s = s.replace(/₹\s?(\d[\d,]*(?:\.\d+)?)/g, '$1 ' + w.rupees + ' ').replace(/(\d)\s?%/g, '$1 ' + pct + ' ').replace(/×/g, ' ' + w.times + ' ').replace(/(^|[\s=])[-−](?=\d)/g, '$1' + minus + ' ').replace(/ \+ (?=\d)/g, ' ' + plus + ' ').replace(/ [-−] (?=\S*\d)/g, ' ' + minus + ' ').replace(/ ?÷ ?/g, ' ' + div + ' ').replace(/(\d,?)\s*=\s*(?=\S)/g, '$1 ' + eq + ' ').replace(/\d+(?:,\d+)*(?:\.\d+)?/g, number)
     .replace(/\s+([.,:;!?।۔؟،])/g, '$1').replace(/\s+/g, ' ').trim();
   if (/[^\p{L}\p{M}\s.,:;!?।۔؟،؛'“”–\u0001\u200c\u200d-]/u.test(s)) return null;
   const words = []; for (const x of s.split(' ')) { const c = x.replace(/[“”]/g, ''), v = c.replace(/[^\p{L}\p{M}'\u200c\u200d-]/gu, '').toLowerCase(), p = END.test(c.slice(-1)) ? 3 : MID.test(c.slice(-1)) ? 2 : 0; if (v && v !== '-') words.push(c[0] === '\u0001' ? { w: v, p, c: 1 } : { w: v, p }); else if (words.length) words[words.length - 1].p = Math.max(words[words.length - 1].p, p, 2); }
@@ -35,7 +35,12 @@ export function speakable(text, lang, w) {
 }
 
 /* the recordings, ready for looking up: list = [[file, 'the words as recorded', ...]] with the words read by speakable() once and kept as "word/pause" */
-export function indexOf(list) { const at = new Map(); list.forEach((r, k) => r.words.forEach((x, i) => { if (!at.has(x.w)) at.set(x.w, []); at.get(x.w).push([k, i]); })); return { list, at }; }
+export function indexOf(list) { const at = new Map(); list.forEach((r, k) => r.words.forEach((x, i) => { if (!at.has(x.w)) at.set(x.w, []); at.get(x.w).push([k, i]); }));
+  /* a word spoken much shorter than elsewhere ("five hundred" at the start of a hurried sentence) is hard to make out as the edge of a piece, a much longer one holds a part of its neighbour */
+  const len = (k, i) => list[k].t[2 * i + 1] - list[k].t[2 * i];
+  for (const occ of at.values()) { if (occ.length < 2 || !list[occ[0][0]].t) continue; const m = occ.map(([k, i]) => len(k, i)).sort((a, b) => a - b)[occ.length >> 1]; for (const [k, i] of occ) { const q = len(k, i) / m, bad = q < .85 ? (.85 - q) * 4 : q > 1.7 && !list[k].words[i].p ? q - 1.7 : 0; if (bad) (list[k].odd || (list[k].odd = {}))[i] = Math.min(2.5, bad); } }
+  return { list, at };
+}
 /* how well a word's melody fits: the end of a sentence (3), a comma (2), in the middle (0): [wanted][recorded] */
 const FIT = { 3: { 3: 0, 2: 1.2, 0: 2.6 }, 2: { 3: .9, 2: 0, 0: 1 }, 0: { 3: 2.2, 2: 1, 0: 0 } };
 export function cover(words, { list, at }) {
@@ -43,11 +48,11 @@ export function cover(words, { list, at }) {
   for (let t = 0; t < words.length; t++) {
     const x = words[t], occ = at.get(x.w); if (!occ) return null; const next = words[t + 1], was = words[t - 1], now = [];
     for (const [r, i] of occ) {
-      const R = list[r].words, fit = FIT[x.p][R[i].p], same = prev && prev.find(q => q.r === r && q.i === i - 1);
+      const R = list[r].words, odd = (list[r].odd && list[r].odd[i]) || 0, fit = FIT[x.p][R[i].p], same = prev && prev.find(q => q.r === r && q.i === i - 1);
       /* a new piece starts here: the pause before it, the sound before it */
-      const p0 = was ? was.p : 3, r0 = i ? R[i - 1].p : 3, open = i && list[r].t && list[r].t[2 * i - 1] === list[r].t[2 * i] ? (p0 ? 1.8 : .8) : 0, lead = open + (p0 === r0 ? 0 : p0 && r0 ? .3 : r0 ? .4 : 1) + (p0 === 0 && r0 === 0 && was.w.slice(-1) !== R[i - 1].w.slice(-1) ? .3 : 0), fresh = (best ? best.total + (p0 ? .3 : x.c ? 1.5 : 1) : 0) + lead;
+      const p0 = was ? was.p : 3, r0 = i ? R[i - 1].p : 3, open = i && list[r].t && list[r].t[2 * i - 1] === list[r].t[2 * i] ? (p0 ? 1.8 : .8) : 0, lead = open + (p0 === r0 ? 0 : p0 && r0 ? .3 : r0 ? .4 : 1) + (p0 === 0 && r0 === 0 && was.w.slice(-1) !== R[i - 1].w.slice(-1) ? .3 : 0), fresh = (best ? best.total + (p0 ? .3 : x.c ? 1.5 : 1) : 0) + lead + (was || i ? odd : 0);
       let cost = fresh, from = best && best.q; if (same && same.cost <= fresh) { cost = same.cost; from = same; }
-      now.push({ r, i, cost: cost + fit, from, run: from === same && same ? 1 : 0, out: next && R[i + 1] && list[r].t && list[r].t[2 * i + 1] === list[r].t[2 * i + 2] ? (x.p ? 1.4 : R[i + 1].w[0] === next.w[0] ? .3 : .8) : 0 });
+      now.push({ r, i, cost: cost + fit, from, run: from === same && same ? 1 : 0, out: odd + (next && R[i + 1] && list[r].t && list[r].t[2 * i + 1] === list[r].t[2 * i + 2] ? (x.p ? 1.4 : R[i + 1].w[0] === next.w[0] ? .3 : .8) : 0) });
     }
     best = null; for (const q of now) if (!best || q.cost + q.out < best.total) best = { total: q.cost + q.out, q }; prev = now; steps.push(now);
   }

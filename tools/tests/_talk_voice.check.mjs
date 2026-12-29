@@ -12,7 +12,11 @@ for (const l of pick.length ? pick : ALL) {
     if (t.length !== 2 * W.length) no(`${t.length / 2} times for ${W.length} words: ${text}`); if (t.some((x, i) => !Number.isInteger(x) || (i && x < t[i - 1])) || t[0] < -250) no('times out of order: ' + text); const sec = size * 8 / 40000; if (t[t.length - 1] / 1000 > sec || t[t.length - 1] / 1000 < sec - .7) no(`${name}: the last word ends at ${t[t.length - 1]} ms of ${sec.toFixed(2)} s: ${text}`);
     const pace = text.length / (t[t.length - 1] / 1000); if (pace < 4 || pace > 32) no(`${name}: ${pace.toFixed(1)} letters a second: ${text}`); });
   if (on.size) no('files nobody uses: ' + [...on].slice(0, 5).join(' '));
-  for (const [k, t] of await fixed(l)) { const s = speakable(t, l, w), c = s && cover(s.words, I); if (!c || c.length !== 1) no(`${k} is not recorded as a whole: ${t}`); }
+  for (const [k, t] of await fixed(l)) { const s = speakable(t, l, w), c = s && cover(s.words, I); if (!c || c.length !== 1) { no(`${k} is not recorded as a whole: ${t}`); continue; }
+    /* a helpline: every digit is really spoken (the voice once left out "zero zero") */
+    if (/^h\d+$/.test(k)) { const T = I.list[c[0].r].t, ds = new Set([...'0123456789'].map(d => w.say(+d, l).toLowerCase())); s.words.forEach((x, i) => { const ms = T[2 * i + 1] - T[2 * i]; if (ds.has(x.w) && ms < 100) no(`${k}: "${x.w}" lasts only ${ms} ms, listen to it: ${t}`); }); } }
+  /* sums */
+  for (const t of ['500 + 1,500 = 2,000', '96 ÷ 4 = 24', '20 - 25 = -5', '3,200 - 1,850 = 1,350', '12 × 15 = 180']) { const s = speakable(t, l, w); if (!s || !cover(s.words, I)) no('a sum cannot be joined: ' + t); }
   const r = await trial(l, I.list, show); if (r.ok / r.n < LEAST) no(`only ${r.ok} of ${r.n} real answers can be joined`);
   console.log(`${bad.length ? 'FAIL' : 'ok  '} ${l}: ${data.list.length} recordings, ${r.ok} of ${r.n} real answers, ${r.words.toFixed(1)} words from ${(r.joins + 1).toFixed(1)} pieces`); bad.slice(0, 12).forEach(b => console.log('     ' + b)); failed += bad.length;
 }
