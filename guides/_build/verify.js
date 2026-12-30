@@ -153,7 +153,7 @@ if (argv.includes('--static')) return finish();
     const keys = new Set(keyList);
     const main = document.getElementById('app');
     const out = { ready: !!window.EDU_READY, lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title,
-      overflow: document.documentElement.scrollWidth - window.innerWidth, rawKeys: [], text: main ? main.innerText.replace(/\s+/g, ' ').trim() : '', badImgs: [] };
+      overflow: document.documentElement.scrollWidth - window.innerWidth, rawKeys: [], text: main ? (() => { const f = document.getElementById('edu-follow'); if (f) f.style.display = 'none'; const x = main.innerText.replace(/\s+/g, ' ').trim(); if (f) f.style.display = ''; return x; })() : '', badImgs: [] };
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && keys.has(t)) out.rawKeys.push(t); }
     for (const img of document.querySelectorAll('main img')) if (!img.complete || !img.naturalWidth) out.badImgs.push(img.getAttribute('src'));
