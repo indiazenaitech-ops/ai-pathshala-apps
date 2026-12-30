@@ -573,7 +573,7 @@
     };
     var pick = tab === 'signs' ? parts.countdown : parts[tab];
     if (!pick) pick = parts.countdown || parts.pomodoro || (sw.running ? parts.stopwatch : '');
-    var full = pick ? pick + ' · ' + t('app_title') : t('app_title') + ' · ' + t('brand');
+    var full = pick ? pick + ' · ' + t('app_title') : EDU.pageTitle();
     if (document.title !== full) document.title = full;
   }
 

@@ -71,4 +71,23 @@ const T = {
     ['Do the tools know the tax and law of my country?', 'No. You type the tax rate yourself, and letters and papers are general examples. For anything legal, ask someone who knows the rules where you live.'],
     ['Who makes this?', 'It is the world edition of AI Pathshala, a free tool library from India in 12 languages.']]
 };
-module.exports = { NAME, DIR, INDIA, DESC, CATS, T };
+/* ---- the site at its own address (tools/build_world_site.js) ----
+   OPEN: false = search engines are asked to stay away and our Indian pages do not mention it yet. true = both sites tell search engines which page is meant for whom (hreflang). The owner decides. */
+const URL = 'https://toolsforeveryone.ai/', OPEN = process.env.WORLD_OPEN === '1' || false;        /* WORLD_OPEN=1: only to try it out, never for a published build */
+/* tools that need our own server and a sign-in: not on the world site, which asks nobody for anything */
+const LESS = ['live-quiz', 'live-poll', 'quiz-join'];
+/* titles for search results where "<name>: Free online tool" says too little, or the Indian page has one that speaks of India */
+const TITLES = {
+  'equation-balancer': 'Chemical Equation Balancer with Steps (Free)', 'timezone-meeting-planner': 'Time Zone Meeting Planner: Find a Time for Everyone', 'invitation-card-maker': 'Invitation Card Maker: Wedding, Birthday, Party (Free)',
+  'tambola-housie': 'Bingo Tickets to Print and Number Caller 1 to 90 (Free)', 'application-letter-writer': 'Letter Writer: Ready Letters to Copy and Print (Free)', 'split-bill': 'Split Bills with Friends: Trip Expense Calculator (Free)',
+  'emi-savings-calculator': 'Loan Calculator with Prepayments and Savings (Free)', 'pdf-merge-split': 'Merge and Split PDF Files: Free, Nothing Uploaded', 'pdf-compress-convert': 'Compress and Convert PDF: Free, Nothing Uploaded',
+  'quotation-maker': 'Quotation Maker: Free Estimate Template, PDF', 'monthly-budget-planner': 'Monthly Budget Planner: Free, Private, No Sign-up', 'background-remover': 'Background Remover: Free, Nothing Uploaded'
+};
+/* questions on the start page with another answer there */
+const FAQ = { 1: ['Where do my files go?', 'Nowhere. The tools run in your browser, on your own device. Some fetch a free code library, a font or an AI model from the internet the first time; your files and texts are not sent.'],
+  4: ['Who makes this?', 'The team of AI Pathshala, a free tool library from India in 12 languages. This is its edition for the rest of the world.'] };
+/* the same page on the world site, or null: the start page and the tools that are there */
+const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^apps\/([a-z0-9-]+)\/$/.exec(p); return m && !INDIA.has(m[1]) && !LESS.includes(m[1]) ? URL + p : null; };
+/* the hreflang links of one of our pages: ours is the English page for India when the world site has the same page; that one is then the English page for everybody else */
+const alternates = (p, langs, url) => { const t = twin(p); return (t ? [['en', t], ['en-IN', url('en')], ...langs.filter(l => l !== 'en').map(l => [l, url(l)]), ['x-default', t]] : [...langs.map(l => [l, url(l)]), ['x-default', url('en')]]).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`); };
+module.exports = { twin, alternates, NAME, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, FAQ };

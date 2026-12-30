@@ -1203,6 +1203,7 @@ window.APP_STRINGS.ur = {
 };
 /* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
 window.APP_WORLD = {
+  sample_url: "https://www.wikipedia.org/",
   cap_link: "Class notes (free)",
   f_url_hint: "A chapter, a Google Form, a YouTube video… https:// is added if you leave it out.",
   tip_4: "Add a code to a worksheet or notice that opens a chapter, a revision video or a Google Form quiz.",

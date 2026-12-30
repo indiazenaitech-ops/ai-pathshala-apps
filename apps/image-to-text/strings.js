@@ -999,6 +999,7 @@ window.APP_STRINGS.ur = {
 };
 /* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
 window.APP_WORLD = {
+  intro: "Turn photos, screenshots and scanned PDFs into text you can edit, copy and share. It reads English and 11 Indian languages, right on your device.",
   privacy_body: "ID cards, bills, notices and contracts are read inside your browser. Nothing is uploaded, unlike most free OCR websites.",
   lang_hint: "Pick every language on the page, up to 3.",
   honest_good: "Works well: printed English and Hindi, clear scans and screenshots.",

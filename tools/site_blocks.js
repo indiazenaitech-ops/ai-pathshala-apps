@@ -49,7 +49,7 @@ const hubName = (h, l) => hs(l, H.nameKey(h)), hubBlurb = (h, l) => hs(l, H.blur
 function langLinks(enPath) {
   const url = l => SITE + (l === 'en' ? '' : l + '/') + enPath;
   return { url, map: Object.fromEntries(LANGS.map(l => [l, url(l)])),
-    tags: LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).concat(`<link rel="alternate" hreflang="x-default" href="${url('en')}">`) };
+    tags: require('./world').alternates(enPath, LANGS, url) };
 }
 
 /* One navigation tile. i18n = true on the home page (shared/home.js re-labels it when the language changes);

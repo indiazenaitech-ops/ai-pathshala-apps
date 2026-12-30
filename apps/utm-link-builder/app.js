@@ -43,12 +43,14 @@
 
   /* ------------------------------------------------------------ state */
   function str(v, d) { return typeof v === 'string' ? v : d; }
+  var SHOP = EDU.abroad ? 'example.com/winter-sale' : 'yourshop.in/diwali-offer', SALE = EDU.abroad ? 'Winter Sale' : 'Diwali Sale';
+  if (EDU.abroad) $('#url').placeholder = 'https://' + SHOP;
   var saved = store.get('state', null);
   if (!saved || typeof saved !== 'object') saved = {};
   var now = new Date();
   var S = {
     tab: ['single', 'bulk', 'history'].indexOf(saved.tab) >= 0 ? saved.tab : 'single',
-    url: str(saved.url, 'https://yourshop.in/diwali-offer'),
+    url: str(saved.url, 'https://' + SHOP),
     ch: str(saved.ch, 'wa_status'),
     f: {},
     clean: typeof saved.clean === 'boolean' ? saved.clean : true,
@@ -488,9 +490,9 @@
   $('#loadExample').addEventListener('click', function () {
     var y = new Date().getFullYear();
     var rows = [['link', 'source', 'medium', 'campaign', 'content', 'note'],
-      ['yourshop.in/diwali-offer', 'whatsapp', 'social', 'diwali-sale-' + y, 'status', t('ex_note1')],
-      ['https://yourshop.in/diwali-offer?ref=app', 'WhatsApp', 'social', 'Diwali Sale ' + y, 'group', t('ex_note2')],
-      ['https://yourshop.in/diwali-offer#offers', 'poster', 'qr', 'diwali-sale-' + y, 'counter', t('ex_note3')]];
+      [SHOP, 'whatsapp', 'social', SALE.toLowerCase().replace(/ /g, '-') + '-' + y, 'status', t('ex_note1')],
+      ['https://' + SHOP + '?ref=app', 'WhatsApp', 'social', SALE + ' ' + y, 'group', t('ex_note2')],
+      ['https://' + SHOP + '#offers', 'poster', 'qr', SALE.toLowerCase().replace(/ /g, '-') + '-' + y, 'counter', t('ex_note3')]];
     S.csv = EDU.csv.stringify(rows).replace(/^﻿/, ''); csvIn.value = S.csv; save(); renderBulk();
   });
   $('#clearCsv').addEventListener('click', function () { S.csv = ''; csvIn.value = ''; save(); renderBulk(); });

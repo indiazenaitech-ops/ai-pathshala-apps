@@ -23,7 +23,8 @@ const steps = [
   ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
   ['build_lang_pages.js'],              /* <lang>/library.html, apps and site pages */
   ['build_ai.js'],                      /* the home page in 12 languages, ai/ and hi/ai/ */
-  ['build_catalog.js']                  /* once more: the sitemap lists the pages made above */
+  ['build_catalog.js'],                 /* once more: the sitemap lists the pages made above */
+  ['build_world_site.js']               /* _world_site/ (not in this repository): the whole second site, toolsforeveryone.ai; published by publish_world_site.js */
 ];
 if (CHECK) steps.push(['build_hubs.js', '--check'], ['seo_audit.js', '--strict']);
 for (const [file, ...args] of steps) {

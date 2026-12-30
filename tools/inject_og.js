@@ -67,8 +67,7 @@ function block(m, html) {
     /* the static <title> is written for search engines in English: shared/edu.js keeps it while the page is in English */
     `<meta name="edu-title-lang" content="en">`,
     /* hreflang: this app in all 12 languages (pages made by tools/build_lang_pages.js) + the language picker's URL map */
-    ...LANG12.map(l => `<link rel="alternate" hreflang="${l}" href="${langUrl(l)}">`),
-    `<link rel="alternate" hreflang="x-default" href="${url}">`,
+    ...require('./world').alternates(`apps/${m.slug}/`, LANG12, langUrl),
     `<script>window.EDU_LANG_URLS = ${json(Object.fromEntries(LANG12.map(l => [l, langUrl(l)])))};</script>`,
     /<meta[^>]+name=["']description["']/i.test(outside) ? null : `<meta name="description" content="${attr(desc)}">`,
     `<meta property="og:type" content="website">`,

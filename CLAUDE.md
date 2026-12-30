@@ -255,6 +255,13 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     `shared/world.js`).
   * How a tool takes part: AGENTS.md, "Outside India". A new tool works abroad or goes into the list. Check: `node tools/tests/_world.check.js` (parts `us de gb jp page ask sums use`, two at once; one tool: `--only <slug>`).
   * Example amounts abroad are rough (`EDU.sample`), never a conversion of somebody's money. Nobody abroad has tried it yet.
+  * **A site of its own: toolsforeveryone.ai** (30 Dec 2026). `node tools/build_world_site.js` (part of `build_all.js`) writes the whole second site into `_world_site/` (not in this repository) from the same files: never copy or edit a tool
+    there. Different there: English only, dollars until somebody chooses a country (India leads to our site), its own name, icon (`tools/world/icon.js`), privacy page, terms and about page (`tools/world/pages.js`), no sign-in and none of the
+    tools that need one (`LESS`), live rooms always off, fonts from Bunny instead of Google. In `shared/edu.js` it is the variable `OWN` (always null here). **A tool that asks a new company for something needs a line on that privacy page**
+    (the check fails otherwise).
+  * One switch for search engines: `OPEN` in `tools/world/index.js` (the owner decides). false = the second site is noindex and our pages do not mention it; true = both sites carry the same hreflang links (ours = English for India, theirs =
+    English for everybody else). Then `build_all.js`, publish both, sitemap in Search Console.
+  * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start ask pages look`; `--live` = the real site).
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -288,6 +295,7 @@ node tools/tests/_print_help.check.js       # the help prints where it was writt
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_world.check.js --part us  # the tools as a visitor from another country sees them (us, de, gb, jp, page, ask, sums, use)
+node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, ask, pages, look; two at once)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)

@@ -70,6 +70,7 @@ The same tool also serves visitors who chose another country (`world/`). For eve
 - Money: write "₹" in a text (`t()` puts the country's sign there) and `EDU.cur` in scripts, never a fixed sign; numbers with `EDU.fmt` or `new Intl.NumberFormat(EDU.tag, ...)`, never a fixed `'en-IN'`.
 - Example amounts: `EDU.sample(220)` (a believable amount there, only for examples). A date in numbers can be read the wrong way round: `EDU.dayText(y, m, d)`; `EDU.mdy` says whether people there write the month first.
 - An English text that is wrong abroad (GST, UPI, PIN code, lakh, festivals): its other version in `window.APP_WORLD = { key: '...' }` at the end of `strings.js`, with the same placeholders. A field or line only for India: `data-in` on
+- The same files also stand on toolsforeveryone.ai, without sign-in and without any page of ours that is not a tool (`tools/build_world_site.js`): link another tool as `../<slug>/`, write our name as `t('brand')`, and take libraries only from jsDelivr, fonts only from Google Fonts' address (the builder swaps it for Bunny's). Any other company needs a line in `tools/world/pages.js` (privacy).
   the element. In scripts: `EDU.abroad`. Common Indian first names and "Class 7" are changed by themselves in `t()`.
 - A tool that makes no sense elsewhere (GST invoice, government exams): its slug goes into `WORLD.india` in `shared/edu.js`.
 - Check: `node tools/tests/_world.check.js --only <slug>`.

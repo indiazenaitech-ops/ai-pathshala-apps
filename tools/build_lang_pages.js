@@ -35,7 +35,7 @@ const isRel = u => u && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|data:|mailto:|javascr
 function langLinks(enPath) {
   const url = l => SITE + (l === 'en' ? '' : l + '/') + enPath;
   return {
-    tags: LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).concat(`<link rel="alternate" hreflang="x-default" href="${url('en')}">`),
+    tags: require('./world').alternates(enPath, LANGS, url),
     map: Object.fromEntries(LANGS.map(l => [l, url(l)])),
     url
   };

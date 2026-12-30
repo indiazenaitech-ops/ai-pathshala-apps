@@ -22,5 +22,10 @@
     sel.textContent = ''; LIST.slice().sort(function (a, b) { return a.n < b.n ? -1 : 1; }).forEach(function (r) { var o = document.createElement('option'); o.value = r.c; o.textContent = r.n + ' (' + r.s.trim() + ')'; sel.appendChild(o); });
     sel.value = code || now().c;
   }
-  window.EDU_REGION = { LIST: LIST, BY: BY, guess: guess, set: set, fill: fill, now: now, zone: zone };
+  /* after a choice: the page again; at our own world address India means our Indian site, the same tool there when we are in one */
+  function go(code) {
+    if (window.EDU && EDU.own && code === 'IN') { try { localStorage.removeItem('edu.region.no'); } catch (e) { } var m = /\/apps\/[a-z0-9-]+\//.exec(location.pathname); location.href = 'https://apnipathshala.ai' + (m ? m[0] : '/'); return; }
+    location.reload();
+  }
+  window.EDU_REGION = { LIST: LIST, BY: BY, guess: guess, set: set, fill: fill, now: now, zone: zone, go: go };
 })();

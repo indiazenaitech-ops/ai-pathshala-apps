@@ -64,6 +64,7 @@ for (const rel of pages) {
   p.canonical = p.canonical ? attr(p.canonical, 'href') : '';
   p.hreflang = {};
   for (const t of head.match(/<link\b[^>]*rel=["']alternate["'][^>]*>/gi) || []) { const h = attr(t, 'hreflang'); if (h) p.hreflang[h] = attr(t, 'href'); }
+  if (p.hreflang['en-IN']) { p.hreflang.en = p.hreflang['x-default'] = p.hreflang['en-IN']; delete p.hreflang['en-IN']; }        /* a page that the world site has too (tools/world/index.js, alternates): that one is checked by tests/_world_site.check.js */
   p.og = { title: metas(head, 'property', 'og:title')[0], desc: metas(head, 'property', 'og:description')[0], url: metas(head, 'property', 'og:url')[0], image: metas(head, 'property', 'og:image')[0], locale: metas(head, 'property', 'og:locale')[0] };
   p.twitter = metas(head, 'name', 'twitter:card')[0] || '';
   p.ld = [];

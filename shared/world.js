@@ -3,17 +3,18 @@
   'use strict';
   var W = window.EDU_WORLD, S = W.s, R = window.EDU_REGION;
   EDU.init({ slug: 'world', title: null, nav: 'world', strings: { en: { wa_world: S.wa } }, waKey: 'wa_world', sharePath: W.dir });
-  var $ = EDU.$, $$ = EDU.$$, sel = $('#w-country'), look = $('#w-look'), msg = $('#w-msg'), chosen = EDU.region.c !== 'IN', near = R.guess();
+  var $ = EDU.$, $$ = EDU.$$, sel = $('#w-country'), look = $('#w-look'), msg = $('#w-msg'), own = EDU.own, chosen = own ? kept0() : EDU.region.c !== 'IN', near = R.guess();
+  function kept0() { try { return !!localStorage.getItem('edu.region'); } catch (e) { return false; } }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] === undefined ? m : o[k]; }); }
   function show() {
     var r = R.BY[sel.value], n = r.d ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 };
     look.textContent = fill(S.c_look, { money: '\u2066' + EDU.curOf(r) + new Intl.NumberFormat(r.tag, n).format(1234.5) + '\u2069', date: new Intl.DateTimeFormat(r.tag, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()) });
   }
   var kept = false; try { kept = !!localStorage.getItem('edu.region.no'); } catch (e) { }
-  R.fill(sel, chosen ? EDU.region.c : kept ? 'IN' : near ? near.c : 'US'); show();
+  R.fill(sel, chosen ? EDU.region.c : kept && !own ? 'IN' : near ? near.c : 'US'); show();
   if (!chosen && !kept && near) msg.textContent = fill(S.c_guess, { country: near.n });
   sel.addEventListener('change', function () { msg.textContent = ''; show(); });
-  $('#w-form').addEventListener('submit', function (e) { e.preventDefault(); msg.textContent = R.set(sel.value) ? fill(S.c_ok, { country: R.BY[sel.value].n }) : S.c_fail; });
+  $('#w-form').addEventListener('submit', function (e) { e.preventDefault(); if (own && sel.value === 'IN') return R.go('IN'); msg.textContent = R.set(sel.value) ? fill(S.c_ok, { country: R.BY[sel.value].n }) : S.c_fail; });
 
   var cards = $$('.hub-apps > li'), q = $('#hub-q'), nBox = $('#hub-n'), index = cards.map(function (li) { var a = li.firstElementChild; return (a.textContent + ' ' + (a.getAttribute('data-k') || '')).toLowerCase(); });
   function run() {

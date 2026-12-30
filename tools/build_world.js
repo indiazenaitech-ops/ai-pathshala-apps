@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 /* The world version of the site: world/index.html (the start page, English), shared/region.js (countries, their money) and shared/world.js. Part of tools/build_all.js. Texts, names, lists: tools/world/.
  * It is a preview at our present address: noindex and not in the sitemap, so that search engines do not see two start pages of one site. When it opens, the pages say with
- * canonical + hreflang (en-IN here, en there) which one is meant for whom. Generated files: never edit by hand. */
+ * canonical + hreflang (en-IN here, en there) which one is meant for whom. Generated files: never edit by hand.
+ * The site at its own address is another build of the same tools: tools/build_world_site.js, which takes startPage() from here. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), W = require('./world'), { LIST } = require('./world/regions'), B = require('./site_blocks'), H = require('./hubs'), P = require('./page_shell'), SEO = require('./seo'), { esc, json, SITE, ROOT } = B;
-const apps = B.load('catalog.js', 'EDU_CATALOG').filter(a => !W.INDIA.has(a.slug)), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), up = '../';
+const apps = B.load('catalog.js', 'EDU_CATALOG').filter(a => !W.INDIA.has(a.slug)), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const world = slug => { const w = {}; vm.runInNewContext(read(`apps/${slug}/strings.js`), { window: w }); return w.APP_WORLD || {}; };
 const bad = [...Object.keys(W.DESC).filter(s => !apps.some(a => a.slug === s)).map(s => 'text for ' + s + ', which is not shown'), ...[...new Set(apps.map(a => a.category))].filter(c => !W.CATS.includes(c)).map(c => 'category ' + c + ' has no place in CATS')];
 if (bad.length) { console.error('world: ' + bad.join('; ')); process.exit(1); }
-const n = B.roundCount(apps.length) + '+', fill = s => s.replace(/\{name\}/g, W.NAME).replace(/\{n\}/g, n).replace(/\{c\}/g, LIST.length), T = JSON.parse(json(W.T), (k, v) => typeof v === 'string' && !/^(c_look|c_ok|c_guess|found)$/.test(k) ? fill(v) : v);
-const all = apps.map(a => ({ a, name: world(a.slug).app_title || a.title.en, desc: W.DESC[a.slug] || a.desc.en, k: (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)).join(' ') }));
+/* o: up = the way to the site's root, url, robots, img, less = tools that are not there, voice = link of the voice apps, faq = other answers */
+function startPage(o) {
+const up = o.up, list = apps.filter(a => !(o.less || []).includes(a.slug));
+const n = B.roundCount(list.length) + '+', fill = s => s.replace(/\{name\}/g, W.NAME).replace(/\{n\}/g, n).replace(/\{c\}/g, LIST.length), T = JSON.parse(json(W.T), (k, v) => typeof v === 'string' && !/^(c_look|c_ok|c_guess|found)$/.test(k) ? fill(v) : v); if (o.faq) T.faq = T.faq.map((x, i) => o.faq[i] || x);
+const all = list.map(a => ({ a, name: world(a.slug).app_title || a.title.en, desc: W.DESC[a.slug] || a.desc.en, k: (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)).join(' ') }));
 const groups = W.CATS.map(c => ({ hub: H.HUBS.find(h => h.kind === 'cat' && h.cat === c), list: all.filter(x => x.a.category === c) })).filter(g => g.list.length);
-const url = SITE + W.DIR, title = T.title, desc = B.short(T.desc), img = SITE + 'shared/img/og-everyone-en.png';
-const card = x => `<li><a class="hub-app art" data-cat="${x.a.category}" data-art="${x.a.slug}" data-k="${esc(x.k)}" href="../apps/${x.a.slug}/">${B.ic3d(x.a, up, 'ic')}<span class="tx"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
+const url = o.url, title = T.title, desc = B.short(T.desc), img = o.img;
+const card = x => `<li><a class="hub-app art" data-cat="${x.a.category}" data-art="${x.a.slug}" data-k="${esc(x.k)}" href="${up}apps/${x.a.slug}/">${B.ic3d(x.a, up, 'ic')}<span class="tx"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', url, name: W.NAME, description: desc, inLanguage: 'en', isAccessibleForFree: true };
 const html = `<!doctype html>
 ${SEO.htmlTag('en')}
@@ -25,7 +29,7 @@ ${SEO.htmlTag('en')}
   <meta name="description" content="${esc(desc)}">
   <meta name="edu-title-lang" content="en">
   <link rel="canonical" href="${url}">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="${o.robots}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(W.NAME)}">
   <meta property="og:url" content="${url}">
@@ -47,7 +51,7 @@ ${SEO.htmlTag('en')}
     @media (max-width: 760px) { .w-top { grid-template-columns: minmax(0, 1fr); } #w-look, #w-msg { min-height: 3em; } }
   </style>
   <script type="application/ld+json">${json(ld)}</script>
-  <script>window.EDU_WORLD = ${json({ dir: W.DIR, s: { c_look: T.c_look, c_ok: T.c_ok, c_guess: T.c_guess, c_fail: T.c_fail, found: T.found, wa: `${W.NAME}: ${T.intro} {url}` } })};</script>
+  <script>window.EDU_WORLD = ${json({ dir: o.dir, s: { c_look: T.c_look, c_ok: T.c_ok, c_guess: T.c_guess, c_fail: T.c_fail, found: T.found, wa: `${W.NAME}: ${T.intro} {url}` } })};</script>
 </head>
 <body class="hub-page edu-site">
   <main id="app" class="edu-main">
@@ -64,7 +68,7 @@ ${SEO.htmlTag('en')}
       <ul class="hub-apps">${g.list.map(card).join('\n      ')}</ul>
     </section>`).join('\n    ')}
     <p class="callout" id="hub-none" hidden>${esc(T.none)}</p>
-    <section class="card w-voice" aria-labelledby="w-v-h"><h2 id="w-v-h">${esc(T.voice_h)}</h2><p>${esc(T.voice_p)} <a href="../voice-apps/">${esc(T.voice_a)}</a></p></section>
+    <section class="card w-voice" aria-labelledby="w-v-h"><h2 id="w-v-h">${esc(T.voice_h)}</h2><p>${esc(T.voice_p)} <a href="${o.voice}">${esc(T.voice_a)}</a></p></section>
     <section aria-labelledby="w-f-h"><h2 class="hub-h" id="w-f-h">${esc(T.faq_h)}</h2><div class="w-end">${T.faq.map(([a, b]) => `<div class="card"><h3>${esc(a)}</h3><p class="small">${esc(b)}</p></div>`).join('')}</div></section>
   </main>
   <script src="${up}shared/edu.js"></script>
@@ -73,6 +77,11 @@ ${SEO.htmlTag('en')}
 </body>
 </html>
 `;
+return { html, all, groups, title, desc, T };
+}
+module.exports = { startPage, apps, world };
+if (require.main !== module) return;
+const { html, all } = startPage({ up: '../', url: SITE + W.DIR, dir: W.DIR, robots: 'noindex, follow', img: SITE + 'shared/img/og-everyone-en.png', voice: '../voice-apps/' });
 const table = json(LIST.map(r => [r.c, r.n, r.cur, r.s, r.tag, r.tel, r.k, r.d, r.p, r.z.join(' ')]));
 const changed = P.put('shared/region.js', read('tools/world/region.js').replace('/*LIST*/[]', () => table)) + P.put('shared/world.js', read('tools/world/page.js')) + P.put(W.DIR + 'index.html', html);
 console.log(`world: ${all.length} tools (${W.INDIA.size} only for India), ${LIST.length} countries (${changed} files changed)`);

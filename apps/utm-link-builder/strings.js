@@ -1189,6 +1189,7 @@ window.APP_STRINGS.ur = {
 };
 /* outside India (the world version, English only): these texts replace the ones above, see t() in shared/edu.js */
 window.APP_WORLD = {
+  st_bad: "This does not look like a web link. It needs a domain name, like example.com.",
   ph_offer: "New Year 20% off",
   ph_place: "Main Street",
   note_ph: "Note, e.g. posted 12 Oct, Main Street store"

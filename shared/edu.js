@@ -83,16 +83,21 @@
      WORLD is the one place for the name of the world version and for this list (tools/world/index.js reads it here). */
   /* open: false = a preview: only who opens world/ and chooses a country sees anything of it. true = tools also ask visitors abroad (the bar, the button in the More tab). The owner decides when. */
   var WORLD = { name: 'Tools for Everyone', dir: 'world/', open: false, india: 'ai-dictionary ai-ethics-dilemmas biodata-maker bonafide-certificate-maker byaj-calculator cash-counter cgpa-percentage-calculator data-cleaning-lab electricity-bill-calculator emergency-card fake-news-detective fee-receipt-maker festival-poster-maker form-photo-resizer gold-silver-calculator gst-calculator gst-invoice-maker holiday-planner hr-letter-maker krutidev-unicode land-area-converter lesson-plan-maker marks-report-card monthly-hisab omr-sheet-maker phishing-spotter prompt-builder recipe-finder rent-receipt-maker resume-builder salary-slip-maker salary-tax-calculator savings-growth shagun-register size-finder udhaar-khata upi-qr-standee vaccine-dates visiting-card-maker weekly-menu whatsapp-business-kit workplace-scam-drill' };
+  /* OWN: the world version at an address of its own. tools/build_world_site.js writes that site from these same files and puts its address here; in this repository it is always null.
+     There: English only, no sign-in, and amounts in US dollars until a person chooses a country. */
+  var OWN = null;
+  if (OWN) { WORLD.dir = ''; WORLD.open = true; window.EDU_PAGE_LANG = 'en'; window.EDU_LANG_URLS = null; }
   var REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
   try {
-    var rec = JSON.parse(window.localStorage.getItem('edu.region') || 'null');
+    var rec = OWN ? OWN.usual : null; try { rec = JSON.parse(window.localStorage.getItem('edu.region') || 'null') || rec; } catch (x) { }
     if (rec && rec.c !== 'IN' && /^[A-Z]{2}$/.test(rec.c) && /^[A-Z]{3}$/.test(rec.cur) && /^en-[A-Z]{2}$/.test(rec.tag) && /^\d{1,4}$/.test(rec.tel) && typeof rec.n === 'string' && typeof rec.s === 'string' && rec.s && rec.s.length < 6 && !/[<>&"\d]/.test(rec.s)) REGION = rec;
   } catch (e) { }
   var ONAPP = (/\/apps\/([^\/]+)\//.exec((window.location || {}).pathname || '') || [])[1], WORLDPAGE = !!window.EDU_WORLD;
   function onlyIndia(slug) { return (' ' + WORLD.india + ' ').indexOf(' ' + slug + ' ') >= 0; }
-  if (!WORLDPAGE && (!ONAPP || onlyIndia(ONAPP))) REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
+  if (OWN && REGION.c === 'IN') REGION = OWN.usual;
+  if (!OWN && !WORLDPAGE && (!ONAPP || onlyIndia(ONAPP))) REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
   /* FRAME: the page wears the name of the world version */
-  var ABROAD = REGION.c !== 'IN', FRAME = ABROAD || WORLDPAGE, usedMoney = false;
+  var ABROAD = REGION.c !== 'IN', FRAME = ABROAD || WORLDPAGE || !!OWN, usedMoney = false;
   /* in front of a number: "$1,250", but "AED 1,250" */
   function curOf(r) { return r.s + (/[A-Za-z.]$/.test(r.s) && !/^(R|R\$)$/.test(r.s) ? '\u00a0' : ''); }
   var CUR = curOf(REGION);
@@ -146,7 +151,7 @@
      CONTACT_EMAIL is joined at run time so the address never sits in plain text in any page or file. */
   var CONTACT_EMAIL = ['support', 'apnipathshala.ai'].join('@');
   var SITE = {
-    url: 'https://apnipathshala.ai/',
+    url: OWN ? OWN.url : 'https://apnipathshala.ai/',
     youtube: YOUTUBE,
     facebook: FACEBOOK,
     subscribe: YOUTUBE + '?sub_confirmation=1',
@@ -204,6 +209,8 @@
     ml: { country: 'രാജ്യം', region_h: 'രാജ്യവും പണവും', region_note: 'തുകയും സംഖ്യയും തീയതിയും നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന രാജ്യത്തിന് അനുസരിച്ച് കാണിക്കും. ഈ തിരഞ്ഞെടുപ്പ് ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.', region_ask: 'തുക {cur} ({country}) ൽ കാണിക്കട്ടെ?' },
     ur: { country: 'ملک', region_h: 'ملک اور رقم', region_note: 'رقم، اعداد اور تاریخ آپ کے چنے ہوئے ملک کے مطابق دکھتے ہیں۔ یہ انتخاب اسی ڈیوائس پر رہتا ہے۔', region_ask: 'رقم {cur} ({country}) میں دکھائیں؟' }
   };
+  /* only said at the world version's own address, which is English: nothing there goes online, and a visitor in India is offered our Indian site */
+  if (OWN) { COMMON.en.footer_free = 'Free for everyone · No sign-up · No ads · Your files stay on your device'; COMMON.en.region_india = 'In India? Our Indian site has rupees, GST and UPI tools, and 12 languages. Open it?'; }
   Object.keys(COMMON_REGION).forEach(function (c) { Object.keys(COMMON_REGION[c]).forEach(function (k) { if (COMMON[c][k] === undefined) COMMON[c][k] = COMMON_REGION[c][k]; }); });
   if (FRAME) (function (E) {        /* the frame in the world version; every other text is the same for everybody */
     E.brand = WORLD.name; E.shell_wa_msg = E.shell_wa_tool = '{title}: a free tool from ' + WORLD.name + '. No sign-up, no ads, your files stay on your device. Open it here: {url}'; E.foot_tagline = 'Free tools for work, study, home and play, for everyone.'; 
@@ -251,6 +258,7 @@
   }
   /* the language a page opens in when its address does not name one */
   function usualLang() {
+    if (OWN) return 'en';
     var saved = lsGet('edu.lang');
     if (saved && CODES.indexOf(saved) >= 0) return saved;
     var navs = (navigator.languages || [navigator.language || 'en']);
@@ -861,7 +869,7 @@
       el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }),
       el('span', { class: 'edu-brand-txt', 'data-i18n': 'brand', text: t('brand') }));
     var back = isHome || opts.nav ? null : el('a', { class: 'edu-back', href: pageHref('index.html'), id: 'edu-back' }, el('span', { class: 'edu-back-arrow', 'aria-hidden': 'true', text: '← ' }), el('span', { 'data-i18n': 'library', text: t('library') }));
-    var title = el('h1', { class: 'edu-title', id: 'edu-title' });
+    var title = el(opts.nav === 'world' ? 'span' : 'h1', { class: 'edu-title', id: 'edu-title' });        /* the pages of the world version have their own h1 */
 
     /* "Share on WhatsApp": a plain wa.me link (works on file:// and without JS share APIs); the
        message always carries the public https://apnipathshala.ai/... address of this page. */
@@ -905,11 +913,11 @@
     var favBtn = isApp && ACCT_SKIP.indexOf(state.slug) < 0 ? el('button', { class: 'edu-iconbtn edu-fav no-print', id: 'edu-fav', type: 'button', onclick: function () {
       var on = my.toggle(state.slug); refreshFav(); toast(t(on ? 'fav_on' : 'fav_off'));
     } }) : null;
-    var acctBtn = acctOnline() ? el('button', { class: 'edu-acct no-print', id: 'edu-acct', type: 'button', onclick: function () { openAccount(); } }) : null;
+    var acctBtn = acctOnline() && !OWN ? el('button', { class: 'edu-acct no-print', id: 'edu-acct', type: 'button', onclick: function () { openAccount(); } }) : null;
     var top = el('header', { class: 'edu-top' + (favBtn ? ' edu-has-fav' : '') },
       /* site pages: the account button sits with the other header tools; apps: next to the star (on phones both share the title row) */
       el('div', { class: 'edu-top-in' }, brand, back, title, favBtn, opts.nav ? null : acctBtn, nav,
-        el('div', { class: 'edu-tools' }, WORLDPAGE ? null : langSel, waBtn, themeBtn, opts.nav && !WORLDPAGE ? acctBtn : null)));
+        el('div', { class: 'edu-tools' }, WORLDPAGE || OWN ? null : langSel, waBtn, themeBtn, opts.nav && !WORLDPAGE ? acctBtn : null)));
     document.body.insertBefore(top, document.body.firstChild); document.documentElement.classList.add('edu-ready');
 
     var schoolsLink = el('a', { href: ROOT + 'schools.html', id: 'edu-foot-schools' }, '🏫 ', el('span', { 'data-i18n': 'shell_schools', text: t('shell_schools') }));
@@ -933,7 +941,9 @@
     }
     if (FRAME && state.lang === 'en') {        /* world version: a short footer; who makes it is said plainly */
       foot = el('footer', { class: 'edu-foot' }, el('div', { class: 'edu-foot-in' }, el('span', { 'data-i18n': 'footer_free', text: t('footer_free') }),
-        el('span', { class: 'edu-foot-links' }, privacyLink, pageLink('legal/terms.html', 'shell_terms'), pageLink('contact.html', 'nav_contact', { id: 'edu-foot-contact' }), el('a', { href: ROOT + 'about.html', id: 'edu-foot-about', text: 'Made by AI Pathshala, India' }), srcBtn)));
+        el('span', { class: 'edu-foot-links' }, OWN ? [['privacy/', 'Privacy'], ['terms/', 'Terms'], ['about/', 'About and contact']].map(function (x) { return el('a', { href: ROOT + x[0] + (location.protocol === 'file:' ? 'index.html' : ''), text: x[1] }); })
+          : [privacyLink, pageLink('legal/terms.html', 'shell_terms'), pageLink('contact.html', 'nav_contact', { id: 'edu-foot-contact' })],
+          el('a', { href: OWN ? 'https://apnipathshala.ai/' : ROOT + 'about.html', id: 'edu-foot-about', text: 'Made by AI Pathshala, India' }), srcBtn)));
     } else if (opts.nav) {
       var col = function (key) { var ul = el('ul'); Array.prototype.slice.call(arguments, 1).forEach(function (a) { ul.appendChild(el('li', null, a)); }); return el('div', { class: 'edu-foot-col' }, el('h2', { 'data-i18n': key, text: t(key) }), ul); };
       var footBrand = el('a', { class: 'edu-brand', href: pageHref('index.html') }, el('img', { src: ROOT + 'shared/img/icon-96.png', alt: '' }), el('span', { 'data-i18n': 'brand', text: t('brand') }));
@@ -997,6 +1007,8 @@
     shell.waBtn.setAttribute('aria-label', t('shell_wa'));
     shell.waBtn.title = t('shell_wa');
   }
+  /* what stands in the tab: the title written for search results in its own language, else the tool's name. A tool that shows something of its own there (a running timer) goes back to EDU.pageTitle() */
+  function pageTitle(name) { return state.seoTitle && state.seoLang === state.lang && (!ABROAD || OWN || state.lang !== 'en' || WORLDPAGE) ? state.seoTitle : (name ? name + ' · ' : '') + t('brand'); }
   function refreshShell() {
     if (!shell.top) return;
     shell.langSel.value = state.lang;
@@ -1029,7 +1041,7 @@
     if (ABROAD) $$('.edu-related li').forEach(function (li) { var a = li.querySelector('a[href*="../"]'), m = a && /\.\.\/([^\/]+)\/(index\.html)?/.exec(a.getAttribute('href')); if (m && onlyIndia(m[1])) li.hidden = true; });
     /* A page whose static <title> was written for search engines in this language (<meta name="edu-title-lang">)
        keeps it; in any other language the title is "<app title> · <brand>" as before. */
-    document.title = state.seoTitle && state.seoLang === state.lang && (!ABROAD || state.lang !== 'en' || WORLDPAGE) ? state.seoTitle : (titleText ? titleText + ' · ' : '') + t('brand');
+    document.title = pageTitle(titleText);
   }
 
   function registerSW() {
@@ -1146,23 +1158,23 @@
     regionTable().then(function (R) {
       var sel = el('select', { id: 'edu-region-sel', class: 'no-i18n', 'aria-label': t('country') }), near = R.guess(); R.fill(sel, ABROAD ? REGION.c : near ? near.c : 'IN');
       var m = modal([el('p', { class: 'mt0', text: t('region_note') }), el('label', { class: 'field' }, el('span', { text: t('country') }), sel),
-        el('p', { class: 'mb0' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-ok', text: t('save'), onclick: function () { if (R.set(sel.value)) location.reload(); } }))], { title: t('region_h') });
+        el('p', { class: 'mb0' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-ok', text: t('save'), onclick: function () { if (R.set(sel.value)) R.go(sel.value); } }))], { title: t('region_h') });
       sel.focus(); return m;
     }, function () { });
   }
   function regionRow() {
-    if (!/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname) || onlyIndia(ONAPP) || (!ABROAD && (!WORLD.open || atHome()))) return;
+    if (!/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname) || (!OWN && (onlyIndia(ONAPP) || (!ABROAD && (!WORLD.open || atHome()))))) return;
     var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot'); if (!foot || !foot.parentNode) return;
     foot.parentNode.insertBefore(el('p', { class: 'edu-region no-print' }, el('button', { type: 'button', class: 'btn', id: 'edu-region', onclick: regionPick }, el('span', { 'aria-hidden': 'true', text: '🌍 ' }), el('span', { 'data-i18n': 'country', text: t('country') }), ': ' + REGION.n + ' (' + REGION.s + ')')), foot);
-    if (ABROAD || !/^https?:$/.test(location.protocol) || lsGet('edu.region.no')) return;
+    if ((OWN ? lsGet('edu.region') : ABROAD) || !/^https?:$/.test(location.protocol) || lsGet('edu.region.no')) return;
     try { if (window.self !== window.top) return; } catch (e) { return; }
     var done = false; function ask() {
       if (done || !usedMoney || ctaPresenting()) return; done = true;
       regionTable().then(function (R) {
-        var g = R.guess(); if (!g || g.c === 'IN') return;
-        var bar = el('div', { class: 'edu-region-ask no-print', id: 'edu-region-ask', role: 'region', 'aria-label': t('region_h') }, el('span', { text: t('region_ask', { cur: g.s, country: g.n }) }),
-          el('span', { class: 'row' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-yes', text: t('yes'), onclick: function () { if (R.set(g.c)) location.reload(); } }),
-            el('button', { type: 'button', class: 'btn', id: 'edu-region-no', text: t('no'), onclick: function () { R.set('IN'); bar.remove(); } })));
+        var g = R.guess(); if (!g || g.c === (OWN ? REGION.c : 'IN')) return;
+        var bar = el('div', { class: 'edu-region-ask no-print', id: 'edu-region-ask', role: 'region', 'aria-label': t('region_h') }, el('span', { text: t(OWN && g.c === 'IN' ? 'region_india' : 'region_ask', { cur: g.s, country: g.n }) }),
+          el('span', { class: 'row' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-yes', text: t('yes'), onclick: function () { if (R.set(g.c)) R.go(g.c); } }),
+            el('button', { type: 'button', class: 'btn', id: 'edu-region-no', text: t('no'), onclick: function () { if (OWN) lsSet('edu.region.no', '1'); else R.set('IN'); bar.remove(); } })));
         document.body.appendChild(bar);
       }, function () { });
     }
@@ -1351,7 +1363,7 @@
   }
 
   window.EDU = {
-    WORLD: WORLD, region: REGION, abroad: ABROAD, local: local, curOf: curOf, sample: sample, dayText: dayText, mdy: ABROAD && REGION.tag === 'en-US', phoneAbroad: phoneAbroad, get cur() { usedMoney = true; return CUR; }, tag: REGION.tag,
+    pageTitle: function () { return pageTitle(state.titleKey ? t(state.titleKey) : ''); }, WORLD: WORLD, region: REGION, abroad: ABROAD, local: local, curOf: curOf, sample: sample, dayText: dayText, mdy: ABROAD && REGION.tag === 'en-US', phoneAbroad: phoneAbroad, get cur() { usedMoney = true; return CUR; }, tag: REGION.tag, own: OWN,
     LANGS: LANGS, COMMON: COMMON, ROOT: ROOT, ic3d: ic3d, YOUTUBE: YOUTUBE, SITE: SITE, shareUrl: shareUrl, pageHref: pageHref, waLink: waLink,
     init: init, t: t, has: has, apply: apply, setLang: setLang, onLang: onLang,
     get lang() { return state.lang; },
