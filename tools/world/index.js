@@ -89,8 +89,8 @@ const T = {
     ['Who makes this?', 'It is the world edition of AI Pathshala, a free tool library from India in 12 languages.']]
 };
 /* ---- the site at its own address (tools/build_world_site.js) ----
-   OPEN: false = search engines are asked to stay away and our Indian pages do not mention it yet. true = both sites tell search engines which page is meant for whom (hreflang). The owner decides. */
-const URL = 'https://toolsforeveryone.ai/', OPEN = process.env.WORLD_OPEN === '1' || false;        /* WORLD_OPEN=1: only to try it out, never for a published build */
+   OPEN: false = search engines are asked to stay away and our Indian pages do not mention it yet. true = both sites tell search engines which page is meant for whom (hreflang). The owner decides: open since 30 Dec 2026. */
+const URL = 'https://toolsforeveryone.ai/', OPEN = process.env.WORLD_OPEN !== '0';        /* WORLD_OPEN=0: hidden again, only to try it out; to hide the site for good write false here */
 /* tools that need our own server and a sign-in: not on the world site, which asks nobody for anything */
 const LESS = ['live-quiz', 'live-poll', 'quiz-join'];
 /* titles for search results: titles.js; topic pages: topics.js */
