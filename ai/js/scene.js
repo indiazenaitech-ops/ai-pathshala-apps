@@ -7,9 +7,10 @@
    and a wide screen. */
 import * as THREE from '../vendor/three.module.min.js';        /* in three.core.min.js the six `static{X.prototype.isY=!0}` are written as `get isY(){return!0}`: an iPhone before iOS 16.4 cannot read the first form. Do the same after an update */
 import { HOLO, INK, createHolo } from './holo.js';
+import { SITE } from './own.js';
 
 const DARK = 0x08090b, PAPER = 0xf6f4ef, FOV = 32, CAMZ = 14, ASPECT = .74, THICK = .042;
-const GLYPHS = ['अ', 'A', 'আ', 'ਅ', 'અ', 'ଅ', 'அ', 'అ', 'ಅ', 'അ', 'ا', 'म', 'क', 'ப', 'క', '?'];
+const GLYPHS = SITE ? SITE.glyphs : ['अ', 'A', 'আ', 'ਅ', 'અ', 'ଅ', 'அ', 'అ', 'ಅ', 'അ', 'ا', 'म', 'क', 'ப', 'క', '?'];
 const damp = (l, dt) => 1 - Math.exp(-l * dt), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* the tools' own moving drawings: shared/art.js, and the file of a category when a card of it comes near. Nothing waits for them: until a drawing is there

@@ -10,6 +10,7 @@
 import { fold, money } from './brain.js';
 import { sound } from './sound.js';
 import { isolate } from './strings.js';
+import { SITE } from './own.js';
 
 /* kind, how many of the first one of its kind it is */
 export const UNITS = { mm: ['len', .001], cm: ['len', .01], m: ['len', 1], km: ['len', 1e3], in: ['len', .0254], ft: ['len', .3048], yd: ['len', .9144], mi: ['len', 1609.344],
@@ -21,7 +22,7 @@ const PLACE = { day: 'd', week: 'wk', month: 'mon', year: 'yr' };        /* word
 const SHORT = { m: 'u:m', g: 'u:g', l: 'u:l', c: 'u:c', f: 'u:f', h: 'u:h' };        /* one letter counts only right after a number: 5 m, 37 c */
 const DAY = 864e5, midnight = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY, back = n => { const d = new Date(n * DAY); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), wd: d.getUTCDay() }; }, dayOf = (y, m, d) => { const n = Date.UTC(y, m, d) / DAY, b = back(n); return b.m === m && b.d === d ? n : NaN; };
 const put = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)), bare = t => t.replace(/\s*\([^)]*\)/g, '');
-const num = n => n.toLocaleString('en-IN', { maximumFractionDigits: 6 }), clean = n => Math.round(n * 1e9) / 1e9;
+const num = n => n.toLocaleString(SITE ? SITE.tag() : 'en-IN', { maximumFractionDigits: 6 }), clean = n => Math.round(n * 1e9) / 1e9;
 /* a result as people say it: 3.11, not 3.106856 */
 const near = n => { const a = Math.abs(n); if (Math.abs(n - Math.round(n * 100) / 100) < 1e-9) return [num(clean(n)), true]; return [num(a >= 1 ? Math.round(n * 100) / 100 : Number(n.toPrecision(3))), false]; };
 /* English puts an s on what is more than one */
@@ -59,8 +60,8 @@ export function createFacts(langs) {
 
   /* ---------- a question as a list of what its words mean ---------- */
   function read(text) {
-    let s = fold(text).replace(/(\d),(?=\d)/g, '$1').replace(/₹|\brs\b\.?|\binr\b/g, ' rs ').replace(/%/g, ' pct ').replace(/°/g, ' ')
-      .replace(/(^|[^\d])(\d{1,2})[/.-](\d{1,2})[/.-]((?:19|20)\d\d)(?!\d)/g, (m, a, d, mo, y) => a + ' @' + y + '-' + mo + '-' + d + ' ').replace(/(^|[^\d@])((?:19|20)\d\d)-(\d{1,2})-(\d{1,2})(?!\d)/g, '$1 @$2-$3-$4 ').replace(/(\d)(?:st|nd|rd|th)\b/g, '$1').replace(/['’]s\b/g, ' ').replace(/['’`]/g, '');
+    let s = fold(SITE ? SITE.cash(text, ' rs ') : text).replace(/(\d),(?=\d)/g, '$1').replace(/₹|\brs\b\.?|\binr\b/g, ' rs ').replace(/%/g, ' pct ').replace(/°/g, ' ')
+      .replace(/(^|[^\d])(\d{1,2})[/.-](\d{1,2})[/.-]((?:19|20)\d\d)(?!\d)/g, (m, a, d, mo, y) => { if (SITE && SITE.mdy() && d <= 12) [d, mo] = [mo, d]; return a + ' @' + y + '-' + mo + '-' + d + ' '; }).replace(/(^|[^\d@])((?:19|20)\d\d)-(\d{1,2})-(\d{1,2})(?!\d)/g, '$1 @$2-$3-$4 ').replace(/(\d)(?:st|nd|rd|th)\b/g, '$1').replace(/['’]s\b/g, ' ').replace(/['’`]/g, '');
     if (/[+×*÷=<>/^]|\d\s*-\s*\d*\.?\d/.test(s.replace(/@[\d-]+/g, ''))) return null;        /* a sum: brain.js does it */
     s = s.replace(/([a-z])([\u0600-\u06ff\u0900-\u0d7f]+)/g, '$1 ');        /* GSTతో */
     s = s.replace(/(\d)([\u0600-\u06ff\u0900-\u0d7f]+)/g, (m, d, x) => (bases(x).some(b => byWord.has(b)) ? d + ' ' + x : d + ' '));        /* an ending written onto a number: 31க்கு, 750ನ್ನು */
@@ -137,10 +138,10 @@ export function createFacts(langs) {
     }
 
     /* a table, said aloud. With the screen it is the chart (brain.js) */
-    if (talk && has('table') && !loose && N.length === 1 && Number.isInteger(N[0]) && N[0] > 0 && N[0] < 1000 && only('table', 'n')) { const n = N[0]; return done(Array.from({ length: 10 }, (x, i) => n + ' × ' + (i + 1) + ' = ' + num(n * (i + 1))).join('. ') + '.', []); }
+    if ((talk || SITE) && has('table') && !loose && N.length === 1 && Number.isInteger(N[0]) && N[0] > 0 && N[0] < 1000 && only('table', 'n')) { const n = N[0]; return done(Array.from({ length: 10 }, (x, i) => n + ' × ' + (i + 1) + ' = ' + num(n * (i + 1))).join('. ') + '.', []); }
 
     /* festivals and holidays. The list is for one year (H.year); days that never move are known for every year */
-    const YEAR = D.year, FIXED = ['rep', 'ind', 'gan', 'xmas', 'ny'], hol = ([id, d]) => dayOf(YEAR, Number(d.slice(0, 2)) - 1, Number(d.slice(3))), nm = x => bare(x[4]);
+    const YEAR = D.year, FIXED = D.fixed || ['rep', 'ind', 'gan', 'xmas', 'ny'], hol = ([id, d]) => dayOf(YEAR, Number(d.slice(0, 2)) - 1, Number(d.slice(3))), nm = x => bare(x[4]);
     const fest = kind('f:')[0], asks = has('when', 'date', 'day', 'left', 'howmany', 'hol', 'which', 'next', 'month', 'after', 'tom', 'kal');
     if (fest && (!loose || (talk && loose < 2 && has('when', 'left'))) && kind('f:').every(f => f.k === fest.k) && (asks || talk) && only('f:', 'when', 'day', 'date', 'left', 'howmany', 'hol', 'next', 'month', 'year', 'after', 'was', 'time', 'today', 'tom', 'kal', 'now', 'n', 'week') && (!N.length || (N.length === 1 && N[0] === YEAR))) {
       const id = fest.k.slice(2), all = H.filter(x => (id === 'eid' ? x[0] === 'fitr' || x[0] === 'zuha' : x[0] === id)).map(x => [hol(x), x]).sort((a, b) => a[0] - b[0]), next = all.find(x => x[0] >= today); let n = next ? next[0] : NaN; const x = (next || all[all.length - 1])[1];

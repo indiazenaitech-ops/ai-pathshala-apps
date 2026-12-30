@@ -13,16 +13,16 @@ module.exports = {
 <p>The site keeps some things in the storage of your own browser, so that a tool works the way you left it: the country you chose, light or dark, the tools you marked, and the work you saved. We cannot see any of it. To remove it, use the Reset button of a tool, or clear the data of this site in your browser.</p>
 <p>A copy of the pages you opened may also be kept there, so that they work without internet.</p>
 <h2>Camera, microphone and location</h2>
-<p>A few tools use the camera or the microphone. Your browser asks for your permission first. Pictures and sound are worked on inside your device. No tool asks where you are; the start page only looks at the time zone of your device's clock to suggest a country, and that stays on the device too.</p>
+<p>A few tools use the camera or the microphone, and so does the start page when you touch its microphone button. Your browser asks for your permission first. Pictures and sound are worked on inside your device. No tool asks where you are; the start page only looks at the time zone of your device's clock to suggest a country, and that stays on the device too.</p>
 <h2>Other services your browser talks to</h2>
 <p>Like every website, some companies must know your internet address (IP address) and the kind of browser you use, or they could not send you anything. We get none of this from them.</p>
 <ul><li><strong>GitHub Pages</strong> (GitHub, Inc., USA) stores this site and sends you its pages. GitHub keeps the IP addresses of visitors for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a></li>
 <li><strong>jsDelivr</strong> sends free code libraries to some tools, for example for PDF files. <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr's privacy policy</a></li>
-<li><strong>Bunny Fonts</strong> (bunny.net, EU) sends fonts to some tools that make pictures or print. <a href="https://bunny.net/privacy">bunny.net's privacy policy</a></li>
+<li><strong>Bunny Fonts</strong> (bunny.net, EU) sends the letters (fonts) of the start page and of some tools that make pictures or print. <a href="https://bunny.net/privacy">bunny.net's privacy policy</a></li>
 <li><strong>Hugging Face</strong> sends the AI model to the tools that use one, such as the background remover. The model comes to you; your photo or text does not go there. <a href="https://huggingface.co/privacy">Hugging Face's privacy policy</a></li>
 <li><strong>Google</strong> (tfhub.dev, Kaggle) sends the AI model to one tool, Teachable Machine. The pictures you show it stay on your device. <a href="https://policies.google.com/privacy">Google's privacy policy</a></li></ul>
-<p>All of these except GitHub are used only by the tools that need them, when you open or start such a tool.</p>
-<p>Speaking and listening: when a tool turns speech into text or reads a text aloud, it may use the service built into your browser. Some browsers, such as Chrome, send the sound or the text to their maker for that. That is the browser's own service; we never receive it.</p>
+<p>The start page uses only GitHub Pages and Bunny Fonts. The others are used only by the tools that need them, when you open or start such a tool.</p>
+<p>Speaking and listening: when the start page or a tool turns speech into text or reads a text aloud, it may use the service built into your browser. Some browsers, such as Chrome, send the sound or the text to their maker for that. That is the browser's own service; we never receive it.</p>
 <p>Links to other websites, such as WhatsApp or YouTube, take you there only when you press them. Their own rules apply.</p>
 <h2>Children</h2>
 <p>Children may use the site. It asks no visitor for personal details, shows no ads and has no chat with strangers. A game's score or a name typed in a game stays on the device.</p>

@@ -2,6 +2,7 @@
    data with the same texts plus the words people use when they ask; addLang() loads one. Tool names and descriptions come
    from the site's catalog. {n} is the number of tools, {about} the same rounded down to a five. After a change here:
    node tools/build_ai.js (it writes these words into the page's HTML as well). */
+import { SITE } from './own.js';
 export const SHELVES = ['learn-ai', 'everyday', 'business', 'marketing', 'teacher-tools', 'study-skills', 'math', 'science', 'coding', 'languages', 'data', 'digital-safety', 'games', 'team'];
 const first = (d, stop = '.') => {      /* the first sentence; "incl." and the like do not end one */
   const re = /[.।۔:;](?=\s|$)/g; let m, out = d;
@@ -111,4 +112,5 @@ export function fromData(D, l) {
     sum: (e, v) => ltr(e + ' = ' + v)
   });
 }
+if (SITE) SITE.patch(STR.en);
 export async function addLang(l) { if (!STR[l]) STR[l] = fromData((await import('./lang/' + l + '.js')).default, l); return STR[l]; }

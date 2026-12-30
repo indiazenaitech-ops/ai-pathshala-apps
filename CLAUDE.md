@@ -259,9 +259,14 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     there. Different there: English only, dollars until somebody chooses a country (India leads to our site), its own name, icon (`tools/world/icon.js`), privacy page, terms and about page (`tools/world/pages.js`), no sign-in and none of the
     tools that need one (`LESS`), live rooms always off, fonts from Bunny instead of Google. In `shared/edu.js` it is the variable `OWN` (always null here). **A tool that asks a new company for something needs a line on that privacy page**
     (the check fails otherwise).
+  * **Its start page is our home page** (30 Dec 2026, the owner's wish: "I want that to match that"): the same assistant, 3D cards, menu, bottom bar and movement, from the same files (`tools/ai-page.html`, `ai/js/`, `ai/app.css`). What differs
+    is asked from `SITE` (`ai/js/own.js`: always `null` here; there it is `tools/world/own.mjs`: name, texts, money, dates, spelling, country instead of language). Page, menu links, lessons and which files go along: `tools/world/start.js`,
+    called by `build_world_site.js`; it stops with a message when the template or a script has changed so that its line must follow. **A change in `ai/js/` or the template is a change of both sites: check both, publish both.** A text about India
+    in `ai/js/strings.js` or a new rule in `brain.js` for something Indian needs its other version in `own.mjs` (`patch`, `facts`) or an `if (!SITE)`. Recorded voice there: only lines whose words are the same on both sites (`LINES`); no recording was made for it.
+    The simpler start page of `tools/build_world.js` is now only our preview at `/world/`.
   * One switch for search engines: `OPEN` in `tools/world/index.js` (the owner decides). false = the second site is noindex and our pages do not mention it; true = both sites carry the same hreflang links (ours = English for India, theirs =
     English for everybody else). Then `build_all.js`, publish both, sitemap in Search Console.
-  * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start ask pages look`; `--live` = the real site).
+  * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start voice ask pages look`; `--live` = the real site), and `node tools/tests/_world_brain.check.mjs` (what its assistant answers; from disk).
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -295,7 +300,8 @@ node tools/tests/_print_help.check.js       # the help prints where it was writt
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_world.check.js --part us  # the tools as a visitor from another country sees them (us, de, gb, jp, page, ask, sums, use)
-node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, ask, pages, look; two at once)
+node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, voice, ask, pages, look; two at once)
+node tools/tests/_world_brain.check.mjs      # questions to the second site's assistant (from disk)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)

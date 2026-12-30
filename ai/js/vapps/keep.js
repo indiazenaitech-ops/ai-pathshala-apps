@@ -1,5 +1,6 @@
 /* Eight apps for every day that need no screen: notes, shopping list, money diary, phone book, reminder, letter, voice recorder, timer. How an app is made: ../vapps.js.
    Check: node tools/tests/_vapps.check.mjs */
+import { SITE } from '../own.js';
 
 /* what is kept on the device, with the way back: undo gives what was changed, or null */
 function shelf(h) {
@@ -45,13 +46,13 @@ function money(h) {
   const d = shelf(h), T = h.t, rs = h.money, say = x => T(x.in ? 'got' : 'spent', { a: rs(x.a) + (x.t ? ', ' + x.t : '') }), sum = (f, into) => d.v.filter(x => f(x) && !!x.in === into).reduce((n, x) => n + x.a, 0);
   /* the amount: the number next to "rupees", or else the last one that counts nothing else ("2 kg onions 60") */
   function parse(t) {
-    t = h.halves(t); const R = h.F.read(t); if (!R) return null; const N = R.map((x, i) => [x, i]).filter(([x]) => x.k === 'n' && x.v > 0); if (!N.length) return null; const near = N.find(([, i]) => (R[i + 1] && R[i + 1].k === 'rs') || (R[i - 1] && R[i - 1].k === 'rs')), free = N.filter(([, i]) => !(R[i + 1] && /^(u:|dozen|people|day|week|month|year)/.test(R[i + 1].k))), n = near || free[free.length - 1]; if (!n) return null;
+    t = h.halves(SITE ? SITE.cash(t, ' rs ') : t); const R = h.F.read(t); if (!R) return null; const N = R.map((x, i) => [x, i]).filter(([x]) => x.k === 'n' && x.v > 0); if (!N.length) return null; const near = N.find(([, i]) => (R[i + 1] && R[i + 1].k === 'rs') || (R[i - 1] && R[i - 1].k === 'rs')), free = N.filter(([, i]) => !(R[i + 1] && /^(u:|dozen|people|day|week|month|year)/.test(R[i + 1].k))), n = near || free[free.length - 1]; if (!n) return null;
     let day = h.today(); const when = R.filter(x => /^(dt|yest|yest2|kal|parso|today|w:\d)$/.test(x.k)); if (when.length) { let k = h.F.day(t, { past: true }); if (k > day && when.some(x => x.k[0] === 'w')) k -= 7; if (k <= day && k > day - 400) day = k; else when.length = 0; }
     const pay = h.within(t, 'wages'), got_ = h.within(pay ? h.without(t, [pay]) : t, 'got'), into = got_ && CAME.test(got_) && BILL.test(t) ? '' : got_; let what = h.without(t, [n[0].src, ...R.filter(x => x.k === 'rs').map(x => x.src), ...(day !== h.today() || when.some(x => x.k === 'today') ? when.filter(x => x.src).map(x => x.src) : []), into, pay]); what = [h.trim(h.trim(what, 'spent'), 'got'), pay].map((x, i) => (i || !pay || !(h.one(h.plain(x), 'got') || h.one(h.plain(x), 'spent')) ? x : '')).filter(Boolean).map((x, i, all) => (pay && i === all.length - 1 ? h.whole(t, x) : pay || BILL.test(t) ? x.split(' ').filter(y => !CAME.test(y)).join(' ') : x)).filter(Boolean).join(' '); return { d: day, a: Math.round(n[0].v * 100) / 100, t: what.replace(/[.।۔,]+$/, ''), in: !!into || (!!pay && !GAVE[h.lang].test(t)) };
   }
   /* "50 tea and 30 samosa", "tea 50 samosa 30": more than one thing in one sentence */
   function many(t) {
-    t = t.replace(/(\d),(?=\d\d)/g, '$1'); const one = parse(t); if (!one) return null; let parts = h.split(t); const R = h.F.read(t) || [];
+    if (SITE) t = SITE.cash(t, ' '); t = t.replace(/(\d),(?=\d\d)/g, '$1'); const one = parse(t); if (!one) return null; let parts = h.split(t); const R = h.F.read(t) || [];
     if (parts.length < 2 && !R.some(x => /^(u:|dozen|people|day|week|month|year|dt)/.test(x.k))) { const s = t.replace(/[₹]/g, ' ').trim(), a = s.match(/\D*[^\d\s]\D*\s\d+(?:\.\d+)?(?=\s|$)/g), b = s.match(/\d+(?:\.\d+)?\s+[^\d]+/g); parts = /^\D/.test(s) && /\d$/.test(s) ? a || [] : /^\d/.test(s) && /\D$/.test(s) ? b || [] : []; }
     const all = parts.length > 1 ? parts.map(parse) : []; if (all.length < 2 || !all.every(x => x && x.t)) return [one]; return all.map(x => ({ ...x, d: x.d === h.today() ? one.d : x.d }));
   }
@@ -66,7 +67,7 @@ function money(h) {
 
 /* ---------- phone book: a number is heard in parts, too, and always said back digit by digit ---------- */
 function phone(h) {
-  const d = shelf(h), T = h.t, say = n => n.replace(/^\+/, '').replace(/(\d{5})(?=\d)/g, '$1,').split('').join(' ').replace(/ ,/g, ','); let pend = null, now = null, dial = null;
+  const d = shelf(h), T = h.t, say = n => n.replace(/^\+/, '').replace(SITE ? /(\d{3})(?=\d{4})/g : /(\d{5})(?=\d)/g, '$1,').split('').join(' ').replace(/ ,/g, ','); let pend = null, now = null, dial = null;
   const is = p => { now = p; return T('p_is', { t: p.t, n: say(p.n) }); }, call = p => { now = p; dial = { n: p.n, at: Date.now() }; return T('p_touch', { t: p.t }); };
   function keep(p) { if (!p.t) { pend = p; return T('p_whose'); } if (p.n.length === 12 && p.n.startsWith('91')) p.n = '+' + p.n; pend = null; const old = d.v.find(x => h.plain(x.t) === h.plain(p.t)); now = { t: h.big(p.t), n: p.n }; d.put([...d.v.filter(x => x !== old), now], now.t); return T('p_kept', { t: now.t, n: say(now.n) }); }
   return {

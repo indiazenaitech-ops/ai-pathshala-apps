@@ -11,6 +11,7 @@
    action: { go:'explore', cat } | { go:'learn' } | { go:'more' } | { open:item } | { lang:'hi' } | { href } | { stop:true } */
 
 import { sound, ears } from './sound.js';
+import { SITE } from './own.js';
 
 const STOP = new Set(('हम्म अच्छा hmm two three four five six seven eight nine ten fifteen twenty thirty a an the i me my we our you your it its is am are was be been do does did can could will would should shall may to of for on in at by from with into and or but so if then than that this these those there here ' +
   'want wants need needs please help show give get got find make makes making create creating build let lets tool tools app apps free online website site some any thing something one which who what whats how when where why just like about using use used ' +
@@ -32,6 +33,7 @@ const SYN = {
   'पत्र': ['letter'], 'रिज्यूमे': ['resume'], 'नौकरी': ['resume'], 'गणित': ['math'], 'खर्च': ['budget', 'expense'], 'खर्चा': ['budget', 'expense'], 'हिसाब': ['hisab'], 'दूध': ['milk'], 'सोना': ['gold'], 'जमीन': ['land'], 'दुकान': ['shop'], 'खेल': ['games'], 'पीडीएफ': ['pdf'], 'जीएसटी': ['gst'],
   'किराए': ['rent'], 'किराया': ['rent'], 'किराये': ['rent'], kiraya: ['rent'], kiraye: ['rent'], 'क्विज': ['quiz'], 'परीक्षा': ['exam'], 'आवाज': ['voice'], 'बोलकर': ['voice'], 'टाइपिंग': ['typing'], 'ठगी': ['scam'], 'धोखा': ['scam'], 'उम्र': ['age'], 'पढ़ाई': ['study'], 'प्रतिशत': ['percentage']
 };
+if (SITE) Object.assign(SYN, SITE.same);        /* words that lead to another tool there */
 const SYNF = {}; Object.keys(SYN).forEach(k => { SYNF[fold(k)] = SYN[k]; });
 
 /* What people call each category. */
@@ -42,7 +44,7 @@ const CAT_WORDS = {
 };
 
 export function fold(s) {
-  return String(s || '').toLowerCase().replace(/[\u200b-\u200f\u2060-\u2069\ufeff]/g, '').normalize('NFC')
+  return (SITE ? SITE.read(String(s || '')) : String(s || '')).toLowerCase().replace(/[\u200b-\u200f\u2060-\u2069\ufeff]/g, '').normalize('NFC')
     .replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯٠-٩۰-۹]/g, d => { const c = d.charCodeAt(0); return String(c < 0x670 ? c - 0x660 : c < 0x700 ? c - 0x6f0 : (c - 0x966) % 0x80); })
     .replace(/[\u0d7a-\u0d7f]/g, c => ({ 'ൺ': 'ണ്', 'ൻ': 'ന്', 'ർ': 'ര്', 'ൽ': 'ല്', 'ൾ': 'ള്', 'ൿ': 'ക്' })[c])      /* two ways to write the same Malayalam letter */
     .replace(/٪/g, '%').replace(/٫/g, '.').replace(/٬/g, ',').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ۀہة]/g, 'ه').replace(/[\u064b-\u0652\u0670]/g, '')
@@ -117,12 +119,12 @@ function spoken(s) {
   /* "4 hazar 500", "2 lakh 5000": a smaller number right after it belongs to it, unless it counts something else (years, %, KB) */
   return s.replace(new RegExp('(\\d+(?:\\.\\d+)?)\\s*(' + UNIT_RE + ')\\s+(\\d{3,5})(?![\\d.]|\\s*(?:%|[/x×*+-]|(?:' + UNIT_RE + '|per ?cent|percentage|pratishat|years?|yrs?|saal|sal|months?|mahine|days?|din|minutes?|kb|mb|km|kg|साल|महीने|दिन|प्रतिशत)(?![\\p{L}\\p{M}])))', 'gu'), (m, a, u, b) => (+b < UNIT[u] ? String(+a * UNIT[u] + +b) : m));
 }
-function plain(s) { return spoken(fold(s).replace(/(\d),(?=\d)/g, '$1')).replace(/(\d),(?=\d)/g, '$1').replace(/(?:₹|\brs\.?|\binr\b|\brupees?\b|\brupaye\b|रुपये|रुपए|रु\.?(?![\p{L}\p{M}]))\s*/gu, ' ').replace(/\bper\s?cent(age)?\b|प्रतिशत|फीसदी|प[रर्]्?सेंट(ेज)?|\bpratishat\b/g, m => /age$|ेज$/.test(m) ? ' percentage ' : '%').replace(/\s+/g, ' ').trim()
+function plain(s) { return spoken(fold(SITE ? SITE.cash(s, ' ') : s).replace(/(\d),(?=\d)/g, '$1')).replace(/(\d),(?=\d)/g, '$1').replace(/(?:₹|\brs\.?|\binr\b|\brupees?\b|\brupaye\b|रुपये|रुपए|रु\.?(?![\p{L}\p{M}]))\s*/gu, ' ').replace(/\bper\s?cent(age)?\b|प्रतिशत|फीसदी|प[रर्]्?सेंट(ेज)?|\bpratishat\b/g, m => /age$|ेज$/.test(m) ? ' percentage ' : '%').replace(/\s+/g, ' ').trim()
   .replace(/^(?!.*\d\s*%)(.*?)%\s*(\d+(?:\.\d+)?)(?![\d.]|\s*(?:\/|marks?\b|अंक|of\b|is\b|out\b|ka\b|ke\b|me\b|mein\b|का|के|में))/, '$1$2%'); }      /* "percent 15" is 15% */
 function val(m, i) { return Number(m[i]) * (m[i + 1] ? UNIT[m[i + 1]] : 1); }
 function amounts(s) { const out = [], re = new RegExp(NUM, 'gu'); let m; while ((m = re.exec(s))) out.push(val(m, 1)); return out; }
-export function money(n) { const r = Math.round(n * 100) / 100; return '₹' + r.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 }); }
-function num(n) { return (Math.round(n * 1e6) / 1e6).toLocaleString('en-IN', { maximumFractionDigits: 6 }); }
+export function money(n) { if (SITE) return SITE.money(n); const r = Math.round(n * 100) / 100; return '₹' + r.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 }); }
+function num(n) { return (Math.round(n * 1e6) / 1e6).toLocaleString(SITE ? SITE.tag() : 'en-IN', { maximumFractionDigits: 6 }); }
 
 /* small arithmetic parser: + - * / ^ and brackets. No eval. */
 export function arithmetic(src) {
@@ -139,7 +141,7 @@ const MONTHS = [['jan', 'जनवरी'], ['feb', 'फरवरी'], ['mar', 
 function findDate(s) {
   let m = /\b(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4})\b/.exec(s), d, mo, y;
   const iso = m ? null : /\b((?:19|20)\d\d)[\/\-. ](\d{1,2})[\/\-. ](\d{1,2})\b/.exec(s);
-  if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; } else if (iso) { y = +iso[1]; mo = +iso[2]; d = +iso[3]; }
+  if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; if (SITE && SITE.mdy() && d <= 12) [d, mo] = [mo, d]; } else if (iso) { y = +iso[1]; mo = +iso[2]; d = +iso[3]; }
   else {
     const mi = t => MONTHS.findIndex(a => a.some(x => t.indexOf(x) === 0));
     if ((m = /(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([\p{L}\p{M}]{3,})\s+(\d{4})/u.exec(s)) && mi(m[2]) >= 0) { d = +m[1]; mo = mi(m[2]) + 1; y = +m[3]; }
@@ -185,16 +187,17 @@ function sums(raw, L, now) {
   const s = plain(raw), tool = (...a) => a.map(slug => ({ type: 'tool', slug }));
   const pct = new RegExp('(\\d+(?:\\.\\d+)?)\\s*%').exec(s);
 
-  if (/\bgst\b|जीएसटी/.test(s) && /\d/.test(s)) {
+  const levy = SITE ? pct && /\b(vat|gst|hst|tax|tip|gratuity)\b/.exec(s) : /\bgst\b|जीएसटी/.exec(s);        /* abroad: any tax or tip, when its percentage is said */
+  if (levy && /\d/.test(s)) {
     const rest = pct ? s.replace(pct[0], ' ') : s, am = amounts(rest);
     if (am.length === 1 && am[0] > 0) {
       const rate = pct ? Number(pct[1]) : 18, a = am[0], incl = /\b(remove|inclusive|including|included|exclude|excluding|reverse|hata|hatao|hatana|nikal|nikalo|ghatao|kam)\b|हटा|सहित|शामिल|समेत|बिना|निकाल|घटा|कम कर|\d\s*(me se|mein se|में से)(?=\s)/.test(s);
-      const items = tool('gst-calculator', 'gst-invoice-maker', 'quotation-maker');
+      const items = SITE ? tool(/^(tip|gratuity)$/.test(levy[0]) ? 'split-bill' : 'quotation-maker', 'percentage-calculator') : tool('gst-calculator', 'gst-invoice-maker', 'quotation-maker');
       if (incl) { const base = a / (1 + rate / 100); return { say: L.gstOut(rate, money(a), money(base), money(a - base), !pct), items }; }
-      const tax = a * rate / 100; return { say: L.gstAdd(rate, money(a), money(tax), money(a + tax), !pct), items };
+      const tax = a * rate / 100; return { say: L.gstAdd(rate, money(a), money(tax), money(a + tax), !pct, levy[0]), items };
     }
   }
-  if (/\bemi\b|\bloan\b|ईएमआई|लोन/.test(s) && pct) {
+  if ((/\bemi\b|\bloan\b|ईएमआई|लोन/.test(s) || (SITE && /\bmortgage\b/.test(s))) && pct) {
     const t = new RegExp('(\\d+(?:\\.\\d+)?)\\s*-?\\s*(years?|yrs?|saal|sal|साल|वर्ष|months?|mahine|महीने|माह)').exec(s);
     const am = amounts(s.replace(pct[0], ' ').replace(t ? t[0] : '\u0000', ' '));
     if (t && am.length >= 1 && am[0] >= 100) {
@@ -242,7 +245,7 @@ function indexOf(docs) {
     return 0;
   }
   return function search(q, said) {
-    const raw = words(fold(q).replace(/(\d)\s*(?:rupaye|rupees?|rs|रुपये|रुपए)(?![\p{L}\p{M}])/gu, '$1')).filter(w => !STOP.has(w) && (named.has(w) || !/^[\d.%+]+(kb|mb)?$/.test(w))).map(stem), uniq = [...new Set(raw)];
+    const raw = words(fold(SITE ? SITE.cash(q, ' ') : q).replace(/(\d)\s*(?:rupaye|rupees?|rs|रुपये|रुपए)(?![\p{L}\p{M}])/gu, '$1')).filter(w => !STOP.has(w) && (named.has(w) || !/^[\d.%+]+(kb|mb)?$/.test(w))).map(stem), uniq = [...new Set(raw)];
     if (!uniq.length) return [];
     const phrase = uniq.join(' '), size = uniq.reduce((n, w) => n + (!/^[a-z0-9]/.test(w) && !df.has(w) && !(said && said.has(w) && said.get(w).some(x => df.has(x))) ? .5 : 1), 0);      /* for "near": a word of the person's language that no tool knows says little */
     return docs.map(d => {
@@ -291,8 +294,15 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     }
     return out.join(' ').replace(/^(\d+) और (\d+)(?= (का जोड|को जोड|जोड|मिलाकर|मिला|कितन))/, '$1 + $2');
   }
+  /* the other site has fewer tools and pages: nothing may lead to what is not there */
+  function there(r, L) {
+    const ok = i => i.type !== 'tool' || bySlug.has(i.slug), a = r.action; r.items = (r.items || []).filter(ok); if (r.near) r.near = r.near.filter(ok); if (!a) return r;
+    if (a.lang) return { say: SITE.english, items: [] }; if (a.href === 'course.html') r.action = { go: 'explore', cat: 'learn-ai' }; else if (SITE.pages[a.go]) r.action = { href: SITE.pages[a.go] }; else if (/^(signin|schools|business)$/.test(a.go || '')) return { say: L.unknown, items: [], hint: true };
+    return r;
+  }
   /* English and Hindi: the rules first look at the question as it is. What they do not know is asked once more in known words (lang/hi-words.js) */
-  function ask(text, ctx) {
+  function ask(text, ctx) { return SITE ? there(askHere(text, ctx), strings.en) : askHere(text, ctx); }
+  function askHere(text, ctx) {
     const lang = strings[ctx.lang] ? ctx.lang : 'en', L = strings[lang], fact = facts && facts.answer(text, lang, Object.assign({ today: L.date, tool: w => (about = about || toolWords(apps.flatMap(a => [a.title.en, a.title[lang] || '', a.title.hi || '', a.tags || '']))).has(w) }, ctx)); if (fact) return fact;
     if (!L.words) text = digits(text); const first = answer(L.words ? inWords(text, L, lang) : { text, said: null }, lang, ctx);
     if (L.words || !hindi || first.sc === undefined) return first;
@@ -357,6 +367,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
       ['signin', /^(sign ?in|log ?in|my account|साइन इन|लॉग ?इन)$/], ['schools', /^for (schools?|principals)$|^(स्कूलों|स्कूल) के लिए$/], ['business', /^for (business|businesses|teams)$|^(बिजनेस|व्यापार) के लिए$/]].find(p => p[1].test(ps));
     if (page) return { say: L.opening, items: [], action: { go: page[0] } };
 
+    if (!SITE) {        /* the pages with lessons, forms, letters and charts are only on this site */
     /* "English sentences with Hindi meaning", "tamil ke vakya": the page with 456 lines in that language (/learn/) */
     if (is(/\b(sentences?|vaky?a|phrases)\b|वाक्य/) && !is(/\b(quiz|game|maker?|write|correct|grammar)\b|बनाओ/)) {
       const mine = FULL[lang], x = named.map(k => FULL[k]), to = x.find(k => k !== mine && !(k === 'hindi' && x.includes('english')));
@@ -405,6 +416,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
           ['body-parts/', /\bbody parts?\b|\bparts? of (the )?body\b|शरीर के (अंग|भाग)/], ['colours/', /\b(colou?rs?|rang(on)?)\b|रंग(ों)?( |$)/], ['days-and-months/', /\b(days|weekdays|months?|mahin[oae]n?)\b|महीनों|महीने|दिनों/]].find(x => x[1].test(s)) || [null])[0] : null;
       if (chart !== null) return { say: L.opening, items: [], action: { href: 'charts/' + chart, label: 'chart' } };
     }
+    }
 
     /* games for a team at work, on a call or in the office: the whole shelf (a game asked for by name is found further down) */
     if (!is(/\b(bingo|spy|race|secret|clue|quiz|poll|ludo|chess|carrom|sudoku|cricket|tambola|housie|score|charades|antakshari|drill|picker|names?)\b|बिंगो|जासूस|क्विज|लूडो|शतरंज|तंबोला|अंताक्षरी/)
@@ -413,7 +425,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     }
 
     /* moving around the site */
-    const nav = /\b(show|see|open|browse|go to|take me|all|list|explore|dikhao|kholo)\b|दिखाओ|खोलो|देखना|सभी/.test(s) || W.length <= 3;
+    const nav = /\b(show|see|open|browse|go to|take me|all|list|explore|start|begin|dikhao|kholo)\b|दिखाओ|खोलो|देखना|सभी/.test(s) || W.length <= 3;
     if (nav) {
       if (is(/\ball\b.*\b(tools|apps|cards)\b|^(browse|explore)( tools| the library)?$|\bsab\b.*(tool|app)|सभी (टूल|ऐप)/)) return { cue: 'explore', say: L.explore(apps.length), items: [], action: { go: 'explore' } };
       if (is(/^(show |see |open |go to |watch )?(me )?(the |all |your )?(videos?|lessons|वीडियो)( dikhao| दिखाओ)?$/)) return { say: L.learn, items: [], action: { go: 'learn' } };

@@ -86,6 +86,7 @@
   /* OWN: the world version at an address of its own. tools/build_world_site.js writes that site from these same files and puts its address here; in this repository it is always null.
      There: English only, no sign-in, and amounts in US dollars until a person chooses a country. */
   var OWN = null;
+  var OWNMENU = [['talk', '', 'Talk'], ['explore', '#explore', 'Explore'], ['learn', '#learn', 'Learn'], ['more', '#more', 'More']];
   if (OWN) { WORLD.dir = ''; WORLD.open = true; window.EDU_PAGE_LANG = 'en'; window.EDU_LANG_URLS = null; }
   var REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
   try {
@@ -280,7 +281,7 @@
     return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free|charts|forms|letters|speeches|calendar-2027|vedic-maths|learn)\//.test(f) ? to + f : null;
   }
   function pageHref(file, hash) {
-    var lang = state.lang; if (FRAME && lang === 'en' && file === 'index.html') { file = WORLD.dir; hash = ''; }
+    var lang = state.lang; if (FRAME && lang === 'en' && file === 'index.html') { file = WORLD.dir; if (!OWN) hash = ''; }
     if (location.protocol === 'file:') return ROOT + file + (/\/$/.test(file) ? 'index.html' : '') + '?lang=' + lang + (hash || '');
     var own = ownPath(file, lang);
     /* English pages have no language in their address: say it only for someone whose phone would show another one */
@@ -884,7 +885,10 @@
       return a;
     }
     var nav = null;
-    if (opts.nav === 'world') { document.body.classList.add('edu-site'); title.classList.add('edu-sr'); }        /* the start page of the world version: no menu, English only */
+    if (opts.nav === 'world') { document.body.classList.add('edu-site'); title.classList.add('edu-sr');        /* the start page of the world version: no menu, English only */
+      /* the site of its own: the written pages have the menu of its start page */
+      if (OWN) nav = el('nav', { class: 'edu-nav no-print', id: 'edu-nav', 'aria-label': 'Main' }, OWNMENU.map(function (x) { return el('a', { class: 'edu-nav-a', href: pageHref('index.html', x[1]), text: x[2] }); }));
+    }
     else if (opts.nav) {
       var here = opts.nav === true ? '' : opts.nav;
       var item = function (id, file, key) {
@@ -973,7 +977,9 @@
     document.body.appendChild(foot);
 
     /* The site's own pages on a phone: the same bar at the bottom as the home page has (apps have their own tabs, see paneInit). */
-    if (opts.nav !== 'world' && (opts.nav || /\/(guides|legal|press)\//.test(location.pathname))) {
+    if (OWN && opts.nav === 'world') {
+      document.body.appendChild(el('nav', { class: 'edu-dockbar no-print', id: 'edu-dockbar', 'aria-label': 'Main' }, OWNMENU.map(function (x) { return el('a', { class: 'edu-tab', href: pageHref('index.html', x[1]), html: icon(x[0]) }, el('span', { text: x[2] })); }))); document.body.classList.add('edu-docked');
+    } else if (opts.nav !== 'world' && (opts.nav || /\/(guides|legal|press)\//.test(location.pathname))) {
       var dock = el('nav', { class: 'edu-dockbar no-print', id: 'edu-dockbar', 'aria-label': t('brand') });
       [['home', 'index.html', 'pane_home'], ['explore', 'index.html', 'library', '#explore', 'apps'], ['course', 'course.html', 'nav_course'], ['learn', 'videos.html', 'nav_videos', '', 'videos'], ['more', 'index.html', 'pane_more', '#more']].forEach(function (d) {
         var a = el('a', { class: 'edu-tab', href: pageHref(d[1], d[3]), html: icon(d[0]) }, el('span', { 'data-i18n': d[2], text: t(d[2]) }));
@@ -1186,7 +1192,7 @@
      own help (every <details> right under <main> whose name says so, or anything marked data-edu-pane="how"); "Settings" = anything marked
      data-edu-pane="settings", on narrow screens only (on wide ones it stays beside the tool); "More" = related tools, about, page links.
      On a phone a tab covers the tool, which stays as it is underneath; on a wide screen it opens beside it. */
-  var ICONS = { home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', tool: 'M5 5h14v14H5zM5 9.500h14M9.500 9.500V19', how: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.800v.1',
+  var ICONS = { talk: 'M4 5.5h16v10.5h-9L6.5 20v-4H4z', home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', tool: 'M5 5h14v14H5zM5 9.500h14M9.500 9.500V19', how: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.800v.1',
     settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 7m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0', more: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', fullx: 'M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5', close: 'M6 6l12 12M18 6 6 18',
     learn: 'M3 5h18v14H3zM10 9l5 3-5 3z', course: 'M12 4 2 9l10 5 10-5zM6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500', explore: 'M8 4h8v16H8zM5 6.500v11M2.500 8.500v7M19 6.500v11M21.500 8.500v7' };
   function icon(name) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>'; }

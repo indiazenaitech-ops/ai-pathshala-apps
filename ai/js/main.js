@@ -4,6 +4,7 @@ import { STR, SHELVES, FONTS, addLang, isolate } from './strings.js';
 import { createVoice, RECORDED } from './voice.js';
 import { createPages, PAGES } from './pages.js';
 import { tongueHere, allowed } from './place.js';
+import { SITE } from './own.js';
 /* the same places on the device as shared/edu.js: the chosen language, and "My tools" */
 const edu = { get(k) { try { return localStorage.getItem('edu.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('edu.' + k, v); } catch (e) { } }, list(k) { try { const a = JSON.parse(edu.get('my.' + k)); return Array.isArray(a) ? a : []; } catch (e) { return []; } } };
 
@@ -18,8 +19,8 @@ function setMotion(on) { edu.set('motion', on ? 'on' : 'off'); location.reload()
 const HERE = new URL('../', import.meta.url);        /* the ai/ folder */
 let lang = document.documentElement.lang || 'en';        /* each language has its own address */
 /* the two languages this page changes between in place: English and its own (Hindi on the English page). Any other one is a page to open */
-const PAIR = ['en', lang === 'en' ? 'hi' : lang], OWN = PAIR[1];
-const speak = l => { edu.set('lang', l); if (PAIR.includes(l)) return false; location.href = '/' + l + '/'; return true; };
+const PAIR = SITE ? ['en'] : ['en', lang === 'en' ? 'hi' : lang], OWN = PAIR[PAIR.length - 1], BRAND = SITE ? SITE.name : 'AI Pathshala';
+const speak = l => { if (SITE) return true; edu.set('lang', l); if (PAIR.includes(l)) return false; location.href = '/' + l + '/'; return true; };
 /* "I use a screen reader": the page keeps its own voice off, leaves the 3D world out (the tools are a plain list) and moves the focus to what is new */
 let reader = keep.get('reader', '') === '1'; if (reader) body.classList.add('no3d');
 let loud = !reader && keep.get('sound', '1') === '1', gated = false, introOn = false, view = 'talk', state = 'idle', last = [], shown = [], lastQuery = '', lastSaid = null, frontAt = 0, talking = false, job = 0;
@@ -27,7 +28,7 @@ let scene = null, brain = null, apps = [], videos = [], bySlug = new Map(), byVi
 const L = () => STR[lang], base = () => (lang === 'en' ? '/' : '/' + lang + '/');
 /* a category is a card too (type 'cat'): its topic page, for whoever opens it as a link, and its picture */
 const HUB = { 'learn-ai': 'learn-ai', everyday: 'everyday-tools', business: 'business-tools', marketing: 'marketing-tools', 'teacher-tools': 'teacher-tools', 'study-skills': 'study-tools', math: 'maths-tools', science: 'science-labs', coding: 'coding-practice', languages: 'language-learning', data: 'data-tools', 'digital-safety': 'online-safety', games: 'games', team: 'team-games' };
-const href = it => it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/';
+const href = it => it.type === 'cat' && SITE ? '#explore/' + it.cat : it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/';
 const name = it => it.type === 'cat' ? L().cats[it.cat] : it.type === 'video' ? byVid.get(it.id).title : bySlug.get(it.slug).title[lang];
 
 /* ---------- data ---------- */
@@ -36,7 +37,7 @@ const within = (p, ms, instead) => Promise.race([p, new Promise((ok, no) => setT
 const twice = get => within(get(), 12000).catch(() => new Promise(r => setTimeout(r, 1200)).then(() => within(get(), 30000)));
 function catalog(l) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/catalog/' + l + '.js'; s.onload = () => ok(window.EDU_CAT); s.onerror = no; document.head.append(s); }); }
 async function load() {
-  const [en, own, list] = await Promise.all([twice(() => catalog('en')), twice(() => catalog(OWN)), twice(() => fetch(new URL('data/videos.json', HERE)).then(r => r.json())).catch(() => [])]), H = new Map(own.apps.map(a => [a.s, a]));       /* both catalogs fill the same variable; each is read the moment its own script has run */
+  const [en, own, list] = await Promise.all([twice(() => catalog('en')), SITE ? null : twice(() => catalog(OWN)), twice(() => fetch(new URL('data/videos.json', HERE)).then(r => r.json())).catch(() => [])]), H = new Map((own || en).apps.map(a => [a.s, a]));       /* both catalogs fill the same variable; each is read the moment its own script has run */
   apps = en.apps.map(a => { const h = H.get(a.s) || a; return { slug: a.s, cat: a.c, title: { en: a.t, [OWN]: isolate(h.t, OWN) }, desc: { en: a.d, [OWN]: isolate(h.d, OWN) }, tags: a.k + ' ' + h.k }; });
   bySlug = new Map(apps.map(a => [a.slug, a]));
   videos = list.filter(v => !v.from || Date.parse(v.from) <= Date.now()); byVid = new Map(videos.map(v => [v.id, v]));
@@ -46,15 +47,15 @@ async function load() {
 /* everyday questions the page answers itself: tomorrow's date, Diwali, 5 km in miles, helplines (facts.js). A moment after everything else, or as soon as somebody asks something */
 function facts() {
   return facts.on || (facts.on = Promise.all([import('./facts.js'), ...PAIR.map(l => Promise.all([import('./facts/' + l + '.js'), fetch(new URL('data/facts-' + l + '.json', HERE)).then(r => r.json())]))]).then(([m, ...all]) => {
-    const langs = {}; all.forEach(([w, data], i) => { const s = STR[PAIR[i]]; langs[PAIR[i]] = Object.assign(m.fromWords(s), w.default, { data }); });
+    const langs = {}; all.forEach(([w, data], i) => { if (SITE) SITE.facts(w.default, data); const s = STR[PAIR[i]]; langs[PAIR[i]] = Object.assign(m.fromWords(s), w.default, { data }); });
     facts.got = m.createFacts(langs); if (brain) brain.facts(facts.got); return facts.got;
   }).catch(() => { facts.on = null; return null; }));
 }
 /* the table of spoken Hindi (32 KB): at once on the Hindi page, on the English page when somebody speaks or asks something the rules do not know */
-let table = null; const hindi = () => table || (table = L().words ? Promise.resolve() : import('./lang/hi-words.js').then(m => brain.learn(m.default)).catch(() => { table = null; }));
+let table = null; const hindi = () => table || (table = L().words || SITE ? Promise.resolve() : import('./lang/hi-words.js').then(m => brain.learn(m.default)).catch(() => { table = null; }));
 /* the language the microphone listens in: the page's own, or the other one the person chose with the button */
 let ear = ''; const tongue = () => ear || lang, other = () => (ear ? lang : lang === 'en' ? 'hi' : 'en');
-function retry() { const l = other(); return [button(L().ui.again, 'hot again', () => mic()), button(STR[l].ui.speak_in, 'quiet other', () => { ear = l === lang ? '' : l; mic(); })]; }
+function retry() { const l = other(), once = button(L().ui.again, 'hot again', () => mic()); return SITE ? [once] : [once, button(STR[l].ui.speak_in, 'quiet other', () => { ear = l === lang ? '' : l; mic(); })]; }
 /* what a card shows */
 function info(it) {
   if (it.type === 'cat') return { type: 'cat', cat: it.cat, title: name(it), desc: '', note: L().ui.list_h(shelves.find(s => s.cat === it.cat).items.length), icon: '/shared/img/hub3d/' + HUB[it.cat] + '.webp', open: L().ui.open };
@@ -124,11 +125,13 @@ const heard = [];
 
 /* ---------- opening: a browser stays silent until the page is touched, so the first thing is one button ---------- */
 const met = { get now() { try { return sessionStorage.getItem('aip.agent.on') === '1'; } catch (e) { return false; } }, set() { try { sessionStorage.setItem('aip.agent.on', '1'); } catch (e) { } } };
-function introKey() { const h = new Date().getHours(); return keep.get('met', '') ? 'back' : 'intro_' + (h < 5 ? 'late' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'); }
+function introKey() { const h = new Date().getHours(); return keep.get('met', '') ? 'back' : SITE ? 'hello' : 'intro_' + (h < 5 ? 'late' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'); }
 function gate() {
   gated = true; body.classList.add('gate'); body.classList.remove('answered'); $('#you').hidden = true; tries(false); write(L().ui.gate_h); const acts = $('#acts'); acts.textContent = '';
-  acts.append(button(L().ui.start, 'hot go', () => begin(true)), button(L().ui.start_quiet, 'quiet', () => begin(false))); if (firstTime()) acts.append(button(L().ui.loc, 'quiet loc', () => byPlace(x => { write(x); tell(x); }))); if (offer) acts.append(mover()); measure();
+  acts.append(button(L().ui.start, 'hot go', () => begin(true)), button(L().ui.start_quiet, 'quiet', () => begin(false))); const near = SITE && SITE.offer(); if (near) acts.append(button(near.label, 'quiet loc', () => country(near.c, x => { gate(); write(x); tell(x); }))); if (!SITE && firstTime()) acts.append(button(L().ui.loc, 'quiet loc', () => byPlace(x => { write(x); tell(x); }))); if (offer) acts.append(mover()); measure();
 }
+/* the other site: a country instead of a language. Its money, numbers and dates, kept on this device for every tool */
+function country(code, say) { const t = SITE.choose(code); if (t) say(t); }
 /* the language of the place: only when it is asked for, and worked out on this device (place.js). Then it is remembered like any other choice */
 async function byPlace(tell, quiet) {
   tell(L().ui.loc_wait); let l = ''; try { l = await tongueHere(); } catch (e) { }
@@ -198,22 +201,22 @@ const talkOnly = () => coming || (coming = import('./talk.js').then(m => only = 
 let ready = Promise.resolve(), listing = false, page = '', back = false;       /* back: arriving by the browser's Back button or an address, not by a tap */
 const titleNow = () => body.dataset['title' + lang[0].toUpperCase() + lang[1]], still = () => document.hidden || listing || reader || view === 'page' || view === 'voice';
 const pages = createPages({ box: $('#v-page'), L, lang: () => lang, base, apps: () => apps, title: s => bySlug.get(s).title[lang], href: s => base() + 'apps/' + s + '/', go: (v, x) => go(v, x) });
-function showPage(o) { const id = page; pages.show(id, o).then(t => { if (t && page === id) document.title = t + ' | AI Pathshala'; }); }
+function showPage(o) { const id = page; pages.show(id, o).then(t => { if (t && page === id) document.title = t + ' | ' + BRAND; }); }
 function arrive() { back = true; go(location.hash.slice(1) || 'talk'); back = false; }
 function go(v, cat) {
   const deep = /^explore\/([\w-]+)$/.exec(v); if (deep) { v = 'explore'; cat = deep[1]; } if (v === 'explore' && shelves.length && !shelves.some(s => s.cat === cat)) cat = '';        /* #explore: the categories, #explore/math: the tools of one */
   const said = /^voice\/(\w+)$/.exec(v); if (said) { v = 'voice'; cat = said[1]; }        /* #voice/notes: one of the apps without a screen (vapps.js) */
-  const tongues = v === 'languages'; if (tongues) v = 'more'; const was = page; page = PAGES.includes(v) ? v : ''; if (page) v = 'page';
+  const tongues = v === 'languages' || (!!SITE && v === 'country'); if (tongues) v = 'more'; const was = page; page = PAGES.includes(v) ? v : ''; if (page) v = 'page';
   if (v === 'explore' && (!scene || reader) && body.classList.contains('no3d')) v = 'list';          /* no 3D here: the list is the library */
   const list = v === 'list'; if (list) v = 'explore'; if (!['talk', 'explore', 'learn', 'more', 'page', 'voice'].includes(v)) v = 'talk'; const from = view; view = v;
   if (list !== listing) { listing = list; body.classList.toggle('listing', list); } if (reading && (v !== 'explore' || list)) hush(); if (scene) scene.pause(still()); body.dataset.view = v;
   ['talk', 'explore', 'learn', 'more', 'page', 'voice'].forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('[data-go]').forEach(a => a.dataset.go === (page ? 'more' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const mark = '#' + (tongues ? 'languages' : page || (list ? 'list' : v === 'explore' && cat ? 'explore/' + cat : v === 'voice' && typeof cat === 'string' && cat ? 'voice/' + cat : v)); if (location.hash !== mark && !(mark === '#talk' && !location.hash)) history[back || (/^#explore\//.test(mark) && /^#explore\//.test(location.hash)) ? 'replaceState' : 'pushState'](null, '', mark);        /* never a new step for the first view or for Back: Back must lead out of the page */
+  const mark = '#' + (tongues ? (SITE ? 'country' : 'languages') : page || (list ? 'list' : v === 'explore' && cat ? 'explore/' + cat : v === 'voice' && typeof cat === 'string' && cat ? 'voice/' + cat : v)); if (location.hash !== mark && !(mark === '#talk' && !location.hash)) history[back || (/^#explore\//.test(mark) && /^#explore\//.test(location.hash)) ? 'replaceState' : 'pushState'](null, '', mark);        /* never a new step for the first view or for Back: Back must lead out of the page */
   if (v !== 'talk' && gated) { ungate(); home(); } if (v !== 'talk' && introOn) home();
   if (v !== 'talk' && state === 'listening') { voice.stopListening(); setState('idle'); }
   if (list) fromHall = !cat && hall; else if (v === 'explore') { hall = !cat; $('#x-up').hidden = $('#x-down').hidden = hall; if (scene) { if (hall) scene.showHall(); else scene.showShelf(shelves.findIndex(s => s.cat === cat)); } }
   if (scene) scene.setMode(v === 'explore' ? 'explore' : 'talk');
-  if (v === 'voice' && from !== v) { keep.set('voice', '1'); job++; voice.hush(); document.title = L().ui.only + ' | AI Pathshala'; $('#only').focus({ preventScroll: true }); talkOnly().then(t => { if (view !== 'voice') return; if (t) t.enter(cat === true, typeof cat === 'string' ? cat : ''); else go('talk'); }); } else if (said && only) only.want(cat);
+  if (v === 'voice' && from !== v) { keep.set('voice', '1'); job++; voice.hush(); document.title = L().ui.only + ' | ' + BRAND; $('#only').focus({ preventScroll: true }); talkOnly().then(t => { if (view !== 'voice') return; if (t) t.enter(cat === true, typeof cat === 'string' ? cat : ''); else go('talk'); }); } else if (said && only) only.want(cat);
   if (from === 'voice' && v !== from) { keep.set('voice', ''); if (only) only.quiet(); if (!page) document.title = titleNow(); if (!scene && !reader && brain) world().then(() => { setLang(lang, true); if (view === 'explore' && !listing) go('explore', cat); }); }
   if (page) showPage({ back, at: cat }); else if (was) { pages.close(); $('#v-page').textContent = ''; document.title = titleNow(); }
   if (v === 'more') { mine(); pages.warm(); $('#v-more').scrollTop = tongues ? $('#m-langs').getBoundingClientRect().top - $('#v-more').getBoundingClientRect().top - 24 : 0; if (tongues && !back) $('#langs-h').focus({ preventScroll: true }); }
@@ -287,11 +290,11 @@ const count = () => apps.length || Number(body.dataset.n);
 function setLang(l, silent) {
   if (l !== lang) { edu.set('lang', l); ear = ''; } lang = l; if (RECORDED.includes(l)) voice.loadClips(); voice.loadTools(l); $('#replay').parentNode.hidden = !RECORDED.includes(l); document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr'; if (!page) document.title = titleNow(); $('#site-h').textContent = $('#site-h').dataset[l]; topics(); mine(); seen();
   if (location.pathname !== base()) history.replaceState(history.state, '', base() + location.search + location.hash); document.documentElement.lang = l; $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-  $$('[data-t]').forEach(e => { e.textContent = L().ui[e.dataset.t].replace('{n}', count()); }); [...$('#faq').children].forEach((d, i) => { d.children[0].textContent = L().faq[i][0]; d.children[1].textContent = L().faq[i][1].replace('{n}', count()); }); $$('[data-page]').forEach(a => { a.href = base() + a.dataset.page; }); $('#guides').href = '/guides/' + (l === 'en' ? '' : l + '/');
+  $$('[data-t]').forEach(e => { e.textContent = L().ui[e.dataset.t].replace('{n}', count()); }); [...$('#faq').children].forEach((d, i) => { d.children[0].textContent = L().faq[i][0]; d.children[1].textContent = L().faq[i][1].replace('{n}', count()); }); $$('[data-page]').forEach(a => { a.href = base() + a.dataset.page; }); const more = $('#guides'); if (more) more.href = '/guides/' + (l === 'en' ? '' : l + '/');
   $('#send').setAttribute('aria-label', L().ui.send); $('#x-prev').setAttribute('aria-label', L().ui.prev); $('#x-next').setAttribute('aria-label', L().ui.next); $('#x-up').setAttribute('aria-label', L().ui.up); $('#x-down').setAttribute('aria-label', L().ui.down); $('#x-say').setAttribute('aria-label', L().ui.hear); $('#x-say').title = L().ui.hear; $('#stage-explore').setAttribute('aria-label', L().ui.explore);
   $('#q').setAttribute('aria-label', L().ui.placeholder); $('#only').setAttribute('aria-label', L().ui.only_touch); $('#v-voice').setAttribute('aria-label', L().ui.only); soundLabel(); themeLabel(); setState(state);
   const box = $('#shelves'); box.textContent = ''; shelves.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = L().cats[s.cat]; b.style.setProperty('--c', looks[s.cat] || '#a9abb2'); b.setAttribute('aria-pressed', String(i === floorNow && (listing || !hall))); b.onclick = () => listing ? toShelf(i) : go('explore', s.cat); box.append(b); });
-  const ol = $('#lessons'); ol.textContent = ''; videos.filter(v => v.min).sort((a, b) => (b.lang === l) - (a.lang === l)).forEach(v => { const li = document.createElement('li'), a = link({ type: 'video', id: v.id }, ''), th = document.createElement('span'), im = document.createElement('img'), m = document.createElement('i'), t = document.createElement('b'); th.className = 'th'; im.loading = 'lazy'; im.width = 320; im.height = 180; im.alt = ''; im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; m.textContent = L().ui.min(v.min); t.textContent = v.title; t.lang = v.lang; t.dir = 'auto'; th.append(im, m); a.append(th, t); li.append(a); ol.append(li); });
+  const ol = $('#lessons'); ol.textContent = ''; videos.filter(v => v.min).sort((a, b) => (b.lang === l) - (a.lang === l)).forEach(v => { const li = document.createElement('li'), a = link({ type: 'video', id: v.id }, ''), th = document.createElement('span'), im = document.createElement('img'), m = document.createElement('i'), t = document.createElement('b'); th.className = 'th'; im.loading = 'lazy'; im.width = 320; im.height = 180; im.alt = ''; im.onerror = () => im.remove(); im.src = SITE ? SITE.thumb(v.id) : 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; m.textContent = L().ui.min(v.min); t.textContent = v.title; t.lang = v.lang; t.dir = 'auto'; th.append(im, m); a.append(th, t); li.append(a); ol.append(li); });
   if (scene) scene.relabel(); if (centre && centre.type === 'cat') onCentre(0, shelves.findIndex(x => x.cat === centre.cat), centre); else if (centre) { const s = shelves.findIndex(x => x.items.some(i => i.slug === centre.slug)); onCentre(s, shelves[s].items.findIndex(i => i.slug === centre.slug), centre); }
   if (listing) { const c = shelves[floorNow]; showList(c && c.cat); }
   if (page) showPage({ keep: true });
@@ -370,7 +373,7 @@ let looks = {}, built = null; const world = () => built || (built = build()); as
   const asked = new URLSearchParams(location.search), question = (asked.get('q') || '').slice(0, 200).trim();
   if (asked.has('q') || asked.has('lang') || asked.has('cards') || location.pathname !== base()) { asked.delete('q'); asked.delete('lang'); asked.delete('cards'); const s = asked.toString(); history.replaceState(null, '', base() + (s ? '?' + s : '') + location.hash); }
   $$('#m-langs a').forEach(a => a.addEventListener('click', e => { const l = a.hreflang; if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.removeItem('aip.home'); } catch (x) { } e.preventDefault(); if (!speak(l) && l !== lang) setLang(l, true); }));
-  $('#loc').onclick = () => byPlace(t => { $('#loc-note').textContent = t; });
+  if (SITE) { const box = $('#m-country'), note = $('#loc-note'); SITE.fill(box); box.onchange = () => { note.textContent = SITE.looks(box.value); }; note.textContent = SITE.looks(box.value); $('#loc').onclick = () => country(box.value, t => { note.textContent = t; }); } else $('#loc').onclick = () => byPlace(t => { $('#loc-note').textContent = t; });
   $('#more-langs').addEventListener('click', e => { e.preventDefault(); go('languages'); });
   if (!location.hash && !question && keep.get('voice', '') === '1') history.replaceState(null, '', '#voice'); if (location.hash === '#voice') arrive();
   const fontsIn = Promise.race([Promise.all(PAIR.flatMap(l => ['700 40px', '450 32px'].map(f => document.fonts.load(f + ' "' + FONTS[l] + '"', STR[l].ui.start)))), new Promise(r => setTimeout(r, 2500))]).catch(() => { });

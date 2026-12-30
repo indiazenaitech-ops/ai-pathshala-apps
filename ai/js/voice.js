@@ -2,6 +2,7 @@
    device's own voice for what cannot be recorded in advance, such as the answer to a sum, and for the ten languages without
    recordings. The talk-only screen has its own recordings in all 12 languages, joined word by word: clips.js. */
 import { STR } from './strings.js';
+import { SITE } from './own.js';
 /* the languages with recorded lines in ai/voice/ */
 export const RECORDED = ['en', 'hi'];
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -58,7 +59,7 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
     if (!SR) { on.problem('none'); return; }
     stopListening(); hush();
     const r = rec = new SR(); let all = [], failed = false, wait = 0; const most = r => setTimeout(() => { if (rec === r) finish(); }, 25000);
-    r.lang = lang === 'pa' ? 'pa-Guru-IN' : lang + '-IN'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = !PHONE;
+    r.lang = SITE ? SITE.ear() : lang === 'pa' ? 'pa-Guru-IN' : lang + '-IN'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = !PHONE;
     let end = 0; r.onstart = () => { on.state('listening'); end = most(r); };      /* other people talking must not keep the microphone open for ever */
     r.onresult = e => { if (rec !== r) return; all = guesses(e.results); on.interim(all[0] || ''); on.beat(); clearTimeout(wait); if (r.continuous && all.length) wait = setTimeout(() => { if (rec === r) finish(); }, e.results[e.results.length - 1].isFinal ? PAUSE : PAUSE * 1.7); };
     r.onspeechstart = () => on.beat();
@@ -73,15 +74,15 @@ export function createVoice(on) {   /* on: { interim(text), final(text, other gu
   function finish() { if (rec) try { rec.stop(); } catch (e) { } }
 
   function pickVoice(lang) {
-    const want = lang === 'en' ? ['en-us', 'en-gb', 'en-in', 'en'] : [lang + '-in', lang + '-', lang === 'pa' ? 'pa-guru' : lang + '_'], n = v => v.lang.toLowerCase().replace('_', '-');
+    const want = SITE ? [SITE.ear().toLowerCase(), 'en-us', 'en-gb', 'en'] : lang === 'en' ? ['en-us', 'en-gb', 'en-in', 'en'] : [lang + '-in', lang + '-', lang === 'pa' ? 'pa-guru' : lang + '_'], n = v => v.lang.toLowerCase().replace('_', '-');
     for (const w of want) { const m = voices.filter(v => n(v).indexOf(w) === 0 || n(v) === lang); if (m.length) return m.find(v => /natural|online|google/i.test(v.name)) || m[0]; }
     return null;
   }
   /* signs and numbers the way a voice should read them */
-  const aloud = (text, lang) => text.replace(/₹\s?([\d,.]*\d)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / ');
+  const aloud = (text, lang) => (SITE ? SITE.aloud(text) : text).replace(/₹\s?([\d,.]*\d)/g, '$1 ' + STR[lang].rupees).replace(/(\d),(?=\d)/g, '$1').replace(/×/g, ' ' + STR[lang].times + ' ').replace(/[\u2066-\u2069]/g, '').replace(/÷/g, ' / ');
   /* ---- the talk-only screen (talk.js) ---- */
   /* the recorded voice (clips.js) when everything in the text is recorded and there within `wait`; else the whole text in the device's own voice. o: { rate, line: a tool's recorded line, own: never the recorded voice where the device has one, done, none: nothing on this device can say it } */
-  let joined = null, url = ''; const clips12 = () => joined || (joined = import('./clips.js').then(m => m.createClips(async l => { const s = await import('./strings.js'); return STR[l] || s.addLang(l); })).catch(() => { joined = null; return null; }));
+  let joined = null, url = ''; const clips12 = () => joined || (joined = SITE ? Promise.resolve(null) : import('./clips.js').then(m => m.createClips(async l => { const s = await import('./strings.js'); return STR[l] || s.addLang(l); })).catch(() => { joined = null; return null; }));
   const thrifty = () => !!(navigator.connection && navigator.connection.saveData);        /* data saver: only where the device has no voice of its own */
   async function tell(text, lang, o = {}) {
     hush(); const id = ++turn, w = way(lang), b = w === 'own' && (o.own || thrifty()) ? null : await Promise.race([clips12().then(c => c && c.make(text, lang, o.line)).catch(() => null), new Promise(r => setTimeout(r, w === 'own' ? 2600 : 9000, null))]); if (id !== turn) return;
