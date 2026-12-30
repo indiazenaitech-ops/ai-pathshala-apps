@@ -4,11 +4,16 @@
    (scheduled premieres). Used by index.html (#videos, latest few) and videos.html (all, with a language filter).
      EDUVideos.render(box, { limit: 3, filter: true|false })
    To add a video: put it at the TOP of VIDEOS (newest first). Titles are shown as published on YouTube.
-   cat = its group (CATS below: claude canva notebook how safe study work), s: 1 = a Short (upright card), min = length of a
+   cat = its group (CATS below: chat claude canva notebook how safe study work), s: 1 = a Short (upright card), min = length of a
    full lesson, app = the slug of the site tool it shows (adds an "Open this tool" link). */
 (function () {
   'use strict';
   var VIDEOS = [
+    {"id": "8HWKBHtCyKY", "lang": "en", "cat": "study", "date": "2026-12-29", "s": 1, "title": "One free website for students, teachers and parents | Learn AI, study, play"},
+    {"id": "lt3y1n3rfhU", "lang": "hi", "cat": "study", "date": "2026-12-29", "s": 1, "title": "छात्र, टीचर और माता-पिता के लिए एक मुफ़्त वेबसाइट | AI सीखें, पढ़ें, खेलें"},
+    {"id": "8RGcRk4XzTs", "lang": "hi", "cat": "how", "date": "2026-12-29", "min": 11, "title": "LLM क्या है? अपने लैपटॉप पर अपना AI मॉडल बनाइए | LLM Explained in Hindi, ₹0"},
+    {"id": "4xAInsL3n0I", "lang": "hi", "cat": "chat", "date": "2026-12-26", "min": 19, "title": "Teachers के लिए ChatGPT Full Course in Hindi | 20 काम, मुफ़्त, बिना लॉग इन"},
+    {"id": "f3lClaHc5Mc", "lang": "hi", "cat": "chat", "date": "2026-12-25", "min": 12, "title": "ChatGPT Full Course in Hindi | 12 असली काम, बिना अकाउंट, मुफ़्त"},
     {"id": "jC-kTgY3iQ8", "lang": "en", "cat": "how", "date": "2026-12-09", "s": 1, "title": "5 internet myths, busted"},
     {"id": "947p-liQpjA", "lang": "en", "cat": "how", "date": "2026-12-08", "s": 1, "title": "The AI that nearly invited Mum"},
     {"id": "-mwQc72V9NU", "lang": "en", "cat": "how", "date": "2026-12-08", "s": 1, "title": "4 GPS myths, busted"},
@@ -58,15 +63,23 @@
     {"id": "YAZQyCXMV7c", "lang": "hi", "cat": "work", "date": "2026-10-17", "s": 1, "app": "salary-tax-calculator", "title": "12 लाख CTC, हाथ में कितना आएगा? इन-हैंड सैलरी और टैक्स 💰"},
     {"id": "xnM67svTCTE", "lang": "en", "cat": "notebook", "date": "2026-10-17", "s": 1, "title": "Podcast and video overviews | Gemini Notebook (NotebookLM) lesson 5"},
     {"id": "wUJCdjSrFzg", "lang": "hi", "cat": "work", "date": "2026-10-16", "s": 1, "app": "resume-builder", "title": "नौकरी वाला रिज़्यूमे / CV, फ़ोन पर, मुफ़्त PDF | 5 टेम्पलेट 📄"},
+    {"id": "lh8JBOt5XU4", "lang": "en", "cat": "notebook", "date": "2026-10-16", "s": 1, "title": "Mind map, flashcards, quiz | Gemini Notebook (NotebookLM) lesson 4"},
     {"id": "nb7WzK6M7qk", "lang": "hi", "cat": "work", "date": "2026-10-15", "s": 1, "app": "upi-qr-standee", "title": "दुकान का UPI QR स्टैंडी, मिनटों में, मुफ़्त | प्रिंट कीजिए 🧾"},
-    {"id": "j4-PxTIPgyc", "lang": "en", "cat": "notebook", "date": "2026-10-14", "title": "Google's FREE AI Study Tool: Gemini Notebook (NotebookLM) Full Tutorial for Beginners"},
+    {"id": "zaIiBAvlGrY", "lang": "en", "cat": "notebook", "date": "2026-10-15", "s": 1, "title": "Add your notes and sources | Gemini Notebook (NotebookLM) lesson 2"},
+    {"id": "IegDNeRaXTI", "lang": "en", "cat": "notebook", "date": "2026-10-15", "s": 1, "title": "Ask questions, get proof | Gemini Notebook (NotebookLM) lesson 3"},
+    {"id": "kT606_k5GQo", "lang": "en", "cat": "notebook", "date": "2026-10-15", "s": 1, "title": "First look at Gemini Notebook | Gemini Notebook (NotebookLM) lesson 1"},
+    {"id": "j4-PxTIPgyc", "lang": "en", "cat": "notebook", "date": "2026-10-14", "min": 11, "title": "Google's FREE AI Study Tool: Gemini Notebook (NotebookLM) Full Tutorial for Beginners"},
     {"id": "eeuw_9S93-M", "lang": "hi", "cat": "study", "date": "2026-10-14", "s": 1, "app": "flashcards", "title": "पढ़ाई याद नहीं रहती? फ़्लैशकार्ड से पक्का याद कीजिए 🧠"},
     {"id": "LoIBTqsMoSg", "lang": "hi", "cat": "work", "date": "2026-10-13", "s": 1, "app": "pdf-merge-split", "title": "कई PDF को एक बनाइए, फ़ोन पर, बिना अपलोड | मुफ़्त ऐप 📑"},
     {"id": "u0MI84ZOxJM", "lang": "hi", "cat": "study", "date": "2026-10-12", "s": 1, "app": "ai-around-us", "title": "डिजिटल तराज़ू AI है या नहीं? खेल-खेल में AI समझिए 🤖"},
-    {"id": "4-0LiXppkaQ", "lang": "en", "cat": "canva", "date": "2026-10-11", "title": "Canva for FREE: Full Beginner Tutorial (Templates, Canva AI, Download)"},
+    {"id": "4-0LiXppkaQ", "lang": "en", "cat": "canva", "date": "2026-10-11", "min": 11, "title": "Canva for FREE: Full Beginner Tutorial (Templates, Canva AI, Download)"},
     {"id": "FaFck1qEMJc", "lang": "hi", "cat": "work", "date": "2026-10-11", "s": 1, "app": "festival-poster-maker", "title": "त्योहार का पोस्टर, अपनी दुकान के नाम से | मुफ़्त ऐप 🪔"},
+    {"id": "I2tkJeflmWw", "lang": "hi", "cat": "chat", "date": "2026-10-11", "min": 7, "title": "AI से PPT कैसे बनाएँ, बिल्कुल फ्री! 1 मिनट में पूरा प्रेजेंटेशन, हिंदी में | Google Gemini Canvas"},
+    {"id": "8GbXavPeorU", "lang": "en", "cat": "chat", "date": "2026-10-11", "min": 7, "title": "Make a PPT with AI for FREE in 1 Minute | Google Gemini Canvas → PowerPoint, PDF & Slides (2026)"},
+    {"id": "thDJM6vwo4A", "lang": "en", "cat": "chat", "date": "2026-10-11", "min": 11, "title": "Google Gemini FREE in 2026: What You Can Still Do (after the 9 Oct change) | Full Tutorial"},
+    {"id": "y-EHD4zHpKw", "lang": "hi", "cat": "chat", "date": "2026-10-11", "min": 12, "title": "Google Gemini अब भी फ्री! 9 अक्टूबर के बदलाव के बाद क्या-क्या मुफ़्त है | पूरा ट्यूटोरियल हिंदी में"},
     {"id": "e3NU5s-HO-Y", "lang": "hi", "cat": "study", "date": "2026-10-10", "s": 1, "app": "python-playground", "title": "फ़ोन पर Python चलाइए, बिना इंस्टॉल! हिंदी मदद के साथ 🐍"},
-    {"id": "WGDKfsH6CIs", "lang": "hi", "cat": "study", "date": "2026-10-10", "title": "Teachers के लिए 10 FREE ऐप्स: घंटों का काम मिनटों में | बिना साइन-अप, हिंदी में"},
+    {"id": "WGDKfsH6CIs", "lang": "hi", "cat": "study", "date": "2026-10-10", "min": 10, "title": "Teachers के लिए 10 FREE ऐप्स: घंटों का काम मिनटों में | बिना साइन-अप, हिंदी में"},
     {"id": "YqjCjfTzBSw", "lang": "en", "cat": "claude", "date": "2026-10-09", "min": 35, "title": "Claude AI Full Course for Beginners (35 Minutes, 30+ Real Tasks, No Coding)"},
     {"id": "qVEr4OgVcv4", "lang": "hi", "cat": "study", "date": "2026-10-09", "s": 1, "app": "teachable-machine", "title": "कंप्यूटर को आप सिखाइए: सेब या केला? क्लास के लिए AI ऐप 🍎🍌"},
     {"id": "EF_3kFqUg_I", "lang": "hi", "cat": "study", "date": "2026-10-08", "s": 1, "app": "marks-report-card", "title": "रिज़ल्ट और रिपोर्ट कार्ड, अंक भरते ही तैयार | मुफ़्त ऐप"},
@@ -75,6 +88,7 @@
     {"id": "76pVEsgfMQw", "lang": "hi", "cat": "safe", "date": "2026-10-05", "s": 1, "app": "phishing-spotter", "title": "असली या धोखा? बच्चों को स्कैम पहचानना सिखाइए, मुफ़्त खेल 🚩"},
     {"id": "tJJjI8wP7HM", "lang": "hi", "cat": "notebook", "date": "2026-10-04", "s": 1, "title": "नोट्स से माइंड मैप, पोस्टर और 10 स्लाइड्स, फ्री में 🗺️ | NotebookLM हिंदी"},
     {"id": "5vpuhkZFRHo", "lang": "hi", "cat": "notebook", "date": "2026-10-04", "s": 1, "app": "flashcards", "title": "50 फ़्लैशकार्ड और क्विज़ एक क्लिक में, फ्री 🧠 Gemini Notebook | NotebookLM हिंदी"},
+    {"id": "W6cEmNh7Ae0", "lang": "en", "cat": "study", "date": "2026-10-04", "min": 10, "title": "10 FREE apps every teacher needs: hours of work in minutes | no sign-up, 12 Indian languages"},
     {"id": "ujG0GfbR_q0", "lang": "hi", "cat": "notebook", "date": "2026-10-03", "s": 1, "app": "read-aloud", "title": "अपने नोट्स से हिंदी पॉडकास्ट, फ्री में 🎧 Gemini Notebook | NotebookLM हिंदी"},
     {"id": "WPHNwflW838", "lang": "hi", "cat": "notebook", "date": "2026-10-03", "min": 13, "title": "NotebookLM (Gemini Notebook) हिंदी में | नोट्स से पॉडकास्ट, क्विज़, माइंड मैप — बिल्कुल फ्री"},
     {"id": "qGryf5HwkAo", "lang": "hi", "cat": "canva", "date": "2026-10-03", "s": 1, "title": "Canva डिज़ाइन फ्री में डाउनलोड, सीधे WhatsApp पर 📲"},
@@ -139,7 +153,7 @@
 
   /* the groups, in the order they are shown; brand names are the same in every language */
   var CATS = [
-    { id: 'claude', name: 'Claude AI' }, { id: 'canva', name: 'Canva' }, { id: 'notebook', name: 'Gemini Notebook (NotebookLM)' },
+    { id: 'chat', name: 'ChatGPT & Google Gemini' }, { id: 'claude', name: 'Claude AI' }, { id: 'canva', name: 'Canva' }, { id: 'notebook', name: 'Gemini Notebook (NotebookLM)' },
     { id: 'how', key: 'vid_c_how' }, { id: 'safe', key: 'vid_c_safe' }, { id: 'study', key: 'vid_c_study' }, { id: 'work', key: 'vid_c_work' }
   ];
   function catName(c) { return c.name || t(c.key); }

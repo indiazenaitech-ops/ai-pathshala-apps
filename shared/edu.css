@@ -148,6 +148,17 @@ code, kbd, pre, .mono { font-family: var(--mono); }
 .edu-foot-in { max-width: var(--maxw); margin: 0 auto; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; }
 .edu-foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
 .edu-foot-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
+/* where to follow us: followBox() in edu.js */
+.edu-follow { grid-column: 1 / -1; break-inside: avoid; margin: 22px 0; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.edu-follow p { margin: 0 0 10px; font-weight: 600; }
+.edu-follow ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 480px; }
+.edu-follow li, .ln-topics .edu-follow li { display: block; margin: 0; padding: 0; border: 0; } .edu-follow li::before, .edu-follow li::marker { content: none; }
+.edu-follow a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.edu-follow a:hover { border-color: var(--primary); } .edu-follow svg { flex: none; }
+.edu-follow .f-youtube svg { color: #cc0000; } .edu-follow .f-instagram svg { color: #c13584; } .edu-follow .f-facebook svg { color: #1877f2; }
+[data-theme="dark"] .edu-follow .f-youtube svg { color: #ff4e45; } [data-theme="dark"] .edu-follow .f-instagram svg { color: #f0609e; } [data-theme="dark"] .edu-follow .f-facebook svg { color: #5c9dff; }
+.edu-sheet .edu-follow { margin: 18px 0; }
+@media (max-width: 520px) { .edu-follow a { flex-direction: column; gap: 3px; min-height: 60px; font-size: .88rem; } }
 
 /* ---------- site menu + site footer (pages that call EDU.init({ nav: ... }): home, schools, business, about, contact) ---------- */
 .edu-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

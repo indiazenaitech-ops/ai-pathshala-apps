@@ -129,13 +129,20 @@ function homeShelf(apps, l, which) {
 function homeLangs() {
   return LANGS.map(l => `<a href="${l === 'en' ? SITE : SITE + l + '/'}" lang="${l}" hreflang="${l}"${l === 'ur' ? ' dir="rtl"' : ''}>${NATIVE[l]}</a>`).join(' ');
 }
+/* where people can follow us: name, address, drawing (the same three stand in shared/edu.js for every other page) */
+const FOLLOW = [
+  ['YouTube', 'https://www.youtube.com/@Apni_Pathshala_AI?sub_confirmation=1', 'M12 4.500c-3.300 0-6 .1-7.500.4C3 5.200 2.200 6 1.900 7.500 1.600 9 1.500 10.400 1.500 12s.1 3 .4 4.500c.3 1.500 1.100 2.300 2.600 2.600 1.500.3 4.200.4 7.500.4s6-.1 7.500-.4c1.500-.3 2.300-1.100 2.600-2.600.3-1.500.4-2.900.4-4.500s-.1-3-.4-4.500C21.800 6 21 5.200 19.500 4.900 18 4.600 15.300 4.500 12 4.500zM9.800 8.700l5.700 3.300-5.700 3.300z'],
+  ['Instagram', 'https://www.instagram.com/apnipathshala_ai/', 'M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3zM12 7.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 1.900a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600zM17 5.900a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200z'],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61595329859117', 'M13.700 21.500v-8.300h2.800l.5-3.300h-3.300V7.800c0-1 .4-1.700 1.800-1.700h1.600V3.200a19 19 0 0 0-2.500-.2c-2.600 0-4.300 1.600-4.300 4.400v2.500H7.500v3.300h2.800v8.300z']
+];
+const followLinks = () => FOLLOW.map(([n, u, d]) => `<li><a class="f-${n.toLowerCase()}" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg><span>${n}</span></a></li>`).join('');
 /* JSON-LD of a home page: the organisation, the site (with its search box: ?q= works on every home page) and the
    list of topic pages a visitor can open from here. */
 function homeLd(apps, l) {
   const url = SITE + (l === 'en' ? '' : l + '/');
   const graph = [
     { '@type': 'Organization', '@id': SITE + '#org', name: 'AI की पाठशाला', alternateName: ['AI Pathshala', 'Apni Pathshala AI'], url: SITE, logo: SITE + 'shared/img/icon-512.png',
-      sameAs: ['https://www.youtube.com/@Apni_Pathshala_AI', 'https://github.com/indiazenaitech-ops/ai-pathshala-apps'] },
+      sameAs: [...FOLLOW.map(x => x[1].split('?sub_')[0]), 'https://github.com/indiazenaitech-ops/ai-pathshala-apps'] },
     { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'AI Pathshala', alternateName: ['AI की पाठशाला', 'apnipathshala.ai'],
       description: hs('en', 'doc_desc', { n: roundCount(apps.length) }), inLanguage: LANGS, isAccessibleForFree: true, publisher: { '@id': SITE + '#org' },
       potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: url + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
@@ -150,4 +157,4 @@ function homeLd(apps, l) {
 /* a description for the search page: whole sentences, as many as fit (Google cuts at about 160 letters); one long sentence ends at its last comma */
 const short = (s, n = 160) => { const c = [...s.trim()]; if (c.length <= n) return c.join(''); const t = c.slice(0, n + 1).join(''), end = Math.max(...[...t.matchAll(/[।۔.?!](?=\s)/g)].map(m => m.index), -1); if (end >= 85) return t.slice(0, end + 1);
   const cut = c.slice(0, n).join(''), at = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('، '), cut.lastIndexOf('; ')), stop = (s.trim().match(/[।۔.]$/) || ['.'])[0]; return cut.slice(0, at > 60 ? at : cut.lastIndexOf(' ')).replace(/[ ,.:;।۔،]+$/, '') + stop; };
-module.exports = { short, ic3d, ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest };
+module.exports = { short, ic3d, ROOT, SITE, LANGS, NATIVE, LOCALE, POPULAR, esc, json, load, fill, loc, roundCount, brandOf, home, common, homeTable, hs, hubName, hubBlurb, langLinks, tile, tiles, homeNav, homeShelf, homeLangs, homeLd, newest, followLinks };
