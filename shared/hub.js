@@ -6,7 +6,8 @@
    - the language switch: every language has its own page, so choosing a language opens that page
      (on the live site shared/edu.js does it; here the same happens on a test server and in a downloaded copy);
    - "search in this list" on longer pages;
-   - index.html at the end of links when the site is opened from a downloaded folder (file://). */
+   - index.html at the end of links when the site is opened from a downloaded folder (file://).
+   EDU_HUB.nav = 'world': the topic pages of toolsforeveryone.ai (tools/world/topic_page.js), English only. */
 (function () {
   'use strict';
   var H = window.EDU_HUB || {}, pageLang = H.lang || 'en';
@@ -17,7 +18,7 @@
   function pageIn(code) { return up + (code === 'en' ? '' : code + '/') + (code === H.none ? H.dir : DIR) + (FILE ? 'index.html' : ''); }
 
   var strings = {}; strings.en = H.s || {}; strings[pageLang] = H.s || {};
-  EDU.init({ slug: 'hub-' + (H.id || (H.dir || 'charts/').slice(0, -1)), title: null, nav: 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + DIR });
+  EDU.init({ slug: 'hub-' + (H.id || (H.dir || 'charts/').slice(0, -1)), title: null, nav: H.nav || 'apps', strings: strings, waKey: 'wa_hub', sharePath: (pageLang === 'en' ? '' : pageLang + '/') + DIR });
   var $ = EDU.$, $$ = EDU.$$;
   /* the page's own <h1> is the heading: the shell's empty one goes */
   var shellH1 = document.getElementById('edu-title');

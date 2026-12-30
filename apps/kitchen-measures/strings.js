@@ -877,3 +877,11 @@ window.APP_STRINGS = {
     how_h: "استعمال کا طریقہ اور مشورے"
   }
 };
+/* outside India: the names on a packet there */
+window.APP_WORLD = {
+  intro: "Turn cups and spoons into grams, change a recipe for more people, and convert oven heat.",
+  i_maida: "Plain flour (all-purpose)", i_atta: "Wholemeal flour (whole wheat)", i_besan: "Chickpea flour (besan)", i_suji: "Semolina", i_curd: "Yogurt", i_corn: "Corn starch (cornflour)", i_dcoco: "Desiccated coconut", i_cream: "Cream", i_oil: "Vegetable oil", i_psugar: "Icing sugar (powdered)", i_soda: "Baking soda (bicarbonate)",
+  u_kat: "small bowl",
+  tip2: "A cup in American recipes is about 240 ml, in Australia and Canada 250 ml. Check your own once with water.",
+  tip3: "A small bowl (katori in India) is counted here as 150 ml."
+};

@@ -16,7 +16,7 @@ const SITE = 'https://apnipathshala.ai/';
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
 const STRICT = process.argv.includes('--strict');
 /* folders that are not pages of the site */
-const SKIP_DIR = new Set(['tools', 'node_modules', '.git', 'firebase', 'docs', 'downloads']);
+const SKIP_DIR = new Set(['tools', 'node_modules', '.git', 'firebase', 'docs', 'downloads', '_world_site']);        /* _world_site = the second site, tests/_world_site.check.js */
 const SKIP_REL = [/^apps\/_template\//, /^guides\/_build\//, /^guides\/i18n\//];
 /* short links and helper pages that are not meant for search results (they redirect, or say noindex) */
 const isRedirect = html => /<meta[^>]+http-equiv=["']refresh/i.test(html) || /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);

@@ -10,19 +10,22 @@
  *   node tools/indexnow.js --only guides/       submit only sitemap URLs whose path starts with guides/
  *   node tools/indexnow.js --only apps/chess/,guides/kruti   several at once, one request
  *
- * Safety: it submits only URLs on apnipathshala.ai that are in the sitemap, checks first that the key file is live,
+ *   node tools/indexnow.js --world --all        the second site (toolsforeveryone.ai) instead; refuses while that site is hidden (OPEN in tools/world/index.js)
+ *
+ * Safety: it submits only URLs on that one site that are in the sitemap, checks first that the key file is live,
  * and sends one request (up to 10,000 URLs). Do not run it in a loop: submit only when pages are new or changed.
  * Each run is logged to tools/reports/indexnow.json (gitignored). */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://apnipathshala.ai/';
-const HOST = 'apnipathshala.ai';
+const argv = process.argv.slice(2), WORLD = argv.includes('--world') && require('./world');
+const SITE = WORLD ? WORLD.URL : 'https://apnipathshala.ai/';
+const HOST = new URL(SITE).host;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const argv = process.argv.slice(2);
 /* anything it does not know (also --help) sends nothing: a typing mistake must not submit the whole site */
-const odd = argv.filter((a, i) => !['--dry-run', '--local', '--only', '--all'].includes(a) && argv[i - 1] !== '--only');
-if (odd.length || !argv.length) { console.log('usage: node tools/indexnow.js --all | --only path/ [--local] [--dry-run]   (nothing sent' + (odd.length ? '; unknown: ' + odd.join(' ') : '') + ')'); process.exit(odd.includes('--help') ? 0 : 2); }
+const odd = argv.filter((a, i) => !['--dry-run', '--local', '--only', '--all', '--world'].includes(a) && argv[i - 1] !== '--only');
+if (odd.length || !argv.some(a => a !== '--world')) { console.log('usage: node tools/indexnow.js --all | --only path/ [--world] [--local] [--dry-run]   (nothing sent' + (odd.length ? '; unknown: ' + odd.join(' ') : '') + ')'); process.exit(odd.includes('--help') ? 0 : 2); }
+if (WORLD && !WORLD.OPEN) { console.log('The second site is hidden from search engines (OPEN in tools/world/index.js): nothing sent.'); process.exit(2); }
 const DRY = argv.includes('--dry-run');
 const LOCAL = argv.includes('--local');
 const oi = argv.indexOf('--only');
@@ -46,7 +49,7 @@ async function get(url) {
   const keyLocation = SITE + key + '.txt';
 
   let xml;
-  if (LOCAL) xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  if (LOCAL) xml = fs.readFileSync(path.join(ROOT, WORLD ? '_world_site' : '', 'sitemap.xml'), 'utf8');
   else {
     const r = await get(SITE + 'sitemap.xml');
     if (r.status !== 200) { console.error('Live sitemap returned HTTP ' + r.status); process.exit(1); }

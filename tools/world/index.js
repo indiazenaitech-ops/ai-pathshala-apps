@@ -29,7 +29,7 @@ const DESC = {
   'logic-gates': 'Play with AND, OR, NOT, NAND, NOR, XOR gates, turn Boolean expressions into truth tables and circuits, and build adders.',
   'python-playground': 'Write and run real Python in the browser: ready examples, input(), pandas and charts. No install.',
   'sql-playground': 'Run real SQL on a ready school database: examples, friendly error hints and practice questions.',
-  'read-aloud': 'Hear any text read aloud with word highlighting, echo reading and adjustable speed.',
+  'read-aloud': 'Paste any text and hear it read aloud, with each word highlighted, echo reading and adjustable speed. Free, no sign-up.',
   'word-counter': 'Live word, character and sentence counts, with exam word-limit bars, long-sentence checks and format guides.',
   'typing-tutor': 'Learn touch typing with colour-coded fingers, live speed and accuracy, and stars for every lesson.',
   'barcode-label-maker': 'Price labels with EAN-13 or Code 128 barcodes, price and batch. A4 label sheets, rolls, CSV batch, PNG. Offline.',
@@ -52,9 +52,24 @@ const DESC = {
   'four-baskets': 'Daily word game: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline.',
   'fruit-merge': 'Drop fruits, join two equal ones and grow from a berry to a watermelon. No ads, works offline.',
   'ludo': 'Classic Ludo for 2 to 4 players: pass-and-play with family or play the computer. No ads, works offline.',
-  'party-games': 'Charades, Draw & Guess and icebreakers with a timer and team scores. Works offline.',
+  'party-games': 'Charades, Draw & Guess and icebreakers for a party, a class or a family evening, with a timer and team scores. No sign-up, works offline.',
   'tile-pairs': 'Mahjong-style tile matching with big pictures: clear the board pair by pair. No ads, no timer, new daily puzzle, works offline.',
-  'word-search': 'Word search in many languages: read the list in one language and find the words in another. New daily puzzle, works offline.'
+  'word-search': 'Word search in many languages: read the list in one language and find the words in another. New daily puzzle, works offline.',
+  'kitchen-measures': 'Cups, tablespoons and teaspoons to grams for flour, sugar, butter and more. Change a recipe for more people and convert oven heat.',
+  'periodic-table': 'All 118 elements with shells, valency and Bohr models, colour filters and quizzes. Touch an element to see its details.',
+  'acid-base-ph-lab': 'Explore the pH of 24 everyday things, test indicators, neutralise an acid drop by drop, learn salts and take a quiz.',
+  'circuit-ohms-law': 'Circuit simulator with live meters, glowing bulbs, series and parallel maths, a V–I graph experiment and practice questions.',
+  'projectile-motion': 'Launch a cricket ball on Earth, Moon, Mars or Jupiter; compare paths and check range and height with the formulas.',
+  'spelling-bee': 'Hear English words and spell them: 125 words from easy to hard, with hints, a class spelling bee and printable tests.',
+  'fraction-lab': 'See fractions as pies and bars: compare, find equal fractions, add and subtract step by step, play on the number line.',
+  'packing-list': 'Packing list for a flight, a train, a wedding, hospital or exam day. Counts clothes by days; add your own things, print or copy.',
+  'tournament-fixtures': 'Free fixture maker for football, cricket, badminton or any other game: knockout draw or league, dates, scores and points table.',
+  'percentage-calculator': 'Percentages with step-by-step working: increase and decrease, discounts, marks, profit and loss. Works offline.',
+  'attendance-calculator': 'Your attendance %, classes you must attend to reach your target, classes you can still miss, subject-wise tracking and a term planner.',
+  'document-scanner': 'Phone photos of papers, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded.',
+  'pdf-sign-fill': 'Sign, fill and stamp PDFs: drawn or typed signature, text, date, tick, stamp, form fields. Files never leave your device.',
+  'stock-register': 'Stock list for small shops and stores: items, stock in and out, low-stock and expiry alerts, barcode scanner, reports, CSV and backup.',
+  'snakes-ladders': 'Play Snakes and Ladders with 2 to 4 players or the computer, also on the old Moksha Patam values board. Free, offline, no ads.'
 };
 /* the categories in the order of the start page */
 const CATS = ['everyday', 'business', 'games', 'team', 'study-skills', 'learn-ai', 'math', 'science', 'coding', 'data', 'languages', 'teacher-tools', 'marketing', 'digital-safety'];
@@ -78,18 +93,13 @@ const T = {
 const URL = 'https://toolsforeveryone.ai/', OPEN = process.env.WORLD_OPEN === '1' || false;        /* WORLD_OPEN=1: only to try it out, never for a published build */
 /* tools that need our own server and a sign-in: not on the world site, which asks nobody for anything */
 const LESS = ['live-quiz', 'live-poll', 'quiz-join'];
-/* titles for search results where "<name>: Free online tool" says too little, or the Indian page has one that speaks of India */
-const TITLES = {
-  'resume-builder': 'Free Resume Maker and CV Builder: PDF, No Sign-up', 'equation-balancer': 'Chemical Equation Balancer with Steps (Free)', 'timezone-meeting-planner': 'Time Zone Meeting Planner: Find a Time for Everyone', 'invitation-card-maker': 'Invitation Card Maker: Wedding, Birthday, Party (Free)',
-  'tambola-housie': 'Bingo Tickets to Print and Number Caller 1 to 90 (Free)', 'application-letter-writer': 'Letter Writer: Ready Letters to Copy and Print (Free)', 'split-bill': 'Split Bills with Friends: Trip Expense Calculator (Free)',
-  'emi-savings-calculator': 'Loan Calculator with Prepayments and Savings (Free)', 'pdf-merge-split': 'Merge and Split PDF Files: Free, Nothing Uploaded', 'pdf-compress-convert': 'Compress and Convert PDF: Free, Nothing Uploaded',
-  'quotation-maker': 'Quotation Maker: Free Estimate Template, PDF', 'monthly-budget-planner': 'Monthly Budget Planner: Free, Private, No Sign-up', 'background-remover': 'Background Remover: Free, Nothing Uploaded'
-};
+/* titles for search results: titles.js; topic pages: topics.js */
+const TITLES = require('./titles'), { TOPICS } = require('./topics'), HUBS = require('../hubs');
 /* questions on the start page with another answer there */
 const FAQ = { 1: ['Where do my files go?', 'Nowhere. The tools run in your browser, on your own device. Some fetch a free code library, a font or an AI model from the internet the first time; your files and texts are not sent.'],
   4: ['Who makes this?', 'The team of AI Pathshala, a free tool library from India in 12 languages. This is its edition for the rest of the world.'] };
-/* the same page on the world site, or null: the start page and the tools that are there */
-const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^apps\/([a-z0-9-]+)\/$/.exec(p); return m && !INDIA.has(m[1]) && !LESS.includes(m[1]) ? URL + p : null; };
+/* the same page on the world site, or null: the start page, the tools that are there, and the topic pages both sites have */
+const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^(apps|free)\/([a-z0-9-]+)\/$/.exec(p); return m && (m[1] === 'apps' ? !INDIA.has(m[2]) && !LESS.includes(m[2]) : HUBS.BY_ID[m[2]] && TOPICS.some(t => t.id === m[2])) ? URL + p : null; };
 /* the hreflang links of one of our pages: ours is the English page for India when the world site has the same page; that one is then the English page for everybody else */
 const alternates = (p, langs, url) => { const t = twin(p); return (t ? [['en', t], ['en-IN', url('en')], ...langs.filter(l => l !== 'en').map(l => [l, url(l)]), ['x-default', t]] : [...langs.map(l => [l, url(l)]), ['x-default', url('en')]]).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`); };
-module.exports = { twin, alternates, NAME, FULL, LINE, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, FAQ };
+module.exports = { twin, alternates, NAME, FULL, LINE, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, TOPICS, FAQ };

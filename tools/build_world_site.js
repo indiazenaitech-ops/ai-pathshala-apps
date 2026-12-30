@@ -5,7 +5,7 @@
  * (LESS in tools/world/index.js); no Google Fonts (Bunny Fonts, the same fonts from the EU); its own name, icon, privacy page, terms and about page. Texts: tools/world/index.js and pages.js, icon: tools/world/icon.js.
  * Run tools/build_all.js first. Check: node tools/tests/_world_site.check.js */
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm'), W = require('./world'), PAGES = require('./world/pages'), B = require('./site_blocks'), H = require('./hubs'), SEO = require('./seo'), { apps } = require('./build_world'), { start, art } = require('./world/start'), { BY } = require('./world/regions'), { esc, json, ROOT, SITE } = B;
+const fs = require('fs'), path = require('path'), vm = require('vm'), W = require('./world'), PAGES = require('./world/pages'), TP = require('./world/topic_page'), B = require('./site_blocks'), H = require('./hubs'), SEO = require('./seo'), { apps } = require('./build_world'), { start, art } = require('./world/start'), { BY } = require('./world/regions'), { esc, json, ROOT, SITE } = B;
 const OUT = path.resolve(process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : path.join(ROOT, '_world_site')), HOST = new URL(W.URL).host, LANGS = ['hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), robots = W.OPEN ? 'index, follow, max-image-preview:large' : 'noindex, nofollow', list = apps.filter(a => !W.LESS.includes(a.slug)), have = new Set(list.map(a => a.slug));
 const TEXT = /\.(js|html|css|json|svg|txt|webmanifest|md)$/, seen = new Set(); let written = 0;
@@ -29,15 +29,15 @@ function texts(slug) {
 /* ---- the tools ---- */
 const names = {}, E = {}; for (const a of list) { E[a.slug] = texts(a.slug); names[a.slug] = E[a.slug].has('app_title') ? E[a.slug].t('app_title') : a.title.en; }
 const descOf = a => { const d = own(W.DESC[a.slug] || a.desc.en); if (/₹|\bUPI\b|\bGST\b|\blakh|\bcrore/i.test(d)) console.warn('  still Indian: ' + a.slug + ': ' + d); return d; };
-const catHub = c => H.HUBS.find(h => h.kind === 'cat' && h.cat === c), last = {}; for (const m of read('sitemap.xml').matchAll(/<loc>https:\/\/apnipathshala\.ai\/apps\/([a-z0-9-]+)\/<\/loc><lastmod>([\d-]+)/g)) last[m[1]] = m[2];
-function titleOf(a) { const nm = names[a.slug], ok = x => Array.from(x).length <= SEO.MAX_TITLE, free = a.category === 'games' || a.category === 'team' ? 'Free online game' : 'Free online tool', c = W.TITLES[a.slug]; return (c ? [`${c} | ${W.NAME}`, c] : [`${nm}: ${free} | ${W.NAME}`, `${nm}: ${free}`, `${nm} | ${W.NAME}`]).find(ok) || c || nm; }
+const last = {}; for (const m of read('sitemap.xml').matchAll(/<loc>https:\/\/apnipathshala\.ai\/apps\/([a-z0-9-]+)\/<\/loc><lastmod>([\d-]+)/g)) last[m[1]] = m[2];
+function titleOf(a) { const c = W.TITLES[a.slug]; if (!c) throw new Error('tools/world/titles.js: no search title for ' + a.slug); const full = `${c} | ${W.NAME}`; return Array.from(full).length <= SEO.MAX_TITLE ? full : c; }
 /* which page is meant for whom: ours for India (English) and the 11 languages, this one for English everywhere else. Our pages carry the same list (langLinks in build_lang_pages.js, inject_og.js) once OPEN is true. */
 const alternates = p => W.OPEN ? [`<link rel="alternate" hreflang="en" href="${W.URL + p}">`, `<link rel="alternate" hreflang="x-default" href="${W.URL + p}">`, `<link rel="alternate" hreflang="en-IN" href="${SITE + p}">`, ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE + l + '/' + p}">`)] : [];
 const share = (u, t, d) => [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(W.FULL)}">`, `<meta property="og:url" content="${u}">`, `<meta property="og:title" content="${esc(t)}">`, `<meta property="og:description" content="${esc(d)}">`, `<meta property="og:image" content="${W.URL}shared/img/og.png">`, `<meta name="twitter:card" content="summary_large_image">`];
 function toolPage(a) {
-  const e = E[a.slug], u = W.URL + 'apps/' + a.slug + '/', title = titleOf(a), desc = SEO.clip(descOf(a), 160), hub = catHub(a.category), name = names[a.slug];
+  const e = E[a.slug], u = W.URL + 'apps/' + a.slug + '/', title = titleOf(a), desc = SEO.clip(descOf(a), 160), topics = TP.topicsOf(a, list), name = names[a.slug];
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: u, description: desc, image: W.URL + 'shared/img/og.png', applicationCategory: { business: 'BusinessApplication', marketing: 'BusinessApplication', data: 'BusinessApplication', everyday: 'UtilitiesApplication', games: 'GameApplication', team: 'GameApplication' }[a.category] || 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: W.NAME, url: W.URL } };
-  const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: W.NAME, item: W.URL }, { '@type': 'ListItem', position: 2, name, item: u }] };
+  const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: W.NAME, item: W.URL }, { '@type': 'ListItem', position: 2, name: topics[0].name, item: W.URL + 'free/' + topics[0].id + '/' }, { '@type': 'ListItem', position: 3, name, item: u }] };
   const head = [SEO.THEME, `<meta name="description" content="${esc(desc)}">`, '<meta name="edu-title-lang" content="en">', `<link rel="canonical" href="${u}">`, ...alternates('apps/' + a.slug + '/'), `<meta name="robots" content="${robots}">`, ...share(u, title, desc), `<script type="application/ld+json">${json(ld)}</script>`, `<script type="application/ld+json">${json(crumb)}</script>`, '<link rel="manifest" href="../../manifest.webmanifest">'];
   let h = own(read(`apps/${a.slug}/index.html`).replace(SEO.BLOCK_RE, '').replace(/[ \t]*<!-- og:start[^>]*-->[\s\S]*?<!-- og:end -->\r?\n?/, '').replace(/[ \t]*<link rel="(?:canonical|manifest)"[^>]*>\r?\n?/g, '').replace(/[ \t]*<meta (?:name|property)="(?:description|robots|og:[^"]*|twitter:[^"]*)"[^>]*>\r?\n?/g, ''));
   h = h.replace(/<html([^>]*)>/i, (m, x) => `<html${x} data-region="US" data-own>`).replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>\n  <!-- generated by tools/build_world_site.js: do not edit -->\n  ${head.join('\n  ')}`);
@@ -49,7 +49,7 @@ function toolPage(a) {
   const more = SEO.related(a, list, 6).map(r => `      <li><a href="../${r.slug}/">${B.ic3d(r, '../../', 'ic')}<span>${esc(names[r.slug])}</span></a></li>`).join('\n');
   const qa = [[`Is ${name} free?`, 'Yes. It is completely free to use, with no sign-up and no ads.'], ['Do I need to install anything?', 'No. It opens in the web browser on a phone, tablet or computer.'], ['Does it know my country?', 'Choose your country on the start page: money, numbers and dates then follow it, in every tool.']];
   const block = `  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">\n    <h2 id="edu-about-h">About ${esc(name)}</h2>\n    <p>${esc(descOf(a))}</p>\n    <div class="edu-about-faq">\n${qa.map(([q, x]) => `      <div><h3>${esc(q)}</h3><p>${esc(x)}</p></div>`).join('\n')}\n    </div>\n  </section>\n`
-    + `  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">\n    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>\n    <ul>\n${more}\n    </ul>\n    ${hub ? `<p class="edu-related-hubs"><a href="../../#explore/${a.category}"><span aria-hidden="true">${hub.icon}</span> ${esc(B.hubName(hub, 'en'))}</a></p>\n    ` : ''}<a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>\n  </nav>\n`;
+    + `  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">\n    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>\n    <ul>\n${more}\n    </ul>\n    <p class="edu-related-hubs">${topics.slice(0, 4).map(t => `<a href="../../free/${t.id}/"><span aria-hidden="true">${TP.icon(t)}</span> ${esc(t.name)}</a>`).join(' ')}</p>\n    <a class="edu-related-all" href="../../free/all-tools/" data-i18n="rel_all">See all free tools</a>\n  </nav>\n`;
   return h.replace(/(<\/main>[ \t]*\r?\n?)/i, m => m + block);
 }
 const copy = (dir, to, skip) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { const r = dir + '/' + f.name; if (skip && skip(r)) continue; if (f.isDirectory()) copy(r, to + '/' + f.name, skip); else { const d = fs.readFileSync(path.join(ROOT, r)); put(to + '/' + f.name, TEXT.test(f.name) && /^apps\//.test(dir) ? own(d.toString('utf8')) : d); } } };
@@ -60,7 +60,7 @@ function noRooms(s) { const r = s.replace(/var LIVE = (?:true|false), TRIAL = [^
 
 /* ---- the shared files the tools use, and what those use themselves ---- */
 put('shared/edu.js', EDUJS); const NEVER = /^(account|cloud|cloud-mock|firebase-config|signup|visits|home|home-strings|videos|videos-strings|about|contact|schools|business|course|login)(-[a-z]+)?\.(js|css)$/;
-const queue = ['edu.css', 'hub.css', 'region.js', 'art.js'], done = new Set(); for (const a of list) for (const f of fs.readdirSync(path.join(ROOT, 'apps', a.slug))) if (/\.(js|html|css)$/.test(f)) for (const m of read(`apps/${a.slug}/${f}`).matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]);
+const queue = ['edu.css', 'hub.css', 'hub.js', 'tiles.js', 'region.js', 'art.js'], done = new Set(); for (const a of list) for (const f of fs.readdirSync(path.join(ROOT, 'apps', a.slug))) if (/\.(js|html|css)$/.test(f)) for (const m of read(`apps/${a.slug}/${f}`).matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]);
 const NOT_THIS = f => f === 'edu.js' || NEVER.test(f);
 while (queue.length) { const f = queue.shift(); if (done.has(f) || NOT_THIS(f) || !fs.existsSync(path.join(ROOT, 'shared', f))) continue; done.add(f); const s = f === 'live.js' ? noRooms(read('shared/live.js')) : FONTS(read('shared/' + f)); put('shared/' + f, s); for (const m of s.matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]); }
 for (const f of fs.readdirSync(path.join(ROOT, 'shared/art'))) put('shared/art/' + f, art(f, read('shared/art/' + f)));
@@ -97,16 +97,18 @@ const written_page = (id, up, title, desc, body, bots) => `<!doctype html>
 </body>
 </html>
 `;
+for (const t of W.TOPICS) { put(`free/${t.id}/index.html`, TP.page(t, { list, names, descOf, robots, alternates, share })); const f = 'shared/img/' + TP.img(t); put(f, fs.readFileSync(path.join(ROOT, f))); }
 for (const [id, p] of Object.entries(PAGES)) put(id + '/index.html', written_page(id, '../', p.title, fill(p.desc), fill(p.body), robots));
-put('404.html', written_page('404', '/', 'This page is not here', 'The address has no page.', '<p>The address may have a typing mistake, or the page has moved.</p><p><a class="btn btn-primary" href="/">See all tools</a></p>', 'noindex'));
+put('404.html', written_page('404', '/', 'This page is not here', 'The address has no page.', '<p>The address may have a typing mistake, or the page has moved.</p><p><a class="btn btn-primary" href="/free/all-tools/">See all tools</a></p>', 'noindex'));
 
 /* ---- what a site needs besides ---- */
 put('CNAME', HOST + '\n'); put('.nojekyll', ''); put('LICENSE', read('LICENSE'));
 put('README.md', `# ${W.FULL}\n\n${W.URL}\n\nThe complete toolbox: ${list.length} free tools that run in the browser, without sign-up or ads.\n\nEverything here is generated: the source is https://github.com/indiazenaitech-ops/ai-pathshala-apps (\`node tools/build_world_site.js\`). Please do not change files here.\n`);
 put('manifest.webmanifest', JSON.stringify({ id: './', name: W.FULL, short_name: 'Tools', description: S.desc, lang: 'en', start_url: './', scope: './', display: 'standalone', background_color: '#07161b', theme_color: '#0b4f5c', icons: [['icon-192', '192x192', 'any'], ['icon-512', '512x512', 'any'], ['icon-maskable-512', '512x512', 'maskable']].map(([f, sizes, purpose]) => ({ src: `shared/img/${f}.png`, sizes, type: 'image/png', purpose })) }, null, 2) + '\n');
 put('sw.js', FONTS(read('sw.js')).replace(/var CORE = \[[\s\S]*?\];/, () => `var CORE = ${JSON.stringify(['./', ...S.core]).replace(/"/g, "'")};`).replace(/fonts\\\.googleapis\\\.com\|fonts\\\.gstatic\\\.com/, 'fonts\\.bunny\\.net').replace(/apnipathshala\.ai/g, HOST));
+fs.readdirSync(ROOT).filter(f => /^[0-9a-f]{32}\.txt$/.test(f)).forEach(f => put(f, read(f)));        /* the key for IndexNow (tools/indexnow.js --world) */
 put('robots.txt', W.OPEN ? `User-agent: *\nAllow: /\n\nSitemap: ${W.URL}sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
-const day = Object.values(last).sort().pop(), urls = [['', day], ...list.map(a => ['apps/' + a.slug + '/', last[a.slug] || day]), ...Object.keys(PAGES).map(p => [p + '/', day])];
+const day = Object.values(last).sort().pop(), urls = [['', day], ...list.map(a => ['apps/' + a.slug + '/', last[a.slug] || day]), ...W.TOPICS.map(t => ['free/' + t.id + '/', day]), ...Object.keys(PAGES).map(p => [p + '/', day])];
 put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(([p, d]) => `  <url><loc>${W.URL + p}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
 /* files of an earlier build that are no longer made */

@@ -266,9 +266,12 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
     The simpler start page of `tools/build_world.js` is now only our preview at `/world/`.
   * **Its name** (the owner's yes of 30 Dec 2026): "Tools for Everyone" stands at the top of every page; the full name "Tools for Everyone by AI Pathshala" (`FULL` in `tools/world/index.js`; other sites use the short name too) in the
     start page's tab, the written pages, shared links and data for search engines; the line is "The complete toolbox: N free tools, no sign-up" (`LINE`). Share picture: `node tools/world/icon.js`.
+  * **Search pages there** (30 Dec 2026): every tool has a search title written by hand in `tools/world/titles.js` (at most 60 letters, no two the same; **a new tool needs its line, else the build stops**), and 25 topic pages
+    `free/<id>/` (`tools/world/topics.js`: texts, tools, three questions; frame `tools/world/topic_page.js`). A topic with the same id as one of our hubs is its partner for search engines. `node tools/indexnow.js --world --all` works only once the site is open.
+    To try the open state on this PC: `WORLD_OPEN=1 node tools/build_all.js`, the same in front of `_world_site.check.js --part disk`, then **build again without it** before a commit.
   * One switch for search engines: `OPEN` in `tools/world/index.js` (the owner decides). false = the second site is noindex and our pages do not mention it; true = both sites carry the same hreflang links (ours = English for India, theirs =
     English for everybody else). Then `build_all.js`, publish both, sitemap in Search Console.
-  * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start voice ask pages look`; `--live` = the real site), and `node tools/tests/_world_brain.check.mjs` (what its assistant answers; from disk).
+  * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start voice ask topics pages look`; `--live` = the real site), and `node tools/tests/_world_brain.check.mjs` (what its assistant answers; from disk).
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -302,7 +305,7 @@ node tools/tests/_print_help.check.js       # the help prints where it was writt
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_world.check.js --part us  # the tools as a visitor from another country sees them (us, de, gb, jp, page, ask, sums, use)
-node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, voice, ask, pages, look; two at once)
+node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, voice, ask, topics, pages, look; two at once)
 node tools/tests/_world_brain.check.mjs      # questions to the second site's assistant (from disk)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)

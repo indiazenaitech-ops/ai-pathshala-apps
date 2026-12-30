@@ -945,7 +945,7 @@
     }
     if (FRAME && state.lang === 'en') {        /* world version: a short footer; who makes it is said plainly */
       foot = el('footer', { class: 'edu-foot' }, el('div', { class: 'edu-foot-in' }, el('span', { 'data-i18n': 'footer_free', text: t('footer_free') }),
-        el('span', { class: 'edu-foot-links' }, OWN ? [['privacy/', 'Privacy'], ['terms/', 'Terms'], ['about/', 'About and contact']].map(function (x) { return el('a', { href: ROOT + x[0] + (location.protocol === 'file:' ? 'index.html' : ''), text: x[1] }); })
+        el('span', { class: 'edu-foot-links' }, OWN ? [['free/all-tools/', 'All tools'], ['privacy/', 'Privacy'], ['terms/', 'Terms'], ['about/', 'About and contact']].map(function (x) { return el('a', { href: ROOT + x[0] + (location.protocol === 'file:' ? 'index.html' : ''), text: x[1] }); })
           : [privacyLink, pageLink('legal/terms.html', 'shell_terms'), pageLink('contact.html', 'nav_contact', { id: 'edu-foot-contact' })],
           el('a', { href: OWN ? 'https://apnipathshala.ai/' : ROOT + 'about.html', id: 'edu-foot-about', text: 'Made by AI Pathshala, India' }), srcBtn)));
     } else if (opts.nav) {

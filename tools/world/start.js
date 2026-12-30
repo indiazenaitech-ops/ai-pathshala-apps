@@ -2,7 +2,7 @@
    What differs there stands in tools/world/own.mjs (texts, money, countries) and here (which files, which links). Called by tools/build_world_site.js; o: what that script already has.
    An old text that is not found stops the build: then the template or a script has changed, and the line here has to follow. */
 'use strict';
-const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), W = require('./index'), H = require('../hubs'), B = require('../site_blocks'), SEO = require('../seo'), { esc, json, ROOT } = B;
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), W = require('./index'), H = require('../hubs'), B = require('../site_blocks'), SEO = require('../seo'), TP = require('./topic_page'), { esc, json, ROOT } = B, kindOf = t => (H.BY_ID[t.id] || {}).kind;
 const url = f => pathToFileURL(path.join(ROOT, f)).href, attr = s => esc(s).replace(/"/g, '&quot;');
 function swap(name, s, pairs) { for (const [a, b, n = 1] of pairs) { const k = s.split(a).length - 1; if (k !== n) throw new Error(`${name}: "${a.slice(0, 80)}" is there ${k} times, not ${n}: tools/world/start.js must follow`); s = s.split(a).join(b); } return s; }
 
@@ -37,7 +37,7 @@ async function start(o) {
   put('ai/js/vapps/words/en.js', read('ai/js/vapps/words/en.js').replace(/“200 rupees vegetables”/g, '“vegetables 12”').replace(/this: 200 rupees vegetables\./g, 'this: vegetables 12.').replace(/Ramesh/g, 'Anna'));
   /* parts that are not there: the pages behind More, the language of a place, and everything that could send words away */
   const hubOf = c => H.HUBS.find(x => x.kind === 'cat' && x.cat === c), popular = B.POPULAR.filter(s => have.has(s)).concat(['split-bill', 'pdf-merge-split', 'emi-savings-calculator', 'unit-converter', 'timezone-meeting-planner', 'qr-code-maker']).filter(s => have.has(s));
-  const topics = [{ h: ui.groups, items: shelves.map(([c]) => ['#explore/' + c, S.cats[c], 'hub3d/' + hubOf(c).id]) }, { h: 'Popular tools', items: popular.map(s => ['apps/' + s + '/', names[s], 'app3d/' + s]) }];
+  const chip = t => ['free/' + t.id + '/', t.name, TP.img(t).replace('.webp', '')], isCat = t => kindOf(t) === 'cat', topics = [{ h: ui.groups, items: W.TOPICS.filter(isCat).map(chip) }, { h: 'What do you want to do?', items: W.TOPICS.filter(t => !isCat(t)).map(chip) }, { h: 'Popular tools', items: popular.map(s => ['apps/' + s + '/', names[s], 'app3d/' + s]) }];
   put('ai/js/pages.js', `/* this site has no pages behind More: privacy, terms and about are pages of their own */\nconst TOPICS = ${json(topics)};\nexport const PAGES = [];\nexport const createPages = () => ({ topics: async () => TOPICS, warm() { }, close() { }, show: async () => '' });\n`);
   put('ai/js/place.js', "/* no language by location here: the country is chosen by hand (own.js) */\nexport const tongueHere = async () => '', allowed = async () => false;\n");
   put('ai/js/send.js', "/* nothing a person says or types is sent anywhere from this site */\nexport const SAVE = false, HELPER = '', clean = t => String(t || ''), save = async () => { throw new Error('off'); }, ask = async () => { throw new Error('off'); };\n");
