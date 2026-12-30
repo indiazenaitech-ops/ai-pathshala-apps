@@ -11,7 +11,7 @@ const all = []; (function walk(d) { for (const f of fs.readdirSync(path.join(OUT
 const text = f => fs.readFileSync(path.join(OUT, f), 'utf8'), bare = h => h.replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
 
 function disk() {
-  const html = all.filter(f => f.endsWith('.html')), have = new Set(all), sm = [...text('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), pages = html.filter(f => f !== '404.html').map(f => U + f.replace(/index\.html$/, ''));
+  const html = all.filter(f => f.endsWith('.html') && !/^google[0-9a-f]{16}\.html$/.test(f)), have = new Set(all), sm = [...text('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), pages = html.filter(f => f !== '404.html').map(f => U + f.replace(/index\.html$/, ''));
   say(tools.length > 180 && pages.length === tools.length + W.TOPICS.length + 4 && sm.length === pages.length && pages.every(p => sm.includes(p)), `${tools.length} tools, ${pages.length} pages, all in the sitemap (${sm.length})`);
   const dead = [], seen = { title: {}, desc: {} }, wrong = [];
   for (const f of html) { const h = text(f), v = bare(h), at = path.posix.dirname(f), one = (rx) => (h.match(rx) || [, ''])[1], title = one(/<title>([^<]*)<\/title>/), desc = one(/<meta name="description" content="([^"]*)"/), url = U + f.replace(/index\.html$/, '');
