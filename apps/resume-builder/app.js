@@ -8,8 +8,11 @@
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
   var store = EDU.store(SLUG);
   var C = window.APP_CONTENT;
+  /* outside India (EDU.abroad): other headings, example and words (content.js, end; strings.js, APP_WORLD), no Govt / PSU format, and Letter paper where people print on it */
+  var W = EDU.abroad ? window.APP_CONTENT_WORLD(EDU) : null;
+  if (W) { C = Object.assign({}, C, { en: W.en }); $('#paper').hidden = false; }
 
-  var TEMPLATES = ['ats', 'ats2', 'fresher', 'modern', 'govt'];
+  var TEMPLATES = W ? ['ats', 'ats2', 'fresher', 'modern'] : ['ats', 'ats2', 'fresher', 'modern', 'govt'];
   var ATS = { ats: 1, ats2: 1 };
   var ORDER = ['summary', 'experience', 'internships', 'projects', 'education', 'skills', 'certs', 'languages', 'achievements'];
   var SIDE = { skills: 1, languages: 1, certs: 1 };          /* sidebar sections in the Modern template */
@@ -26,7 +29,10 @@
   var PERSONAL_KEYS = ['phone', 'email', 'address', 'dob', 'father', 'photo', 'ctc_cur', 'ctc_exp'];
   var MM = 96 / 25.4;                       /* CSS px per mm */
   var PAGE_PAD_Y = 12 * MM;                 /* matches .rb-page padding and @page margin */
-  var PAGE_BODY_H = (297 - 24) * MM;        /* printable height of one A4 page */
+  var PAPERS = { a4: [210, 297, 'A4'], letter: [215.9, 279.4, 'letter'] };
+  function paper() { return PAPERS[W && (R.paper || W.paper)] || PAPERS.a4; }
+  function pageBodyH() { return (paper()[1] - 24) * MM; }        /* printable height of one page */
+  var pageRule = W ? document.head.appendChild(el('style')) : null;
 
   EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
 
@@ -47,7 +53,7 @@
   }
   function blankResume(lang, tpl) {
     return {
-      id: uid(), name: '', tpl: tpl || 'ats', lang: lang || 'en', sample: null,
+      id: uid(), name: '', tpl: tpl || 'ats', lang: lang || 'en', sample: null, paper: '',
       opts: { photo: false, personal: false, job: false, decl: false },
       c: blankContact(), summary: '', skills: '', languages: '', achievements: '',
       experience: [], internships: [], projects: [], education: [], certs: [],
@@ -57,10 +63,10 @@
   function sampleResume(lang, keep) {
     var S = content(lang).sample;
     var r = blankResume(lang, keep && keep.tpl);
-    if (keep) { r.id = keep.id; r.name = keep.name; r.opts = keep.opts; r.order = keep.order; r.hidden = keep.hidden; r.collapsed = keep.collapsed; }
+    if (keep) { r.id = keep.id; r.name = keep.name; r.paper = keep.paper; r.opts = keep.opts; r.order = keep.order; r.hidden = keep.hidden; r.collapsed = keep.collapsed; }
     r.sample = lang;
     r.c.name = S.name; r.c.title = S.title; r.c.city = S.city;
-    r.c.phone = '+91 98765 43210'; r.c.email = 'priya.sharma@example.com'; r.c.links = 'linkedin.com/in/priya-sharma';
+    r.c.phone = S.phone || '+91 98765 43210'; r.c.email = S.email || 'priya.sharma@example.com'; r.c.links = S.links || 'linkedin.com/in/priya-sharma';
     r.summary = S.summary;
     function jobs(arr) {
       return arr.map(function (j) { return { id: uid(), role: j.role, org: j.org, place: j.place, start: j.start, end: j.end, current: !j.end, bullets: j.bullets.join('\n') }; });
@@ -82,6 +88,7 @@
     r.tpl = TEMPLATES.indexOf(o.tpl) >= 0 ? o.tpl : 'ats';
     r.lang = isLang(o.lang) ? o.lang : 'en';
     r.sample = isLang(o.sample) ? o.sample : null;
+    r.paper = Object.prototype.hasOwnProperty.call(PAPERS, o.paper) ? o.paper : '';
     var op = o.opts || {};
     Object.keys(r.opts).forEach(function (k) { r.opts[k] = !!op[k]; });
     var c = o.c || {};
@@ -109,6 +116,7 @@
   /* ---------------- storage ---------------- */
   var stored = store.get('resumes', []);
   var resumes = (Array.isArray(stored) ? stored : []).map(normalize);
+  if (W) resumes = resumes.map(function (r) { return r.sample ? sampleResume('en', r) : r; });        /* an untouched example follows the country */
   var currentId = store.get('current', null);
   if (!resumes.length) resumes = [sampleResume('en')];
   var R = resumes.filter(function (x) { return x.id === currentId; })[0] || resumes[0];
@@ -134,7 +142,7 @@
   var H = function () { return content(R.lang); };
   function lines(s) { return String(s || '').split(/\r?\n/).map(function (x) { return x.replace(/^\s*[-•*●▪·]\s*/, '').trim(); }).filter(Boolean); }
   function commaList(s) { return String(s || '').split(/[,،\n]/).map(function (x) { return x.trim(); }).filter(Boolean); }
-  function fmtDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); }
+  function fmtDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m && W ? EDU.dayText(m[1], m[2], m[3]) : m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || ''); }
   function phoneDigits(v) {
     var d = String(v || '').replace(/\D/g, '');
     if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2);
@@ -143,13 +151,14 @@
   }
   function formatPhone(v) {
     v = String(v || '').trim();
-    if (!v) return '';
+    if (!v || W) return v;                                         /* abroad: as people write it there */
     if (/^\+(?!91)/.test(v.replace(/\s/g, ''))) return v;          /* another country's number: leave it */
     var d = phoneDigits(v);
     return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : v;
   }
   function phoneBad(v) {
     v = String(v || '').trim();
+    if (W) { var k = v.replace(/\D/g, '').length; return !!v && (k < 6 || k > 15); }
     if (!v || /^\+(?!91)/.test(v.replace(/\s/g, ''))) return false;
     return phoneDigits(v).length !== 10;
   }
@@ -159,6 +168,7 @@
     var s = String(e.score || '').trim();
     if (e.type === 'cgpa') s = s.replace(/^cgpa\s*[:\-]?\s*/i, '');
     if (!s) return '';
+    if (W) return e.type === 'cgpa' ? 'GPA ' + s.replace(/^gpa\s*[:\-]?\s*/i, '') : s;        /* grades differ too much from country to country: as typed */
     var num = /^\d{1,3}([.,]\d{1,3})?$/.test(s);
     if (e.type === 'cgpa') return H().l.cgpa + ' ' + (num ? s + '/10' : s);
     return num ? s + '%' : s;
@@ -203,6 +213,7 @@
     var hl = $('#headLang');
     if (!hl.options.length) EDU.LANGS.forEach(function (l) { hl.appendChild(el('option', { value: l.code, text: l.native })); });
     hl.value = R.lang;
+    if (W) { $('#paperSel').value = R.paper || W.paper; $('#cvHabit').hidden = EDU.lang !== 'en'; $('#cvHabit').textContent = t('cv_note'); }
     $('#optPhoto').checked = R.opts.photo; $('#optPersonal').checked = R.opts.personal;
     $('#optJob').checked = R.opts.job; $('#optDecl').checked = R.opts.decl;
     $('#atsPhotoNote').hidden = !(R.opts.photo && ATS[R.tpl]);
@@ -263,7 +274,7 @@
   }
   function aiCopy(tplKey, role, text) {
     if (!String(text || '').trim()) { EDU.toast(t('ai_empty'), 4000); return; }
-    EDU.copy(t(tplKey, { role: role || R.c.title || '-', text: text }));
+    EDU.copy(t(tplKey, { role: role || R.c.title || '-', text: text, country: EDU.region.n }));
   }
 
   /* ---- section cards ---- */
@@ -299,7 +310,7 @@
     var grid = el('div', { class: 'rb-grid' },
       cField('name', 'f_name', 'ph_name', 'full', { autocomplete: 'name', maxlength: 120 }),
       cField('title', 'f_title', 'ph_title', 'full', { maxlength: 160 }));
-    var ph = textInput('f-phone', R.c.phone, { type: 'tel', 'data-bind': 'c.phone', placeholder: '+91 98765 43210', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 40 });
+    var ph = textInput('f-phone', R.c.phone, { type: 'tel', 'data-bind': 'c.phone', placeholder: W ? W.en.sample.phone : '+91 98765 43210', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 40 });
     var bad = el('span', { class: 'rb-phone-bad', id: 'phoneBad', role: 'status', hidden: !phoneBad(R.c.phone), text: t('phone_bad') });
     ph.addEventListener('blur', function () {
       var f = formatPhone(ph.value);
@@ -308,7 +319,7 @@
     });
     grid.appendChild(fieldWrap('f_phone', ph, '', bad));
     grid.appendChild(cField('email', 'f_email', 'ph_email', '', { type: 'email', autocomplete: 'email', dir: 'ltr', maxlength: 160 }));
-    grid.appendChild(cField('city', 'f_city', 'ph_city', '', { maxlength: 120 }));
+    grid.appendChild(cField('city', 'f_city', 'ph_city', '', W ? { maxlength: 120, placeholder: t('ph_city', { city: W.en.sample.city }) } : { maxlength: 120 }));
     grid.appendChild(cField('links', 'f_links', 'ph_links', '', { dir: 'ltr', maxlength: 240 }));
     if (R.opts.photo) {
       var img = el('img', { alt: '', id: 'photoThumb', hidden: !R.c.photo });
@@ -354,7 +365,7 @@
     } else if (sec === 'education') {
       tf('degree', 'f_degree', 'ph_degree', 'full');
       tf('inst', 'f_inst', null, '');
-      tf('board', 'f_board', 'ph_board', '');
+      tf('board', 'f_board', 'ph_board', '', W ? { placeholder: t('ph_city', { city: W.en.sample.city }) } : null);
       tf('year', 'f_year', null, '', { maxlength: 20, inputmode: 'numeric' });
       var row = el('div', { class: 'field' }, el('span', { text: t('f_score') }));
       var sc = textInput(p + 'score', it.score, Object.assign(bind('score'), { maxlength: 24, 'aria-label': t('f_score'), style: { flex: '1 1 90px', minWidth: '80px' } }));
@@ -402,17 +413,18 @@
   function personalBody() {
     return el('div', { class: 'rb-grid' },
       cField('dob', 'f_dob', null, '', { type: 'date', dir: 'ltr' }),
-      cField('father', 'f_father', null, '', { maxlength: 120 }),
+      W ? null : cField('father', 'f_father', null, '', { maxlength: 120 }),
       cField('nationality', 'f_nationality', 'ph_nationality', '', { maxlength: 60 }),
       fieldWrap('f_address', textArea('f-address', R.c.address, { 'data-bind': 'c.address', placeholder: t('ph_address'), rows: 2, maxlength: 400, autocomplete: 'street-address' }), 'full'));
   }
   function jobBody() {
+    var pay = W ? { maxlength: 60, placeholder: t('ph_ctc', { pay: W.money(900000) }) } : { maxlength: 60 };
     return el('div', { class: 'stack' },
       el('p', { class: 'callout warning small mb0', text: t('ctc_hint') }),
       el('div', { class: 'rb-grid' },
         cField('notice', 'f_notice', 'ph_notice', 'full', { maxlength: 80 }),
-        cField('ctc_cur', 'f_ctc_cur', 'ph_ctc', '', { maxlength: 60 }),
-        cField('ctc_exp', 'f_ctc_exp', 'ph_ctc', '', { maxlength: 60 })));
+        cField('ctc_cur', 'f_ctc_cur', 'ph_ctc', '', pay),
+        cField('ctc_exp', 'f_ctc_exp', 'ph_ctc', '', pay)));
   }
   function declBody() {
     return el('div', { class: 'stack' },
@@ -431,7 +443,7 @@
     });
     if (R.opts.job) secRoot.appendChild(secCard('job', 'opt_job', jobBody(), false));
     if (R.opts.personal) secRoot.appendChild(secCard('personal', 'sec_personal', personalBody(), false));
-    if (R.opts.decl) secRoot.appendChild(secCard('declaration', 'sec_declaration', declBody(), false));
+    if (R.opts.decl && !W) secRoot.appendChild(secCard('declaration', 'sec_declaration', declBody(), false));
     window.scrollTo(window.scrollX, y);
     if (focusSel) { var f = $(focusSel); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); } }
   }
@@ -698,10 +710,10 @@
   }
   function personalSec() {
     var l = H().l;
-    return R.opts.personal ? sec('personal', H().h.personal, kv([[l.dob, fmtDate(R.c.dob), 1], [l.father, R.c.father], [l.nationality, R.c.nationality], [l.address, R.c.address]])) : '';
+    return R.opts.personal ? sec('personal', H().h.personal, kv([[l.dob, fmtDate(R.c.dob), 1], [l.father, W ? '' : R.c.father], [l.nationality, R.c.nationality], [l.address, R.c.address]])) : '';
   }
   function declSec() {
-    if (!R.opts.decl) return '';
+    if (!R.opts.decl || W) return '';
     var h = H(), l = h.l;
     var left = '<div><div>' + esc(l.place) + ': ' + esc(R.c.place || R.c.city || '') + '</div><div>' + esc(l.date) + ': ' + B(fmtDate(R.c.date)) + '</div></div>';
     var right = '<div class="sig">' + (String(R.c.name || '').trim() ? esc(R.c.name) : esc(l.signature)) + '</div>';
@@ -759,6 +771,10 @@
     page.className = 'rb-page no-i18n tpl-' + R.tpl + (photoShown() ? ' has-photo' : '');
     page.setAttribute('lang', info.code);
     page.setAttribute('dir', info.dir);
+    if (W) {
+      scaleBox.style.setProperty('--pw', paper()[0] + 'mm'); scaleBox.style.setProperty('--ph', paper()[1] + 'mm');
+      pageRule.textContent = '@page { size: ' + paper()[2] + '; margin: 12mm 14mm; }';
+    }
     page.style.setProperty('--rb-script', info.font ? '"' + info.font + '"' : '"Noto Sans"');
     if (info.code === 'ur') page.style.setProperty('--rb-latin', '"Noto Nastaliq Urdu", "Segoe UI"'); else page.style.removeProperty('--rb-latin');
     page.innerHTML = '<div class="rv-body">' + buildHTML() + '</div>';
@@ -773,7 +789,7 @@
   function fitAndScale() {
     var body = $('.rv-body', page);
     /* fractional height (offsetHeight is rounded): a spill of even 1px makes a second PDF page */
-    var shown = scaleBox.getBoundingClientRect().width / (210 * MM);
+    var shown = scaleBox.getBoundingClientRect().width / (paper()[0] * MM), PAGE_BODY_H = pageBodyH();
     var contentH = !body ? 0 : shown > 0.05 ? body.getBoundingClientRect().height / shown : body.offsetHeight;
     var pages = Math.max(1, Math.ceil((contentH - 0.25) / PAGE_BODY_H));
     var pct = Math.round(contentH / PAGE_BODY_H * 100);
@@ -793,7 +809,7 @@
   function scalePage() {
     var avail = stage.clientWidth - 24;
     if (avail <= 0) return;
-    var w = 210 * MM, s = Math.min(1, avail / w);
+    var w = paper()[0] * MM, s = Math.min(1, avail / w);
     scaleBox.style.transform = 'scale(' + s + ')';
     scaleWrap.style.width = Math.floor(w * s) + 'px';
     scaleWrap.style.height = Math.ceil(page.offsetHeight * s) + 'px';
@@ -861,7 +877,7 @@
   });
   $('#startBlank').addEventListener('click', function () {
     var b = blankResume(R.lang, R.tpl);
-    b.id = R.id; b.name = R.name; b.opts = R.opts; b.order = R.order; b.hidden = R.hidden;
+    b.id = R.id; b.name = R.name; b.paper = R.paper; b.opts = R.opts; b.order = R.order; b.hidden = R.hidden;
     resumes[resumes.indexOf(R)] = b;
     select(b, '#f-name');
   });
@@ -880,6 +896,7 @@
     if (opened) renderSections();
     save(); renderPreview();
   });
+  $('#paperSel').addEventListener('change', function (e) { R.paper = e.target.value; save(); renderPreview(); });
   $('#headLang').addEventListener('change', function (e) {
     var L = isLang(e.target.value) ? e.target.value : 'en';
     if (R.sample) {

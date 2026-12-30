@@ -4,7 +4,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const m = /var WORLD = \{ name: '([^']+)', dir: '([^']+)', open: (?:true|false), india: '([^']+)' \}/.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'shared', 'edu.js'), 'utf8'));
-const NAME = m[1], DIR = m[2];
+/* the short name stands at the top of every page; the full one (the owner's choice, 30 Dec 2026: other sites use the short name too) in the tab of the start page and the written pages, in shared links, on the About page and in search results */
+const NAME = m[1], DIR = m[2], FULL = NAME + ' by AI Pathshala', LINE = 'The complete toolbox: {n} free tools, no sign-up';
 const INDIA = new Set(m[3].split(' '));
 /* a line under the name of a tool, where the one in the catalogue speaks only of India (names: APP_WORLD.app_title in the tool's strings.js) */
 const DESC = {
@@ -17,6 +18,7 @@ const DESC = {
   'handwriting-practice-sheets': "Print A4 tracing sheets with guide lines: English letters, numbers, 10 Indian scripts or a child's name.",
   'report-card-remarks': "Kind, ready remarks for report cards. Add the student's name, join 2 or 3 remarks, save favourites. Works offline.",
   'word-puzzle-maker': 'Make printable word search, crossword and word scramble sheets from your own words, with an answer key.',
+  'resume-builder': 'Make a job-ready resume or CV with a live preview and 4 templates, on US Letter or A4 paper. Free PDF, and your details stay on your device.',
   'equation-solver': 'Solve linear, pair of linear and quadratic equations with every step, graphs, word problems, practice and a printable worksheet.',
   'worksheet-generator': 'Printable maths worksheets with answer keys for ages 6 to 14: 19 topics, word problems, and on-screen practice with instant marks.',
   'statistics-calculator': 'Mean, median, mode, quartiles, variance and SD with step-by-step working, plus histograms and ogives.',
@@ -57,8 +59,8 @@ const DESC = {
 /* the categories in the order of the start page */
 const CATS = ['everyday', 'business', 'games', 'team', 'study-skills', 'learn-ai', 'math', 'science', 'coding', 'data', 'languages', 'teacher-tools', 'marketing', 'digital-safety'];
 const T = {
-  title: '{name}: {n} free online tools, no sign-up', h1: '{name}',
-  desc: '{n} free tools for work, study, home and play. No sign-up, no ads, and your files never leave your device. Money and dates follow your country.',
+  title: '{full}: {n} free online tools', h1: '{name}',
+  desc: 'The complete toolbox: {n} free tools for work, study, home and play. No sign-up, no ads, and your files never leave your device. Money and dates follow your country.',
   intro: '{n} free tools for work, study, home and play. No sign-up, no ads, and your files and data stay on your own device.',
   c_h: 'Your country', c_p: 'Money, numbers and dates in the tools follow your country. The choice stays on this device; we do not look up where you are.',
   c_btn: 'Use this country', c_look: 'Amounts look like {money}, dates like {date}.', c_ok: 'Saved. The tools now use {country}.', c_guess: 'Your device’s clock suggests {country}.', c_fail: 'This browser does not allow saving, so the choice cannot be kept.',
@@ -78,7 +80,7 @@ const URL = 'https://toolsforeveryone.ai/', OPEN = process.env.WORLD_OPEN === '1
 const LESS = ['live-quiz', 'live-poll', 'quiz-join'];
 /* titles for search results where "<name>: Free online tool" says too little, or the Indian page has one that speaks of India */
 const TITLES = {
-  'equation-balancer': 'Chemical Equation Balancer with Steps (Free)', 'timezone-meeting-planner': 'Time Zone Meeting Planner: Find a Time for Everyone', 'invitation-card-maker': 'Invitation Card Maker: Wedding, Birthday, Party (Free)',
+  'resume-builder': 'Free Resume Maker and CV Builder: PDF, No Sign-up', 'equation-balancer': 'Chemical Equation Balancer with Steps (Free)', 'timezone-meeting-planner': 'Time Zone Meeting Planner: Find a Time for Everyone', 'invitation-card-maker': 'Invitation Card Maker: Wedding, Birthday, Party (Free)',
   'tambola-housie': 'Bingo Tickets to Print and Number Caller 1 to 90 (Free)', 'application-letter-writer': 'Letter Writer: Ready Letters to Copy and Print (Free)', 'split-bill': 'Split Bills with Friends: Trip Expense Calculator (Free)',
   'emi-savings-calculator': 'Loan Calculator with Prepayments and Savings (Free)', 'pdf-merge-split': 'Merge and Split PDF Files: Free, Nothing Uploaded', 'pdf-compress-convert': 'Compress and Convert PDF: Free, Nothing Uploaded',
   'quotation-maker': 'Quotation Maker: Free Estimate Template, PDF', 'monthly-budget-planner': 'Monthly Budget Planner: Free, Private, No Sign-up', 'background-remover': 'Background Remover: Free, Nothing Uploaded'
@@ -90,4 +92,4 @@ const FAQ = { 1: ['Where do my files go?', 'Nowhere. The tools run in your brows
 const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^apps\/([a-z0-9-]+)\/$/.exec(p); return m && !INDIA.has(m[1]) && !LESS.includes(m[1]) ? URL + p : null; };
 /* the hreflang links of one of our pages: ours is the English page for India when the world site has the same page; that one is then the English page for everybody else */
 const alternates = (p, langs, url) => { const t = twin(p); return (t ? [['en', t], ['en-IN', url('en')], ...langs.filter(l => l !== 'en').map(l => [l, url(l)]), ['x-default', t]] : [...langs.map(l => [l, url(l)]), ['x-default', url('en')]]).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`); };
-module.exports = { twin, alternates, NAME, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, FAQ };
+module.exports = { twin, alternates, NAME, FULL, LINE, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, FAQ };

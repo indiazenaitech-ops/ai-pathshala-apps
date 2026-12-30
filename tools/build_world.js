@@ -12,12 +12,12 @@ if (bad.length) { console.error('world: ' + bad.join('; ')); process.exit(1); }
 /* o: up = the way to the site's root, url, robots, img, less = tools that are not there, voice = link of the voice apps, faq = other answers */
 function startPage(o) {
 const up = o.up, list = apps.filter(a => !(o.less || []).includes(a.slug));
-const n = B.roundCount(list.length) + '+', fill = s => s.replace(/\{name\}/g, W.NAME).replace(/\{n\}/g, n).replace(/\{c\}/g, LIST.length), T = JSON.parse(json(W.T), (k, v) => typeof v === 'string' && !/^(c_look|c_ok|c_guess|found)$/.test(k) ? fill(v) : v); if (o.faq) T.faq = T.faq.map((x, i) => o.faq[i] || x);
+const n = B.roundCount(list.length) + '+', fill = s => s.replace(/\{name\}/g, W.NAME).replace(/\{full\}/g, W.FULL).replace(/\{n\}/g, n).replace(/\{c\}/g, LIST.length), T = JSON.parse(json(W.T), (k, v) => typeof v === 'string' && !/^(c_look|c_ok|c_guess|found)$/.test(k) ? fill(v) : v); if (o.faq) T.faq = T.faq.map((x, i) => o.faq[i] || x);
 const all = list.map(a => ({ a, name: world(a.slug).app_title || a.title.en, desc: W.DESC[a.slug] || a.desc.en, k: (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)).join(' ') }));
 const groups = W.CATS.map(c => ({ hub: H.HUBS.find(h => h.kind === 'cat' && h.cat === c), list: all.filter(x => x.a.category === c) })).filter(g => g.list.length);
 const url = o.url, title = T.title, desc = B.short(T.desc), img = o.img;
 const card = x => `<li><a class="hub-app art" data-cat="${x.a.category}" data-art="${x.a.slug}" data-k="${esc(x.k)}" href="${up}apps/${x.a.slug}/">${B.ic3d(x.a, up, 'ic')}<span class="tx"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
-const ld = { '@context': 'https://schema.org', '@type': 'WebSite', url, name: W.NAME, description: desc, inLanguage: 'en', isAccessibleForFree: true };
+const ld = { '@context': 'https://schema.org', '@type': 'WebSite', url, name: W.FULL, alternateName: W.NAME, description: desc, inLanguage: 'en', isAccessibleForFree: true };
 const html = `<!doctype html>
 ${SEO.htmlTag('en')}
 <head>
@@ -31,7 +31,7 @@ ${SEO.htmlTag('en')}
   <link rel="canonical" href="${url}">
   <meta name="robots" content="${o.robots}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="${esc(W.NAME)}">
+  <meta property="og:site_name" content="${esc(W.FULL)}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">

@@ -267,3 +267,41 @@ window.APP_CONTENT = {
     }
   }
 };
+
+/* outside India (the world version, English): the headings, the example and the paper of the country that was chosen. PLACES: town, a second town and the languages of the example; a country that is not there gets its own name as the place. */
+window.APP_CONTENT_WORLD = function (EDU) {
+  var PLACES = {
+    US: ['Denver, CO', 'Boulder, CO', 'English, Spanish'], CA: ['Halifax, NS', 'Moncton, NB', 'English, French'], GB: ['Leeds', 'York', 'English, French'], IE: ['Cork', 'Limerick', 'English, Irish'], AU: ['Adelaide SA', 'Perth WA', 'English, Italian'], NZ: ['Dunedin', 'Christchurch', 'English, Māori'],
+    ZA: ['Durban', 'Cape Town', 'English, Zulu'], NG: ['Ibadan', 'Lagos', 'English, Yoruba'], KE: ['Nakuru', 'Nairobi', 'English, Swahili'], GH: ['Kumasi', 'Accra', 'English, Twi'], EG: ['Alexandria', 'Cairo', 'Arabic, English'], AE: ['Sharjah', 'Dubai', 'Arabic, English'], SA: ['Dammam', 'Jeddah', 'Arabic, English'],
+    DE: ['Leipzig', 'Dresden', 'German, English'], AT: ['Graz', 'Linz', 'German, English'], CH: ['Bern', 'Basel', 'German, French, English'], FR: ['Nantes', 'Rennes', 'French, English'], BE: ['Ghent', 'Bruges', 'Dutch, French, English'], NL: ['Utrecht', 'Arnhem', 'Dutch, English'], ES: ['Valencia', 'Seville', 'Spanish, English'], PT: ['Porto', 'Braga', 'Portuguese, English'], IT: ['Bologna', 'Turin', 'Italian, English'],
+    SE: ['Uppsala', 'Gothenburg', 'Swedish, English'], NO: ['Bergen', 'Trondheim', 'Norwegian, English'], DK: ['Aarhus', 'Odense', 'Danish, English'], FI: ['Tampere', 'Turku', 'Finnish, Swedish, English'], PL: ['Poznań', 'Wrocław', 'Polish, English'],
+    BR: ['Curitiba', 'Recife', 'Portuguese, English'], MX: ['Puebla', 'Querétaro', 'Spanish, English'], AR: ['Rosario', 'Córdoba', 'Spanish, English'], CO: ['Medellín', 'Cali', 'Spanish, English'], CL: ['Valparaíso', 'Concepción', 'Spanish, English'], PH: ['Cebu City', 'Davao City', 'Filipino, English'],
+    SG: ['Singapore', 'Singapore', 'English, Mandarin'], MY: ['Ipoh', 'Penang', 'Malay, English'], ID: ['Bandung', 'Surabaya', 'Indonesian, English'], JP: ['Sendai', 'Nagoya', 'Japanese, English'], KR: ['Daejeon', 'Busan', 'Korean, English'],
+    PK: ['Multan', 'Lahore', 'Urdu, English'], BD: ['Khulna', 'Dhaka', 'Bengali, English'], NP: ['Pokhara', 'Kathmandu', 'Nepali, English'], LK: ['Kandy', 'Colombo', 'Sinhala, Tamil, English']
+  };
+  var c = EDU.region.c, P = PLACES[c] || [EDU.region.n, EDU.region.n, 'English, French'];
+  var letter = ' US CA MX PH CL CO CR GT SV NI PA DO VE HN PR '.indexOf(' ' + c + ' ') >= 0;        /* where people print on Letter paper */
+  var money = function (n) { return EDU.cur + EDU.fmt(EDU.sample(n)); }, gpa = / (US|CA|PH) /.test(' ' + c + ' '), z = letter || EDU.tag === 'en-US';
+  return {
+    paper: letter ? 'letter' : 'a4', money: money,
+    en: {
+      h: { summary: 'Summary', experience: 'Work Experience', internships: 'Internships', projects: 'Projects', education: 'Education', skills: 'Skills', certs: 'Certifications', languages: 'Languages', achievements: 'Achievements', personal: 'Personal Details', declaration: 'Declaration', job: 'Availability and Salary' },
+      l: { phone: 'Phone', email: 'Email', address: 'Address', links: 'Links', dob: 'Date of birth', father: '', nationality: 'Nationality', notice: 'Notice period', ctc_cur: 'Current salary', ctc_exp: 'Expected salary', present: 'Present', place: 'Place', date: 'Date', signature: 'Signature', cgpa: 'GPA', tools: 'Tools', course: 'Course', board: 'Place', year: 'Year', marks: 'Grade', contact: 'Contact' },
+      decl: '',
+      verbs: ['Led', 'Built', 'Managed', 'Improved', 'Reduced', 'Increased', 'Launched', 'Designed', z ? 'Analyzed' : 'Analysed', 'Automated', 'Trained', 'Negotiated', z ? 'Organized' : 'Organised', 'Created', 'Delivered', 'Solved', 'Coordinated', 'Achieved', 'Planned', 'Saved'],
+      sample: {
+        name: 'Emma Baker', title: 'Data Analyst', city: P[0], phone: '+' + EDU.region.tel + ' 555 010 0123', email: 'emma.baker@example.com', links: 'linkedin.com/in/your-name',
+        summary: 'Data analyst with 2 years of experience in retail sales data. I turn Excel and SQL data into clear dashboards that help managers decide faster.',
+        exp: [{ role: 'Data Analyst', org: 'Northfield Retail', place: P[0], start: 'Jul 2024', end: '', bullets: ['Built a weekly sales dashboard in Power BI used by 40 store managers', 'Cut monthly report time from 3 days to 4 hours by automating Excel work', 'Found ' + money(1200000) + ' of slow-moving stock and helped plan a clearance sale'] }],
+        intern: [{ role: 'Business Analyst Intern', org: 'Lakeside Foods', place: P[1], start: 'Jan 2024', end: 'Jun 2024', bullets: ['Cleaned ' + EDU.fmt(25000) + ' rows of customer data and removed duplicate entries', 'Presented a pricing study to the head of sales'] }],
+        projects: [{ title: 'Sales forecast for small shops', tech: 'Python, Excel', bullets: ['Predicted next-month sales for 5 local shops with 85% accuracy'] }],
+        edu: [{ degree: 'Bachelor of Science in Business Analytics', inst: 'Northgate University', board: P[1], year: '2024', score: gpa ? '3.7' : /^(GB|IE)$/.test(c) ? 'Upper second-class honours (2:1)' : '', type: gpa ? 'cgpa' : 'pct' },
+          { degree: letter ? 'High School Diploma' : 'Secondary School Certificate', inst: 'Millbrook High School', board: P[0], year: '2020', score: '', type: 'pct' }],
+        skills: 'Excel, SQL, Power BI, Python (basic), Data cleaning, Presentation',
+        certs: [{ name: 'Google Data Analytics Certificate', issuer: 'Coursera', year: '2024' }],
+        languages: P[2],
+        achievements: ['Prize for the best final-year project in Business Statistics (2024)', 'Volunteer: ran a 3-day computer course for 60 older people']
+      }
+    }
+  };
+};

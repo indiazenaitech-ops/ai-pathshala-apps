@@ -1,4 +1,4 @@
-/* The written pages of the world version at its own address: privacy, terms, about and contact. Plain English. {name}, {host}, {n}, {mail} are filled in by tools/build_world_site.js.
+/* The written pages of the world version at its own address: privacy, terms, about and contact. Plain English. {name}, {full}, {host}, {n}, {mail} are filled in by tools/build_world_site.js.
    Every sentence here must be true for every tool on that site: a tool that begins to send something needs a line here first. Not looked at by a lawyer yet. */
 'use strict';
 const DATE = '30 December 2026';
@@ -52,8 +52,8 @@ module.exports = {
 <p>The project is run from India and Indian law applies to these terms. This takes away none of the rights that the law of the country you live in gives you as a consumer.</p>
 <h2>Questions</h2>
 <p>Write to <span data-mail></span>.</p>` },
-  about: { title: 'About and contact', desc: '{name}: {n} free tools without sign-up or ads, made by the team of AI Pathshala in India. How to reach us.', body: `
-<p>{name} is a library of {n} small tools that open in the browser: for papers and pictures, for maths and money, for learning, teaching and playing. You need no account, you see no ads, and your files stay on your own device.</p>
+  about: { title: 'About and contact', desc: '{full}: the complete toolbox, {n} free tools without sign-up or ads. Who makes it, and how to reach us.', body: `
+<p><strong>{full}</strong> is the complete toolbox: {n} small tools that open in the browser, for papers and pictures, for maths and money, for learning, teaching and playing. You need no account, you see no ads, and your files stay on your own device.</p>
 <h2>Who makes it</h2>
 <p>It is made by the team of <a href="https://apnipathshala.ai/">AI Pathshala</a>, a free project from India. "Pathshala" means school. The Indian site has more tools, made for rules and papers of India, in 12 Indian languages including English. This one has the tools that work anywhere, with the money and dates of your country.</p>
 <h2>Why it is free</h2>

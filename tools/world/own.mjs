@@ -5,7 +5,7 @@ const KEPT = r => !!r && r.c !== 'IN' && /^[A-Z]{2}$/.test(r.c) && /^[A-Z]{3}$/.
 /* kinds of English a browser can listen to */
 const EARS = ['en-US', 'en-GB', 'en-AU', 'en-CA', 'en-NZ', 'en-IE', 'en-ZA', 'en-PH', 'en-NG', 'en-KE', 'en-GH', 'en-TZ', 'en-SG'];
 /* one spelling for both kinds of English, so that "color" finds "colour" */
-const SPELL = [[/\bcolor/g, 'colour'], [/\bfavorite/g, 'favourite'], [/\bgray/g, 'grey'], [/\bcenter/g, 'centre'], [/\b(organ|summar|real|recogn|minim|maxim|random)iz/g, '$1is'], [/\banalyz/g, 'analys'], [/\bjewelry\b/g, 'jewellery'], [/\btheater\b/g, 'theatre'], [/\bflier/g, 'flyer']];
+const SPELL = [[/\b(?:blank|empty|printable) (resumes?|cv)\b/g, '$1'], [/\b(resumes?|cv)( template)? (?:to print|to fill in|printable)$/, '$1$2'], [/\bcolor/g, 'colour'], [/\bfavorite/g, 'favourite'], [/\bgray/g, 'grey'], [/\bcenter/g, 'centre'], [/\b(organ|summar|real|recogn|minim|maxim|random)iz/g, '$1is'], [/\banalyz/g, 'analys'], [/\bjewelry\b/g, 'jewellery'], [/\btheater\b/g, 'theatre'], [/\bflier/g, 'flyer']];
 
 export function make({ name, url, usual }) {
   const here = typeof window !== 'undefined';
@@ -61,7 +61,7 @@ export function make({ name, url, usual }) {
       const tax = w => ({ tip: 'tip', gratuity: 'gratuity', tax: 'tax' })[w] || String(w || 'tax').toUpperCase();
       Object.assign(en.ui, {
         loc: 'Use this country', loc_wait: '', loc_no: '', langs_h: 'Your country', learn_p: 'Full lessons in plain language, free on the YouTube channel of AI Pathshala, the team behind this site.',
-        course: 'Try AI with your own hands', course_p: 'Small labs that run in your browser: train a model, look inside a chatbot, find out how AI sees.', more_h: name, more_p: '{n} free tools for work, study, home and play. No sign-up, no ads. Your files stay on your device.',
+        course: 'Try AI with your own hands', course_p: 'Small labs that run in your browser: train a model, look inside a chatbot, find out how AI sees.', more_h: name, more_p: 'By AI Pathshala. The complete toolbox: {n} free tools for work, study, home and play. No sign-up, no ads. Your files stay on your device.',
         about: 'About and contact', terms: 'Terms', voice_note: 'Speech is turned into text by your browser, which may use its maker’s online service. Everything else happens on this device.', app_name: name + ' Assistant',
         page_desc: 'Say or type what you need and get the right free tool: PDF, photo, split a bill, loan, letters, games and more. No sign-up, no ads.'
       });

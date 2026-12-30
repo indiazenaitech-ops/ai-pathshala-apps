@@ -72,6 +72,8 @@ The same tool also serves visitors who chose another country (`world/`). For eve
 - An English text that is wrong abroad (GST, UPI, PIN code, lakh, festivals): its other version in `window.APP_WORLD = { key: '...' }` at the end of `strings.js`, with the same placeholders. A field or line only for India: `data-in` on
 - The same files also stand on toolsforeveryone.ai, without sign-in and without any page of ours that is not a tool (`tools/build_world_site.js`): link another tool as `../<slug>/`, write our name as `t('brand')`, and take libraries only from jsDelivr, fonts only from Google Fonts' address (the builder swaps it for Bunny's). Any other company needs a line in `tools/world/pages.js` (privacy).
   the element. In scripts: `EDU.abroad`. Common Indian first names and "Class 7" are changed by themselves in `t()`.
+- Paper: the US, Canada, Mexico, the Philippines and some others print on Letter, not A4. A tool that prints a full page lets people there choose, and `@page`, the sheet on screen and the page count follow. Example, also for a whole other
+  sample text and other fields by country: `apps/resume-builder` (`APP_CONTENT_WORLD` at the end of `content.js`, `W` in `app.js`).
 - A tool that makes no sense elsewhere (GST invoice, government exams): its slug goes into `WORLD.india` in `shared/edu.js`.
 - Check: `node tools/tests/_world.check.js --only <slug>`.
 
