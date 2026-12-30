@@ -7,7 +7,7 @@
   var t = EDU.t, $ = function (s) { return EDU.$(s); };
   var store = EDU.store('voice-to-text');
 
-  EDU.init({ slug: 'voice-to-text', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'voice-to-text', music: false, title: 'app_title', waKey: 'shell_wa_tool' });
 
   var LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.0';
   var ENGINE_MB = 27;                                    // onnxruntime-web WASM, downloaded once with the first model

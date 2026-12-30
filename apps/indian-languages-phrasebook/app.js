@@ -10,7 +10,7 @@
   var INTERVAL = [0, 1, 2, 4, 7, 15, 30];              // days until the next review, by box 0..6
   var LEARNED_BOX = 3;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title', waKey: 'shell_wa_tool' });
 
   /* ---------------- state ---------------- */
   var src = EDU.lang;

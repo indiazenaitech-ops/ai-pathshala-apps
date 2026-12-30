@@ -13,7 +13,7 @@
   var IS_ANDROID = /Android/i.test(navigator.userAgent || '');
   var FATAL = { 'not-allowed': 1, 'service-not-allowed': 1, 'audio-capture': 1, 'network': 1, 'language-not-supported': 1, 'bad-grammar': 1, 'start': 1 };
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title' });
 
   /* ------------------------------------------------------------ state */
   function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }

@@ -18,7 +18,7 @@
   var MARK;
   try { MARK = new RegExp('^[\\p{M}\\u200C\\u200D]$', 'u'); } catch (e) { MARK = /^[̀-ͯऀ-ःऺ-ॏ॑-ॗॢॣঁ-ঃ়-ৗৢৣਁ-ਃ਼-ੑੰੱੵઁ-ઃ઼-્ૢૣଁ-ଃ଼-ୗୢୣஂா-ௗఀ-ఄా-ౖౢౣಁ-ಃ಼-ೖೢೣഀ-ഃ഻഼ാ-ൗൢൣً-ٰٟ‌‍]$/; }
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title' });
 
   /* ================================================================ data */
   var cache = {};

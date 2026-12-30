@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const E = window.ChordEngine, store = EDU.store('guitar-chords'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), KINDS = ['M', 'm', '7'], ROWS = ['C G Am F', 'G D Em C', 'Am F C G', 'D A Bm G', 'A D E', 'C F G7'], BEATS = [2, 4, 8];
-  EDU.init({ slug: 'guitar-chords', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'guitar-chords', music: false, title: 'app_title', waKey: 'shell_wa_tool' });
   const S = Object.assign({ inst: 'guitar', c: 'C', row: 'C G Am F', bpm: 60, beats: 4, me: true }, store.get('set', {})), save = () => store.set('set', S);
   if (!E.OPEN[S.inst]) S.inst = 'guitar'; if (!E.parse(S.c)) S.c = 'C'; if (!BEATS.includes(S.beats)) S.beats = 4; S.bpm = Math.min(160, Math.max(40, Math.round(+S.bpm) || 60)); const clean = (r) => String(r || '').split(' ').filter((x) => E.parse(x)).slice(0, 12); S.row = clean(S.row).join(' ');
   const row = () => clean(S.row), cur = () => E.parse(S.c);

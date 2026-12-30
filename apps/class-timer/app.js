@@ -7,7 +7,7 @@
   'use strict';
   var SLUG = 'class-timer';
   var store = EDU.store(SLUG);
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title' });
   var $ = EDU.$, $$ = EDU.$$, t = EDU.t;
 
   var MIN = 60000;

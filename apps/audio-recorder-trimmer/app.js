@@ -7,7 +7,7 @@
   var AC = window.AudioContext || window.webkitAudioContext;
   var app = $('#app');
 
-  EDU.init({ slug: 'audio-recorder-trimmer', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'audio-recorder-trimmer', music: false, title: 'app_title', waKey: 'shell_wa_tool' });
 
   var S = {
     state: 'idle',            // idle | recording | paused | busy

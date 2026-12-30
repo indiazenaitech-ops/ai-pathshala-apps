@@ -30,7 +30,7 @@
   if (!quizBest || typeof quizBest.s !== 'number') quizBest = null;
   function save() { store.set('state', S); }
 
-  EDU.init({ slug: 'sound-waves-lab', title: 'app_title' });
+  EDU.init({ slug: 'sound-waves-lab', music: false, title: 'app_title' });
 
   /* ------------------------------------------------------------ helpers */
   function f1(x, d) { return EDU.fmt(x, { maximumFractionDigits: d === undefined ? 2 : d }); }

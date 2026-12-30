@@ -60,7 +60,7 @@ function noRooms(s) { const r = s.replace(/var LIVE = (?:true|false), TRIAL = [^
 
 /* ---- the shared files the tools use, and what those use themselves ---- */
 put('shared/edu.js', EDUJS); const NEVER = /^(account|cloud|cloud-mock|firebase-config|signup|visits|home|home-strings|videos|videos-strings|about|contact|schools|business|course|login)(-[a-z]+)?\.(js|css)$/;
-const queue = ['edu.css', 'hub.css', 'hub.js', 'tiles.js', 'region.js', 'art.js'], done = new Set(); for (const a of list) for (const f of fs.readdirSync(path.join(ROOT, 'apps', a.slug))) if (/\.(js|html|css)$/.test(f)) for (const m of read(`apps/${a.slug}/${f}`).matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]);
+const queue = ['edu.css', 'music.js', 'hub.css', 'hub.js', 'tiles.js', 'region.js', 'art.js'], done = new Set(); for (const a of list) for (const f of fs.readdirSync(path.join(ROOT, 'apps', a.slug))) if (/\.(js|html|css)$/.test(f)) for (const m of read(`apps/${a.slug}/${f}`).matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]);
 const NOT_THIS = f => f === 'edu.js' || NEVER.test(f);
 while (queue.length) { const f = queue.shift(); if (done.has(f) || NOT_THIS(f) || !fs.existsSync(path.join(ROOT, 'shared', f))) continue; done.add(f); const s = f === 'live.js' ? noRooms(read('shared/live.js')) : FONTS(read('shared/' + f)); put('shared/' + f, s); for (const m of s.matchAll(/shared\/([\w./-]+\.(?:js|css|json))/g)) queue.push(m[1]); }
 for (const f of fs.readdirSync(path.join(ROOT, 'shared/art'))) put('shared/art/' + f, art(f, read('shared/art/' + f)));

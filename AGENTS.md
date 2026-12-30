@@ -175,6 +175,9 @@ Apps in `games`:
 - Share message: define your own key in strings.js, e.g. `wa_game: "{title}: a free game from AI Pathshala. No sign-up,
   no ads, works offline, in 12 Indian languages. Play here: {url}"` (all 12 languages) and pass
   `EDU.init({ ..., waKey: 'wa_game' })`.
+- Background music comes from the frame (`shared/music.js`), a game does nothing for it: it starts softly at the first touch, the note in the header turns it off. A new game goes into the list of moods
+  (`MOOD` in `shared/music.js`: calm, play or brisk; the check stops otherwise). In every other tool it is silent until somebody turns it on under More. A tool that listens, records, or plays sounds that must
+  be heard: `EDU.init({ ..., music: false })`.
 - Same quality bar: correct rules (state which regional variant you follow and offer the common house-rule toggles),
   sound effects off by default or easy to mute, `prefers-reduced-motion` respected, game state saved in `EDU.store`. A new category id must be added in `tools/verify.js`, `tools/build_catalog.js`, `tools/hubs.js` (its topic page),
 `shared/home.js` and `cat_<id>` in `shared/home-strings.js`.

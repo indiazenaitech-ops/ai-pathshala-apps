@@ -10,7 +10,7 @@
   var DATA = window.SB_WORDS || { levels: [], example: '' };
   var LEVELS = DATA.levels || [];
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title' });
 
   var t = EDU.t, el = EDU.el;
   function $(id) { return document.getElementById(id); }

@@ -116,7 +116,7 @@
   function saHz() { return midiToHz(nameToMidi(S.sa), S.a4); }
   var NOISE = { quiet: { minRms: 0.004, conf: 0.6 }, normal: { minRms: 0.01, conf: 0.72 }, noisy: { minRms: 0.025, conf: 0.85 } };
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title', waKey: 'shell_wa_tool' });
 
   /* ================================================================ audio engine */
   var AC = window.AudioContext || window.webkitAudioContext;

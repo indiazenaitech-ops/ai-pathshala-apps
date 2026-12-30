@@ -49,7 +49,7 @@
   var BIG_BYTES = 1e9;
 
   /* ---------------------------------------------------------------- state */
-  var app = EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  var app = EDU.init({ slug: SLUG, music: false, title: 'app_title', waKey: 'shell_wa_tool' });
   var st = 'idle';              /* idle | starting | countdown | recording | paused | saving | stopped */
   var R = null;                 /* the recording being made */
   var recs = [], current = null, seq = 0;

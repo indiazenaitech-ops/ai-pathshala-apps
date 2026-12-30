@@ -72,7 +72,7 @@
     }
   })();
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, music: false, title: 'app_title' });
 
   /* ---------------- language detection ---------------- */
   var SCRIPTS = [

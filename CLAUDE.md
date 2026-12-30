@@ -219,6 +219,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * **The whole screen on a phone** (`phoneFull`, `wholeOn` in `edu.js`): Android hides the browser's bar only after a touch, so a tool opened from one of our pages does it at the
     first touch, and the header has a button (the choice is kept: `edu.full`). Visitors from a search engine only get the button. An iPhone does not allow it: Add to Home Screen does the same there.
     While only the page fills the screen `document.fullscreenElement` is null for a tool, so its own full screen works as before. Check: `node tools/tests/_full.check.js`.
+  * **Background music** (30 Dec 2026, the owner's wish, both sites): `shared/music.js`, nothing downloaded and nobody's recording: the device plays written notes on its own instruments, mixes one minute once (in a Worker, under a second
+    on a computer) and lets it go round. Three moods (calm, play, brisk), each written once for India (tanpura, santoor, flute, tabla) and once for the second site (keys, plucked strings, marimba); every game has its own key and pace. Games: on
+    from the first touch, the note in the header turns it off for all games. Team games (everybody is on a call) and all other tools: off until somebody uses the switch under More. Off for who uses a screen reader; none in tools with
+    `music: false`. It gets softer while a voice speaks, stops when the page is out of sight or nobody touched it for five minutes. "Background music" in `edu.js` has the button, words `bgm*` there. To listen on this PC: `node tools/music_wav.js`
+    (WAV files in `tools/reports/music/`). Check: `node tools/tests/_music.check.js`.
   * **Phones**: every page has a bar at the bottom: apps their tabs, the site's pages Home, All apps, AI course, Videos, More (`.edu-dockbar`).
   * **Nothing jumps while a page loads** (Google's layout shift, limit 0.1): a tool's name stands in the header at once and the tool comes into sight when its script
     has put it together (`html.edu-shown`, `pageShow` in `edu.js`). The other pages are complete in the HTML and keep the header's place free (`--edu-top` at the end of
@@ -297,6 +302,7 @@ node tools/tests/_legal.check.js            # privacy + terms
 node tools/tests/_signup.check.js           # "Stay updated" form
 node tools/tests/_frame.check.js            # every app: tabs, width, nothing under the bar, paper colours (--part 1/2 and 2/2 at once)
 node tools/tests/_shift.check.js --set site # nothing jumps while loading (--set tools|topics|site, --lang ta,ur, --only path,path, --show; all tools: --part 1/2 and 2/2 at once)
+node tools/tests/_music.check.js            # background music (--part tunes|games|tools|site at once)
 node tools/tests/_full.check.js             # the whole screen on a phone (--part use|views|header at once)
 node tools/tests/_late.check.js             # what arrives a moment later still ends up right: the cursor, Urdu letters in canvas pictures, practice sheets
 node tools/tests/_access.check.js           # screen readers and keys: every tool and main page (--part 1/2 and 2/2 at once, --only apps/chess/; the live site: --base https://apnipathshala.ai/)

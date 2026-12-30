@@ -41,12 +41,13 @@ const B = 'http://localhost:' + PORT + '/', LANGS = ['', 'hi/', 'bn/', 'mr/', 'g
 
   /* the header still fits on a small phone: the names of all tools, in every language (a name may take two lines, as before) */
   if (PART('header')) { const cat = {}; new Function('window', require('fs').readFileSync(path.join(R, 'catalog.js'), 'utf8'))(cat); const apps = (cat.EDU_CATALOG && (cat.EDU_CATALOG.apps || cat.EDU_CATALOG)) || []; say(apps.length > 200, apps.length + ' names');
-    await Promise.all(LANGS.map(async l => { const code = l.slice(0, 2) || 'en', p = await phone(360, 640); await go(p, l + 'apps/chess/'); await p.waitForTimeout(500);
+    await Promise.all(LANGS.map(async l => { const code = l.slice(0, 2) || 'en', p = await phone(360, 640); await go(p, l + 'apps/chess/'); await p.waitForTimeout(500); const game = await p.evaluate(() => document.querySelector('.edu-title').clientWidth);        /* a game has the music note in the star's place */
+      await go(p, l + 'apps/certificate-maker/'); await p.waitForTimeout(500);
       const names = apps.map(a => { const n = a.name || a.title || a.t || {}; return typeof n === 'string' ? n : n[code] || n.en; }).filter(Boolean);
       const r = await p.evaluate(names => { const q = x => document.querySelector(x), t = q('.edu-title'), full = q('#edu-full'), f = full.getBoundingClientRect(), a = q('.edu-top').getBoundingClientRect(), old = t.textContent;
         const cut = () => names.filter(n => { t.textContent = n; return t.scrollHeight - t.clientHeight > 6; }), now = cut(), w = t.clientWidth; full.remove(); const before = cut(), w0 = t.clientWidth; t.textContent = old; return { over: document.documentElement.scrollWidth - innerWidth, inside: f.left >= 0 && f.right <= innerWidth && f.bottom <= a.bottom, size: Math.round(f.width), h: Math.round(a.height), name: w, nameBefore: w0, names: names.length, cut: now.length, cutBefore: before.length, eg: now.slice(0, 2) }; }, names);
-      say(r.over <= 0 && r.inside && r.size >= 36 && r.names > 200 && r.cut <= r.cutBefore + 6, code + ' at 360 px ' + JSON.stringify(r));
-      await go(p, l + 'apps/certificate-maker/'); await p.screenshot({ path: path.join(R, 'tools/shots/full-' + code + '.png'), clip: { x: 0, y: 0, width: 360, height: 120 } }); await p.context().close(); })); }
+      say(r.over <= 0 && r.inside && r.size >= 36 && r.names > 200 && r.cut <= r.cutBefore + 6 && game >= r.name - 1, code + ' at 360 px, in a game ' + game + ' ' + JSON.stringify(r));
+      await p.screenshot({ path: path.join(R, 'tools/shots/full-' + code + '.png'), clip: { x: 0, y: 0, width: 360, height: 120 } }); await p.context().close(); })); }
 
   if (PART('views')) { const c = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); await go(p, 'apps/chess/', true); await p.click('.edu-title'); await is(p, '', '', 'computer: a click changes nothing'); await p.click('#edu-full'); await is(p, 'HTML', 'HTML', 'computer: the button works as before'); await p.click('#edu-tab-more'); await p.waitForTimeout(300); say(await p.isVisible('.edu-sheet .edu-related'), 'computer: More is complete in full screen'); await p.click('#edu-full'); await is(p, '', '', 'computer: and back'); await c.close(); }
   await b.close(); console.log('=== full: ' + (bad ? 'FAIL ' + bad : 'PASS') + ' ==='); process.exit(bad ? 1 : 0);
