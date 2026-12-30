@@ -14,8 +14,8 @@ const PORT = Number(require('child_process').execFileSync(process.execPath, ['-e
 const server = require('child_process').spawn(process.execPath, [path.join(T, 'serve.js'), String(PORT)], { stdio: 'ignore' }); process.on('exit', () => server.kill());
 const SHOTS = path.join(T, 'shots', 'ai'); fs.mkdirSync(SHOTS, { recursive: true });
 const bad = [], ok = (c, m) => { console.log((c ? 'ok    ' : 'FAIL  ') + m); if (!c) bad.push(m); return c; };
-/* the same stand-ins as in _ai_only.check.js */
-const fake = eval('(' + /const fake = (codes => \{[\s\S]*?\n\});\n/.exec(fs.readFileSync(path.join(__dirname, '_ai_only.check.js'), 'utf8').replace(/\r\n/g, '\n'))[1] + ')');
+/* the same stand-ins as in _ai_only.check.js: _mic_fake.js */
+const fake = require('./_mic_fake');
 const ALL = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'], words = async l => (await import('file:///' + path.join(T, '..', 'ai/js/vapps/words', l + '.js').replace(/\\/g, '/'))).default, quoted = t => [...t.matchAll(/“([^”]+)”/g)].map(m => m[1]);
 (async () => {
   await new Promise(r => setTimeout(r, 900));

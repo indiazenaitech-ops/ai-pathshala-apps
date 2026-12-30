@@ -2,7 +2,7 @@
    "May I send this?" on the talk-only screen: nothing may leave the device before a clear spoken yes, and then only the words. The addresses are stand-ins: nothing goes online.
    All 12 languages: one unknown question, refused, then allowed; English and Hindi: every way it can go (helper on, off, no answer, does not know, a new question instead of an answer). */
 const path = require('path'), T = path.join(__dirname, '..'), { spawn } = require('child_process'), { chromium } = require(path.join(T, 'node_modules', 'playwright-core')), exe = require(path.join(T, 'chrome-path'))();
-const src = require('fs').readFileSync(path.join(__dirname, '_ai_only.check.js'), 'utf8'), fake = eval('(' + src.slice(src.indexOf('const fake = ') + 13, src.indexOf('\nconst ALL')).replace(/;\s*$/, '') + ')');
+const fake = require('./_mic_fake');
 const PORT = 8000 + Math.floor(Math.random() * 900), URL = 'http://localhost:' + PORT + '/', server = spawn(process.execPath, [path.join(T, 'serve.js'), String(PORT)], { stdio: 'ignore' });
 const ALL = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'], pick = process.argv.slice(2).filter(x => ALL.includes(x)), codes = pick.length ? pick : ALL;
 const Q = { en: 'who invented the telephone', hi: 'टेलीफोन किसने बनाया था', bn: 'টেলিফোন কে আবিষ্কার করেছিলেন', mr: 'टेलिफोनचा शोध कोणी लावला', gu: 'ટેલિફોનની શોધ કોણે કરી', pa: 'ਟੈਲੀਫੋਨ ਦੀ ਖੋਜ ਕਿਸਨੇ ਕੀਤੀ', or: 'ଟେଲିଫୋନ କିଏ ଉଦ୍ଭାବନ କରିଥିଲେ', ta: 'தொலைபேசியை கண்டுபிடித்தவர் யார்', te: 'టెలిఫోన్ ఎవరు కనిపెట్టారు', kn: 'ಟೆಲಿಫೋನ್ ಯಾರು ಕಂಡುಹಿಡಿದರು', ml: 'ടെലിഫോൺ കണ്ടുപിടിച്ചത് ആരാണ്', ur: 'ٹیلیفون کس نے ایجاد کیا تھا' };
