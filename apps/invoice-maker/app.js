@@ -305,7 +305,7 @@
     d.lines = [newLine({ desc: tl('s_i1'), qty: hours ? '12' : '450', unit: tl('s_u1'), price: f(hours ? 900 : 18), disc: '5' }), newLine({ desc: tl('s_i2'), qty: '3', unit: tl('s_u2'), price: f(hours ? 900 : 2350) }), newLine({ desc: tl('s_i3'), qty: '1', unit: tl('s_u3'), price: f(2500) })];
     d.taxes = []; return d;
   }
-  function words(R) { var r = Math.floor(R.total / 100), p = R.total % 100, L = docLang(); return tl(p ? 'words_rs_paise' : 'words_rs').replace('{w}', window.GST_WORDS.say(r, L)).replace('{p}', window.GST_WORDS.say(p, L)); }
+  function words(R) { var r = Math.floor(R.total / 100), p = R.total % 100, L = docLang(); return tl(p ? 'words_rs_paise' : 'words_rs').replace('{w}', window.GST_WORDS.say(r, L)).replace('{p}', window.GST_WORDS.before(window.GST_WORDS.say(p, L), L)); }
   /* -> the parts of the paper; paginate() puts them on pages */
   function parts(d, mark) {
     var R = calc(d), C = R.C, P = { rows: [], blocks: [] }, h = [], meta = [], set = S.me.set, title = d.head.trim() ? bdi(d.head.trim()) : esc(tl(KEY[d.type])), name = d.biz.name.trim() || tl('d_your_biz');

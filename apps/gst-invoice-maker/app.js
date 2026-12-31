@@ -423,7 +423,7 @@
   function wordsFor(paise, lang) {
     var r = Math.floor(paise / 100), p = paise % 100, key = p ? 'words_rs_paise' : 'words_rs';
     var tpl = lang === 'en' ? tEn(key) : t(key);
-    return tpl.replace('{w}', GST_WORDS.say(r, lang)).replace('{p}', GST_WORDS.say(p, lang));
+    return tpl.replace('{w}', GST_WORDS.say(r, lang)).replace('{p}', GST_WORDS.before(GST_WORDS.say(p, lang), lang));
   }
   function copyLabels(doc, R) {
     if (doc.type === 'dc') return ['copy_orig_cons', 'copy_dup_tr', 'copy_trip_cons'];
