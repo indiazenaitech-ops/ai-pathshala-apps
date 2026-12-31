@@ -66,7 +66,7 @@
     /* ---------- layout: phone = board, then dice; laptop = board | side panel ---------- */
     .ld-game { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; --pc: var(--ld-red); }
     @media (min-width: 900px) { .ld-game { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); } }
-    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px)); margin-inline: auto; position: relative; }
+    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px - var(--wtp-h, 0px))); margin-inline: auto; position: relative; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: manipulation; user-select: none; -webkit-user-select: none;
       border-radius: 12px; box-shadow: var(--shadow); background: var(--ld-board); -webkit-tap-highlight-color: transparent; }
     .ld-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -226,12 +226,14 @@
     @media (max-width: 899px) {
       .ld-game { gap: 10px; } .ld-side { gap: 10px; } .ld-side > * { order: 3; } .ld-side > .ld-turn { order: 1; padding-block: 8px; } .ld-side > .ld-tools { order: 2; }
       .ld-boardwrap { max-width: max(280px, calc(var(--edu-h) - 250px)); }
+      .wtp-on .ld-boardwrap { max-width: min(max(280px, calc(var(--edu-h) - 250px)), max(200px, calc(var(--edu-h) - var(--wtp-h, 0px) - 150px))); }       /* the choices at the start: board and dice stay in sight */
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">લૂડો</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">મિત્રો રમતમાં કેવી રીતે જોડાય?</h2><p data-i18n="friends_a">શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 4), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “કમ્પ્યુટર સામે” પસંદ કરો. દૂર છો? વીડિયો કૉલ કરો, તમારી સ્ક્રીન શેર કરો અને બીજા જે ચાલ કહે તે તમે ચાલો.</p></section>
     <p class="edu-intro" data-i18n="intro">2 થી 4 ખેલાડીઓની ક્લાસિક લૂડો: પરિવાર સાથે ફોન ફેરવીને રમો અથવા કમ્પ્યુટર સામે રમો. મફત, જાહેરાત વગર, ઑફલાઇન પણ ચાલે છે.</p>
 
     <section id="game" class="ld-game tb-game" data-phase="roll">
@@ -362,6 +364,7 @@
     <h2 id="edu-about-h">લૂડો વિશે</h2>
     <p>2–4 ખેલાડીઓની ક્લાસિક લૂડો: પરિવાર સાથે વારાફરતી કે કમ્પ્યુટર સામે, ભારતીય ઘરના નિયમો સાથે. જાહેરાત નહીં, ઑફલાઇન પણ.</p>
     <div class="edu-about-faq">
+      <div><h3>મિત્રો રમતમાં કેવી રીતે જોડાય?</h3><p>શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 4), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “કમ્પ્યુટર સામે” પસંદ કરો. દૂર છો? વીડિયો કૉલ કરો, તમારી સ્ક્રીન શેર કરો અને બીજા જે ચાલ કહે તે તમે ચાલો.</p></div>
       <div><h3>શું લૂડો મફત છે?</h3><p>હા. તે સંપૂર્ણ મફત છે, સાઇન-અપ નથી અને કોઈ જાહેરાત નથી.</p></div>
       <div><h3>શું કંઈ ઇન્સ્ટોલ કરવું પડશે?</h3><p>ના. તે ફોન, ટેબ્લેટ કે કમ્પ્યુટરના બ્રાઉઝરમાં જ ખૂલે છે.</p></div>
       <div><h3>તેને કઈ ભાષાઓમાં વાપરી શકાય?</h3><p>12 ભાષાઓમાં: અંગ્રેજી, હિન્દી, બંગાળી, મરાઠી, ગુજરાતી, પંજાબી, ઓડિયા, તમિલ, તેલુગુ, કન્નડ, મલયાલમ અને ઉર્દૂ.</p></div>
@@ -385,6 +388,7 @@
   <script src="../../../apps/ludo/strings.js"></script>
   <script src="../../../apps/ludo/engine.js"></script>
   <script src="../../../apps/ludo/../../shared/live.js"></script>
+  <script src="../../../apps/ludo/../../shared/play.js"></script>
   <script src="../../../apps/ludo/app.js"></script>
 </body>
 </html>

@@ -76,7 +76,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px - var(--wtp-h, 0px)) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -258,6 +258,7 @@
     @media (max-width: 899px) {
       .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
       .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .wtp-on .g-board { max-width: min(max(270px, calc((var(--edu-h) - 268px) * .917)), max(190px, calc((var(--edu-h) - var(--wtp-h, 0px) - 190px) * .917))); }       /* the choices at the start: board and dice stay in sight */
       .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
@@ -265,6 +266,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">سانپ سیڑھی</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></section>
     <p class="edu-intro" data-i18n="intro">2 سے 4 کھلاڑیوں یا کمپیوٹر کے ساتھ سانپ سیڑھی کھیلیں: کلاسک بورڈ، موکش پٹم (اچھی صفات والا) بورڈ یا منصفانہ رینڈم بورڈ پر۔</p>
 
     <!-- ===================== GAME ===================== -->
@@ -411,6 +413,7 @@
     <h2 id="edu-about-h">سانپ سیڑھی کے بارے میں</h2>
     <p>2-4 کھلاڑیوں یا کمپیوٹر کے ساتھ سانپ سیڑھی کھیلیں، موکش پٹم (صفات والا) بورڈ بھی۔ مفت، آف لائن، بغیر اشتہار۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></div>
       <div><h3>کیا سانپ سیڑھی مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -436,6 +439,7 @@
   <script src="../../../apps/snakes-ladders/engine.js"></script>
   <script src="../../../apps/snakes-ladders/board.js"></script>
   <script src="../../../apps/snakes-ladders/../../shared/live.js"></script>
+  <script src="../../../apps/snakes-ladders/../../shared/play.js"></script>
   <script src="../../../apps/snakes-ladders/app.js"></script>
 </body>
 </html>

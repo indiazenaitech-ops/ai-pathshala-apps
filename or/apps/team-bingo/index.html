@@ -75,7 +75,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -153,6 +153,7 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">ଟିମ୍ ବିଙ୍ଗୋ ଓ ପରିଚୟ କାର୍ଡ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h2><p data-i18n="friends_a">“ଆରମ୍ଭ କରି ଲିଙ୍କ୍ ନିଅନ୍ତୁ” ଦବାନ୍ତୁ ଓ ଲିଙ୍କ୍ ପଠାନ୍ତୁ। ସମସ୍ତେ ତାହା ଖୋଲି ନାମ ଲେଖନ୍ତି ଓ ଅଲଗା କାର୍ଡ ପାଆନ୍ତି। କାହାକୁ ଆକାଉଣ୍ଟ ଦରକାର ନାହିଁ। ଫୋନ୍ ନାହିଁ? “କାଗଜରେ” ବାଛନ୍ତୁ ଓ କାର୍ଡ ପ୍ରିଣ୍ଟ କରନ୍ତୁ।</p></section>
     <section id="bad" class="card stack pform" hidden>
       <p class="callout warning" data-i18n="bad_link" role="alert">ଏହି ଲିଙ୍କ୍ ଅଧା ଅଛି କିମ୍ବା ବହୁତ ପୁରୁଣା। ହୋଷ୍ଟଙ୍କୁ ପୁଣି ପଠାଇବାକୁ କୁହନ୍ତୁ।</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">ନିଜ ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ</button>
@@ -163,6 +164,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">କାର୍ଡ କେଉଁ ବିଷୟରେ ହେବ?</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -180,7 +182,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">ଆରମ୍ଭ କରି ଲିଙ୍କ୍ ନିଅନ୍ତୁ</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">କାର୍ଡ ପ୍ରିଣ୍ଟ କରନ୍ତୁ</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">କାର୍ଡ ଏମିତି ଦେଖାଯାଏ</h2><div id="sample"></div></section>
       </div>
@@ -258,6 +259,7 @@
     <h2 id="edu-about-h">ଟିମ୍ ବିଙ୍ଗୋ ଓ ପରିଚୟ କାର୍ଡ ବିଷୟରେ</h2>
     <p>ଅନଲାଇନ୍ କଲ୍, ଅଫିସ ଓ ପରିବାର ପାଇଁ ବିଙ୍ଗୋ ଓ ପରିଚୟ କାର୍ଡ। ଗୋଟିଏ ଲିଙ୍କ୍, ସମସ୍ତଙ୍କର ଅଲଗା କାର୍ଡ, କିମ୍ବା A4ରେ ପ୍ରିଣ୍ଟ କରନ୍ତୁ।</p>
     <div class="edu-about-faq">
+      <div><h3>ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h3><p>“ଆରମ୍ଭ କରି ଲିଙ୍କ୍ ନିଅନ୍ତୁ” ଦବାନ୍ତୁ ଓ ଲିଙ୍କ୍ ପଠାନ୍ତୁ। ସମସ୍ତେ ତାହା ଖୋଲି ନାମ ଲେଖନ୍ତି ଓ ଅଲଗା କାର୍ଡ ପାଆନ୍ତି। କାହାକୁ ଆକାଉଣ୍ଟ ଦରକାର ନାହିଁ। ଫୋନ୍ ନାହିଁ? “କାଗଜରେ” ବାଛନ୍ତୁ ଓ କାର୍ଡ ପ୍ରିଣ୍ଟ କରନ୍ତୁ।</p></div>
       <div><h3>ଟିମ୍ ବିଙ୍ଗୋ ଓ ପରିଚୟ କାର୍ଡ କଣ ମାଗଣା?</h3><p>ହଁ। ଏହା ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା, ସାଇନ୍-ଅପ୍ ଦରକାର ନାହିଁ, କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ।</p></div>
       <div><h3>କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ ପଡ଼ିବ କି?</h3><p>ନା। ଏହା ଫୋନ୍, ଟାବଲେଟ୍ କିମ୍ବା କମ୍ପ୍ୟୁଟରର ବ୍ରାଉଜରରେ ହିଁ ଖୋଲେ।</p></div>
       <div><h3>ଏହାକୁ କେଉଁ ଭାଷାରେ ବ୍ୟବହାର କରିହେବ?</h3><p>12ଟି ଭାଷାରେ: ଇଂରାଜୀ, ହିନ୍ଦୀ, ବଙ୍ଗଳା, ମରାଠୀ, ଗୁଜରାଟୀ, ପଞ୍ଜାବୀ, ଓଡ଼ିଆ, ତାମିଲ, ତେଲୁଗୁ, କନ୍ନଡ଼, ମାଲାୟାଲମ ଓ ଉର୍ଦ୍ଦୁ।</p></div>
@@ -282,6 +284,7 @@
   <script src="../../../apps/team-bingo/strings.js"></script>
   <script src="../../../apps/team-bingo/content.js"></script>
   <script src="../../../apps/team-bingo/engine.js"></script>
+  <script src="../../../apps/team-bingo/../../shared/play.js"></script>
   <script src="../../../apps/team-bingo/app.js"></script>
 </body>
 </html>

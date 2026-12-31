@@ -4,11 +4,16 @@
    Deterministic: the same start position and the same shot always give the same result (fixed time step,
    sub-steps chosen from the state only, no randomness).
 
-   CRPHYS.rack(side)                 -> 19 pieces in the starting rosette (side 1 = breaker at the bottom, -1 = top)
+   Places at the board (side): 1 bottom, 2 right, -1 top, -2 left. The next one is always the right-hand neighbour.
+   A place on the base line and an angle are seen from the player's own seat; only for -1 they keep the screen's right,
+   as two players on one device see it.
+
+   CRPHYS.rack(side)                 -> 19 pieces in the starting rosette, the stem of the Y points at the breaker's side
    CRPHYS.piece(id, kind, x, y)      -> one piece ('w' white, 'b' black, 'q' queen, 's' striker)
    CRPHYS.world(pieces)              -> { p: pieces, t, ev: [] }
    CRPHYS.fitStriker(pieces, side, x)-> nearest x on that base line where the striker does not overlap a piece (or null)
-   CRPHYS.dir(side, deg)             -> unit vector of a shot: 0° = straight ahead, + = towards the screen's right
+   CRPHYS.spot(side, x)              -> [x, y] on the board of place x on that base line; along(side, dx, dy) = the way along it
+   CRPHYS.dir(side, deg)             -> unit vector of a shot: 0° = straight ahead, + = to the right
    CRPHYS.fire(world, dx, dy, power) -> give the striker its speed (power 0..1)
    CRPHYS.step(world)                -> one fixed 1/120 s step (with sub-steps); returns true while anything moves
    CRPHYS.run(world, maxT)           -> step until everything is at rest; returns world.ev (events) */
@@ -55,7 +60,7 @@
      row three whites form a "Y" with the whites of the first row; the rest alternate. The stem of the Y points
      at the breaker (who plays white). Coins touch (hexagonal packing) with a 0.02 cm gap. */
   function rack(side) {
-    var u = 2 * B.CR + GAP, a0 = (side === -1 ? 270 : 90) * DEG, out = [], nw = 0, nb = 0, i, a;
+    var u = 2 * B.CR + GAP, a0 = (side === -1 ? 270 : side === 2 ? 0 : side === -2 ? 180 : 90) * DEG, out = [], nw = 0, nb = 0, i, a;
     out.push(piece('q', 'q', 0, 0));
     function add(kind, dist, ang) {
       var id = kind === 'w' ? 'w' + (nw++) : 'b' + (nb++);
@@ -81,31 +86,41 @@
     }
     return true;
   }
+  /* place x on the base line of a side, as a point on the board; and the other way round for a movement */
+  function spot(side, x) { return side === 2 ? [B.BASE_Y, -x] : side === -2 ? [-B.BASE_Y, x] : [x, side * B.BASE_Y]; }
+  function along(side, dx, dy) { return side === 2 ? -dy : side === -2 ? dy : dx; }
   /* nearest free spot on the base line (searches both ways in 0.05 cm steps) */
   function fitStriker(pieces, side, x) {
-    var lim = B.BASE_X, y = side * B.BASE_Y;
+    var lim = B.BASE_X;
+    function free(v) { var q = spot(side, v); return fits(pieces, q[0], q[1]); }
     x = Math.max(-lim, Math.min(lim, Number(x) || 0));
-    if (fits(pieces, x, y)) return x;
+    if (free(x)) return x;
     for (var k = 1; k <= Math.ceil(2 * lim / 0.05); k++) {
       var d = k * 0.05;
-      if (x + d <= lim && fits(pieces, x + d, y)) return round6(x + d);
-      if (x - d >= -lim && fits(pieces, x - d, y)) return round6(x - d);
+      if (x + d <= lim && free(x + d)) return round6(x + d);
+      if (x - d >= -lim && free(x - d)) return round6(x - d);
     }
     return null;
   }
 
-  /* 0° = straight towards the other side; positive = to the right on screen. side 1 shoots up (-y), -1 shoots down. */
-  function dir(side, deg) { var a = deg * DEG; return { x: Math.sin(a), y: side === -1 ? Math.cos(a) : -Math.cos(a) }; }
+  /* 0° = straight towards the other side; positive = to the right. side 1 shoots up (-y), -1 down, 2 to the left, -2 to the right. */
+  function dir(side, deg) {
+    var a = deg * DEG, s = Math.sin(a), c = Math.cos(a);
+    return side === 2 ? { x: -c, y: -s } : side === -2 ? { x: c, y: s } : { x: s, y: side === -1 ? c : -c };
+  }
   function angleOf(side, dx, dy) {
     /* inverse of dir(): angle in degrees for a direction vector */
-    var fwd = side === -1 ? dy : -dy;
-    return Math.atan2(dx, fwd) / DEG;
+    var fwd = side === 2 ? -dx : side === -2 ? dx : side === -1 ? dy : -dy;
+    return Math.atan2(along(side, dx, dy), fwd) / DEG;
   }
   function powerToSpeed(p) { p = Math.max(0, Math.min(1, p)); return K.VMAX * Math.pow(p, 1.5); }
   function speedToPower(v) { return Math.max(0, Math.min(1, Math.pow(Math.max(0, v) / K.VMAX, 1 / 1.5))); }
 
+  /* Sine, cosine and powers may differ in the last digit from one browser to the next; everything after the start is + - * / and square
+     roots, which are the same everywhere. So the start is rounded, and a stroke ends in the same place on every phone. */
   function fire(w, dx, dy, power) {
-    var s = strikerOf(w), L = Math.sqrt(dx * dx + dy * dy) || 1, v = powerToSpeed(power);
+    dx = Math.round(dx * 1e9) / 1e9; dy = Math.round(dy * 1e9) / 1e9;
+    var s = strikerOf(w), L = Math.sqrt(dx * dx + dy * dy) || 1, v = round6(powerToSpeed(power));
     s.vx = dx / L * v; s.vy = dy / L * v;
     w.ev = []; w.t = 0; w.moving = v > 0; w.steps = 0;
     w.ev.push({ type: 'fire', t: 0, v: v, x: s.x, y: s.y, vx: s.vx, vy: s.vy });
@@ -229,7 +244,7 @@
 
   var api = {
     B: B, K: K, POCKETS: POCKETS, DEG: DEG,
-    piece: piece, rack: rack, world: world, strikerOf: strikerOf, fits: fits, fitStriker: fitStriker,
+    piece: piece, rack: rack, world: world, strikerOf: strikerOf, fits: fits, fitStriker: fitStriker, spot: spot, along: along,
     dir: dir, angleOf: angleOf, powerToSpeed: powerToSpeed, speedToPower: speedToPower,
     fire: fire, step: step, run: run, clone: clone,
     stopDist: stopDist, speedAfter: speedAfter, speedFor: speedFor

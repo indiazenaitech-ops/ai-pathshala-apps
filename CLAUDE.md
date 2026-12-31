@@ -215,8 +215,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   `ai/js/main.js`, `HOLO` + `drawing()` in `ai/js/holo.js`, `SHELVES` + `cats` in `strings.js` and the ten `lang` files, and the tile count in `_hubs.check.js`.
 - **Live rooms** (25 Dec): team games with a room code, and `live-survey` (anonymous answers): `shared/live.js`, `room.js`, `room-ui.js`, `room-strings.js`. The switch is `var LIVE`
   in `shared/live.js`: it stays `false` until the owner has published `firebase/firestore.rules` (steps: `firebase/SETUP.md`, 4d). Data and costs: `firebase/API.md`, 10b.
-  **Board games on several phones** (27 Dec, the owner's wish; friends with the code only, no strangers, no chat): `shared/table.js` + `table-strings.js`, used by Ludo, Snakes & Ladders and
-  Chowka Bara; how a game takes part: AGENTS.md, "Apps in `games`". It hides behind the same `LIVE` switch. Check: `node tools/tests/_table.check.js` (`--only <slug>`, two at once).
+  **Board games on several phones** (27 Dec, the owner's wish; friends with the code only, no strangers, no chat): `shared/table.js` + `table-strings.js`, used by Ludo, Snakes & Ladders,
+  Chowka Bara, carrom, chess, Tic-Tac-Toe & More, Indian Board Games and the Memory Card Game; how a game takes part: AGENTS.md, "Apps in `games`". It hides behind the same `LIVE` switch. Check: `node tools/tests/_table.check.js` (`--only <slug>`, two at once).
+  Two phones in Firebase mode, with accounts and rules (a fake SDK, nothing online): `node firebase/tests/rooms_mode.sim.js`. The owner's own test with two phones: `firebase/HOST_TEST.md`.
+  **How the others join** (31 Dec, the owner's wish): the first thing in all 21 games for several people is one row of choices, `shared/play.js`: together on this phone, against the computer, everyone on their own phone (only while that
+  really works). The same answer stands in Help and in "About" (`friends_h`, `friends_a`). Table of all games and rules: AGENTS.md, "How do my friends join?". Check: `node tools/tests/_play.check.js`.
 - **One look for the whole site** (26 Dec): dark glass is the standard (`data-theme="dark"` in every page's HTML; a person's own choice of light is kept and set
   by the one-line `SEO.THEME` script). Each category has its light colour (`--holo`, `[data-cat]` in `edu.css`; glass tokens `--glass`, `--glass-line`, `--glass-in`).
   Printing always uses the light colours.
@@ -324,6 +327,7 @@ node tools/tests/_late.check.js             # what arrives a moment later still 
 node tools/tests/_access.check.js           # screen readers and keys: every tool and main page (--part 1/2 and 2/2 at once, --only apps/chess/; the live site: --base https://apnipathshala.ai/)
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
+node tools/tests/_play.check.js             # games for several people say how the others join: rooms off and on, computer, second site (--part off|on|wide|world, --only ludo, --lang ta,ur)
 node tools/tests/_paper.check.js --part 1/3 # every tool that prints, on US Letter: size, pages, nothing cut off (2/3 and 3/3 at once; --lang ur; --against <old folder> = A4 unchanged; --turn = the paper changed just before printing)
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)

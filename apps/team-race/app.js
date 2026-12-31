@@ -175,15 +175,17 @@
   function newSeed(used) { var seed; do { seed = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296); } while (used.some(function (g) { return R.raceId(g.seed) === R.raceId(seed); })); return seed; }
 
   var setOpen = false;
+  /* "How do you want to play?" (shared/play.js): without a live room there is one way */
+  var PLAY = EDUPlay({ ways: [{ id: 'own', n: [2, 100], pick: function () { } }, { id: 'live', dom: 'live', pick: function () { H.live = true; save(); render(true); } }], now: function () { return 'own'; } });
   function setPage() {
     var s = H.set, going = H.races.length > 0, old = going ? last().g : null;
-    var facts = el('ul', { class: 'facts' }, el('li', { text: '👥 ' + t('f_people') }), el('li', { id: 'f-min' }), el('li', { text: '📱 ' + t('f_phone') }));
-    function mins() { facts.children[1].textContent = '⏱ ' + t('f_min', { n: fmt(minutes(s.n)) }); } mins();
+    var facts = el('ul', { class: 'facts' }, el('li', { id: 'f-min' }));
+    function mins() { facts.children[0].textContent = '⏱ ' + t('f_min', { n: fmt(minutes(s.n)) }); } mins();
     var err = el('p', { class: 'err', role: 'alert' });
-    var hero = el('section', { class: 'card hero' }, el('div', { class: 'strip em', 'aria-hidden': 'true' }, ['🍎', '7+8', '🔺', '🎁', '🔢', '🔄'].map(function (x) { return el('span', { style: x === '7+8' ? { fontSize: '1.2rem', fontWeight: '800', fontFamily: 'var(--font)' } : {}, text: x }); })),
+    var hero = el('section', { class: 'card hero' }, PLAY.el, el('div', { class: 'strip em', 'aria-hidden': 'true' }, ['🍎', '7+8', '🔺', '🎁', '🔢', '🔄'].map(function (x) { return el('span', { style: x === '7+8' ? { fontSize: '1.2rem', fontWeight: '800', fontFamily: 'var(--font)' } : {}, text: x }); })),
       facts, btn('btn-primary btn-lg', going ? t('make_n', { n: fmt(H.races.length + 1) }) : t('make'), make, { id: 'make' }), err, el('p', { class: 'muted', text: t('make_p') }),
       btn('', t('try_one'), function () { openTry({ seed: 1, n: 8, lv: s.lv, mask: s.mask || 255, teams: [] }); }, { id: 'sample' }),
-      EDULive.button(function () { H.live = true; save(); render(true); }),
+
       going ? btn('', t('back_race', { n: fmt(H.races.length) }), function () { H.page = 'race'; save(); render(true); }, { id: 'back-race' }) : null);
     var names = el('div', { class: 'names' });
     function drawNames() {
@@ -445,12 +447,13 @@
         busy[k] = 1; api.send(k, A.a.c[i]).then(function () { delete busy[k]; }, function () { setTimeout(function () { delete busy[k]; }, 3000); });
       })(i);
     }
-    function lobby() { G = null; A = {}; area.replaceChildren(card(el('p', { class: 'mid huge em', 'aria-hidden': 'true', text: '🏁' }), el('p', { class: 'mid', id: 'live-wait', style: { fontSize: '1.15rem', fontWeight: 700 }, text: t('live_wait') }), el('p', { class: 'mid muted', text: t('rule1') }), btn('w100', t('try_one'), function () { openTry({ seed: 1, n: 8, lv: 1, mask: 255, teams: [] }); }, { id: 'try' }))); }
-    function over() { var pts = R.points(G, A.a.c); area.replaceChildren(card(el('h2', { class: 'mid', text: '🎉 ' + t('end_h', { name: state.me.name }) }), hush() ? '' : el('div', { class: 'mid big-number num no-i18n', id: 'total', text: fmt(R.add(pts)) }), el('p', { class: 'mid', id: 'live-wait', text: t('live_wait') }))); }
+    function waiting() { return state.room.live ? t('live_wait') : window.EDURoomUI.tr('ended'); }
+    function lobby() { G = null; A = {}; area.replaceChildren(card(el('p', { class: 'mid huge em', 'aria-hidden': 'true', text: '🏁' }), el('p', { class: 'mid', id: 'live-wait', style: { fontSize: '1.15rem', fontWeight: 700 }, text: waiting() }), el('p', { class: 'mid muted', text: t('rule1') }), btn('w100', t('try_one'), function () { openTry({ seed: 1, n: 8, lv: 1, mask: 255, teams: [] }); }, { id: 'try' }))); }
+    function over() { var pts = R.points(G, A.a.c); area.replaceChildren(card(el('h2', { class: 'mid', text: '🎉 ' + t('end_h', { name: state.me.name }) }), hush() ? '' : el('div', { class: 'mid big-number num no-i18n', id: 'total', text: fmt(R.add(pts)) }), el('p', { class: 'mid', id: 'live-wait', text: waiting() }))); }
     function draw(force) {
       if (!state) return; var pub = obj(state.room.pub), g = typeof pub.g === 'string' ? R.fromLink(pub.g) : null, p = g && pub.go > 0 ? R.phase(g.n, pub.go, now()) : null, k;
       if (g && (!G || G.seed !== g.seed)) { G = g; loadTries(); if (!A.a || A.a.t0 !== pub.go) { A.a = blank(state.me.name, null, pub.go); A.show = 'a'; keepTries(); } }
-      k = p ? G.seed + p.p + (p.r === undefined ? '' : p.r) : 'lobby';
+      k = (p ? G.seed + p.p + (p.r === undefined ? '' : p.r) : 'lobby') + ((!p || p.p === 'done') && !state.room.live ? ' closed' : '');
       if (k !== key || force) {
         key = k; if (stopShow) stopShow(); stopShow = null; live.f = null; if (shut && p && p.p !== 'done') { shut(); shut = null; }
         document.body.classList.toggle('tr-run', !!p && (p.p === 'ready' || p.p === 'play')); view = area;

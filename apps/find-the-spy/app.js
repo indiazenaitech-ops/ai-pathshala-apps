@@ -151,13 +151,16 @@
   }
   function setup() {
     const c = C[EDU.lang] || C.en, n = E.names(P.names).length, one = picker(() => { err(); setup(); }), box = $('set'), old = document.activeElement && document.activeElement.id;
-    if ($('live-box').lang !== EDU.lang) { $('live-box').lang = EDU.lang; $('live-box').replaceChildren(EDULive.button(() => { store.set('live', true); show(true); scrollTo(0, 0); }) || ''); }
+
     $('deal').replaceChildren(...[0, 0, 1, 0].map((s, i) => el('div', { class: s ? 'odd' : '' }, el('span', { text: s ? '🕵️' : ['🙂', '😀', '', '😄'][i] }), c[0][0][s]))); $('count').textContent = n ? t('players_n', { n: F(n) }) : '';
     box.replaceChildren(...wordSet(one, err), ...countSet(one, n),
       h('rounds_h'), group('rounds_h', ...[1, 3, 5, 10].map((k) => one('rounds-' + k, P.rounds === k, F(k), () => { P.rounds = k; }))), h('hint_t'), group('hint_t', ...[0, 15, 30].map((k) => one('hint-' + k, P.hint === k, k ? t('sec_n', { n: F(k) }) : t('off'), () => { P.hint = k; }))), h('talk_t'), group('talk_t', ...[1, 2, 3, 4, 5].map((k) => one('talk-' + k, P.talk === k, t('min_n', { n: F(k) }), () => { P.talk = k; }))),
       el('p', { class: 'muted small', style: { marginTop: '16px' }, text: '🔒 ' + t('saved_local') }), btn('reset', 'reset', 'btn-sm btn-danger', () => { if (!confirm(t('confirm_reset'))) return; Object.assign(P, { names: '', packs: E.ALL, none: false, spies: 0, laps: 0, rounds: 3, hint: 30, talk: 2, own: '', way: 'link' }); change = null; store.remove('c'); store.remove('p'); $('names').value = ''; err(); setup(); }));
     if (old && old !== 'names' && $(old)) $(old).focus({ preventScroll: true });
   }
+  /* "How do you want to play?" (shared/play.js): the link and the one phone are chosen here and can still be changed after Start */
+  const way = (w) => () => { P.way = w; keepP(); };
+  EDUPlay({ box: $('ways'), ways: [{ id: 'own', n: [E.MIN, E.MAX], pick: way('link') }, { id: 'one', n: [E.MIN, E.MAX], pick: way('pass') }, { id: 'live', dom: 'live', pick: () => { store.set('live', true); show(true); scrollTo(0, 0); } }], now: () => (P.way === 'pass' ? 'one' : 'own') });
   $('names').value = P.names; $('names').oninput = () => { P.names = $('names').value; keepP(); err(); setup(); }; $('form').onsubmit = (e) => { e.preventDefault(); start(); }; $('sample').onclick = () => { $('names').value = P.names = t('sample_names').split(/[,،]\s*/).join('\n'); keepP(); err(); setup(); };
 
   /* ================= live: one room. The host's page draws words, spies and order; pub never holds a word or a spy before the result ================= */

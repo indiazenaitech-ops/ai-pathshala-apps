@@ -75,7 +75,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -153,6 +153,7 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">టీమ్ బింగో &amp; పరిచయ కార్డులు</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">“ప్రారంభించి లింక్ పొందండి” నొక్కి లింక్ పంపండి. ప్రతి ఒక్కరూ దాన్ని తెరిచి పేరు రాస్తే వేరే కార్డు వస్తుంది. ఎవరికీ ఖాతా అవసరం లేదు. ఫోన్లు లేవా? “కాగితంపై” ఎంచుకుని కార్డులు ప్రింట్ చేయండి.</p></section>
     <section id="bad" class="card stack pform" hidden>
       <p class="callout warning" data-i18n="bad_link" role="alert">ఈ లింక్ పూర్తిగా లేదు లేదా చాలా పాతది. హోస్ట్‌ను మళ్లీ పంపమని అడగండి.</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">నా సొంత ఆట ప్రారంభించండి</button>
@@ -163,6 +164,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">కార్డులు దేని గురించి?</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -180,7 +182,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">ప్రారంభించి లింక్ పొందండి</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">కార్డులు ప్రింట్ చేయండి</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">కార్డు ఇలా ఉంటుంది</h2><div id="sample"></div></section>
       </div>
@@ -258,6 +259,7 @@
     <h2 id="edu-about-h">టీమ్ బింగో &amp; పరిచయ కార్డులు గురించి</h2>
     <p>ఆన్‌లైన్ కాల్, ఆఫీసు, కుటుంబం కోసం బింగో, పరిచయ కార్డులు. ఒకే లింక్, అందరికీ వేర్వేరు కార్డులు, లేదా A4లో ప్రింట్ చేయండి.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>“ప్రారంభించి లింక్ పొందండి” నొక్కి లింక్ పంపండి. ప్రతి ఒక్కరూ దాన్ని తెరిచి పేరు రాస్తే వేరే కార్డు వస్తుంది. ఎవరికీ ఖాతా అవసరం లేదు. ఫోన్లు లేవా? “కాగితంపై” ఎంచుకుని కార్డులు ప్రింట్ చేయండి.</p></div>
       <div><h3>టీమ్ బింగో &amp; పరిచయ కార్డులు ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -282,6 +284,7 @@
   <script src="../../../apps/team-bingo/strings.js"></script>
   <script src="../../../apps/team-bingo/content.js"></script>
   <script src="../../../apps/team-bingo/engine.js"></script>
+  <script src="../../../apps/team-bingo/../../shared/play.js"></script>
   <script src="../../../apps/team-bingo/app.js"></script>
 </body>
 </html>

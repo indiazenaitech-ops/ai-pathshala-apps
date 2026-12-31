@@ -52,10 +52,11 @@ module.exports = async function ({ page, expect, log }) {
   s = await st();
   expect(s.games.dots.size === 3 && s.games.dots.lines.length === 24, '3 × 3 boxes board has 24 lines');
   const a = s.games.dots.turn, b = 3 - a;
-  for (const l of [0, 12, 3]) await page.click(`#dots-svg .hit[data-line="${l}"]`);
+  for (const l of [0, 12, 3]) { await page.click(`#dots-svg .hit[data-line="${l}"]`); if (!l) await page.waitForTimeout(600); }      // the row of choices folds away after the first move (shared/play.js): a second touch within half a second is not taken
   s = await st();
   expect(s.games.dots.turn === b && s.games.dots.pts[1] + s.games.dots.pts[2] === 0, 'no box yet, turns alternate');
-  await page.click('#dots-svg .hit[data-line="13"]');
+  { const r = await page.locator('#dots-svg .hit[data-line="13"]').boundingBox(), at = [r.x + r.width / 2, r.y + r.height * 0.06], n = await page.evaluate(() => window.__gameTest.state().games.dots.lines.filter(Boolean).length);      // near its end and pressed twice: this line only, not the next one too (whoever closes a box is still on turn)
+    await Promise.all([page.mouse.click(...at), page.mouse.click(...at)]); expect(await page.evaluate(() => window.__gameTest.state().games.dots.lines.filter(Boolean).length) === n + 1, 'a line pressed twice is one line'); }
   s = await st();
   expect(s.games.dots.boxes[0] === b && s.games.dots.pts[b] === 1, 'the 4th side gives the box and a point to the player who drew it');
   expect(s.games.dots.turn === b, 'completing a box keeps the turn');

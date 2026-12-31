@@ -42,8 +42,9 @@
 
   var S = E.revive(store.get('game', null)) || E.newGame(gameCfg(setup));
   var busy = false, gen = 0, rollQueue = [], fast = false, subFn = null;
+  var PLAY = null;                                            /* "How do you want to play?" (at the end) */
   var TB = null;                                              /* a game on several phones is on: {kinds, acts, script, done}; the hook is at the end */
-  function save() { if (!TB) store.set('game', S); }
+  function save() { if (!TB) { store.set('game', S); if (PLAY) PLAY.draw(); } }
   function mine() { return TB ? TB.kinds[S.turn] === 'me' : cur().type === 'human'; }
   function cpuTurn() { return TB ? TB.kinds[S.turn] === 'cpu' : cur().type === 'cpu'; }
 
@@ -631,5 +632,17 @@
   buildTokens();
   render();
   schedule();
-  EDULive.table({ slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('#game') });
+  /* "How do you want to play?" (shared/play.js) */
+  function preset(n) {      /* n people, or one person and the computer (0); names and house rules stay */
+    var d = JSON.parse(JSON.stringify(setup));
+    d.seats.forEach(function (x, c) { x.on = n === 0 || n === 2 ? (c === 0 || c === 2) : c < n; x.type = n === 0 && c === 2 ? 'cpu' : 'human'; });
+    startGame(d);
+  }
+  function people() { return S.players.filter(function (P) { return P.type === 'human'; }).length; }
+  PLAY = EDUPlay({
+    before: $('#game'), ways: [{ id: 'one', n: [2, 4], counts: [2, 3, 4], pick: function (n) { preset(n || 2); } }, { id: 'cpu', pick: function () { preset(0); } }],
+    now: function () { return people() > 1 ? 'one' : 'cpu'; }, count: function () { return people() === S.players.length ? people() : 0; },
+    begun: function () { return S.stats.some(function (n) { return n > 0; }); }, over: function () { return S.phase === 'over'; }
+  });
+  EDULive.table({ slug: SLUG, game: TABLE, play: PLAY, button: $('#tbDoor'), before: $('#game') });
 })();

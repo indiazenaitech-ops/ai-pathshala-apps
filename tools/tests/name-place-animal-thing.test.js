@@ -51,7 +51,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   await page.click('#chips [data-c="own1"]'); await page.click('#chips [data-c="food"]');
 
   // 6) alone: what the phone can check, and examples
-  await page.click('#mode [data-v="solo"]'); await page.click('#secs [data-v="0"]'); await next(L[0]); await page.click('#go');
+  await page.click('#wtp-solo'); await page.click('#secs [data-v="0"]'); await next(L[0]); await page.click('#go');
   const w = hi ? ['कविता', 'दिल्ली', 'कविता', ''] : ['Sita', 'Delhi', 'sita', '']; for (const [i, c] of ['name', 'place', 'animal', 'thing'].entries()) await page.fill('#w-' + c, w[i]);
   await page.click('#done'); s = await S(); expect(['ok', 'letter', 'twice', 'empty'].join() === s.cols.map(c => s.why[c]).join(), 'right letter, wrong letter, same word twice, empty: ' + JSON.stringify(s.why));
   expect((await txt('#sum')) === '+10', 'only the first counts'); expect((await page.locator('.rev .more').count()) === 4, 'examples for every column');
@@ -66,6 +66,6 @@ module.exports = async function ({ page, lang, expect, t }) {
   else expect(await page.locator('#set-script').isHidden(), 'no letter switch on the English page');
 
   // 8) no fixed time: the clock counts up; leave a paper game ready for the pictures
-  await page.click('#mode [data-v="paper"]'); await page.click('#n-more'); await page.click('#n-more'); await next(hi ? 'B' : 'A'); await page.click('#go'); expect(/^0:0\d$/.test(await txt('#clock')) && !(await page.locator('.fill').count()), 'without a limit the clock counts up'); await page.click('#stop'); await cell(1, 0).click(); await cell(2, 2).click(); await cell(2, 2).click();
+  await page.click('#wtp-paper'); await page.click('#n-more'); await page.click('#n-more'); await next(hi ? 'B' : 'A'); await page.click('#go'); expect(/^0:0\d$/.test(await txt('#clock')) && !(await page.locator('.fill').count()), 'without a limit the clock counts up'); await page.click('#stop'); await cell(1, 0).click(); await cell(2, 2).click(); await cell(2, 2).click();
   const cut = await A(() => [...document.querySelectorAll('.tile')].some(x => x.scrollHeight > x.clientHeight + 1)); expect(!cut, 'the letter fits its tile');
 };

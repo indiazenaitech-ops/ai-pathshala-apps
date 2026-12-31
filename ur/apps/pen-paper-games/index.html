@@ -77,7 +77,7 @@
     .is-busy { cursor: progress; }
 
     /* tic-tac-toe */
-    .ttt { direction: ltr; display: grid; gap: 6px; width: min(100%, 440px, max(240px, calc(var(--edu-h) - var(--rest)))); aspect-ratio: 1 / 1; }
+    .ttt { direction: ltr; display: grid; gap: 6px; width: min(100%, 440px, max(240px, calc(var(--edu-h) - var(--rest) - var(--wtp-h, 0px)))); aspect-ratio: 1 / 1; }
     .ttt button { position: relative; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; font: inherit;
       font-family: "Noto Sans", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 9vw, 3.4rem); line-height: 1; cursor: pointer; min-width: 40px; min-height: 40px; padding: 0; }
     .ttt.n4 button { font-size: clamp(1.4rem, 7vw, 2.6rem); } .ttt.n5 button { font-size: clamp(1.2rem, 6vw, 2.2rem); }
@@ -96,7 +96,7 @@
     .think-box { margin: 0; font-size: .9rem; }
 
     /* four in a row */
-    .c4 { direction: ltr; width: min(100%, 520px, max(260px, calc((var(--edu-h) - var(--rest) - 50px) * 1.16))); }
+    .c4 { direction: ltr; width: min(100%, 520px, max(260px, calc((var(--edu-h) - var(--rest) - 50px - var(--wtp-h, 0px)) * 1.16))); }
     .c4-cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
     .c4-cols button { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; padding: 0; }
     .c4-cols button:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
@@ -111,7 +111,7 @@
     @keyframes drop { from { transform: translateY(var(--dy, -300px)); } to { transform: none; } }
 
     /* dots and boxes */
-    .dots { direction: ltr; width: min(100%, 520px, max(260px, calc(var(--edu-h) - var(--rest)))); }
+    .dots { direction: ltr; width: min(100%, 520px, max(260px, calc(var(--edu-h) - var(--rest) - var(--wtp-h, 0px)))); }
     .dots svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
     .dots .dt { fill: var(--text); }
     .dots .ln { stroke: var(--border); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; }
@@ -164,16 +164,19 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ٹک ٹیک ٹو اور مزید کھیل</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">شروع میں “ساتھ میں، اسی فون پر” چنیں: دو لوگ باری باری کھیلتے ہیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></section>
     <p class="edu-intro" data-i18n="intro">کاغذ قلم کے چار مشہور کھیل (ٹک ٹیک ٹو، چار کی لائن، نقطے اور ڈبے، بیل اور گائے) ایک فون پر دوست کے ساتھ یا ایک ایماندار کمپیوٹر کے خلاف کھیلیں، اور دیکھیں کہ کمپیوٹر کیسے سوچتا ہے۔</p>
 
-    <div class="tabs gtabs" role="tablist" id="tabs" data-i18n-aria-label="app_title">
+    <div class="tabs gtabs no-table" role="tablist" id="tabs" data-i18n-aria-label="app_title">
       <button type="button" role="tab" id="tab-ttt" data-tab="ttt" aria-controls="stage" aria-selected="true"><span aria-hidden="true">⭕</span><span data-i18n="tab_ttt">ٹک ٹیک ٹو</span></button>
       <button type="button" role="tab" id="tab-c4" data-tab="c4" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔴</span><span data-i18n="tab_c4">چار کی لائن</span></button>
       <button type="button" role="tab" id="tab-dots" data-tab="dots" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔲</span><span data-i18n="tab_dots">نقطے اور ڈبے</span></button>
       <button type="button" role="tab" id="tab-bulls" data-tab="bulls" aria-controls="stage" aria-selected="false" tabindex="-1"><span aria-hidden="true">🐂</span><span data-i18n="tab_bulls">بیل اور گائے</span></button>
     </div>
 
-    <section class="setup card" aria-labelledby="mode-lbl" data-edu-pane="settings">
+    <div id="ways"></div>
+
+    <section class="setup card no-table" aria-labelledby="mode-lbl" data-edu-pane="settings">
       <div class="field">
         <span class="lbl" id="mode-lbl" data-i18n="mode_label">کھیلیں</span>
         <div class="seg" id="mode" role="group" aria-labelledby="mode-lbl"></div>
@@ -192,13 +195,14 @@
       </div>
     </section>
 
-    <div class="pg">
+    <div class="pg tb-game">
       <section class="card stage-card" id="stage" role="tabpanel" aria-labelledby="tab-ttt">
         <p class="callout status" id="status" aria-live="polite"></p>
         <div class="board-host" id="host"></div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="new-game"><span aria-hidden="true">↻</span> <span id="new-game-txt"></span></button>
+          <button type="button" class="btn btn-primary no-table" id="new-game"><span aria-hidden="true">↻</span> <span id="new-game-txt"></span></button>
           <button type="button" class="btn" id="give-up" hidden data-i18n="bc_give_up">جواب دکھائیں</button>
+          <span class="tb-door no-table" id="tbDoor"></span>
           <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
         </div>
         <p class="hint" data-i18n="keys_hint" data-edu-pane="how">کی بورڈ: تیر والی کنجیوں سے چلیں، Enter یا Space سے چال چلیں۔ چار کی لائن میں 1–7 بھی دبا سکتے ہیں۔</p>
@@ -211,7 +215,7 @@
         <div class="once" data-edu-pane="settings">
           <div class="opt" id="opts"></div>
           <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">آوازیں</span></label>
-          <button type="button" class="btn btn-sm btn-danger" id="reset-score" data-i18n="reset_score">اسکور مٹائیں</button>
+          <button type="button" class="btn btn-sm btn-danger no-table" id="reset-score" data-i18n="reset_score">اسکور مٹائیں</button>
         </div>
       </aside>
     </div>
@@ -234,6 +238,7 @@
     <h2 id="edu-about-h">ٹک ٹیک ٹو اور مزید کھیل کے بارے میں</h2>
     <p>ٹک ٹیک ٹو، چار کی لائن، نقطے اور ڈبے، بیل اور گائے: دوست یا ایماندار کمپیوٹر سے کھیلیں اور دیکھیں وہ کیسے سوچتا ہے۔ آف لائن بھی چلتا ہے۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>شروع میں “ساتھ میں، اسی فون پر” چنیں: دو لوگ باری باری کھیلتے ہیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></div>
       <div><h3>کیا ٹک ٹیک ٹو اور مزید کھیل مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -256,6 +261,8 @@
   <script src="../../../apps/pen-paper-games/../../shared/edu.js"></script>
   <script src="../../../apps/pen-paper-games/strings.js"></script>
   <script src="../../../apps/pen-paper-games/engine.js"></script>
+  <script src="../../../apps/pen-paper-games/../../shared/live.js"></script>
+  <script src="../../../apps/pen-paper-games/../../shared/play.js"></script>
   <script src="../../../apps/pen-paper-games/app.js"></script>
 </body>
 </html>

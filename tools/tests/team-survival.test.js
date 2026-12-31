@@ -95,6 +95,6 @@ module.exports = async ({ page, lang, expect, t, log, base, shotsDir }) => {
 
   /* ---------- damaged things ---------- */
   await page.evaluate(() => { const s = EDU.store('team-survival'); s.set('host', { g: '1.1.ABCDE', people: [{ name: 5 }, null, { name: 'Ok', o: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }, { name: 'No', o: [1, 1] }], team: 'x', step: 9, limit: 'z', done: true }); s.set('mine', [3, { id: 1 }]); s.set('pick', 'x'); }); await page.reload(); expect(await page.locator('#who li').count() === 1 && !(await page.isVisible('#why')), 'half a saved game opens');
-  await pl.goto('about:blank'); await pl.goto(url(lang, '#t=1.9.zz')); expect(await pl.isVisible('#bad'), 'a damaged link is explained'); await pl.click('#mine'); expect(await pl.isVisible('#host') || await pl.isVisible('#setup'), 'and there is a way on'); await pl.close();
+  await pl.goto('about:blank'); await pl.goto(url(lang, '#t=1.9.zz')); expect(await pl.waitForSelector('#bad', { state: 'visible', timeout: 9000 }).then(() => true, () => false), 'a damaged link is explained'); await pl.click('#mine'); expect(await pl.isVisible('#host') || await pl.isVisible('#setup'), 'and there is a way on'); await pl.close();
   expect(errs.length === 0, 'no page errors: ' + errs.join());
 };

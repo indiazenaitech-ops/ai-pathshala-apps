@@ -76,6 +76,7 @@ module.exports = async function ({ page, expect }) {
     s.st = [20, 43]; s.turn = 0;
     window.__gameTest.load('pal', s);
   });
+  await page.waitForTimeout(600);      // the row of choices has just folded away (shared/play.js): a second touch within half a second is not taken
   await page.click('#board [data-pt="0"]');
   s = await st('pal');
   expect(s.st[0] === 26, 'pasu (4 seeds) plus capture of 2 seeds gives 6: ' + s.st[0]);

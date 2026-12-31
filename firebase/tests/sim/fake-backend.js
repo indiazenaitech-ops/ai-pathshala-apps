@@ -1,4 +1,4 @@
-/* In-memory stand-in for Cloud Firestore, used ONLY by firebase/tests/firebase_mode.sim.js.
+/* In-memory stand-in for Cloud Firestore, used ONLY by firebase/tests/firebase_mode.sim.js and rooms_mode.sim.js.
  *
  * It runs in the top page of the simulation; every client frame talks to it through fake-sdk.js (the fake
  * Firebase compat SDK). It gives what shared/cloud.js needs to run in Firebase mode without a real project:
@@ -148,6 +148,7 @@
         if (op === 'update') return keysOnly(inc, ['count']) && typeof inc.count === 'number' && inc.count === res.count + 1 && fresh;
         return false;
       }
+      if (s[0] === 'rooms') return self.allowRoom(R, op, s, res, inc);
       if (s[0] !== 'sessions') return false;
       var code = s[1];
       if (s.length === 2) {
@@ -210,12 +211,62 @@
   };
   function objOf(keys) { var o = {}; keys.forEach(function (k) { o[k] = 1; }); return o; }
 
+  /* rooms/{code} with people, sent and cards (the live rooms of the games). slips (the anonymous survey) are not in this model: refused. */
+  var ROOM_KEYS = ['owner', 'app', 'title', 'anon', 'state', 'locked', 'ask', 'show', 'pub', 'board', 'gone', 'createdAt', 'closeAt', 'expireAt'];
+  function roomLive(R, r) { return r.state === 'open' && isTs(r.closeAt) && R.time < r.closeAt.__ts; }
+  function validStep(k) { return typeof k === 'string' && /^[a-z0-9]{1,16}$/.test(k); }
+  function validRoom(r) {
+    return keysOnly(r, ROOM_KEYS) && keysAll(r, ROOM_KEYS) && typeof r.app === 'string' && /^[a-z-]{3,30}$/.test(r.app) && typeof r.title === 'string' && size(r.title) <= 150
+      && typeof r.anon === 'boolean' && typeof r.locked === 'boolean' && ['open', 'ended'].indexOf(r.state) >= 0 && ['all', 'teams', 'own', 'none'].indexOf(r.show) >= 0
+      && Array.isArray(r.ask) && r.ask.length <= 10 && Array.isArray(r.gone) && r.gone.length <= 200
+      && typeof r.pub === 'string' && size(r.pub) <= 100000 && typeof r.board === 'string' && size(r.board) <= 100000;
+  }
+  P.allowRoom = function (R, op, s, res, inc) {
+    var self = this, uid = R.auth && R.auth.uid, code = s[1], rp = 'rooms/' + code, id = s[3];
+    function roomData() { return dataOf(R.get(rp)); }
+    function owner() { return isTeacher(R) && roomData().owner === uid; }
+    function team(t) { return isInt(t) && t >= 0 && t <= 9; }
+    if (s.length === 2) {
+      if (op === 'get') return signedIn(R) && (!res || roomLive(R, res) || res.owner === uid || R.exists(rp + '/people/' + uid));
+      if (op === 'create') return isTeacher(R) && /^[0-9]{6}$/.test(code) && validRoom(inc) && inc.owner === uid && inc.state === 'open' && inc.gone.length === 0 && tsEq(inc.createdAt, R)
+        && isTs(inc.closeAt) && inc.closeAt.__ts > R.time && inc.closeAt.__ts < R.time + 15 * DAY && validExpire(R, inc.expireAt);
+      if (op === 'update') return isTeacher(R) && res.owner === uid && validRoom(inc) && !changed(inc, res).some(function (k) { return ['owner', 'app', 'anon', 'createdAt', 'closeAt', 'expireAt'].indexOf(k) >= 0; })
+        && (res.state === 'open' || inc.state === 'ended');
+      if (op === 'delete') return isTeacher(R) && res.owner === uid;
+    }
+    if (s.length !== 4) return false;
+    if (s[2] === 'people') {
+      if (op === 'get' || op === 'delete') return (signedIn(R) && uid === id) || owner();
+      if (op === 'create') {
+        if (!(signedIn(R) && uid === id && keysOnly(inc, ['name', 'team', 'joinedAt', 'expireAt']) && keysAll(inc, ['name', 'team', 'joinedAt', 'expireAt']) && self.validName(inc.name) && team(inc.team) && tsEq(inc.joinedAt, R))) return false;
+        var r = roomData(); return same(inc.expireAt, r.expireAt) && r.anon === false && roomLive(R, r) && r.locked === false && r.gone.indexOf(uid) < 0;
+      }
+      if (op === 'update') return owner() && keysOnly(objOf(changed(inc, res)), ['team', 'name']) && self.validName(inc.name) && team(inc.team);
+    }
+    if (s[2] === 'sent') {
+      if (op === 'get') return (signedIn(R) && new RegExp('^' + uid + '_[a-z0-9]+$').test(id)) || owner();
+      if (op === 'create') {
+        if (!(signedIn(R) && keysOnly(inc, ['uid', 'k', 'v', 'at', 'expireAt']) && keysAll(inc, ['uid', 'k', 'v', 'at', 'expireAt']) && inc.uid === uid && validStep(inc.k) && id === uid + '_' + inc.k
+          && typeof inc.v === 'string' && size(inc.v) >= 1 && size(inc.v) <= 2000 && tsEq(inc.at, R))) return false;
+        var q = roomData(); return same(inc.expireAt, q.expireAt) && q.anon === false && roomLive(R, q) && q.ask.indexOf(inc.k) >= 0 && R.exists(rp + '/people/' + uid);
+      }
+      if (op === 'delete') return owner() || (signedIn(R) && !!res && res.uid === uid && (!R.exists(rp) || !roomLive(R, roomData())));
+      return false;
+    }
+    if (s[2] === 'cards') {
+      if (op === 'get' || op === 'delete') return (signedIn(R) && uid === id) || owner();
+      if (op === 'create' || op === 'update') return owner() && keysOnly(inc, ['v', 'expireAt']) && keysAll(inc, ['v', 'expireAt']) && typeof inc.v === 'string' && size(inc.v) <= 8000 && same(inc.expireAt, roomData().expireAt);
+    }
+    return false;
+  };
+
   /* list rules: wheres = [[field, '==', value]] */
   P.allowList = function (R, coll, wheres) {
     var s = coll.split('/'), uid = R.auth && R.auth.uid;
     function hasEq(f, v) { return wheres.some(function (w) { return w[0] === f && w[1] === '==' && w[2] === v; }); }
     try {
-      if (s.length === 1 && (s[0] === 'quizzes' || s[0] === 'sessions')) return isTeacher(R) && hasEq('owner', uid);
+      if (s.length === 1 && (s[0] === 'quizzes' || s[0] === 'sessions' || s[0] === 'rooms')) return isTeacher(R) && hasEq('owner', uid);
+      if (s.length === 3 && s[0] === 'rooms') return isTeacher(R) && dataOf(R.get('rooms/' + s[1])).owner === uid;
       if (s.length === 3 && s[0] === 'sessions') {
         if (s[2] === 'players' || s[2] === 'names') return isSessionOwner(R, s[1]);
         if (s[2] === 'answers') return (signedIn(R) && hasEq('uid', uid)) || isSessionOwner(R, s[1]);

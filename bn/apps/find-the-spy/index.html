@@ -86,12 +86,13 @@
     @media (max-width: 700px) { .bar { position: static; } }
     @media (max-width: 480px) { .path li:not([aria-current]) { padding: 3px 9px; } .path li:not([aria-current]) span { display: none; } .stage { padding: 16px 12px; } .deal { gap: 6px; } .deal > div { font-size: .92rem; } }
     @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
-    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } }
+    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } } @media (max-width: 899px) and (max-height: 740px) { #names { min-height: 84px; } #form { padding-top: 10px; } #form h2 { margin-top: 0; } #names-p { margin: 0 0 6px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">গুপ্তচর খুঁজুন: গোপন শব্দের খেলা</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h2><p data-i18n="friends_a">“সবাই নিজের ফোনে” বেছে নিন, নামগুলি লিখুন আর “খেলা শুরু করুন” চাপুন। সবার জন্য একটি লিংক পাবেন: সেটি WhatsApp-এ বা কলের চ্যাটে পাঠান। সবাই সেটি খুলে নিজের নামে চাপ দেন। একটিই ফোন? “একসঙ্গে, এই ফোনেই” বেছে নিন।</p></section>
     <div id="home">
       <div class="lead">
         <p class="edu-intro" data-i18n="intro">সবাই একই গোপন শব্দ পান, শুধু গুপ্তচর পান না। ছোট ছোট ইঙ্গিত দিন, কথা বলুন আর ভোট দিন: গুপ্তচর কে? কলে থাকা দলের জন্য, বা একই ঘরে বসে।</p>
@@ -100,13 +101,13 @@
       </div>
       <div class="setup">
         <form class="card" id="form" data-edu-view="names_h">
+          <div id="ways"></div>
           <h2><label for="names" data-i18n="names_h">কারা খেলছেন?</label></h2>
           <p class="muted small" id="names-p" data-i18n="names_p">প্রতি লাইনে একটি নাম লিখুন, বা কমা দিন। কলের তালিকাও পেস্ট করতে পারেন। আপনিও খেললে নিজের নাম দিন।</p>
           <textarea id="names" class="no-i18n" spellcheck="false" autocomplete="off" aria-describedby="names-p" maxlength="8000" data-i18n-placeholder="names_ph"></textarea>
           <p class="row spread small" style="margin:8px 0"><b id="count" aria-live="polite"></b> <button type="button" class="btn btn-sm" id="sample" data-i18n="sample">নমুনা নাম দিন</button></p>
           <p class="callout danger" id="err" role="alert" hidden></p>
           <button class="btn btn-primary big" id="go" data-i18n="start_game">খেলা শুরু করুন</button>
-          <div id="live-box"></div>
         </form>
         <section class="card" id="set" data-edu-view="settings"></section>
       </div>
@@ -126,6 +127,7 @@
     <h2 id="edu-about-h">গুপ্তচর খুঁজুন: গোপন শব্দের খেলা সম্পর্কে</h2>
     <p>কলে বা এক ঘরে 3 থেকে 20 জনের বিনামূল্যের শব্দের খেলা: ছোট ইঙ্গিত দিন, কথা বলুন, ভোট দিন আর গুপ্তচরকে খুঁজে বের করুন।</p>
     <div class="edu-about-faq">
+      <div><h3>বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h3><p>“সবাই নিজের ফোনে” বেছে নিন, নামগুলি লিখুন আর “খেলা শুরু করুন” চাপুন। সবার জন্য একটি লিংক পাবেন: সেটি WhatsApp-এ বা কলের চ্যাটে পাঠান। সবাই সেটি খুলে নিজের নামে চাপ দেন। একটিই ফোন? “একসঙ্গে, এই ফোনেই” বেছে নিন।</p></div>
       <div><h3>গুপ্তচর খুঁজুন: গোপন শব্দের খেলা কি বিনামূল্যে?</h3><p>হ্যাঁ। এটি সম্পূর্ণ বিনামূল্যে, সাইন-আপ লাগে না, কোনো বিজ্ঞাপন নেই।</p></div>
       <div><h3>কিছু ইনস্টল করতে হবে কি?</h3><p>না। এটি ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারেই খোলে।</p></div>
       <div><h3>কোন কোন ভাষায় ব্যবহার করা যায়?</h3><p>12টি ভাষায়: ইংরেজি, হিন্দি, বাংলা, মারাঠি, গুজরাটি, পাঞ্জাবি, ওড়িয়া, তামিল, তেলুগু, কন্নড়, মালয়ালম ও উর্দু।</p></div>
@@ -150,6 +152,7 @@
   <script src="../../../apps/find-the-spy/strings.js"></script>
   <script src="../../../apps/find-the-spy/content.js"></script>
   <script src="../../../apps/find-the-spy/engine.js"></script>
+  <script src="../../../apps/find-the-spy/../../shared/play.js"></script>
   <script src="../../../apps/find-the-spy/app.js"></script>
 </body>
 </html>

@@ -51,6 +51,7 @@
     .ibg-play { display: flex; flex-direction: column; gap: 10px; }
     .ibg-tools { display: flex; flex-wrap: wrap; gap: 8px; }
     .ibg-tools .btn { min-height: 42px; }
+    .table-on .ibg-play { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .ibg-tools { grid-area: 1 / 2; align-items: center; } .table-on .ibg-play > :not(.ibg-tools, .ibg-status) { grid-column: 1 / -1; }       /* in a room only one button is left: beside the words */
     .ibg-tools #fs { margin-inline-start: auto; min-width: 42px; padding-inline: 10px; }
     .ibg-status { min-height: 3.2em; font-weight: 600; display: flex; align-items: center; }
     .ibg-status.win { border-color: var(--success); background: var(--success-soft); }
@@ -62,7 +63,8 @@
     .ibg-score .nums { font-size: .86rem; color: var(--muted); }
     .ibg-score .nums b { color: var(--text); font-size: 1.05rem; }
     .ibg-board { padding: 6px; display: flex; justify-content: center; background: var(--surface); }
-    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px)); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .ibg-scores { display: none; } }       /* nothing is counted before the first move: the board comes into sight */
+    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px - var(--wtp-h, 0px))); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .ibg-board svg .pt { cursor: pointer; outline: none; }
     .ibg-board svg .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 2 1.2; }
     .ibg-board svg .hit { fill: transparent; }
@@ -104,25 +106,27 @@
     @media (max-width: 560px) { .ibg-tabs { margin-bottom: 10px; } .ibg-play { padding: 12px; gap: 8px; } .ibg-status { min-height: 3em; padding-block: 6px; line-height: 1.4; } .ibg-board { padding: 2px; } }
     @media (max-width: 560px) {
       .ibg-tab small { display: none; } .ibg-tools { gap: 6px; } .ibg-tools .btn { padding-inline: 10px; }
-      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px)); }
+      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px - var(--wtp-h, 0px))); }
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ଭାରତୀୟ ବୋର୍ଡ ଖେଳ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h2><p data-i18n="friends_a">ଆରମ୍ଭରେ “ଏକାଠି, ଏହି ଫୋନରେ” ବାଛନ୍ତୁ: ଦୁଇ ଜଣ ପାଳି କରି ଖେଳନ୍ତି। କାହାକୁ କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ କିମ୍ବା କେଉଁଠି ଯୋଗ ଦେବାକୁ ପଡ଼େ ନାହିଁ। ଏକା ଅଛନ୍ତି? “କମ୍ପ୍ୟୁଟର ସହ” ବାଛନ୍ତୁ। ଦୂରରେ ଅଛନ୍ତି? ଭିଡିଓ କଲ୍ କରନ୍ତୁ, ନିଜ ସ୍କ୍ରିନ୍ ସେୟାର୍ କରନ୍ତୁ, ଆଉ ଅନ୍ୟମାନେ ଯେଉଁ ଚାଲ କହିବେ ତାହା ଆପଣ ଚାଲନ୍ତୁ।</p></section>
     <p class="edu-intro" data-i18n="intro">ଭାରତର ତିନୋଟି ପାରମ୍ପରିକ ଖେଳ ଖେଳନ୍ତୁ: ଆଡୁ ପୁଲି ଆଟ୍ଟମ (ଛେଳି ଓ ବାଘ), ପଲ୍ଲାଙ୍ଗୁଝି (ଗାତ ଓ ମଞ୍ଜି) ଏବଂ ନବକଙ୍କରୀ (ନଅ ଗୋଟିର ଖେଳ), ଗୋଟିଏ ସ୍କ୍ରିନରେ ସାଙ୍ଗ ସହ କିମ୍ବା କମ୍ପ୍ୟୁଟର ବିରୋଧରେ।</p>
-    <div class="ibg-tabs" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
+    <div class="ibg-tabs no-table" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
       <button class="ibg-tab" role="tab" id="tab-apl" data-game="apl" aria-controls="playCard"><span class="ic" aria-hidden="true">🐅</span><b data-i18n="g_apl">ଆଡୁ ପୁଲି ଆଟ୍ଟମ</b><small data-i18n="g_apl_sub">ଛେଳି ଓ ବାଘ</small></button>
       <button class="ibg-tab" role="tab" id="tab-pal" data-game="pal" aria-controls="playCard"><span class="ic" aria-hidden="true">🌰</span><b data-i18n="g_pal">ପଲ୍ଲାଙ୍ଗୁଝି</b><small data-i18n="g_pal_sub">ଗାତ ଓ ମଞ୍ଜି</small></button>
       <button class="ibg-tab" role="tab" id="tab-nav" data-game="nav" aria-controls="playCard"><span class="ic" aria-hidden="true">⚪</span><b data-i18n="g_nav">ନବକଙ୍କରୀ</b><small data-i18n="g_nav_sub">ନଅ ଗୋଟିର ଖେଳ</small></button>
     </div>
-    <div class="ibg-layout">
+    <div class="ibg-layout tb-game">
       <section class="card ibg-play" id="playCard" role="tabpanel">
         <div class="ibg-tools">
-          <button class="btn btn-primary" id="newGame" data-i18n="new_game">ନୂଆ ଖେଳ</button>
-          <button class="btn" id="undo" data-i18n="undo">ଚାଲ ଫେରାନ୍ତୁ</button>
-          <button class="btn" id="hint" data-i18n="hint">ସୂଚନା</button>
+          <button class="btn btn-primary no-table" id="newGame" data-i18n="new_game">ନୂଆ ଖେଳ</button>
+          <button class="btn no-table" id="undo" data-i18n="undo">ଚାଲ ଫେରାନ୍ତୁ</button>
+          <button class="btn no-table" id="hint" data-i18n="hint">ସୂଚନା</button>
+          <span class="tb-door no-table" id="tbDoor"></span>
           <button class="btn btn-ghost" id="fs" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
         <div class="callout ibg-status" id="status" aria-live="polite"></div>
@@ -134,7 +138,7 @@
         <section class="card" data-edu-pane="settings">
           <h2 data-i18n="settings_title" style="margin-top:0;font-size:1.1rem">ଖେଳ ସେଟିଂସ</h2>
           <div class="ibg-sets" id="sets"></div>
-          <p class="muted small" data-i18n="settings_note" style="margin-bottom:0">କୌଣସି ସେଟିଂ ବଦଳାଇଲେ (କମ୍ପ୍ୟୁଟର ସ୍ତର ଛଡ଼ା) ନୂଆ ଖେଳ ଆରମ୍ଭ ହୁଏ।</p>
+          <p class="muted small no-table" data-i18n="settings_note" style="margin-bottom:0">କୌଣସି ସେଟିଂ ବଦଳାଇଲେ (କମ୍ପ୍ୟୁଟର ସ୍ତର ଛଡ଼ା) ନୂଆ ଖେଳ ଆରମ୍ଭ ହୁଏ।</p>
         </section>
         <details data-edu-pane="how" class="card" id="rulesBox" open>
           <summary data-i18n="rules_title">ଆମେ ମାନୁଥିବା ନିୟମ</summary>
@@ -162,6 +166,7 @@
     <h2 id="edu-about-h">ଭାରତୀୟ ବୋର୍ଡ ଖେଳ ବିଷୟରେ</h2>
     <p>ଆଡୁ ପୁଲି ଆଟ୍ଟମ (ଛେଳି-ବାଘ), ପଲ୍ଲାଙ୍ଗୁଝି ଓ ନବକଙ୍କରୀ ସାଙ୍ଗ କିମ୍ବା କମ୍ପ୍ୟୁଟର ସହ ଖେଳନ୍ତୁ, ନିୟମ ଓ ଟିକିଏ ଇତିହାସ ସହ।</p>
     <div class="edu-about-faq">
+      <div><h3>ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h3><p>ଆରମ୍ଭରେ “ଏକାଠି, ଏହି ଫୋନରେ” ବାଛନ୍ତୁ: ଦୁଇ ଜଣ ପାଳି କରି ଖେଳନ୍ତି। କାହାକୁ କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ କିମ୍ବା କେଉଁଠି ଯୋଗ ଦେବାକୁ ପଡ଼େ ନାହିଁ। ଏକା ଅଛନ୍ତି? “କମ୍ପ୍ୟୁଟର ସହ” ବାଛନ୍ତୁ। ଦୂରରେ ଅଛନ୍ତି? ଭିଡିଓ କଲ୍ କରନ୍ତୁ, ନିଜ ସ୍କ୍ରିନ୍ ସେୟାର୍ କରନ୍ତୁ, ଆଉ ଅନ୍ୟମାନେ ଯେଉଁ ଚାଲ କହିବେ ତାହା ଆପଣ ଚାଲନ୍ତୁ।</p></div>
       <div><h3>ଭାରତୀୟ ବୋର୍ଡ ଖେଳ କଣ ମାଗଣା?</h3><p>ହଁ। ଏହା ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା, ସାଇନ୍-ଅପ୍ ଦରକାର ନାହିଁ, କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ।</p></div>
       <div><h3>କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ ପଡ଼ିବ କି?</h3><p>ନା। ଏହା ଫୋନ୍, ଟାବଲେଟ୍ କିମ୍ବା କମ୍ପ୍ୟୁଟରର ବ୍ରାଉଜରରେ ହିଁ ଖୋଲେ।</p></div>
       <div><h3>ଏହାକୁ କେଉଁ ଭାଷାରେ ବ୍ୟବହାର କରିହେବ?</h3><p>12ଟି ଭାଷାରେ: ଇଂରାଜୀ, ହିନ୍ଦୀ, ବଙ୍ଗଳା, ମରାଠୀ, ଗୁଜରାଟୀ, ପଞ୍ଜାବୀ, ଓଡ଼ିଆ, ତାମିଲ, ତେଲୁଗୁ, କନ୍ନଡ଼, ମାଲାୟାଲମ ଓ ଉର୍ଦ୍ଦୁ।</p></div>
@@ -184,6 +189,8 @@
   <script src="../../../apps/indian-board-games/../../shared/edu.js"></script>
   <script src="../../../apps/indian-board-games/strings.js"></script>
   <script src="../../../apps/indian-board-games/engine.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/live.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/play.js"></script>
   <script src="../../../apps/indian-board-games/app.js"></script>
 </body>
 </html>

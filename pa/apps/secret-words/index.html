@@ -145,6 +145,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ਗੁਪਤ ਸ਼ਬਦ: ਟੀਮ ਇਸ਼ਾਰਾ ਗੇਮ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h2><p data-i18n="friends_a">ਬਹੁਤੇ ਖਿਡਾਰੀਆਂ ਨੂੰ ਕੁਝ ਨਹੀਂ ਖੋਲ੍ਹਣਾ ਪੈਂਦਾ। ਕਾਲ ਉੱਤੇ ਤੁਸੀਂ ਆਪਣੀ ਸਕ੍ਰੀਨ ਸਾਂਝੀ ਕਰਦੇ ਹੋ, ਅਤੇ ਸਿਰਫ਼ ਦੋਵਾਂ ਕਪਤਾਨਾਂ ਨੂੰ ਇੱਕ ਨਿੱਜੀ ਲਿੰਕ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਦਿਖਦਾ ਹੈ ਕਿ ਕਿਹੜਾ ਸ਼ਬਦ ਕਿਸ ਟੀਮ ਦਾ ਹੈ। ਇੱਕੋ ਕਮਰੇ ਵਿੱਚ “ਸਾਰਿਆਂ ਲਈ ਇੱਕ ਸਕ੍ਰੀਨ” ਚੁਣੋ: ਸਾਰੇ ਇਹ ਸਕ੍ਰੀਨ ਦੇਖਦੇ ਹਨ, ਅਤੇ ਕੁੰਜੀ ਸਿਰਫ਼ ਕਪਤਾਨ ਥੋੜ੍ਹੀ ਦੇਰ ਦੇਖਦੇ ਹਨ।</p></section>
     <p class="edu-intro" data-i18n="intro">ਦੋ ਟੀਮਾਂ, 25 ਸ਼ਬਦਾਂ ਦਾ ਇੱਕ ਬੋਰਡ। ਕਪਤਾਨ ਇੱਕ ਸ਼ਬਦ ਦਾ ਇਸ਼ਾਰਾ ਦਿੰਦਾ ਹੈ ਅਤੇ ਟੀਮ ਆਪਣੇ ਗੁਪਤ ਸ਼ਬਦ ਲੱਭਦੀ ਹੈ। ਵੀਡੀਓ ਕਾਲ 'ਤੇ ਜਾਂ ਇੱਕੋ ਕਮਰੇ ਵਿੱਚ ਖੇਡੋ।</p>
 
     <div id="lv" hidden></div>
@@ -152,6 +153,7 @@
     <section class="card" id="peek" tabindex="-1" hidden></section>
 
     <form class="card" id="setup" hidden>
+      <div id="ways"></div>
       <ul class="facts no-room" data-edu-pane="how"><li><span aria-hidden="true">👥 </span><span data-i18n="f_people">4 ਤੋਂ 20 ਲੋਕ</span></li><li><span aria-hidden="true">⏱️ </span><span data-i18n="f_time">ਇੱਕ ਰਾਊਂਡ ਲਗਭਗ 15 ਮਿੰਟ</span></li><li><span aria-hidden="true">🗝️ </span><span data-i18n="f_link">ਲਿੰਕ ਸਿਰਫ਼ ਦੋ ਕਪਤਾਨਾਂ ਨੂੰ ਚਾਹੀਦਾ ਹੈ</span></li></ul>
       <div class="two">
         <label class="field"><b><span class="m ma" aria-hidden="true">▲ </span><span data-i18n="name_a">ਪਹਿਲੀ ਟੀਮ</span></b><input id="na" type="text" maxlength="20" autocomplete="off"></label>
@@ -165,7 +167,7 @@
       </div>
       <p class="callout danger" id="err" role="alert" hidden></p>
       <button class="btn btn-primary big" id="go" type="submit" data-i18n="go">ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ</button>
-      <div id="door" class="no-room"></div>
+
     </form>
 
     <div id="play" hidden>
@@ -212,6 +214,7 @@
     <h2 id="edu-about-h">ਗੁਪਤ ਸ਼ਬਦ: ਟੀਮ ਇਸ਼ਾਰਾ ਗੇਮ ਬਾਰੇ</h2>
     <p>ਦੋ ਟੀਮਾਂ, 25 ਸ਼ਬਦ, ਇੱਕ ਸ਼ਬਦ ਦਾ ਇਸ਼ਾਰਾ। Zoom, Meet ਜਾਂ Teams ਕਾਲ 'ਤੇ ਜਾਂ ਇੱਕ ਕਮਰੇ ਵਿੱਚ ਖੇਡੋ: ਕਪਤਾਨਾਂ ਨੂੰ ਨਿੱਜੀ ਲਿੰਕ।</p>
     <div class="edu-about-faq">
+      <div><h3>ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h3><p>ਬਹੁਤੇ ਖਿਡਾਰੀਆਂ ਨੂੰ ਕੁਝ ਨਹੀਂ ਖੋਲ੍ਹਣਾ ਪੈਂਦਾ। ਕਾਲ ਉੱਤੇ ਤੁਸੀਂ ਆਪਣੀ ਸਕ੍ਰੀਨ ਸਾਂਝੀ ਕਰਦੇ ਹੋ, ਅਤੇ ਸਿਰਫ਼ ਦੋਵਾਂ ਕਪਤਾਨਾਂ ਨੂੰ ਇੱਕ ਨਿੱਜੀ ਲਿੰਕ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਦਿਖਦਾ ਹੈ ਕਿ ਕਿਹੜਾ ਸ਼ਬਦ ਕਿਸ ਟੀਮ ਦਾ ਹੈ। ਇੱਕੋ ਕਮਰੇ ਵਿੱਚ “ਸਾਰਿਆਂ ਲਈ ਇੱਕ ਸਕ੍ਰੀਨ” ਚੁਣੋ: ਸਾਰੇ ਇਹ ਸਕ੍ਰੀਨ ਦੇਖਦੇ ਹਨ, ਅਤੇ ਕੁੰਜੀ ਸਿਰਫ਼ ਕਪਤਾਨ ਥੋੜ੍ਹੀ ਦੇਰ ਦੇਖਦੇ ਹਨ।</p></div>
       <div><h3>ਕੀ ਗੁਪਤ ਸ਼ਬਦ: ਟੀਮ ਇਸ਼ਾਰਾ ਗੇਮ ਮੁਫ਼ਤ ਹੈ?</h3><p>ਹਾਂ। ਇਹ ਬਿਲਕੁਲ ਮੁਫ਼ਤ ਹੈ, ਨਾ ਸਾਈਨ-ਅੱਪ, ਨਾ ਕੋਈ ਇਸ਼ਤਿਹਾਰ।</p></div>
       <div><h3>ਕੀ ਕੁਝ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ?</h3><p>ਨਹੀਂ। ਇਹ ਫ਼ੋਨ, ਟੈਬਲੈੱਟ ਜਾਂ ਕੰਪਿਊਟਰ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਖੁੱਲ੍ਹ ਜਾਂਦਾ ਹੈ।</p></div>
       <div><h3>ਇਸ ਨੂੰ ਕਿਹੜੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹਾਂ?</h3><p>12 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ: ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ, ਬੰਗਾਲੀ, ਮਰਾਠੀ, ਗੁਜਰਾਤੀ, ਪੰਜਾਬੀ, ਓੜੀਆ, ਤਮਿਲ, ਤੇਲਗੂ, ਕੰਨੜ, ਮਲਿਆਲਮ ਅਤੇ ਉਰਦੂ।</p></div>
@@ -236,6 +239,7 @@
   <script src="../../../apps/secret-words/strings.js"></script>
   <script src="../../../apps/secret-words/content.js"></script>
   <script src="../../../apps/secret-words/engine.js"></script>
+  <script src="../../../apps/secret-words/../../shared/play.js"></script>
   <script src="../../../apps/secret-words/app.js"></script>
 </body>
 </html>

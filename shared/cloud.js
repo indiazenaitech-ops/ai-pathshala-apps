@@ -225,7 +225,7 @@
     /* ------------------------------------------------------------ state */
     var S = {
       readyP: null, fb: null, app: null, auth: null, db: null, authKnown: false,
-      stuP: null, sAuth: null, sDb: null,
+      stuP: null, sAuth: null, sDb: null, anP: null,
       intA: null, intQ: null, iAuth: null, iDb: null, noCounter: false, countP: null,
       teacher: null, teacherLs: [], teacherDocs: {}, redirectError: null, purged: {},
       host: {},   /* code → {session, players, key}: what the host page knows (from hostWatch / own writes) */
@@ -930,12 +930,18 @@
       S.stuP = p.catch(function (e) { S.stuP = null; throw mapError(e); });
       return S.stuP;
     }
-    /* the student's anonymous user (created on first use, then remembered on this device) */
+    /* the student's anonymous user (created on first use, then remembered on this device). Two parts of a page may ask at the same
+       moment (a board game asks who this device is while the room opens): they share one sign-in, or the second account replaces the
+       first and the rules refuse what was opened with it. */
     function student() {
       return studentReady().then(function () {
         var u = S.sAuth.currentUser;
         if (u) return u;
-        return timeout(S.sAuth.signInAnonymously()).then(function (cred) { return cred.user; });
+        if (!S.anP) {
+          S.anP = timeout(S.sAuth.signInAnonymously()).then(function (cred) { return cred.user; });
+          S.anP.then(function () { S.anP = null; }, function () { S.anP = null; });
+        }
+        return S.anP;
       }).catch(rethrow);
     }
     /* for shared/room.js. A survey has its own anonymous user in its own app: it never has a nickname anywhere, so the id a game host

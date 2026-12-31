@@ -81,11 +81,13 @@
   var SYM = ['●', '▲', '■', '◆'];
 
   function saveSettings() { S.set('settings', settings); }
-  function saveGame() { if (!game) return; game.elapsed = timeNow(); S.set('game', game); }
+  var PLAY = null;       /* "How do you want to play?" (at the end) */
+  var TB = null;         /* a game on several phones is on: {T: the position, kinds, show: the missed pair still in sight, face: what is on each open card, own: the person's own game}; see the end */
+  function saveGame() { if (!game || TB) return; game.elapsed = timeNow(); if (running) t0 = Date.now(); S.set('game', game); if (PLAY) PLAY.draw(); }
   function timeNow() { return game ? game.elapsed + (running ? Date.now() - t0 : 0) : 0; }
   function fmtTime(ms) { var s = Math.floor(ms / 1000), m = Math.floor(s / 60); s = s % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   function shuffle(a) { return test.noShuffle ? a.slice() : EDU.shuffle(a); }
-  function playerName(i) { var n = (settings.names[i] || '').trim(); return n || t('player_default', { n: i + 1 }); }
+  function playerName(i) { if (TB) return EDUTable.name(i); var n = (settings.names[i] || '').trim(); return n || t('player_default', { n: i + 1 }); }
   function isMulti() { return game && game.mode === 'players'; }
   function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
@@ -153,6 +155,7 @@
     }
   }
   function newGame() {
+    if (TB) return;
     clearTimeout(missTimer); missTimer = null; clearInterval(peekTimer); peekTimer = null;
     fitSize();
     var deck = deckById(settings.deck), sz = sizeById(settings.size), n = pairsOf(sz);
@@ -224,13 +227,18 @@
       if (board.children.length) fitText(board);
     }
   }
+  /* what is on card i; in a room only the cards that are open are known to this page */
+  function faceAt(i) {
+    if (TB) return TB.face[i] ? faceFor(game.deck, TB.face[i][0], TB.face[i][1]) : { html: '', label: '', say: null };
+    var cd = game.cards[i]; return faceFor(game.deck, game.items[cd.p], cd.s);
+  }
   function renderBoard() {
     var board = $('#board');
     board.textContent = '';
     board.classList.remove('peek');
     var frag = document.createDocumentFragment();
     game.cards.forEach(function (cd, i) {
-      var f = faceFor(game.deck, game.items[cd.p], cd.s);
+      var f = faceAt(i);
       var b = EDU.el('button', { type: 'button', class: 'mm-card', 'data-i': i, tabindex: i === focusIdx ? '0' : '-1' },
         EDU.el('span', { class: 'mm-inner' },
           EDU.el('span', { class: 'mm-back', 'aria-hidden': 'true' }),
@@ -259,12 +267,13 @@
   function cardEl(i) { return $('#board').children[i]; }
   function updateCard(i) {
     var b = cardEl(i); if (!b) return;
-    var st = game.st[i], cd = game.cards[i];
-    var f = faceFor(game.deck, game.items[cd.p], cd.s);
+    var st = game.st[i], f = faceAt(i);
+    if (TB) roomFace(b, i, st, f);
     b.classList.toggle('up', st === 1 || (!!game.peeking));
     b.classList.toggle('done', st === 2);
     b.setAttribute('aria-label', st === 2 ? t('card_done', { n: i + 1, face: f.label }) : st === 1 ? t('card_up', { n: i + 1, face: f.label }) : t('card_down', { n: i + 1 }));
     if (st === 2) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    if (st === 3) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
     var face = b.querySelector('.mm-face'), by = face.querySelector('.mm-by');
     if (st === 2 && isMulti() && game.by[i] >= 0) {
       if (!by) { by = EDU.el('span', { class: 'mm-by', 'aria-hidden': 'true' }); face.appendChild(by); }
@@ -284,6 +293,7 @@
 
   /* ---------------- play ---------------- */
   function flip(i) {
+    if (TB) { roomFlip(i); return; }
     if (!game || game.done || game.peeking) return;
     if (game.st[i] !== 0) return;
     if (missTimer) { clearTimeout(missTimer); resolveMiss(); }   /* a quick third tap turns the two back at once */
@@ -340,7 +350,7 @@
     renderStats(); renderBest();
     sound('win');
     setMsg(game.mode === 'players' ? winnerText() : t('res_solo'));
-    setTimeout(showResult, reduced() ? 50 : 650);
+    var g = game; setTimeout(function () { if (g === game) showResult(); }, reduced() ? 50 : 650);
   }
   function winnerText() {
     var mx = Math.max.apply(null, game.scores), w = [];
@@ -363,7 +373,7 @@
       game.scores.map(function (s, i) { return { s: s, i: i }; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).forEach(function (o) {
         rank.appendChild(EDU.el('li', { class: o.s === mx ? 'win' : '' },
           EDU.el('span', { class: 'mm-sym', style: { color: 'var(--' + ['c1', 'c2', 'c3', 'c5'][o.i] + ')' }, 'aria-hidden': 'true', text: SYM[o.i] }),
-          EDU.el('span', { class: 'nm' + ((settings.names[o.i] || '').trim() ? ' no-i18n' : ''), text: (o.s === mx ? '🏆 ' : '') + playerName(o.i) }),
+          EDU.el('span', { class: 'nm' + (TB || (settings.names[o.i] || '').trim() ? ' no-i18n' : ''), text: (o.s === mx ? '🏆 ' : '') + playerName(o.i) }),
           EDU.el('b', { text: t('res_pairs', { n: EDU.fmt(o.s) }) })));
       });
     } else {
@@ -407,7 +417,8 @@
         wrap.appendChild(EDU.el('span', { class: 'mm-pl p' + (i + 1) + (on ? ' on' : ''), role: 'listitem', id: 'pl' + i, 'aria-current': on ? 'true' : null },
           EDU.el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▶' }),
           EDU.el('span', { class: 'mm-sym', 'aria-hidden': 'true', text: SYM[i] }),
-          EDU.el('span', { class: 'nm' + ((settings.names[i] || '').trim() ? ' no-i18n' : ''), text: playerName(i) }),
+          EDU.el('span', { class: 'nm' + (TB || (settings.names[i] || '').trim() ? ' no-i18n' : ''), dir: TB ? 'auto' : null, text: playerName(i) }),
+          TB ? EDU.el('small', { class: 'mm-tag2', text: EDUTable.tag(i) }) : null,
           EDU.el('b', { class: 'sc', text: EDU.fmt(s) })));
       });
       box.appendChild(wrap);
@@ -567,22 +578,132 @@
     renderSettings();
     if (game) {
       for (var i = 0; i < game.cards.length; i++) {
-        var cd = game.cards[i], el = cardEl(i);
-        if (el) el.querySelector('.mm-face').innerHTML = faceFor(game.deck, game.items[cd.p], cd.s).html;
+        var el = cardEl(i);
+        if (el) el.querySelector('.mm-face').innerHTML = faceAt(i).html;
         updateCard(i);
       }
       fitText($('#board'));
       renderStats();
-      if (!game.peeking) setMsg(game.done ? (game.mode === 'players' ? winnerText() : t('res_solo')) : isMulti() ? t('turn_of', { name: playerName(game.turn) }) : t('msg_start'));
+      if (TB) setMsg(roomMsg());
+      else if (!game.peeking) setMsg(game.done ? (game.mode === 'players' ? winnerText() : t('res_solo')) : isMulti() ? t('turn_of', { name: playerName(game.turn) }) : t('msg_start'));
       if (!$('#result').hidden) showResult();
     }
     renderBest();
   }
 
+  /* ---------------- one game on several phones (shared/table.js) ----------------
+     Every card that is turned is one turn: [number of the card]. Which card lies where is known only to the host's page and kept there (tbDeck); the room gets a face when its card is
+     turned, so nobody can look a card up in what was sent. A guest's phone asks for a card and shows it when the answer is there. */
+  var chosen = null, deckNow = null, SEE = 400;
+  function same(x) { return JSON.parse(JSON.stringify(x)); }
+  function known(list, id) { return list.some(function (x) { return x.id === id; }); }
+  function whole(n, a, b) { return typeof n === 'number' && n % 1 === 0 && n >= a && n <= b; }
+  /* a choice with values that exist: a board that needs more pairs than the cards have becomes the biggest that fits */
+  function fit(c) {
+    var d = deckById(known(DECKS, c && c.deck) ? c.deck : settings.deck), s = sizeById(known(SIZES, c && c.size) ? c.size : settings.size), i = SIZES.length;
+    while (pairsOf(s) > d.max && i--) s = SIZES[i];
+    return { deck: d.id, size: s.id };
+  }
+  function choice() { if (!chosen) chosen = fit(S.get('tbPick', null)); return fit(chosen); }
+  function sizeWord(z) { return t(z.key) + ' · ' + z.r + '×' + z.c; }
+  function told(c) { return c && known(DECKS, c.deck) && known(SIZES, c.size) ? t(deckById(c.deck).key) + ' · ' + sizeWord(sizeById(c.size)) : ''; }
+  function forget() { chosen = null; S.remove('tbPick'); }       /* the way in was pressed: the cards that lie here now come first */
+  function chance(n) { return window.crypto.getRandomValues(new Uint32Array(1))[0] % n; }
+  function deckOf(T) { if (EDULive.code()) return null; if (!deckNow || deckNow.id !== T.id) deckNow = S.get('tbDeck', null); return deckNow && deckNow.id === T.id && Array.isArray(deckNow.cards) && deckNow.cards.length === T.st.length ? deckNow : null; }
+  function isFace(T, f) { return Array.isArray(f) && (f[1] === 0 || f[1] === 1) && (T.deck === 'maths' ? !!f[0] && whole(f[0].a, 0, 99) && whole(f[0].b, 0, 99) && (f[0].op === '+' || f[0].op === '-') : whole(f[0], 0, deckById(T.deck).max - 1)); }
+  function usable(T) {
+    if (!T || T.v !== 1 || !known(DECKS, T.deck) || !known(SIZES, T.size) || fit(T).size !== T.size) return false; var n = pairsOf(sizeById(T.size)) * 2;
+    return [T.st, T.f, T.by].every(function (a) { return Array.isArray(a) && a.length === n; }) && [T.up, T.miss, T.pair].every(function (a) { return Array.isArray(a) && a.length <= 2; }) && whole(T.np, 2, 4) && Array.isArray(T.scores) && T.scores.length === T.np && whole(T.turn, 0, T.np - 1) &&
+      T.st.every(function (s, i) { return whole(s, 0, 3) && (s === 1 || s === 2 ? isFace(T, T.f[i]) : T.f[i] === null); }) && T.miss.every(function (m) { return Array.isArray(m) && whole(m[0], 0, n - 1) && isFace(T, [m[1], m[2]]); }) && T.up.concat(T.pair).every(function (k) { return whole(k, 0, n - 1); });
+  }
+  /* one turn by the rules: the new position or null. Without the deck (a guest's phone) the card is only marked as asked for */
+  function turnOf(T, a) {
+    if (!usable(T) || T.done || !Array.isArray(a) || a.length !== 1 || !whole(a[0], 0, T.st.length - 1) || T.st[a[0]] !== 0 || T.st.indexOf(3) >= 0) return null;
+    var i = a[0], D = deckOf(T), n = same(T), o, c; n.miss = []; n.pair = [];
+    if (!D) { n.st[i] = 3; return n; }
+    c = D.cards[i]; n.f[i] = [D.items[c.p], c.s]; n.st[i] = 1; n.up.push(i); if (n.up.length < 2) return same(n);
+    o = n.up[0]; n.up = []; n.moves++;
+    if (D.cards[o].p === c.p) { n.st[o] = n.st[i] = 2; n.by[o] = n.by[i] = n.turn; n.pair = [o, i]; n.scores[n.turn]++; n.done = n.st.every(function (s) { return s === 2; }); }
+    else { n.miss = [o, i].map(function (k) { var m = [k, n.f[k][0], n.f[k][1]]; n.f[k] = null; n.st[k] = 0; return m; }); n.turn = (n.turn + 1) % n.np; }
+    return same(n);
+  }
+  /* the computer remembers only some of the cards that were turned last, whoever turned them, and never looks at the others */
+  function remember(T, i) { var D = deckOf(T); if (!D) return; D.seen = (Array.isArray(D.seen) ? D.seen : []).filter(function (k) { return k !== i; }).concat(i); S.set('tbDeck', D); }
+  function computer(T) {
+    var D = deckOf(T), shut = T.st.map(function (s, i) { return s ? -1 : i; }).filter(function (i) { return i >= 0; }), knows = (D.seen || []).slice(-Math.min(7, Math.ceil(T.st.length / 3))).filter(function (i) { return T.st[i] === 0; }), hit, rest;
+    function mate(i) { return knows.filter(function (k) { return k !== i && D.cards[k].p === D.cards[i].p; })[0]; }
+    if (T.up.length) hit = mate(T.up[0]); else hit = knows.filter(function (i) { return mate(i) !== undefined; })[0];
+    if (hit !== undefined) return hit; rest = shut.filter(function (i) { return knows.indexOf(i) < 0; }); if (!rest.length) rest = shut; return rest[chance(rest.length)];
+  }
+  /* the face is written on a card when it opens, and taken off again once it has turned back */
+  function roomFace(b, i, st, f) {
+    var el = b.querySelector('.mm-face'), k = st === 1 || st === 2 ? EDU.lang + JSON.stringify(TB.face[i]) : '';
+    b.classList.toggle('ask', st === 3); b.classList.toggle('miss', TB.show.some(function (m) { return m[0] === i; })); if (b.face === k) return; b.face = k;
+    if (k) { el.innerHTML = f.html; fitText(b); } else setTimeout(function () { if (!b.face) el.textContent = ''; }, SEE);
+  }
+  function roomMsg() {
+    var T = TB.T, n = playerName(T.turn), my = TB.kinds[T.turn] === 'me' || (T.st.indexOf(3) >= 0 && EDUTable.tag(T.turn) === EDUTable.tr('you'));
+    if (T.done) return winnerText(); return my ? (T.miss.length ? t('msg_miss') + ' ' : T.pair.length ? t('msg_match') + ' ' : '') + EDUTable.tr('your') : T.miss.length ? t('msg_miss_p', { name: n }) : T.pair.length ? t('msg_match_p', { name: n }) : EDUTable.tr('away', { name: n });
+  }
+  function roomTable(T, kinds) {
+    if (!usable(T) || (!T.done && !EDULive.code() && !deckOf(T))) return false; T = same(T);
+    var old = TB && TB.T.id === T.id ? TB.T : null, step = !!old && T.moves === old.moves + 1, keep = !!old && T.moves === old.moves && !!TB.miss, was = old ? game.st : [], own = TB ? TB.own : null, peek = TB && TB.peek, news;
+    if (!TB) {      /* the person's own game rests meanwhile */
+      if (missTimer) { clearTimeout(missTimer); missTimer = null; resolveMiss(); } clearInterval(peekTimer); peekTimer = null; peek = !!game.peeking; game.peeking = false; game.elapsed = timeNow(); running = false; own = game;
+    } else { clearTimeout(TB.cpu); clearTimeout(TB.end); if (!keep) clearTimeout(TB.miss); }
+    TB = { T: T, kinds: kinds.slice(), own: own, peek: peek, show: step ? T.miss : keep ? TB.show : [], miss: keep ? TB.miss : null, face: T.f.slice(), cpu: null, end: null };
+    game = { v: 1, deck: T.deck, size: T.size, mode: 'players', np: T.np, items: [], cards: T.st, st: T.st.slice(), by: T.by, up: T.up, moves: T.moves, found: T.st.filter(function (s) { return s === 2; }).length / 2, elapsed: 0, scores: T.scores, turn: T.turn, done: T.done };
+    TB.show.forEach(function (m) { game.st[m[0]] = 1; TB.face[m[0]] = [m[1], m[2]]; });
+    if (!old) { focusIdx = 0; lastFace = null; renderBoard(); } else game.st.forEach(function (s, i) { updateCard(i); });
+    news = old ? game.st.map(function (s, i) { return s === 1 || s === 2 ? i : -1; }).filter(function (i) { return i >= 0 && was[i] !== 1 && was[i] !== 2; }) : [];
+    news.forEach(function (i) { var f = faceAt(i); lastFace = f; $('#srLive').textContent = t('card_up', { n: i + 1, face: f.label }); if (settings.speak && f.say) say(f); });
+    if (step && T.pair.length) T.pair.forEach(function (k) { var el = cardEl(k); el.classList.add('justdone'); setTimeout(function () { el.classList.remove('justdone'); }, 450); });
+    if (news.length) sound(T.done ? 'win' : step && T.pair.length ? 'match' : step ? 'miss' : 'flip');
+    if (TB.show.length && !keep) TB.miss = setTimeout(function () { var l = TB.show; TB.miss = null; TB.show = []; l.forEach(function (m) { game.st[m[0]] = TB.T.st[m[0]]; TB.face[m[0]] = TB.T.f[m[0]]; updateCard(m[0]); }); }, test.roomMs || test.missMs);
+    renderStats(); setMsg(roomMsg()); if (!T.done) hideResult(); else if ($('#result').hidden) TB.end = setTimeout(showResult, old && !reduced() ? 650 : 50);
+    roomCpu(); return true;
+  }
+  function roomGo(i) { var n = turnOf(TB.T, [i]); if (!n) return; remember(TB.T, i); roomTable(n, TB.kinds); if (TABLE.onTurn) TABLE.onTurn([i], TABLE.state()); }
+  function roomFlip(i) { if (!TB.miss && !TB.T.done && TB.kinds[TB.T.turn] === 'me') roomGo(i); }       /* the pair just turned stays in sight for everybody first */
+  function roomCpu() {
+    clearTimeout(TB.cpu); var T = TB.T; if (T.done || TB.kinds[T.turn] !== 'cpu') return;
+    TB.cpu = setTimeout(function () { if (TB && TB.T === T && TB.kinds[T.turn] === 'cpu') roomGo(computer(T)); }, test.roomMs || document.hidden ? 0 : 1000 + (TB.miss ? test.missMs : 0));
+  }
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 4, rnd: null, onTurn: null,
+    start: function (seats) {
+      var c = choice(), d = deckById(c.deck), n = pairsOf(sizeById(c.size)), items = shuffle(pickItems(d, n)), cards = [], i, j, x, none = []; for (i = 0; i < n; i++) cards.push({ p: i, s: 0 }, { p: i, s: 1 });
+      for (i = cards.length - 1; i > 0; i--) { j = chance(i + 1); x = cards[i]; cards[i] = cards[j]; cards[j] = x; }
+      deckNow = { id: chance(4294967296).toString(36) + chance(4294967296).toString(36), items: items, cards: cards, seen: [] }; S.set('tbDeck', deckNow); for (i = 0; i < cards.length; i++) none.push(0);
+      roomTable({ v: 1, id: deckNow.id, deck: d.id, size: c.size, np: seats.length, st: none, f: none.map(function () { return null; }), by: none.map(function () { return -1; }), up: [], miss: [], pair: [], moves: 0, scores: seats.map(function () { return 0; }), turn: 0, done: false }, seats.map(function (s) { return s.kind; }));
+    },
+    load: roomTable,
+    state: function () { return TB ? same(TB.T) : null; },
+    turn: function (T) { return T && usable(T) && !T.done ? T.turn : -1; },
+    check: turnOf,
+    kinds: function (kinds) { if (!TB) return; TB.kinds = kinds.slice(); renderStats(); setMsg(roomMsg()); roomCpu(); },
+    /* the host's page turns the card; a guest's page does not know what is on it and takes the position from the room instead */
+    play: function (acts, done) { var n = TB && deckOf(TB.T) ? turnOf(TB.T, acts) : null; if (!n) return done(false); remember(TB.T, acts[0]); roomTable(n, TB.kinds); done(true); },
+    leave: function () {
+      if (!TB) return; var peek = TB.peek; clearTimeout(TB.cpu); clearTimeout(TB.end); clearTimeout(TB.miss); game = TB.own; TB = null; focusIdx = 0; lastFace = null; hideResult(); renderBoard(); renderAll();
+      if (game.done) showResult(); else if (peek) startPeek(); if (PLAY) PLAY.draw();
+    },
+    /* the host chooses the cards and the size of the board */
+    choice: choice, told: told,
+    pick: function (changed) {
+      var f = document.createDocumentFragment(), z = EDU.el('select', { id: 'tb-size', onchange: function () { chosen = { deck: choice().deck, size: this.value }; S.set('tbPick', chosen); changed(); } });
+      var d = EDU.el('select', { id: 'tb-deck', onchange: function () { chosen = fit({ deck: this.value, size: choice().size }); S.set('tbPick', chosen); sizes(); changed(); } }, [['pic', 'grp_pics'], ['learn', 'grp_learn']].map(function (g) {
+        return EDU.el('optgroup', { label: t(g[1]) }, DECKS.filter(function (x) { return x.kind === g[0]; }).map(function (x) { return EDU.el('option', { value: x.id, text: t(x.key) }); }));
+      }));
+      function sizes() { var c = choice(), max = deckById(c.deck).max; d.value = c.deck; z.replaceChildren.apply(z, SIZES.filter(function (s) { return pairsOf(s) <= max; }).map(function (s) { return EDU.el('option', { value: s.id, text: sizeWord(s) }); })); z.value = c.size; }
+      f.append(EDU.el('label', { class: 'field', for: 'tb-deck' }, EDU.el('span', { text: t('deck') }), d), EDU.el('label', { class: 'field', for: 'tb-size' }, EDU.el('span', { text: t('size') }), z)); sizes(); return f;
+    }
+  };
+
   /* ---------------- test hook (used only by tools/tests/memory-match.test.js) ---------------- */
   window.__gameTest = {
     noShuffle: function (on) { test.noShuffle = on !== false; },
-    fast: function (on) { if (on === false) { test.missMs = 1100; test.peekMs = null; } else { test.missMs = 400; test.peekMs = 150; } },
+    fast: function (on) { if (on === false) { test.missMs = 1100; test.peekMs = null; test.roomMs = 0; } else { test.missMs = 400; test.peekMs = 150; test.roomMs = 30; } },
     state: function () {
       return game && { moves: game.moves, found: game.found, scores: game.scores.slice(), turn: game.turn, st: game.st.slice(), pairs: game.cards.map(function (c) { return c.p; }), done: game.done, mode: game.mode, np: game.np };
     }
@@ -595,5 +716,17 @@
   renderSettings();
   renderBest();
   if (!resumeGame()) newGame();
+  PLAY = EDUPlay({       /* shared/play.js; the row stays until the first two cards have been turned, so that no card moves away under the finger */
+    before: EDU.$('.mm-layout'), ways: [
+      { id: 'one', n: [2, 4], counts: [2, 3, 4], pick: function (n) { settings.mode = 'players'; settings.players = n || settings.players; saveSettings(); renderSettings(); newGame(); } },
+      { id: 'solo', pick: function () { settings.mode = 'solo'; saveSettings(); renderSettings(); newGame(); } }],
+    now: function () { return game.mode === 'players' ? 'one' : game.mode; }, count: function () { return game.mode === 'players' ? game.np : 0; },
+    begun: function () { return game.moves > 0; }, over: function () { return !!game.done; }
+  });
   EDU.onLang(renderAll);
+  $('#tbDoor').addEventListener('click', forget, true);
+  EDULive.table({
+    slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('.mm-layout'),
+    play: { get shown() { return PLAY.shown; }, add: function (w, f) { var go = w.pick; w.pick = function () { forget(); go(); }; PLAY.add(w, f); } }
+  });
 })();

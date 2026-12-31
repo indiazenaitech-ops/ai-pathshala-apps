@@ -210,3 +210,19 @@ EDU_ART.add({ 'pdf-to-word': function (g) {
   if (t > 0) g.line(.24, yy, end, yy, { hi: 1, w: .07, a: 1 - gone });
   g.line(end + .05, yy - .1, end + .05, yy + .1, { hi: 1, w: .05, a: (u > .6 ? on : .35) * (1 - gone) + .35 * gone });
 } });
+/* above a page of a PDF, below the empty cells of a sheet: the numbers of the page drop into their cells one after the other, then the sum lights up */
+EDU_ART.add({ 'pdf-to-excel': function (g) {
+  var u = g.loop(8), gone = g.ease(Math.max(0, Math.min(1, (u - .92) / .07))), X = [-.6, -.02, .56], i, k, n = 0, keep = 1 - gone;
+  g.path([-.52, -.06, -.52, -.88, .3, -.88, .52, -.66, .52, -.06]).done({ w: .045, fill: .08 }); g.line(.3, -.88, .3, -.66, .52, -.66, { w: .04 });
+  g.box(0, .42, 1.76, .92, .05, { w: .055, fill: .05 });
+  for (i = 0; i < 3; i++) g.line(-.88, .19 + i * .23, .88, .19 + i * .23, { w: .03, a: .6 });
+  for (i = 0; i < 2; i++) g.line(X[i] + .29, -.04, X[i] + .29, .88, { w: .03, a: .6 });
+  for (i = 0; i < 3; i++) g.line(X[i] - .15, .075, X[i] + .15, .075, { w: .07, a: .9 });
+  for (k = 0; k < 2; k++) for (i = 0; i < 3; i++, n++) {
+    var p = Math.max(0, Math.min(1, (u - .04 - n * .085) / .13)), e = g.ease(p), x0 = -.27 + i * .27, y0 = -.5 + k * .22, w = [.1, .07, .09][i], v = [.17, .12, .15][i];
+    g.line(x0 - w, y0, x0 + w, y0, { w: .06, a: p > 0 ? .3 + .4 * gone : .7 });
+    if (p > 0) { var x = g.mix(x0, X[i], e), y = g.mix(y0, .305 + k * .23, e * e), q = g.mix(w, v, e); g.line(x - q, y, x + q, y, { hi: 1, w: .075, a: keep }); }
+  }
+  var s = g.ease(Math.max(0, Math.min(1, (u - .66) / .08))), b = .5 + .5 * Math.sin(Math.max(0, u - .66) * 38);
+  if (s > 0) { g.box(X[2], .765, .5, .17, .03, { hi: 1, w: .045, fill: .25 * b, a: s * keep }); g.line(X[2] - .15 * s, .765, X[2] + .15 * s, .765, { hi: 1, w: .075, a: s * keep }); }
+} });

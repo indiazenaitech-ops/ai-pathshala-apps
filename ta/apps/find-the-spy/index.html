@@ -86,12 +86,13 @@
     @media (max-width: 700px) { .bar { position: static; } }
     @media (max-width: 480px) { .path li:not([aria-current]) { padding: 3px 9px; } .path li:not([aria-current]) span { display: none; } .stage { padding: 16px 12px; } .deal { gap: 6px; } .deal > div { font-size: .92rem; } }
     @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
-    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } }
+    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } } @media (max-width: 899px) and (max-height: 740px) { #names { min-height: 84px; } #form { padding-top: 10px; } #form h2 { margin-top: 0; } #names-p { margin: 0 0 6px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">உளவாளி யார்: ரகசியச் சொல் ஆட்டம்</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">நண்பர்கள் எப்படிச் சேர்வது?</h2><p data-i18n="friends_a">“அவரவர் போனில்” என்பதைத் தேர்ந்தெடுத்து, பெயர்களை எழுதி, “ஆட்டத்தைத் தொடங்கு” அழுத்துங்கள். அனைவருக்கும் ஒரே இணைப்பு கிடைக்கும்: அதை WhatsApp-இல் அல்லது அழைப்பின் அரட்டையில் அனுப்புங்கள். ஒவ்வொருவரும் அதைத் திறந்து தங்கள் பெயரைத் தொடுவார்கள். ஒரே போன்தானா? “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுங்கள்.</p></section>
     <div id="home">
       <div class="lead">
         <p class="edu-intro" data-i18n="intro">எல்லோருக்கும் ஒரே ரகசியச் சொல் கிடைக்கும், உளவாளிக்கு மட்டும் கிடைக்காது. சிறு குறிப்புகள் சொல்லுங்கள், பேசுங்கள், வாக்களியுங்கள்: உளவாளி யார்? அழைப்பில் இருக்கும் குழுவுக்கு, அல்லது ஒரே அறையில் ஒன்றாக விளையாட.</p>
@@ -100,13 +101,13 @@
       </div>
       <div class="setup">
         <form class="card" id="form" data-edu-view="names_h">
+          <div id="ways"></div>
           <h2><label for="names" data-i18n="names_h">யார் யார் விளையாடுகிறார்கள்?</label></h2>
           <p class="muted small" id="names-p" data-i18n="names_p">ஒரு வரிக்கு ஒரு பெயர் எழுதுங்கள், அல்லது காற்புள்ளி இடுங்கள். அழைப்பின் பட்டியலையும் ஒட்டலாம். நீங்களும் விளையாடினால் உங்கள் பெயரையும் எழுதுங்கள்.</p>
           <textarea id="names" class="no-i18n" spellcheck="false" autocomplete="off" aria-describedby="names-p" maxlength="8000" data-i18n-placeholder="names_ph"></textarea>
           <p class="row spread small" style="margin:8px 0"><b id="count" aria-live="polite"></b> <button type="button" class="btn btn-sm" id="sample" data-i18n="sample">மாதிரிப் பெயர்களை இடு</button></p>
           <p class="callout danger" id="err" role="alert" hidden></p>
           <button class="btn btn-primary big" id="go" data-i18n="start_game">ஆட்டத்தைத் தொடங்கு</button>
-          <div id="live-box"></div>
         </form>
         <section class="card" id="set" data-edu-view="settings"></section>
       </div>
@@ -126,6 +127,7 @@
     <h2 id="edu-about-h">உளவாளி யார்: ரகசியச் சொல் ஆட்டம் பற்றி</h2>
     <p>அழைப்பில் அல்லது ஒரே அறையில் 3 முதல் 20 பேருக்கான இலவசச் சொல் ஆட்டம்: குறிப்பு சொல்லி, பேசி, வாக்களித்து உளவாளியைக் கண்டுபிடியுங்கள்.</p>
     <div class="edu-about-faq">
+      <div><h3>நண்பர்கள் எப்படிச் சேர்வது?</h3><p>“அவரவர் போனில்” என்பதைத் தேர்ந்தெடுத்து, பெயர்களை எழுதி, “ஆட்டத்தைத் தொடங்கு” அழுத்துங்கள். அனைவருக்கும் ஒரே இணைப்பு கிடைக்கும்: அதை WhatsApp-இல் அல்லது அழைப்பின் அரட்டையில் அனுப்புங்கள். ஒவ்வொருவரும் அதைத் திறந்து தங்கள் பெயரைத் தொடுவார்கள். ஒரே போன்தானா? “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுங்கள்.</p></div>
       <div><h3>உளவாளி யார்: ரகசியச் சொல் ஆட்டம் இலவசமா?</h3><p>ஆம். இது முற்றிலும் இலவசம், பதிவு தேவையில்லை, விளம்பரங்கள் இல்லை.</p></div>
       <div><h3>எதையாவது நிறுவ வேண்டுமா?</h3><p>இல்லை. இது போன், டேப்லெட் அல்லது கணினியின் உலாவியிலேயே திறக்கும்.</p></div>
       <div><h3>எந்த மொழிகளில் பயன்படுத்தலாம்?</h3><p>12 மொழிகளில்: ஆங்கிலம், இந்தி, வங்காளம், மராத்தி, குஜராத்தி, பஞ்சாபி, ஒடியா, தமிழ், தெலுங்கு, கன்னடம், மலையாளம், உருது.</p></div>
@@ -150,6 +152,7 @@
   <script src="../../../apps/find-the-spy/strings.js"></script>
   <script src="../../../apps/find-the-spy/content.js"></script>
   <script src="../../../apps/find-the-spy/engine.js"></script>
+  <script src="../../../apps/find-the-spy/../../shared/play.js"></script>
   <script src="../../../apps/find-the-spy/app.js"></script>
 </body>
 </html>

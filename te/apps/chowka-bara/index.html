@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">అష్టా చమ్మా</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 4), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></section>
     <p class="edu-intro" data-i18n="intro">గవ్వలతో ఆడే పాత భారతీయ ఆట, లూడో లాంటిది: నాలుగు గవ్వలు వేయండి, బోర్డు చుట్టూ తిరగండి, కాయలను కొట్టండి, అందరికంటే ముందు మధ్యకు చేరండి. 2 నుండి 4 మంది, కుటుంబంతో లేదా కంప్యూటర్‌తో.</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">అష్టా చమ్మా గురించి</h2>
     <p>గవ్వలతో ఆడే పాత భారతీయ ఆట: 5 x 5 బోర్డు, 2 నుండి 4 మంది, కుటుంబం లేదా కంప్యూటర్, మీ ఇంటి నియమాలతో.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 4), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></div>
       <div><h3>అష్టా చమ్మా ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>

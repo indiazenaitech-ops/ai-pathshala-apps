@@ -70,7 +70,8 @@
     .mm-stat { display: inline-flex; align-items: baseline; gap: 5px; background: var(--surface-2); border-radius: 999px; padding: 4px 11px; font-size: .9rem; white-space: nowrap; }
     .mm-stat b { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
     .mm-stat span { color: var(--muted); }
-    .mm-stat.best { background: var(--accent-soft); }
+    .mm-stat.best { background: var(--accent-soft); white-space: normal; border-radius: 14px; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .mm-stat { display: none; } }       /* nothing is counted before the first two cards: the cards come into sight */
     .mm-tools { display: flex; gap: 6px; margin-inline-start: auto; }
     .mm-tools .btn { min-height: 40px; }
     .mm-players { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -89,7 +90,7 @@
     /* ---------- board + cards ---------- */
     .mm-board {
       --cols: 4; --rows: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(5px, 1.3vw, 12px);
-      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
+      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail) - var(--wtp-h, 0px)) * var(--cols) / var(--rows) * .8)));
       margin: 0 auto; touch-action: manipulation;
     }
     .mm-card {
@@ -135,6 +136,16 @@
     @keyframes mm-pop { 0% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.08); } 100% { transform: rotateY(180deg) scale(1); } }
     .mm-card.justdone .mm-inner { animation: mm-pop .4s; }
     .mm-kbd { text-align: center; margin: 10px 0 0; }
+
+    /* ---------- everyone on their own phone ---------- */
+    .mm-card.ask .mm-back { filter: brightness(1.35); } .mm-card.ask .mm-inner { transform: scale(.95); }       /* asked for: the answer is on its way */
+    .table-on { --mm-avail: 285px; }       /* the room's line and the names of up to four people stand above the cards */
+    .table-on .mm-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .mm-stats { display: contents; } .table-on .mm-stat { justify-self: start; }
+    .table-on .mm-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; } .table-on .mm-pl:not(.on) .arrow { display: none; }
+    .table-on .mm-pl { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; }
+    .table-on .mm-pl .arrow { grid-area: 1 / 1 / 3; margin-inline-end: 6px; } .table-on .mm-pl > .mm-sym { grid-area: 1 / 2 / 3; margin-inline-end: 6px; } .table-on .mm-pl .nm { grid-area: 1 / 3; justify-self: start; max-width: 100%; } .table-on .mm-pl .sc { grid-area: 1 / 4 / 3; margin-inline-start: 6px; }
+    .mm-tag2 { grid-area: 2 / 3; color: var(--muted); font-size: .8rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 760px) { .table-on { --mm-avail: 250px; } .table-on .mm-players { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (hover: none) { .mm-kbd { display: none; } }
 
     /* ---------- result ---------- */
@@ -197,16 +208,17 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">યાદશક્તિ કાર્ડ રમત</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">મિત્રો રમતમાં કેવી રીતે જોડાય?</h2><p data-i18n="friends_a">શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 4), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “એકલા” પસંદ કરો. દૂર છો? વીડિયો કૉલ કરો, તમારી સ્ક્રીન શેર કરો અને બીજા જે કાર્ડ કહે તે તમે ફેરવો.</p></section>
     <p class="edu-intro" data-i18n="intro">એક વારમાં બે કાર્ડ ફેરવો અને સરખી જોડીઓ શોધો. નાનાં બાળકો માટે ચિત્રોવાળાં કાર્ડ, અને આંકડા, અક્ષર, શબ્દ, આકાર અને દાખલા શીખવતાં કાર્ડ. એકલા રમો કે 4 ખેલાડીઓ સુધી સાથે.</p>
 
-    <div class="mm-layout">
+    <div class="mm-layout tb-game">
       <section class="card mm-settings no-print" aria-labelledby="setTitle" data-edu-pane="settings">
         <h2 id="setTitle" class="sr" data-i18n="set_title">રમતનાં સેટિંગ</h2>
-        <div class="mm-pick">
+        <div class="mm-pick no-table">
           <label class="field"><span data-i18n="deck">કાર્ડ</span><select id="deck"></select></label>
           <label class="field"><span data-i18n="size">બોર્ડનું કદ</span><select id="size"></select></label>
         </div>
-        <div class="field">
+        <div class="field no-table">
           <span id="modeLbl" data-i18n="mode">પ્રકાર</span>
           <div class="seg mm-seg" id="modeSeg" role="group" aria-labelledby="modeLbl">
             <button type="button" data-mode="solo" data-i18n="m_solo">એકલા</button>
@@ -214,8 +226,8 @@
             <button type="button" data-mode="practice" data-i18n="m_practice">મહાવરો</button>
           </div>
         </div>
-        <p class="small muted mm-hint" id="modeHint"></p>
-        <div id="playersBox" class="stack" hidden>
+        <p class="small muted mm-hint no-table" id="modeHint"></p>
+        <div id="playersBox" class="stack no-table" hidden>
           <div class="field">
             <span id="pcLbl" data-i18n="players_n">કેટલા ખેલાડી</span>
             <div class="seg mm-seg" id="countSeg" role="group" aria-labelledby="pcLbl">
@@ -228,7 +240,7 @@
           <label class="check"><input type="checkbox" id="soundChk"> <span data-i18n="sound">અવાજ</span></label>
           <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="read_aloud">શબ્દ બોલીને સંભળાવો</span></label>
         </div>
-        <div class="row">
+        <div class="row no-table">
           <button type="button" class="btn" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_cards">કાર્ડ પ્રિન્ટ કરો</span></button>
         </div>
       </section>
@@ -239,7 +251,8 @@
           <div class="mm-tools no-print">
             <button type="button" class="btn" id="sayBtn" hidden data-i18n-aria-label="say_last" data-i18n-title="say_last"><span aria-hidden="true">🔊</span></button>
             <button type="button" class="btn" id="fsBtn" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span></button>
-            <button type="button" class="btn btn-primary" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">નવી રમત</span></button>
+            <span class="tb-door no-table" id="tbDoor"></span>
+            <button type="button" class="btn btn-primary no-table" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">નવી રમત</span></button>
           </div>
         </div>
         <p class="mm-msg" id="msg" aria-live="polite"></p>
@@ -257,7 +270,7 @@
             <ol class="mm-res-rank" id="resRank"></ol>
             <p class="mm-newbest" id="resBest" hidden><span aria-hidden="true">🏆 </span><span data-i18n="res_new_best">નવો શ્રેષ્ઠ સ્કોર!</span></p>
             <p class="small muted mb0" id="resPractice" hidden data-i18n="res_practice">મહાવરાની રમત: શ્રેષ્ઠ સ્કોરમાં સેવ નથી થઈ.</p>
-            <div class="mm-res-actions">
+            <div class="mm-res-actions no-table">
               <button type="button" class="btn btn-accent btn-lg" id="againBtn"><span aria-hidden="true">🔁</span> <span data-i18n="play_again">ફરી રમો</span></button>
               <button type="button" class="btn" id="changeBtn" data-i18n="change_settings">કાર્ડ કે કદ બદલો</button>
             </div>
@@ -266,7 +279,7 @@
       </section>
     </div>
 
-    <section class="card mt stack no-print" id="bestCard" aria-labelledby="bestTitle">
+    <section class="card mt stack no-print no-table" id="bestCard" aria-labelledby="bestTitle">
       <div class="row spread">
         <h2 class="mb0" id="bestTitle"><span aria-hidden="true">🏆 </span><span data-i18n="best_title">શ્રેષ્ઠ સ્કોર</span></h2>
         <button type="button" class="btn btn-danger btn-sm" id="resetScores" data-i18n="reset_scores">સ્કોર ભૂંસો</button>
@@ -295,6 +308,7 @@
     <h2 id="edu-about-h">યાદશક્તિ કાર્ડ રમત વિશે</h2>
     <p>કાર્ડ ફેરવો અને જોડી શોધો: ભૂલકાં માટે ચિત્રો, અને તમારી ભાષામાં આંકડા, અક્ષર, શબ્દ અને દાખલા. એકલા કે 2–4 ખેલાડી.</p>
     <div class="edu-about-faq">
+      <div><h3>મિત્રો રમતમાં કેવી રીતે જોડાય?</h3><p>શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 4), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “એકલા” પસંદ કરો. દૂર છો? વીડિયો કૉલ કરો, તમારી સ્ક્રીન શેર કરો અને બીજા જે કાર્ડ કહે તે તમે ફેરવો.</p></div>
       <div><h3>શું યાદશક્તિ કાર્ડ રમત મફત છે?</h3><p>હા. તે સંપૂર્ણ મફત છે, સાઇન-અપ નથી અને કોઈ જાહેરાત નથી.</p></div>
       <div><h3>શું કંઈ ઇન્સ્ટોલ કરવું પડશે?</h3><p>ના. તે ફોન, ટેબ્લેટ કે કમ્પ્યુટરના બ્રાઉઝરમાં જ ખૂલે છે.</p></div>
       <div><h3>તેને કઈ ભાષાઓમાં વાપરી શકાય?</h3><p>12 ભાષાઓમાં: અંગ્રેજી, હિન્દી, બંગાળી, મરાઠી, ગુજરાતી, પંજાબી, ઓડિયા, તમિલ, તેલુગુ, કન્નડ, મલયાલમ અને ઉર્દૂ.</p></div>
@@ -317,6 +331,8 @@
   <script src="../../../apps/memory-match/../../shared/edu.js"></script>
   <script src="../../../apps/memory-match/strings.js"></script>
   <script src="../../../apps/memory-match/content.js"></script>
+  <script src="../../../apps/memory-match/../../shared/live.js"></script>
+  <script src="../../../apps/memory-match/../../shared/play.js"></script>
   <script src="../../../apps/memory-match/app.js"></script>
 </body>
 </html>

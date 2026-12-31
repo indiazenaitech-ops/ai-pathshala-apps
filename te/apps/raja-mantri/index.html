@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">రాజు రాణి దొంగ పోలీస్</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 8), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి.</p></section>
     <p class="edu-intro" data-i18n="intro">ఇంటింటా తెలిసిన చీటీల ఆట: మడిచిన నాలుగు చీటీలు, ఒక దొంగ. చీటీ తీయండి, ముఖంలో ఏమీ కనిపించనీయకండి, దొంగను పట్టుకోండి.</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">ఎంతమంది ఆడతారు?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">ఆట మొదలుపెట్టండి</button>
         <details id="names"><summary><span data-i18n="names_opt">పేర్లు, కావాలంటే</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 నుంచి 8 మంది ఉంటే మరిన్ని చీటీలు చేరతాయి, ఒక్కోదానికి వేరే పాయింట్లు. అప్పుడు వెతికేవారు ఎక్కువ మందిలోంచి ఎంచుకోవాలి.</p>
         <p data-i18n="who_p">మంత్రి రాజుకు సలహా ఇస్తాడు, సేనాపతి సైన్యాన్ని నడుపుతాడు, విదూషకుడు అందరినీ నవ్విస్తాడు, పౌరుడు రాజ్యంలోని మనిషి.</p>
         <h3 data-i18n="tips_h">చిట్కాలు</h3>
-        <ul class="steps"><li data-i18n="t1">ఒంటరిగా ఉన్నారా? 1 వ్యక్తిని ఎంచుకోండి: మిగతా ముగ్గురి బదులు కంప్యూటర్ ఆడుతుంది.</li><li data-i18n="t2">పొరపాటున ఎవరూ ఇంకొకరి చీటీ చూడలేరు: వేలు తీయగానే అది మూసుకుంటుంది.</li></ul>
+        <ul class="steps"><li data-i18n="t1">ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి: మిగతా ముగ్గురి బదులు కంప్యూటర్ ఆడుతుంది.</li><li data-i18n="t2">పొరపాటున ఎవరూ ఇంకొకరి చీటీ చూడలేరు: వేలు తీయగానే అది మూసుకుంటుంది.</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">రాజు రాణి దొంగ పోలీస్ గురించి</h2>
     <p>రాజు రాణి దొంగ పోలీస్ చీటీల ఆట ఒకే ఫోన్‌లో: 1 నుంచి 8 మంది, మడిచిన చీటీలు, దొంగ కోసం వెతుకులాట, పాయింట్ల పట్టిక.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 8), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి.</p></div>
       <div><h3>రాజు రాణి దొంగ పోలీస్ ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

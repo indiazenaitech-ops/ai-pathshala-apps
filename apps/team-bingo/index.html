@@ -45,7 +45,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -159,6 +159,7 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">Team Bingo &amp; Icebreaker Cards</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">How do my friends join?</h2><p data-i18n="friends_a">Press “Start and get the link” and send the link. Everyone opens it, types a name and gets a different card. Nobody needs an account. No phones? Choose “On paper” and print the cards.</p></section>
     <section id="bad" class="card stack pform" hidden>
       <p class="callout warning" data-i18n="bad_link" role="alert">This link is not complete, or it is too old. Ask the host to send it again.</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">Start a game of my own</button>
@@ -169,6 +170,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">What are the cards about?</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -186,7 +188,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">Start and get the link</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">Print cards</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">A card looks like this</h2><div id="sample"></div></section>
       </div>
@@ -264,6 +265,7 @@
     <h2 id="edu-about-h">About Team Bingo &amp; Icebreaker Cards</h2>
     <p>Bingo and icebreaker cards for online calls, offices and families. One link, a different card for everyone, or print the cards on A4.</p>
     <div class="edu-about-faq">
+      <div><h3>How do my friends join?</h3><p>Press “Start and get the link” and send the link. Everyone opens it, types a name and gets a different card. Nobody needs an account. No phones? Choose “On paper” and print the cards.</p></div>
       <div><h3>Is Team Bingo &amp; Icebreaker Cards free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
       <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
       <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
@@ -288,6 +290,7 @@
   <script src="strings.js"></script>
   <script src="content.js"></script>
   <script src="engine.js"></script>
+  <script src="../../shared/play.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

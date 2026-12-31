@@ -224,5 +224,6 @@
   function draw() { $('find').hidden = view !== 'find' || !!open; $('plan').hidden = view !== 'plan' || !!open; $('one').hidden = !open; drawNav(); drawOne(); if (!open && view === 'find') { drawChoose(); drawList(); } if (!open && view === 'plan') drawPlan(); }
   EDU.onLang(() => { draw(); if (R) { slide(true); if (!$('teams').hidden) drawTeams(); } if (!$('undo').hidden) $('undo').hidden = true; });
   if (layer()) { try { history.replaceState(null, ''); } catch (e) { /* fine */ } }
-  draw(); window.__appTest = { s: () => S, r: () => R, clock: () => T, planText, names: () => order };
+  draw(); EDUPlay({ before: $('find'), ways: [{ id: 'lead' }], begun: () => $('find').hidden });      /* "How do you want to play?" (shared/play.js): there is one way */
+  window.__appTest = { s: () => S, r: () => R, clock: () => T, planText, names: () => order };
 })();

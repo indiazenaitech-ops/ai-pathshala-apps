@@ -203,7 +203,7 @@
 
   function draw(flip) {
     if (peek()) { shown = 'peek'; return; }
-    const off = !!LV && !LV.st; $('setup').hidden = !!G || off || !!(LV && !LV.st.room.live); $('play').hidden = !G || off; $('rules').hidden = false; drawDoor(); drawSetup(); drawEx(); if (LV && LV.st) LV.side(); if (!G || off) { shown = 'setup'; return; }
+    const off = !!LV && !LV.st; $('setup').hidden = !!G || off || !!(LV && !LV.st.room.live); $('play').hidden = !G || off; $('rules').hidden = false; drawSetup(); drawEx(); if (LV && LV.st) LV.side(); if (!G || off) { shown = 'setup'; return; }
     if (shown !== 'play') $('cap').open = !!G.cap; shown = 'play';
     const n = S.left(K, G.open);
     [['ta', 0], ['tb', 1]].forEach(([id, i]) => { const x = $(id); x.classList.toggle('on', !G.win && G.turn === i); x.children[0].textContent = tag(i); x.children[1].textContent = n[i]; x.children[1].setAttribute('aria-hidden', 'true'); x.children[2].textContent = t('left', { n: n[i] }) + (LV ? '' : ' · ' + t('score') + ' ' + G.score[i]); });
@@ -232,8 +232,9 @@
     const me = LV = { kind, st: null }; G = null; sel = -1; say = null; edit = false; deal(); $('lv').hidden = false; document.body.classList.add('sw-live');
     EDULive.open($('lv'), () => { if (LV === me) (kind === 'host' ? hostLive : guestLive)(me); }, kind === 'host' ? outOfLive : null);
   }
-  let doorLang = '';
-  function drawDoor() { if (doorLang === EDU.lang) return; doorLang = EDU.lang; const b = EDULive.button(() => { store.set('live', true); route(); scrollTo(0, 0); }); $('door').replaceChildren(...(b ? [b] : [])); }
+  /* "How do you want to play?" (shared/play.js): on a call the captains get a link, in one room they look at this screen; both can still be changed after Start */
+  const wayTo = (w) => () => { P.way = w; keep(); drawSetup(); };
+  EDUPlay({ box: $('ways'), ways: [{ id: 'call', pick: wayTo('link') }, { id: 'lead', pick: wayTo('room') }, { id: 'live', dom: 'live', pick: () => { store.set('live', true); route(); scrollTo(0, 0); } }], now: () => (P.way === 'room' ? 'lead' : 'call') });
 
   function hostLive(me) {
     const place = el('div'), score = el('div'); let api = null, box = null, gave = {}, sentJ = '', tries = 0, capsSig = '', seenSig = '', tmE = null, L;

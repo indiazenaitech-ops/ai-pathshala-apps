@@ -1,4 +1,4 @@
-/* Chess: play a friend or the computer, mate puzzles, and lessons. Rules and search are in engine.js
+/* Chess: play a friend (on this device or, in a live room, on their own phone: "two phones" near the end) or the computer, mate puzzles, and lessons. Rules and search are in engine.js
    (ChessEngine); the computer thinks in a Blob Web Worker so the page never freezes (works on file:// too). */
 (function () {
   'use strict';
@@ -182,6 +182,13 @@
 
     /* ---- pointer: tap-tap and drag ---- */
     var drag = null;
+    /* A finger makes the move when it comes down. What opens because of that move (which piece? game over) then lies under the same finger, and the click at the end of
+       this touch would press it: that one click counts for nothing. The next touch, a key and a script are as always. */
+    function calm() {
+      function stop(e) { if (e.isTrusted && e.detail && !svg.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } off(); }
+      function off() { document.removeEventListener('click', stop, true); document.removeEventListener('pointerdown', off, true); }
+      document.addEventListener('click', stop, true); document.addEventListener('pointerdown', off, true);
+    }
     function tryTo(from, to) {
       if (o.targets(from).indexOf(to) < 0) return false;
       B.sel = -1; B.dragging = false; B.dragFrom = -1;
@@ -195,7 +202,7 @@
       if (sq < 0) return;
       B.focusVisible = false;
       B.cursor = sq;
-      if (B.sel >= 0 && B.sel !== sq && tryTo(B.sel, sq)) { ev.preventDefault(); return; }
+      if (B.sel >= 0 && B.sel !== sq && tryTo(B.sel, sq)) { ev.preventDefault(); calm(); return; }
       if (o.canPick(sq)) {
         ev.preventDefault();
         var was = B.sel === sq && !B.keepSel;
@@ -281,7 +288,7 @@
   /* promotion chooser over a board → Promise<type 2..5 | 0> */
   function choosePromo(B, color) {
     return new Promise(function (resolve) {
-      var box = document.createElement('div');
+      var box = document.createElement('div'), opened = Date.now();
       box.className = 'promo';
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-label', t('promo_title'));
@@ -293,7 +300,7 @@
       function key(e) { if (e.key === 'Escape') { e.stopPropagation(); done(0); } }
       box.addEventListener('click', function (e) {
         var b = e.target.closest('button');
-        if (b) done(+b.dataset.t); else if (e.target === box) done(0);
+        if (b) done(+b.dataset.t); else if (e.target === box && (!e.isTrusted || Date.now() - opened > 500)) done(0);      /* a square touched twice must not close it again */
       });
       document.addEventListener('keydown', key, true);
       B.host.appendChild(box);
@@ -345,10 +352,14 @@
       times: c ? [c[0] * 1000, c[0] * 1000] : null, hist: [], flipped: S.mode === 'cpu' ? human === 8 : false };
     return g;
   }
+  var PLAY = null;        /* "How do you want to play?" (at the end) */
+  var TB = null;          /* a game with a friend on another phone (EDU_TABLE_GAME, near the end): {s: its state, kinds, me, ask, no, turned}; G then holds that game, and the own one waits in the store */
+  function lobby() { return !TB && document.body.classList.contains('table-lobby'); }      /* waiting in the room: the own game rests */
   function saveGame() {
-    if (!G) return;
+    if (!G || TB) return;
     store.set('game', { fen: G.game.startFen, moves: G.game.moves.map(function (m) { return m.uci; }), mode: G.mode, level: G.level,
       human: G.human, clk: G.clk, times: G.times, hist: G.hist, flipped: G.flipped, result: G.game.result });
+    if (PLAY) PLAY.draw();
   }
   function loadGame() {
     var s = store.get('game', null);
@@ -366,9 +377,9 @@
     } catch (e) { return null; }
   }
 
-  function status() { return G.game.status({ manual: !S.autodraw }); }
-  function isCpuTurn() { return G.mode === 'cpu' && G.game.pos.turn !== G.human && !status().over; }
-  function humanCanMove() { var st = status(); return view === null && !st.over && !isCpuTurn(); }
+  function status() { return G.game.status({ manual: TB ? !TB.s.a : !S.autodraw }); }
+  function isCpuTurn() { if (TB) return TB.kinds[tbTurn(TB.s)] === 'cpu'; return G.mode === 'cpu' && G.game.pos.turn !== G.human && !status().over; }
+  function humanCanMove() { if (TB) return view === null && TB.kinds[tbTurn(TB.s)] === 'me'; var st = status(); return view === null && !st.over && !isCpuTurn(); }
 
   function viewPos() {
     if (view === null) return G.game.pos;
@@ -387,6 +398,7 @@
     var who, isCpu = G.mode === 'cpu' && color !== G.human;
     if (G.mode === 'cpu') who = isCpu ? t('computer_lv', { level: t('lv' + G.level) }) : t('you_side', { side: sideName(color) });
     else who = sideName(color);
+    if (TB) { var seat = tbSeat(color), tag = EDUTable.tag(seat); tag = tag === EDUTable.tr('you') ? t('you_side', { side: sideName(color) }) : sideName(color) + ' · ' + tag; }
     /* pieces this side has captured, and the material lead */
     var caps = [], ply = view === null ? G.game.moves.length : view;
     G.game.moves.slice(0, ply).forEach(function (m) { if (m.color === color && m.captured) caps.push(m.captured); });
@@ -396,7 +408,7 @@
     var lead = color === 0 ? mat[0] - mat[1] : mat[1] - mat[0];
     var running = G.times && !status().over && view === null && G.game.moves.length > 0 && G.game.pos.turn === color;
     var tm = G.times ? G.times[color >> 3] : 0;
-    host.innerHTML = '<span class="who"><span class="dot ' + (color ? 'b' : 'w') + '" aria-hidden="true"></span><span class="nm">' + EDU.esc(who) + '</span></span>' +
+    host.innerHTML = '<span class="who"><span class="dot ' + (color ? 'b' : 'w') + '" aria-hidden="true"></span><span class="nm">' + (TB ? '<b class="no-i18n" dir="auto">' + EDU.esc(EDUTable.name(seat)) + '</b><small>' + EDU.esc(tag) + '</small>' : EDU.esc(who)) + '</span></span>' +
       '<span class="caps" role="img" aria-label="' + EDU.esc(t('captured_aria', { n: fmt(caps.length) })) + '">' + caps.map(function (c) { return pieceSvg(c); }).join('') +
       (lead > 0 ? '<span class="adv">+' + lead + '</span>' : '') + '</span>' +
       '<span class="clock' + (running ? ' run' : '') + (tm < 20000 ? ' low' : '') + '" id="clock-' + (color ? 'b' : 'w') + '"' + (G.times ? '' : ' hidden') + ' role="timer">' + clockText(tm) + '</span>';
@@ -423,6 +435,7 @@
     var st = status();
     if (view !== null) { setStatus('', function () { return t('browsing', { n: fmt(view) }); }); return; }
     if (st.over) { setStatus('over', function () { return overText(status()); }); return; }
+    if (TB) { setStatus(tbKind(st), function () { return tbText(status()); }); return; }
     var side = G.game.pos.turn;
     if (G.mode === 'cpu' && side !== G.human) { setStatus('', function () { return t('thinking'); }); return; }
     if (hintMove) { var hs = hintMove.san; setStatus('good', function () { return t('hint_msg', { move: hs }); }); return; }
@@ -457,6 +470,7 @@
     $('#nav-next').disabled = $('#nav-last').disabled = view === null;
     $('#type-btn').disabled = !humanCanMove();
     $('#autoflip-row').hidden = G.mode !== 'human';
+    tbButtons(st, n);
   }
   function renderBars() {
     var topColor = G.flipped ? 0 : 8;
@@ -484,7 +498,7 @@
   function tickClock() {
     var now = Date.now(), dt = now - lastClockTick;
     lastClockTick = now;
-    if (!clockRunning()) return;
+    if (!clockRunning() || lobby()) return;
     var side = G.game.pos.turn >> 3;
     G.times[side] -= dt;
     if (G.times[side] <= 0) {
@@ -524,6 +538,7 @@
   }
   function humanMove(m) {
     if (!humanCanMove()) return;
+    if (TB) { tbMine([E.uci(m)].concat(TB.ask ? 'draw' : [])); return; }
     var rec = G.game.play(m);
     if (rec) afterMove(rec, false);
   }
@@ -543,6 +558,7 @@
         if (id !== cpuReq) return;
         cpuReq = 0;
         if (!res || !res.move) return;
+        if (TB) { tbMine([res.move]); return; }
         var rec = G.game.playUci(res.move);
         if (rec) afterMove(rec, true);
       }, wait);
@@ -553,16 +569,19 @@
   function gameOverDialog() {
     if (overShown) return;
     overShown = true;
+    if (lobby()) return;
     var st = status(), you = '';
+    if (TB && st.result !== '1/2-1/2') { var won = tbSeat(st.result === '1-0' ? 0 : 8); you = won === TB.me ? t('tb_won') : t('tb_lost', { name: EDUTable.name(won) }); }
     if (G.mode === 'cpu' && st.result !== '1/2-1/2') you = (st.result === '1-0') === (G.human === 0) ? t('you_won') : t('you_lost');
     var box = EDU.el('div', { class: 'over-box', id: 'over-box', 'data-result': st.result, 'data-reason': st.reason },
       EDU.el('p', { class: 'big', id: 'over-text', text: overText(st) }),
       you ? EDU.el('p', { class: 'mb0', text: you }) : null,
       EDU.el('p', { class: 'muted small mb0 no-i18n', dir: 'ltr', text: st.result }),
       EDU.el('div', { class: 'row' },
-        EDU.el('button', { type: 'button', class: 'btn btn-primary', id: 'go-new', text: t('play_again'), onclick: function () { close(); newGame(true); } }),
+        /* in a room the host asks for the next game: the same as the button above the board, which may be out of sight */
+        TB && EDULive.code() ? null : EDU.el('button', { type: 'button', class: 'btn btn-primary', id: 'go-new', text: t('play_again'), onclick: function () { var on = TB, b = $('#tb-again'); close(); if (!on) newGame(true); else if (b) b.click(); } }),
         EDU.el('button', { type: 'button', class: 'btn', id: 'go-review', text: t('review'), onclick: function () { close(); } })));
-    var close = EDU.modal(box, { title: t('over_title') });
+    var close = EDU.modal(box, { title: t('over_title') }); if (TB) TB.close = close;
   }
 
   function newGame(noAsk, fen) {
@@ -619,7 +638,9 @@
 
   function resign() {
     if (status().over || !G.game.moves.length) return;
+    if (TB && !humanCanMove()) return;
     if (!confirm(t('confirm_resign'))) return;
+    if (TB) { tbMine(['resign']); return; }
     var loser = G.mode === 'cpu' ? G.human : G.game.pos.turn;
     G.game.setResult(loser === 0 ? '0-1' : '1-0', 'resign');
     cancelAll(); cpuReq = 0;
@@ -632,6 +653,7 @@
   }
   function offerDraw() {
     if (status().over) return;
+    if (TB) { TB.ask = !TB.ask; renderPlay(); return; }      /* the offer goes with the next move, as at a chess board: nobody waits for an answer */
     if (G.mode === 'human') {
       var asker = G.game.pos.turn, close;
       var box = EDU.el('div', { class: 'over-box', id: 'draw-box' },
@@ -656,6 +678,7 @@
   function claimDraw() {
     var st = status();
     if (st.over || !st.claim) return;
+    if (TB) { if (humanCanMove()) tbMine(['claim']); return; }
     G.game.setResult('1/2-1/2', st.claim);
     cancelAll(); cpuReq = 0;
     saveGame(); renderPlay(); gameOverDialog();
@@ -706,6 +729,7 @@
     var d = new Date(), date = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
     var wn = G.mode === 'cpu' ? (G.human === 0 ? 'You' : 'Computer level ' + G.level) : 'White';
     var bn = G.mode === 'cpu' ? (G.human === 8 ? 'You' : 'Computer level ' + G.level) : 'Black';
+    if (TB) { wn = EDUTable.name(tbSeat(0)); bn = EDUTable.name(tbSeat(8)); }
     var tags = { Event: 'AI Pathshala Chess', Site: 'apnipathshala.ai', Date: date, White: wn, Black: bn };
     if (G.times) tags.TimeControl = CLOCKS[G.clk][0] + '+' + CLOCKS[G.clk][1];
     var st = status();
@@ -720,7 +744,7 @@
       targets: function (sq) { return targetsOf(playLegal(), sq); },
       isCapture: function (from, to) { return playLegal().some(function (m) { return E.mFrom(m) === from && E.mTo(m) === to && (E.mFlags(m) & E.F_CAP); }); },
       onMove: function (from, to) {
-        resolveMove(PB, playLegal(), from, to, G.game.pos.turn).then(function (m) { if (m) humanMove(m); else renderPlayBoard(); });
+        var g = G; resolveMove(PB, playLegal(), from, to, G.game.pos.turn).then(function (m) { if (m && g === G) humanMove(m); else renderPlayBoard(); });
       },
       announce: function (sq) { $('#status').textContent = sqWords(sq) + (G.game.pos.board[sq] ? ' · ' + t('pc_' + ' pnbrqk'[G.game.pos.board[sq] & 7]) + ' (' + sideName(G.game.pos.board[sq] & 8) + ')' : ''); }
     });
@@ -740,7 +764,9 @@
     $('#sound').addEventListener('change', function (e) { S.sound = e.target.checked; saveSettings(); beep(false); });
     $('#undo').addEventListener('click', undo);
     $('#hint').addEventListener('click', hint);
-    $('#flip').addEventListener('click', function () { G.flipped = !G.flipped; saveGame(); renderPlay(); });
+    $('#flip').addEventListener('click', function () { G.flipped = !G.flipped; if (TB) TB.turned = !TB.turned; saveGame(); renderPlay(); });
+    $('#tb-yes').addEventListener('click', function () { if (TB && humanCanMove()) tbMine(['agree']); });
+    $('#tb-no').addEventListener('click', function () { if (TB) { TB.no = true; renderPlay(); PB.svg.focus({ preventScroll: true }); } });
     $('#resign').addEventListener('click', resign);
     $('#draw').addEventListener('click', offerDraw);
     $('#claim').addEventListener('click', claimDraw);
@@ -1021,9 +1047,122 @@
     reset();
   }
 
+  /* ================================================================ two phones: one game with a friend (shared/table.js)
+     The state is the list of moves, never a position by itself, so both phones and the host's check play every move by the rules of engine.js:
+       {v: 1, w: seat with White, a: 1 = drawn games end by themselves (the option of the own game), m: 'e2e4 e7e5', o: seat that offers a draw or -1, d: seat whose offer was just refused or -1, r: [result, reason] or null}
+     One turn is one move, with 'draw' behind it when a draw is offered; or alone 'resign', 'agree' (to the other one's offer), 'claim' (a draw by the rules). */
+  var RES = { '1-0': 1, '0-1': 1, '1/2-1/2': 1 }, WHY = /^(checkmate|stalemate|threefold|fivefold|fifty|seventyfive|insufficient|agreed|resign)$/;
+  function plain(x) { return JSON.parse(JSON.stringify(x)); }
+  function tbTurn(s) { return s.r ? -1 : (s.m ? s.m.split(' ').length : 0) % 2 ? 1 - s.w : s.w; }
+  function tbSeat(color) { return color === 0 ? TB.s.w : 1 - TB.s.w; }
+  /* the game of a state, or null when something in it is not possible */
+  function tbGame(s) {
+    function seat(x) { return x === -1 || x === 0 || x === 1; }
+    if (!s || s.v !== 1 || (s.w !== 0 && s.w !== 1) || typeof s.m !== 'string' || s.m.length > 40000 || !seat(s.o) || !seat(s.d) || (s.r && !(RES[s.r[0]] && WHY.test(s.r[1])))) return null;
+    var g = new E.Game(), l = s.m ? s.m.split(' ') : [], k;
+    for (k = 0; k < l.length; k++) if (!g.playUci(l[k])) return null;
+    if (s.r && !g.status({ manual: !s.a }).over) g.setResult(s.r[0], s.r[1]);
+    return g;
+  }
+  /* the state after this turn, or null when the rules do not allow it; g is the game of s and gets the move too */
+  function tbNext(g, s, acts) {
+    var me = tbTurn(s), a = acts && acts[0], n = { v: 1, w: s.w, a: s.a, m: s.m, o: -1, d: -1, r: null }, st;
+    if (me < 0 || !Array.isArray(acts) || typeof a !== 'string' || acts.length > 2 || (acts.length === 2 && (acts[1] !== 'draw' || g.moves.length < 2))) return null;
+    if (/^(resign|agree|claim)$/.test(a)) {
+      if (acts.length > 1) return null;
+      st = g.status({ manual: !s.a });
+      if (a === 'resign') n.r = [me === s.w ? '0-1' : '1-0', 'resign']; else if (a === 'agree' && s.o === 1 - me) n.r = ['1/2-1/2', 'agreed']; else if (a === 'claim' && st.claim) n.r = ['1/2-1/2', st.claim]; else return null;
+      return n;
+    }
+    if (!g.playUci(a)) return null;
+    n.m = s.m ? s.m + ' ' + a : a; st = g.status({ manual: !s.a });
+    if (st.over) n.r = [st.result, st.reason]; else { if (acts.length > 1) n.o = me; if (s.o === 1 - me) n.d = s.o; }
+    return n;
+  }
+  /* where this person sits: -1 = they watch, or the computer plays for them */
+  function tbMe(kinds) { var i = kinds.indexOf('me'); return i >= 0 ? i : [0, 1].filter(function (x) { return EDUTable.tag(x) === EDUTable.tr('you'); }).concat(-1)[0]; }
+  function tbShow(g, s, kinds) {
+    var old = TB, box = PB.host.querySelector('.promo');
+    if (!old) { if (G.game.moves.length) saveGame(); if (EDUTable.wait.late === 45000) EDUTable.wait.late = 600000; }      /* a chess move may take its time: "has not played for a while" after ten minutes */
+    cancelAll(); cpuReq = 0; hintMove = null; hintReq = 0; view = null; PB.sel = -1;
+    if (old && old.close && !s.r) old.close();
+    TB = { s: plain(s), kinds: kinds.slice(), me: -1, ask: false, no: false, turned: !!old && !!s.m && old.turned, close: old && s.r ? old.close : null };
+    TB.me = tbMe(kinds);
+    /* the own pieces are below; who watches sees White below; when the computer plays for somebody, their side */
+    var low = TB.me >= 0 ? TB.me : [0, 1].filter(function (x) { return EDUTable.tag(x) === EDUTable.tr('auto'); }).concat(s.w)[0];
+    G = { game: g, mode: 'table', level: 4, human: 0, clk: 'none', times: null, hist: [], flipped: (low !== s.w) !== TB.turned };
+    if (box) box.click();      /* a choice for a pawn that is no longer there */
+    renderPlay();
+    if (!status().over) overShown = false; else if (old && !overShown) gameOverDialog(); else overShown = true;
+    tbCpu();
+  }
+  function tbCpu() { if (isCpuTurn()) { if (!cpuReq) requestCpu(); } else if (cpuReq) { cancelAll(); cpuReq = 0; } }
+  /* one turn on this board */
+  function tbDo(acts) {
+    var n = tbNext(G.game, TB.s, acts), l = G.game.moves, rec = n && n.m !== TB.s.m ? l[l.length - 1] : null; if (!n) return false;
+    TB.s = n; TB.ask = TB.no = false; view = null; PB.sel = -1;
+    if (n.r && !G.game.status({ manual: !n.a }).over) G.game.setResult(n.r[0], n.r[1]);
+    if (rec) beep(!!rec.captured);
+    renderPlay(rec ? { from: rec.from, to: rec.to } : null);
+    if (n.r) gameOverDialog();
+    return true;
+  }
+  function tbMine(acts) { if (tbDo(acts) && TABLE.onTurn) TABLE.onTurn(acts, TABLE.state()); if (TB) tbCpu(); }
+  function tbOffer() { var i = tbTurn(TB.s); return i >= 0 && TB.kinds[i] === 'me' && TB.s.o === 1 - i && !TB.no; }      /* a question for this person */
+  function tbKind(st) { return tbOffer() ? 'good' : st.check ? 'check' : ''; }
+  function tbText(st) {
+    var i = tbTurn(TB.s), my = TB.kinds[i] === 'me', side = G.game.pos.turn, out = [];
+    if (tbOffer()) return t(side === 0 ? 'draw_offer_b' : 'draw_offer_w');
+    if (TB.s.d >= 0 && TB.s.d === TB.me) out.push(t('tb_no', { name: EDUTable.name(1 - TB.me) }));
+    out.push(my ? t('your_turn', { side: sideName(side) }) : EDUTable.tr('away', { name: EDUTable.name(i) }));
+    if (st.check) out.push(t(side === 0 ? 'check_w' : 'check_b'));
+    if (TB.ask) out.push(t('tb_ask')); if (TB.s.o >= 0 && TB.s.o === TB.me) out.push(t('tb_asked'));
+    return out.join(' ');
+  }
+  function tbButtons(st, n) {
+    var got = !!TB && view === null && tbOffer(), sit = !TB || (TB.me >= 0 && !st.over), my = !TB || humanCanMove(), d = $('#draw');
+    $('#tb-yes').hidden = $('#tb-no').hidden = !got; d.hidden = got || !sit; $('#resign').hidden = !sit;
+    if (!TB) { d.removeAttribute('aria-pressed'); return; }
+    d.disabled = !my || n < 2; d.setAttribute('aria-pressed', String(TB.ask)); $('#resign').disabled = !my || !n; $('#claim').hidden = !my || !st.claim;
+  }
+  /* the host chooses the colours before the start, or lets them be drawn (also when they only watch); for the next game the other colour is offered */
+  function tbColour() { return store.get('tbPlay', true) === false ? 'r' : oneOf(store.get('tbCol', 'r'), ['w', 'b', 'r'], 'r'); }
+  var tbSide = null;
+  function tbSideDraw() { if (!tbSide) return; var c = tbColour(); tbSide.hidden = store.get('tbPlay', true) === false; $$('[data-tbcol]', tbSide).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tbcol === c)); }); }
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 2, rnd: null, onTurn: null,
+    pick: function (changed) {
+      tbSide = EDU.el('div', { class: 'tb-side', id: 'tb-side' }, EDU.el('span', { class: 'lbl', id: 'tb-col-lbl', i18n: 'color_label' }), EDU.el('div', { class: 'seg full', role: 'group', 'aria-labelledby': 'tb-col-lbl' },
+        ['w', 'b', 'r'].map(function (c) { return EDU.el('button', { type: 'button', id: 'tb-col-' + c, 'data-tbcol': c, i18n: { w: 'white', b: 'black', r: 'col_random' }[c], onclick: function () { store.set('tbCol', c); changed(); } }); })), EDU.el('p', { class: 'hint-txt', i18n: 'tb_note' }));
+      tbSideDraw(); return tbSide;
+    },
+    choice: function () { tbSideDraw(); return { c: tbColour() }; },      /* asked for whenever the waiting room is drawn */
+    told: function () { return ''; },      /* who waits needs no sentence: their board stands the right way round in any case */
+    start: function (seats) {
+      var kinds = seats.map(function (x) { return x.kind; }), me = kinds.indexOf('me'), c = me < 0 ? 'r' : tbColour(), w = c === 'r' ? ((TABLE.rnd || Math.random)() < 0.5 ? 0 : 1) : c === 'w' ? me : 1 - me;
+      if (c !== 'r') store.set('tbCol', c === 'w' ? 'b' : 'w');
+      tbShow(new E.Game(), { v: 1, w: w, a: S.autodraw ? 1 : 0, m: '', o: -1, d: -1, r: null }, kinds);
+    },
+    load: function (s, kinds) {
+      if (!Array.isArray(kinds) || kinds.length !== 2) return false;
+      if (TB && JSON.stringify(s) === JSON.stringify(TB.s) && tbMe(kinds) === TB.me) { TABLE.kinds(kinds); return true; }      /* nothing has changed: a piece in the hand stays there */
+      var g = tbGame(s); if (!g) return false; tbShow(g, s, kinds); return true;
+    },
+    kinds: function (kinds) { if (!TB) return; TB.kinds = kinds.slice(); TB.me = tbMe(kinds); renderPlay(); tbCpu(); },
+    state: function () { return TB ? plain(TB.s) : null; },
+    turn: tbTurn,
+    check: function (s, acts) { var g = tbGame(s); return g && tbNext(g, s, acts); },
+    play: function (acts, done) { done(!!TB && tbDo(acts)); if (TB) tbCpu(); },
+    leave: function () {
+      if (!TB) return; if (TB.close) TB.close();
+      TB = null; cancelAll(); cpuReq = 0; hintMove = null; hintReq = 0; view = null; PB.sel = -1;
+      G = loadGame() || fresh(); overShown = status().over; startClock(); renderPlay(); PLAY.draw(); if (isCpuTurn()) requestCpu();
+    }
+  };
+
   /* ================================================================ tabs */
-  function showTab(tab) {
-    S.tab = tab; saveSettings();
+  function showTab(tab, keep) {
+    S.tab = tab; if (!keep) saveSettings();
     $$('#tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
     ['play', 'puzzles', 'learn'].forEach(function (k) { $('#tab-' + k).hidden = k !== tab; });
   }
@@ -1041,7 +1180,14 @@
   initPlay();
   initPuzzles();
   initLearn();
-  showTab(S.tab);
+  var ROOM = EDULive.on && (EDULive.code() || store.get('table', false) === true);      /* a link into a room leads to the board, also for who was at the puzzles last time */
+  showTab(ROOM ? 'play' : S.tab, ROOM);
+  function way(m) { return function () { S.mode = m; saveSettings(); renderSettings(); newGame(true); }; }
+  PLAY = EDUPlay({       /* shared/play.js */
+    before: $('#tab-play .play-grid'), ways: [{ id: 'one', n: [2, 2], pick: way('human') }, { id: 'cpu', pick: way('cpu') }],
+    now: function () { return G.mode === 'human' ? 'one' : 'cpu'; }, begun: function () { return G.game.moves.length > (G.mode === 'cpu' && G.human === 8 ? 1 : 0) || G.game.startFen !== E.START_FEN; }, over: function () { return status().over; }
+  });
+  EDULive.table({ slug: SLUG, game: TABLE, play: PLAY, button: $('#tbDoor'), before: $('#tabs') });      /* shared/live.js */
 
   EDU.onLang(function () {
     renderSettings();

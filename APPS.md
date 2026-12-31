@@ -1,4 +1,4 @@
-# App list (261)
+# App list (262)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -115,6 +115,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
 | 📃 | [Offer & Experience Letter Maker](https://apnipathshala.ai/apps/hr-letter-maker/) | business | all | Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF. |
 | 📑 | [PDF Merge, Split & Organise](https://apnipathshala.ai/apps/pdf-merge-split/) | business | all | Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or KYC watermarks. Files never leave your device. |
+| 📗 | [PDF to Excel & Excel to PDF](https://apnipathshala.ai/apps/pdf-to-excel/) | business | all | Turn PDF tables into an Excel file or CSV, and Excel sheets into PDF. For bank statements, price lists and marks. Files stay with you. |
 | 📘 | [PDF to Word Converter](https://apnipathshala.ai/apps/pdf-to-word/) | business | all | Turn a PDF into an editable Word file, or Word into PDF. Headings, lists, tables and pictures stay. Files never leave your device. |
 | 📍 | [Photo with Date & Place Stamp](https://apnipathshala.ai/apps/photo-date-stamp/) | business | all | Stamp date, time, GPS place, plus code and your own lines on up to 100 photos at once. Typed words are marked as typed. |
 | 📝 | [Quotation Maker](https://apnipathshala.ai/apps/quotation-maker/) | business | all | Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you. |
@@ -227,7 +228,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🐝 | [Bee Garden](https://apnipathshala.ai/apps/bee-garden/) | games | all | Number logic puzzle like Minesweeper, with sleeping bees. Never needs a guess, hints give the reason. New daily puzzle, works offline. |
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
 | ♠️ | [Call Break, Spades & Hearts](https://apnipathshala.ai/apps/call-break/) | games | all | Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline. |
-| 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
+| 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
 | 🐚 | [Chowka Bara (Ashta Chamma)](https://apnipathshala.ai/apps/chowka-bara/) | games | all | The old Indian cowrie game, a cousin of Ludo: 5 x 5 board, 2 to 4 players, family or computer, with your own house rules. |
 | 🖍️ | [Colouring Book for Kids](https://apnipathshala.ai/apps/colouring-book/) | games | all | Free online colouring book with 24 pictures: touch to colour, colour by number, save the picture or print empty pages. Works offline. |

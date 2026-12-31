@@ -80,16 +80,25 @@
   var cur = store.get('active', 'apl');
   if (IDS.indexOf(cur) < 0) cur = 'apl';
 
+  var TB = null, epoch = 0;       // a game on several phones is on: {G, cur: the person's own games, kinds, acts, script, done, me}; the hook is at the end
   function save(g) {
+    if (TB) return;
     var hist = g.hist.length > 300 ? g.hist.slice(g.hist.length - 300) : g.hist;
     store.set('g_' + g.id, { set: g.set, s: g.s, hist: hist, keys: g.keys.slice(-400), res: g.res });
+    if (PLAY) PLAY.draw();
   }
+  var PLAY = null;       // "How do you want to play?" (at the end)
   function humanSide(g) { return g.id === 'pal' ? 0 : g.set.side; }
   function sideToMove(g) { return engineOf(g.id).side(g.s); }
-  function humanTurn(g) { return !isAI(g) || sideToMove(g) === humanSide(g); }
+  function humanTurn(g) { return TB ? !TB.script && TB.kinds[seatNow(g)] === 'me' : !isAI(g) || sideToMove(g) === humanSide(g); }
+  function cpuTurn(g) { return TB ? !TB.script && TB.kinds[seatNow(g)] === 'cpu' : isAI(g) && !humanTurn(g); }
+  /* the place in a room: 0 begins (the goats, the first player, the bottom row), 1 is the other one; after a round of Pallanguzhi whoever begins the next one; -1 = over */
+  function seatNow(g) { return g.res || g.s.over ? -1 : g.id !== 'pal' ? g.s.turn - 1 : g.s.roundOver ? IBG.pal.newRound(g.s).turn : g.s.turn; }
+  function flipped(g) { return !!TB && g.id === 'pal' && TB.me === 1; }       // everybody has their own row in front of them
   function canAct(g) { return !g.res && !g.busy && humanTurn(g) && !(g.id === 'pal' && g.s.roundOver); }
 
   function playerName(g, side) {
+    if (TB) { var nm = EDUTable.name(g.id === 'pal' ? side : side - 1); return g.id === 'apl' ? t(side === 1 ? 'goats' : 'tigers') + ' (' + nm + ')' : nm; }
     if (g.id === 'apl') {
       var base = t(side === 1 ? 'goats' : 'tigers');
       if (isAI(g)) base += ' (' + t(side === humanSide(g) ? 'you' : 'computer') + ')';
@@ -115,18 +124,20 @@
   function stopAI(g) { if (g.cancel) { g.cancel(); g.cancel = null; } if (g.busy && !g.view) g.busy = false; }
 
   function commit(g, newState, note) {
-    g.hist.push(g.s);
+    if (!TB) g.hist.push(g.s);
     g.s = newState; g.sel = null; g.pend = null; g.hint = null; g.note = note || '';
-    g.keys.push(engineOf(g.id).key(g.s));
+    if (TB) g.keys = roomKeys(g.id, g.keys, g.s); else g.keys.push(engineOf(g.id).key(g.s));
     g.res = computeResult(g);
-    save(g); render(); maybeAI(g);
+    save(g); render(); if (TB) tableStep(); else maybeAI(g);
   }
+  function still(g) { if (g.view) { g.anim = null; g.view = null; } stopAI(g); g.busy = false; }       // nothing of this game moves any more
 
   function huntNote(g, m) { return m && m.over >= 0 ? t('ev_goat_cap') : ''; }
   function navNote(g, m, side) { return m && m.rem >= 0 ? t('ev_mill', { p: playerName(g, side) }) : ''; }
 
   function doMove(g, m) {
     if (g.res) return;
+    if (TB) TB.acts = g.id === 'pal' ? [m] : [m.from, m.to, g.id === 'apl' ? m.over : m.rem];
     if (g.id === 'apl') commit(g, IBG.hunt.apply(g.s, m), huntNote(g, m));
     else if (g.id === 'nav') { var side = g.s.turn; commit(g, IBG.morris.apply(g.s, m), navNote(g, m, side)); }
     else sowAnimated(g, m);
@@ -144,7 +155,7 @@
   function sowAnimated(g, pit) {
     var mover = g.s.turn, r = IBG.pal.sow(g.s, pit, true), ev = r.events;
     var note = palNote(g, ev, mover);
-    if (reduced || testInstant) { commit(g, r.state, note); return; }
+    if (reduced || testInstant || (TB && document.hidden)) { commit(g, r.state, note); return; }
     g.busy = true; g.sel = null; g.hint = null;
     var view = { pits: g.s.pits.slice(), st: g.s.st.slice(), hl: pit, hand: 0, flash: -1 };
     g.view = view;
@@ -169,16 +180,25 @@
   }
 
   function maybeAI(g) {
-    if (g.res || !isAI(g) || humanTurn(g) || g.busy) return;
-    if (g.id === 'pal' && g.s.roundOver) return;
+    if (g.res || !cpuTurn(g) || g.busy) return;
+    var ep = epoch, now = TB && (testInstant || document.hidden);       // the host's page plays for the computer even while nobody looks at it
+    if (g.id === 'pal' && g.s.roundOver) {
+      if (TB && !g.soon) { g.soon = true; setTimeout(function () { if (ep !== epoch) return; g.soon = false; if (cpuTurn(g)) nextRound(); }, now ? 0 : 1800); }
+      return;
+    }
     var E = engineOf(g.id), cfg = LEVEL[g.id === 'apl' ? 'hunt' : g.id === 'nav' ? 'morris' : 'pal'][g.set.level] || LEVEL.hunt.medium;
     var opts = {}; Object.keys(cfg).forEach(function (k) { opts[k] = cfg[k]; }); opts.rand = rnd;
     g.busy = true; render();
     var started = Date.now(), snapshot = g.s;
+    if (now) {
+      opts.timeMs = 300; setTimeout(function () { if (ep !== epoch) return; g.busy = false; var r = IBG.runSync(IBG.bestMove(g.s, opts)); if (r) doMove(g, r.move); }, 0);
+      return;
+    }
     g.cancel = IBG.runSliced(IBG.bestMove(g.s, opts), function (res) {
       g.cancel = null;
       var wait = Math.max(0, 350 - (Date.now() - started));
       setTimeout(function () {
+        if (ep !== epoch) return;       // another set of games is on the screen by now
         if (g.s !== snapshot) { g.busy = false; return; }
         g.busy = false;
         if (res && res.move !== undefined) doMove(g, res.move); else render();
@@ -230,8 +250,7 @@
   function newGame(confirmFirst) {
     var g = G[cur];
     if (confirmFirst && g.hist.length && !g.res && !confirm(t('confirm_new'))) return false;
-    if (g.view) { g.anim = null; g.view = null; }
-    stopAI(g); g.busy = false;
+    still(g);
     g.s = freshState(cur, g.set); g.hist = []; g.keys = []; g.res = null; g.sel = null; g.pend = null; g.hint = null; g.note = '';
     save(g); render(); maybeAI(g);
     return true;
@@ -254,7 +273,8 @@
 
   function nextRound() {
     var g = G.pal;
-    if (!g.s.roundOver || g.s.over) return;
+    if (!g || !g.s.roundOver || g.s.over) return;
+    if (TB) { TB.acts = ['next']; commit(g, IBG.pal.newRound(g.s)); return; }
     g.hist.push(g.s); g.s = IBG.pal.newRound(g.s); g.keys.push(IBG.pal.key(g.s)); g.note = '';
     save(g); render(); maybeAI(g);
   }
@@ -345,9 +365,9 @@
   function drawPal(g) {
     var s = g.s, v = g.view || { pits: s.pits, st: s.st, hl: -1, flash: -1 };
     var out = '<rect class="pal-wood" x="1" y="9" width="158" height="52" rx="10"/>';
-    var act = canAct(g), legal = act ? IBG.pal.moves(s) : [], last = s.last;
+    var act = canAct(g), legal = act ? IBG.pal.moves(s) : [], last = s.last, flip = flipped(g) ? 7 : 0;
     for (var i = 0; i < 14; i++) {
-      var top = i >= 7, k = top ? 13 - i : i, x = 15 + k * 21.7, y = top ? 23 : 47, n = v.pits[i], inner = '';
+      var at = (i + flip) % 14, top = at >= 7, k = top ? 13 - at : at, x = 15 + k * 21.7, y = top ? 23 : 47, n = v.pits[i], inner = '';
       var closed = s.blk[i];
       inner += '<circle class="pal-pit' + (closed ? ' closed' : '') + '" cx="' + f(x) + '" cy="' + y + '" r="9"/>';
       if (closed) inner += '<path class="pal-x" d="M' + f(x - 4) + ' ' + (y - 4) + 'l8 8m0 -8l-8 8"/>';
@@ -387,8 +407,9 @@
     var pre = g.note ? g.note + ' ' : '';
     if (g.view) return t('st_sowing', { n: EDU.fmt(g.view.hand) });
     if (g.busy) return pre + t('st_thinking');
+    if (TB && !(g.id === 'pal' && s.roundOver)) { if (!humanTurn(g)) return pre + EDUTable.tr('away', { name: who }); pre += EDUTable.tr('your') + ' '; }
     if (g.id === 'pal') {
-      if (s.roundOver) return t('pal_round_over', { r: s.round, p1: playerName(g, 0), a: EDU.fmt(s.st[0]), p2: playerName(g, 1), b: EDU.fmt(s.st[1]) });
+      if (s.roundOver) return t(TB && !humanTurn(g) ? 'pal_round_by' : 'pal_round_over', { r: s.round, p1: playerName(g, 0), a: EDU.fmt(s.st[0]), p2: playerName(g, 1), b: EDU.fmt(s.st[1]), p: nextName(g) });
       return pre + t('st_pal', { p: who });
     }
     if (g.id === 'apl') {
@@ -401,7 +422,9 @@
     return pre + t('st_nav_move', { p: who });
   }
 
-  function scoreBox(name, color, nums, turn) {
+  function nextName(g) { return TB ? EDUTable.name(seatNow(g)) : ''; }
+  function scoreBox(name, color, nums, turn, seat) {
+    if (TB) name += ' · ' + EDUTable.tag(seat);
     return '<div class="ibg-score' + (turn ? ' turn' : '') + '"><div class="who"><i style="background:' + color + '"></i><span>' + EDU.esc(name) + '</span></div><div class="nums">' + nums + '</div></div>';
   }
   function num(label, n) { return EDU.esc(label) + ': <b>' + EDU.fmt(n) + '</b>'; }
@@ -409,18 +432,18 @@
     var s = g.s, active = !g.res, tm = sideToMove(g);
     if (g.id === 'apl') {
       var onb = s.b.filter(function (x) { return x === 1; }).length;
-      return scoreBox(playerName(g, 1), '#f8f9fa', num(t('sc_to_place'), s.hand) + ' · ' + num(t('sc_on_board'), onb), active && tm === 1) +
-        scoreBox(playerName(g, 2), '#f59f00', num(t('sc_captured'), s.cap) + ' / ' + EDU.fmt(s.target), active && tm === 2);
+      return scoreBox(playerName(g, 1), '#f8f9fa', num(t('sc_to_place'), s.hand) + ' · ' + num(t('sc_on_board'), onb), active && tm === 1, 0) +
+        scoreBox(playerName(g, 2), '#f59f00', num(t('sc_captured'), s.cap) + ' / ' + EDU.fmt(s.target), active && tm === 2, 1);
     }
     if (g.id === 'nav') {
       return [1, 2].map(function (p) {
-        return scoreBox(playerName(g, p), p === 1 ? '#fff4e0' : '#25262b', num(t('sc_in_hand'), s.hand[p]) + ' · ' + num(t('sc_on_board'), IBG.morris.count(s, p)), active && tm === p);
+        return scoreBox(playerName(g, p), p === 1 ? '#fff4e0' : '#25262b', num(t('sc_in_hand'), s.hand[p]) + ' · ' + num(t('sc_on_board'), IBG.morris.count(s, p)), active && tm === p, p - 1);
       }).join('');
     }
     var st = g.view ? g.view.st : s.st;
     return [0, 1].map(function (p) {
       var row = 0; for (var k = 0; k < 7; k++) row += (g.view ? g.view.pits : s.pits)[p * 7 + k];
-      return scoreBox(playerName(g, p) + ' · ' + t(p === 0 ? 'row_bottom' : 'row_top'), p === 0 ? '#e8590c' : '#1971c2', num(t('sc_seeds'), st[p]) + ' · ' + num(t('sc_in_row'), row), active && !s.roundOver && tm === p);
+      return scoreBox(playerName(g, p) + ' · ' + t((p === 0) !== flipped(g) ? 'row_bottom' : 'row_top'), p === 0 ? '#e8590c' : '#1971c2', num(t('sc_seeds'), st[p]) + ' · ' + num(t('sc_in_row'), row), active && !s.roundOver && tm === p, p);
     }).join('') + '<div class="ibg-score" style="grid-column:1/-1"><div class="nums">' + EDU.esc(t('sc_round', { r: s.round, n: s.rounds })) + '</div></div>';
   }
 
@@ -442,6 +465,7 @@
 
   function renderSettings(g) {
     var box = EDU.$('#sets'); box.innerHTML = '';
+    if (TB) { box.appendChild(EDU.el('p', { class: 'mb0', text: told(TB.set) })); return; }       // the host has chosen before the start
     SETS[g.id].forEach(function (d) {
       if (d.show && !d.show(g)) return;
       var seg = EDU.el('div', { class: 'seg', role: 'group', 'aria-label': t(d.label) });
@@ -456,7 +480,7 @@
 
   function changeSetting(k, v) {
     var g = G[cur];
-    if (g.set[k] === v) return;
+    if (TB || g.set[k] === v) return;
     var old = g.set[k];
     g.set[k] = v;
     var needsNew = !(k === 'level');
@@ -483,15 +507,15 @@
     EDU.$('#undo').disabled = !g.hist.length && !g.pend;
     EDU.$('#hint').disabled = !canAct(g);
     var extra = EDU.$('#extra'); extra.innerHTML = '';
-    if (g.id === 'pal' && g.s.roundOver && !g.s.over && !g.view) {
+    if (g.id === 'pal' && g.s.roundOver && !g.s.over && !g.view && (!TB || humanTurn(g))) {
       extra.appendChild(EDU.el('button', { class: 'btn btn-accent btn-lg', id: 'nextRound', text: t('next_round'), onclick: nextRound }));
     }
-    if (g.res) extra.appendChild(EDU.el('button', { class: 'btn btn-primary', id: 'playAgain', text: t('play_again'), onclick: function () { newGame(false); } }));
+    if (g.res && !TB) extra.appendChild(EDU.el('button', { class: 'btn btn-primary', id: 'playAgain', text: t('play_again'), onclick: function () { newGame(false); } }));
     if (EDU.$('#sets').dataset.for !== g.id + JSON.stringify(g.set) + EDU.lang) { renderSettings(g); EDU.$('#sets').dataset.for = g.id + JSON.stringify(g.set) + EDU.lang; }
   }
 
   function switchTo(id) {
-    if (IDS.indexOf(id) < 0 || id === cur) return;
+    if (TB || IDS.indexOf(id) < 0 || id === cur) return;
     var old = G[cur]; if (old.cancel) { stopAI(old); }
     cur = id; store.set('active', cur); render(); maybeAI(G[cur]);
   }
@@ -516,7 +540,95 @@
   EDU.$('#hint').addEventListener('click', hint);
   EDU.$('#fs').addEventListener('click', function () { EDU.fullscreen(EDU.$('#playCard')); });
 
+  /* ------------------------------------------------------------ one of these games on two phones (shared/table.js)
+     A turn is a list of numbers: [from, to, the piece taken] (from -1 = placed, -1 = nothing taken), [pit], or ['next'] for the next round of Pallanguzhi. */
+  var ROOM = { apl: ['board', 'target'], pal: ['seeds', 'pasu', 'rounds'], nav: ['fly'] }, chosen = null;
+  function field(id, k) { return SETS[id].filter(function (d) { return d.k === k; })[0]; }
+  function word(o) { return o[2] !== undefined ? t(o[1], { n: o[2] }) : t(o[1]); }
+  function shown(id, set, k) { return id !== 'apl' || k !== 'target' || set.board === 'apl'; }
+  /* a choice with every value one of those on offer, always in the same order */
+  function fit(c, from) {
+    var id = c && IDS.indexOf(c.g) >= 0 ? c.g : cur, r = { g: id };
+    ROOM[id].forEach(function (k) {
+      var l = field(id, k).opts.map(function (o) { return o[0]; }), own = from ? from[id].set[k] : undefined;
+      r[k] = c && l.indexOf(c[k]) >= 0 ? c[k] : l.indexOf(own) >= 0 ? own : DEF[id][k];
+    });
+    return r;
+  }
+  function choice() { if (!chosen) { var own = TB ? TB.G : G; chosen = fit(store.get('tbPick', null) || { g: TB ? TB.cur : cur }, own); } return fit(chosen); }
+  function told(c) {
+    if (!c || IDS.indexOf(c.g) < 0) return ''; c = fit(c);
+    return (c.g === 'apl' ? [] : [t('g_' + c.g)]).concat(ROOM[c.g].filter(function (k) { return shown(c.g, c, k); }).map(function (k) {
+      var d = field(c.g, k), o = d.opts.filter(function (x) { return x[0] === c[k]; })[0]; return k === 'board' || k === 'rounds' ? word(o) : t(d.label) + ': ' + (k === 'seeds' ? EDU.fmt(o[2]) : word(o));
+    })).join(' · ');
+  }
+  function forget() { chosen = null; store.remove('tbPick'); }       // the way in was pressed: the game that is open now comes first
+  function same(x) { return JSON.parse(JSON.stringify(x)); }
+  /* only positions since the last piece that was placed or taken can come again */
+  function roomKeys(id, keys, s) { return id === 'pal' ? [] : (s.quiet ? keys : []).concat(engineOf(id).key(s)); }
+  function usable(T) {
+    if (!T || IDS.indexOf(T.g) < 0 || !validState(T.g, T.s) || !Array.isArray(T.keys)) return false; var s = T.s;
+    return T.g === 'pal' ? (s.turn === 0 || s.turn === 1) && s.pits.every(function (n) { return n >= 0; }) && s.st.length === 2 && s.blk.length === 14 : (s.turn === 1 || s.turn === 2) && s.b.every(function (n) { return n === 0 || n === 1 || n === 2; });
+  }
+  /* one turn, only by the rules: the new position or null. A phone's own turn, the computer's and everybody else's are measured with it */
+  function turnOf(T, a) {
+    if (!usable(T) || T.res || !Array.isArray(a)) return null; var E = engineOf(T.g), s = T.s, m, n;
+    if (T.g === 'pal') {
+      if (a.length !== 1 || (s.roundOver ? a[0] !== 'next' || s.over : E.moves(s).indexOf(a[0]) < 0)) return null;
+      n = s.roundOver ? E.newRound(s) : E.apply(s, a[0]);
+    } else {
+      m = a.length === 3 && E.moves(s).filter(function (x) { return x.from === a[0] && x.to === a[1] && (T.g === 'apl' ? x.over : x.rem) === a[2]; })[0]; if (!m) return null;
+      n = E.apply(s, m);
+    }
+    n = { g: T.g, s: n, keys: roomKeys(T.g, T.keys, n), res: null }; n.res = computeResult({ id: n.g, s: n.s, keys: n.keys }); return same(n);
+  }
+  function setOf(T) { var s = T.s; return fit(T.g === 'apl' ? { g: 'apl', board: s.v, target: s.v === 'apl' ? s.target : 5 } : T.g === 'pal' ? { g: 'pal', seeds: s.S, pasu: s.pasu ? 'on' : 'off', rounds: s.rounds } : { g: 'nav', fly: s.fly ? 'on' : 'off' }); }
+  function putTable(T, kinds) {
+    if (!usable(T)) return false; T = same(T); var before = TB, own = TB ? TB.G : G, was = TB ? TB.cur : cur, me = kinds.indexOf('me');
+    IDS.forEach(function (id) { if (G[id]) still(G[id]); }); epoch++;
+    [0, 1].forEach(function (i) { if (me < 0 && EDUTable.tag(i) === EDUTable.tr('you')) me = i; });
+    TB = { G: own, cur: was, set: setOf(T), kinds: kinds.slice(), acts: null, script: null, done: null, me: me < 0 && before ? before.me : me };
+    G = {}; cur = T.g; G[cur] = { id: cur, set: { mode: 'room', level: 'medium', side: 0 }, s: T.s, hist: [], keys: T.keys, res: T.res || null, sel: null, pend: null, hint: null, note: '', busy: false, view: null, cancel: null };
+    lastStatus = ''; render(); maybeAI(G[cur]); return true;
+  }
+  function tableStep() {
+    var a = TB.acts; TB.acts = null;
+    if (TB.script) { var d = TB.done; TB.script = TB.done = null; render(); d(true); return; }
+    var my = epoch; if (TABLE.onTurn) TABLE.onTurn(a, TABLE.state()); if (my === epoch) maybeAI(G[cur]);
+  }
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 2, rnd: null, onTurn: null,
+    start: function (seats) { var c = choice(), set = Object.assign({ side: 0 }, c); putTable({ g: c.g, s: freshState(c.g, set), keys: [], res: null }, seats.map(function (s) { return s.kind; })); },
+    load: function (T, kinds) { return putTable(T, kinds); },
+    state: function () { if (!TB) return null; var g = G[cur]; return same({ g: cur, s: g.s, keys: g.keys, res: g.res }); },
+    turn: function (T) { return T && usable(T) ? seatNow({ id: T.g, s: T.s, res: T.res }) : -1; },
+    check: turnOf,
+    kinds: function (kinds) { if (TB) { TB.kinds = kinds.slice(); render(); maybeAI(G[cur]); } },
+    play: function (acts, done) {
+      var g = G[cur]; if (!TB || TB.script || g.busy || !turnOf(TABLE.state(), acts)) return done(false);
+      TB.script = acts.slice(); TB.done = done; g.sel = g.pend = null;
+      if (acts[0] === 'next') nextRound();
+      else doMove(g, g.id === 'pal' ? acts[0] : engineOf(g.id).moves(g.s).filter(function (x) { return x.from === acts[0] && x.to === acts[1] && (g.id === 'apl' ? x.over : x.rem) === acts[2]; })[0]);
+    },
+    leave: function () { if (!TB) return; still(G[cur]); G = TB.G; cur = TB.cur; TB = null; epoch++; lastStatus = ''; render(); maybeAI(G[cur]); if (PLAY) PLAY.draw(); },
+    /* the host chooses the game and its rules */
+    choice: choice, told: told, named: true,
+    pick: function (changed) {
+      var c = choice(), f = document.createDocumentFragment(), more = EDU.el('div', { class: 'tb-opts', style: { flex: '1 1 100%' } });
+      function box(id, label, list, now, fn) {
+        return EDU.el('label', { class: 'field', for: id }, EDU.el('span', { text: label }), EDU.el('select', { id: id, onchange: function () { fn(list[this.selectedIndex][0]); store.set('tbPick', chosen); changed(); } }, list.map(function (o) { return EDU.el('option', { value: String(o[0]), selected: o[0] === now, text: o[1] }); })));
+      }
+      function fields() {
+        var c = choice();
+        more.replaceChildren.apply(more, ROOM[c.g].filter(function (k) { return shown(c.g, c, k); }).map(function (k) { var d = field(c.g, k); return box('tb-' + k, t(d.label), d.opts.map(function (o) { return [o[0], word(o)]; }), c[k], function (v) { chosen[k] = v; if (k === 'board') { fields(); EDU.$('#tb-board').focus(); } }); }));
+      }
+      f.appendChild(box('tb-game', t('games_aria'), IDS.map(function (id) { return [id, t('g_' + id) + ' (' + t('g_' + id + '_sub') + ')']; }), c.g, function (v) { chosen = fit({ g: v }, TB ? TB.G : G); fields(); }));
+      f.appendChild(more); fields(); return f;
+    }
+  };
+
   window.__gameTest = {
+    fast: function (on) { testInstant = !!on; },
     instant: function (on) { testInstant = !!on; },
     setRandom: function (fn) { rnd = typeof fn === 'function' ? fn : Math.random; },
     /* load a position for pass-and-play: id = 'apl' | 'pal' | 'nav' */
@@ -538,6 +650,16 @@
 
   EDU.onLang(function () { lastStatus = ''; render(); });
   render();
-  if (G[cur].resumed) EDU.toast(t('resumed'));
+  if (G[cur].resumed && !EDULive.code()) EDU.toast(t('resumed'));
   maybeAI(G[cur]);
+  PLAY = EDUPlay({       // shared/play.js
+    before: EDU.$('.ibg-layout'), ways: [{ id: 'one', n: [2, 2], pick: function () { changeSetting('mode', '2p'); } }, { id: 'cpu', pick: function () { changeSetting('mode', 'ai'); } }],
+    now: function () { return isAI(G[cur]) ? 'cpu' : 'one'; }, over: function () { return !!G[cur].res; },
+    begun: function () { var g = G[cur], n = g.hist.length; return n > (n && isAI(g) && engineOf(g.id).side(g.hist[0]) !== humanSide(g) ? 1 : 0); }
+  });
+  EDU.$('#tbDoor').addEventListener('click', forget, true);
+  EDULive.table({
+    slug: SLUG, game: TABLE, button: EDU.$('#tbDoor'), before: EDU.$('.ibg-layout'),
+    play: { get shown() { return PLAY.shown; }, add: function (w, f) { var go = w.pick; w.pick = function () { forget(); go(); }; PLAY.add(w, f); } }
+  });
 })();

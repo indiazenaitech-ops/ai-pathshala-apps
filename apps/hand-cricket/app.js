@@ -74,7 +74,7 @@
   /* ---------- settings ---------- */
   function setup() {
     const row = (id, list, key, after) => { $(id).replaceChildren(...list.map(([v, label]) => { const b = btn(label, () => { S[key] = v; save(); render(); $(id).querySelector('[aria-pressed="true"]').focus(); }, S[key] === v ? 'btn-primary' : ''); b.dataset.v = v; b.setAttribute('aria-pressed', S[key] === v); return b; })); };
-    row('r-opp', [['cpu', t('computer')], ['two', t('vs_two')]], 'opp'); row('r-lvl', [['easy', t('lvl_easy')], ['medium', t('lvl_medium')], ['hard', t('lvl_hard')]], 'lvl'); row('r-wk', [1, 2, 3, 5, 10].map((n) => [n, String(n)]), 'wk'); row('r-ov', [[0, t('no_limit')], [1, '1'], [2, '2'], [5, '5']], 'ov');
+    row('r-lvl', [['easy', t('lvl_easy')], ['medium', t('lvl_medium')], ['hard', t('lvl_hard')]], 'lvl'); row('r-wk', [1, 2, 3, 5, 10].map((n) => [n, String(n)]), 'wk'); row('r-ov', [[0, t('no_limit')], [1, '1'], [2, '2'], [5, '5']], 'ov');
     $('f-lvl').hidden = S.opp !== 'cpu'; const n = S.w + S.l + S.t; $('rec').hidden = !n; $('rec').textContent = n ? t('rec_n', { w: S.w, l: S.l, t: S.t }) + (S.best ? ' · ' + t('best_l', { n: S.best }) : '') : '';
   }
   /* what the computer has counted, as bars and one or two sentences */
@@ -114,5 +114,7 @@
   document.addEventListener('keydown', (e) => { if (e.key >= '1' && e.key <= '6' && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey && !P.hidden && !document.querySelector('.edu-modal') && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); tap(+e.key); } });
   $('btn-play').onclick = match; $('btn-change').onclick = leave; $('btn-snd').onclick = () => { S.snd = !S.snd; save(); render(); if (S.snd) sound([660], 0); }; $('ai-x').onclick = () => { S.bat = ''; S.bowl = ''; next(); save(); render(); };
   if (G.m) next(); EDU.onLang(render); render();
+  const way = (o) => () => { S.opp = o; save(); render(); };      /* shared/play.js: "How do you want to play?" */
+  EDUPlay({ box: $('r-opp'), ways: [{ id: 'one', n: [2, 2], pick: way('two') }, { id: 'cpu', pick: way('cpu') }], now: () => (S.opp === 'two' ? 'one' : 'cpu') });
   window.__gameTest = { g: () => G, s: () => S, cpu: () => cpu, first: () => first, busy: () => busy, set: (n) => { cpu = n; } };
 })();

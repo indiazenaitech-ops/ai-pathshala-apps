@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">چوکا بارا (اشٹا چمّا)</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></section>
     <p class="edu-intro" data-i18n="intro">کوڑیوں والا پرانا ہندوستانی کھیل، لوڈو جیسا: چار کوڑیاں پھینکیں، بورڈ کا چکر لگائیں، گوٹیاں کاٹیں اور سب سے پہلے بیچ میں پہنچیں۔ 2 سے 4 کھلاڑی، خاندان کے ساتھ یا کمپیوٹر کے سامنے۔</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">چوکا بارا (اشٹا چمّا) کے بارے میں</h2>
     <p>کوڑیوں والا پرانا ہندوستانی کھیل، لوڈو جیسا: 5 x 5 بورڈ، 2 سے 4 کھلاڑی، خاندان یا کمپیوٹر، اپنے گھر کے اصولوں کے ساتھ۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></div>
       <div><h3>کیا چوکا بارا (اشٹا چمّا) مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>

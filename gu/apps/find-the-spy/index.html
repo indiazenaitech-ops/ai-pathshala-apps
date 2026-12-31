@@ -86,12 +86,13 @@
     @media (max-width: 700px) { .bar { position: static; } }
     @media (max-width: 480px) { .path li:not([aria-current]) { padding: 3px 9px; } .path li:not([aria-current]) span { display: none; } .stage { padding: 16px 12px; } .deal { gap: 6px; } .deal > div { font-size: .92rem; } }
     @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
-    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } }
+    @media (max-width: 899px) { .lead { margin-bottom: 0; } #home .deal { display: none; } #names { min-height: 150px; } } @media (max-width: 899px) and (max-height: 740px) { #names { min-height: 84px; } #form { padding-top: 10px; } #form h2 { margin-top: 0; } #names-p { margin: 0 0 6px; } }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">જાસૂસ શોધો: ગુપ્ત શબ્દની રમત</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">મિત્રો રમતમાં કેવી રીતે જોડાય?</h2><p data-i18n="friends_a">“દરેક પોતાના ફોન પર” પસંદ કરો, નામ લખો અને “રમત શરૂ કરો” દબાવો. બધા માટે એક લિંક મળે છે: તે WhatsApp પર કે કૉલની ચેટમાં મોકલો. દરેક તે ખોલીને પોતાનું નામ દબાવે છે. એક જ ફોન છે? “સાથે, આ જ ફોન પર” પસંદ કરો.</p></section>
     <div id="home">
       <div class="lead">
         <p class="edu-intro" data-i18n="intro">બધાને એક જ ગુપ્ત શબ્દ મળે છે, ફક્ત જાસૂસને નહીં. નાના ઇશારા આપો, વાત કરો અને મત આપો: જાસૂસ કોણ છે? કૉલ પરની ટીમ માટે, અથવા એક જ રૂમમાં બેસીને.</p>
@@ -100,13 +101,13 @@
       </div>
       <div class="setup">
         <form class="card" id="form" data-edu-view="names_h">
+          <div id="ways"></div>
           <h2><label for="names" data-i18n="names_h">કોણ કોણ રમે છે?</label></h2>
           <p class="muted small" id="names-p" data-i18n="names_p">દરેક લીટીમાં એક નામ લખો, અથવા અલ્પવિરામ મૂકો. કૉલની યાદી પણ પેસ્ટ કરી શકો. તમે પણ રમતા હો તો તમારું નામ પણ લખો.</p>
           <textarea id="names" class="no-i18n" spellcheck="false" autocomplete="off" aria-describedby="names-p" maxlength="8000" data-i18n-placeholder="names_ph"></textarea>
           <p class="row spread small" style="margin:8px 0"><b id="count" aria-live="polite"></b> <button type="button" class="btn btn-sm" id="sample" data-i18n="sample">નમૂનાનાં નામ ભરો</button></p>
           <p class="callout danger" id="err" role="alert" hidden></p>
           <button class="btn btn-primary big" id="go" data-i18n="start_game">રમત શરૂ કરો</button>
-          <div id="live-box"></div>
         </form>
         <section class="card" id="set" data-edu-view="settings"></section>
       </div>
@@ -126,6 +127,7 @@
     <h2 id="edu-about-h">જાસૂસ શોધો: ગુપ્ત શબ્દની રમત વિશે</h2>
     <p>કૉલ પર કે એક રૂમમાં 3 થી 20 લોકો માટે મફત શબ્દની રમત: નાના ઇશારા આપો, વાત કરો, મત આપો અને જાસૂસને શોધો.</p>
     <div class="edu-about-faq">
+      <div><h3>મિત્રો રમતમાં કેવી રીતે જોડાય?</h3><p>“દરેક પોતાના ફોન પર” પસંદ કરો, નામ લખો અને “રમત શરૂ કરો” દબાવો. બધા માટે એક લિંક મળે છે: તે WhatsApp પર કે કૉલની ચેટમાં મોકલો. દરેક તે ખોલીને પોતાનું નામ દબાવે છે. એક જ ફોન છે? “સાથે, આ જ ફોન પર” પસંદ કરો.</p></div>
       <div><h3>શું જાસૂસ શોધો: ગુપ્ત શબ્દની રમત મફત છે?</h3><p>હા. તે સંપૂર્ણ મફત છે, સાઇન-અપ નથી અને કોઈ જાહેરાત નથી.</p></div>
       <div><h3>શું કંઈ ઇન્સ્ટોલ કરવું પડશે?</h3><p>ના. તે ફોન, ટેબ્લેટ કે કમ્પ્યુટરના બ્રાઉઝરમાં જ ખૂલે છે.</p></div>
       <div><h3>તેને કઈ ભાષાઓમાં વાપરી શકાય?</h3><p>12 ભાષાઓમાં: અંગ્રેજી, હિન્દી, બંગાળી, મરાઠી, ગુજરાતી, પંજાબી, ઓડિયા, તમિલ, તેલુગુ, કન્નડ, મલયાલમ અને ઉર્દૂ.</p></div>
@@ -150,6 +152,7 @@
   <script src="../../../apps/find-the-spy/strings.js"></script>
   <script src="../../../apps/find-the-spy/content.js"></script>
   <script src="../../../apps/find-the-spy/engine.js"></script>
+  <script src="../../../apps/find-the-spy/../../shared/play.js"></script>
   <script src="../../../apps/find-the-spy/app.js"></script>
 </body>
 </html>

@@ -175,11 +175,52 @@ Apps in `games`:
   boxes), no endless-play hooks: every game has a natural end (a match, a level, a puzzle). Online play only with friends who have the room code
   (the owner's wish, 27 Dec 2026): never with strangers, no public list of rooms, no chat.
 - Pass-and-play on one device and a computer opponent where the game needs one; works with touch, mouse and keyboard.
+- **How do my friends join?** (31 Dec 2026, the owner's wish: "it's not really easy to understand how we get others to join"). Every game for more than one person says it in its first three seconds, without scrolling on a
+  360 px phone: one small row of choices, built once in `shared/play.js` (`EDUPlay`, explained at its top; load it before `app.js`). The same words, place and look everywhere; the words are in that file, not in the game.
+  * Only ways that work at this moment, with the true numbers of the game ("2 to 4 people: pass it round"). Never a button that leads nowhere; one way only = a sentence, no button. The way over separate phones
+    (`room`, or `live` beside `own`) appears by itself while live rooms are on (`EDULive.on`), never otherwise.
+  * Nobody needs one touch more than before: the usual way is already chosen, the first roll or move just begins, and the row is away while a game is going on. A game that was begun is carried on without a question.
+  * The same answer in words: `friends_h` ("How do my friends join?") and `friends_a` in the game's `strings.js` (12 languages; what stands in “ ” is the word on the button), in the page as the first thing in `<main>`:
+    `<section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">…</h2><p data-i18n="friends_a">…</p></section>`. The Help part shows it; `tools/seo.js` puts it among the questions under
+    "About" for search engines, `tools/build_world_site.js` on the second site. The sentence about rooms (sign in once with Google, send the link) comes from `shared/play.js`, only while rooms are on: do not write it into `friends_a`.
+  * A new game, or a new way for an old one: `EDUPlay({...})` in its `app.js`, the two texts, one line in `GAMES` of `tools/tests/_play.check.js` (`--only <slug>`).
+  * What is possible today (rooms are built but hidden until `LIVE` in `shared/live.js` is on; never on toolsforeveryone.ai):
+
+    | Game | One device | Alone | Link without a room | Room (hidden) |
+    |---|---|---|---|---|
+    | ludo, snakes-ladders, chowka-bara | 2 to 4, pass it round | computer | | 2 to 4 |
+    | chess | 2, in turn | computer | | 2, others may watch |
+    | carrom | 2 to 4, in turn; 4 = two pairs, 3 = one against two | computer | | 2 to 4 |
+    | hand-cricket | 2, in turn | computer | | |
+    | indian-board-games | 2, in turn | computer | | 2, others may watch |
+    | pen-paper-games | 2, in turn | computer; Bulls and Cows also alone | | 2, others may watch; not Bulls and Cows |
+    | memory-match | 2 to 4 | yes | | 2 to 4 |
+    | raja-mantri | 2 to 8, the computer fills up to four | computer | | 2 to 8 |
+    | name-place-animal-thing | 2 to 10 with paper, also on a call | yes | | 2 to 10 |
+    | truth-dare, party-games, team-activities | one screen for everybody | | | |
+    | find-the-spy | 3 to 20 | | one link for all, 3 to 20 | 3 to 20 |
+    | same-wave | 2 to 20 | | link or code, 2 to 20 | |
+    | talk-and-fix | 2 to 8, or the book on paper | | link or code, 2 to 8 | |
+    | team-survival | 3 to 12, or on paper | | link, answers come back in the chat, 3 to 12 | |
+    | team-race | | | link, 2 to 100 | 2 to 100 |
+    | team-bingo | cards on paper | | link, 3 to 100 | 3 to 100 |
+    | secret-words | one screen, only the captains look at the key | | shared screen, a link only for the two captains | yes |
+
+    Not in the row, because they are one screen for a group anyway: tambola-housie, score-sheet, gift-draw, name-picker, cricket-scorer. live-quiz and live-poll have their own code.
+  * The host's page of a room (`shared/live.js`, `room-ui.js`, `table.js`): three numbered steps at once (sign in once, send the link, start), "One moment" while it loads; then WhatsApp, the phone's own share menu, copy, code
+    and picture in this order, who is here and how many places are free, and Start is grey with the reason. The guest reads who invites to what, types a name, is in; a wrong, closed, locked or full room is said in one
+    sentence with a button to play alone.
 - **One game on several phones** (`shared/table.js`; examples `apps/ludo`, `apps/snakes-ladders`): a turn-by-turn game gets it by giving `window.EDU_TABLE_GAME`, the hook
   described at the top of `shared/table.js`, and one line `EDULive.table({ slug, game, button, before })`. The host's page keeps the game and checks every turn against the rules;
   dice come from one seed per turn, so nobody can throw twice. `state()` must be the same JSON on every phone. In the HTML: `tb-game` on the game's section, `tb-door no-table` on the
   place for the button, `no-table` on what does not belong in a room. Then one entry in `GAMES` of `tools/tests/_table.check.js`. A group game with secret roles or answers uses the
-  room itself (`EDULive`, as in `apps/team-race`). The game on one phone must keep working.
+  room itself (`EDULive`, as in `apps/team-race`). The game on one phone must keep working. Without dice, one move per turn, a choice for the host before the start, its own test: `apps/chess` ("two phones" in its `app.js`).
+  * One app with several games or sizes: `pick`, `choice`, `told` in the hook. The host chooses in the lobby, those who wait read which game it will be, also in the invitation: `apps/pen-paper-games`, `apps/indian-board-games`,
+    `apps/memory-match`; their common test is `tools/tests/_table_pick.js` (a new app like these = one entry there).
+  * A game with moving things (`apps/carrom`, "several phones" in its `app.js`): a turn is only what the player did (place, direction, power). Where everything comes to rest is worked out once, by the host's page; it is in the books the
+    moment the stroke is released, and the screen follows. Every other phone plays the same stroke to show it and lets the pieces glide to the host's places at the end.
+  * Something no player may know (which card lies where): it stays on the host's page, in its own store key, and never goes into `state()`; a guest's page only asks and shows what the room answers: `apps/memory-match` ("one game on
+    several phones" in its `app.js`). The host's phone does hold it, so a game in which the host is a player with a secret of the other one (Bulls and Cows) does not fit: a server or a third phone would be needed.
 - Share message: define your own key in strings.js, e.g. `wa_game: "{title}: a free game from AI Pathshala. No sign-up,
   no ads, works offline, in 12 Indian languages. Play here: {url}"` (all 12 languages) and pass
   `EDU.init({ ..., waKey: 'wa_game' })`.

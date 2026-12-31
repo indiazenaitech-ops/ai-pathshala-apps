@@ -78,6 +78,8 @@
     .pbar .who .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); flex: none; }
     .pbar .who .dot.w { background: #fbfaf7; } .pbar .who .dot.b { background: #2f3236; }
     .pbar .who .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pbar .who .nm b, .pbar .who .nm small { display: block; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; } .pbar .who .nm small { font-weight: 400; font-size: .8rem; color: var(--muted); }       /* a friend on another phone: name, and colour with "On another phone" */
+    .tb-side .hint-txt { margin-bottom: 0; } .ctrl .tb-door { display: contents; } .ctrl #draw[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .pbar .caps { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; gap: 0; direction: ltr; }
     .pbar .caps svg { width: 21px; height: 21px; margin-inline-end: -3px; }
     .pbar .caps .adv { font-weight: 800; color: var(--muted); margin-inline-start: 8px; font-size: .9rem; font-family: "Noto Sans", system-ui, sans-serif; }
@@ -172,16 +174,24 @@
       .mlist { max-height: none; overflow: visible; }
       .cb-svg { box-shadow: none; border: 1px solid #999; }
     }
+    @media (max-width: 899px) { .wtp-on #play-board { max-width: max(290px, calc(var(--edu-h) - var(--wtp-h, 0px) - 190px)); margin-inline: auto; } }       /* the choices at the start: the whole board in sight */
     /* laptop: the whole board in sight, the turn and the buttons beside it */
     @media (min-width: 940px) and (orientation: landscape) {
       .play-grid { grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); }
-      .board-card { display: grid; gap: 10px 16px; grid-template-columns: minmax(0, max(300px, calc(var(--edu-h) - 126px))) minmax(180px, 1fr); grid-template-rows: auto auto auto 1fr; }
+      .board-card { display: grid; gap: 10px 16px; grid-template-columns: minmax(0, max(300px, calc(var(--edu-h) - 126px - var(--wtp-h, 0px)))) minmax(180px, 1fr); grid-template-rows: auto auto auto 1fr; }
       .board-card > .board-wrap { grid-column: 1; grid-row: 1 / 5; max-width: none; align-self: start; }
       .board-card > :not(.board-wrap) { grid-column: 2; }
       .board-card > #bar-top, .board-card > .pz-head { grid-row: 1; } .board-card > .status { grid-row: 2; } .board-card > .ctrl { grid-row: 3; align-content: start; }
       .board-card > #bar-bot { grid-row: 4; align-self: end; } .board-card .pbar { flex-wrap: wrap; } .board-card .ctrl .btn { flex: 1 1 40%; }
       .board-card:fullscreen { grid-template-columns: min(94vh, calc(100vw - 340px)) 280px; align-content: center; justify-content: center; align-items: stretch; }
       .board-card:fullscreen .board-wrap, .board-card:fullscreen .pbar, .board-card:fullscreen .ctrl { width: 100%; }
+    }
+    /* a phone turned on its side: the whole board in sight, names, turn and buttons beside it */
+    @media (min-width: 540px) and (max-width: 939px) and (max-height: 500px) and (orientation: landscape) {
+      .board-card.card { display: grid; padding: 6px; gap: 6px 12px; grid-template-columns: max(236px, calc(var(--edu-h) - 14px)) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; }
+      .board-card > .board-wrap, .board-card > #play-board { grid-column: 1; grid-row: 1 / 5; max-width: none; align-self: start; }
+      .board-card > :not(.board-wrap) { grid-column: 2; } .board-card > #bar-top, .board-card > .pz-head { grid-row: 1; } .board-card > .status { grid-row: 2; } .board-card > .ctrl { grid-row: 3; align-content: start; }
+      .board-card > #bar-bot { grid-row: 4; align-self: end; } .promo-box { padding: 8px 6px; } .promo-row { gap: 4px; } .promo-row button { width: 46px; height: 46px; }
     }
     @media (max-width: 560px) { .ch-tabs { margin-bottom: 8px; } .status { min-height: 2.6em; padding-block: 8px; } .board-card { gap: 6px; } }
     .lv-grid button { overflow-wrap: anywhere; min-width: 0; } :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .lv-grid button { font-size: .84rem; padding-inline: 4px; }
@@ -190,9 +200,10 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">చదరంగం</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకోండి: ఇద్దరు వంతులవారీగా ఆడతారు. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></section>
     <p class="edu-intro" data-i18n="intro">ఒకే పరికరంలో స్నేహితుడితో లేదా కంప్యూటర్‌తో (6 స్థాయిలు) చదరంగం ఆడండి, చెక్‌మేట్ పజిల్స్ పరిష్కరించండి, ప్రతి పావు నడక నేర్చుకోండి. ఉచితం, ఆఫ్‌లైన్, ప్రకటనలు లేవు.</p>
 
-    <div class="tabs ch-tabs no-print" role="tablist" id="tabs">
+    <div class="tabs ch-tabs no-print no-table" role="tablist" id="tabs">
       <button type="button" role="tab" id="tabbtn-play" aria-controls="tab-play" data-tab="play"><span aria-hidden="true">♟</span> <span data-i18n="tab_play">ఆడండి</span></button>
       <button type="button" role="tab" id="tabbtn-puzzles" aria-controls="tab-puzzles" data-tab="puzzles"><span aria-hidden="true">🧩</span> <span data-i18n="tab_puzzles">పజిల్స్</span></button>
       <button type="button" role="tab" id="tabbtn-learn" aria-controls="tab-learn" data-tab="learn"><span aria-hidden="true">📘</span> <span data-i18n="tab_learn">నేర్చుకోండి</span></button>
@@ -200,34 +211,37 @@
 
     <!-- ===================================================== PLAY -->
     <section id="tab-play" role="tabpanel" aria-labelledby="tabbtn-play">
-      <div class="play-grid">
+      <div class="play-grid tb-game">
         <div class="card board-card" id="board-card">
           <div class="pbar" id="bar-top"></div>
           <div class="board-wrap" id="play-board"></div>
           <div class="pbar" id="bar-bot"></div>
           <p class="callout status" id="status" aria-live="polite"></p>
           <div class="ctrl no-print">
-            <button type="button" class="btn" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo">ఎత్తు వెనక్కి</span></button>
-            <button type="button" class="btn" id="hint"><span aria-hidden="true">💡</span> <span data-i18n="hint">సూచన</span></button>
+            <button type="button" class="btn btn-primary" id="tb-yes" hidden><span aria-hidden="true">½</span> <span data-i18n="accept">ఒప్పుకోండి</span></button>
+            <button type="button" class="btn" id="tb-no" hidden data-i18n="decline">వద్దు</button>
+            <button type="button" class="btn no-table" id="undo"><span aria-hidden="true">↶</span> <span data-i18n="undo">ఎత్తు వెనక్కి</span></button>
+            <button type="button" class="btn no-table" id="hint"><span aria-hidden="true">💡</span> <span data-i18n="hint">సూచన</span></button>
             <button type="button" class="btn" id="flip"><span aria-hidden="true">⇅</span> <span data-i18n="flip">బోర్డు తిప్పండి</span></button>
             <button type="button" class="btn" id="draw"><span aria-hidden="true">½</span> <span data-i18n="offer_draw">డ్రా ప్రతిపాదన</span></button>
             <button type="button" class="btn" id="claim" hidden><span aria-hidden="true">½</span> <span data-i18n="claim_draw">డ్రా కోరండి</span></button>
             <button type="button" class="btn btn-danger" id="resign"><span aria-hidden="true">🏳</span> <span data-i18n="resign">ఓటమి ఒప్పుకోండి</span></button>
             <button type="button" class="btn" id="fs-btn"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
+            <span class="tb-door no-table" id="tbDoor"></span>
           </div>
         </div>
 
         <aside class="side">
           <section class="card stack settings no-print" aria-labelledby="ng-h" data-edu-pane="settings">
-            <h2 id="ng-h" class="mb0" data-i18n="new_game_h">కొత్త ఆట</h2>
-            <div>
+            <h2 id="ng-h" class="mb0 no-table" data-i18n="new_game_h">కొత్త ఆట</h2>
+            <div class="no-table">
               <span class="lbl" id="mode-lbl" data-i18n="mode_label">ఎవరితో ఆడాలి</span>
               <div class="seg full" role="group" aria-labelledby="mode-lbl">
                 <button type="button" id="mode-cpu" data-mode="cpu"><span aria-hidden="true">🤖</span> <span data-i18n="mode_cpu">కంప్యూటర్</span></button>
                 <button type="button" id="mode-human" data-mode="human"><span aria-hidden="true">👥</span> <span data-i18n="mode_human">2 ఆటగాళ్లు</span></button>
               </div>
             </div>
-            <div id="cpu-opts">
+            <div id="cpu-opts" class="no-table">
               <span class="lbl" id="lv-lbl" data-i18n="level_label">కంప్యూటర్ స్థాయి</span>
               <div class="lv-grid" role="group" aria-labelledby="lv-lbl" id="levels">
                 <button type="button" class="chip" data-lv="1" id="lv-1" data-i18n="lv1">ప్రారంభకుడు</button>
@@ -245,7 +259,7 @@
                 <button type="button" id="col-r" data-col="r" data-i18n="col_random">ఏదైనా</button>
               </div>
             </div>
-            <div>
+            <div class="no-table">
               <span class="lbl" id="clk-lbl" data-i18n="clock_label">గడియారం</span>
               <div class="seg full" role="group" aria-labelledby="clk-lbl">
                 <button type="button" id="clk-none" data-clk="none" data-i18n="clk_none">గడియారం లేదు</button>
@@ -255,14 +269,14 @@
               </div>
               <p class="hint-txt" data-i18n="clock_hint">ప్రతి ఆటగాడికి నిమిషాలు + ప్రతి ఎత్తు తర్వాత కలిసే సెకన్లు.</p>
             </div>
-            <button type="button" class="btn btn-primary btn-lg w100" id="new-game"><span aria-hidden="true">▶</span> <span data-i18n="new_game">కొత్త ఆట ప్రారంభించండి</span></button>
+            <button type="button" class="btn btn-primary btn-lg w100 no-table" id="new-game"><span aria-hidden="true">▶</span> <span data-i18n="new_game">కొత్త ఆట ప్రారంభించండి</span></button>
             <div class="opts">
-              <label class="check" id="autoflip-row"><input type="checkbox" id="autoflip"> <span data-i18n="autoflip">ప్రతి ఆటగాడి కోసం బోర్డు తిప్పండి</span></label>
+              <label class="check no-table" id="autoflip-row"><input type="checkbox" id="autoflip"> <span data-i18n="autoflip">ప్రతి ఆటగాడి కోసం బోర్డు తిప్పండి</span></label>
               <label class="check"><input type="checkbox" id="showdots"> <span data-i18n="showdots">పావు ఎక్కడికి వెళ్లగలదో చూపించండి</span></label>
-              <label class="check"><input type="checkbox" id="autodraw"> <span data-i18n="autodraw">డ్రా అయిన ఆటలను ఆటోమేటిక్‌గా ముగించండి (మూడుసార్లు అదే స్థితి, 50 ఎత్తుల నియమం)</span></label>
+              <label class="check no-table"><input type="checkbox" id="autodraw"> <span data-i18n="autodraw">డ్రా అయిన ఆటలను ఆటోమేటిక్‌గా ముగించండి (మూడుసార్లు అదే స్థితి, 50 ఎత్తుల నియమం)</span></label>
               <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">ఎత్తు శబ్దం</span></label>
             </div>
-            <p class="muted tiny mb0"><span aria-hidden="true">💾</span> <span data-i18n="saved_note">ఆట ఈ పరికరంలోనే సేవ్ అవుతుంది. పేజీ మూసి తర్వాత కొనసాగించండి.</span></p>
+            <p class="muted tiny mb0 no-table"><span aria-hidden="true">💾</span> <span data-i18n="saved_note">ఆట ఈ పరికరంలోనే సేవ్ అవుతుంది. పేజీ మూసి తర్వాత కొనసాగించండి.</span></p>
           </section>
 
           <section class="card stack" aria-labelledby="mv-h">
@@ -283,21 +297,21 @@
           </section>
 
           <section class="card stack pgn-box no-print" aria-labelledby="pgn-h">
-            <h2 id="pgn-h" class="mb0" data-i18n="pgn_h">సేవ్, కాపీ, లోడ్</h2>
+            <h2 id="pgn-h" class="mb0 no-table" data-i18n="pgn_h">సేవ్, కాపీ, లోడ్</h2>
             <div class="row">
               <button type="button" class="btn btn-sm" id="copy-pgn"><span aria-hidden="true">📋</span> <span data-i18n="copy_pgn">PGN కాపీ చేయండి</span></button>
               <button type="button" class="btn btn-sm" id="dl-pgn"><span aria-hidden="true">⬇</span> <span data-i18n="download_pgn">PGN డౌన్‌లోడ్</span></button>
               <button type="button" class="btn btn-sm" id="copy-fen"><span aria-hidden="true">📋</span> <span data-i18n="copy_fen">FEN కాపీ చేయండి</span></button>
               <button type="button" class="btn btn-sm" id="print-btn"><span aria-hidden="true">🖨</span> <span data-i18n="print"></span></button>
             </div>
-            <label class="field" for="load-text"><span data-i18n="load_label">ఒక ఆట (PGN) లేదా స్థితి (FEN) పేస్ట్ చేయండి</span>
+            <label class="field no-table" for="load-text"><span data-i18n="load_label">ఒక ఆట (PGN) లేదా స్థితి (FEN) పేస్ట్ చేయండి</span>
               <textarea id="load-text" class="no-i18n" spellcheck="false"></textarea>
             </label>
-            <div class="row">
+            <div class="row no-table">
               <button type="button" class="btn" id="load-btn"><span aria-hidden="true">📥</span> <span data-i18n="load_btn">లోడ్ చేయండి</span></button>
               <button type="button" class="btn btn-sm" id="load-file"><span aria-hidden="true">📂</span> <span data-i18n="load_file">PGN ఫైల్ తెరవండి</span></button>
             </div>
-            <p class="muted small mb0" id="load-msg" aria-live="polite"></p>
+            <p class="muted small mb0 no-table" id="load-msg" aria-live="polite"></p>
           </section>
         </aside>
       </div>
@@ -305,7 +319,7 @@
     </section>
 
     <!-- ===================================================== PUZZLES -->
-    <section id="tab-puzzles" role="tabpanel" aria-labelledby="tabbtn-puzzles" hidden>
+    <section id="tab-puzzles" class="no-table" role="tabpanel" aria-labelledby="tabbtn-puzzles" hidden>
       <div class="play-grid">
         <div class="card board-card">
           <div class="pz-head">
@@ -337,7 +351,7 @@
     </section>
 
     <!-- ===================================================== LEARN -->
-    <section id="tab-learn" role="tabpanel" aria-labelledby="tabbtn-learn" hidden>
+    <section id="tab-learn" class="no-table" role="tabpanel" aria-labelledby="tabbtn-learn" hidden>
       <div class="learn-grid">
         <div class="card stack mini">
           <h2 class="mb0" data-i18n="learn_h">పావులు ఎలా నడుస్తాయి</h2>
@@ -410,6 +424,7 @@
     <h2 id="edu-about-h">చదరంగం గురించి</h2>
     <p>స్నేహితుడితో లేదా కంప్యూటర్‌తో (6 స్థాయిలు) చదరంగం ఆడండి, చెక్‌మేట్ పజిల్స్ పరిష్కరించండి, ప్రతి పావు నడక నేర్చుకోండి. ఆఫ్‌లైన్‌లోనూ పనిచేస్తుంది.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకోండి: ఇద్దరు వంతులవారీగా ఆడతారు. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></div>
       <div><h3>చదరంగం ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -434,6 +449,8 @@
   <script src="../../../apps/chess/engine.js"></script>
   <script src="../../../apps/chess/pieces.js"></script>
   <script src="../../../apps/chess/puzzles.js"></script>
+  <script src="../../../apps/chess/../../shared/live.js"></script>
+  <script src="../../../apps/chess/../../shared/play.js"></script>
   <script src="../../../apps/chess/app.js"></script>
 </body>
 </html>
