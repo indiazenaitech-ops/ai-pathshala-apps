@@ -23,7 +23,7 @@ const T = {
   ml: { name: 'കലണ്ടർ 2027', title: 'കലണ്ടർ 2027 അവധികളോടെ: മലയാളത്തിൽ സൗജന്യ PDF', desc: 'കലണ്ടർ 2027 മലയാളത്തിൽ, സർക്കാർ അവധികളും ഉത്സവങ്ങളും സഹിതം: വർഷം മുഴുവൻ ഒരു A4 പേജിൽ, 12 വലിയ മാസ പേജുകൾ. സൗജന്യ PDF, സൈൻ-അപ്പ് വേണ്ട.', intro: 'എല്ലാ 12 മാസവും, സർക്കാർ അവധികളും ഉത്സവങ്ങളും സഹിതം. വർഷം മുഴുവൻ ഒരു പേജിൽ പ്രിന്റ് ചെയ്യൂ, അല്ലെങ്കിൽ ഓരോ മാസത്തിനും ഒരു പേജ്.', year: 'വർഷം മുഴുവൻ ഒരു പേജിൽ', months: '12 മാസ പേജുകൾ', hol: 'സർക്കാർ അവധികൾ 2027' },
   ur: { name: 'کیلنڈر 2027', title: 'کیلنڈر 2027 چھٹیوں کے ساتھ: اردو میں مفت PDF', desc: 'کیلنڈر 2027 اردو میں، تمام سرکاری چھٹیوں اور تہواروں کے ساتھ: پورا سال ایک A4 صفحے پر اور 12 بڑے مہینے کے صفحے۔ مفت PDF، سائن اپ نہیں۔', intro: 'تمام 12 مہینے، سرکاری چھٹیوں اور تہواروں کے ساتھ۔ پورا سال ایک صفحے پر چھاپیں، یا ہر مہینے کا الگ صفحہ۔', year: 'پورا سال ایک صفحے پر', months: '12 مہینوں کے صفحے', hol: 'سرکاری چھٹیاں 2027' }
 };
-const LANGS = Object.keys(T), APPS = ['holiday-planner', 'printable-calendar-maker', 'festival-poster-maker', 'age-date-calculator'];
+const LANGS = Object.keys(T), APPS = ['holiday-planner', 'tithi-panchang', 'printable-calendar-maker', 'festival-poster-maker', 'age-date-calculator'];
 const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'for-office', 'for-shops', 'printables', 'planners', 'everyday-tools', 'all-tools'];
 const pathOf = l => (l === 'en' ? '' : l + '/') + DIR;
 
