@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const E = window.RosterEngine, store = EDU.store('duty-roster'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), DAY = /^\d{4}-\d\d-\d\d$/;
-  EDU.init({ slug: 'duty-roster', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'duty-roster', title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   const MAXP = 40, MAXS = 6, MAXD = 56, SETS = { three: ['s0', 's2', 's3'], two: ['s_day', 's3'], home: ['h1', 'h2', 'h3', 'h4'] }, LEN = [7, 14, 28];
   const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), copyOf = (x) => JSON.parse(JSON.stringify(x));
   const num = (s) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }, str = (n) => new Date(n * 864e5).toISOString().slice(0, 10);

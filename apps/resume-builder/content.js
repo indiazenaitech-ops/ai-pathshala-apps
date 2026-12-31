@@ -280,10 +280,10 @@ window.APP_CONTENT_WORLD = function (EDU) {
     PK: ['Multan', 'Lahore', 'Urdu, English'], BD: ['Khulna', 'Dhaka', 'Bengali, English'], NP: ['Pokhara', 'Kathmandu', 'Nepali, English'], LK: ['Kandy', 'Colombo', 'Sinhala, Tamil, English']
   };
   var c = EDU.region.c, P = PLACES[c] || [EDU.region.n, EDU.region.n, 'English, French'];
-  var letter = ' US CA MX PH CL CO CR GT SV NI PA DO VE HN PR '.indexOf(' ' + c + ' ') >= 0;        /* where people print on Letter paper */
+  var letter = ' US CA MX PH CL CO CR GT SV NI PA DO VE HN PR '.indexOf(' ' + c + ' ') >= 0;        /* the school words of the example go with these countries; the paper itself: EDU.paper */
   var money = function (n) { return EDU.cur + EDU.fmt(EDU.sample(n)); }, gpa = / (US|CA|PH) /.test(' ' + c + ' '), z = letter || EDU.tag === 'en-US';
   return {
-    paper: letter ? 'letter' : 'a4', money: money,
+    money: money,
     en: {
       h: { summary: 'Summary', experience: 'Work Experience', internships: 'Internships', projects: 'Projects', education: 'Education', skills: 'Skills', certs: 'Certifications', languages: 'Languages', achievements: 'Achievements', personal: 'Personal Details', declaration: 'Declaration', job: 'Availability and Salary' },
       l: { phone: 'Phone', email: 'Email', address: 'Address', links: 'Links', dob: 'Date of birth', father: '', nationality: 'Nationality', notice: 'Notice period', ctc_cur: 'Current salary', ctc_exp: 'Expected salary', present: 'Present', place: 'Place', date: 'Date', signature: 'Signature', cgpa: 'GPA', tools: 'Tools', course: 'Course', board: 'Place', year: 'Year', marks: 'Grade', contact: 'Contact' },

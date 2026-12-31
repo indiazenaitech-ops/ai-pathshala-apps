@@ -15,7 +15,7 @@
   var DEF_ON = { early5: true, top: true, middle: true, bottom: true, corners: true, full: true, full2: false, full3: false };
   var LANG_CODES = EDU.LANGS.map(function (l) { return l.code; });
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- small helpers ---------------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }

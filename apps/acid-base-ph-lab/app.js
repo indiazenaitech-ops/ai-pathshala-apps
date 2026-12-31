@@ -16,7 +16,7 @@
   var END = { phenolphthalein: 8.2, methyl_orange: 4.4, universal: 6.5, china_rose: 7.5 };
   var BAND = { phenolphthalein: [8.2, 10], methyl_orange: [3.1, 4.4], universal: null, china_rose: [6.5, 7.5] };
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   /* ---------------- content (current language, English as fallback) ---------------- */
   function content() { var c = window.APP_CONTENT || {}; return c[EDU.lang] || c.en || {}; }

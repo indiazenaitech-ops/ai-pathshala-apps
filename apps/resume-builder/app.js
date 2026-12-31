@@ -30,11 +30,11 @@
   var MM = 96 / 25.4;                       /* CSS px per mm */
   var PAGE_PAD_Y = 12 * MM;                 /* matches .rb-page padding and @page margin */
   var PAPERS = { a4: [210, 297, 'A4'], letter: [215.9, 279.4, 'letter'] };
-  function paper() { return PAPERS[W && (R.paper || W.paper)] || PAPERS.a4; }
+  function paper() { return PAPERS[EDU.paper().id]; }           /* one choice for all tools (EDU.paper) */
   function pageBodyH() { return (paper()[1] - 24) * MM; }        /* printable height of one page */
-  var pageRule = W ? document.head.appendChild(el('style')) : null;
+  var pageRule = null;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: W ? 'own' : true });
 
   /* ---------------- model ---------------- */
   var uid = function () { return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
@@ -53,7 +53,7 @@
   }
   function blankResume(lang, tpl) {
     return {
-      id: uid(), name: '', tpl: tpl || 'ats', lang: lang || 'en', sample: null, paper: '',
+      id: uid(), name: '', tpl: tpl || 'ats', lang: lang || 'en', sample: null,
       opts: { photo: false, personal: false, job: false, decl: false },
       c: blankContact(), summary: '', skills: '', languages: '', achievements: '',
       experience: [], internships: [], projects: [], education: [], certs: [],
@@ -63,7 +63,7 @@
   function sampleResume(lang, keep) {
     var S = content(lang).sample;
     var r = blankResume(lang, keep && keep.tpl);
-    if (keep) { r.id = keep.id; r.name = keep.name; r.paper = keep.paper; r.opts = keep.opts; r.order = keep.order; r.hidden = keep.hidden; r.collapsed = keep.collapsed; }
+    if (keep) { r.id = keep.id; r.name = keep.name; r.opts = keep.opts; r.order = keep.order; r.hidden = keep.hidden; r.collapsed = keep.collapsed; }
     r.sample = lang;
     r.c.name = S.name; r.c.title = S.title; r.c.city = S.city;
     r.c.phone = S.phone || '+91 98765 43210'; r.c.email = S.email || 'priya.sharma@example.com'; r.c.links = S.links || 'linkedin.com/in/priya-sharma';
@@ -88,7 +88,6 @@
     r.tpl = TEMPLATES.indexOf(o.tpl) >= 0 ? o.tpl : 'ats';
     r.lang = isLang(o.lang) ? o.lang : 'en';
     r.sample = isLang(o.sample) ? o.sample : null;
-    r.paper = Object.prototype.hasOwnProperty.call(PAPERS, o.paper) ? o.paper : '';
     var op = o.opts || {};
     Object.keys(r.opts).forEach(function (k) { r.opts[k] = !!op[k]; });
     var c = o.c || {};
@@ -213,7 +212,7 @@
     var hl = $('#headLang');
     if (!hl.options.length) EDU.LANGS.forEach(function (l) { hl.appendChild(el('option', { value: l.code, text: l.native })); });
     hl.value = R.lang;
-    if (W) { $('#paperSel').value = R.paper || W.paper; $('#cvHabit').hidden = EDU.lang !== 'en'; $('#cvHabit').textContent = t('cv_note'); }
+    if (W) { $('#paperSel').value = EDU.paper().id; $('#cvHabit').hidden = EDU.lang !== 'en'; $('#cvHabit').textContent = t('cv_note'); }
     $('#optPhoto').checked = R.opts.photo; $('#optPersonal').checked = R.opts.personal;
     $('#optJob').checked = R.opts.job; $('#optDecl').checked = R.opts.decl;
     $('#atsPhotoNote').hidden = !(R.opts.photo && ATS[R.tpl]);
@@ -771,7 +770,8 @@
     page.className = 'rb-page no-i18n tpl-' + R.tpl + (photoShown() ? ' has-photo' : '');
     page.setAttribute('lang', info.code);
     page.setAttribute('dir', info.dir);
-    if (W) {
+    if (W || pageRule || EDU.paper().letter) {
+      if (!pageRule) pageRule = document.head.appendChild(el('style'));
       scaleBox.style.setProperty('--pw', paper()[0] + 'mm'); scaleBox.style.setProperty('--ph', paper()[1] + 'mm');
       pageRule.textContent = '@page { size: ' + paper()[2] + '; margin: 12mm 14mm; }';
     }
@@ -877,7 +877,7 @@
   });
   $('#startBlank').addEventListener('click', function () {
     var b = blankResume(R.lang, R.tpl);
-    b.id = R.id; b.name = R.name; b.paper = R.paper; b.opts = R.opts; b.order = R.order; b.hidden = R.hidden;
+    b.id = R.id; b.name = R.name; b.opts = R.opts; b.order = R.order; b.hidden = R.hidden;
     resumes[resumes.indexOf(R)] = b;
     select(b, '#f-name');
   });
@@ -896,7 +896,8 @@
     if (opened) renderSections();
     save(); renderPreview();
   });
-  $('#paperSel').addEventListener('change', function (e) { R.paper = e.target.value; save(); renderPreview(); });
+  $('#paperSel').addEventListener('change', function (e) { EDU.paper.set(e.target.value); });
+  EDU.paper.onChange(function () { $('#paperSel').value = EDU.paper().id; renderPreview(); });
   $('#headLang').addEventListener('change', function (e) {
     var L = isLang(e.target.value) ? e.target.value : 'en';
     if (R.sample) {

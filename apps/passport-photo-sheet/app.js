@@ -46,7 +46,9 @@
   var photoCv = document.createElement('canvas');
   var lastLayout = null;
 
-  EDU.init({ slug: 'passport-photo-sheet', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'passport-photo-sheet', title: 'app_title', waKey: 'shell_wa_tool', paper: true });
+  function setPaper() { var p = EDU.paper(); PAPERS.a4 = [p.w, p.h]; }        /* the full sheet: A4, or Letter where that is the paper */
+  setPaper();
 
   function clampMm(v, d) { v = parseFloat(v); if (!isFinite(v)) return d; return Math.min(150, Math.max(10, Math.round(v * 10) / 10)); }
   function photoMm() {
@@ -304,8 +306,9 @@
   function dl(cv, name, kind) {
     toBlob(cv, kind).then(function (b) { EDU.download(name + '.' + kind, b); }, function () { EDU.toast(t('err_export')); });
   }
-  $('#dlJpg').addEventListener('click', function () { renderSheet(); dl($('#sheet'), 'passport-photo-sheet-' + sizeTag() + '-' + st.paper, 'jpg'); });
-  $('#dlPng').addEventListener('click', function () { renderSheet(); dl($('#sheet'), 'passport-photo-sheet-' + sizeTag() + '-' + st.paper, 'png'); });
+  $('#dlJpg').addEventListener('click', function () { renderSheet(); dl($('#sheet'), 'passport-photo-sheet-' + sizeTag() + '-' + paperTag(), 'jpg'); });
+  $('#dlPng').addEventListener('click', function () { renderSheet(); dl($('#sheet'), 'passport-photo-sheet-' + sizeTag() + '-' + paperTag(), 'png'); });
+  function paperTag() { return st.paper === 'a4' ? EDU.paper().id : st.paper; }
   $('#dlOne').addEventListener('click', function () { renderSheet(); dl(photoCv, 'passport-photo-' + sizeTag(), 'jpg'); });
 
   var pageStyle = document.createElement('style'); document.head.appendChild(pageStyle);
@@ -333,6 +336,7 @@
   src = makeSample();
   recenter();
   EDU.onLang(function () { isoStatic(); renderText(); });
+  EDU.paper.onChange(function () { setPaper(); refresh(); });
   isoStatic();
   refresh();
 })();

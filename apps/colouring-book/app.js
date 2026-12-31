@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const store = EDU.store('colouring-book'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), INK = '#1d1a26';
-  EDU.init({ slug: 'colouring-book', title: 'app_title', waKey: 'wa_game', wide: true });
+  EDU.init({ slug: 'colouring-book', title: 'app_title', waKey: 'wa_game', wide: true, paper: true });
   const COLOURS = [['red', 'e5322d'], ['maroon', '9b1c31'], ['rani', 'd6249f'], ['pink', 'ff6fa8'], ['lpink', 'ffc2d9'], ['peach', 'ffcf9f'], ['orange', 'ff8a1f'], ['yellow', 'ffd91f'],
     ['gold', 'e0a100'], ['lbrown', 'c98f56'], ['brown', '8a4f24'], ['black', '2b2b33'], ['lgreen', 'a8dc4b'], ['green', '2fa84f'], ['dgreen', '17683a'], ['teal', '1fc0b5'],
     ['sky', '9bd8ff'], ['blue', '2f7fe6'], ['dblue', '1f3c94'], ['purple', '8a3fc7'], ['lpurple', 'c9a7f5'], ['lgrey', 'd3d8de'], ['grey', '868e96'], ['white', 'ffffff']];

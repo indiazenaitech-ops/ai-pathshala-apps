@@ -12,7 +12,7 @@
      Letter or A4 paper (world.js). There a period is a month counted from year 0 (year x 12 + month), or for weeks 0, 1, 2 ... from the first day. Saved apart from the data of a visitor in India. */
   var X = EDU.abroad, G = X ? window.RENT_WORLD(EDU) : null, KEY = X ? '_w' : '';
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: X ? 'own' : true });
 
   /* ---------------- helpers ---------------- */
   function tl(key, lang, vars) {               // a string in the receipt language
@@ -72,7 +72,7 @@
   function defFormW() {
     var y = today.getFullYear() * 12;
     return { at: EDU.region.c, tenant: '', landlord: '', address: '', org: '', every: G.weekly ? 'w1' : 'm', from: y, to: y + 11, start: firstMonday(), count: 12, rent: G.rent, rent0: G.rent, changes: [], extras: [],
-      mode: 'bank', chqNo: '', chqBank: '', chqSeries: true, ref: '', rd: 'day', rday: 1, prefix: 'RR-', startNo: 1, stamp: 'none', layout: '3', paper: '', rlang: 'page' };
+      mode: 'bank', chqNo: '', chqBank: '', chqSeries: true, ref: '', rd: 'day', rday: 1, prefix: 'RR-', startNo: 1, stamp: 'none', layout: '3', rlang: 'page' };
   }
   var EVERY = { m: 0, w4: 4, w2: 2, w1: 1 };
   function cleanFormW(f) {
@@ -93,10 +93,9 @@
     o.chqNo = str(f.chqNo, 12); o.chqBank = str(f.chqBank, 40); o.chqSeries = f.chqSeries !== false; o.ref = str(f.ref, 40);
     o.rd = f.rd === 'last' ? 'last' : 'day'; o.rday = int(f.rday, 1, 31, 1);
     o.prefix = typeof f.prefix === 'string' ? f.prefix.slice(0, 16) : d.prefix; o.startNo = int(f.startNo, 1, 99999, 1);
-    o.stamp = 'none'; o.layout = f.layout === '1' ? '1' : '3'; o.paper = f.paper === 'a4' || f.paper === 'letter' ? f.paper : ''; o.rlang = f.rlang === 'en' ? 'en' : 'page';
+    o.stamp = 'none'; o.layout = f.layout === '1' ? '1' : '3'; o.rlang = f.rlang === 'en' ? 'en' : 'page';
     return o;
   }
-  function paper() { return form.paper || G.paper; }
   function defForm() {
     if (X) return defFormW();
     return { tenant: '', landlord: '', pan: '', address: '', org: '', ty: CUR_TY, from: 0, to: 11, rent: 15000, changes: [],
@@ -308,12 +307,11 @@
     });
     $('#addExtra').hidden = form.extras.length >= 24;
   }
-  /* Letter or A4: the page itself, and the texts of the other languages, which name A4 */
+  /* Letter or A4 (EDU.paper, one choice for all tools) */
   function paperRule() {
-    var L = paper() === 'letter', n = $('#pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); }
+    var L = EDU.paper().letter, n = $('#pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); }
     n.textContent = '.pg-no { color: #666; }' + (L ? ' @page { size: 8.5in 11in; margin: 0; } .pages, .pg { width: 215.9mm; } .pg { height: 279.4mm; } .slot { height: calc((279.4mm - 16mm) / 3); padding: 2mm 0; } .pg:not(.one) .rc { font-size: 10pt; gap: 1.4mm; padding: 3mm 5mm; } .pg:not(.one) .rc-sign > div:first-child { height: 8mm !important; }' : '');
-    ['per3', 'per1', 'print_hint'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.textContent = L && EDU.lang !== 'en' ? t(k).replace(/A4/g, 'Letter') : t(k); }); });
-    $('#paper').value = paper();
+    $('#paper').value = EDU.paper().id;
   }
   function renderSetPick() {
     var sel = $('#setPick'), cur = sel.value || '';
@@ -325,7 +323,8 @@
   }
   function fillForm() {
     $$('[data-k]').forEach(function (i) { i.value = form[i.dataset.k] || ''; });
-    if (X) { fillPeriods(); paperRule(); } else { $('#ty').value = String(form.ty); $('#fromM').value = String(form.from); $('#toM').value = String(form.to); }
+    if (X || EDU.paper().letter) paperRule();
+    if (X) fillPeriods(); else { $('#ty').value = String(form.ty); $('#fromM').value = String(form.from); $('#toM').value = String(form.to); }
     $('#rent').value = form.rent === '' ? '' : form.rent;
     $('#chqSeries').checked = form.chqSeries; $('#rday').value = form.rday; $('#startNo').value = form.startNo;
     $('#rlang').value = form.rlang;
@@ -426,7 +425,7 @@
     $('#start').addEventListener('change', function () { if (/^20\d\d-\d\d-\d\d$/.test(this.value)) { form.start = this.value; periodChanged(); } });
     $('#count').addEventListener('input', function () { var n = parseInt(latinDigits(this.value), 10); if (n >= 1 && n <= 60) { form.count = n; keepInside(); renderChanges(); changed(); } });
     $('#addExtra').addEventListener('click', function () { var r = range(), p = form.extras[form.extras.length - 1]; form.extras.push({ at: p ? Math.min(r[1], p.at + 1) : r[0], late: 0, paid: '' }); renderExtras(); changed(); var i = $$('#extras .x-late'); i[i.length - 1].focus(); });
-    $('#paper').addEventListener('change', function () { form.paper = this.value; paperRule(); changed(); });
+    $('#paper').addEventListener('change', function () { EDU.paper.set(this.value); });
     window.addEventListener('beforeprint', fillPrint);
     $('#preview').tabIndex = 0;                      // on a wide screen the receipts scroll by themselves: with the keys too
   }
@@ -504,6 +503,7 @@
   window.addEventListener('resize', function () { fit($('#pvWrap')); });
   if (window.ResizeObserver) new ResizeObserver(function () { fit($('#pvWrap')); }).observe($('#pvWrap'));
   EDU.onLang(function () { renderStatic(); fillForm(); render(); });
+  EDU.paper.onChange(function () { paperRule(); render(); });
   renderStatic(); fillForm(); render();
 
   /* exposed for the interaction test */

@@ -39,8 +39,10 @@
   --font: var(--font-script), "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", "Mangal", sans-serif;
   --mono: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans Mono", monospace;
   --maxw: 1180px;
+  --paper-w: 210mm; --paper-h: 297mm;        /* the paper a tool prints on: A4, or Letter where that is the paper (EDU.paper in edu.js) */
   color-scheme: light;
 }
+:root[data-edu-paper="letter"] { --paper-w: 215.9mm; --paper-h: 279.4mm; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -352,7 +354,7 @@ kbd { background: var(--surface-2); border: 1px solid var(--border); border-bott
 /* ---------- feedback ---------- */
 /* the visitor's country (edu.js, regionRow); data-in = only for India (UPI, GST numbers ...) */
 :root[data-region] [data-in], :root[data-region]:not([data-own]) .edu-about { display: none !important; }        /* the About block is written for search engines in India (data-own: the world version at its own address has its own) */
-.edu-region { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 12px; } .edu-sheet .edu-region { padding: 0; margin: 0 0 14px; }
+.edu-region { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 12px; } .edu-sheet .edu-region { padding: 0; margin: 0 0 14px; } .edu-paper label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 600; } .edu-paper select { width: auto; min-height: 40px; }
 .edu-region-ask { position: fixed; z-index: 900; inset-inline: 12px; bottom: calc(var(--edu-dock, 0px) + 12px); max-width: 460px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 10px 14px; font-weight: 600; }
 .edu-region-ask .row { gap: 8px; flex-wrap: nowrap; }
 .edu-toast-wrap { position: fixed; inset-inline: 0; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1000; pointer-events: none; padding: 0 16px; }

@@ -17,7 +17,7 @@
   var VPA_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
   var ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- dates (local time, never toISOString) ---------------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }

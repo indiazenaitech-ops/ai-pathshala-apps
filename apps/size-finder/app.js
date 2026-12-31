@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   const Z = window.SIZES, store = EDU.store('size-finder'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), all = (q) => document.querySelectorAll(q);
-  EDU.init({ slug: 'size-finder', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'size-finder', title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---- outside India: sizes, coin and paper of the visitor's country (sizes: US, UK, EU, or the numbers of Italy, Spain and Switzerland; India comes last) ---- */
   const X = EDU.abroad, C = EDU.region.c, among = (s) => (' ' + s + ' ').includes(' ' + C + ' '), INCH = X && among('US LR'), SYS = { us: 'US', uk: 'UK', eu: 'EU', it: among('IT ES CH') ? C : 'IT, ES' };
-  const HOME = among('IT ES CH') ? 'it' : among('GB IE AU NZ ZA') ? 'uk' : EDU.region.p ? 'us' : 'eu', LETTER = X && !!EDU.region.p;
+  const HOME = among('IT ES CH') ? 'it' : among('GB IE AU NZ ZA') ? 'uk' : EDU.region.p ? 'us' : 'eu';
   /* a round coin nearly everybody there has, with the size its mint gives (looked up 31 Dec 2026); names only in English */
   const COINS = { US: ['Quarter', '25¢', 24.26], CA: ['Quarter', '25¢', 23.88], GB: ['£2 coin', '£2', 28.4], AU: ['$1 coin', '$1', 25] }, COIN = !X ? ['', '', Z.COIN] : COINS[C] || (EDU.region.cur === 'EUR' ? ['1 euro coin', '€1', 23.25] : null), en = () => EDU.lang === 'en', meter = (s) => (EDU.mdy && en() ? s.replace(/etres\b/g, 'eters') : s), coinOk = () => !X || !!COIN && en();
 
@@ -189,18 +189,17 @@
   /* abroad: Letter or A4, a strip with the sizes used there and a second one in mm (US sizes where mm are used), and a short chart */
   function sheetAbroad() {
     const W = 90, strip = (s) => { let o = `<path d="M0 5L5 .3H${W - 1}V9.700H5Z"/><text x="8" y="6.200">${s === 'eu' ? 'mm' : SYS[s]}</text>`; Z.ringRows(s).forEach((r) => { const whole = s === 'us' || s === 'uk' ? r.k % 2 === 0 : r[s] % 5 === 0, i = s === 'us' || s === 'uk' ? r.k / 2 : r[s] / 5; o += `<path d="M${r.s.toFixed(3)} .3v${whole ? 2.6 : 1.4}"/>`; if (whole && !(s === 'uk' && r.uk.length > 1)) o += `<text x="${r.s.toFixed(3)}" y="${i % 2 ? 5.400 : 8.600}" text-anchor="middle">${r[s]}</text>`; }); return `<svg viewBox="-.3 0 ${W} 10" width="${W}mm" height="10mm">${o}</svg>`; };
-    const s = sysOf(), two = s === 'eu' || s === 'it' ? 'us' : 'eu', far = LETTER ? 240 : 250, H = far + 8, inch = el('i', { text: t('inch').toLowerCase() }).innerHTML; $('strips').innerHTML = strip(s) + strip(two);
+    const s = sysOf(), two = s === 'eu' || s === 'it' ? 'us' : 'eu', far = EDU.paper().letter ? 240 : 250, H = far + 8, inch = el('i', { text: t('inch').toLowerCase() }).innerHTML; $('strips').innerHTML = strip(s) + strip(two);
     let r = `<path d="M.2 .2H26.800V${H - 0.2}H.2Z"/>`, i; for (i = 0; i <= far; i++) r += `<path d="M0 ${i + 4}h${i % 10 ? (i % 5 ? 3 : 4.500) : 7}"/>` + (i % 10 ? '' : `<text x="8" y="${i + 5.200}">${i / 10}</text>`); for (i = 0; i * Z.IN / 16 <= far; i++) r += `<path d="M27 ${i * Z.IN / 16 + 4}h-${i % 16 ? (i % 8 ? (i % 4 ? (i % 2 ? 1.600 : 2.500) : 3.200) : 4.500) : 6}"/>` + (i % 16 || !i ? '' : `<text x="20" y="${i * Z.IN / 16 + 5.200}" text-anchor="end">${i / 16}</text>`);
     $('p-ruler').innerHTML = `<svg viewBox="0 0 27 ${H}" width="27mm" height="${H}mm">${r}<text class="s" x="12.500" y="5">cm</text><text class="s" transform="translate(17 15.500) rotate(90)" text-anchor="middle">${inch}</text></svg>`;
     const K = [s].concat(['us', 'uk', 'eu'].filter((k) => k !== s)), P = Array.from({ length: 9 }, (_, j) => { const c = 36.5 + 2.55 * (4 + j); return Z.ringRow(Math.round((c - Z.STEP[s][0]) / Z.STEP[s][1]), s); }); $('p-chart').hidden = false; $('p-chart').replaceChildren(el('tbody', {}, ...K.map((k) => el('tr', {}, el('th', { text: SYS[k] }), ...P.map((r) => el('td', { text: String(r[k]) })))), el('tr', {}, el('th', { text: t('c_d') }), ...P.map((r) => el('td', { text: Z.one(r.s / Math.PI) })))));
     $('p-line').style.setProperty('width', INCH ? '4in' : '100mm', 'important'); $('p-line-t').textContent = INCH ? '4 in' : '10 cm'; $('p-by').textContent = EDU.WORLD.name + ' · ' + EDU.shareUrl().replace(/^https?:\/\//, '').split('/')[0];
-    let c = $('p-css'); if (!c) { c = el('style', { id: 'p-css' }); document.head.append(c); } c.textContent = LETTER ? '@page { size: 8.5in 11in; margin: 10mm; } @media print { #sheet { height: 257mm; } #sheet #p-by { top: 247mm; } }' : '';
   }
   function sheet() {
-    if (X) { sheetAbroad(); return; }
+    if (X) { sheetAbroad(); return; } const far = EDU.paper().letter ? 240 : 250;
     const inch = el('i', { text: t('inch').toLowerCase() }).innerHTML, strip = () => { let s = '<path d="M0 5L5 .3H80V9.700H5Z"/>', n; for (n = 1; n <= 32; n++) s += `<path d="M${40 + n} .3v${n % 5 ? 2 : 4}"/>`; for (n = 5; n <= 30; n += 5) s += `<text x="${40 + n}" y="7.600" text-anchor="middle">${n}</text>`; return `<svg viewBox="-.3 0 81 10" width="81mm" height="10mm">${s}</svg>`; };
-    let r = '<path d="M.2 .2H26.800V257.800H.2Z"/>', i; for (i = 0; i <= 250; i++) r += `<path d="M0 ${i + 4}h${i % 10 ? (i % 5 ? 3 : 4.500) : 7}"/>` + (i % 10 ? '' : `<text x="8" y="${i + 5.200}">${i / 10}</text>`); for (i = 0; i * Z.IN / 8 <= 250; i++) r += `<path d="M27 ${i * Z.IN / 8 + 4}h-${i % 8 ? (i % 4 ? 2.500 : 4) : 6}"/>` + (i % 8 || !i ? '' : `<text x="20" y="${i * Z.IN / 8 + 5.200}" text-anchor="end">${i / 8}</text>`);
-    $('strips').innerHTML = strip() + strip(); $('p-ruler').innerHTML = `<svg viewBox="0 0 27 258" width="27mm" height="258mm">${r}<text class="s" x="12.500" y="5">cm</text><text class="s" transform="translate(17 15.500) rotate(90)" text-anchor="middle">${inch}</text></svg>`;
+    let r = `<path d="M.2 .2H26.800V${far + 7.8}H.2Z"/>`, i; for (i = 0; i <= far; i++) r += `<path d="M0 ${i + 4}h${i % 10 ? (i % 5 ? 3 : 4.500) : 7}"/>` + (i % 10 ? '' : `<text x="8" y="${i + 5.200}">${i / 10}</text>`); for (i = 0; i * Z.IN / 8 <= far; i++) r += `<path d="M27 ${i * Z.IN / 8 + 4}h-${i % 8 ? (i % 4 ? 2.500 : 4) : 6}"/>` + (i % 8 || !i ? '' : `<text x="20" y="${i * Z.IN / 8 + 5.200}" text-anchor="end">${i / 8}</text>`);
+    $('strips').innerHTML = strip() + strip(); $('p-ruler').innerHTML = `<svg viewBox="0 0 27 ${far + 8}" width="27mm" height="${far + 8}mm">${r}<text class="s" x="12.500" y="5">cm</text><text class="s" transform="translate(17 15.500) rotate(90)" text-anchor="middle">${inch}</text></svg>`;
   }
   $('btn-print').onclick = () => window.print();
 

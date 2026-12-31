@@ -4,7 +4,7 @@
   var SLUG = 'word-puzzle-maker';
   var store = EDU.store(SLUG), $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t, W = window.WPM;
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   var DEFAULTS = { mode: 'search', title: '', words: '', sample: true, size: 0, level: 0, seed: 7, list: true, hints: false, name: true, key: true };
   var st = load();

@@ -22,10 +22,10 @@
       f: { mode: pick(f.mode, ['marks', 'pct'], OUT ? 'pct' : 'marks'), now: str(f.now, '88', 14), w: str(f.w, '30', 14), got: str(f.got, OUT ? '170' : '28', 14), of: str(f.of, OUT ? '200' : '40', 14), max: str(f.max, OUT ? '100' : '60', 14), goal: str(f.goal, OUT ? 'A-' : '60', 6), own: str(f.own, '75', 14), pp: str(f.pp, '40', 14), po: str(f.po, '40', 14) },
       c: { mode: pick(c.mode, ['w', 'p'], 'w'), rows: Array.isArray(c.rows) ? c.rows.slice(0, PARTS).map(part) : EX.parts(), goal: str(c.goal, OUT ? 'A-' : '80', 6), own: str(c.own, '75', 14) },
       g: { wt: yes(g.wt, false), terms: Array.isArray(g.terms) && g.terms.length ? g.terms.slice(0, TERMS).map((r) => list(r).slice(0, COURSES).map(crs)) : EX.terms(), pc: str(g.pc, '', 14), pg: str(g.pg, '', 14), pw: str(g.pw, '', 14), rep: pick(g.rep, ['all', 'last', 'best'], 'all') },
-      scale: sc.length ? sc : G.SCALES.pm(), bon: [str(list(v.bon)[0], '0.5', 6), str(list(v.bon)[1], '1', 6)], rnd: yes(v.rnd, false), paper: pick(v.paper, ['a4', 'letter'], OUT && EDU.region.p ? 'letter' : 'a4'), ex: { f: yes(x.f, true), c: yes(x.c, true), g: yes(x.g, true) }
+      scale: sc.length ? sc : G.SCALES.pm(), bon: [str(list(v.bon)[0], '0.5', 6), str(list(v.bon)[1], '1', 6)], rnd: yes(v.rnd, false), paper: EDU.paper().id, ex: { f: yes(x.f, true), c: yes(x.c, true), g: yes(x.g, true) }
     };
   }
-  EDU.init({ slug: 'grade-calculator', title: 'app_title' });
+  EDU.init({ slug: 'grade-calculator', title: 'app_title', paper: OUT ? 'own' : true });
   { const w = obj(s0); S = build({ ...w, x: w.ex }); if (S.ex.c) S.c.rows = EX.parts(); if (S.ex.g) S.g.terms = EX.terms(); }
   document.body.classList.toggle('gr-in-only', !OUT);
 
@@ -192,7 +192,7 @@
   $$('#x-pre button').forEach((b) => { b.onclick = () => undoable(t('un_scale_title') + ': ' + b.textContent, () => { S.scale = G.SCALES[b.dataset.m](); const has = new Set(S.scale.map((x) => x.l)), fit = (l) => (has.has(l) ? l : has.has(l.replace(/[+-]$/, '')) ? l.replace(/[+-]$/, '') : ''); S.g.terms.forEach((T) => T.forEach((c) => { if (c.g !== '*p') c.g = fit(c.g); })); if (OUT) [S.f, S.c].forEach((v) => { if (v.goal !== 'own') v.goal = fit(v.goal) || 'A'; }); }); });
   $('x-add').onclick = () => { S.scale.push({ l: '', f: '', p: '' }); keep(); scaleTable(); $$('#x-scale tbody tr').pop().querySelector('input').focus(); };
   $('x-rnd').onchange = () => { S.rnd = $('x-rnd').checked; keep(); all(); }; [0, 1].forEach((i) => { const b = $('x-b' + (i + 1)); b.oninput = () => { S.bon[i] = b.value; flag(b, !num(b.value)); keep(); gpa(); }; });
-  function paper() { let n = $('pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); } n.textContent = '@page { size: ' + (S.paper === 'letter' ? '8.5in 11in' : 'A4') + '; margin: 14mm; }'; $('x-paper').value = S.paper; } $('x-paper').onchange = () => { S.paper = $('x-paper').value; keep(); paper(); }; $('x-paper').closest('.field').hidden = !OUT;
+  function paper() { let n = $('pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); } n.textContent = '@page { size: ' + (S.paper === 'letter' ? '8.5in 11in' : 'A4') + '; margin: 14mm; }'; $('x-paper').value = S.paper; } $('x-paper').onchange = () => { S.paper = $('x-paper').value; keep(); EDU.paper.set(S.paper); paper(); }; EDU.paper.onChange(() => { S.paper = EDU.paper().id; paper(); }); $('x-paper').closest('.field').hidden = !OUT;
 
   /* ---- on paper, as a table, as text ---- */
   const tab = (head, rows, cutRow) => el('table', {}, el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { text: h })))), el('tbody', {}, ...rows.map((r, i) => el('tr', { class: cutRow && cutRow(i) ? 'cut' : '' }, ...r.map((c) => el('td', {}, el('bdi', { text: c }))))))), needTab = (rows) => (rows && rows.length ? [el('h3', { text: t('tab_h') }), tab([t('wish'), t('need_c')], rows.map((r) => [r.goal, r.need]))] : []);

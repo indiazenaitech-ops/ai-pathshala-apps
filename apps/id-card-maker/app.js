@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var SLUG = 'id-card-maker';
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   var $ = EDU.$, $$ = EDU.$$, t = EDU.t, el = EDU.el;
   var store = EDU.store(SLUG);
 
@@ -316,6 +316,7 @@
     };
   }
   function sheetLayout() {
+    if (EDU.paper().letter) return state.orient === 'landscape' ? { cols: 2, rows: 4, cw: 86, ch: 54, gx: 8, gy: 5 } : { cols: 3, rows: 3, cw: 54, ch: 86, gx: 6, gy: 4 };        /* 18 mm shorter: 8 sideways cards */
     return state.orient === 'landscape' ? { cols: 2, rows: 5, cw: 86, ch: 54, gx: 8, gy: 3 } : { cols: 3, rows: 3, cw: 54, ch: 86, gx: 6, gy: 5 };
   }
   function printList() {
@@ -397,8 +398,8 @@
   }
 
   /* ------------------------------------------------------------ print sheet */
-  var PW = 210, PH = 296.5;
   function buildSheet(srcs) {
+    var PW = EDU.paper().w, PH = EDU.paper().h - 0.5;
     var lay = sheetLayout(), per = lay.cols * lay.rows;
     var mx = (PW - lay.cols * lay.cw - (lay.cols - 1) * lay.gx) / 2, my = (PH - lay.rows * lay.ch - (lay.rows - 1) * lay.gy) / 2;
     printRoot.textContent = '';
@@ -583,6 +584,9 @@
   syncInputs();
   render();
   EDU.onLang(render);
+  /* the tip counts the cards of an A4 sheet: 9 upright or 10 sideways; on Letter 9 or 8 */
+  function tipCards() { if (EDU.paper().letter) $('[data-i18n="tip4"]').textContent = t('tip4').replace(/\b10\b/, '8'); }
+  EDU.onLang(tipCards); tipCards();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render, function () { });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', schedule);   // web fonts arrive after the first draw
   urlToImage(store.get('logo', '')).then(function (im) { logoImg = im; logoUrl = im.src; render(); }, function () { });

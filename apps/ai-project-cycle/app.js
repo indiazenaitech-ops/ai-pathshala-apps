@@ -128,7 +128,7 @@
     return out;
   })();
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   if (!projects.length) projects.push(sampleProject(0, EDU.lang));
   var cur = find(store.get('current', null)) || projects[0];

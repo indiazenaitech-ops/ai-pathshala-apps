@@ -13,7 +13,7 @@
   var COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8', '--primary', '--accent'];
   var MAX_ROWS = 40, MAX_TX = 5000;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- money ---------------- */
   var NF0 = new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: 0 });

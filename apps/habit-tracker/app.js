@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const E = window.HabitEngine, store = EDU.store('habit-tracker'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
-  EDU.init({ slug: 'habit-tracker', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'habit-tracker', title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   const ICONS = ['💧', '🚶', '📖', '😴', '💪', '✏️', '🍎', '📵', '🧘', '💊', '🦷', '🧹', '🙏', '🎵', '💰', '🌱', '🥗', '🚭', '☀️', '⭐'], IDEAS = [['i1', '💧', 7], ['i2', '🚶', 5], ['i3', '📖', 7], ['i4', '😴', 7], ['i5', '💪', 3], ['i6', '✏️', 6], ['i7', '🍎', 7], ['i8', '📵', 7]], DAY = /^\d{4}-\d\d-\d\d$/;
   /* takes any saved or loaded data and keeps only what is a proper habit */
   const clean = (a) => (Array.isArray(a) ? a : []).filter((h) => h && typeof h === 'object' && typeof h.name === 'string' && h.name.trim()).slice(0, 100).map((h, i) => {

@@ -146,7 +146,7 @@ module.exports = async function ({ page, lang, expect, t }) {
   await visit('US'); expect((await paper()).h === 297, 'the paper is remembered');
   await page.click('#segPaper [data-v="letter"]'); await visit('GB');
   expect((await paper()).h === 297, 'Letter picked in the US, where it is the usual paper: A4 again in the United Kingdom');
-  await page.evaluate((p) => localStorage.removeItem(p + 'w_paper'), P);
+  await page.evaluate((p) => localStorage.removeItem('edu.paper'), P);
 
   await visit('GB');
   pp = await paper(); await page.click('#tab-check'); const gb = await seen(); await page.click('#tab-make');

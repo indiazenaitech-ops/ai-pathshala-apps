@@ -6,7 +6,7 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$;
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   /* ------------------------------------------------------------ constants */
   var DW = { e: 1, m: 1.5, h: 2 };          // difficulty weight

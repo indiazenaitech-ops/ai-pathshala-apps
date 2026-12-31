@@ -133,7 +133,7 @@ module.exports = async function ({ page, lang, expect }) {
   /* 10) abroad: plain receipts with the money, paper and dates of the country */
   const BY = require('../world/regions').BY, home = page.url().split('#')[0];
   const go = async (c) => {
-    await page.evaluate((r) => { localStorage.setItem('edu.region', JSON.stringify(r)); EDU.store('rent-receipt-maker').remove('form_w'); EDU.store('rent-receipt-maker').remove('sets_w'); Storage.prototype.setItem = () => {}; }, { c: BY[c].c, n: BY[c].n, cur: BY[c].cur, s: BY[c].s, d: BY[c].d, tag: BY[c].tag, tel: BY[c].tel, k: BY[c].k, p: BY[c].p });
+    await page.evaluate((r) => { localStorage.setItem('edu.region', JSON.stringify(r)); EDU.store('rent-receipt-maker').remove('form_w'); EDU.store('rent-receipt-maker').remove('sets_w'); localStorage.removeItem('edu.paper'); Storage.prototype.setItem = () => {}; }, { c: BY[c].c, n: BY[c].n, cur: BY[c].cur, s: BY[c].s, d: BY[c].d, tag: BY[c].tag, tel: BY[c].tel, k: BY[c].k, p: BY[c].p });
     await page.goto('about:blank'); await page.goto(home); await page.waitForSelector('#pages .rc', { timeout: 15000 }); await page.waitForTimeout(150);
   };
   const rcText = () => page.$$eval('#pages .rc', (r) => r.map((x) => x.textContent));

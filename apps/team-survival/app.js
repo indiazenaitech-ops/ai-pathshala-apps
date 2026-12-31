@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { el, t, $ } = EDU, D = window.DECIDE, S = EDU.store('team-survival'), ID = Array.from({ length: D.N }, (_, i) => i);
-  EDU.init({ slug: 'team-survival', title: 'app_title', waKey: 'wa_game' });
+  EDU.init({ slug: 'team-survival', title: 'app_title', waKey: 'wa_game', paper: true });
   const ICON = ['🏔️', '⛵', '🌲', '🌧️', '🔦', '🏜️', '🚀', '🍛'], PICS = [
     ['🚗', '🧥', '📱', '⛏️', '⛽', '🧣', '🔦', '💧', '🍪', '🗺️'], ['🦺', '📻', '📱', '⚓', '🚨', '💦', '💧', '✨', '⛱️', '🏊'], ['📱', '📣', '🧥', '⛺', '🔦', '💧', '🎒', '🩹', '🥜', '🧭'],
     ['📱', '🚪', '🔦', '🧣', '🩹', '💧', '📻', '🍪', '🧵', '👢'], ['💧', '💊', '🔦', '🍎', '🔋', '📻', '🏘️', '🧊', '🕯️', '⚙️'], ['💧', '⛱️', '📱', '⚠️', '👕', '🔦', '🛏️', '🥨', '🧰', '👟'],

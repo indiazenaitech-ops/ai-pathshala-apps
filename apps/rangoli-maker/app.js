@@ -16,7 +16,7 @@
   var KOLAM_TOOLS = [['kline', '➰'], ['loop', '⭕'], ['kpen', '✏️'], ['paint', '🎨'], ['kerase', '✂️']];
   var TABS = ['studio', 'kolam', 'color', 'gallery'];
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game', wide: true, paper: true });
 
   /* ---------------------------------------------------------------- state (vector data only) */
   function num(v, d) { v = +v; return isFinite(v) ? v : d; }

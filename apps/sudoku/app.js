@@ -11,7 +11,7 @@
   var LRI = String.fromCharCode(0x2066), PDI = String.fromCharCode(0x2069);   /* keeps numbers left-to-right inside Urdu */
   var iso = function (s) { return LRI + s + PDI; };
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game', paper: true });
 
   /* ------------------------------------------------------------ settings + saved game */
   function cleanSettings(s) {
@@ -588,6 +588,7 @@
   }
   function cellSize(n, per, big) {
     var side = per === 1 ? (big ? 178 : 160) : per === 2 ? (big ? 118 : 112) : (big ? 88 : 84);   /* grid side in mm on A4 */
+    if (per === 2 && EDU.paper().letter) side = (big ? 98 : 94) - (EDU.lang === 'ur' ? 6 : 0);    /* Letter is 18 mm shorter, and Urdu lines are higher */
     return (side / n).toFixed(2) + 'mm';
   }
   function buildPrint(list, per, big, key) {

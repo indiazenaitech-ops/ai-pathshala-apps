@@ -27,7 +27,7 @@
   })();
   var legendKey = '', query = '', hoverZ = 0;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   /* ---------------- helpers ---------------- */
   function lname(e) { var a = NAMES[EDU.lang]; return (a && a[e.z - 1]) || e.name; }

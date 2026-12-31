@@ -68,7 +68,7 @@
   var imgRec = { logo: store.get('logo', null), photo: store.get('photo', null) };
   var imgEl = { logo: null, photo: null };
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: 'print' });        // the words stay: "A4 print" is the shape of the picture file
 
   var canvas = $('#poster');
   var rev = 0, lastLayout = null, previewScale = 1;
@@ -669,7 +669,7 @@
   var printReady = false;   /* true while #printImg holds a fresh full-size poster made by the Print button */
   function pageCss(sz, sel) {
     return sz.print
-      ? '@page { size: ' + sz.print + ' portrait; margin: 0; } ' + sel + ' { width: 100%; height: 100vh; object-fit: contain; }'
+      ? '@page { size: ' + (EDU.paper().letter ? (sz.print === 'A5' ? EDU.paper().half : EDU.paper()).css : sz.print + ' portrait') + '; margin: 0; } ' + sel + ' { width: 100%; height: 100vh; object-fit: contain; }'
       : '@page { margin: 10mm; } ' + sel + ' { width: 100%; max-height: 95vh; object-fit: contain; }';
   }
   /* printing from the browser menu (not our button): print a copy of the preview instead of a blank page */

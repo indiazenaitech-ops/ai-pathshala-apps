@@ -51,7 +51,7 @@
     .reset-row { margin-top: 16px; }
     [hidden] { display: none !important; }
 
-    /* ---------- print: only the A4 sheets ---------- */
+    /* ---------- print: only the sheets ---------- */
     #printRoot { display: none; }
     @page { size: A4 portrait; margin: 0; }
     @media print {
@@ -62,11 +62,11 @@
       html, body, #app { direction: ltr; }
     }
     /* the sheet is a fixed drawing in millimetres, so physical left/top are intended here */
-    .pg { position: relative; width: 210mm; height: 296.5mm; overflow: hidden; background: #fff; direction: ltr; break-after: page; page-break-after: always; }
+    .pg { position: relative; width: var(--paper-w); height: calc(var(--paper-h) - .5mm); overflow: hidden; background: #fff; direction: ltr; break-after: page; page-break-after: always; }
     .pg:last-child { break-after: auto; page-break-after: auto; }
     .pg .slot { position: absolute; overflow: hidden; }
     .pg .slot img { width: 100%; height: 100%; display: block; }
-    .pg .marks { position: absolute; top: 0; left: 0; width: 210mm; height: 296.5mm; pointer-events: none; }
+    .pg .marks { position: absolute; top: 0; left: 0; width: var(--paper-w); height: calc(var(--paper-h) - .5mm); pointer-events: none; }
     /* phones: the card and its buttons on one screen */
     @media screen and (max-width: 860px) { .stage-box { padding: 10px; } .stage-box canvas { max-height: max(230px, calc(var(--edu-h) - 420px)); width: auto; } }
   </style>

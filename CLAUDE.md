@@ -308,6 +308,7 @@ node tools/tests/_late.check.js             # what arrives a moment later still 
 node tools/tests/_access.check.js           # screen readers and keys: every tool and main page (--part 1/2 and 2/2 at once, --only apps/chess/; the live site: --base https://apnipathshala.ai/)
 node tools/tests/_words.check.js            # no word runs out of its button (Tamil and Malayalam; --lang, --only)
 node tools/tests/_print_help.check.js       # the help prints where it was written
+node tools/tests/_paper.check.js --part 1/3 # every tool that prints, on US Letter: size, pages, nothing cut off (2/3 and 3/3 at once; --lang ur; --against <old folder> = A4 unchanged; --turn = the paper changed just before printing)
 node tools/tests/_back.check.js             # Back leads out of our pages
 node tools/tests/_layout.check.js           # no page wider than the screen, headline clear of the icons (12 languages)
 node tools/tests/_world.check.js --part us  # the tools as a visitor from another country sees them (us, de, gb, jp, page, ask, sums, use)

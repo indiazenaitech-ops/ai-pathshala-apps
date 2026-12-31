@@ -19,7 +19,7 @@
 
   /* on a wide screen the paper stays beside every part of the form, so it is no part of its own there */
   if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.getElementById('previewCol').removeAttribute('data-edu-view');
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- small helpers ---------------- */
   function pad(n, len) { n = String(n); while (n.length < (len || 2)) n = '0' + n; return n; }

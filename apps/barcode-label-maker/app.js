@@ -6,7 +6,7 @@
   'use strict';
   var SLUG = 'barcode-label-maker';
   var store = EDU.store(SLUG);
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   var $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t;
   var B = window.BARCODE, Q = window.QRGen;
   var PX_MM = 96 / 25.4;
@@ -17,7 +17,12 @@
     a4_24: { page: 'a4', pageW: 210, pageH: 297, w: 70, h: 37, cols: 3, rows: 8, top: 0.5, left: 0, gx: 0, gy: 0 },
     roll: { page: 'roll', pageW: 102, pageH: 25, w: 50, h: 25, cols: 2, rows: 1, top: 0, left: 0, gx: 2, gy: 0 }
   };
-  var CUSTOM_DEF = { page: 'a4', w: 48.5, h: 25.4, cols: 4, rows: 10, top: 21.5, left: 8, gx: 0, gy: 0 };
+  /* the same two buttons on Letter paper (EDU.paper): the common sheets there, 30 labels of 2 5/8 x 1 in and 10 labels of 4 x 2 in, half an inch free at the top (Avery 5160 and 5163 and all that are cut like them) */
+  var LETTER = {
+    a4_65: { page: 'a4', pageW: 215.9, pageH: 279.4, w: 66.675, h: 25.4, cols: 3, rows: 10, top: 12.7, left: 4.7625, gx: 3.175, gy: 0 },
+    a4_24: { page: 'a4', pageW: 215.9, pageH: 279.4, w: 101.6, h: 50.8, cols: 2, rows: 5, top: 12.7, left: 3.96875, gx: 4.7625, gy: 0 }
+  };
+  var CUSTOM_DEF = EDU.paper().letter ? { page: 'a4', w: 44.5, h: 12.7, cols: 4, rows: 20, top: 12.7, left: 7.6, gx: 7.6, gy: 0 } : { page: 'a4', w: 48.5, h: 25.4, cols: 4, rows: 10, top: 21.5, left: 8, gx: 0, gy: 0 };
 
   var RICE = EDU.abroad ? 'Long Grain Rice' : 'Basmati Rice Premium', TEA = EDU.abroad ? ['MT-250-MINT', 'Mint Tea'] : ['MT-250-ELAICHI', 'Masala Tea Elaichi'];
   function sampleItems() {
@@ -184,7 +189,7 @@
   /* ---------------- sheet geometry ---------------- */
   function geom() {
     var p = S.sheet.preset;
-    if (PRESETS[p]) return Object.assign({ id: p }, PRESETS[p]);
+    if (PRESETS[p]) return Object.assign({ id: p }, EDU.paper().letter && LETTER[p] || PRESETS[p]);
     var c = S.sheet.custom;
     var g = { id: 'custom', page: c.page, w: num(c.w, 10, 200, 40), h: num(c.h, 8, 280, 25), cols: Math.round(num(c.cols, 1, 12, 1)), rows: Math.round(num(c.rows, 1, 40, 1)),
       top: num(c.top, 0, 60, 0), left: num(c.left, 0, 60, 0), gx: num(c.gx, 0, 30, 0), gy: num(c.gy, 0, 30, 0) };
@@ -192,7 +197,7 @@
       g.rows = 1;
       g.pageW = Math.round((g.left * 2 + g.cols * g.w + (g.cols - 1) * g.gx) * 10) / 10;
       g.pageH = Math.round((g.top * 2 + g.h) * 10) / 10;
-    } else { g.pageW = 210; g.pageH = 297; }
+    } else { g.pageW = EDU.paper().w; g.pageH = EDU.paper().h; }
     return g;
   }
   function perPage(g) { return g.cols * g.rows; }
@@ -421,6 +426,11 @@
   }
 
   /* presets and custom size */
+  function presetNames() {
+    if (!EDU.paper().letter) return; var en = EDU.lang === 'en';
+    $('#preset-a4_65').textContent = t('preset_65').replace('65', '30').replace('38 × 21 mm', en ? '2⅝ × 1 in' : '67 × 25 mm');
+    $('#preset-a4_24').textContent = t('preset_24').replace('24', '10').replace('70 × 37 mm', en ? '4 × 2 in' : '102 × 51 mm');
+  }
   $$('[data-preset]').forEach(function (b) {
     b.addEventListener('click', function () { S.sheet.preset = b.getAttribute('data-preset'); save(); fillSheetForm(); renderPreview(); renderSheet(); });
   });
@@ -551,7 +561,7 @@
   });
 
   /* ---------------- start ---------------- */
-  function renderAll() { fillEditor(); fillCommon(); fillSheetForm(); renderEditor(); renderPreview(); renderSheet(); }
+  function renderAll() { presetNames(); fillEditor(); fillCommon(); fillSheetForm(); renderEditor(); renderPreview(); renderSheet(); }
   EDU.onLang(renderAll);
   var rz = null;
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { renderPreview(); renderSheet(); }, 200); });
