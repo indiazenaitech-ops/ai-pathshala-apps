@@ -243,4 +243,8 @@ module.exports = {
   'spider-freecell': 'Spider Solitaire and FreeCell: Every Deal Can Be Won',
   'tithi-panchang': 'Panchang Today by City: Tithi, Ekadashi Dates, Moonrise',
   'morse-code': 'Morse Code Translator with Sound, Plus Text to Binary',
+  'reasoning-practice': 'Aptitude Test Practice: Logical Reasoning with Solutions',
+  'mic-camera-test': 'Mic Test, Webcam Test and Keyboard Tester Online',
+  'citation-maker': 'Citation Generator: APA, MLA, Chicago, Harvard, IEEE',
+  'photo-date-stamp': 'Add Date, Time and GPS Location to Photos: Many at Once',
 };

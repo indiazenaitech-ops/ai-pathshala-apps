@@ -1,4 +1,4 @@
-# App list (249)
+# App list (253)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -88,12 +88,14 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔎 | [Ask Your Notes (AI Search)](https://apnipathshala.ai/apps/ask-your-notes/) | study-skills | all | Ask a question about your notes or a PDF in any language and see the exact paragraphs that answer it. AI runs on your device. |
 | 🙋 | [Attendance Calculator](https://apnipathshala.ai/apps/attendance-calculator/) | study-skills | all | Your attendance %, classes you must attend to reach 75%, classes you can still miss, subject-wise tracking and a term planner. |
 | 🎓 | [CGPA & Percentage Calculator](https://apnipathshala.ai/apps/cgpa-percentage-calculator/) | study-skills | all | CGPA to percentage, grades from marks, SGPA and CGPA from credits, 4.0 GPA bands, best-of-five and the marks you need in the final. Offline. |
+| 📚 | [Citation & Reference Maker](https://apnipathshala.ai/apps/citation-maker/) | study-skills | 6-12 | Make references in APA, MLA, Chicago, Harvard, IEEE or Vancouver style. Copy them with italics or save the list for Word. |
 | 📝 | [Essay & Word Counter](https://apnipathshala.ai/apps/word-counter/) | study-skills | 6-12 | Live word, character and sentence counts in any Indian language, with exam word-limit bars, long-sentence checks and format guides. |
 | 📆 | [Exam Study Planner](https://apnipathshala.ai/apps/study-planner/) | study-skills | 6-12 | Turn your date sheet into a day-by-day revision plan: weighted chapters, Pomodoro breaks, 2 revision rounds, light days, progress. |
 | 📇 | [Flashcards](https://apnipathshala.ai/apps/flashcards/) | study-skills | all | Make flashcard decks and remember them with spaced repetition, a typing quiz and a match game. Share on WhatsApp, print. |
 | 💯 | [Grade and Final Exam Calculator](https://apnipathshala.ai/apps/grade-calculator/) | study-skills | 6-12 | What you need in the final exam to pass or to reach your total, subject totals from marks and weights, and your GPA with credits. |
 | 🧠 | [Mind Map Maker](https://apnipathshala.ai/apps/mind-map/) | study-skills | 4-12 | Make colourful mind maps for notes, revision, essays and projects. Templates, outline view, PNG, print. Works offline. |
 | 📝 | [OMR Sheet Maker & Practice](https://apnipathshala.ai/apps/omr-sheet-maker/) | study-skills | 6-12 | Print an A4 OMR bubble sheet (5 to 300 questions, NEET/JEE/SSC presets), practise on screen with a timer, and score with negative marking. |
+| 🧩 | [Reasoning and Aptitude Practice](https://apnipathshala.ai/apps/reasoning-practice/) | study-skills | all | Reasoning and aptitude questions with hints and full solutions, timed tests with negative marking, and sheets to print. |
 | ⌨️ | [Typing Tutor](https://apnipathshala.ai/apps/typing-tutor/) | study-skills | 3-12 | Learn touch typing with colour-coded fingers, live speed and accuracy, stars for every lesson and practice in 12 Indian languages. |
 | 🙈 | [Face Blur for Safe Sharing](https://apnipathshala.ai/apps/face-blur/) | digital-safety | all | AI finds every face in a photo and hides it (blur, pixels, black box, emoji). Checks hidden GPS too. Nothing is uploaded. |
 | 🕵️ | [Fake News Detective](https://apnipathshala.ai/apps/fake-news-detective/) | digital-safety | 6-12 | Judge forwards, posts and videos as reliable, fake or verify-first, learn the red flags, check any message and find fact-check sources. |
@@ -108,9 +110,11 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💼 | [Invoice & Bill Maker](https://apnipathshala.ai/apps/invoice-maker/) | business | all | Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open. |
 | 🔤 | [Kruti Dev - Unicode Converter](https://apnipathshala.ai/apps/krutidev-unicode/) | business | all | Convert Kruti Dev 010 typing to Unicode Hindi and back, for Hindi, Marathi and Sanskrit. Your text never leaves your device. |
 | 📊 | [Live Poll & Voting](https://apnipathshala.ai/apps/live-poll/) | business | all | Run a live poll on the big screen. People vote on phones with a code or QR, no account. Live bar chart, CSV. Free. |
+| 💻 | [Mic, Camera & Keyboard Test](https://apnipathshala.ai/apps/mic-camera-test/) | business | all | One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen. |
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
 | 📃 | [Offer & Experience Letter Maker](https://apnipathshala.ai/apps/hr-letter-maker/) | business | all | Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF. |
 | 📑 | [PDF Merge, Split & Organise](https://apnipathshala.ai/apps/pdf-merge-split/) | business | all | Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or KYC watermarks. Files never leave your device. |
+| 📍 | [Photo with Date & Place Stamp](https://apnipathshala.ai/apps/photo-date-stamp/) | business | all | Stamp date, time, GPS place, plus code and your own lines on up to 100 photos at once. Typed words are marked as typed. |
 | 📝 | [Quotation Maker](https://apnipathshala.ai/apps/quotation-maker/) | business | all | Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you. |
 | 🏠 | [Rent Receipt Maker (HRA)](https://apnipathshala.ai/apps/rent-receipt-maker/) | business | all | Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator. |
 | 🍽️ | [Restaurant Menu Card Maker](https://apnipathshala.ai/apps/menu-card-maker/) | business | all | Printed menu cards, WhatsApp status menu images and Scan-for-menu posters with FSSAI veg marks and a UPI Scan & Pay QR. Nothing is uploaded. |

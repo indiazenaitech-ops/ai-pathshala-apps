@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="business" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mic Test, Camera Test and Keyboard Test Online</title>
+  <meta name="description" content="One button shows whether microphone, camera and speaker work, with the next step when they do not. Also tests the keyboard and the screen. Nothing is sent.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .mc { max-width: 1000px; margin-inline: auto; } .mc [hidden] { display: none !important; } .mc p { margin: 0; } .mc .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .mc-p { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; } .mc-p > * { min-width: 0; }
+    .mc-say { font-size: 1.25rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; } .mc h2.mc-say { margin: 0; } :root[lang="ur"] .mc-say { line-height: 1.85; }
+    .mc-say.ok { color: var(--success); } .mc-say.bad { color: var(--warning); }
+    .mc-do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .mc-do .btn { min-height: 46px; } .mc-do .field { flex: 1 1 100%; } .mc-main { width: 100%; }
+    .mc select { width: 100%; min-width: 0; min-height: 44px; }
+    @media (min-width: 900px) { .mc-two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; } .mc-main { width: auto; min-width: 260px; } .mc-do .field { flex: 0 1 340px; } }
+
+    /* the picture of the camera */
+    .mc-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; }
+    .mc-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .mc-stage video.mirror { transform: scaleX(-1); }
+    .mc-stage .off { font-size: 3.4rem; opacity: .35; filter: grayscale(1); } .mc-stage.on .off { display: none; }
+    @media (max-width: 899px) { #q-stage:not(.on) { display: none; } .mc-stage { max-height: 34vh; width: 100%; } }
+
+    /* the three rows of the quick check */
+    .mc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .mc-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 30px; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .mc-row > .ic { font-size: 1.5rem; line-height: 1; text-align: center; } .mc-row b { display: block; } .mc-row .tx { color: var(--muted); overflow-wrap: anywhere; } .mc-row[data-s="ok"] .tx, .mc-row[data-s="bad"] .tx { color: var(--text); }
+    .mc-row .mk { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 1rem/1 system-ui, sans-serif; border: 2px dashed color-mix(in srgb, var(--text) 30%, transparent); } .mc-row .mk::before { content: ""; }
+    .mc-row[data-s="ok"] { border-color: color-mix(in srgb, var(--success) 55%, transparent); } .mc-row[data-s="ok"] .mk { background: var(--success-soft); color: var(--success); border: 2px solid var(--success); } .mc-row[data-s="ok"] .mk::before { content: "\2713"; }
+    .mc-row[data-s="bad"] { border-color: color-mix(in srgb, var(--warning) 60%, transparent); } .mc-row[data-s="bad"] .mk { background: var(--warning-soft); color: var(--warning); border: 2px solid var(--warning); } .mc-row[data-s="bad"] .mk::before { content: "!"; }
+    .mc-row .wide { grid-column: 2 / -1; } .mc-row .mc-do { margin-top: 4px; } .mc-row .mc-do .btn { min-height: 42px; flex: 1 1 auto; }
+    /* before the first check the rows are only a list of what will be checked: short, so that the start button stands on the first screen of a small phone */
+    @media (max-width: 899px) { .mc-rows.new .mc-row { align-content: center; padding-block: 8px; } .mc-rows.new .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+    @media (min-width: 560px) and (max-width: 899px) { .mc-rows.new { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .mc-bar { height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--text) 14%, transparent); direction: ltr; } .mc-bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--success); }
+    .mc-bar i[data-z="0"] { background: var(--info); } .mc-bar i[data-z="2"] { background: var(--danger); }
+
+    /* what to do when something fails */
+    .mc-fix { display: grid; gap: 8px; } .mc-fix h3 { margin: 0; font-size: 1.02rem; } .mc-fix ul { margin: 0; padding-inline-start: 1.2em; } .mc-fix li { overflow-wrap: anywhere; } .mc-fix li + li { margin-top: 5px; } .mc-fix .path { font-weight: 700; unicode-bidi: isolate; } .mc-fix .btn { justify-self: start; min-height: 44px; }
+
+    /* loudness */
+    .mc-cv { display: block; width: 100%; height: 84px; border-radius: 12px; background: var(--surface-2); }
+    .mc-z { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; direction: ltr; padding-top: 12px; } .mc-z span { text-align: center; font-weight: 700; font-size: .9rem; line-height: 1.25; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border); color: var(--muted); overflow-wrap: anywhere; unicode-bidi: plaintext; }
+    :root[lang="ur"] .mc-z span { line-height: 1.8; } .mc-z span.on { color: var(--text); } .mc-z .z0.on { background: var(--info-soft); border-color: var(--info); } .mc-z .z1.on { background: var(--success-soft); border-color: var(--success); } .mc-z .z2.on { background: var(--danger-soft); border-color: var(--danger); }
+    .mc-z .at { position: absolute; top: 0; left: -7px; right: -7px; height: 10px; overflow: hidden; pointer-events: none; } /* the pointer is as wide as the scale and slides: outside this box it would make the whole page wider */
+    .mc-z i { position: absolute; top: 0; left: 7px; right: 7px; height: 10px; } .mc-z i::before { content: ""; position: absolute; left: -7px; border: 7px solid transparent; border-top: 9px solid var(--text); }
+
+    /* small facts beside each other */
+    .mc-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0; } .mc-nums div { background: var(--surface-2); border-radius: 12px; padding: 8px 12px; min-width: 0; } .mc-nums dt { color: var(--muted); font-size: .86rem; } .mc-nums dd { margin: 0; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+    /* speaker */
+    .mc-snd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; direction: ltr; } .mc-snd .btn { flex-direction: column; min-height: 104px; padding: 8px 4px; gap: 4px; font-size: 1rem; white-space: normal; line-height: 1.25; unicode-bidi: plaintext; position: relative; } .mc-snd .btn .ic { font-size: 1.9rem; line-height: 1.1; } .mc-snd .btn .fl { transform: scaleX(-1); }
+    .mc-snd .btn.play { border-color: var(--primary); background: var(--primary-soft); color: var(--text); } .mc-snd .btn::after { position: absolute; top: 6px; inset-inline-end: 8px; font-weight: 800; } .mc-snd .btn[data-a="yes"]::after { content: "\2713"; color: var(--success); } .mc-snd .btn[data-a="none"]::after, .mc-snd .btn[data-a="other"]::after { content: "!"; color: var(--warning); }
+    .mc-q { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); } .mc-q .btn { flex: 1 1 auto; }
+
+    /* keyboard */
+    .mc-kb { position: relative; direction: ltr; width: 100%; margin-block: 6px; border-radius: 12px; outline-offset: 5px; user-select: none; -webkit-user-select: none; }
+    .mc-kb span { position: absolute; padding: 1.5px; font-size: clamp(9.5px, 1.35vw, 14px); font-weight: 600; } .mc-kb span i { display: grid; place-items: center; height: 100%; font-style: normal; border-radius: 6px; background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); overflow: hidden; white-space: nowrap; color: var(--text); }
+    .mc-kb .was i { background: var(--success-soft); border-color: var(--success); color: var(--success); } .mc-kb .down i { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    @media (max-width: 699px) { .mc-kb span { padding: 1px; font-size: 10px; letter-spacing: -.02em; } .mc-kb span i { border-radius: 4px; } }
+    .mc-tick { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; } .mc-tick .check { min-height: 42px; } .mc-tick input { width: 22px; height: 22px; accent-color: var(--primary); }
+
+    /* screen */
+    .mc-scr { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; } .mc-scr .card { display: grid; gap: 10px; } .mc-scr h2 { margin: 0; font-size: 1.15rem; }
+    .mc-cols { display: grid; grid-template-columns: repeat(6, 1fr); height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .mc-over { position: fixed; inset: 0; z-index: 2000; touch-action: none; overscroll-behavior: contain; user-select: none; -webkit-user-select: none; cursor: none; } .mc-over.touch { background: var(--bg); cursor: crosshair; } .mc-over canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+    .mc-over p { position: absolute; inset-inline: 16px; bottom: 12vh; margin: 0 auto; max-width: 440px; text-align: center; font-weight: 700; padding: 10px 16px; border-radius: 12px; background: #000c; color: #fff; transition: opacity .4s; } .mc-over p.away { opacity: 0; }
+    .mc-hud { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 8px; justify-items: center; text-align: center; padding: 14px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); color: var(--text); max-width: 88vw; } .mc-hud b { font-size: 1.3rem; } .mc-over.busy .mc-hud { pointer-events: none; opacity: .75; }
+
+    /* the result to copy */
+    .mc-rep { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .mc-rep summary { cursor: pointer; padding: 9px 0; font-weight: 600; } .mc-rep pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; font-size: .93rem; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); unicode-bidi: plaintext; }
+    @media print { .mc .edu-view-off, .mc .mc-do, .mc .mc-tick { display: none !important; } }
+    .help { margin-top: 18px; } .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; } .tips { margin: 10px 0 0; padding-inline-start: 1.2em; } .tips li + li { margin-top: 6px; }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/mic-camera-test/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/mic-camera-test/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/mic-camera-test/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/mic-camera-test/","hi":"https://apnipathshala.ai/hi/apps/mic-camera-test/","bn":"https://apnipathshala.ai/bn/apps/mic-camera-test/","mr":"https://apnipathshala.ai/mr/apps/mic-camera-test/","gu":"https://apnipathshala.ai/gu/apps/mic-camera-test/","pa":"https://apnipathshala.ai/pa/apps/mic-camera-test/","or":"https://apnipathshala.ai/or/apps/mic-camera-test/","ta":"https://apnipathshala.ai/ta/apps/mic-camera-test/","te":"https://apnipathshala.ai/te/apps/mic-camera-test/","kn":"https://apnipathshala.ai/kn/apps/mic-camera-test/","ml":"https://apnipathshala.ai/ml/apps/mic-camera-test/","ur":"https://apnipathshala.ai/ur/apps/mic-camera-test/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/mic-camera-test/">
+  <meta property="og:title" content="Mic Test, Camera Test and Keyboard Test Online">
+  <meta property="og:description" content="One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mic Test, Camera Test and Keyboard Test Online">
+  <meta name="twitter:description" content="One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mic, Camera & Keyboard Test","alternateName":"माइक, कैमरा और कीबोर्ड टेस्ट","url":"https://apnipathshala.ai/apps/mic-camera-test/","description":"One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Work & business","item":"https://apnipathshala.ai/free/business-tools/"},{"@type":"ListItem","position":3,"name":"Mic, Camera & Keyboard Test","item":"https://apnipathshala.ai/apps/mic-camera-test/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app" data-edu-views="wide">
+<h1 class="edu-static-title" id="edu-static-title">Mic, Camera &amp; Keyboard Test</h1>
+    <p class="edu-intro" data-i18n="intro">Press one button and see whether microphone, camera and speaker work. You can test the keyboard and the screen too.</p>
+    <div class="mc">
+
+      <section class="card mc-p mc-two" id="p-all" data-edu-view="p_all">
+        <div class="mc-stage" id="q-stage"><span class="off" aria-hidden="true">📷</span><video id="q-v" muted playsinline autoplay data-i18n-aria-label="camera_label" aria-label="Camera"></video></div>
+        <div class="mc-p"><h2 class="mc-say"><span id="q-h" role="status">Do your microphone, camera and speaker work?</span></h2>
+        <ul class="mc-rows new" id="q-rows">
+          <li class="mc-row" id="q-mic" data-s=""><span class="ic" aria-hidden="true">🎤</span><span><b data-i18n="mic_label">Microphone</b><span class="tx" id="q-mic-t">Not checked yet</span></span><span class="mk" aria-hidden="true"></span><div class="mc-bar wide" id="q-bar" hidden aria-hidden="true"><i></i></div></li>
+          <li class="mc-row" id="q-cam" data-s=""><span class="ic" aria-hidden="true">📷</span><span><b data-i18n="camera_label">Camera</b><span class="tx" id="q-cam-t">Not checked yet</span></span><span class="mk" aria-hidden="true"></span></li>
+          <li class="mc-row" id="q-spk" data-s=""><span class="ic" aria-hidden="true">🔊</span><span><b data-i18n="spk">Speaker</b><span class="tx" id="q-spk-t">Not checked yet</span></span><span class="mk" aria-hidden="true"></span>
+            <div class="mc-do wide" id="q-spk-b" hidden><button class="btn" type="button" id="q-play" data-i18n="b_spk">Play a sound</button><button class="btn" type="button" id="q-yes" data-i18n="yes" hidden>Yes</button><button class="btn" type="button" id="q-no" data-i18n="no" hidden>No</button></div></li>
+        </ul>
+        <div class="mc-fix callout warning" id="q-fix" hidden></div>
+        <div class="mc-do"><button class="btn btn-primary btn-lg mc-main" type="button" id="q-go">Start the check</button></div>
+        <p class="muted small" id="q-note"></p></div>
+      </section>
+
+      <section class="card mc-p" id="p-mic" data-edu-view="mic_label">
+        <h2 class="sr" data-i18n="mic_label">Microphone</h2>
+        <p class="mc-say" id="m-say" role="status"></p>
+        <canvas class="mc-cv" id="m-cv" aria-hidden="true"></canvas>
+        <div class="mc-z" id="m-z" aria-hidden="true"><b class="at"><i id="m-at"></i></b><span class="z0" data-i18n="z_low">Very quiet</span><span class="z1" data-i18n="z_ok">Good</span><span class="z2" data-i18n="z_high">Very loud</span></div>
+        <label class="field" id="m-devf" hidden><span data-i18n="w_mic">Which microphone?</span><select id="m-dev" class="no-i18n"></select></label>
+        <div class="mc-do"><button class="btn btn-lg mc-main" type="button" id="m-rec" hidden data-i18n="rec">Record 5 seconds</button><button class="btn btn-primary btn-lg mc-main" type="button" id="m-again" hidden data-i18n="rec_again">Listen again</button><button class="btn btn-primary btn-lg mc-main" type="button" id="m-go">Turn on the microphone</button></div>
+        <div class="progress" id="m-prog" hidden aria-hidden="true"><span></span></div>
+        <p id="m-rect" role="status" hidden></p>
+        <div class="mc-fix callout warning" id="m-fix" hidden></div>
+        <p class="muted small" id="m-note"></p>
+      </section>
+
+      <section class="card mc-p mc-two" id="p-camera" data-edu-view="camera_label">
+        <div class="mc-stage" id="c-stage"><span class="off" aria-hidden="true">📷</span><video id="c-v" muted playsinline autoplay data-i18n-aria-label="camera_label" aria-label="Camera"></video></div>
+        <div class="mc-p"><h2 class="sr" data-i18n="camera_label">Camera</h2>
+        <p class="mc-say" id="c-say" role="status"></p>
+        <dl class="mc-nums" id="c-nums" hidden><div><dt data-i18n="c_size">Picture size</dt><dd class="no-i18n" id="c-size" dir="ltr">–</dd></div><div><dt data-i18n="c_fps">Pictures per second</dt><dd class="no-i18n" id="c-fps">–</dd></div></dl>
+        <p class="callout" id="c-tip" role="status" hidden></p>
+        <label class="field" id="c-devf" hidden><span data-i18n="w_cam">Which camera?</span><select id="c-dev" class="no-i18n"></select></label>
+        <div class="mc-do"><button class="btn btn-primary btn-lg mc-main" type="button" id="c-go">Turn on the camera</button></div>
+        <div class="mc-tick"><label class="check"><input type="checkbox" id="c-mir" checked><span data-i18n="mirror">Show as in a mirror</span></label></div>
+        <div class="mc-fix callout warning" id="c-fix" hidden></div>
+        <p class="muted small" id="c-note"></p></div>
+      </section>
+
+      <section class="card mc-p" id="p-sound" data-edu-view="spk">
+        <h2 class="sr" data-i18n="spk">Speaker</h2>
+        <p id="s-note" data-i18n="s_note">Turn the volume down first. Play a sound, then turn the volume up slowly.</p>
+        <div class="mc-snd" id="s-btns"><button class="btn" type="button" data-k="l"><span class="ic fl" aria-hidden="true">🔊</span><span data-i18n="pos_l">Left</span></button><button class="btn" type="button" data-k="b"><span class="ic" aria-hidden="true">🎧</span><span data-i18n="pr_both">Both</span></button><button class="btn" type="button" data-k="r"><span class="ic" aria-hidden="true">🔊</span><span data-i18n="pos_r">Right</span></button></div>
+        <div class="mc-q" id="s-q" hidden><b id="s-qt" role="status"></b><div class="mc-do"><button class="btn" type="button" data-a="yes" data-i18n="yes">Yes</button><button class="btn" type="button" data-a="other" id="s-other" data-i18n="a_other">From the other side</button><button class="btn" type="button" data-a="none" data-i18n="a_none">I heard nothing</button></div><p class="muted small" id="s-mono" hidden data-i18n="s_mono">Many phones play left and right through one speaker. Put on headphones for this test.</p></div>
+        <p class="callout warning" id="s-swap" role="status" hidden data-i18n="s_swap">Left and right are swapped. Turn the headset round or check the cables.</p>
+        <div class="mc-fix callout warning" id="s-fix" hidden></div>
+        <label class="field" id="s-devf" hidden><span data-i18n="w_out">Which speaker?</span><select id="s-dev" class="no-i18n"></select></label>
+        <div class="mc-do"><button class="btn btn-lg" type="button" id="s-sweep"><span aria-hidden="true">📈</span> <span id="s-sweep-t">Rising tone</span></button></div>
+        <p class="muted small" data-i18n="s_sweep">The tone starts very low and goes very high. Small speakers cannot play all of it. This is not a hearing test.</p>
+      </section>
+
+      <section class="card mc-p" id="p-keys" data-edu-view="keys_title">
+        <h2 class="sr" data-i18n="keys_title">Keyboard</h2>
+        <div class="callout mc-do" id="k-phone" hidden><span data-i18n="k_touch">No keyboard? Test the touch screen instead.</span><button class="btn" type="button" id="k-touch" data-i18n="t_h">Touch test</button></div>
+        <p id="k-note" data-i18n="k_note">Press every key once. Keys that work stay marked.</p>
+        <div class="mc-kb no-i18n" id="kb" tabindex="0" role="application" data-i18n-aria-label="keys_title" aria-label="Keyboard" aria-describedby="k-note k-esc"></div>
+        <p class="sr no-i18n" id="k-live" role="status"></p>
+        <dl class="mc-nums"><div><dt data-i18n="k_n">Working keys</dt><dd class="no-i18n" id="k-n">0</dd></div><div><dt data-i18n="k_last">Last key</dt><dd class="no-i18n" id="k-last">–</dd></div><div><dt data-i18n="k_held">Held now</dt><dd class="no-i18n" id="k-held">–</dd></div><div><dt data-i18n="k_rep">Repeats</dt><dd class="no-i18n" id="k-rep">0</dd></div><div id="k-othb" hidden><dt data-i18n="k_other">Other keys</dt><dd class="no-i18n" id="k-oth"></dd></div></dl>
+        <div class="mc-tick"><label class="check" id="k-padl"><input type="checkbox" id="k-pad"><span data-i18n="k_num">Number pad</span></label><label class="check"><input type="checkbox" id="k-iso"><span data-i18n="k_tall">Tall Enter key</span></label><button class="btn" type="button" id="k-reset" data-i18n="reset">Reset</button></div>
+        <p class="muted small" id="k-esc" data-i18n="k_esc">To leave the keyboard picture without a mouse, press Esc twice.</p>
+        <p class="muted small" data-i18n="k_never">Fn, the power key and some special keys never reach a web page. Print Screen and the volume keys only sometimes do. That is not a fault.</p>
+      </section>
+
+      <div class="mc-scr" id="p-screen" data-edu-view="mode_screen">
+        <section class="card"><h2 data-i18n="d_h">Find dead pixels</h2><div class="mc-cols" id="d-cols" aria-hidden="true"></div><p data-i18n="d_note">Wipe the screen first. Then look for dots that do not match the colour.</p><div class="mc-do"><button class="btn btn-primary btn-lg mc-main" type="button" id="d-go" data-i18n="d_start">Show the colours</button></div><p class="muted small" data-i18n="d_ex">A dark dot on white is usually a dead pixel. A bright dot on black is usually a stuck pixel, and that can sometimes recover.</p></section>
+        <section class="card"><h2 data-i18n="t_h">Touch test</h2><p data-i18n="t_note">Colour the whole screen with your finger. Where no colour appears, the screen may not react to touch.</p><p id="t-res" role="status" class="mc-say" hidden></p><div class="mc-do"><button class="btn btn-primary btn-lg mc-main" type="button" id="t-go" data-i18n="t_start">Start the touch test</button></div><p class="muted small" data-i18n="t_sight">For these two tests you need to see the screen.</p></section>
+      </div>
+
+      <section class="card mc-rep" id="rep" hidden>
+        <div class="mc-do"><button class="btn mc-main" type="button" id="rep-copy"><span aria-hidden="true">📋</span> <span data-i18n="rep_copy">Copy the result for the help desk</span></button></div>
+        <details id="rep-d"><summary data-i18n="rep_what">What is in it?</summary><pre class="no-i18n" id="rep-t"></pre></details>
+      </section>
+    </div>
+
+    <details class="card help">
+      <summary><strong data-i18n="how_h">How to use and tips</strong></summary>
+      <ul class="tips"><li data-i18n="tip1">Do the quick check about ten minutes before the call. Then there is time to repair something.</li><li data-i18n="tip2">Close this page before the call. Some computers give the camera to one program only.</li><li data-i18n="tip3">In the meeting program, choose the same microphone, camera and speaker as here.</li><li data-i18n="tip4">The page listens the way a call does: the browser removes some noise and evens out the loudness.</li><li data-i18n="tip5">Device names appear only after you allow access. The result you copy contains these names, your browser and your system.</li><li data-i18n="tip6">The page checks only this device. It does not test your internet connection.</li></ul>
+    </details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Mic, Camera &amp; Keyboard Test</h2>
+    <p>One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Mic, Camera &amp; Keyboard Test free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../ab-test-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🆎"><img src="../../shared/img/app3d/ab-test-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>A/B Test Calculator</span></a></li>
+      <li><a href="../hr-letter-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📃"><img src="../../shared/img/app3d/hr-letter-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Offer &amp; Experience Letter Maker</span></a></li>
+      <li><a href="../rent-receipt-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🏠"><img src="../../shared/img/app3d/rent-receipt-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Rent Receipt Maker">Rent Receipt Maker (HRA)</span></a></li>
+      <li><a href="../cash-counter/"><span class="ic i3d" aria-hidden="true" data-emoji="💵"><img src="../../shared/img/app3d/cash-counter.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Cash Drawer Counter">Cash Counter</span></a></li>
+      <li><a href="../live-poll/"><span class="ic i3d" aria-hidden="true" data-emoji="📊"><img src="../../shared/img/app3d/live-poll.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Live Poll &amp; Voting</span></a></li>
+      <li><a href="../salary-slip-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/salary-slip-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Salary Slip Maker</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/business-tools/"><span aria-hidden="true">💼</span> Work &amp; business</a> <a href="../../free/voice-audio-tools/"><span aria-hidden="true">🎙️</span> Voice &amp; recording</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -171,3 +171,28 @@ EDU_ART.add({
     if (s > .02) g.at(.62, .67, -.2, 1.5 - .5 * s, function () { g.ring(0, 0, .2, { hi: 1, w: .05, fill: .35, a: a * s }).line(-.09, .01, -.02, .08, .11, -.08, { hi: 1, w: .06, a: a * s }); });
   }
 });
+/* a laptop ten minutes before the call: a face in the camera picture, the loudness of the microphone, then the tick */
+EDU_ART.add({ 'mic-camera-test': function (g) {
+  var u = g.loop(6.4), i, h, k = g.ease((u - .55) / .07) * (1 - g.ease((u - .94) / .05)), n = .02 * g.wave(3.2), q = g.ease((u - .6) / .12);
+  g.box(0, -.2, 1.5, 1.06, .1, { w: .05, fill: .1 }).poly(-.66, .4, .66, .4, .88, .66, -.88, .66, { w: .05, fill: .1 }).line(-.2, .55, .2, .55, { w: .04 });
+  g.disc(0, -.63, .03, { hi: 1, a: .55 + .45 * g.wave(1.6) });
+  g.ring(-.34, -.3 + n, .15, { w: .05, fill: .14 }).arc(-.34, .24 + n * .5, .27, 3.42, 6, { w: .05 });
+  for (i = 0; i < 5; i++) { h = .06 + (.13 + .1 * ((i * 2 + 1) % 3)) * Math.abs(g.wave(.9 + (i % 3) * .37, i * .31)); g.line(.12 + i * .125, -.16 - h, .12 + i * .125, -.16 + h, { hi: 1, w: .05, a: 1 - k }); }
+  g.ring(.37, -.16, .26, { w: .045, fill: .18, a: k }); if (k > .02) g.trace([.25, -.15, .34, -.05, .5, -.27], q, { hi: 1, w: .07, a: k });
+} });
+/* a photo of a place: the pin drops onto the spot, the band slides up from the lower edge and date and place are written on it line by line; a clock hand turns in the corner of the band */
+EDU_ART.add({ 'photo-date-stamp': function (g) {
+  var u = g.loop(7.5, .12), gone = 1 - g.ease((u - .93) / .07), drop = g.ease(u / .14), hop = u > .14 && u < .24 ? Math.sin((u - .14) / .1 * 3.1416) * .07 : 0, up = g.ease((u - .2) / .14) * gone;
+  var py = g.mix(-.36, -.02, drop) - hop, a = drop * gone, lines = [[-.24, .62, .06], [-.24, .3, .045], [-.24, .48, .045]], top = .22;
+  g.box(0, 0, 1.76, 1.5, .1, { w: .05, fill: .05 });
+  g.clip(0, 0, 1.68, 1.42, function () {
+    g.line(-.86, .22, -.5, -.18, -.24, .1, .1, -.32, .5, .12, .66, -.04, .86, .2, { w: .045, a: .6 }).ring(-.52, -.46, .11, { w: .04, a: .6, fill: .25 });
+    g.oval(.1, .08, .16 * drop, .05 * drop, { w: .03, a: .7 * a });
+    g.box(0, top + .3 + (1 - up) * .62, 1.7, .56, .02, { hi: 1, w: .035, fill: .2, a: Math.max(up, .001) });
+    if (up > .02) g.at(0, (1 - up) * .62, 0, 1, function () {
+      var y = top + .29; g.ring(-.55, y, .17, { hi: 1, w: .045, a: up }).line(-.55, y, -.55, y - .1, { hi: 1, w: .04, a: up }); g.at(-.55, y, g.t * 1.4, 1, function () { g.line(0, 0, .075, 0, { hi: 1, w: .04, a: up }); });
+      lines.forEach(function (l, i) { var k = g.ease((u - .34 - i * .1) / .1); if (k > 0) g.line(l[0], y - .15 + i * .15, g.mix(l[0], l[1], k), y - .15 + i * .15, { hi: 1, w: l[2] + .015, a: up }); });
+    });
+  });
+  if (a > 0) g.at(.1, py, 0, 1, function () { var x = g.x; x.beginPath(); x.moveTo(0, .1); x.bezierCurveTo(-.06, -.05, -.21, -.13, -.21, -.29); x.arc(0, -.29, .21, 3.1416, 6.2832); x.bezierCurveTo(.21, -.13, .06, -.05, 0, .1); x.closePath(); g.done({ hi: 1, w: .05, fill: .3, a: a }); g.disc(0, -.29, .075, { hi: 1, a: a }); });
+} });
