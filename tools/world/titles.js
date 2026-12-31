@@ -250,4 +250,5 @@ module.exports = {
   'number-to-words': 'Number to Words Converter: Amounts and Roman Numerals',
   'fraction-calculator': 'Fraction Calculator with Steps: Mixed Numbers, Decimals',
   'photo-editor': 'Photo Editor: Crop, Circle Crop, Text and Arrows',
+  'pdf-to-word': 'PDF to Word Converter: Free, Editable, No Upload',
 };
