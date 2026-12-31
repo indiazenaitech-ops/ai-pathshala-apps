@@ -477,6 +477,7 @@
     opts = opts || {};
     var back = el('div', { class: 'edu-modal-back' });
     var box = el('div', { class: 'edu-modal', role: 'dialog', 'aria-modal': 'true' });
+    if (opts && opts.title) box.setAttribute('aria-label', opts.title);
     var head = el('div', { class: 'row spread', style: { marginBottom: '10px' } },
       el('h2', { class: 'mb0', text: opts.title || '' }),
       el('button', { class: 'edu-iconbtn', 'aria-label': t('close'), text: '✕', onclick: close }));

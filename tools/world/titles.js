@@ -251,4 +251,6 @@ module.exports = {
   'fraction-calculator': 'Fraction Calculator with Steps: Mixed Numbers, Decimals',
   'photo-editor': 'Photo Editor: Crop, Circle Crop, Text and Arrows',
   'pdf-to-word': 'PDF to Word Converter: Free, Editable, No Upload',
+  'jigsaw-puzzle': 'Jigsaw Puzzle Maker: Your Own Photo or a Daily Picture',
+  'mp3-converter': 'MP4 to MP3 Converter: Video to Audio, WAV, M4A, 50 Files',
 };

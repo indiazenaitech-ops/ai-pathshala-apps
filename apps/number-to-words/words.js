@@ -1,10 +1,7 @@
-/* Whole numbers in words, Indian system (crore / lakh / thousand / hundred), for all 12 languages.
- * Copied from apps/cash-counter/words.js (the same tables stand in apps/salary-slip-maker/words.js and apps/gst-invoice-maker/words.js): a repair in one belongs in all of them.
- *   NTW_WORDS.say(n, lang)  -> words for a whole number 0 .. 9,99,99,99,999 (999 crore, ten digits)
- *   NTW_WORDS.before(words, lang) -> the same words standing in front of a noun: ఒకటి -> ఒక పైసా, இருபத்தொன்று -> இருபத்தோரு பைசா
- * Repaired here on 31 Dec 2026 and still to be repaired in the other copies: Telugu 21, 31 ... 91 and 101 before వేలు / లక్షలు / కోట్లు (ఇరవై ఒక్క వేలు), Tamil 21 and 101 before கோடி, Odia 0, Gujarati 88.
- * The sentence around an amount comes from strings.js (words_rs / words_rs_paise / words_p). Numbers 1-99 are
- * irregular in most Indian languages, so they are listed in full. */
+/* Amounts in words, 12 languages. Written by tools/number_words.js from tools/number-words/: change a word there, never here.
+ *   NTW_WORDS.say(n, lang)         words for a whole number 0 .. 99,99,99,99,999 (999 crore)
+ *   NTW_WORDS.before(words, lang)  the same words in front of a noun
+ * The sentence around the amount comes from the tool's own texts, so every language puts the currency where it belongs. */
 (function (root) {
   'use strict';
 
