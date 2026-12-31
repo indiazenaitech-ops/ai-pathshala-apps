@@ -19,7 +19,7 @@
   var X = EDU.abroad, W = X ? window.CARD_WORLD(EDU) : null, SIZE_NAMES = {};
   if (X) { SIZES = { '89': [88.9, 50.8], '85': [85, 55], '90': [W.third, 55] }; SIZE_NAMES = { '89': '3.5 × 2 in', '85': '85 × 55 mm', '90': W.third + ' × 55 mm' }; if (W.letter) BLEED = 3.175; }
   var PAPERS = { a4: [210, 297, 'A4 portrait'], letter: [215.9, 279.4, '8.5in 11in'] };
-  function paper() { return PAPERS[X ? state.print.paper : 'a4']; }
+  function paper() { return PAPERS[EDU.paper().id]; }        // one choice for all tools (EDU.paper)
   var SAMPLE = { phone: '+91 98765 43210', email: 'priya.sharma@example.com', gstin: '09ABCPS1234K1ZK', insta: '@sharma.electricals' };
   if (X) SAMPLE = { phone: W.phone, wa: /^(US|CA)$/.test(EDU.region.c) ? '' : W.phone, email: 'emma@example.com', gstin: '', insta: '@baker.electrical' };
   var SAMPLE_KEYS = ['name', 'desig', 'biz', 'tag', 'addr'];
@@ -86,7 +86,6 @@
     var obj = function (x) { return x && typeof x === 'object'; };
     var card = s.card ? normCard(s.card) : sampleCard(), print = { backs: pr.backs !== false, marks: pr.marks !== false, bleed: !!pr.bleed };
     if (card.sample && s.card && (str(s.card.at, 2) || 'IN') !== EDU.region.c) { card.phone = SAMPLE.phone; card.wa = X ? SAMPLE.wa : SAMPLE.phone; card.email = SAMPLE.email; card.gstin = SAMPLE.gstin; card.insta = SAMPLE.insta; if (X) { card.size = W.size; if (EDU.lang === 'en' && card.bl.sample) card.bl.lang = W.back; } }      // the example of the country the visitor is in now
-    if (X) print.paper = /^(a4|letter)$/.test(pr.paper) && (!s.card || str(s.card.at, 2) === EDU.region.c) ? pr.paper : W.letter ? 'letter' : 'a4';
     return {
       card: card,
       saved: (Array.isArray(s.saved) ? s.saved : []).filter(obj).map(normCard).slice(0, MAX_SAVED),
@@ -101,7 +100,7 @@
   function saveNow() { clearTimeout(saveTimer); if (store.set('state', state) === false) EDU.toast(t('store_full'), 5000); }
   window.addEventListener('pagehide', saveNow);
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: X ? 'own' : true });
 
   /* ---------------- helpers ---------------- */
   var DIGIT_ZEROS = [0x0660, 0x06F0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66];
@@ -435,18 +434,15 @@
   }
   function sheetCopies() { var c = activeCard(), Lo = layout(c.size, state.print.bleed), out = []; for (var i = 0; i < Lo.per; i++) out.push(c); return out; }
   function teamCards() { return state.team.map(teamCard); }
-  /* the texts of the other languages name A4: right for them, unless Letter was chosen */
-  function sheetWords(s) { return X && EDU.lang !== 'en' && state.print.paper === 'letter' ? s.replace(/A4/g, 'Letter') : s; }
   function paperRule() {
     var P = paper(), n = $('#pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); }
     n.textContent = P === PAPERS.a4 ? '' : '@page { size: ' + P[2] + '; margin: 0; } .pg, .pg .marks { width: ' + P[0] + 'mm; height: ' + P[1] + 'mm; }';
-    $('#btnPrint span:last-child').textContent = sheetWords(t('btn_print')); ['intro', 'print_tip', 'tip_4'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.textContent = sheetWords(t(k)); }); });
-    ['size_hint', 'tip_2'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.hidden = EDU.lang !== 'en'; }); });      // India's usual size and the UPI QR: only the English texts have a version for abroad
+    if (X) ['size_hint', 'tip_2'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.hidden = EDU.lang !== 'en'; }); });      // India's usual size and the UPI QR: only the English texts have a version for abroad
   }
   var printMode = 'single', printBuilt = false;
   function printInfo() {
     var c = activeCard(), Lo = layout(c.size, state.print.bleed), pages = c.back !== 'none' && state.print.backs ? 2 : 1;
-    $('#printInfo').textContent = sheetWords(t('print_info', { n: EDU.fmt(Lo.per), p: EDU.fmt(pages) }));
+    $('#printInfo').textContent = t('print_info', { n: EDU.fmt(Lo.per), p: EDU.fmt(pages) });
     var n = state.team.length, tp = Math.ceil(n / Lo.per) * pages;
     $('#teamCount').textContent = n ? t('team_count', { n: EDU.fmt(n), p: EDU.fmt(tp) }) : '';
     $('#btnTeamPrint').disabled = !n;
@@ -535,7 +531,7 @@
     FIELDS.fReg = 'reg'; $('#regField').hidden = $('#paperField').hidden = $('#size-90').hidden = false;
     $('#size-89').textContent = SIZE_NAMES['89']; $('#size-90').textContent = SIZE_NAMES['90']; [W.size, '89', '85', '90'].forEach(function (k, i, L) { if (L.indexOf(k) === i) $('#segSize').appendChild($('#size-' + k)); });
     $('#fPhone').placeholder = W.phone; $('#fWeb').placeholder = 'www.example.com'; $('#fReg').placeholder = W.reg;
-    $('#paperSel').addEventListener('change', function () { state.print.paper = this.value; paperRule(); saveSoon(); render(); });
+    $('#paperSel').addEventListener('change', function () { EDU.paper.set(this.value); });
   }
   var BL_FIELDS = { bName: 'name', bDesig: 'desig', bBiz: 'biz', bTag: 'tag', bAddr: 'addr' };
   function syncInputs() {
@@ -551,7 +547,7 @@
     $('#optBacks').checked = state.print.backs;
     $('#optMarks').checked = state.print.marks;
     $('#optBleed').checked = state.print.bleed;
-    if (X) { $('#paperSel').value = state.print.paper; paperRule(); }
+    $('#paperSel').value = EDU.paper().id; if (X || EDU.paper().letter) paperRule();
     $('#teamCsv').value = state.teamText;
   }
   function syncSegs() {

@@ -5,7 +5,7 @@
   var SLUG = 'notice-circular-maker';
   var store = EDU.store(SLUG), $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t, C = window.APP_CONTENT;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
 
   var TPL_KIND = ['notice', 'notice', 'circular', 'notice', 'notice', 'notice', 'circular'];
   var TPL_ORG = [0, 0, 0, 0, 1, 1, 2];                       // 0 school, 1 housing society, 2 office

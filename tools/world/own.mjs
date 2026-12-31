@@ -47,6 +47,7 @@ medicine-chart: medication/medications/medicine/pill/pills/tablets/meds schedule
 memory-match: matching/match/concentration pair/pairs/card/cards/game -tile/csv/list
 name-picker: pick/choose/draw/select winner/student/name/person/someone/volunteer -gift/santa/two_teams|raffle
 name-place-animal-thing: scattergories|category/categories game/letter/letters|stop_the_bus
+monthly-budget-planner: receipt/receipts/expenses add_up/adding_up/total/tally/sum/track/log -rent/scan/$mk/template/split/trip
 neural-network-playground: perceptron/neural
 noise-meter: decibel/decibels/noise/loud class/classroom/meter/room/kids/how
 notice-circular-maker: memo/announcement/notice staff/$mk/write/parents/residents/letter/template/office/tenants/neighbours/neighbors/print -period
@@ -204,7 +205,7 @@ export function make({ name, url, usual }) {
     /* the spoken answers (ai/js/facts/en.js): without India's holidays, helplines and land measures. `data`: ai/data/facts-en.json, already without them */
     facts(w, data) {
       const have = new Set(data.hol.map(x => x[0])), W = w.words;
-      for (const k in W) if (/^h:/.test(k) || ['hol', 'line', 'u:tola', 'u:cent', 'u:guntha'].includes(k) || (/^f:/.test(k) && !have.has(k.slice(2)))) delete W[k];
+      for (const k in W) if (/^h:/.test(k) || ['hol', 'fests', 'line', 'u:tola', 'u:cent', 'u:guntha'].includes(k) || (/^f:/.test(k) && !have.has(k.slice(2)))) delete W[k];
       W.rs = 'rs|money|bucks|dollar|dollars|euro|euros'; W['f:val'] = 'valentines day|valentine day|valentines|valentine'; W['f:hal'] = 'halloween'; W._ = W._.replace('|india|indian', ''); W['z:Asia/Kolkata'] = 'india|new delhi|delhi|mumbai|bangalore|bengaluru';
       /* the day before the month or after it, as the chosen country writes it */
       const mdy = this.mdy; for (const [k, a, b] of [['date', '{day}, {month} {d}, {y}', '{day}, {d} {month} {y}'], ['short', '{month} {d}, {y}', '{d} {month} {y}']]) Object.defineProperty(w.say, k, { get: () => (mdy() ? a : b), enumerable: true, configurable: true });

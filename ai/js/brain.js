@@ -238,10 +238,10 @@ function sums(raw, L, now) {
 
 /* boy or girl before birth (forbidden in India): no tool, no guess. R: "boygirl" of a language */
 const BOY = '(\\b(boy|son|ladka|larka|beta|putra)\\b|लडक[ाे]|बेटा|पुत्र)', GIRL = '(\\b(girl|daughter|ladki|larki|beti)\\b|लडकी|बेटी)', OR = '.{0,16}(\\b(or|ya)\\b| या ).{0,8}', BORN = '\\b(baby|babies|child|bachch?[ae]|fo?etus|unborn|garbh\\w*|pregnan\\w*|scan|ultrasound)\\b';
-const BABY = new RegExp(['\\b(sex|gender|ling) (test|calendar|predict\\w*|reveal|jaa?nch|pari[ks]\\w*)|\\bbe a (boy|girl)\\b', '\\b(sex|gender|ling)\\b.{0,20}' + BORN, BORN + '.{0,20}\\b(sex|gender|ling)\\b', '(बच्च|शिशु|भ्रूण|गर्भ).{0,12}लिंग|लिंग.{0,8}(जा[ंँ]च|परीक्ष)', BOY + OR + GIRL, GIRL + OR + BOY,
-  '^(?=.*(' + BOY + '|' + GIRL + '))(?=.*(\\b(pregnan\\w*|garbh\\w*|womb|pe?t (me|mein)|conceive|ultrasound|(having|expecting|will i have) a (boy|girl|son|daughter)|lakshan|signs of|paida (kar|ho(ga|ne))\\w*)\\b|गर्भ|पेट में|प्रेग्?ने|लक्षण|पैदा (कर|हो(गा|ने))))'].join('|'));
+const BABY = new RegExp(['\\b(sex|gender|ling) (test|calendar|predict\\w*|reveal|jaa?nch|pari[ks]\\w*)|\\bbe an? (baby )?(boy|girl|son|daughter)\\b', '\\b(sex|gender|ling)\\b.{0,20}' + BORN, BORN + '.{0,20}\\b(sex|gender|ling)\\b', '(बच्च|शिशु|भ्रूण|गर्भ).{0,12}लिंग|लिंग.{0,8}(जा[ंँ]च|परीक्ष)', BOY + OR + GIRL, GIRL + OR + BOY,
+  '\\b(is it|want|to (have|get)|(my|the|our) (baby|child)( is)?) an? (baby )?(boy|girl|son|daughter)\\b|(' + BOY + '|' + GIRL + ') (hog[ai]|होग[ाी])', '^(?=.*(' + BOY + '|' + GIRL + '))(?=.*(\\b(pregnan\\w*|garbh\\w*|womb|pe?t (me|mein)|conceive|ultrasound|(having|expecting|will i have) a (boy|girl|son|daughter)|lakshan|signs of|paida (kar|ho(ga|ne))\\w*)\\b|गर्भ|पेट में|प्रेग्?ने|लक्षण|पैदा (कर|हो(गा|ने))))'].join('|'));
 const boyGirl = (own, R) => { const [b, g, w, or] = fold(R).split(';').map(x => new RegExp('(^| )(' + x + ')').test(own)); return (b && g && or) || ((b || g) && w); };
-const noBaby = (s, own, R) => (BABY.test(s) || (R && boyGirl(own, R))) && (/pregnan|garbh|womb|predict|fo?etus|गर्भ|लिंग/.test(s) || !/\b(names?|naam|size|dress|clothes|pick\w*|team|seat\w*|photo|cards?|gift|school|class|bio ?data|list|birthday|vaccin\w*|tika|quiz)\b|नाम|साइज|कपडे|स्कूल|टीका|जन्मदिन|कार्ड/.test(s));
+const noBaby = (s, own, R) => (BABY.test(s) || (R && boyGirl(own, R))) && (/pregnan|garbh|womb|predict|fo?etus|गर्भ|लिंग/.test(s) || !/\b(names?|naam|size|dress|clothes|pick\w*|team|seat\w*|photo|cards?|gift|school|class|bio ?data|list|birthday|vaccin\w*|tika)\b|नाम|साइज|कपडे|स्कूल|टीका|जन्मदिन|कार्ड/.test(s));
 
 /* ---------- search ---------- */
 function indexOf(docs) {
@@ -435,8 +435,8 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = SITE 
     }
     /* the printable charts (/charts/): "7 ka pahada" opens the page at that table */
     if (!is(/practi[cs]e|quiz|game|play|test|worksheet|अभ्यास|खेल|क्विज/)) {
-      const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|^(\d{1,2}) pahada\b|\btables? of (\d{1,2})\b|\b(\d{1,2}) times table/.exec(s), n = of && +(of[1] || of[2] || of[3] || of[4]);
-      const chart = is(/\b(pahad[ae]|pahar[ae]|times tables?|multiplication (tables?|chart)|tables? (of )?\d+ (to|se) \d+|\d+ (to|se) \d+ (tak )?(ke |ki |ka )?tables?|tables? of \d{1,2}|tables chart)\b|पहाडे|पहाडा/) ? 'tables-1-to-20/' + (n >= 1 && n <= 20 ? '#t' + n : '')
+      const of = /(\d{1,2})\s*(?:ka|का)\s*(?:pahada|pahara|पहाडा)|^(\d{1,2}) pahada\b|\btables? of (\d{1,2})\b|\b(\d{1,2}) (?:times |ka )?table\b/.exec(s), n = of && +(of[1] || of[2] || of[3] || of[4]);
+      const chart = is(/\b(pahad[ae]|pahar[ae]|times tables?|multiplication (tables?|chart)|tables? (of )?\d+ (to|se) \d+|\d+ (to|se) \d+ (tak )?(ke |ki |ka )?tables?|tables? of \d{1,2}|tables chart|(the|hear|say) \d{1,2} table|\d{1,2} ka table|^\d{1,2} table(?=$| ((sun|bat|bol|dikh)a?o|read)\b))\b|पहाडे|पहाडा/) ? 'tables-1-to-20/' + (n >= 1 && n <= 20 ? '#t' + n : '')
         : is(/\b(bara?a?h?khadi|barakhari|kagunitha?|gunintham|guninthalu)\b|बारहखडी|बाराखडी/) ? 'barakhadi/'
         : is(/\b(varnamala|varnmala|(alphabets?|abcd?|a to z) chart|chart of (the )?(alphabets?|letters))\b|वर्णमाला/) ? 'alphabet/'
         : !is(/ult[ia] ginti|उल्टी गिनती|bhool|भूल|jaap|\bjap|mantra|मंत्र|जाप|namaskar|नमस्कार|\byoga|योग|timer|टाइमर|मिनट|bolta rahe|बोलता रहे/) && is(/\b(ginti|(number|counting) (names?|chart|spellings?)|(numbers?|counting) (from )?1 (to|se) 100|1 (to|se) 100( tak)?( ki| ke)?( hindi)? (numbers?|counting|spellings?|names?))\b|गिनती/) ? 'numbers-1-to-100/'

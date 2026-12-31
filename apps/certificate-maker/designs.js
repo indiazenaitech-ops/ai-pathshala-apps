@@ -2,7 +2,7 @@
    The same CSS is put into the page AND into the SVG used for "Save as PNG", so the image matches the print. */
 (function () {
   'use strict';
-  var W = 1122, H = 793;   /* A4 landscape at 96 px per inch (297 x 210 mm) */
+  var W = 1122, H = 793;   /* A4 landscape at 96 px per inch (297 x 210 mm); on Letter: size() */
 
   function n(v) { return Math.round(v * 100) / 100; }
   function rosette(cx, cy, rad, count, fill, op, rot) {
@@ -167,10 +167,10 @@
     '--k-serif2:"Palatino Linotype","Book Antiqua",Palatino,Georgia,var(--font-script,"Nirmala UI"),"Nirmala UI","Noto Sans",serif;',
     '--k-sans:"Segoe UI","Helvetica Neue",Arial,var(--font-script,"Nirmala UI"),"Nirmala UI","Noto Sans",sans-serif;',
     '--k-title:var(--k-serif2);--k-body:var(--k-serif);--k-namef:var(--k-serif2);',
-    'position:relative;width:1122px;height:793px;overflow:hidden;background:#fff;color:var(--k-ink);font-family:var(--k-body);',
+    'position:relative;width:var(--cert-w,1122px);height:var(--cert-h,793px);overflow:hidden;background:#fff;color:var(--k-ink);font-family:var(--k-body);',
     'font-size:20px;line-height:1.35;text-align:center;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
     '.cert *{box-sizing:border-box}',
-    '.cert .c-frame{position:absolute;top:0;inset-inline-start:0;width:1122px;height:793px;max-width:none;display:block}',
+    '.cert .c-frame{position:absolute;top:0;inset-inline-start:0;width:var(--cert-w,1122px);height:var(--cert-h,793px);max-width:none;display:block}',
     '.cert .c-body{position:absolute;top:60px;bottom:50px;inset-inline:104px;display:flex;flex-direction:column;align-items:center}',
     '.cert .c-head{display:flex;align-items:center;justify-content:center;gap:16px;align-self:stretch;min-height:56px;flex:none}',
     '.cert .c-logo{max-height:80px;max-width:150px;object-fit:contain;flex:none;display:block}',
@@ -228,5 +228,11 @@
     '.cert.d-modern:lang(en) .c-name{font-style:normal}'
   ].join('\n');
 
-  window.CERT_KIT = { W: W, H: H, DESIGNS: DESIGNS, MEDALS: MEDALS, frame: frame, thumb: thumb, seal: seal, flourish: flourish, CSS: CSS };
+  /* the paper: Letter on its side is 1056 x 816 px (279 x 216 mm) */
+  function size(letter) {
+    W = letter ? 1055 : 1122; H = letter ? 815 : 793;
+    window.CERT_KIT.W = W; window.CERT_KIT.H = H;
+  }
+
+  window.CERT_KIT = { W: W, H: H, size: size, DESIGNS: DESIGNS, MEDALS: MEDALS, frame: frame, thumb: thumb, seal: seal, flourish: flourish, CSS: CSS };
 })();

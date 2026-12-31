@@ -12,7 +12,7 @@
   var SIZES = { s: 8, m: 11, l: 15, xl: 20 };                 // height of a tall letter in mm
   var ROW_CHOICES = [3, 4, 5, 6, 7, 8, 10, 12];
   var MAX_ROWS = 240, MAX_LINES = 60, MAX_CHARS = 40;
-  var PAGE_W = 210, PAGE_H = 297, MX = 13, BOTTOM = 284;
+  var PAGE_W = 210, PAGE_H = 297, MX = 13, BOTTOM = 284;        /* mm; setPaper() for Letter */
   var PAGE_FONT = 'system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Noto Sans", "Noto Nastaliq Urdu", sans-serif';
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -39,7 +39,9 @@
   var state = load();
   function save() { store.set('state', state); }
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
+  function setPaper() { var p = EDU.paper(); PAGE_W = p.w; PAGE_H = p.h; BOTTOM = p.h - 13; }
+  setPaper();
 
   /* ---------------- which script, which letters ---------------- */
   function curScript() { return state.script || D.byLang[EDU.lang] || 'en_caps'; }
@@ -224,7 +226,7 @@
       h.push(txt(a, x1), ln(x1 + aw + 2, e1), txt(b, x2), ln(x2 + bw + 2, e2));
     }
     rows.forEach(function (it, i) { h.push(rowSvg(it, P.y0 + i * P.pitch, P.pitch, P.band)); });
-    h.push('<text x="' + PAGE_W / 2 + '" y="291.5" font-size="2.6" font-family="' + esc(PAGE_FONT) + '" text-anchor="middle" fill="#9aa1aa">apnipathshala.ai</text>');
+    h.push('<text x="' + PAGE_W / 2 + '" y="' + num(PAGE_H - 5.5) + '" font-size="2.6" font-family="' + esc(PAGE_FONT) + '" text-anchor="middle" fill="#9aa1aa">apnipathshala.ai</text>');
     h.push('</svg>');
     return h.join('');
   }
@@ -313,6 +315,7 @@
   });
 
   EDU.onLang(function () { renderControls(); render(); });
+  EDU.paper.onChange(function () { setPaper(); render(); });
   renderControls();
   render();
   /* the letters were measured in the device's font: once the Noto letters are there, measure and draw again so that they sit on the lines */

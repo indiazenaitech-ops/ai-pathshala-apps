@@ -95,3 +95,14 @@ weather): they stop a near word from being taken for them.
 
 Four texts belong to listening: `ui.again` (say it again), `ui.speak_in` ("Speak in <this language>", in this language), `nearly` (not sure, did you mean one of these?) and
 `notHeard`. `ui.theme` is the name of the light/dark button.
+
+## Added on 31 December
+- **Festivals.** `ai/js/facts/<code>.js` has the words for a festival under `fests` (they were in `hol`, which now holds only holidays) and `page`: the name of the page
+  `calendar-<year>/festivals/` without the year, the same as `T[code].name` in `tools/festivals.js`. The answer with a festival's date gets a button to its place on that page
+  (`FEST` in `facts.js`: addresses only; the dates come from the planner, as on the page). "Festivals 2027", "list of festivals" open the page (`LIST`: words for a list, all, calendar).
+  The word for a fast (vrat) means nothing there, it stands in `_`. `_ai_facts.check.mjs` compares names and addresses with the page. A new year: nothing to do here once planner and page have it.
+- **A part of a tool**: `PARTS` in `ways.js` ("tool#part: ways"): "sip calculator" opens the EMI tool at SIP. It looks at the question as typed and at its known words, so give a language the
+  exact key (`stopwatch`, `sip`, `ratio`), not a general one (`timer`), when the tool has such a part.
+- **English words in Indian letters** (`LOANS` in `ways.js`, "sound:word"): write the sound as `sound.js` hears it, not as English spells it: it makes "ay", "ai" and "ei" one sound (e), "ph" is f. A word that is also
+  a word of one of the languages may not stand there (kamara is a room, not a camera): put it into that language's file then.
+- **Boy or girl before birth**: no tool and no guess. `boygirl` in each language file: boys;girls;words that make it that question;or. "Will it be a girl" counts even without "or". Questions: `BABY` in `_ai_lang.check.mjs`.

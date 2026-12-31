@@ -43,6 +43,11 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ਮੁੰਡਾ|ਪੁੱਤ( |$);ਕੁੜੀ( |$)|ਧੀ( |$);ਗਰਭ|ਪੇਟ ਵਿੱਚ|ਲੱਛਣ|(ਮੁੰਡਾ|ਕੁੜੀ|ਪੁੱਤ|ਧੀ) (ਹੋਵੇਗ|ਹੋਣ|ਹੋਊ);(ਮੁੰਡਾ|ਕੁੜੀ|ਪੁੱਤ|ਧੀ) ([^ ]+ )?(ਜਾਂ|ਕਿ) ([^ ]+ )?(ਮੁੰਡਾ|ਕੁੜੀ|ਪੁੱਤ|ਧੀ)',
   words: {
+    /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
+    'navratri kab': 'ਲੋਹੜੀ ਕਦੋਂ|ਨਵਰਾਤਰੇ ਕਦੋਂ|ਧਨਤੇਰਸ ਕਦੋਂ', 'blood relation': 'ਖੂਨ ਦੇ ਰਿਸ਼ਤ*|ਖੂਨ ਦਾ ਰਿਸ਼ਤਾ', 'direction sense': 'ਦਿਸ਼ਾ ਗਿਆਨ|ਦਿਸ਼ਾ ਵਾਲੇ ਸਵਾਲ|ਦਿਸ਼ਾਵਾਂ ਦੇ ਸਵਾਲ', 'number series': 'ਸੰਖਿਆ ਲੜੀ|ਅੰਕ ਲੜੀ|ਨੰਬਰ ਸੀਰੀਜ਼', 'mental ability question': 'ਮਾਨਸਿਕ ਯੋਗਤਾ|ਤਰਕ ਸ਼ਕਤੀ|ਤਰਕ ਦੇ ਸਵਾਲ',
+    retire: 'ਸੇਵਾਮੁਕਤ*|ਸੇਵਾ ਮੁਕਤ', ratio: 'ਅਨੁਪਾਤ', 'odd one out question': 'ਵੱਖਰਾ ਲੱਭੋ|ਵੱਖਰਾ ਸ਼ਬਦ', 'question solution': 'ਸਵਾਲ ਹੱਲ ਸਮੇਤ|ਸਵਾਲ ਹੱਲ ਨਾਲ', 'microphone working': 'ਮਾਈਕ ਕੰਮ|ਮਾਇਕ ਕੰਮ|ਮਾਈਕ ਚੱਲ*|ਮਾਈਕ ਨਹੀਂ|ਮਾਇਕ ਨਹੀਂ|ਮਾਈਕ ਖਰਾਬ', 'key broken': 'ਬਟਨ ਖਰਾਬ|ਬਟਨ ਕੰਮ|ਬਟਨ ਚੱਲ*|ਬਟਨ ਨਹੀਂ',
+    'camera working': 'ਕੈਮਰਾ ਕੰਮ|ਕੈਮਰਾ ਚੱਲ*|ਕੈਮਰਾ ਨਹੀਂ|ਕੈਮਰਾ ਖਰਾਬ', bibliography: 'ਹਵਾਲਾ ਸੂਚੀ|ਹਵਾਲਿਆਂ ਦੀ ਸੂਚੀ|ਹਵਾਲੇ ਬਣਾ*|ਪੁਸਤਕ ਸੂਚੀ', 'apa style': 'apa ਸ਼ੈਲੀ*|apa ਸਟਾਈਲ*', 'photo location add': 'ਫੋਟੋ ਤੇ ਥਾਂ|ਫੋਟੋ ਉੱਤੇ ਥਾਂ|ਫੋਟੋ ਵਿੱਚ ਥਾਂ|ਫੋਟੋ ਤੇ ਜਗ੍ਹਾ',
+    'photo date add': 'ਫੋਟੋ ਤੇ ਤਾਰੀਖ|ਫੋਟੋ ਉੱਤੇ ਤਾਰੀਖ|ਫੋਟੋ ਵਿੱਚ ਤਾਰੀਖ|ਫੋਟੋ ਤੇ ਮਿਤੀ', 'photo time add': 'ਫੋਟੋ ਤੇ ਸਮਾਂ|ਫੋਟੋ ਉੱਤੇ ਸਮਾਂ',
     /* wishes said in everyday words (ways.js) */
     machine: 'ਮਸ਼ੀਨ|ਮਸ਼ੀਨਾਂ', repair: 'ਠੀਕ ਕਰੋ|ਠੀਕ ਕਰਨੀ|ਮੁਰੰਮਤ', guess: 'ਬੁੱਝੋ|ਅੰਦਾਜ਼ਾ|ਬੁੱਝ', secret: 'ਗੁਪਤ', hidden: 'ਲੁਕੇ|ਲੁਕੇ ਹੋਏ', decision: 'ਫੈਸਲਾ|ਫ਼ੈਸਲਾ|ਫੈਸਲੇ', finger: 'ਉਂਗਲਾਂ|ਉਂਗਲ|ਉਂਗਲੀਆਂ', hand: 'ਹੱਥ',
     watermelon: 'ਤਰਬੂਜ਼|ਤਰਬੂਜ|ਹਦਵਾਣਾ', cheaper: 'ਸਸਤਾ|ਸਸਤੀ|ਸਸਤੇ', 'bag carry': 'ਬੈਗ|ਬੈਗ ਵਿੱਚ', pronunciation: 'ਉਚਾਰਨ', seat: 'ਬੈਠੇ|ਬੈਠਣ|ਬਿਠਾਉਣ', distance: 'ਦੂਰੀ', time: 'ਸਮਾਂ', frequency: 'ਆਵਿਰਤੀ|ਬਾਰੰਬਾਰਤਾ', answer: 'ਉੱਤਰ',

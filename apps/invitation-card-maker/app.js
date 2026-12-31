@@ -50,8 +50,11 @@
 
   var photoRec = store.get('photo', null), photoEl = null;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
   var canvas = $('#cardCanvas');
+  /* on Letter paper the size for printing is half a Letter page, 5.5 × 8.5 in at 300 dpi, not A5 */
+  function printSize() { var P = EDU.paper(), z = SIZE.a5; z.w = P.letter ? 1650 : 1748; z.h = P.letter ? 2550 : 2480; $('[data-size="a5"] .sz-d').textContent = z.w + ' × ' + z.h; }
+  printSize(); EDU.paper.onChange(function () { printSize(); scheduleRender(); });
   var rev = 0, lastLayout = null;
 
   /* ---------------------------------------------------------------- content helpers */
@@ -583,13 +586,14 @@
 
   /* print: always the A5 render (300 dpi); one per page, or two side by side on A4 landscape */
   var printing = false;
+  function ONE() { var P = EDU.paper(); return '@page { size: ' + (P.letter ? P.half.css : 'A5 portrait') + '; margin: 0; } .pr-one { width: 100%; height: 100vh; object-fit: contain; }'; }
   window.addEventListener('afterprint', function () { printing = false; $('#printArea').textContent = ''; });
   /* printing from the browser menu (not our buttons): print a copy of the preview instead of a blank page */
   window.addEventListener('beforeprint', function () {
     if (printing) return;
     var area = $('#printArea'); area.textContent = '';
     try { area.appendChild(el('img', { alt: '', class: 'pr-one', src: canvas.toDataURL('image/png') })); } catch (e) { return; }
-    $('#pageStyle').textContent = '@page { size: A5 portrait; margin: 0; } .pr-one { width: 100%; height: 100vh; object-fit: contain; }';
+    $('#pageStyle').textContent = ONE();
   });
   function printCard(two) {
     if (working) return;
@@ -597,8 +601,8 @@
     renderFull(SIZE.a5, cardLang()).then(function (cv) { return toBlob(cv, 'image/png'); }).then(function (blob) {
       var url = URL.createObjectURL(blob), area = $('#printArea'); area.textContent = '';
       $('#pageStyle').textContent = two
-        ? '@page { size: A4 landscape; margin: 0; }'
-        : '@page { size: A5 portrait; margin: 0; } .pr-one { width: 100%; height: 100vh; object-fit: contain; }';
+        ? EDU.paper.page('0', 'landscape')
+        : ONE();
       var imgs = [], n = two ? 2 : 1, loaded = 0;
       var wrapEl = two ? el('div', { class: 'pr-two' }) : null;
       for (var i = 0; i < n; i++) {

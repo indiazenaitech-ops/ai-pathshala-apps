@@ -39,7 +39,9 @@
   var s = load();
   var pageIdx = 0, L = null, fontState = 'loading';     /* loading | kalam | system */
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
+  function setPaper() { var l = EDU.paper().letter, c = EDU.$('#page'); W = l ? 1275 : 1240; H = l ? 1650 : 1754; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } }        /* 8.5 x 11 in at 150 dots per inch */
+  setPaper();
 
   function pad(x) { return (x < 10 ? '0' : '') + x; }
   function today() { var d = new Date(); return EDU.mdy ? pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear() : pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); }
@@ -450,6 +452,7 @@
   }
 
   EDU.onLang(function () { syncInputs(); render(); });
+  EDU.paper.onChange(function () { setPaper(); render(); });
   syncInputs();
   render();
   loadFont().then(function (ok) {

@@ -62,7 +62,7 @@
   var last = { linear: null, pair: null, quad: null };   /* last results (re-rendered on language change) */
   var wpOpen = {};                                          /* open hints / answers in the word tab (not saved) */
 
-  EDU.init({ slug: 'equation-solver', title: 'app_title' });
+  EDU.init({ slug: 'equation-solver', title: 'app_title', paper: true });
 
   /* ------------------------------------------------------------ small helpers */
   function m(text, cls) { return el('span', { class: 'm no-i18n' + (cls ? ' ' + cls : ''), dir: 'ltr', text: text }); }

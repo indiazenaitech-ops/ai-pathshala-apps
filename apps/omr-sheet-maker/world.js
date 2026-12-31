@@ -12,8 +12,6 @@
   });
   function size(n, min, title) { return { id: 'w' + n, key: 'w_pre', n: n, title: title, min: min, pos: 1, neg: 0 }; }
   window.OMR_WORLD = {
-    papers: { letter: [215.9, 279.4, 'letter', 'US Letter'], a4: [210, 297, 'A4', 'A4'] },
-    paper: R.p ? 'letter' : 'a4',
     presets: [size(10, 10, 'w_quiz'), size(20, 20, 'w_quiz'), size(25, 25, 'w_quiz'), size(50, 50, 'def_title'), size(75, 75, 'def_title'), size(100, 90, 'def_title'),
       { id: 'w100s', key: 'w_pre_sec', n: 100, title: 'def_title', min: 90, pos: 1, neg: 0, secs: [['sec_n', 25], ['sec_n', 25], ['sec_n', 25], ['sec_n', 25]] }],
     def: function () {

@@ -10,7 +10,7 @@
   var BY_ID = {};
   MSGS.forEach(function (m) { BY_ID[m.id] = m; });
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   var ANSWERS = ['rel', 'fake', 'verify'];
   var FLAG_ICON = { urgent: '⏰', fwd: '↪️', nosource: '❓', caps: '🔊', domain: '🔗', oldphoto: '🖼️', round: '🔢', miracle: '💊', gift: '🎁', deepfake: '🤖', satire: '🎭', nowho: '👤', emo: '😱', money: '💸', true100: '✅' };

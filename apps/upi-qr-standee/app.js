@@ -19,7 +19,7 @@
     { id: 'image', icon: '🖼', key: 'd_image' }
   ];
   var IMG_SIZE = { status: [1080, 1920], square: [1080, 1080] };
-  var PAGE_MM = { A5: 148, A4: 210 };
+  function pageMm(p) { var P = EDU.paper(); return p === 'A5' ? P.half.w : P.w; }        // on Letter paper (EDU.paper) "A4" stands for Letter and "A5" for half of it
 
   /* ---------------- state (validated, so a broken store never crashes the app) ---------------- */
   function str(v, max) { return typeof v === 'string' ? v.slice(0, max || 400) : ''; }
@@ -56,7 +56,7 @@
   function saveNow() { clearTimeout(saveTimer); store.set('state', state); }
   window.addEventListener('pagehide', saveNow);
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- helpers ---------------- */
   /* digits typed on an Indian-language or Urdu keyboard become 0-9 */
@@ -236,7 +236,6 @@
     return first ? [first] : [];
   }
   function fits(list) { return list.every(function (n) { return n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1; }); }
-  var PRINT_PX = { A5: 148 * 96 / 25.4, A4: 210 * 96 / 25.4 };
   var QRW_MIN = { standee: 46, tent: 32, stickers: 52 };
   function fitSheet() {
     var sheet = $('#sheet'), st = sheet.style;
@@ -256,7 +255,7 @@
       return true;
     }
     /* measure at the real paper width: text wraps a little differently at each size, and print is what counts */
-    st.width = PRINT_PX[d === 'standee' ? state.paper : 'A4'] + 'px'; st.maxWidth = 'none'; st.flex = 'none';
+    st.width = pageMm(d === 'standee' ? state.paper : 'A4') * 96 / 25.4 + 'px'; st.maxWidth = 'none'; st.flex = 'none';
     sheet.classList.remove('tight');
     /* first shrink only the QR a little. If a long name, logo or tall script still does not fit, or smaller text
        would give a clearly bigger QR (long Tamil or Malayalam lines on stickers), use the smaller text */
@@ -282,8 +281,8 @@
     }
     if (!cur || !cur.q) { info.textContent = ''; warn.hidden = true; return; }
     var w = +$('#sheet').dataset.qrw || QRW_DEFAULT[state.design], n = cur.q.size, mm;
-    if (state.design === 'stickers') mm = (w - 5.6) / 100 * (210 * 0.94 / (state.stickers === 12 ? 3 : 2));
-    else mm = (w - 3.2) / 100 * (state.design === 'standee' ? PAGE_MM[state.paper] : 210);
+    if (state.design === 'stickers') mm = (w - 5.6) / 100 * (pageMm('A4') * 0.94 / (state.stickers === 12 ? 3 : 2));
+    else mm = (w - 3.2) / 100 * pageMm(state.design === 'standee' ? state.paper : 'A4');
     var cm = mm * n / (n + 2 * QUIET) / 10;
     info.textContent = t('size_info', { cm: EDU.fmt(Math.round(cm * 10) / 10) });
     warn.hidden = cm >= MIN_CM;
@@ -306,7 +305,8 @@
     sheet.innerHTML = '';
     var parts = d === 'tent' ? buildTent(r) : d === 'stickers' ? buildStickers(r) : buildStandee(r);
     parts.forEach(function (p) { if (p) sheet.appendChild(p); });
-    $('#pageSize').textContent = '@page { size: ' + (d === 'standee' ? paper : 'A4') + ' portrait; margin: ' + (d === 'image' ? '10mm' : '0') + '; }';
+    var P = EDU.paper(), size = P.letter ? (paper === 'A5' ? P.half : P).css : (d === 'standee' ? paper : 'A4') + ' portrait';
+    $('#pageSize').textContent = '@page { size: ' + size + '; margin: ' + (d === 'image' ? '10mm' : '0') + '; }';
     fitSheet();
   }
 
@@ -533,7 +533,7 @@
     $('#segPaper').hidden = state.design !== 'standee';
     $('#segStk').hidden = state.design !== 'stickers';
     $('#segImg').hidden = state.design !== 'image';
-    EDU.$$('#segPaper button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === state.paper)); });
+    EDU.$$('#segPaper button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === state.paper)); b.textContent = EDU.paper.text(b.dataset.v); });
     EDU.$$('#segStk button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === state.stickers)); b.textContent = t('stickers_n', { n: EDU.fmt(+b.dataset.v) }); });
     EDU.$$('#segImg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === state.img)); });
   }

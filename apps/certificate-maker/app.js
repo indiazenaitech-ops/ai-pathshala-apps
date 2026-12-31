@@ -32,7 +32,9 @@
     document.querySelector('.cm-preview').removeAttribute('data-edu-view');
     document.getElementById('designCard').setAttribute('data-edu-view', 'sec_design');
   }
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
+  function setPaper() { KIT.size(EDU.paper().letter); W = KIT.W; H = KIT.H; }
+  setPaper();
   document.head.appendChild(el('style', { id: 'cert-css', text: KIT.CSS }));
 
   /* ---------------- certificate language + texts ---------------- */
@@ -408,7 +410,7 @@
     e.preventDefault();
   });
 
-  /* ---------------- printing: one certificate per A4 landscape page ---------------- */
+  /* ---------------- printing: one certificate per landscape page (A4 or Letter) ---------------- */
   /* time when a Print button built the pages. Some browsers (iOS Safari, Android) return from print() at once and fire
      beforeprint later, so the pages are not rebuilt as "all" during that window (that turned "Print this one" into all). */
   var printBy = 0;
@@ -468,7 +470,7 @@
     try { xml = new XMLSerializer().serializeToString(cert); } catch (e) { fail(); return; }
     var css = KIT.CSS.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W * S + '" height="' + H * S + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-      '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '"><div xmlns="http://www.w3.org/1999/xhtml" style="width:' + W + 'px;height:' + H + 'px;margin:0">' +
+      '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '"><div xmlns="http://www.w3.org/1999/xhtml" style="width:' + W + 'px;height:' + H + 'px;margin:0;--cert-w:' + W + 'px;--cert-h:' + H + 'px">' +
       '<style>' + css + '</style>' + xml + '</div></foreignObject></svg>';
     var img = new Image();
     img.onload = function () {
@@ -500,6 +502,7 @@
   renderCount();
   renderPreview();
   EDU.onLang(function () { fillInputs(true); renderCount(); renderPreview(); });
+  EDU.paper.onChange(function () { setPaper(); buildDesigns(); renderPreview(); });
   if ('ResizeObserver' in window) {
     var rafR = 0;
     new ResizeObserver(function () { if (!rafR) rafR = requestAnimationFrame(function () { rafR = 0; fitView(); }); }).observe($('#view'));

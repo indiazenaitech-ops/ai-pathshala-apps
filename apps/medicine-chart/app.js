@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const E = window.MedEngine, store = EDU.store('medicine-chart'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
-  EDU.init({ slug: 'medicine-chart', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'medicine-chart', title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   const FORMS = ['tab', 'cap', 'ml', 'drop', 'spoon', 'puff', 'unit'], FOOD = ['any', 'before', 'after', 'with'], SLOTS = [0, 1, 2, 3], PIC = ['🌅', '☀️', '🌇', '🌙'], WEEK = [1, 2, 3, 4, 5, 6, 0], DAY = /^\d{4}-\d\d-\d\d$/;
   const num = (n) => typeof n === 'number' && isFinite(n);
   const ok = (m) => m && m.id && typeof m.name === 'string' && num(m.qty) && m.qty > 0 && FORMS.includes(m.form) && FOOD.includes(m.food) && Array.isArray(m.slots) && m.slots.length && m.slots.every((s) => SLOTS.includes(s)) && Array.isArray(m.days) && m.days.every((d) => WEEK.includes(d)) && DAY.test(m.from) && (!m.until || DAY.test(m.until)) && (m.stock === null || num(m.stock));

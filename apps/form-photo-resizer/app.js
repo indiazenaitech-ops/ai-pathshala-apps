@@ -16,7 +16,7 @@
   var TYPE_KEY = { photo: 'type_photo', sign: 'type_sign', thumb: 'type_thumb', decl: 'type_decl' };
   var DPIS = [72, 96, 100, 150, 200, 240, 300, 600];
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: 'print' });        // the words stay: "A4" is here also the shape of a scanned page
 
   /* ------------------------------------------------------------ saved settings */
   function clone(o) { return JSON.parse(JSON.stringify(o)); }

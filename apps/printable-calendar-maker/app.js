@@ -201,7 +201,7 @@
     }
     if (S.list && any && (S.lay === 'year' || over)) box.appendChild(wrap(listSheet(S.y, map, from, to)));
     $('#pageCount').textContent = t('pages_n', { n: box.children.length });
-    pageStyle.textContent = '@page { size: A4 ' + (S.pp === 'land' ? 'landscape' : 'portrait') + '; margin: 10mm; }';
+    pageStyle.textContent = EDU.paper.page('10mm', S.pp === 'land' ? 'landscape' : 'portrait');
     fit();
   }
   /* shrink every sheet (real paper size in mm) to the width of the preview column */
@@ -294,7 +294,7 @@
     EDU.toast(added ? t('imp_ok', { n: added }) : t('imp_none'));
   }
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   $$('[data-lay]').forEach(function (b) { b.addEventListener('click', function () { S.lay = b.getAttribute('data-lay'); save(); syncControls(); renderSheets(); }); });
   $$('[data-ws]').forEach(function (b) { b.addEventListener('click', function () { S.ws = +b.getAttribute('data-ws'); save(); syncControls(); renderSheets(); }); });

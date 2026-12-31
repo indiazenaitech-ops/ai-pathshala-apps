@@ -30,7 +30,8 @@
   function line(tag, key, vars, props) { var p = el(tag, props || {}); tr(key).split(/(\{\w+\})/).forEach(function (x) { var m = /^\{(\w+)\}$/.exec(x); p.append(m && vars[m[1]] !== undefined ? user(String(vars[m[1]])) : x); }); return p; }
   function note(box, text, bad) { var n = box.querySelector('.room-note'); if (!n) { n = el('p', { class: 'room-note', role: 'status' }); box.prepend(n); } n.textContent = text || ''; n.hidden = !text; n.classList.toggle('bad', !!bad); }
   function local() { return R.isDemo || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); }
-  function url(code) { return (local() ? location.href.split('#')[0] : EDU.shareUrl()) + '#room=' + code; }
+  /* while the rooms are only on trial (?live=1, see shared/live.js) the link keeps that word: without it the other phone would open the game, but not the room */
+  function url(code) { var u = local() ? location.href.split('#')[0] : EDU.shareUrl(); if (!local() && /[?&]live=1(&|$)/.test(location.search)) u += (u.indexOf('?') < 0 ? '?' : '&') + 'live=1'; return u + '#room=' + code; }
   function codeNow() { var m = /[#&]room=([\d-]{6,8})/.exec(location.hash); return m ? R.codeOk(m[1]) : null; }
   function qr(text) {
     var r = window.QRGen && window.QRGen.encode(text, 'M'); if (!r || !r.ok) return null;

@@ -453,7 +453,8 @@
   /* The document is built in parts (full header, compact header, item rows, total row, bottom block) and then
      laid out on real A4 pages: rows are measured at print width, so every page gets the column headings, later
      pages a compact header, and the preview shows exactly what prints. */
-  var PAGE_H = 1047, PAGE_SAFE = 18;          // A4 (297 mm) minus 2 x 10 mm margins, in CSS px
+  var PAGE_SAFE = 18;
+  function pageH() { return EDU.paper().letter ? 980 : 1047; }          // the page (A4 297 mm, Letter 279 mm) minus 2 x 10 mm margins, in CSS px
   function docParts(doc, R, copyKey) {
     var S = seller(), type = doc.type, h = [], P = {};
     var showGst = R.mode !== 'none', cust = doc.cust, cg = checkGstin(cust.gstin);
@@ -670,7 +671,7 @@
       return [pageHtml(P, { first: true, rows: P.rows, total: true, bottom: true, n: 1, N: 1, colgroup: '' })];
     }
     var colgroup = '<colgroup>' + widths.map(function (w) { return '<col style="width:' + (w / tw * 100).toFixed(3) + '%">'; }).join('') + '</colgroup>';
-    var cap = PAGE_H - PAGE_SAFE - hFoot, pages = [], cur = { first: true, rows: [], hs: [], used: hFull + hHead };
+    var cap = pageH() - PAGE_SAFE - hFoot, pages = [], cur = { first: true, rows: [], hs: [], used: hFull + hHead };
     var top = hMini + hHead;
     rowH.forEach(function (rh, i) {
       if (cur.rows.length && cur.used + rh > cap) { pages.push(cur); cur = { rows: [], hs: [], used: top }; }
@@ -1612,7 +1613,7 @@
     RATES.forEach(function (r) { rl.appendChild(el('option', { value: r, label: r + '%' })); });
     [F.custState, F.shipState, $('#mcState')].forEach(function (s) { fillSelectStates(s); });
   }
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
   fillStatic();
   fillProfile();
   refreshLists();

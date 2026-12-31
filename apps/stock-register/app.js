@@ -719,7 +719,7 @@
   window.addEventListener('afterprint', function () { document.body.classList.remove('sheet-mode'); });
 
   /* ================================================================ wiring */
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, waKey: 'shell_wa_tool', paper: true });
   load();
 
   $('#tabs').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
