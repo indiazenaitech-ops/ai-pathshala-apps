@@ -1,7 +1,7 @@
 /* The written pages of the world version at its own address: privacy, terms, about and contact. Plain English. {name}, {full}, {host}, {n}, {mail} are filled in by tools/build_world_site.js.
    Every sentence here must be true for every tool on that site: a tool that begins to send something needs a line here first. Not looked at by a lawyer yet. */
 'use strict';
-const DATE = '30 December 2026';
+const DATE = '31 December 2026';
 module.exports = {
   privacy: { title: 'Privacy', desc: 'What {name} knows about you: nothing you type or open leaves your device. No accounts, no ads, no cookies, no analytics.', body: `
 <p class="muted">Last changed: ${DATE}</p>
@@ -33,11 +33,12 @@ module.exports = {
 <h2>Who we are</h2>
 <p>{name} is made by the team of AI Pathshala, a free project from India (<a href="https://apnipathshala.ai/">apnipathshala.ai</a>). Write to <span data-mail></span>.</p>
 <h2>Changes</h2>
-<p>If this page changes, the date at the top changes too.</p>` },
+<p>If this page changes, the date at the top changes too. Should the site ever show ads or use a service that learns something about visitors, this page will say so before it starts.</p>` },
   terms: { title: 'Terms of use', desc: 'The rules for using {name}: free for everyone, given as it is, without a guarantee.', body: `
 <p class="muted">Last changed: ${DATE}</p>
 <h2>Free for everyone</h2>
-<p>All tools are free, for private use and for work. There is nothing to buy. We may change, add or remove a tool at any time.</p>
+<p>All tools are free to use today, for private use and for work, with no ads and nothing to buy. We may change, add or remove a tool at any time.</p>
+<p>Running and growing the site may need money one day. We may then add ads, sponsors, a way to donate or something paid. If we do, this page will say so before it starts.</p>
 <h2>What you make is yours</h2>
 <p>We claim nothing you make with a tool. It is only on your device, so keep a copy of what matters to you. You are responsible for what you make and share: do not use other people's work, names, photos or data without the right to do so.</p>
 <h2>Please check important things yourself</h2>
@@ -57,7 +58,7 @@ module.exports = {
 <h2>Who makes it</h2>
 <p>It is made by the team of <a href="https://apnipathshala.ai/">AI Pathshala</a>, a free project from India. "Pathshala" means school. The Indian site has more tools, made for rules and papers of India, in 12 Indian languages including English. This one has the tools that work anywhere, with the money and dates of your country.</p>
 <h2>Why it is free</h2>
-<p>Because it should help people, not sell to them. There are no paid plans, no ads, no paid links and no donations.</p>
+<p>Because it should help people. Today there are no paid plans, no ads, no paid links and no donations. If the site grows it may need money to keep going, and we may then look for ways to pay for it. We will say so openly on the <a href="../terms/">terms page</a> before anything changes.</p>
 <h2>Write to us</h2>
 <p>Something is wrong, a tool is missing, a word sounds odd in your country? Tell us, that helps most: <span data-mail></span></p>` }
 };

@@ -76,3 +76,30 @@ EDU_ART.add({
     if (on > 0) g.trace([.42, .26, .55, .4, .8, .08], on, { hi: 1, w: .06, a: out });
   }
 });
+EDU_ART.add({
+  'reasoning-practice': function (g) {
+    /* a number series 2, 4, 8, ? : the light hops from box to box, goes along the four answers, and the right one flies up into the empty box */
+    var s = g.loop(8) * 8, X = [-.69, -.23, .23, .69], top = -.3, low = .52, out = 1 - g.ease((s - 7.3) / .6), fly = g.ease((s - 3.9) / .8) * (s > 7.9 ? 0 : 1);
+    X.forEach(function (x, i) { var hop = Math.max(0, 1 - Math.abs(s - .4 - i * .45) / .45), last = i === 3; g.box(x, top, .4, .46, .09, { w: .045, fill: last && fly > .95 ? .26 * out + .1 : .1, a: last ? .75 : 1, hi: last && fly > .95 ? 1 : 0 }); if (!last) g.text(['2', '4', '8'][i], x, top, .3, { a: 1, hi: hop > .5 ? 1 : 0 }); });
+    for (var i = 0; i < 3; i++) { var u = g.ease((s - .3 - i * .5) / .5); if (u > .02) { var x0 = X[i], n = 8, px = x0, py = -.62; for (var k = 1; k <= n; k++) { var v = (k / n) * u, qx = x0 + v * .46, qy = -.62 - Math.sin(v * Math.PI) * .2; g.line(px, py, qx, qy, { hi: 1, w: .035, a: out }); px = qx; py = qy; } } }
+    if (fly < .5) g.text('?', X[3], top, .32, { hi: 1, a: (1 - fly * 2) * (.6 + .4 * Math.abs(Math.sin(s * 2))) });
+    var at = Math.min(2, Math.max(0, Math.floor((s - 1.9) / .6))), look = s > 1.9 && s < 7.3;
+    ['12', '10', '16', '14'].forEach(function (n, j) { var on = look && j === at, right = j === 2, moved = right ? fly : 0; g.ring(X[j], low, .2, { w: on ? .045 : .03, a: on ? 1 : .4, hi: on ? 1 : 0 }); if (!right) g.text(n, X[j], low, .2, { a: .55 }); else if (moved < .02) g.text(n, X[j], low, .2, { a: on ? 1 : .55, hi: on ? 1 : 0 }); else g.text(n, g.mix(X[2], X[3], moved), g.mix(low, top, moved), g.mix(.2, .27, moved), { hi: 1, a: out }); });
+  }
+});
+EDU_ART.add({
+  'citation-maker': function (g) {
+    /* books on the left; one after the other becomes an entry of the list: the first line begins further out, the next one is set in */
+    var s = g.loop(6.6) * 6.6, out = 1 - g.ease((s - 5.8) / .7), P = [[.72, .46], [.62, .52], [.74, .38]], L = .02, q = .6 + .4 * g.wave(3.3);
+    g.box(.38, 0, 1.06, 1.76, .1, { w: .045, a: .9 });
+    [-.79, -.53].forEach(function (x, i) { g.box(x, .34, .21, 1.08 - i * .18, .05, { w: .04, fill: .14, a: .8 }); g.line(x - .1, .02 + i * .1, x + .1, .02 + i * .1, { w: .03, a: .6 }).line(x - .1, .64, x + .1, .64, { w: .03, a: .6 }); });
+    /* quotation marks, opening and closing */
+    [-.84, -.68].forEach(function (x) { g.box(x, -.53, .09, .09, .045, { w: .04, fill: .9, a: q }).line(x - .045, -.55, x + .03, -.72, { w: .04, a: q }); });
+    [-.5, -.34].forEach(function (x) { g.box(x, -.67, .09, .09, .045, { w: .04, fill: .9, a: q }).line(x + .045, -.65, x - .03, -.48, { w: .04, a: q }); });
+    P.forEach(function (p, i) {
+      var y = -.58 + i * .52, c = .1 + i * 1.6, u = g.ease((s - c) / .7), a = g.ease((s - c - .55) / .5), b = g.ease((s - c - .95) / .45), now = s < c + 1.9, o = { w: .055, hi: now, a: (now ? 1 : .85) * out };
+      if (u > 0 && u < 1) g.box(g.mix(-.53, L + .08, u), g.mix(.3, y, u) - .22 * Math.sin(Math.PI * u), .16, .22, .03, { hi: 1, w: .04, fill: .3 });
+      if (a > .02) g.line(L, y, L + p[0] * a, y, o); if (b > .02) g.line(L + .22, y + .18, L + .22 + p[1] * b, y + .18, o);
+    });
+  }
+});

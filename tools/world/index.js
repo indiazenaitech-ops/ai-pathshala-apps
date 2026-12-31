@@ -105,7 +105,7 @@ const T = {
   q: 'Search {n} tools…', none: 'No tool matches your search. Try another word.', found: '{n} tools',
   voice_h: 'For people who cannot see', voice_p: '16 apps that need no screen: notes, reminders, a timer, games and more. You touch, speak and listen.', voice_a: 'Open the voice apps',
   faq_h: 'Questions',
-  faq: [['Is it really free?', 'Yes. There are no paid plans, no ads and no sign-up. Nothing is for sale here.'],
+  faq: [['Is it really free?', 'Yes. Every tool here is free to use, with no sign-up and no ads today. If that ever changes, the terms page will say so first.'],
     ['Where do my files go?', 'Nowhere. The tools run in your browser, on your own device. Only live games and quizzes use the internet while you play.'],
     ['Which countries does it know?', '{c} countries with their money. If yours is missing, choose one with the same currency.'],
     ['Do the tools know the tax and law of my country?', 'No. You type the tax rate yourself, and letters and papers are general examples. For anything legal, ask someone who knows the rules where you live.'],

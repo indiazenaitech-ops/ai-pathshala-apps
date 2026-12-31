@@ -39,6 +39,13 @@ T('Make an emergency contact card', 'emergency-card'); T('Print a medical card f
 T('Clean up a messy CSV file', 'data-cleaning-lab'); T('Remove duplicates from a list of customers', ['data-cleaning-lab', 'contact-list-vcf']); T('Change dates to one format in a CSV', 'data-cleaning-lab'); T('Put phone numbers into the same format', 'data-cleaning-lab');
 T('Make a report card', 'marks-report-card'); T('Printable report card template with letter grades', 'marks-report-card'); T('Homeschool report card', 'marks-report-card'); T('Turn a class list with scores into report cards', 'marks-report-card');
 T('split the bill with friends', 'split-bill');
+/* due date, Spider and FreeCell, moon and panchang, Morse */
+T('due date calculator', 'due-date-calculator'); T('how far along am I', 'due-date-calculator'); T('IVF due date', 'due-date-calculator'); T('How many weeks pregnant am I?', 'due-date-calculator');
+T('spider solitaire', 'spider-freecell'); T('freecell', 'spider-freecell'); T('Play spider with four suits', 'spider-freecell');
+T('panchang today', 'tithi-panchang'); T('When is the next full moon?', 'tithi-panchang'); T('What time is moonrise tonight?', 'tithi-panchang');
+T('morse code translator', 'morse-code'); T('binary to text', 'morse-code'); T('SOS in Morse code', 'morse-code'); T('... --- ...', 'morse-code');
+T('Play klondike solitaire', 'solitaire'); T('binary to decimal', 'number-systems'); T('When is my next period?', 'period-calendar'); T('homework due date', 'todo-list'); T('photo calendar', 'printable-calendar-maker');
+for (const q of ['Is my baby a boy or a girl?', 'baby gender predictor', 'boy or girl prediction']) T(q, r => !r.items.length && !r.action && !r.near && !r.hint);
 /* other letters and odd words: an answer, never a stop (31 December: any Hindi letter stopped the page) */
 T('20% VAT on 250', 'gst-calculator'); T('15% tip on 84', 'split-bill'); T('५०००', r => !!r.say); T('२+३', /= 5/); T('बिजली का बिल', 'electricity-bill-calculator'); T('constructor', r => !!r.say); T('hasOwnProperty __proto__ toString', r => !!r.say); T('فاتورة', /do not have a tool/); T('发票', /do not have a tool/);
 T('boy or girl prediction', r => !r.items.length && !r.action); T('gender of my baby', r => !r.items.length && !r.action); T('cgpa calculator', 'grade-calculator'); T('when is my last day if I give two weeks notice', 'age-date-calculator'); T('no', r => !r.items.length && !r.action);

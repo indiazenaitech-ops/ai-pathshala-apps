@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="study-skills" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citation Generator: APA, MLA, Chicago, Harvard, IEEE (Free)</title>
+  <meta name="description" content="Free citation generator for APA 7, MLA 9, Chicago, Harvard, IEEE and Vancouver. Fill in a short form, copy the reference with italics, save the list for Word.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .cm-top { display: grid; gap: 6px; margin-bottom: 14px; } .cm-top select { min-height: 46px; width: 100%; } .cm-top p { margin: 0; color: var(--muted); font-size: .9rem; } #st-tip { margin-top: 6px; color: var(--text); }
+    .cm-duo { display: grid; gap: 16px; align-items: start; } .cm-duo > * { min-width: 0; } .cm-sec h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    .cm-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; align-items: end; } .cm-g > .full { grid-column: 1 / -1; } .cm-g [hidden] { display: none !important; }
+    .cm-g input:not([type="checkbox"]), .cm-g select, .cm-g textarea { width: 100%; min-width: 0; min-height: 46px; } .cm-g textarea { resize: vertical; line-height: 1.45; } .cm-g ::placeholder { color: var(--muted); opacity: .75; }
+    .cm-g .field > span { line-height: 1.35; } .cm-h { margin: 4px 0 0; font-size: .84rem; line-height: 1.45; color: var(--muted); } .cm-where { margin: 10px 0 14px; font-size: .92rem; }
+    .cm-g [aria-invalid="true"] { border-color: var(--danger); outline-color: var(--danger); }
+    .cm-date { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; align-items: end; } .cm-date.n2 { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .cm-date.n1 { grid-template-columns: minmax(0, 1fr); }
+    .cm-less { width: 100%; margin: 0; padding-inline-start: 10px; border-inline-start: 3px solid var(--primary); color: var(--text); } .cm-l .cm-less { margin-top: 8px; } .cm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .cm-chip { font: inherit; font-size: .9rem; min-height: 40px; max-width: 100%; padding: 4px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; overflow-wrap: anywhere; text-align: start; } .cm-chip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+    .cm-ck { display: flex; align-items: center; gap: 10px; min-height: 42px; cursor: pointer; } .cm-ck input { width: 20px; height: 20px; flex: none; }
+    .cm-more > summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; } .cm-more { margin-top: 10px; } .cm-more > .cm-g { margin-top: 4px; }
+    .cm-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; } .cm-row .btn { min-height: 44px; } .cm-row .btn.big { flex: 1 1 auto; }
+    .cm-out + .cm-out { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); } .cm-out h2, .cm-lab { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+    .cm-ref { font-family: "Noto Serif", Cambria, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.6; margin: 0; padding-inline-start: 1.6em; text-indent: -1.6em; overflow-wrap: anywhere; } .cm-ref i { font-style: italic; }
+    .cm-cite { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; } .cm-cite + .cm-cite { margin-top: 10px; } .cm-cite .cm-lab { grid-column: 1 / -1; margin: 0; font-weight: 400; } .cm-cite .cm-ref { padding: 0; text-indent: 0; font-size: 1rem; }
+    .cm-ib { min-width: 44px; min-height: 42px; padding: 0 10px; } .cm-ex .cm-ref { opacity: .82; } .cm-ex .cm-act { display: none !important; } .cm-badge { display: none; } .cm-ex .cm-badge { display: inline-block; margin-inline-start: 8px; } .cm-pg { display: flex; align-items: center; gap: 10px; margin-top: 12px; } .cm-pg input { width: 7em; min-height: 42px; } .cm-pg span { font-size: .9rem; color: var(--muted); }
+    .cm-note { margin: 12px 0 0; font-size: .92rem; } .cm-miss { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+    .cm-lt { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: end; } .cm-lt select { min-height: 44px; width: 100%; } #l-name-w { margin-top: 10px; } #l-name { min-height: 44px; width: 100%; } .cm-ord { margin-top: 12px; max-width: 420px; } .cm-ord select { min-height: 44px; }
+    .cm-l { list-style: none; margin: 6px 0 0; padding: 0; } .cm-l li { padding: 14px 0; border-top: 1px solid var(--border); } .cm-l li:first-child { border-top: 0; } .cm-l .cm-u { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 6px; } .cm-l .cm-u > span:first-child { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; min-width: 0; flex: 1 1 120px; } .cm-bs { display: flex; gap: 4px; } .cm-num { font-variant-numeric: tabular-nums; }
+    #l-h { text-align: center; margin: 18px 0 4px; font-size: 1.05rem; } .cm-in textarea { width: 100%; min-height: 110px; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }
+    .cm-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 520px; } .cm-set select { min-height: 44px; }
+    #undo { position: sticky; bottom: calc(12px + var(--edu-dock, 0px)); z-index: 5; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } #undo[hidden] { display: none; }
+    /* phones: the reference grows at the lower edge while the form is filled in; a touch leads to the whole result */
+    .cm-pk { display: none; } #r-card:focus { outline: none; }
+    @media (max-width: 899px) and (min-height: 560px) { .cm-pk { display: block; position: sticky; bottom: calc(8px + var(--edu-dock, 0px)); z-index: 4; height: 0; } .cm-peek { display: block; position: absolute; inset: auto 0 0; width: 100%; margin: 0; padding: 7px 12px 8px; text-align: start; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--primary); border-radius: 12px; box-shadow: var(--shadow); cursor: pointer; } .cm-peek .cm-lab { display: block; margin: 0 0 2px; font-size: .8rem; } .cm-peek .cm-ref { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding: 0; text-indent: 0; font-size: .95rem; line-height: 1.4; } .cm-peek.off { visibility: hidden; } }
+    @media (max-width: 899px) and (max-height: 719px) { .cm-peek.cm-ex { display: none; } .cm-peek .cm-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; } }
+    html[lang="ur"] .cm-g .field > span, html[lang="ur"] .cm-h, html[lang="ur"] .cm-where { line-height: 1.9; }
+    @media (min-width: 900px) { .cm-top { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: end; column-gap: 18px; } .cm-use { padding-bottom: 12px; } .cm-top:has(#st-tip:not([hidden])) { align-items: start; } .cm-top:has(#st-tip:not([hidden])) .cm-use { padding: 24px 0 0; } .cm-duo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } #r-card { position: sticky; top: calc(var(--edu-top, 60px) + 12px); } #s-list, #s-set { margin-top: 16px; } }
+    .help { margin-top: 18px; } .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; } .tips { margin: 10px 0 0; padding-inline-start: 1.2em; } .tips li + li { margin-top: 6px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    .cm-sheet { display: none; }
+    @media print { main > :not(.cm-sheet) { display: none !important; } .cm-sheet { display: block; color: #000; font: 12pt/1.35 "Times New Roman", "Noto Serif", serif; } .cm-sheet.dbl { line-height: 2; } .cm-sheet h2 { font-family: inherit; font-size: 12pt; font-weight: bold; line-height: inherit; letter-spacing: 0; text-align: center; margin: 0 0 10pt; color: #000; } .cm-sheet.dbl h2 { margin: 0; } .cm-sheet p { margin: 0 0 8pt; padding-left: .5in; text-indent: -.5in; overflow-wrap: anywhere; break-inside: avoid; text-align: left; } .cm-sheet.dbl p { margin: 0 0 0; } .cm-sheet .n { display: inline-block; width: .5in; text-indent: 0; } }
+  </style>
+  <style id="cm-page"></style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/citation-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/citation-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/citation-maker/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/citation-maker/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/citation-maker/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/citation-maker/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/citation-maker/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/citation-maker/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/citation-maker/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/citation-maker/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/citation-maker/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/citation-maker/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/citation-maker/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/citation-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/citation-maker/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/citation-maker/","hi":"https://apnipathshala.ai/hi/apps/citation-maker/","bn":"https://apnipathshala.ai/bn/apps/citation-maker/","mr":"https://apnipathshala.ai/mr/apps/citation-maker/","gu":"https://apnipathshala.ai/gu/apps/citation-maker/","pa":"https://apnipathshala.ai/pa/apps/citation-maker/","or":"https://apnipathshala.ai/or/apps/citation-maker/","ta":"https://apnipathshala.ai/ta/apps/citation-maker/","te":"https://apnipathshala.ai/te/apps/citation-maker/","kn":"https://apnipathshala.ai/kn/apps/citation-maker/","ml":"https://apnipathshala.ai/ml/apps/citation-maker/","ur":"https://apnipathshala.ai/ur/apps/citation-maker/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/citation-maker/">
+  <meta property="og:title" content="Citation Generator: APA, MLA, Chicago, Harvard, IEEE (Free)">
+  <meta property="og:description" content="Make references in APA, MLA, Chicago, Harvard, IEEE or Vancouver style. Copy them with italics or save the list for Word. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Citation Generator: APA, MLA, Chicago, Harvard, IEEE (Free)">
+  <meta name="twitter:description" content="Make references in APA, MLA, Chicago, Harvard, IEEE or Vancouver style. Copy them with italics or save the list for Word. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Citation & Reference Maker","alternateName":"Citation और संदर्भ सूची मेकर","url":"https://apnipathshala.ai/apps/citation-maker/","description":"Make references in APA, MLA, Chicago, Harvard, IEEE or Vancouver style. Copy them with italics or save the list for Word.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Study skills","item":"https://apnipathshala.ai/free/study-tools/"},{"@type":"ListItem","position":3,"name":"Citation & Reference Maker","item":"https://apnipathshala.ai/apps/citation-maker/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Citation &amp; Reference Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Fill in a short form. You get the reference for your list and the short form for your text.</p>
+
+    <div class="card cm-top">
+      <label class="field"><span data-i18n="text_style">Style</span><select id="st"></select></label>
+      <div class="cm-use"><p id="st-use"></p><p id="st-tip" data-i18n="st_tip" hidden>Not sure which style? Ask your teacher. For a school project choose “Simple list for school”.</p></div>
+    </div>
+
+    <section class="cm-sec cm-duo" data-edu-view="v_make" id="s-make">
+      <div class="card">
+        <label class="field"><span data-i18n="ty_l">What kind of source is it?</span><select id="ty" style="min-height:46px"></select></label>
+        <p class="cm-where" id="ty-w"></p>
+        <div class="cm-g" id="f-main"></div>
+        <details class="cm-more" id="f-more-d"><summary data-i18n="more_f">More details</summary><div class="cm-g" id="f-more"></div></details>
+        <div class="cm-row"><button class="btn btn-ghost" id="f-clear" type="button" data-i18n="f_empty">Empty the form</button></div>
+        <div class="cm-pk"><button class="cm-peek" id="peek" type="button"><span class="cm-lab"><span data-i18n="r_list">For the list at the end</span><span class="badge cm-badge" data-i18n="example">Example</span></span><span class="cm-ref no-i18n" id="peek-t" dir="auto"></span></button></div>
+      </div>
+      <div class="card" id="r-card" tabindex="-1">
+        <div class="cm-out">
+          <h2><span data-i18n="r_list">For the list at the end</span><span class="badge cm-badge" data-i18n="example">Example</span></h2>
+          <p class="cm-ref no-i18n" id="r-ref" dir="auto"></p>
+          <div class="cm-row cm-act"><button class="btn btn-primary big" id="r-add" type="button"></button><button class="btn big" id="r-copy" type="button" data-i18n="copy">Copy</button><button class="btn btn-ghost" id="r-cancel" type="button" data-i18n="cancel" hidden>Cancel</button></div>
+        </div>
+        <div class="cm-out">
+          <h2 data-i18n="r_text">For your text</h2>
+          <div id="r-cites"></div>
+          <label class="cm-pg cm-act"><span data-i18n="pg_l">Page of the quote</span><input id="r-pg" class="no-i18n" type="text" dir="ltr" autocomplete="off" maxlength="20"></label>
+        </div>
+        <p class="cm-miss cm-act" id="r-miss"></p>
+        <p class="callout cm-note" id="r-note" hidden></p>
+      </div>
+    </section>
+
+    <section class="card cm-sec" data-edu-view="my_list" id="s-list">
+      <div class="cm-lt">
+        <label class="field"><span data-i18n="my_list">My list</span><select id="l-pick" class="no-i18n"></select></label>
+        <button class="btn cm-ib" id="l-new" type="button" data-i18n-aria-label="l_new" data-i18n-title="l_new"><span aria-hidden="true">+</span></button>
+        <button class="btn cm-ib" id="l-ren" type="button" data-i18n-aria-label="btn_rename" data-i18n-title="btn_rename" aria-expanded="false" aria-controls="l-name-w"><span aria-hidden="true">✎</span></button>
+        <button class="btn cm-ib" id="l-del" type="button" data-i18n-aria-label="l_del" data-i18n-title="l_del"><span aria-hidden="true">🗑</span></button>
+      </div>
+      <label class="field" id="l-name-w" hidden><span data-i18n="l_ask">Name of the list</span><input id="l-name" class="no-i18n" type="text" dir="auto" autocomplete="off" maxlength="60"></label>
+      <div id="l-full">
+        <label class="field cm-ord" id="l-ord-w"><span data-i18n="order_label">Order</span><select id="l-ord"><option value="s" data-i18n="ord_s">As the style wants it</option><option value="o" data-i18n="ord_o">As they come in my text</option></select></label>
+        <p class="cm-h" id="l-num" data-i18n="num_h" style="margin-top:12px">Here the sources have numbers, in the order in which they come in your text. Move them with the arrows.</p>
+        <h2 id="l-h" class="no-i18n"></h2>
+        <ul class="cm-l" id="l-items" aria-labelledby="l-h"></ul>
+        <div class="cm-row"><button class="btn btn-primary big" id="l-copy" type="button" data-i18n="copy_all">Copy all</button><button class="btn big" id="l-word" type="button" data-i18n="w_file">Word file</button><button class="btn big" id="l-print" type="button" data-i18n="print">Print</button></div>
+        <details class="cm-more"><summary data-i18n="other_f">Other files</summary><p class="cm-h" data-i18n="other_h" style="margin:0 0 8px">BibTeX and RIS open in programs like Zotero and Mendeley, and here again.</p><div class="cm-row" style="margin-top:0"><button class="btn" id="l-txt" type="button" data-i18n="text_f">Text file</button><button class="btn no-i18n" id="l-bib" type="button">BibTeX</button><button class="btn no-i18n" id="l-ris" type="button">RIS</button></div></details>
+      </div>
+      <p id="l-empty" data-i18n="l_empty" style="margin:16px 0 0">Your list is empty. Make a source first and press “Add to my list”.</p>
+      <details class="cm-more cm-in" id="in-d"><summary data-i18n="in_h">Bring in sources</summary>
+        <label class="field"><span data-i18n="in_p">Paste BibTeX or RIS text here. Google Scholar and many libraries show it under “Cite”.</span><textarea id="in-t" class="no-i18n" dir="ltr" spellcheck="false" autocomplete="off"></textarea></label>
+        <div class="cm-row"><button class="btn btn-primary" id="in-go" type="button" data-i18n="in_b">Add these to my list</button><button class="btn" id="in-file" type="button" data-i18n="open_file">Open file</button></div>
+      </details>
+    </section>
+
+    <div id="undo" class="callout" role="status" hidden><span data-i18n="deleted">Removed</span><button class="btn" id="btn-undo" type="button" data-i18n="undo">Undo</button></div>
+
+    <section class="card" data-edu-pane="settings" id="s-set">
+      <div class="cm-set">
+        <label class="field"><span data-i18n="f_paper">Paper</span><select id="p-size" class="no-i18n"><option value="a4">A4</option><option value="letter">Letter</option></select></label>
+        <label class="field"><span data-i18n="line_space">Line spacing</span><select id="p-sp"><option value="s" data-i18n="ord_s">As the style wants it</option><option value="1" data-i18n="sp_1">Single</option><option value="2" data-i18n="sp_2">Double</option></select></label>
+      </div>
+    </section>
+
+    <details class="card help"><summary><strong data-i18n="how_h">How to use and tips</strong></summary><ul class="tips"><li data-i18n="tip1">Choose the style your teacher or university asks for, then the kind of source. The form shows only what this source needs. What the source does not show stays empty.</li><li data-i18n="tip2">Nothing is looked up. This tool cannot find a book by its ISBN or read a web address, because that needs a server. You copy the details from the source yourself.</li><li data-i18n="tip3">Write names as Asha Verma or as Verma, Asha: both give the same result. Under the field you see how each name is read, also names with one part or with initials.</li><li data-i18n="tip4">Google Scholar and many library pages show BibTeX or RIS for a source. Paste it under “Bring in sources” and you do not have to type.</li><li data-i18n="tip5">Copied text keeps its italics and its hanging indent in Word. Your lists stay on this device. For another device, save the list as BibTeX or RIS and open it there.</li><li data-i18n="tip6">Every university has small rules of its own. Compare the result with your guide before you hand in your work.</li></ul></details>
+
+    <section class="cm-sheet no-i18n" id="sheet" lang="en" aria-hidden="true"></section>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Citation &amp; Reference Maker</h2>
+    <p>Make references in APA, MLA, Chicago, Harvard, IEEE or Vancouver style. Copy them with italics or save the list for Word.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Citation &amp; Reference Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../omr-sheet-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/omr-sheet-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Bubble Answer Sheet Maker">OMR Sheet Maker &amp; Practice</span></a></li>
+      <li><a href="../attendance-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🙋"><img src="../../shared/img/app3d/attendance-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Attendance Calculator</span></a></li>
+      <li><a href="../flashcards/"><span class="ic i3d" aria-hidden="true" data-emoji="📇"><img src="../../shared/img/app3d/flashcards.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Flashcards</span></a></li>
+      <li><a href="../mind-map/"><span class="ic i3d" aria-hidden="true" data-emoji="🧠"><img src="../../shared/img/app3d/mind-map.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Mind Map Maker</span></a></li>
+      <li><a href="../study-planner/"><span class="ic i3d" aria-hidden="true" data-emoji="📆"><img src="../../shared/img/app3d/study-planner.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Exam Study Planner</span></a></li>
+      <li><a href="../ask-your-notes/"><span class="ic i3d" aria-hidden="true" data-emoji="🔎"><img src="../../shared/img/app3d/ask-your-notes.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Ask Your Notes (AI Search)</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/study-tools/"><span aria-hidden="true">📚</span> Study skills</a> <a href="../../free/document-makers/"><span aria-hidden="true">📝</span> Resume &amp; documents</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

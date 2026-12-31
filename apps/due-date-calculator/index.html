@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="everyday" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pregnancy Due Date Calculator: How Many Weeks Am I Today?</title>
+  <meta name="description" content="Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style id="page-size">@page { size: A4 portrait; margin: 10mm; }</style>
+  <style>
+    .dd { display: grid; gap: 14px; max-width: 1080px; margin-inline: auto; } .dd > * { min-width: 0; } .dd [hidden] { display: none !important; } .dd h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    @media (max-width: 899px) { .dd { row-gap: 0; } #in { padding: 12px; } } @media (min-width: 900px) { .dd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; } .dd-w { grid-column: 2; grid-row: 1 / span 2; } .dd-p { grid-column: 1; } .dd-keep.two { display: none; } }
+    .dd-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+    .dd-ways button { font: inherit; font-weight: 600; font-size: .95rem; line-height: 1.3; min-height: 46px; min-width: 0; padding: 6px 8px; overflow-wrap: anywhere; color: var(--text); background: var(--surface-2); border: 2px solid color-mix(in srgb, var(--text) 24%, transparent); border-radius: 12px; cursor: pointer; }
+    .dd-ways button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
+    .dd-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr)); gap: 10px; align-items: end; } .dd-f input, .dd-f select { width: 100%; min-width: 0; min-height: 46px; } .dd-f .wide { grid-column: 1 / -1; } #ap-f { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #in .callout { margin: 10px 0 0; }
+    .dd-a { margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); } .dd-a p { margin: 0; } .dd-l { font-weight: 600; color: var(--muted); font-size: .92rem; } .dd-d { font-size: clamp(1.3rem, 5.8vw, 1.9rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; } .dd-n { font-size: 1.15rem; font-weight: 700; color: var(--holo-ink); } :root[lang="ur"] :is(.dd-d, .dd-n) { line-height: 1.9; } :root:is([lang="ta"], [lang="ml"]) .dd-n { font-size: 1rem; }
+    .dd-keep { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; margin-top: 8px; } .dd-keep.two { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border); } .dd-keep .check { min-height: 40px; gap: 7px; font-size: .9rem; } .dd-keep input { width: 22px; height: 22px; flex: none; accent-color: var(--primary); } .dd-keep .check span { min-width: 0; line-height: 1.3; } .dd-keep .btn { padding-inline: 9px; font-size: .88rem; max-width: 150px; } .dd-keep p { grid-column: 1 / -1; margin: 4px 0 0; font-size: .88rem; }
+    #res { display: grid; gap: 10px; } #res p, #doc-c { margin: 0; } #tri { font-weight: 700; }
+    .dd-bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; } .dd-bar i { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--primary); } .dd-bar b { position: absolute; inset-block: 0; width: 2px; background: var(--text); opacity: .55; }
+    #doc-c .btn { margin-top: 8px; } #res details summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: 700; } #res details summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--muted); } #res details[open] summary::before { content: "−"; }
+    #calc { margin: 0; } #calc div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border); } #calc dt { min-width: 0; overflow-wrap: anywhere; } #calc dd { margin: 0; font-weight: 700; text-align: end; flex: 0 0 auto; max-width: 60%; }
+    .dd-do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; } .dd-do .btn, .dd-do select { min-height: 42px; } .dd-do label { display: inline-flex; align-items: center; gap: 6px; }
+    #list h3 { font-size: 1rem; margin: 14px 0 6px; } #list h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; } :root[lang="ur"] #list h3, :root[lang="ur"] #list h3 small { line-height: 2; }
+    .dd-wk { list-style: none; margin: 0; padding: 0; columns: 2 130px; column-gap: 14px; } .dd-wk li { break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 8px; border-radius: 8px; border-inline-start: 3px solid transparent; } .dd-wk b { min-width: 1.7em; font-variant-numeric: tabular-nums; } .dd-wk em { flex: 1 1 100%; font-style: normal; font-size: .86rem; overflow-wrap: anywhere; }
+    .dd-wk [aria-current] { background: var(--primary-soft); border-inline-start-color: var(--primary); } .dd-wk .due { background: color-mix(in srgb, var(--holo) 14%, var(--surface)); border-inline-start-color: var(--holo); } .dd-wk em.ap { color: var(--muted); }
+    #ap-0 { margin: 12px 0 0; } #ap-list { list-style: none; margin: 12px 0 0; padding: 0; } #ap-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); } #ap-list div { min-width: 0; } #ap-list strong { display: block; overflow-wrap: anywhere; } #ap-list span { color: var(--muted); font-size: .92rem; } #ap-list .btn { flex: none; }
+    #undo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 0 0; } #undo span { min-width: 0; overflow-wrap: anywhere; } #undo .btn { flex: none; }
+    .dd-src { max-width: 1080px; margin: 12px auto 0; font-size: .9rem; } #paper { display: none; }
+    @media print {
+      main > *:not(#paper), .edu-top, footer { display: none !important; } #paper { display: block; color: #000; background: #fff; font-size: 10pt; } #paper h1 { font-size: 15pt; margin: 0 0 1mm; } #paper p { margin: 0 0 1.5mm; } #paper h2 { font-size: 10.5pt; margin: 0; padding: 1mm 0; border-bottom: 1.5pt solid #000; } #paper h2 small { display: block; font-weight: 400; font-size: 8.5pt; }
+      .pp-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; margin: 2mm 0 3mm; } .pp-g ol { list-style: none; margin: 0; padding: 0; } .pp-g li { display: flex; gap: 2mm; align-items: baseline; min-height: 9.6mm; border-bottom: .5pt solid #999; padding-top: 1mm; line-height: 1.25; } .pp-g li b { min-width: 6mm; } .pp-g li span { white-space: nowrap; } .pp-g li.due { font-weight: 700; flex-wrap: wrap; gap: 0 2mm; } .pp-g li.due em { font-style: normal; font-weight: 400; font-size: 8.5pt; flex: 1 1 100%; }
+      #paper ul { margin: 0 0 2mm; padding-inline-start: 5mm; } #paper ul li { break-inside: avoid; overflow-wrap: anywhere; } :root[lang="ur"] #paper, :root[lang="ur"] #paper :is(h1, h2, h2 small) { line-height: 1.75; } :root[lang="ur"] #paper p { margin: 0; } :root[lang="ur"] .pp-g li { min-height: 9.2mm; padding-top: 0; line-height: 1.6; } :root[lang="ur"] #paper ul li { line-height: 1.6; }
+    }
+    .help { margin-top: 18px; } .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; } .tips { margin: 10px 0 0; padding-inline-start: 1.2em; } .tips li + li { margin-top: 6px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/due-date-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/due-date-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/due-date-calculator/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/due-date-calculator/","hi":"https://apnipathshala.ai/hi/apps/due-date-calculator/","bn":"https://apnipathshala.ai/bn/apps/due-date-calculator/","mr":"https://apnipathshala.ai/mr/apps/due-date-calculator/","gu":"https://apnipathshala.ai/gu/apps/due-date-calculator/","pa":"https://apnipathshala.ai/pa/apps/due-date-calculator/","or":"https://apnipathshala.ai/or/apps/due-date-calculator/","ta":"https://apnipathshala.ai/ta/apps/due-date-calculator/","te":"https://apnipathshala.ai/te/apps/due-date-calculator/","kn":"https://apnipathshala.ai/kn/apps/due-date-calculator/","ml":"https://apnipathshala.ai/ml/apps/due-date-calculator/","ur":"https://apnipathshala.ai/ur/apps/due-date-calculator/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/due-date-calculator/">
+  <meta property="og:title" content="Pregnancy Due Date Calculator: How Many Weeks Am I Today?">
+  <meta property="og:description" content="Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pregnancy Due Date Calculator: How Many Weeks Am I Today?">
+  <meta name="twitter:description" content="Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pregnancy Due Date Calculator","alternateName":"डिलीवरी डेट कैलकुलेटर","url":"https://apnipathshala.ai/apps/due-date-calculator/","description":"Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Everyday tools","item":"https://apnipathshala.ai/free/everyday-tools/"},{"@type":"ListItem","position":3,"name":"Pregnancy Due Date Calculator","item":"https://apnipathshala.ai/apps/due-date-calculator/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Pregnancy Due Date Calculator</h1>
+    <p class="edu-intro" data-i18n="intro">Enter one date and see the estimated due date, today's week and a calendar of all the weeks. Nothing is saved unless you turn it on.</p>
+    <div class="dd">
+      <div class="stack" data-edu-view="v_date">
+        <section class="card" id="in">
+          <h2 id="way-h" data-i18n="way_h">What do you know?</h2>
+          <div class="dd-ways" id="ways" role="group" aria-labelledby="way-h"><button type="button" data-w="lmp" aria-pressed="true" data-i18n="w_lmp">Last period</button><button type="button" data-w="conc" aria-pressed="false" data-i18n="w_conc">Day of conception</button><button type="button" data-w="ivf" aria-pressed="false" data-i18n="w_ivf">IVF transfer</button><button type="button" data-w="doc" aria-pressed="false" data-i18n="w_doc">Doctor's date</button></div>
+          <div class="dd-f"><label class="field"><span id="d-l">First day of the last period</span><input id="d" type="date" autocomplete="off"></label><label class="field" id="f-cyc"><span data-i18n="l_cyc">Usual cycle</span><select id="cyc" autocomplete="off"></select></label><label class="field" id="f-emb" hidden><span data-i18n="l_emb">Age of the embryo</span><select id="emb" autocomplete="off"></select></label></div>
+          <p class="callout danger" id="err" role="alert" hidden></p>
+          <p class="callout" id="irr" hidden data-i18n="irr_n">If the cycle is irregular or not known, this date is less certain. The date from a scan is safer.</p>
+          <div class="dd-a" id="ans" role="status"><p class="muted" id="hint" data-i18n="hint">Choose the date above. The due date then appears here.</p><div id="sum" hidden><p class="dd-l" id="edd-l">Estimated due date</p><p class="dd-d no-i18n" id="edd"></p><p class="dd-n no-i18n" id="now"></p></div></div>
+          <div class="dd-keep"><label class="check"><input type="checkbox" class="k-box"> <span data-i18n="keep">Keep on this device</span></label><button class="btn k-wipe" type="button" data-i18n="wipe">Delete everything</button><p class="muted k-text" role="status"></p></div>
+        </section>
+        <section class="card" id="res" hidden>
+          <div class="dd-bar" id="bar" aria-hidden="true"><i></i><b style="inset-inline-start:35%"></b><b style="inset-inline-start:70%"></b></div>
+          <p class="no-i18n" id="tri"></p>
+          <div class="callout" id="doc-c" hidden><p><span data-i18n="doc_c">The doctor's date counts.</span> <span class="no-i18n" id="doc-x"></span></p><button class="btn" type="button" id="doc-rm" data-i18n="doc_rm">Remove the doctor's date</button></div>
+          <p class="no-i18n" id="est"></p>
+          <p id="doc-l" hidden data-i18n="doc_l">If a doctor gives you a date after a scan, that date counts.</p>
+          <details id="work"><summary data-i18n="calc_h">How this is counted</summary><dl id="calc" class="no-i18n"></dl></details>
+        </section>
+      </div>
+      <section class="card dd-w" id="weeks" data-edu-view="wk_h">
+        <h2 data-i18n="wk_h">Week by week</h2>
+        <p class="muted" id="wk-e" data-i18n="wk_e">Enter a date first. The weeks then appear here.</p>
+        <div id="wk-b" hidden>
+          <div class="dd-do"><button class="btn btn-primary" type="button" id="btn-print" data-i18n="print">Print</button><label><span data-i18n="paper_l">Paper</span><select id="p-size" class="no-i18n"><option value="a4">A4</option><option value="letter">Letter (US)</option></select></label><button class="btn" type="button" id="btn-ics" data-i18n="ics_btn">Calendar file</button></div>
+          <p class="muted small" data-i18n="priv_n">Anyone who sees the paper or the calendar can read these dates.</p>
+          <p class="no-i18n" id="wk-n"></p>
+          <div id="list" class="no-i18n"></div>
+        </div>
+      </section>
+      <section class="card dd-p" id="apps" data-edu-view="ap_h">
+        <h2 data-i18n="ap_h">Appointments</h2>
+        <p class="muted" data-i18n="ap_n">This is only a list. The page does not remind you.</p>
+        <form id="ap-f" class="dd-f" novalidate autocomplete="off"><label class="field"><span data-i18n="col_date">Date</span><input id="ap-d" type="date" autocomplete="off"></label><label class="field"><span data-i18n="l_time">Time, if you know it</span><input id="ap-t" type="time" autocomplete="off"></label><label class="field wide"><span data-i18n="l_ap">What is it for?</span><input id="ap-x" type="text" maxlength="60" autocomplete="off"></label><p class="callout danger wide" id="ap-err" role="alert" hidden></p><div class="wide"><button class="btn btn-primary" id="ap-add" data-i18n="add">Add</button></div></form>
+        <p class="callout" id="undo" hidden><span class="no-i18n" id="undo-t"></span><button class="btn" type="button" id="btn-undo" data-i18n="undo">Undo</button></p>
+        <p class="muted" id="ap-0" data-i18n="ap_none">No appointments yet.</p>
+        <ul id="ap-list"></ul>
+        <div class="dd-keep two"><label class="check"><input type="checkbox" class="k-box"> <span data-i18n="keep">Keep on this device</span></label><button class="btn k-wipe" type="button" data-i18n="wipe">Delete everything</button><p class="muted k-text" role="status"></p></div>
+      </section>
+    </div>
+    <p class="muted dd-src" data-i18n="src">Counted as described by ACOG (United States) and the NHS (UK). This page does not replace a doctor.</p>
+    <div id="paper" class="no-i18n"></div>
+    <details class="card help">
+      <summary><strong data-i18n="how_h">How to use and tips</strong></summary>
+      <ul class="tips"><li data-i18n="tip1">The count starts on the first day of the last period. So two weeks are already counted on the day of conception.</li><li data-i18n="tip2">From the last period it is 280 days, from conception 266. From an IVF transfer it is 261 days with a 5 day old embryo and 263 days with a 3 day old one, fresh or frozen.</li><li data-i18n="tip3">If your cycle is longer or shorter than 28 days, the date moves by the same number of days.</li><li data-i18n="tip4">An early scan shows the date more exactly than counting. If you do not know when the last period was, a doctor can tell the date from a scan.</li><li data-i18n="tip5">Twins: this page does not change the date. Your doctor will tell you which date is planned for you.</li><li data-i18n="tip6">Here the second trimester starts at 14 weeks and the third at 28 weeks. Some books and hospitals start them a little earlier.</li><li data-i18n="tip7">Put the calendar file into a calendar of its own. Then you can remove all the dates in one step.</li><li data-i18n="tip8">On a shared phone, the browser's history still shows that this page was opened. A private window leaves no history.</li></ul>
+    </details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Pregnancy Due Date Calculator</h2>
+    <p>Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Pregnancy Due Date Calculator free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../age-date-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🎂"><img src="../../shared/img/app3d/age-date-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Age &amp; Date Calculator</span></a></li>
+      <li><a href="../photo-date-stamp/"><span class="ic i3d" aria-hidden="true" data-emoji="📍"><img src="../../shared/img/app3d/photo-date-stamp.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Photo with Date &amp; Place Stamp</span></a></li>
+      <li><a href="../smart-summarizer/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/smart-summarizer.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>AI Text Summarizer</span></a></li>
+      <li><a href="../voice-to-text/"><span class="ic i3d" aria-hidden="true" data-emoji="🎙️"><img src="../../shared/img/app3d/voice-to-text.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Voice Note to Text</span></a></li>
+      <li><a href="../emi-savings-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🧮"><img src="../../shared/img/app3d/emi-savings-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Loan &amp; Savings Calculator">EMI, SIP &amp; FD Calculator</span></a></li>
+      <li><a href="../renewal-reminder/"><span class="ic i3d" aria-hidden="true" data-emoji="🔔"><img src="../../shared/img/app3d/renewal-reminder.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Renewal Reminder</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/everyday-tools/"><span aria-hidden="true">🧰</span> Everyday tools</a> <a href="../../free/calculators/"><span aria-hidden="true">🧮</span> Calculators</a> <a href="../../free/planners/"><span aria-hidden="true">🗓️</span> Planners &amp; lists</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

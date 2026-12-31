@@ -9,7 +9,7 @@ calculators, resume and letter makers, quizzes and classroom tools, and hands-on
 The library comes from the YouTube channel
 [AI की पाठशाला](https://www.youtube.com/@Apni_Pathshala_AI) ([subscribe](https://www.youtube.com/@Apni_Pathshala_AI?sub_confirmation=1)).
 
-- **Free forever.** No sign-up for students, no ads, no tracking, no fees. Teachers can optionally sign in with Google
+- **Free to use.** No sign-up for students, no ads, no tracking, no fees. Teachers can optionally sign in with Google
   to host the online Live Class Quiz.
 - **12 languages.** English, हिन्दी, বাংলা, मराठी, ગુજરાતી, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം and اردو.
 - **Runs anywhere.** Smartboards, laptops and low-cost Android phones, in any modern browser.
