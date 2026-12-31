@@ -1,6 +1,7 @@
 /* AI Dictionary: 120 AI / ML / GenAI terms in 12 languages. Term of the day, search in any script,
    topic + A–Z filters, detail panel with related terms, read aloud, WhatsApp share (?term= deep link),
-   flashcards, meaning → term quiz, printable glossary. Everything stays on the device (EDU.store). */
+   flashcards, meaning → term quiz, printable glossary. Everything stays on the device (EDU.store).
+   Outside India: other examples and three other terms (world.js), and saved data of its own. */
 (function () {
   'use strict';
   var SLUG = 'ai-dictionary';
@@ -9,7 +10,9 @@
   TERMS.forEach(function (x) { BYID[x.id] = x; });
   var N = TERMS.length;
   var TOPICS = ['basics', 'ml', 'genai', 'safety', 'careers'];
-  var store = EDU.store(SLUG);
+  var store = window.AID_WORLD ? apart(EDU.store(SLUG)) : EDU.store(SLUG);
+  /* what a visitor abroad knows and has chosen stands apart: three of the terms are others there */
+  function apart(s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; }
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$;
   var WA_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2z"/></svg>';
 

@@ -5,6 +5,9 @@
   'use strict';
   var SLUG = 'marks-report-card';
   var store = EDU.store(SLUG);
+  /* outside India (world.js): the teacher's own grade scale, no ranks and no pass or fail unless switched on, its own sample; saved under its own keys (w_...). null in India: then every rule below is the one it always was */
+  var W = window.MRC_WORLD || null;
+  if (W) store = (function (s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; })(store);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$;
 
   /* CBSE 9-point style scale, applied to the percentage in a subject (E = needs improvement). */
@@ -18,11 +21,12 @@
     { g: 'D', min: 33, range: '33–40', cls: 'gd' },
     { g: 'E', min: -Infinity, range: '0–32', cls: 'ge' }
   ];
+  if (W) GRADES = W.grades(W.preset('af'), 0);
   var TABS = ['setup', 'marks', 'analysis', 'cards'];
 
   /* Sample class: 6 subjects (Computer out of 50), 8 students listed by roll number. */
   var SAMPLE_MAX = [100, 100, 100, 100, 100, 50];
-  var SAMPLE_MARKS = [
+  var MARKS_IN = [
     [76, 80, 72, 78, 74, 38],      // 418
     [95, 92, 98, 94, 90, 48],      // 517 → rank 1
     [90, 86, 88, 84, 89, 44],      // 481 → rank 2 (tie)
@@ -32,7 +36,7 @@
     [38, 42, 30, 35, 40, 20],      // 205, below 33% in subject 3 → fail
     [65, 70, 58, 62, 68, 33]       // 356
   ];
-  var SAMPLE_PRESENT = [96, 102, 99, 88, 80, 101, 74, 95];
+  var PRESENT_IN = [96, 102, 99, 88, 80, 101, 74, 95];
   var SAMPLE_DAYS = 104;
 
   /* ---------------- small helpers ---------------- */
@@ -50,17 +54,22 @@
   }
   function num(v, d) { var n = parseFloat(latin(v).replace(',', '.')); return isFinite(n) ? n : d; }
   function r2(n) { return Math.round(n * 100) / 100; }
+  /* the percentage as shown: two decimals in India, elsewhere as many as the teacher chose */
+  function rp(n) { if (!W) return r2(n); var f = Math.pow(10, data ? data.dec : 0); return Math.round(n * f + 1e-7) / f; }
   function fmtN(n) { return isFinite(n) ? EDU.fmt(r2(n), { maximumFractionDigits: 2 }) : '—'; }
-  function fmtPct(p) { return isFinite(p) ? EDU.fmt(r2(p), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%' : '—'; }
-  var AB_RE = /^(ab|a|-|–|—)$/i;
+  function fmtPct(p) { if (W) return isFinite(p) && p !== null ? EDU.fmt(rp(p), { minimumFractionDigits: data.dec, maximumFractionDigits: data.dec }) + '%' : '—'; return isFinite(p) ? EDU.fmt(r2(p), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%' : '—'; }
+  /* outside India "A" is a grade, not "absent"; EX = excused: the subject is left out of the overall result */
+  var AB_RE = W ? /^(abs?|absent|-|–|—)$/i : /^(ab|a|-|–|—)$/i, EX_RE = W ? /^(ex|exc|excused|n\/?a|--)$/i : null;
   function normMark(v) {
     var s = latin(v).trim();
+    if (EX_RE && EX_RE.test(s)) return 'EX';
     if (AB_RE.test(s)) return 'AB';
     return s.replace(/^(\d*),(\d+)$/, '$1.$2').replace(/^(\d+)\.$/, '$1');
   }
   function parseMark(raw, max) {
     var s = latin(raw == null ? '' : raw).trim();
     if (!s) return { st: 'empty' };
+    if (EX_RE && EX_RE.test(s)) return { st: 'ex' };
     if (AB_RE.test(s)) return { st: 'ab', v: 0 };
     s = s.replace(/^(\d*),(\d+)$/, '$1.$2');
     if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return { st: 'bad', why: 'nan' };
@@ -74,7 +83,7 @@
     for (var i = 0; i < GRADES.length; i++) if (p + 1e-9 >= GRADES[i].min) return GRADES[i];
     return GRADES[GRADES.length - 1];
   }
-  function content() { var A = window.APP_CONTENT || {}; return A[EDU.lang] || A.en; }
+  function content() { if (W) return W.content; var A = window.APP_CONTENT || {}; return A[EDU.lang] || A.en; }
   function normName(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
   function setVal(sel, v) { var e = $(sel); if (e && document.activeElement !== e) e.value = v == null ? '' : v; }
   function fileBase(c) { return (String(c.name || 'class').replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '') || 'class'); }
@@ -85,9 +94,10 @@
     if (!c.id) c.id = uid();
     c.name = String(c.name == null ? '' : c.name);
     c.term = String(c.term == null ? '' : c.term);
-    c.passPct = EDU.clamp(num(c.passPct, 33), 0, 100);
-    c.each = c.each !== false;
-    c.showRank = c.showRank !== false;
+    c.passPct = EDU.clamp(num(c.passPct, W ? 60 : 33), 0, 100);
+    c.each = W ? c.each === true : c.each !== false;
+    c.showRank = W ? c.showRank === true : c.showRank !== false;
+    if (W) { c.teacher = String(c.teacher == null ? '' : c.teacher); c.showPass = c.showPass === true; c.showNo = c.showNo === true; c.extra = c.extra === true; c.past = c.past !== false; }
     c.days = c.days == null ? '' : String(c.days);
     c.subjects = (Array.isArray(c.subjects) ? c.subjects : []).filter(function (s) { return s && typeof s === 'object'; }).map(function (s) {
       return { id: s.id ? String(s.id) : uid(), name: String(s.name == null ? '' : s.name), max: maxOf(s) };
@@ -109,6 +119,7 @@
     d.rc = Math.max(0, Math.floor(+d.rc || 0));
     d.sample = typeof d.sample === 'string' ? d.sample : '';
     d.v = 1;
+    if (W) { d.scale = W.fixScale(d.scale); d.dec = [0, 1, 2].indexOf(d.dec) < 0 ? 0 : d.dec; d.paper = d.paper === 'a4' || d.paper === 'letter' ? d.paper : ''; d.signs = typeof d.signs === 'string' ? d.signs.slice(0, 120) : null; d.land = String(d.land || ''); }
     return d;
   }
   /* A fingerprint of the sample class: while the teacher has not changed anything, the sample
@@ -122,24 +133,32 @@
     return !!d.sample && d.classes.length === 1 && !d.school.name && !d.school.addr && !d.school.logo && sampleSig(d.classes[0]) === d.sample;
   }
   function sampleClass() {
-    var C = content();
-    var subjects = C.subjects.map(function (n, i) { return { id: uid(), name: n, max: SAMPLE_MAX[i] || 100 }; });
+    var C = content(), SAMPLE_MARKS = W ? C.marks : MARKS_IN, SAMPLE_PRESENT = W ? C.present : PRESENT_IN;
+    var subjects = C.subjects.map(function (n, i) { return { id: uid(), name: n, max: W ? 100 : SAMPLE_MAX[i] || 100 }; });
     var students = C.students.map(function (n, i) {
       var marks = {};
       subjects.forEach(function (s, j) { marks[s.id] = String(SAMPLE_MARKS[i][j]); });
       return { id: uid(), roll: String(i + 1), name: n, marks: marks, present: String(SAMPLE_PRESENT[i]), remark: '' };
     });
-    var c = fixClass({ name: C.cls, term: C.term, passPct: 33, each: true, showRank: true, days: String(SAMPLE_DAYS), subjects: subjects, students: students });
+    var c = fixClass(W ? { name: C.cls, term: C.term, days: String(C.days), subjects: subjects, students: students } : { name: C.cls, term: C.term, passPct: 33, each: true, showRank: true, days: String(SAMPLE_DAYS), subjects: subjects, students: students });
     var R = compute(c);
     R.rows.forEach(function (r) { r.st.remark = autoRemark(r); });
     return c;
   }
   function freshData() {
+    if (W) { GRADES = W.grades(W.preset('af'), 0); data = null; }
     var c = sampleClass();
+    if (W) return fixData({ v: 1, classes: [c], cur: c.id, school: { name: '', addr: '', logo: '' }, tab: 'marks', rc: 0, sample: sampleSig(c), land: EDU.region.c });
     return { v: 1, classes: [c], cur: c.id, school: { name: '', addr: '', logo: '' }, tab: 'marks', rc: 0, sample: sampleSig(c) };
   }
 
   var data = fixData(store.get('data', null)) || freshData();
+  if (W) {
+    /* a sample nobody touched follows the country */
+    if (data.land !== EDU.region.c && untouchedSample(data) && W.presetOf(data.scale) === 'af') data = freshData();
+    data.land = EDU.region.c;
+    GRADES = W.grades(data.scale, data.dec);
+  }
   var saveTimer = null, saveWarned = false;
   /* EDU.store().set returns false when browser storage is full (or blocked): tell the teacher once,
      instead of silently losing marks on the next reload. */
@@ -165,29 +184,30 @@
   /* ---------------- the maths ---------------- */
   function compute(c) {
     var pass = num(c.passPct, 33);
-    var maxTotal = c.subjects.reduce(function (a, s) { return a + maxOf(s); }, 0);
+    var maxAll = c.subjects.reduce(function (a, s) { return a + maxOf(s); }, 0);
     var rows = c.students.map(function (st) {
       var cells = c.subjects.map(function (s) {
-        var m = maxOf(s), p = parseMark(st.marks[s.id], m);
+        var m = maxOf(s), p = parseMark(st.marks[s.id], W && c.extra ? m * 2 : m);
         if (p.st === 'ok' || p.st === 'ab') {
           /* grade and pass/fail are decided on the percentage as shown (2 decimals),
              so a card never shows "33.00%" next to "Fail" or "91.00%" next to A2 */
           p.pct = p.v * 100 / m;
-          p.grade = gradeOf(r2(p.pct));
-          p.pass = p.st === 'ok' && r2(p.pct) + 1e-9 >= pass;
+          p.grade = gradeOf(rp(p.pct));
+          p.pass = p.st === 'ok' && rp(p.pct) + 1e-9 >= pass;
         }
         return p;
       });
-      var complete = c.subjects.length > 0 && cells.every(function (x) { return x.st === 'ok' || x.st === 'ab'; });
-      var tot = 0;
+      var complete = c.subjects.length > 0 && cells.every(function (x) { return x.st === 'ok' || x.st === 'ab' || x.st === 'ex'; });
+      var tot = 0, maxTotal = maxAll;
+      if (W) { c.subjects.forEach(function (s, i) { if (cells[i].st === 'ex') maxTotal -= maxOf(s); }); if (maxTotal <= 0) complete = false; }
       cells.forEach(function (x) { if (x.st === 'ok') tot += x.v; });
-      var r = { st: st, cells: cells, complete: complete, total: null, pct: null, grade: null, result: 'inc', rank: null, failed: [] };
+      var r = { st: st, cells: cells, complete: complete, max: maxTotal, total: null, pct: null, grade: null, result: 'inc', rank: null, failed: [] };
       r.failed = c.subjects.filter(function (s, i) { return (cells[i].st === 'ok' || cells[i].st === 'ab') && !cells[i].pass; }).map(function (s) { return s.name; });
       if (complete) {
         r.total = r2(tot);
         r.pct = maxTotal > 0 ? tot * 100 / maxTotal : 0;
-        r.grade = gradeOf(r2(r.pct));
-        var ok = c.each ? r.failed.length === 0 : r2(r.pct) + 1e-9 >= pass;
+        r.grade = gradeOf(rp(r.pct));
+        var ok = c.each ? r.failed.length === 0 : rp(r.pct) + 1e-9 >= pass;
         r.result = ok ? 'pass' : 'fail';
       }
       return r;
@@ -195,13 +215,14 @@
     var done = rows.filter(function (r) { return r.complete; });
     /* standard competition ranking: equal totals share a rank (1, 2, 2, 4).
        Sorted once (n log n), so typing stays quick in a class of hundreds. */
-    var keys = done.map(function (r) { return Math.round(r.total * 100); }).sort(function (a, b) { return b - a; });
+    var score = function (r) { return W ? r.pct : r.total; };          /* with an excused subject only the percentages can be compared */
+    var keys = done.map(function (r) { return Math.round(score(r) * 100); }).sort(function (a, b) { return b - a; });
     done.forEach(function (r) {
-      var key = Math.round(r.total * 100), lo = 0, hi = keys.length;
+      var key = Math.round(score(r) * 100), lo = 0, hi = keys.length;
       while (lo < hi) { var mid = (lo + hi) >> 1; if (keys[mid] > key) lo = mid + 1; else hi = mid; }
       r.rank = lo + 1;
     });
-    return { rows: rows, done: done, maxTotal: maxTotal, pass: pass };
+    return { rows: rows, done: done, maxTotal: maxAll, pass: pass };
   }
   function subjectStats(c, R) {
     return c.subjects.map(function (s, j) {
@@ -227,6 +248,7 @@
   function autoRemark(r) {
     var A = content().auto;
     if (!r.complete) return '';
+    if (W) return { ga: A.a, gb: A.b, gc: A.c, gd: A.d }[r.grade.cls] || A.e;
     if (r.result === 'fail') return A.e;
     var g = r.grade.g;
     return g.charAt(0) === 'A' ? A.a : g.charAt(0) === 'B' ? A.b : g.charAt(0) === 'C' ? A.c : g === 'D' ? A.d : A.e;
@@ -254,7 +276,7 @@
     GRADES.forEach(function (g) {
       scale.appendChild(el('span', { class: 'scale-item' }, el('span', { class: 'gbadge ' + g.cls, text: g.g }), ' ', el('span', { class: 'small', text: g.range })));
     });
-    scale.appendChild(el('span', { class: 'small muted', text: 'E = ' + t('needs_improvement') }));
+    if (!W) scale.appendChild(el('span', { class: 'small muted', text: 'E = ' + t('needs_improvement') }));
     $('#saved-note').textContent = '🔒 ' + t('saved_local');
     var fs = $('#fs-btn');
     fs.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
@@ -295,7 +317,7 @@
     var c = cls();
     var name = el('input', { type: 'text', id: 'nc-name', maxlength: '60', placeholder: t('class_name_ph'), autocomplete: 'off' });
     var term = el('input', { type: 'text', id: 'nc-term', maxlength: '80', autocomplete: 'off' });
-    term.value = c.term;
+    if (W) { name.value = c.name; term.placeholder = t('term_ph'); } else term.value = c.term;        /* abroad: the next term of this class is what most teachers want here */
     function radio(val, checked, label) {
       var r = el('input', { type: 'radio', name: 'nc-mode', value: val, id: 'nc-mode-' + val });
       r.checked = checked;
@@ -318,7 +340,7 @@
       var mode = modeEl ? modeEl.value : 'subjects';
       var map = {};
       var nc = fixClass({
-        name: name.value.trim() || t('untitled_class'), term: term.value.trim(), passPct: c.passPct, each: c.each, showRank: c.showRank, days: c.days,
+        name: name.value.trim() || t('untitled_class'), term: term.value.trim(), passPct: c.passPct, each: c.each, showRank: c.showRank, days: c.days, teacher: c.teacher, showPass: c.showPass, showNo: c.showNo, extra: c.extra, past: c.past,
         subjects: mode === 'blank' ? [{ name: t('subject_n', { n: 1 }), max: 100 }] : c.subjects.map(function (s) { var id = uid(); map[s.id] = id; return { id: id, name: s.name, max: s.max }; }),
         students: mode === 'all' ? c.students.map(function (s) { return { roll: s.roll, name: s.name, marks: {}, present: '', remark: '' }; }) : []
       });
@@ -332,7 +354,7 @@
     }
     create.addEventListener('click', go);
     [name, term].forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
-    setTimeout(function () { name.focus(); }, 30);
+    setTimeout(function () { (W ? term : name).focus(); }, 30);
   }
 
   /* ---------------- tabs ---------------- */
@@ -370,6 +392,7 @@
     renderSubjects();
     renderStudentCount();
     setVal('#sc-name', data.school.name); setVal('#sc-addr', data.school.addr);
+    if (W) renderAbroad(c);
     renderLogo();
   }
   function bindText(sel, fn) { $(sel).addEventListener('input', function (e) { fn(e.target.value); save(); }); }
@@ -388,6 +411,95 @@
   function renderBarLabel() {
     var o = $('#class-select').querySelector('option[value="' + cls().id + '"]');
     if (o) o.textContent = classLabel(cls());
+  }
+
+  /* ---- outside India: the grade scale, what the card shows, the lines to sign ---- */
+  if (W) (function () {
+    var box = function (id, key) { return el('label', { class: 'check' }, el('input', { type: 'checkbox', id: id }), el('span', { i18n: key })); };
+    var field = function (id, key, input) { return el('div', { class: 'field' }, el('label', { for: id, i18n: key }), input); };
+    var rank = $('#cl-rank').parentNode;
+    $('#cl-term').parentNode.after(field('cl-teacher', 'w_teacher', el('input', { type: 'text', id: 'cl-teacher', class: 'no-i18n', maxlength: '60', autocomplete: 'off' })));
+    rank.after(box('cl-showpass', 'w_show_pass'), box('cl-showno', 'w_show_no'), box('cl-past', 'w_past'), box('cl-extra', 'w_extra'));
+    $('#st-count').closest('.card').before(el('div', { class: 'card stack', id: 'scale-card' },
+      el('h2', { i18n: 'scale_title' }),
+      field('scale-start', 'w_scale_start', el('select', { id: 'scale-start' }, W.presets.concat('own').map(function (k) { return el('option', { value: k, i18n: 'w_preset_' + k }); }))),
+      el('p', { class: 'small muted mb0', i18n: 'w_scale_help' }),
+      el('div', { class: 'scale-row scale-top', 'aria-hidden': 'true' }, el('span', { i18n: 'col_grade' }), el('span', { i18n: 'w_from' }), el('span', { i18n: 'w_means' }), el('span')),
+      el('div', { id: 'scale-rows' }),
+      el('div', null, el('button', { class: 'btn btn-sm', id: 'scale-add', type: 'button' }, el('span', { 'aria-hidden': 'true', text: '＋' }), el('span', { i18n: 'w_add_grade' }))),
+      el('div', { class: 'scale', id: 'scale-show', 'aria-live': 'polite' }),
+      el('p', { class: 'callout warning small mb0', id: 'scale-warn', hidden: true }),
+      field('scale-dec', 'w_dec', el('select', { id: 'scale-dec' }, [0, 1, 2].map(function (n) { return el('option', { value: String(n), i18n: 'w_dec' + n }); })))));
+    $('#school-card').appendChild(el('div', { class: 'field' }, el('label', { for: 'sc-signs', i18n: 'w_signs' }), el('input', { type: 'text', id: 'sc-signs', class: 'no-i18n', maxlength: '120', autocomplete: 'off' }), el('span', { class: 'hint', i18n: 'w_signs_h' })));
+    $('#rc-print').parentNode.before(field('rc-paper', 'w_paper', el('select', { id: 'rc-paper' }, el('option', { value: 'letter', i18n: 'w_letter' }), el('option', { value: 'a4', i18n: 'w_a4' }))));
+    bindText('#cl-teacher', function (v) { cls().teacher = v; });
+    bindText('#sc-signs', function (v) { data.signs = v; });
+    [['#cl-showpass', 'showPass'], ['#cl-showno', 'showNo'], ['#cl-past', 'past'], ['#cl-extra', 'extra']].forEach(function (p) { $(p[0]).addEventListener('change', function (e) { cls()[p[1]] = e.target.checked; save(); }); });
+    $('#rc-paper').addEventListener('change', function (e) { data.paper = e.target.value; save(); });
+    /* a new scale brings its own passing grade, as long as nobody chose another one */
+    var setScale = function (rows) {
+      var old = W.passOf(data.scale); data.scale = rows;
+      data.classes.forEach(function (c) { if (c.passPct === old) c.passPct = W.passOf(rows); });
+      setVal('#cl-pass', cls().passPct); scaleChanged(); renderScale();
+    };
+    $('#scale-start').addEventListener('change', function (e) { if (e.target.value !== 'own') setScale(W.preset(e.target.value)); });
+    $('#scale-dec').addEventListener('change', function (e) { data.dec = +e.target.value; scaleChanged(); });
+    $('#scale-add').addEventListener('click', function () {
+      if (data.scale.length >= 20) return;
+      data.scale.push({ g: '', min: 0, d: '' }); save(); renderScale();
+      var ins = $$('#scale-rows .g-name'); ins[ins.length - 1].focus();
+    });
+  })();
+  function scaleChanged() {
+    GRADES = W.grades(data.scale, data.dec); save(); renderStatic();
+    var u = W.usable(data.scale), same = u.some(function (r, i) { return i && r.min === u[i - 1].min; }), warn = $('#scale-warn');
+    warn.hidden = !same && u.length > 1; warn.textContent = u.length < 2 ? t('w_scale_few') : same ? t('w_scale_same') : '';
+    $('#scale-start').value = W.presetOf(data.scale);
+    showScale($('#scale-show'));
+  }
+  function showScale(box) {
+    box.innerHTML = '';
+    GRADES.forEach(function (g) { box.appendChild(el('span', { class: 'scale-item' }, el('span', { class: 'gbadge ' + g.cls, text: g.g }), ' ', el('span', { class: 'small', text: g.range + '%' }))); });
+  }
+  function renderScale() {
+    var box = $('#scale-rows'); box.innerHTML = '';
+    data.scale.forEach(function (r, i) {
+      var name = el('input', { type: 'text', class: 'no-i18n g-name', maxlength: '8', autocomplete: 'off', 'aria-label': t('w_grade_n', { n: i + 1 }) }), min = el('input', { type: 'text', class: 'g-min', inputmode: 'decimal', maxlength: '6', autocomplete: 'off', 'aria-label': t('w_grade_n', { n: i + 1 }) + ' · ' + t('w_from') }),
+        text = el('input', { type: 'text', class: 'no-i18n g-text', maxlength: '40', autocomplete: 'off', 'aria-label': t('w_grade_n', { n: i + 1 }) + ' · ' + t('w_means') });
+      name.value = r.g; min.value = EDU.fmt(r.min, { maximumFractionDigits: 2 }); text.value = r.d;
+      name.addEventListener('input', function () { r.g = name.value; scaleChanged(); });
+      text.addEventListener('input', function () { r.d = text.value; scaleChanged(); });
+      min.addEventListener('input', function () {
+        var v = num(min.value, NaN), ok = v >= 0 && v <= 100; min.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (ok) { r.min = v; scaleChanged(); }
+      });
+      min.addEventListener('change', function () { if (min.getAttribute('aria-invalid') === 'true') { min.value = EDU.fmt(r.min, { maximumFractionDigits: 2 }); min.setAttribute('aria-invalid', 'false'); EDU.toast(t('w_err_from')); } });
+      box.appendChild(el('div', { class: 'scale-row' }, name, min, text, el('button', { class: 'btn btn-sm btn-danger', type: 'button', 'aria-label': t('w_rm_grade') + ': ' + (r.g || i + 1), title: t('w_rm_grade'), text: '✕', onclick: function () {
+        if (W.usable(data.scale.filter(function (x) { return x !== r; })).length < 2) { EDU.toast(t('w_scale_few')); return; }
+        data.scale = data.scale.filter(function (x) { return x !== r; }); scaleChanged(); renderScale();
+      } })));
+    });
+  }
+  function renderAbroad(c) {
+    /* the highest grade on top, unfinished rows last */
+    var u = W.usable(data.scale); data.scale = u.concat(data.scale.filter(function (r) { return u.indexOf(r) < 0; }));
+    setVal('#cl-teacher', c.teacher); $('#cl-showpass').checked = c.showPass; $('#cl-showno').checked = c.showNo; $('#cl-past').checked = c.past; $('#cl-extra').checked = c.extra;
+    setVal('#sc-signs', signs().join(', ')); $('#scale-dec').value = String(data.dec);
+    renderScale(); scaleChanged();
+  }
+  function signs() { return (data.signs === null ? W.signs : data.signs).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3); }
+  /* earlier terms of the same class: the grade of this student in each subject */
+  function pastTerms(c, st) {
+    if (!c.past) return [];
+    var at = data.classes.indexOf(c), key = normName(st.name);
+    if (at < 0 || !key) return [];
+    return data.classes.slice(0, at).filter(function (p) { return normName(p.name) === normName(c.name) && normName(p.term) !== normName(c.term); }).slice(-4).map(function (p) {
+      var same = compute(p).rows.filter(function (r) { return normName(r.st.name) === key; }), r = same.filter(function (x) { return x.st.roll === st.roll; })[0] || same[0];
+      return { term: p.term, all: r && r.grade ? r.grade.g : '—', of: function (name) {
+        var g = '—'; if (r) p.subjects.forEach(function (s, j) { if (normName(s.name) === normName(name)) { var x = r.cells[j]; g = x.st === 'ex' ? 'EX' : x.grade ? x.grade.g : '—'; } });
+        return g;
+      } };
+    });
   }
 
   function renderSubjects() {
@@ -494,7 +606,7 @@
     rows.delim = d;
     return rows;
   }
-  function isMarkish(c) { var s = latin(c).trim(); return s === '' || AB_RE.test(s) || /^\d+([.,]\d+)?$/.test(s); }
+  function isMarkish(c) { var s = latin(c).trim(); return s === '' || AB_RE.test(s) || !!EX_RE && EX_RE.test(s) || /^\d+([.,]\d+)?$/.test(s); }
   function mostlyText(rows, i) {
     var n = 0, txt = 0;
     rows.forEach(function (r) { var v = (r[i] || '').trim(); if (v) { n++; if (!isMarkish(v)) txt++; } });
@@ -534,8 +646,8 @@
         'छात्र', 'छात्र का नाम', 'छात्र छात्रा का नाम', 'विद्यार्थी', 'विद्यार्थी का नाम', 'নাম', 'ছাত্রের নাম', 'طالب علم', 'طالب علم کا نام']),
       /* "क्रमांक" / "अनुक्रमांक" / "क्र.सं." are how most Hindi registers head the roll / serial column.
          Roll is matched before "skip", so Marathi's rank column "क्रमांक" after a real roll column is still skipped. */
-      roll: words(['col_roll', 'rc_roll'], ['roll', 'roll no', 'roll number', 'rollno', 'r no', 's no', 'sr no', 'sno', 'sl no', 'serial no', 'adm no', 'admission no',
-        'अनुक्रमांक', 'क्रमांक', 'क्र सं', 'क्रम सं', 'क्र', 'रोल नंबर', 'रोल न', 'রোল নম্বর', 'ক্রমিক নং', 'ক্রমিক', 'வ எண்', 'வரிசை எண்', 'رول نمبر', 'نمبر شمار']),
+      roll: words(['col_roll', 'rc_roll'], (W ? ['id', 'no', 'number', 'student no', 'student number', 'student id'] : []).concat(['roll', 'roll no', 'roll number', 'rollno', 'r no', 's no', 'sr no', 'sno', 'sl no', 'serial no', 'adm no', 'admission no',
+        'अनुक्रमांक', 'क्रमांक', 'क्र सं', 'क्रम सं', 'क्र', 'रोल नंबर', 'रोल न', 'রোল নম্বর', 'ক্রমিক নং', 'ক্রমিক', 'வ எண்', 'வரிசை எண்', 'رول نمبر', 'نمبر شمار'])),
       present: words(['days_present'], ['attendance', 'present', 'days present']),
       remark: words(['remarks'], ['remark', 'remarks', 'comment', 'comments']),
       skip: words(['col_total', 'col_pct', 'col_grade', 'col_rank', 'col_result', 'rc_percentage', 'rc_overall_grade'], ['total', '%', 'percentage', 'percent', 'grade', 'rank', 'result', 'max', 'pass fail', 'தரம்'])
@@ -727,7 +839,7 @@
         var d = obj && fixData(obj.data || obj);
         if (!d) { EDU.toast(t('bad_file')); return; }
         if (!confirm(t('confirm_restore'))) return;
-        data = d; rcIndex = 0; save(true); renderAll();
+        data = d; if (W) { data.land = EDU.region.c; GRADES = W.grades(data.scale, data.dec); } rcIndex = 0; save(true); renderAll();
         EDU.toast(t('restored'));
       }).catch(function () { EDU.toast(t('bad_file')); });
     });
@@ -739,6 +851,8 @@
   $('#goto-school').addEventListener('click', function () { showTab('setup'); setTimeout(function () { $('#sc-name').focus(); }, 30); });
 
   /* ---------------- marks grid ---------------- */
+  /* outside India ranks and pass or fail appear only where the teacher switched them on */
+  function shows(c, k) { return !W || (k === 'col_rank' ? c.showRank : k === 'col_result' ? c.showPass : true); }
   function renderMarks() {
     var c = cls();
     var mt = $('#mk-title'); mt.innerHTML = ''; classLabelEl(c).forEach(function (x) { if (x) mt.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
@@ -760,7 +874,7 @@
         el('span', { class: 'sub-max', text: '/ ' + fmtN(maxOf(s)) })));
     });
     tr.appendChild(el('th', { scope: 'col', class: 'c-calc' }, el('span', { class: 'sub-name', text: t('col_total') }), el('span', { class: 'sub-max', text: '/ ' + fmtN(R0.maxTotal) })));
-    ['col_pct', 'col_grade', 'col_rank', 'col_result'].forEach(function (k) { tr.appendChild(el('th', { scope: 'col', class: 'c-calc', text: t(k) })); });
+    ['col_pct', 'col_grade', 'col_rank', 'col_result'].filter(function (k) { return shows(c, k); }).forEach(function (k) { tr.appendChild(el('th', { scope: 'col', class: 'c-calc', text: t(k) })); });
     tr.appendChild(el('th', { scope: 'col', class: 'c-del' }, el('span', { class: 'sr-only', text: t('delete_student') })));
     head.appendChild(tr);
 
@@ -780,8 +894,8 @@
       row.appendChild(el('td', { class: 'c-total num' }));
       row.appendChild(el('td', { class: 'c-pct num' }));
       row.appendChild(el('td', { class: 'c-grade' }));
-      row.appendChild(el('td', { class: 'c-rank num' }));
-      row.appendChild(el('td', { class: 'c-result' }));
+      if (shows(c, 'col_rank')) row.appendChild(el('td', { class: 'c-rank num' }));
+      if (shows(c, 'col_result')) row.appendChild(el('td', { class: 'c-result' }));
       row.appendChild(el('td', { class: 'c-del' }, el('button', { class: 'btn btn-sm btn-ghost del', type: 'button', 'aria-label': t('delete_student'), title: t('delete_student'), text: '✕', dataset: { r: r } })));
       body.appendChild(row);
     });
@@ -789,6 +903,7 @@
   }
   function setCalc(tr, sel, node, val) {
     var td = tr.querySelector(sel);
+    if (!td) return;
     /* unchanged cell: leave the DOM alone, so typing stays quick in a class of hundreds */
     if (td.firstChild && td.getAttribute('data-val') === (val == null ? '' : String(val))) return;
     td.innerHTML = '';
@@ -812,7 +927,7 @@
         else inp.removeAttribute('title');
       });
       setCalc(tr, '.c-total', r.complete ? fmtN(r.total) : '—', r.complete ? r.total : '');
-      setCalc(tr, '.c-pct', r.complete ? fmtPct(r.pct) : '—', r.complete ? r2(r.pct) : '');
+      setCalc(tr, '.c-pct', r.complete ? fmtPct(r.pct) : '—', r.complete ? rp(r.pct) : '');
       setCalc(tr, '.c-grade', gradeBadge(r.grade), r.grade ? r.grade.g : '');
       setCalc(tr, '.c-rank', r.rank ? EDU.fmt(r.rank) : '—', r.rank || '');
       setCalc(tr, '.c-result', resultBadge(r), r.result);
@@ -969,7 +1084,7 @@
         gradeBadge(r.grade)));
     });
     if (podium.length) top.appendChild(ol);
-    grid.appendChild(top);
+    if (shows(c, 'col_rank')) grid.appendChild(top);
 
     /* grade distribution */
     var dist = el('div', { class: 'card stack' });
@@ -1041,7 +1156,7 @@
   }
   function bars(counts) {
     var max = Math.max.apply(null, counts.concat([1]));
-    var wrap = el('div', { class: 'bars', id: 'an-bars', role: 'img', 'aria-label': t('grade_dist') + ': ' + GRADES.map(function (g, i) { return g.g + ' = ' + counts[i]; }).join(', ') });
+    var wrap = el('div', { class: 'bars', style: W ? { gridTemplateColumns: 'repeat(' + GRADES.length + ', minmax(0, 1fr))', gap: GRADES.length > 9 ? '3px' : '' } : {}, id: 'an-bars', role: 'img', 'aria-label': t('grade_dist') + ': ' + GRADES.map(function (g, i) { return g.g + ' = ' + counts[i]; }).join(', ') });
     GRADES.forEach(function (g, i) {
       wrap.appendChild(el('div', { class: 'bar-col', 'data-grade': g.g, 'data-count': counts[i] },
         el('span', { class: 'bar-n', text: EDU.fmt(counts[i]) }),
@@ -1082,6 +1197,7 @@
         $('#rc-remark').value = s.remark; save(); updatePreview();
       } }));
     });
+    if (W) $('#rc-paper').value = data.paper || W.paper;
     prev.appendChild(buildCard(c, R, rcIndex));
   }
   function updatePreview() {
@@ -1133,7 +1249,11 @@
     var load = c.subjects.length + R.rows.reduce(function (m, x) {
       return Math.max(m, String(x.st.remark || '').length / 75 + (x.failed.length > 6 ? 1 : 0));
     }, 0);
-    var card = el('article', { class: 'rc' + (load > 17 ? ' rc-dense rc-xdense' : load > 9 ? ' rc-dense' : ''), 'data-sid': st.id });
+    if (W) load += GRADES.reduce(function (n, g) { return n + g.g.length + g.range.length + g.d.length + 5; }, 0) / 100 - 1 + ((data.paper || W.paper) === 'letter' ? 2.5 : 0) - (c.showRank || c.showPass ? 0 : 2);
+    /* outside India: the points only when a subject is not out of 100 (else they repeat the percentage), and the grades of earlier terms */
+    var points = !W || c.subjects.some(function (s) { return maxOf(s) !== 100; }), past = W ? pastTerms(c, st) : [], cut = function (list) { return points ? list : list.slice(0, 1).concat(list.slice(3)); };
+    var early = function (list, fn) { return list.slice(0, 1).concat(past.map(fn), list.slice(1)); };
+    var card = el('article', { class: 'rc' + (W ? ' rc-w' + (load <= 8 ? ' rc-room' : '') : '') + (load > 17 ? ' rc-dense rc-xdense' : load > 9 ? ' rc-dense' : ''), 'data-sid': st.id });
     card.appendChild(el('header', { class: 'rc-head' + (S.logo || S.name || S.addr ? '' : ' rc-head-empty') },
       S.logo ? el('img', { class: 'rc-logo', src: S.logo, alt: '' }) : null,
       el('div', { class: 'rc-school' },
@@ -1145,45 +1265,49 @@
     var att = attendance(c, st), days = att.d, pres = att.p;
     card.appendChild(el('div', { class: 'rc-info' },
       kv(t('rc_name'), st.name, true),
-      kv(t('rc_roll'), st.roll, true),
+      !W || c.showNo ? kv(t('rc_roll'), st.roll, true) : null,
       kv(t('rc_class'), c.name, true),
-      days > 0 ? kv(t('attendance'), t('rc_att_val', { p: isFinite(pres) ? fmtN(pres) : '—', d: fmtN(days), pct: isFinite(pres) ? fmtPct(pres * 100 / days) : '—' })) : null));
+      W && c.teacher.trim() ? kv(t('w_teacher'), c.teacher, true) : null,
+      days > 0 ? kv(t('attendance'), t('rc_att_val', { p: isFinite(pres) ? fmtN(pres) : '—', d: fmtN(days), pct: isFinite(pres) ? fmtPct(pres * 100 / days) : '—' })) : null,
+      W && days > 0 && isFinite(pres) ? kv(t('w_absent'), fmtN(days - pres)) : null));
     var tb = el('tbody');
     c.subjects.forEach(function (s, j) {
       var x = r.cells[j], has = x.st === 'ok' || x.st === 'ab';
-      tb.appendChild(el('tr', { class: has && !x.pass ? 'rc-low' : '' },
+      tb.appendChild(el('tr', { class: has && !x.pass && (!W || c.showPass) ? 'rc-low' : '' }, early(cut([
         el('td', { class: 'no-i18n', text: s.name || '—' }),
         el('td', { class: 'num', text: fmtN(maxOf(s)) }),
         el('td', { class: 'num strong', text: x.st === 'ok' ? fmtN(x.v) : x.st === 'ab' ? 'AB' : '—' }),
-        el('td', { class: 'num', text: has ? fmtPct(x.pct) : '—' }),
-        el('td', { class: 'num strong', text: has ? x.grade.g : '—' })));
+        el('td', { class: 'num', text: !points && x.st === 'ab' ? 'AB' : has ? fmtPct(x.pct) : '—' }),
+        el('td', { class: 'num strong', text: has ? x.grade.g : x.st === 'ex' ? 'EX' : '—' })]), function (p) { return el('td', { class: 'num rc-past', text: p.of(s.name) }); })));
     });
-    var foot = el('tfoot', null, el('tr', null,
+    var foot = el('tfoot', null, el('tr', null, early(cut([
       el('th', { scope: 'row', text: t('rc_total') }),
-      el('td', { class: 'num', text: fmtN(R.maxTotal) }),
+      el('td', { class: 'num', text: fmtN(W ? r.max : R.maxTotal) }),
       el('td', { class: 'num strong rc-total', text: r.complete ? fmtN(r.total) : '—' }),
       el('td', { class: 'num', text: r.complete ? fmtPct(r.pct) : '—' }),
-      el('td', { class: 'num strong', text: r.grade ? r.grade.g : '—' })));
+      el('td', { class: 'num strong', text: r.grade ? r.grade.g : '—' })]), function (p) { return el('td', { class: 'num rc-past', text: p.all }); })));
     card.appendChild(el('div', { class: 'rc-tablewrap' }, el('table', { class: 'rc-table' },
-      el('thead', null, el('tr', null,
+      el('thead', null, el('tr', null, early(cut([
         el('th', { scope: 'col', text: t('subject_name') }),
         el('th', { scope: 'col', class: 'num', text: t('max_marks') }),
         el('th', { scope: 'col', class: 'num', text: t('rc_obtained') }),
         el('th', { scope: 'col', class: 'num', text: t('col_pct') }),
-        el('th', { scope: 'col', class: 'num', text: t('col_grade') }))), tb, foot)));
+        el('th', { scope: 'col', class: 'num', text: t('col_grade') })]), function (p) { return el('th', { scope: 'col', class: 'num no-i18n rc-past', text: p.term || '—' }); }))), tb, foot)));
+    /* outside India the last row of the table says the overall result: boxes only for what was switched on */
     var sum = el('div', { class: 'rc-sum' },
-      el('div', { class: 'rc-box' }, el('span', { class: 'rc-k', text: t('rc_percentage') }), el('strong', { class: 'rc-big', text: r.complete ? fmtPct(r.pct) : '—' })),
-      el('div', { class: 'rc-box' }, el('span', { class: 'rc-k', text: t('rc_overall_grade') }), el('strong', { class: 'rc-big', text: r.grade ? r.grade.g : '—' })),
+      W ? null : el('div', { class: 'rc-box' }, el('span', { class: 'rc-k', text: t('rc_percentage') }), el('strong', { class: 'rc-big', text: r.complete ? fmtPct(r.pct) : '—' })),
+      W ? null : el('div', { class: 'rc-box' }, el('span', { class: 'rc-k', text: t('rc_overall_grade') }), el('strong', { class: 'rc-big', text: r.grade ? r.grade.g : '—' })),
       c.showRank ? el('div', { class: 'rc-box' }, el('span', { class: 'rc-k', text: t('col_rank') }), el('strong', { class: 'rc-big', text: r.rank ? t('rc_rank_of', { r: EDU.fmt(r.rank), n: EDU.fmt(R.done.length) }) : '—' })) : null,
-      el('div', { class: 'rc-box rc-res-' + r.result }, el('span', { class: 'rc-k', text: t('col_result') }), el('strong', { class: 'rc-big rc-result', text: resultText(r) })));
+      W && !c.showPass ? null : el('div', { class: 'rc-box rc-res-' + r.result }, el('span', { class: 'rc-k', text: t('col_result') }), el('strong', { class: 'rc-big rc-result', text: resultText(r) })));
     card.appendChild(sum);
-    if (r.failed.length) card.appendChild(el('p', { class: 'rc-weak' }, el('span', { text: t('needs_improve_in') + ' ' }), el('span', { class: 'no-i18n', text: r.failed.join(', ') })));
+    if (r.failed.length && (!W || c.showPass)) card.appendChild(el('p', { class: 'rc-weak' }, el('span', { text: t('needs_improve_in') + ' ' }), el('span', { class: 'no-i18n', text: r.failed.join(', ') })));
     card.appendChild(el('div', { class: 'rc-remarks' }, el('div', { class: 'rc-k', text: t('remarks') }), el('div', { class: 'rc-rtext no-i18n', dir: 'auto', text: st.remark })));
     card.appendChild(el('p', { class: 'rc-scale' },
       el('strong', { text: t('scale_title') + ': ' }),
-      el('bdi', { dir: 'ltr', text: GRADES.map(function (g) { return g.g + ' ' + g.range; }).join(' · ') }),
-      el('span', { text: ' (E = ' + t('needs_improvement') + '). ' + t('pass_rule_' + (c.each ? 'each' : 'overall'), { p: EDU.fmt(R.pass) }) })));
-    card.appendChild(el('div', { class: 'rc-sigs' },
+      el('bdi', { dir: 'ltr', text: GRADES.map(function (g) { return g.g + ' ' + g.range + (g.d ? ' ' + g.d : ''); }).join(' · ') }),
+      W ? el('span', { text: ['ab', 'ex'].map(function (k) { return r.cells.some(function (x) { return x.st === k; }) ? ' · ' + t('w_' + k) : ''; }).join('') + (c.showPass ? ' · ' + t('pass_rule_' + (c.each ? 'each' : 'overall'), { p: EDU.fmt(R.pass) }) : '') }) : el('span', { text: ' (E = ' + t('needs_improvement') + '). ' + t('pass_rule_' + (c.each ? 'each' : 'overall'), { p: EDU.fmt(R.pass) }) })));
+    if (W) card.appendChild(el('div', { class: 'rc-sigs', style: { gridTemplateColumns: 'repeat(' + Math.max(1, signs().length) + ', minmax(0, 1fr))' } }, signs().map(function (s) { return el('div', { class: 'rc-sig no-i18n', text: s }); })));
+    else card.appendChild(el('div', { class: 'rc-sigs' },
       el('div', { class: 'rc-sig' }, t('rc_sig_teacher')),
       el('div', { class: 'rc-sig' }, t('rc_sig_principal')),
       el('div', { class: 'rc-sig' }, t('rc_sig_parent'))));
@@ -1203,16 +1327,16 @@
       S.logo ? el('div', { class: 'rc-logo-pad' }) : null));
     var head = el('tr', null, el('th', { text: t('col_roll') }), el('th', { text: t('col_name') }));
     c.subjects.forEach(function (s) { head.appendChild(el('th', { class: 'num no-i18n', text: (s.name || '—') + ' (' + fmtN(maxOf(s)) + ')' })); });
-    [t('col_total') + ' (' + fmtN(R.maxTotal) + ')', t('col_pct'), t('col_grade'), t('col_rank'), t('col_result')].forEach(function (h) { head.appendChild(el('th', { class: 'num', text: h })); });
+    [t('col_total') + ' (' + fmtN(R.maxTotal) + ')', t('col_pct'), t('col_grade')].concat(['col_rank', 'col_result'].filter(function (k) { return shows(c, k); }).map(function (k) { return t(k); })).forEach(function (h) { head.appendChild(el('th', { class: 'num', text: h })); });
     var tb = el('tbody');
     R.rows.forEach(function (r) {
       var tr = el('tr', null, el('td', { text: r.st.roll }), el('td', { class: 'no-i18n', text: r.st.name }));
-      r.cells.forEach(function (x) { tr.appendChild(el('td', { class: 'num' + (x.st === 'ok' && !x.pass || x.st === 'ab' ? ' rc-lowc' : ''), text: x.st === 'ok' ? fmtN(x.v) : x.st === 'ab' ? 'AB' : '—' })); });
+      r.cells.forEach(function (x) { tr.appendChild(el('td', { class: 'num' + (x.st === 'ok' && !x.pass || x.st === 'ab' ? ' rc-lowc' : ''), text: x.st === 'ok' ? fmtN(x.v) : x.st === 'ab' ? 'AB' : x.st === 'ex' ? 'EX' : '—' })); });
       tr.appendChild(el('td', { class: 'num strong', text: r.complete ? fmtN(r.total) : '—' }));
       tr.appendChild(el('td', { class: 'num', text: r.complete ? fmtPct(r.pct) : '—' }));
       tr.appendChild(el('td', { class: 'num', text: r.grade ? r.grade.g : '—' }));
-      tr.appendChild(el('td', { class: 'num', text: r.rank ? EDU.fmt(r.rank) : '—' }));
-      tr.appendChild(el('td', { class: 'num', text: resultText(r) }));
+      if (shows(c, 'col_rank')) tr.appendChild(el('td', { class: 'num', text: r.rank ? EDU.fmt(r.rank) : '—' }));
+      if (shows(c, 'col_result')) tr.appendChild(el('td', { class: 'num', text: resultText(r) }));
       tb.appendChild(tr);
     });
     wrap.appendChild(el('table', { class: 'sheet-table' }, el('thead', null, head), tb));
@@ -1236,7 +1360,7 @@
         el('p', null, el('strong', { text: t('an_pass') + ': ' }), st.n ? t('n_of_m', { n: EDU.fmt(st.passed), m: EDU.fmt(st.n) }) + ' (' + fmtPct(st.passed * 100 / st.n) + ')' : '—'),
         el('p', null, el('strong', { text: t('grade_dist') + ': ' }), el('bdi', { dir: 'ltr', text: GRADES.map(function (g, i) { return g.g + ' ' + counts[i]; }).join(' · ') })),
         el('p', { class: 'tiny' }, t('pass_rule_' + (c.each ? 'each' : 'overall'), { p: EDU.fmt(R.pass) })))));
-    wrap.appendChild(el('div', { class: 'rc-sigs' }, el('div', { class: 'rc-sig' }, t('rc_sig_teacher')), el('div', { class: 'rc-sig' }, t('rc_sig_principal'))));
+    wrap.appendChild(W ? el('div', { class: 'rc-sigs' }, signs().slice(0, 2).map(function (s) { return el('div', { class: 'rc-sig no-i18n', text: s }); })) : el('div', { class: 'rc-sigs' }, el('div', { class: 'rc-sig' }, t('rc_sig_teacher')), el('div', { class: 'rc-sig' }, t('rc_sig_principal'))));
     return wrap;
   }
 
@@ -1246,6 +1370,7 @@
     var root = $('#print-root'), c = cls(), R = compute(c);
     root.innerHTML = '';
     $('#page-size').textContent = kind === 'sheet' ? '@page { size: A4 landscape; margin: 9mm; }' : '@page { size: A4 portrait; margin: 9mm; }';
+    if (W && (data.paper || W.paper) === 'letter') { $('#page-size').textContent = $('#page-size').textContent.replace('A4', 'letter'); root.className = 'on-letter'; } else if (W) root.className = '';
     if (!c.subjects.length) { root.appendChild(el('p', { text: t('no_subjects') })); }
     else if (kind === 'sheet') root.appendChild(buildSheet(c, R));
     else if (!c.students.length) root.appendChild(el('p', { text: t('no_students') }));
@@ -1269,18 +1394,18 @@
     var c = cls(), R = compute(c);
     var head = [t('col_roll'), t('col_name')]
       .concat(c.subjects.map(function (s) { return s.name + ' (' + r2(maxOf(s)) + ')'; }))
-      .concat([t('col_total') + ' (' + r2(R.maxTotal) + ')', t('col_pct'), t('col_grade'), t('col_rank'), t('col_result'), t('days_present'), t('remarks')]);
+      .concat([t('col_total') + ' (' + r2(R.maxTotal) + ')', t('col_pct'), t('col_grade')], ['col_rank', 'col_result'].filter(function (k) { return shows(c, k); }).map(function (k) { return t(k); }), [t('days_present'), t('remarks')]);
     var rows = [head].concat(R.rows.map(function (r) {
       return [r.st.roll, r.st.name]
         .concat(r.cells.map(function (x, j) { return x.st === 'ab' ? 'AB' : normMark(r.st.marks[c.subjects[j].id] || ''); }))
-        .concat([r.complete ? r.total : '', r.complete ? r2(r.pct).toFixed(2) : '', r.grade ? r.grade.g : '', r.rank || '', resultText(r), r.st.present, r.st.remark]);
+        .concat([r.complete ? r.total : '', r.complete ? rp(r.pct).toFixed(W ? data.dec : 2) : '', r.grade ? r.grade.g : ''], shows(c, 'col_rank') ? [r.rank || ''] : [], shows(c, 'col_result') ? [resultText(r)] : [], [r.st.present, r.st.remark]);
     }));
     EDU.download(fileBase(c) + '-results.csv', EDU.csv.stringify(rows), 'text/csv');
     EDU.toast(t('csv_done'));
   }
 
   EDU.onLang(function () {
-    if (untouchedSample(data)) {
+    if (!W && untouchedSample(data)) {
       /* the untouched sample class is re-made in the new language; tab and open card stay */
       var tab = data.tab;
       data = freshData(); data.tab = tab; data.rc = rcIndex; distKey = 'all';

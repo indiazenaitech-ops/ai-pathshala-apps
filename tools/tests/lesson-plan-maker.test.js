@@ -179,4 +179,77 @@ module.exports = async function ({ page, expect, lang }) {
   expect(ls >= 1, 'state is kept under the app key in localStorage');
   const htmlLang = await page.evaluate(() => document.documentElement.lang);
   expect(htmlLang === lang, 'page language is ' + lang);
+
+  // 10. outside India: a plain plan with the teacher's own standards, a school week of five days, one page of Letter where people print on it; India and its saved plans stay as they are
+  const BY = require('../world/regions.js').BY, P = 'edu.lesson-plan-maker.';
+  const INDIAN = /CBSE|NCERT|\bNEP\b|\bHOD\b|Rohtak|Sunita|\broti\b|slates?\b|chalk|Recapitulation|Medieval India|apnipathshala|Social Science\b|Home assignment/i;
+  const ready = () => page.waitForFunction(() => window.LessonPlanMaker && document.querySelector('#samples .chip'));
+  const pageRule = () => page.$eval('#page-size', (e) => e.textContent);
+  const saved = () => page.evaluate((p) => JSON.stringify(Object.keys(localStorage).filter((k) => k.indexOf(p) === 0 && k.indexOf(p + 'w_') !== 0).sort().map((k) => [k, localStorage[k]])), P);
+  await page.evaluate((p) => { for (const k of Object.keys(localStorage)) if (k.indexOf(p) === 0) localStorage.removeItem(k); }, P);
+  await page.reload(); await ready();
+  expect(await pageRule() === '@page { size: A4 portrait; margin: 12mm; }' && !(await page.$('#std-card')) && !(await page.$('#paper')) && !(await page.$('#f-wk')) && !(await page.$('#f-time')), 'India: A4, no new boxes');
+  expect(await page.$$eval('#samples [data-sample]', (l) => l.map((b) => b.dataset.sample).join()) === 'fractions,cell,poem,medieval,story,ai' && await page.evaluate(() => LPM.DAYS === 6 && LPM.days({}) === 6 && LPM.mondayOf('2027-01-03') === '2027-01-04' && LPM.mondayOf('2027-01-02') === '2026-12-28' && LPM.dmy('2027-01-02') === '02/01/2027'), 'India: the same samples, a week of six days, dd/mm/yyyy');
+  await page.click('#btn-save'); await settle();
+  await page.click('#tab-preview'); await settle();
+  expect((await page.$$('#pv .pv-sign div')).length === 3 && !(await page.$('#pv .pv-pair')) && !(await page.$('#pv-sec-standards')) && (await page.$('#pv-period')) !== null && (await page.textContent('#pv .pv-foot')).includes('apnipathshala.ai'), 'India: the printed page as before');
+  await page.click('#tab-edit'); await settle(300);
+  const india = await saved();
+  const shape = await page.evaluate((p) => Object.keys(JSON.parse(localStorage[p + 'plans'])[0]).join(), P);
+  expect(shape === 'id,format,created,updated,school,teacher,cls,section,subject,subjectKey,topic,date,period,duration,outcomes,prev,materials,comp,intro,steps,recap,assess,hw,reflect,e5,support,extension,weekStart,periods,week', 'India: a saved plan has the same parts as before: ' + shape);
+
+  const visit = async (c) => { await page.evaluate((r) => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await ready(); await page.waitForSelector('#std-card', { state: 'attached' }); };
+  const seen = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related').forEach((e) => e.remove()); return c.textContent + [...document.querySelectorAll('#app input, #app textarea')].map((e) => ' ' + e.value + ' ' + e.placeholder).join(''); });
+  const load = async (k, f) => { await page.evaluate(([s, x]) => { document.querySelector('#tab-edit').click(); document.querySelector('#fmt-' + x).click(); document.querySelector('[data-sample="' + s + '"]').click(); }, [k, f]); await settle(60); };
+  await visit('US');
+  expect((await state()).plans === 0 && await page.$$eval('#samples [data-sample]', (l) => l.map((b) => b.dataset.sample).join()) === 'fractions,water,similes,map,tale,ai', 'US: its own samples, none of the plans saved in India');
+  let all = await seen();
+  for (const k of ['fractions', 'water', 'similes', 'map', 'tale', 'ai']) for (const f of ['cbse', '5e', 'weekly']) {
+    await load(k, f);
+    if (f !== 'weekly') { const m = await page.evaluate(() => { const d = window.LessonPlanMaker.state().draft; return LPM.timing(LPM.minutes(d), d.duration); }); expect(m.total > 0 && m.over === 0, k + ' ' + f + ' fits its lesson: ' + JSON.stringify(m)); }
+    await page.click('#tab-preview'); await settle(40); all += await seen();
+  }
+  expect(!INDIAN.test(all), 'US: nothing of an Indian school: ' + (all.match(INDIAN) || ''));
+  if (lang === 'en') expect(/\bMath\b/.test(all) && !/\bMaths\b|colour|Analyse\b/.test(all) && all.includes('Standards') && all.includes('Grade'), 'US: American words: ' + (all.match(/\bMaths\b|colour|Analyse\b/) || ''));
+  await load('fractions', 'cbse');
+  await page.fill('#f-standards', 'My standard 4.1'); await page.fill('#f-time', 'Period 3'); await page.click('#tab-preview'); await settle();
+  expect((await page.textContent('#pv-standards')) === 'My standard 4.1' && (await page.textContent('#pv-time')) === 'Period 3' && !(await page.$('#pv-period')) && !(await page.$('#pv .pv-sign')), 'US: the typed standards and the time stand on the page, no period number, no signatures');
+  expect(await page.evaluate(() => LPM.text(window.LessonPlanMaker.state().draft, { label: (k) => k, day: () => '', period: (x) => x, minutes: (x) => x, compName: (x) => x, phase: (x) => x, formatName: (x) => x })).then((x) => x.includes('My standard 4.1') && x.includes('Period 3')), 'US: they are in the text to copy too');
+  const box = () => page.$eval('#pv', (e) => Math.round(parseFloat(getComputedStyle(e).maxWidth) / 96 * 254) / 10);
+  expect(await pageRule() === '@page { size: letter portrait; margin: 10mm 12mm; }' && await box() === 215.9, 'US: Letter: ' + await pageRule() + ' ' + await box());
+  const pages = async () => ((await page.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  await page.check('#pv-signs'); await settle(); expect((await page.$$('#pv .pv-sign div')).length === 3, 'US: signature lines on request'); await page.uncheck('#pv-signs');
+  if (lang === 'en') expect(await pages() === 1, 'US: the whole plan is one page');
+  await page.click('#paper [data-paper="a4"]'); await settle(); expect(/A4/.test(await pageRule()) && await box() === 210, 'A4 can be chosen');
+  await visit('US'); expect(/A4/.test(await pageRule()) && (await page.inputValue('#f-standards')) === 'My standard 4.1', 'US: paper and standards are remembered');
+  await page.click('#tab-preview'); await page.click('#paper [data-paper="letter"]');
+  // the week: Monday to Friday, named rows, the days across the top
+  await load('fractions', 'weekly'); await page.click('#tab-preview'); await settle();
+  let wk = await page.evaluate(() => ({ cols: document.querySelectorAll('#pv-week-table thead th').length, rows: document.querySelectorAll('#pv-week-table tbody tr').length, first: document.querySelector('#pv-week-table tbody th').textContent, sat: LPM.mondayOf('2027-01-02'), sun: LPM.mondayOf('2027-01-03'), fri: LPM.mondayOf('2027-01-01') }));
+  expect(wk.cols === 6 && wk.rows === 5 && wk.first === 'Reading' && wk.sat === '2027-01-04' && wk.sun === '2027-01-04' && wk.fri === '2026-12-28' && /letter landscape/.test(await pageRule()), 'US: Monday to Friday, five named lessons: ' + JSON.stringify(wk));
+  await page.click('#tab-edit');
+  await page.evaluate(() => { const r = document.querySelector('#week .w-row'); r.value = 'Block A'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.selectOption('#f-wk', 'st'); await settle();
+  const st2 = await page.evaluate(() => { const d = window.LessonPlanMaker.state().draft; return { row: d.rows[0], day: new Date(d.weekStart + 'T12:00').getDay(), wk: d.wk, n: document.querySelectorAll('#week thead th').length, back: JSON.stringify(LPM.importJSON(LPM.exportJSON([d])).plans[0]) === JSON.stringify(LPM.clean(d)) }; });
+  expect(st2.row === 'Block A' && st2.day === 0 && st2.wk === 'st' && st2.n === 6 && st2.back, 'a week from Sunday to Thursday, own names, export and import: ' + JSON.stringify(st2));
+
+  await page.evaluate((p) => { for (const k of Object.keys(localStorage)) if (k.indexOf(p + 'w_') === 0) localStorage.removeItem(k); }, P);
+  await visit('GB'); await page.click('#tab-preview'); await settle();
+  let gb = await seen();
+  expect(/A4 portrait/.test(await pageRule()) && await box() === 210 && !INDIAN.test(gb) && (await page.textContent('#pv-class')).trim() === '5' && (await page.textContent('#pv-subject')) === 'Maths', 'United Kingdom: A4, Year 5, Maths ' + (gb.match(INDIAN) || ''));
+  if (lang === 'en') expect(gb.includes('Curriculum links') && gb.includes('Starter') && gb.includes('Plenary') && gb.includes('Year') && !/\bMath\b|\bGrade\b|color\b|\bAnalyze/.test(gb), 'United Kingdom: British words: ' + (gb.match(/\bMath\b|\bGrade\b|color\b|\bAnalyze/) || ''));
+  await page.evaluate((p) => { for (const k of Object.keys(localStorage)) if (k.indexOf(p + 'w_') === 0) localStorage.removeItem(k); }, P);
+  /* the American words of the samples stay at home; Canada says math, but writes colour */
+  const sampleWords = async (c) => { await visit(c); return page.evaluate(() => JSON.stringify(window.LPM_WORLD.samples.map((k) => window.LPM_WORLD.content('en').samples[k])) + JSON.stringify(window.LPM_WORLD.content('en').ideas)); };
+  const gbw = await sampleWords('GB'), caw = await sampleWords('CA');
+  expect(!/\b[Cc]olor|\bMath\b|\bcenter\b|neighbor\b|Social studies|Computer science/.test(gbw) && gbw.includes('Coloured pencils'), 'United Kingdom: British words in every sample: ' + (gbw.match(/\b[Cc]olor|\bMath\b|\bcenter\b|neighbor\b|Social studies|Computer science/) || ''));
+  expect(/\bMath\b/.test(caw) && !/\bMaths\b|\b[Cc]olor(s|ed)?\b|learnt/.test(caw) && caw.includes('Social studies'), 'Canada: math and colour: ' + (caw.match(/\bMaths\b|\b[Cc]olor(s|ed)?\b|learnt/) || ''));
+  await page.evaluate((p) => { for (const k of Object.keys(localStorage)) if (k.indexOf(p + 'w_') === 0) localStorage.removeItem(k); }, P);
+  await visit('SA'); expect((await state()).fmt === 'cbse' && await page.evaluate(() => window.LessonPlanMaker.state().draft.wk) === 'st', 'Saudi Arabia: the week begins on Sunday');
+  await visit('DE'); await page.click('#tab-preview'); await settle(); const de = await seen();
+  expect(!INDIAN.test(de) && (lang !== 'en' || (de.includes('Warm-up') && !de.includes('Plenary'))), 'Germany: ' + (de.match(INDIAN) || ''));
+
+  await page.evaluate(() => localStorage.removeItem('edu.region'));
+  await page.reload(); await ready();
+  expect(await saved() === india && (await state()).plans === 1 && await pageRule() === '@page { size: A4 portrait; margin: 12mm; }', 'back in India: the plans saved there were not touched');
 };

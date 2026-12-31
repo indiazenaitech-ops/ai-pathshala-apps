@@ -230,4 +230,13 @@ module.exports = {
   'invoice-maker': 'Invoice Generator: Free Invoice and Receipt Template, PDF',
   'time-calculator': 'Time Calculator: Add Hours, Minutes and Seconds (Free)',
   'video-cutter': 'Video Cutter and Compressor: Trim, Split, No Watermark',
+  'ai-dictionary': 'AI Glossary: 120 AI Terms in Plain English',
+  'cash-counter': 'Cash Drawer Counter: Till Count Sheet, Bills and Coins',
+  'data-cleaning-lab': 'Clean CSV Data Online: Dates, Duplicates, Phones',
+  'emergency-card': 'Emergency Contact Card for Your Wallet: Print It Free',
+  'lesson-plan-maker': 'Lesson Plan Template: 5E and Weekly, Free to Print',
+  'marks-report-card': 'Report Card Maker: Free Printable Template, Any Scale',
+  'phishing-spotter': 'Spot the Scam Quiz: Real or Fake Message? (Free)',
+  'whatsapp-business-kit': 'WhatsApp Link Generator: Chat Link with Message, Free',
+  'workplace-scam-drill': 'Phishing Quiz for Employees: Free, with Certificate',
 };

@@ -9,7 +9,8 @@
   <meta name="description" content="સાયબર સુરક્ષાની રમત: SMS, WhatsApp અને કૉલના સંદેશ સલામત છે કે છેતરપિંડી, ઓળખો અને ચેતવણીના સંકેત શીખો.">
   <meta name="edu-title-lang" content="gu">
   <link rel="canonical" href="https://apnipathshala.ai/gu/apps/phishing-spotter/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/phishing-spotter/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/phishing-spotter/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/phishing-spotter/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/phishing-spotter/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/phishing-spotter/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/phishing-spotter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/phishing-spotter/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/phishing-spotter/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -176,6 +177,12 @@
     .hl-num { display: flex; align-items: center; gap: 10px; }
     .hl-big { font-size: 2.6rem; font-weight: 900; color: var(--danger); letter-spacing: 2px; line-height: 1; font-variant-numeric: tabular-nums; }
     .hl-web a { font-weight: 800; font-size: 1.25rem; }
+    /* outside India (app.js, posterAbroad) */
+    .own-card { margin-bottom: 16px; } .own-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; align-items: end; } .own-lines .field { margin: 0; }
+    .hl-steps { margin: 0 0 10px; padding-inline-start: 22px; } .hl-steps li { margin: 3px 0; }
+    .hl-own { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 22px; }
+    .hl-own li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; } .hl-own a, .hl-own strong { font-weight: 800; overflow-wrap: anywhere; } .hl-own .blank { flex: 1 1 130px; border-bottom: 2px dotted currentColor; height: 1.5em; }
+    #own-checked { margin-top: 8px; }
     .poster-foot { margin-top: 12px; text-align: center; color: var(--muted); font-size: .85rem; }
 
     /* Urdu Nastaliq needs taller lines */
@@ -247,12 +254,12 @@
         </ol>
         <div class="helpline">
           <h3 data-i18n="help_title">સાયબર છેતરપિંડી? તરત પગલાં લો</h3>
-          <div class="hl-grid">
+          <div class="hl-grid" data-in>
             <div class="hl-num"><span class="hl-big" dir="ltr">1930</span><span data-i18n="helpline_name">રાષ્ટ્રીય સાયબર ક્રાઇમ હેલ્પલાઇન (મફત કૉલ)</span></div>
             <div class="hl-web"><span data-i18n="help_web">ઑનલાઇન ફરિયાદ:</span> <a class="no-i18n" dir="ltr" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div>
           </div>
-          <p class="mb0" data-i18n="help_fast">પહેલા થોડા કલાકમાં ફરિયાદ કરો: ત્યારે બૅન્ક કદાચ પૈસા રોકી શકે.</p>
-          <p class="small mb0" style="margin-top:6px"><span data-i18n="help_chakshu">શંકાસ્પદ કૉલ, SMS કે WhatsApp આવ્યો પણ પૈસા ગયા નથી? સંચાર સાથી (ચક્ષુ) પર ફરિયાદ કરો:</span> <a class="no-i18n" dir="ltr" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener">sancharsaathi.gov.in</a></p>
+          <p class="mb0" data-in data-i18n="help_fast">પહેલા થોડા કલાકમાં ફરિયાદ કરો: ત્યારે બૅન્ક કદાચ પૈસા રોકી શકે.</p>
+          <p class="small mb0" data-in style="margin-top:6px"><span data-i18n="help_chakshu">શંકાસ્પદ કૉલ, SMS કે WhatsApp આવ્યો પણ પૈસા ગયા નથી? સંચાર સાથી (ચક્ષુ) પર ફરિયાદ કરો:</span> <a class="no-i18n" dir="ltr" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener">sancharsaathi.gov.in</a></p>
         </div>
         <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title">છેતરપિંડી ઓળખો</span></div>
       </article>
@@ -298,6 +305,7 @@
   <script src="../../../apps/phishing-spotter/strings.js"></script>
   <script src="../../../apps/phishing-spotter/data.js"></script>
   <script src="../../../apps/phishing-spotter/content.js"></script>
+  <script src="../../../apps/phishing-spotter/world.js"></script>
   <script src="../../../apps/phishing-spotter/app.js"></script>
 </body>
 </html>

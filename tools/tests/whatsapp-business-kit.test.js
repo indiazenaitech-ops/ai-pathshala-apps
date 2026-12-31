@@ -1,5 +1,5 @@
 /* Interaction test for WhatsApp Business Link Kit (run by tools/verify.js in en and hi). */
-module.exports = async function ({ page, expect, t }) {
+module.exports = async function ({ page, expect, t, lang }) {
   const link = () => page.inputValue('#linkOut');
   const kind = () => page.getAttribute('#phoneStatus', 'data-kind');
 
@@ -163,4 +163,54 @@ module.exports = async function ({ page, expect, t }) {
   expect(!(await page.isVisible('#contrastWarn')), 'dark text clears the warning');
   expect((await page.getAttribute('#bPreview', 'href')).startsWith('https://wa.me/919876543210'), 'preview button links to the number');
   await page.click('#tab-link');
+
+  // 12. outside India: other messages in ten languages, any country's numbers and money, no UPI, no festival, not the look of the brand; India stays as it is
+  const BY = require('../world/regions.js').BY, P = 'edu.whatsapp-business-kit.';
+  const saved = () => page.evaluate((p) => JSON.stringify(Object.keys(localStorage).filter((k) => k.indexOf(p) === 0 && k !== p + 'w_state').sort().map((k) => [k, localStorage[k]])), P);
+  const visit = async (c) => { await page.evaluate((r) => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await page.waitForSelector('#f-pay', { state: 'attached' }); await page.waitForTimeout(250); };
+  const seen = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related, .edu-foot, #edu-foot-about').forEach((e) => e.remove()); return c.textContent + [...document.querySelectorAll('#app input, #app textarea, #app [title], #app [aria-label]')].filter((e) => !e.closest('[data-in]')).map((e) => ' ' + (e.value || '') + ' ' + (e.placeholder || '') + ' ' + e.title + ' ' + (e.getAttribute('aria-label') || '')).join(''); });
+  const INDIAN = /₹|\bUPI\b|\{upi\}|festival|khata|diwali|okaxis|Priya|Sharma|\+91|98765|25D366|\bIndia|🪔|undefined|NaN/i;
+  const preview = async () => (await page.innerText('#preview')).replace(/[\u00a0\u202f]/g, ' ');
+  const num = async (v) => { await page.fill('#phone', v); return (await link()).replace('https://wa.me/', '').split('?')[0] + ' ' + (await kind()); };
+  expect(!(await page.$('#f-pay')) && await page.isVisible('#tab-link') && (await page.$$('#msgLang option')).length === 12 && (await page.$$('#b-swatches .swatch[data-c="#25D366"]')).length === 1, 'India: UPI, 12 languages and its colours as before');
+  await page.waitForTimeout(400); const india = await saved(), was = JSON.parse(JSON.parse(india).find((x) => /state$/.test(x[0]))[1]);
+  expect(Object.keys(was).sort().join() === 'b,cc,f,firstName,header,list,map,msg,msgLang,openMode,phone,sent,tab,tpl,utm' && Object.keys(was.f).join() === 'name,amount,date,shop,upi,link', 'India: the same saved data: ' + Object.keys(was).join() + ' ' + Object.keys(was.f).join());
+
+  await visit('US');
+  expect(await page.inputValue('#cc') === '1' && await page.inputValue('#phone') === '' && await page.inputValue('#msgLang') === (lang === 'en' ? 'en' : lang), 'US: code 1, nothing of what was typed in India');
+  expect((await page.$$('#msgLang option')).length === (lang === 'en' ? 10 : 11), 'US: ten languages for the messages');
+  for (const [v, want] of [['(202) 555-0123', '12025550123 intl'], ['1 202 555 0123', '12025550123 intl'], ['+1 202-555-0123', '12025550123 intl'], ['202 555 012', '1202555012 len'], ['+44 7700 900123', '447700900123 intl'], ['00 44 7700 900123', '447700900123 intl']]) { const got = await num(v); expect(got === want, 'US: ' + v + ' -> ' + got); }
+  await num('202-555-0123'); expect((await page.textContent('#phoneStatus')).includes('+1 202 555 0123'), 'US: the number is shown back');
+  await page.selectOption('#msgLang', 'en'); await page.click('[data-tpl="payment"]');
+  expect(/\{pay\}/.test(await page.inputValue('#msg')) && !/How to pay/.test(await preview()), 'US: without a way to pay that line is left out');
+  await page.fill('#f-amount', '$1,250.5'); await page.fill('#f-pay', 'cash or card'); await page.fill('#f-shop', 'Blue Door Bikes'); await page.fill('#f-date', '2027-03-04');
+  let w = await preview(); expect(/Blue Door Bikes: \$1,250\.50 is due on March 4, 2027/.test(w) && /How to pay: cash or card/.test(w), 'US: ' + w);
+  for (const k of ['order', 'appt', 'offer', 'stock', 'delivery', 'review', 'thanks']) { await page.click(`[data-tpl="${k}"]`); w = await preview(); expect(!INDIAN.test(w) && w.length > 40 && !/\{(name|amount|date|shop)\}/.test(w), 'US ' + k + ': ' + w); }
+  await page.selectOption('#msgLang', 'es'); w = await preview(); expect(/^¡Gracias/.test(w) && /\$1,250\.50/.test(w), 'US: a Spanish message with dollars: ' + w);
+  await page.click('#tab-list'); expect((await page.$$('#rows .lrow')).length === 3 && (await page.$$('#rows .lrow.bad')).length === 0, 'US: the example list');
+  await page.fill('#listIn', 'Customer,Cell,Balance,Due\nAnn Lee,(202) 555-0123,"$1,300.00",03/04/2027\nBob Ray,202-555-0145,75,03/05/2027\nCy Fox,555-0167,20,03/06/2027'); await page.waitForTimeout(350);
+  expect(await page.evaluate(() => ['name', 'phone', 'amount', 'date'].map((k) => document.getElementById('map-' + k).value).join(',')) === '0,1,2,3', 'US: the columns are found');
+  expect((await page.$$('#rows .lrow.bad')).length === 1 && /\$1,300/.test(await page.textContent('#rows .lrow')) && /\+1 202 555 0123/.test(await page.textContent('#rows .lrow')), 'US: a number without area code gets no link: ' + (await page.textContent('#rows')).slice(0, 200));
+  const [usCsv] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), page.click('#exportCsv')]); expect(/Ann Lee,\+1 202 555 0123,/.test(require('fs').readFileSync(await usCsv.path(), 'utf8')), 'US: the phone stays text in the file');
+  await page.click('#tab-button'); await page.fill('#b-phone', '202 555 0123'); const us = await page.textContent('#bCode'); expect(us.includes('href="https://wa.me/12025550123') && /background:#1D4ED8/i.test(us) && !/M12 2\.2a9\.8/.test(us), 'US: the website button in our own look');
+  await page.click('#tab-link'); if (lang === 'en') { const all = await seen(); expect(!INDIAN.test(all), 'US: nothing Indian: ' + (INDIAN.exec(all) || '')); expect(!/colour|catalogue/i.test(all) && /\bcolor\b/.test(all), 'US: American spelling: ' + (/colour|catalogue/i.exec(all) || '')); }
+
+  await visit('GB'); expect(await page.inputValue('#cc') === '44' && await num('07700 900123') === '447700900123 intl' && await num('+44 (0)7700 900123') === '447700900123 intl' && await num('44 7700 900123') === '447700900123 intl', 'United Kingdom: the 0 in front falls away'); if (lang === 'en') expect(/Icon and text colour/.test(await seen()), 'United Kingdom: British spelling');
+  await visit('DE'); if (lang === 'en') expect(await page.inputValue('#msgLang') === 'de' && /^Hallo Anna|^Vielen Dank, Anna/.test(await preview()), 'Germany: the messages start in German: ' + await preview());
+  await page.selectOption('#msgLang', 'de'); await page.click('[data-tpl="order"]'); await page.fill('#f-date', '2027-03-04'); await page.fill('#f-amount', ''); await page.click('#f-amount'); await page.keyboard.type('1250,50');
+  w = await preview(); expect(/1\.250,50 €/.test(w) && /4\. März 2027/.test(w), 'Germany: 1.250,50 € and 4. März: ' + w);
+  expect(await num('0171/3920012') === '491713920012 intl' && await num('0491 5550123') === '494915550123 intl', 'Germany: 0 in front, also when the area code starts like the country code');
+  await page.click('#tab-list'); await page.fill('#listIn', 'Kunde;Handy;Betrag;Fällig\nAnna Berger;0171 3920012;1.250,50;05.03.2027\nLukas Winter;0171 3920045;80;06.03.2027'); await page.waitForTimeout(350);
+  expect(/1\.250,50/.test(await page.textContent('#rows .lrow')) && (await page.$$('#rows .lrow.bad')).length === 0, 'Germany: a German list: ' + (await page.textContent('#rows .lrow')).slice(0, 160)); await page.click('#tab-link');
+  // a number at home may begin with the digits of the country code itself
+  await visit('IT'); expect(await num('06 5550 1234') === '390655501234 intl', 'Italy: the 0 of a landline stays');
+  expect(await num('392 555 0123') === '393925550123 intl' && await num('39 392 555 0123') === '393925550123 intl' && await num('+39 06 5550 1234') === '390655501234 intl', 'Italy: a mobile number that begins with 39');
+  await page.fill('#cc', '91'); expect(await num('91234 56789') === '919123456789 intl' && await num('91 91234 56789') === '919123456789 intl', 'code 91: a number that begins with 91');
+  await page.fill('#cc', '55'); expect(await num('(55) 99123-4567') === '5555991234567 intl' && await num('55 11 99123-4567') === '5511991234567 intl', 'code 55: the area 55');
+  await page.fill('#cc', '7'); expect(await num('8 701 555 0123') === '77015550123 intl' && await num('701 555 0123') === '77015550123 intl' && await num('7 701 555 0123') === '77015550123 intl', 'code 7: 8 in front falls away');
+  await visit('HU'); expect(await num('06 20 555 0123') === '36205550123 intl', 'Hungary: 06 falls away');
+  await visit('SA'); await page.selectOption('#msgLang', 'ar'); await page.click('[data-tpl="payment"]'); expect(/^مرحبًا/.test(await preview()) && await page.$eval('#f-name', (e) => e.dir) === 'rtl', 'Saudi Arabia: Arabic, right to left');
+
+  await page.evaluate(() => localStorage.removeItem('edu.region')); await page.reload(); await page.waitForSelector('#tab-link[aria-selected="true"]'); await page.waitForTimeout(400);
+  expect(await saved() === india && !(await page.$('#f-pay')) && await page.inputValue('#phone') === '98765 43210', 'back in India: everything typed there is still there');
 };

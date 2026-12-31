@@ -4,6 +4,9 @@
   var D = window.DCL;
   var SLUG = 'data-cleaning-lab';
   var store = EDU.store(SLUG);
+  /* outside India (world.js): the country's phone numbers, money and dates, its own sample; saved under its own keys (w_...), so nothing touches what was saved in India */
+  var W = window.DCL_WORLD || null;
+  if (W) store = (function (s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; })(store);
   var PAGE = 100, MAX_SAVE = 1000000;
   var t = EDU.t, $ = EDU.$, el = EDU.el;
 
@@ -30,6 +33,7 @@
   var AMOUNTS = ['₹1,20,000', '1.2 lakh', 'Rs. 4500', '4,500', '2500/-', 'N/A', '₹ 75,000.50', '15000', '2.5k', '', 'INR 3,200', '₹999',
     '12,500.00', '1 lakh', '(500)', '₹ 8,000 /-', 'Rs 650', 'five hundred'];
   function sampleTable(lang) {
+    if (W) return W.sample();
     var C = (window.APP_CONTENT || {})[lang] || window.APP_CONTENT.en;
     var rows = [];
     for (var i = 0; i < 18; i++) {
@@ -101,11 +105,26 @@
     S.out.srcCol.forEach(function (sc, c) { if (sc >= 0) types[S.out.table.headers[c]] = S.typesBefore[sc]; });
     S.qAfter = D.quality(S.out.table, types);
     S.okAfter = S.qAfter.per.map(function (p, c) { return D.validator(p.type, S.out.table.rows.map(function (r) { return r[c]; })); });
+    if (W) { var st = numberStyles(); S.qAfter = D.quality(S.out.table, types, st); S.okAfter = S.qAfter.per.map(function (p, c) { return D.validator(p.type, colValues(c), st[p.name]); }); }
     S.changed = D.countChanged(S.orig, S.out);
     S.idx = null;
     store.set('recipe', S.recipe);
     renderInfo(); renderQuality(); renderRecipe(); renderTable();
   }
+
+  /* outside India: columns whose amounts are written with a decimal comma by a step, and what a column says about its dates and numbers */
+  function colValues(c) { return S.out.table.rows.map(function (r) { return r[c]; }); }
+  function valuesOf(name) { var c = S.out.table.headers.indexOf(name); return c < 0 ? [] : colValues(c); }
+  function numberStyles() {
+    var o = {};
+    S.recipe.forEach(function (s) {
+      if (!s.on) return;
+      if (s.type === 'money') o[s.col] = s.out === 'comma' ? 'comma' : '';
+      if (s.type === 'rename' && o[s.col]) { o[s.to] = o[s.col]; o[s.col] = ''; }
+    });
+    return o;
+  }
+  function guessOrder(vals) { var e = W.dateEvidence(vals); return e.d > e.m ? 'dmy' : e.m > e.d ? 'mdy' : W.from; }
 
   /* ---------------- recipe editing ---------------- */
   function snapshot() { S.history.push(JSON.stringify(S.recipe)); if (S.history.length > 60) S.history.shift(); }
@@ -124,6 +143,9 @@
   function sepLabel(code) { return SEPS.indexOf(code) >= 0 ? t('sep_' + code) : quote(code); }
   function describe(s) {
     var c = quote(s.col || '');
+    if (W && s.type === 'date') return t('w_d_date', { col: c, to: t('to_' + (W.DATE[s.to] ? s.to : 'dmy')), from: t(s.from === 'mdy' ? 'from_mdy' : 'from_dmy') });
+    if (W && s.type === 'phone') return t('w_d_phone', { col: c, to: t('w_fmt_' + (W.phoneFmts.indexOf(s.fmt) >= 0 ? s.fmt : W.phoneFmt), { cc: EDU.region.tel }) });
+    if (W && s.type === 'money') return t('w_d_money', { col: c, to: s.out === 'comma' ? '1234,5' : '1234.5' });
     switch (s.type) {
       case 'trim': return s.cols && s.cols.length ? t('d_trim', { cols: list(s.cols) }) : t('d_trim_all');
       case 'case': return t('d_case', { col: c, mode: t(CASES[s.mode] || 'case_title') });
@@ -178,6 +200,25 @@
     });
     return el('div', { class: 'field dc-wide' }, el('span', { text: t(labelKey) }), box);
   }
+  /* outside India: the forms of three steps ask what depends on the country, with what the chosen column itself shows */
+  function formAbroad(type, add, cols, badOpts) {
+    var opt = function (k) { return [k, t('to_' + k)]; };
+    if (type === 'date') {
+      var tos = [W.order].concat(W.dateTo.filter(function (k) { return k !== W.order; }));
+      add(fieldSel('f-col', 'p_column', cols, guessCol('date') || undefined), fieldSel('f-from', 'p_date_from', [['dmy', t('from_dmy')], ['mdy', t('from_mdy')]]), fieldSel('f-to', 'p_date_to', tos.map(opt)), el('p', { class: 'small muted dc-wide', style: { margin: 0 }, id: 'f-hint', 'aria-live': 'polite' }));
+      var look = function () { var e = W.dateEvidence(valuesOf(val('f-col'))); $('#f-from').value = guessOrder(valuesOf(val('f-col'))); $('#f-hint').textContent = e.d + e.m + e.both ? t('w_date_hint', { d: EDU.fmt(e.d), m: EDU.fmt(e.m), both: EDU.fmt(e.both) }) : t('w_date_none'); };
+      $('#f-col').addEventListener('change', look); look();
+      FORM.get = function () { return needCol(val('f-col')) && { type: 'date', col: val('f-col'), from: val('f-from'), to: val('f-to') }; };
+    } else if (type === 'phone') {
+      add(fieldSel('f-col', 'p_column', cols, guessCol('phone') || undefined), fieldSel('f-fmt', 'w_fmt', W.phoneFmts.map(function (k) { return [k, t('w_fmt_' + k, { cc: EDU.region.tel })]; })), fieldSel('f-bad', 'p_bad', badOpts), el('p', { class: 'small muted dc-wide', style: { margin: 0 }, text: t('w_phone_hint', { country: EDU.region.n, cc: EDU.region.tel }) }));
+      FORM.get = function () { return needCol(val('f-col')) && { type: 'phone', col: val('f-col'), bad: val('f-bad'), fmt: val('f-fmt') }; };
+    } else {
+      add(fieldSel('f-col', 'p_column', cols, guessCol('number') || undefined), fieldSel('f-dec', 'w_dec', [['dot', t('w_dec_dot')], ['comma', t('w_dec_comma')]]), fieldSel('f-out', 'w_out', [['dot', '1234.5'], ['comma', '1234,5']], W.dec), fieldSel('f-bad', 'p_bad', badOpts), el('p', { class: 'small muted dc-wide', style: { margin: 0 }, text: t('w_money_hint') }));
+      var dec = function () { $('#f-dec').value = W.decimalOf(valuesOf(val('f-col'))); };
+      $('#f-col').addEventListener('change', dec); dec();
+      FORM.get = function () { return needCol(val('f-col')) && { type: 'money', col: val('f-col'), bad: val('f-bad'), dec: val('f-dec'), out: val('f-out') }; };
+    }
+  }
   var pickSeq = 0;
   /* chosen columns in the order they were clicked (merge uses this order) */
   function picked(id) {
@@ -201,6 +242,7 @@
     var add = function () { for (var i = 0; i < arguments.length; i++) box.appendChild(arguments[i]); };
     var badOpts = [['keep', t('bad_keep')], ['blank', t('bad_blank')]];
     var sepOpts = SEPS.map(function (k) { return [k, t('sep_' + k)]; });
+    if (W && /^(date|phone|money)$/.test(type)) return formAbroad(type, add, colOpts(false), badOpts);
     switch (type) {
       case 'trim':
         add(chipPicker('f-cols', 'p_trim_cols'));
@@ -289,7 +331,7 @@
   /* ---------------- suggestions ---------------- */
   function suggest() {
     var have = function (type, col) { return S.recipe.some(function (s) { return s.type === type && (!col || s.col === col); }); };
-    var q = D.quality(S.out.table, typesAfter()), add = [];
+    var q = D.quality(S.out.table, typesAfter(), W ? numberStyles() : undefined), add = [];
     if (q.spaces > 0 && !have('trim')) add.push({ type: 'trim', cols: [] });
     q.per.forEach(function (p, c) {
       var vals = S.out.table.rows.map(function (r) { return r[c]; });
@@ -301,6 +343,11 @@
       if (p.type === 'phone' && p.invalid && !have('phone', p.name)) add.push({ type: 'phone', col: p.name, bad: 'keep' });
       if (p.type === 'date' && p.invalid && !have('date', p.name)) add.push({ type: 'date', col: p.name, from: 'dmy', to: 'dmy' });
       if (p.type === 'number' && p.invalid && !have('money', p.name)) add.push({ type: 'money', col: p.name, bad: 'keep' });
+    });
+    if (W) add.forEach(function (s) {
+      if (s.type === 'date') { s.from = guessOrder(valuesOf(s.col)); s.to = W.order; }
+      if (s.type === 'phone') s.fmt = W.phoneFmt;
+      if (s.type === 'money') { s.dec = W.decimalOf(valuesOf(s.col)); s.out = W.dec; }
     });
     q.per.forEach(function (p, c) {
       var placeholders = S.out.table.rows.some(function (r) { return D.isMissing(r[c]) && D.tidy(r[c]) !== ''; });
@@ -483,12 +530,18 @@
   $('#pg-prev').addEventListener('click', function () { S.page--; renderTable(); });
   $('#pg-next').addEventListener('click', function () { S.page++; renderTable(); });
   $('#download').addEventListener('click', function () {
-    var tbl = S.out.table;
-    EDU.download(exportName('-clean.csv'), EDU.csv.stringify([tbl.headers].concat(tbl.rows)), 'text/csv');
+    var tbl = S.out.table, rows = [tbl.headers].concat(tbl.rows), semi = W && val('delim') === ';';
+    EDU.download(exportName('-clean.csv'), semi ? '\ufeff' + rows.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n') : EDU.csv.stringify(rows), 'text/csv');
   });
+  if (W) {
+    /* a spreadsheet program in a country with a decimal comma expects semicolons between the columns */
+    $('#download').parentNode.insertBefore(el('label', { class: 'row', style: { gap: '6px' } }, el('span', { class: 'small muted', i18n: 'w_delim' }),
+      el('select', { id: 'delim', onchange: function () { store.set('delim', this.value); } }, el('option', { value: ',', i18n: 'sep_comma' }), el('option', { value: ';', i18n: 'sep_semicolon' }))), $('#download'));
+    $('#delim').value = store.get('delim', W.delim) === ';' ? ';' : ',';
+  }
   $('#reset').addEventListener('click', function () {
     if (!confirm(t('confirm_reset'))) return;
-    store.remove('data'); store.remove('recipe'); store.remove('view'); store.remove('stepType');
+    store.remove('data'); store.remove('recipe'); store.remove('view'); store.remove('stepType'); if (W) { store.remove('delim'); $('#delim').value = W.delim; }
     S.view = 'clean'; $('#paste').value = '';
     loadSample();
   });
@@ -523,6 +576,15 @@
       analyseBefore(); rerun(); renderStepForm(); started = true;
     }
   }
+  if (!started && W && S.recipe.length && store.get('land', EDU.region.c) !== EDU.region.c) {        /* another country chosen: the sample is new, so its steps ask for that country's way of writing */
+    var fresh = sampleTable(), look = function (c) { var i = fresh.headers.indexOf(c); return fresh.rows.map(function (r) { return r[i]; }); };
+    S.recipe.forEach(function (s) {
+      if (s.type === 'date') { s.from = guessOrder(look(s.col)); s.to = W.order; }
+      if (s.type === 'phone') s.fmt = W.phoneFmt;
+      if (s.type === 'money') { s.dec = W.decimalOf(look(s.col)); s.out = W.dec; }
+    });
+  }
+  if (W) store.set('land', EDU.region.c);
   if (!started) {
     S.orig = sampleTable(EDU.lang); S.meta = { source: 'sample', name: '' };
     analyseBefore(); rerun(); renderStepForm();

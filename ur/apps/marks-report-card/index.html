@@ -9,7 +9,8 @@
   <meta name="description" content="کل نمبر، CBSE گریڈ، رینک، جماعت کا تجزیہ اور پرنٹ کے قابل رپورٹ کارڈ والا نمبر رجسٹر۔ مفت، آف لائن، نجی۔">
   <meta name="edu-title-lang" content="ur">
   <link rel="canonical" href="https://apnipathshala.ai/ur/apps/marks-report-card/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/marks-report-card/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/marks-report-card/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/marks-report-card/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/marks-report-card/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/marks-report-card/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/marks-report-card/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/marks-report-card/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/marks-report-card/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/marks-report-card/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/marks-report-card/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/marks-report-card/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -76,6 +77,9 @@
     .subj-row + .subj-row { margin-top: 8px; }
     .subj-row .btn { min-height: 40px; padding: 0; }
     .subj-n { text-align: center; }
+    .scale-row { display: grid; grid-template-columns: 4.2rem 4.2rem minmax(0, 1fr) 40px; gap: 8px; align-items: center; } .scale-top { font-size: .84rem; color: var(--muted); font-weight: 600; margin-bottom: -4px; }
+    .scale-row + .scale-row { margin-top: 8px; } .scale-row input { width: 100%; min-width: 0; } .scale-row .btn { min-height: 40px; padding: 0; } .g-min { text-align: center; } .g-name { font-weight: 700; }
+    .g-min[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
     .logo-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .logo-box img { width: 64px; height: 64px; object-fit: contain; border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 4px; }
     #paste { min-height: 130px; font-family: var(--mono); font-size: .9rem; }
@@ -207,6 +211,7 @@
     .rc-big { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
     .rc-res-pass .rc-result { color: var(--success); }
     .rc-res-fail .rc-result { color: var(--danger); }
+    .rc-w .rc-sum { margin-top: 0; } .rc-w .rc-remarks { margin-top: 12px; } .rc-w .rc-past { font-weight: 400; overflow-wrap: anywhere; }
     .rc-weak { margin: 0 0 10px; font-weight: 600; color: var(--danger); }
     .rc-remarks { border: 1px solid var(--text); border-radius: 4px; padding: 8px 10px; min-height: 76px; }
     .rc-rtext { white-space: pre-wrap; font-size: 1rem; margin-top: 2px; }
@@ -241,6 +246,7 @@
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       #print-root .rc { box-shadow: none; max-width: none; margin: 0; border: 2px solid #000; min-height: 272mm; display: flex; flex-direction: column; break-after: page; page-break-after: always; break-inside: avoid; font-size: 13.5px; padding: 16px 20px; }
+      #print-root.on-letter .rc { min-height: 254mm; } #print-root .rc-room .rc-remarks { min-height: 44mm; }
       #print-root .rc:last-child { break-after: auto; page-break-after: auto; }
       #print-root .rc-sigs { margin-top: auto; padding-top: 50px; }
       #print-root .rc-tablewrap { overflow: visible; }
@@ -273,6 +279,7 @@
       #print-root .rc-xdense .rc-sum { margin: 6px 0; gap: 6px; }
       #print-root .rc-xdense .rc-big { font-size: 1rem; }
       #print-root .rc-xdense .rc-weak { margin-bottom: 6px; }
+      #print-root.on-letter .rc-xdense { font-size: 10.5px; padding: 8px 14px; } #print-root.on-letter .rc-xdense .rc-table { line-height: 1.15; } #print-root.on-letter .rc-xdense .rc-table th, #print-root.on-letter .rc-xdense .rc-table td { padding-block: .5px; }
       #print-root .no-print { display: none !important; }
       #print-root .rc-head-empty { display: none; }
       .sheet { font-size: 11px; }
@@ -510,6 +517,7 @@
   <script src="../../../apps/marks-report-card/../../shared/edu.js"></script>
   <script src="../../../apps/marks-report-card/strings.js"></script>
   <script src="../../../apps/marks-report-card/content.js"></script>
+  <script src="../../../apps/marks-report-card/world.js"></script>
   <script src="../../../apps/marks-report-card/app.js"></script>
 </body>
 </html>

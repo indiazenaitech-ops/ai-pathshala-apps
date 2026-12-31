@@ -410,3 +410,21 @@ window.APP_STRINGS.ur = {
   round_done: 'آپ نے {n} میں سے {c} درست کیے۔', msg_perfect: 'پورے نمبر! آپ AI کی زبان اچھی طرح جانتے ہیں۔', msg_good: 'بہت اچھا! جو چھوٹ گئے، انھیں لغت میں دیکھیں۔', msg_try: 'کوشش جاری رکھیں۔ چھوٹے ہوئے ہر لفظ کو لغت میں کھولیں اور دوبارہ کوشش کریں۔',
   play_again: 'دوبارہ کھیلیں', quiz_keys: 'کیز 1–4 = جواب · Enter = اگلا'
 };
+
+/* outside India (AGENTS.md "Outside India"): the examples themselves are in world.js */
+window.APP_WORLD = {
+  app_title: "AI Glossary",
+  intro: "120 words about AI, machine learning and generative AI in plain English, each with an example from everyday life. Look one up, learn them with flashcards, test yourself, print the list.",
+  how_title: "How to use · Ideas for class and work",
+  inside_text: "Nothing magical: all 120 entries are stored inside this page. Search compares your letters with the terms (ignoring accents and small spelling differences), the term of the day is chosen from today's date, and the quiz picks three wrong options from the same topic. No AI model, no internet, no account.",
+  privacy_line: "Private by design: this glossary works offline, sends nothing anywhere, and your progress is saved only on this device.",
+  tab_dict: "Look up",
+  search_ph: "e.g. token, prompt, agent",
+  n_terms: "Terms: {n}",
+  az_label: "First letter",
+  share_text: "{term}: {meaning}\n\n120 AI words in plain English, free: {url}",
+  glossary_title: "AI Glossary: {n} terms",
+  glossary_note: "Free, works offline · {url} · printed on {date}",
+  msg_try: "Keep going. Look up each term you missed and try again.",
+  review_again: "Go through the {n} again"
+};

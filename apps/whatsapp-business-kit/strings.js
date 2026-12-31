@@ -986,3 +986,28 @@ window.APP_STRINGS.ur = {
   tip5: 'کمپیوٹر پر “چیٹ کس میں کھولیں” میں “WhatsApp ویب” چنیں: ہر چیٹ اسی ٹیب میں کھلے گی، اور آپ Enter دبا کر بھیج سکتے ہیں۔',
   tip6: 'صرف انہی لوگوں کو پیغام بھیجیں جنہوں نے اپڈیٹس کے لیے اپنا نمبر دیا ہے۔ روزانہ ہزاروں پیغامات کے لیے کسی منظور شدہ پرووائیڈر کے ذریعے سرکاری WhatsApp Business Platform استعمال کریں۔'
 };
+
+/* Outside India (AGENTS.md): the texts that differ there, written for the United States. <key>_x = where the day comes before the month (world.js puts them in their place). {country} {code} = the visitor's own. */
+window.APP_WORLD = {
+  app_title: "WhatsApp Link Generator",
+  intro: "Make a link that opens a WhatsApp chat with your number and your message already in it. Also: ready messages in ten languages, a personal link for every customer on a list, and a chat button for your website.",
+  phone_hint: "Type it the way you write it at home, or with + and the country code.",
+  cc_hint: "The code of the country the number belongs to, without the +.",
+  w_cc_hint: "{country}: {code}. For a number in another country, type its code or write the number with a + in front.",
+  st_empty: "No number: WhatsApp will ask whom to send the message to. Handy for something you want to share with anyone.",
+  st_intl: "The link will use this number. Check it once",
+  st_len: "A number with the code +1 has 10 digits after it. You typed {n}.",
+  tpl_offer: "Special offer",
+  tpl_stock: "New items",
+  ph_pay: "How to pay",
+  f_pay: "How to pay",
+  f_pay_ph: "Card, cash or bank transfer",
+  f_date_ph: "Oct 12, 5 pm",
+  f_date_ph_x: "12 Oct, 5 pm",
+  details_hint: "Words in curly brackets, like {name}, are replaced with these details. If “How to pay” or the link is empty, that line is left out.",
+  unmapped: "Fill-in words without a column, like {shop} and {pay}, use the details from the “Link & message” tab.",
+  consent: "Message only customers who agreed to hear from you. The rules for advertising messages differ from country to country: check yours. This tool never sends anything by itself: you open each chat and press Send. Many unwanted messages can get your number blocked by WhatsApp.",
+  tip2: "Payment reminders: copy Name, Phone, Amount and Due date from your spreadsheet, paste them in “Customer list”, choose “Payment reminder”, write how people can pay, then open each chat and press Send.",
+  tip4: "Running an ad or a sale? Turn on UTM tags so your website statistics show how many visitors came from WhatsApp.",
+  w_note: "We are not part of WhatsApp. This is an independent tool: it only writes the link, and WhatsApp opens the chat."
+};

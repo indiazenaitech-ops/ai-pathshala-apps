@@ -4,6 +4,8 @@
    Columns are referred to by NAME, so a recipe can be replayed on next month's file. */
 (function () {
   'use strict';
+  /* outside India (world.js): phone numbers by the country's rule, any currency, decimal point or comma, other ways to write a date. null in India: every rule below is then the one it always was. */
+  var W = window.DCL_WORLD || null;
 
   /* ---------------- small helpers ---------------- */
   var MISSING = { '': 1, 'na': 1, 'n/a': 1, 'n.a.': 1, 'n.a': 1, 'null': 1, 'none': 1, 'nil': 1, '-': 1, '--': 1, '---': 1, '?': 1, '#n/a': 1, 'nan': 1, 'undefined': 1, '(blank)': 1 };
@@ -29,10 +31,11 @@
   ];
   var CURRENCY = /₹|\brs\.?|\binr\b|\brupees?\b|रु\.?|रुपये|रुपए|টাকা|রুপি|રૂ\.?|ਰੁ\.?|ரூ\.?|రూ\.?|ರೂ\.?|രൂ\.?|روپے/gi;
   /* "₹1,20,000" → 120000, "1.2 lakh" → 120000, "Rs. 4500/-" → 4500, "(500)" → -500. null if it is not a number. */
-  function parseNumber(s) {
+  function parseNumber(s, dec) {
     if (s == null) return null;
     var t = tidy(s);
     if (isMissing(t)) return null;
+    if (W) return W.parseNumber(t, dec);
     var neg = false, mult = 1;
     if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).trim(); }
     t = t.replace(/\/-$/, '').trim();
@@ -72,6 +75,7 @@
     var t = tidy(s);
     if (isMissing(t)) return null;
     t = t.replace(/[T\s]\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\s*(am|pm|z)?$/i, '').trim();
+    if (W) t = W.englishDate(t);
     var m, y, mo, d;
     if ((m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
     else if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/))) {
@@ -91,7 +95,7 @@
     else return null;
     return okDate(y, mo, d) ? { y: y, m: mo, d: d } : null;
   }
-  function fmtDate(o, to) { return to === 'ymd' ? o.y + '-' + pad(o.m) + '-' + pad(o.d) : pad(o.d) + '-' + pad(o.m) + '-' + o.y; }
+  function fmtDate(o, to) { if (W && W.DATE[to]) return W.DATE[to].out(o); return to === 'ymd' ? o.y + '-' + pad(o.m) + '-' + pad(o.d) : pad(o.d) + '-' + pad(o.m) + '-' + o.y; }
   function strictDate(v) {
     var m;
     if ((m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(v)) && okDate(+m[3], +m[2], +m[1])) return 'dmy';
@@ -103,6 +107,7 @@
   /* "+91 98765 43210" / "09876543210" / "98765-43210" → "9876543210"; '' when it is not a valid mobile number */
   function normPhone(s) {
     var t = tidy(s);
+    if (W) return isMissing(t) ? '' : W.phone(t);
     if (isMissing(t) || /[a-z]/i.test(t)) return '';
     var d = t.replace(/\D/g, '');
     if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2);
@@ -115,6 +120,7 @@
     var t = tidy(s);
     if (/[a-z]/i.test(t) || !/^[+(\d][\d\s().+\-\/]*$/.test(t)) return false;
     var n = t.replace(/\D/g, '').length;
+    if (W && /^[1-9]\d{0,2}([ .]\d{3})+(,\d+)?$/.test(t)) return false;                 /* 1 234 567 and 1.234.567 are numbers */
     return normPhone(t) !== '' || (n >= 5 && n <= 14 && /[\s+\-]/.test(t)) || (n >= 10 && n <= 13);
   }
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
@@ -140,7 +146,8 @@
     return bestN / n >= 0.6 ? best : 'text';
   }
   /* Is a (non-missing) value in the standard form for its column type? */
-  function validator(type, values) {
+  function validator(type, values, style) {
+    if (W && type !== 'email') return validatorAbroad(type, values, style);
     if (type === 'phone') return function (v) { return /^[6-9]\d{9}$/.test(v); };
     if (type === 'number') return isCleanNumber;
     if (type === 'email') return function (v) { return EMAIL.test(v) && v === v.toLowerCase(); };
@@ -153,6 +160,20 @@
     return null;
   }
 
+  /* the standard form of a column abroad is the one most of its values already have (the country's own when nothing is decided yet) */
+  function validatorAbroad(type, values, style) {
+    function most(keys, fits) {
+      var best = keys[0], n = -1;
+      keys.forEach(function (k) { var c = 0; for (var i = 0; i < values.length; i++) if (values[i] && fits(k, values[i])) c++; if (c > n) { n = c; best = k; } });
+      return function (v) { return fits(best, v); };
+    }
+    if (type === 'phone') return most([W.phoneFmt].concat(W.phoneFmts), function (k, v) { return W.PHONE[k].test(v) && W.phone(v) !== ''; });
+    if (type === 'date') return most([W.order].concat(W.dateTo), function (k, v) { var d = W.DATE[k], m = d.re.exec(v); return !!m && okDate(+m[d.at[0]], +m[d.at[1]], +m[d.at[2]]); });
+    /* "1.200" is not yet a plain number where people write 1.200,50 */
+    if (type === 'number') return (style === undefined && W.dec === 'comma' ? W.decimalOf(values) : style) === 'comma' ? function (v) { return /^-?\d+(,\d+)?$/.test(v); } : isCleanNumber;
+    return null;
+  }
+
   /* ---------------- quality report ---------------- */
   function rowKey(vals, loose) {
     var out = new Array(vals.length);
@@ -160,14 +181,14 @@
     return out.join('\u0001');
   }
   /* table: {headers, rows}; types: optional {name: type} to reuse */
-  function quality(table, types) {
+  function quality(table, types, styles) {
     var H = table.headers, R = table.rows, nc = H.length, nr = R.length;
     var per = [], miss = 0, bad = 0, sp = 0;
     for (var c = 0; c < nc; c++) {
       var col = new Array(nr);
       for (var r = 0; r < nr; r++) col[r] = R[r][c] == null ? '' : R[r][c];
       var type = types && types[H[c]] ? types[H[c]] : detectType(col);
-      var ok = validator(type, col), m = 0, b = 0, s = 0;
+      var ok = validator(type, col, styles && styles[H[c]]), m = 0, b = 0, s = 0;
       for (r = 0; r < nr; r++) {
         var v = col[r];
         if (isMissing(v)) { m++; continue; }
@@ -243,16 +264,17 @@
         ds.rows = ds.rows.filter(function (row) { return !isMissing(row.v[i]); });
         return { removed: before - ds.rows.length };
       }
-      var fillWith = null;
+      var fillWith = null, sign = W ? ds.cols[i].dec || W.decimalOf(ds.rows.map(function (row) { return row.v[i]; })) : undefined;
       if (how === 'value') fillWith = p.value == null ? '' : String(p.value);
       if (how === 'blank') fillWith = '';
       if (how === 'mean' || how === 'median') {
         var nums = [];
-        ds.rows.forEach(function (row) { var x = parseNumber(row.v[i]); if (x !== null) nums.push(x); });
+        ds.rows.forEach(function (row) { var x = parseNumber(row.v[i], sign); if (x !== null) nums.push(x); });
         if (!nums.length) return { n: 0, bad: 0, nonum: 1 };
         if (how === 'mean') fillWith = numStr(nums.reduce(function (a, b) { return a + b; }, 0) / nums.length);
         else { nums.sort(function (a, b) { return a - b; }); var h = nums.length >> 1; fillWith = numStr(nums.length % 2 ? nums[h] : (nums[h - 1] + nums[h]) / 2); }
       }
+      if (sign === 'comma' && (how === 'mean' || how === 'median')) fillWith = fillWith.replace('.', ',');
       var prev = null, n = 0;
       ds.rows.forEach(function (row) {
         var v = row.v[i];
@@ -272,11 +294,11 @@
     },
     phone: function (ds, p) {
       var i = cols1(ds, p); if (i.err) return i;
-      var bad = 0;
+      var bad = 0, zero = W && W.hasZero(ds.rows.map(function (row) { return row.v[i]; }));
       var r = mapCol(ds, i, function (v) {
         if (isMissing(v)) return undefined;
         var d = normPhone(v);
-        if (d) return d;
+        if (d) return W ? W.phoneOut(d, W.phoneFmts.indexOf(p.fmt) >= 0 ? p.fmt : W.phoneFmt, zero) : d;
         bad++;
         return p.bad === 'blank' ? '' : false;
       });
@@ -285,10 +307,11 @@
     money: function (ds, p) {
       var i = cols1(ds, p); if (i.err) return i;
       var bad = 0;
+      if (W) ds.cols[i].dec = p.out === 'comma' ? 'comma' : 'dot';                 /* a later mean or median is written the same way */
       var r = mapCol(ds, i, function (v) {
         if (isMissing(v)) return undefined;
-        var x = parseNumber(v);
-        if (x !== null) return numStr(x);
+        var x = parseNumber(v, p.dec);
+        if (x !== null) return W ? W.number(x, p.out) : numStr(x);
         bad++;
         return p.bad === 'blank' ? '' : false;
       });
@@ -404,7 +427,7 @@
   }
 
   /* recipe file: { recipe: 'data-cleaning-lab', version: 1, steps: [...] } */
-  var PARAMS = ['col', 'cols', 'by', 'mode', 'loose', 'how', 'value', 'from', 'to', 'bad', 'sep', 'names', 'keep', 'name', 'find', 'repl', 'whole', 'icase'];
+  var PARAMS = ['col', 'cols', 'by', 'mode', 'loose', 'how', 'value', 'from', 'to', 'bad', 'sep', 'names', 'keep', 'name', 'find', 'repl', 'whole', 'icase'].concat(W ? ['dec', 'out', 'fmt'] : []);
   function cleanStep(s) {
     if (!s || typeof s !== 'object' || TYPES.indexOf(s.type) < 0) return null;
     var o = { type: s.type, on: s.on !== false };

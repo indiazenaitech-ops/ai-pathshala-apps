@@ -1273,3 +1273,24 @@ window.APP_STRINGS = {
     style_light: "ہلکا"
   }
 };
+/* outside India (see AGENTS.md) */
+window.APP_WORLD = {
+  "app_title": "Emergency Contact Card",
+  "intro": "Make an emergency card for everyone in the family: for the wallet, a school bag or the lock screen. And a phone list for the fridge.",
+  "v_help": "Phone list",
+  "privacy": "Anyone who holds the card or sees the lock screen can read it. Write only what a stranger may know. Never write ID, passport or bank numbers.",
+  "id_q": "This looks like an ID, card or account number. Please take it out.",
+  "f_blood": "Blood type",
+  "ill": "Medical conditions",
+  "med": "Medications",
+  "who_ph": "Emma, sister",
+  "h_wa": "As a message",
+  "b_wa": "WhatsApp",
+  "s_name": "Daniel Miller",
+  "s_alg": "Penicillin",
+  "s_ill": "Type 1 diabetes",
+  "s_med": "Insulin, before every meal",
+  "tip2": "Keep one card in the wallet, one inside a child's school bag and one in the car.",
+  "tip3": "Look at the card again every six months, and whenever a medication or a phone number changes.",
+  "tip5": "Copy conditions and medications from the doctor's papers. This tool gives no medical advice."
+};

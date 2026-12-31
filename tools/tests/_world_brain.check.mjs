@@ -28,6 +28,16 @@ T('timesheet calculator', 'work-hours');
 T('5 minute timer', 'class-timer');
 T('quote maker', 'quotation-maker');
 T('rent receipt template', 'rent-receipt-maker');
+/* tools opened to visitors abroad on 31 December, second round */
+T('Count the money in my cash drawer', 'cash-counter'); T('How much is in the till', 'cash-counter'); T('End of day cash count sheet', 'cash-counter'); T('Add up my coins and coin rolls', 'cash-counter');
+T('Make a WhatsApp link with a message', 'whatsapp-business-kit'); T('Create a wa.me link for my business', 'whatsapp-business-kit'); T('WhatsApp chat button for my website', 'whatsapp-business-kit'); T('Appointment reminder message for a customer', 'whatsapp-business-kit');
+T('Is this message a scam?', 'phishing-spotter'); T('Phishing quiz with examples', 'phishing-spotter'); T('How do I spot a fake text message?', 'phishing-spotter'); T('Scam awareness game for seniors', 'phishing-spotter');
+T('Phishing quiz for employees', 'workplace-scam-drill'); T('Free security awareness training for staff', 'workplace-scam-drill'); T('Phishing examples at work', 'workplace-scam-drill'); T('Cyber security quiz with a certificate', 'workplace-scam-drill');
+T('What does LLM mean?', 'ai-dictionary'); T('AI terms explained in simple words', 'ai-dictionary'); T('What is a token in AI?', ['ai-dictionary', 'tokenizer-lab']); T('AI glossary I can print', 'ai-dictionary');
+T('Make a lesson plan', 'lesson-plan-maker'); T('5E lesson plan template to print', 'lesson-plan-maker'); T('Weekly lesson plan template for a teacher', 'lesson-plan-maker'); T('One page lesson plan with objectives and standards', 'lesson-plan-maker');
+T('Make an emergency contact card', 'emergency-card'); T('Print a medical card for my wallet', 'emergency-card'); T('Emergency card for a school bag', 'emergency-card'); T('Emergency phone list for the fridge', 'emergency-card');
+T('Clean up a messy CSV file', 'data-cleaning-lab'); T('Remove duplicates from a list of customers', ['data-cleaning-lab', 'contact-list-vcf']); T('Change dates to one format in a CSV', 'data-cleaning-lab'); T('Put phone numbers into the same format', 'data-cleaning-lab');
+T('Make a report card', 'marks-report-card'); T('Printable report card template with letter grades', 'marks-report-card'); T('Homeschool report card', 'marks-report-card'); T('Turn a class list with scores into report cards', 'marks-report-card');
 T('split the bill with friends', 'split-bill');
 /* sums, in dollars */
 T('15% tip on 84', /15% tip on \$84 is \$12\.60\. The total is \$96\.60/); T('what is a 20 percent tip on $45', /\$9\. The total is \$54/); T('tip 18% on 60 dollars', /\$10\.80.*\$70\.80/); T('20% VAT on 250', /20% VAT on \$250 is \$50/); T('8.25% sales tax on 40', /\$3\.30.*\$43\.30/); T('8% tax on $19.99', /\$1\.60.*\$21\.59/); T('20% tip on 8 dollars 50', /\$8\.50 is \$1\.70/); T('10% tip on 12 dollars and 50 cents', /\$12\.50 is \$1\.25/); T('split 90 dollars 10 people', r => !/\$90\.10/.test(r.say));

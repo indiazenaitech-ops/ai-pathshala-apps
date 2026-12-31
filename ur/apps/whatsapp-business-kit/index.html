@@ -9,7 +9,8 @@
   <meta name="description" content="ایک کلک میں چیٹ کھولنے والے لنک، 12 زبانوں میں تیار پیغامات، گاہک فہرست کے لیے ادائیگی کی یاد دہانی اور ویب سائٹ کا چیٹ بٹن۔">
   <meta name="edu-title-lang" content="ur">
   <link rel="canonical" href="https://apnipathshala.ai/ur/apps/whatsapp-business-kit/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/whatsapp-business-kit/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/whatsapp-business-kit/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/whatsapp-business-kit/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -53,6 +54,14 @@
       --wa-wall: #0b141a; --wa-dot: rgba(255, 255, 255, .045); --wa-out: #005c4b; --wa-ink: #e9edef; --wa-meta: rgba(233, 237, 239, .68);
       --wa-head: #202c33; --wa-link: #53bdeb; --wa-code: rgba(255, 255, 255, .09); --wa-quote: #8696a0; --wa-ph: #5c4813; --wa-ph-ink: #ffe7a3;
     }
+
+    /* outside India: our own colours, not those of the brand */
+    :root[data-region] {
+      --wa-wall: var(--surface-2); --wa-dot: transparent; --wa-out: color-mix(in srgb, var(--holo, var(--primary)) 16%, var(--surface)); --wa-ink: var(--text); --wa-meta: var(--muted);
+      --wa-link: var(--text); --wa-tick: var(--muted);
+    }
+    :root[data-region] .wa-head { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); }
+    :root[data-region] .wa-avatar { background: var(--surface-2); color: var(--muted); }
 
     .privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; }
     .privacy .ic { flex: none; }
@@ -354,7 +363,7 @@
             <label class="field"><span data-i18n="f_amount">رقم (₹)</span><input id="f-amount" type="text" inputmode="decimal" dir="ltr" maxlength="20" autocomplete="off" class="no-i18n" placeholder="1250"></label>
             <label class="field"><span data-i18n="f_date">تاریخ یا وقت</span><input id="f-date" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="f_date_ph"></label>
             <label class="field"><span data-i18n="f_shop">آپ کی دکان یا کاروبار کا نام</span><input id="f-shop" type="text" dir="auto" maxlength="80" autocomplete="organization"></label>
-            <label class="field"><span data-i18n="f_upi">آپ کی UPI ID</span><input id="f-upi" type="text" dir="ltr" maxlength="60" autocomplete="off" spellcheck="false" class="no-i18n" placeholder="name@okaxis"></label>
+            <label class="field" data-in><span data-i18n="f_upi">آپ کی UPI ID</span><input id="f-upi" type="text" dir="ltr" maxlength="60" autocomplete="off" spellcheck="false" class="no-i18n" placeholder="name@okaxis"></label>
             <label class="field"><span data-i18n="f_link">ویب سائٹ، کیٹلاگ یا ریویو کا لنک</span><input id="f-link" type="url" dir="ltr" maxlength="500" autocomplete="url" spellcheck="false" class="no-i18n" placeholder="https://…"></label>
           </div>
         </div>
@@ -589,6 +598,7 @@
   <script src="../../../apps/whatsapp-business-kit/../../shared/edu.js"></script>
   <script src="../../../apps/whatsapp-business-kit/strings.js"></script>
   <script src="../../../apps/whatsapp-business-kit/content.js"></script>
+  <script src="../../../apps/whatsapp-business-kit/world.js"></script>
   <script src="../../../apps/whatsapp-business-kit/app.js"></script>
 </body>
 </html>

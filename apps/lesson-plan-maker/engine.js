@@ -10,6 +10,9 @@
   var LEVELS = ['remember', 'understand', 'apply', 'analyse', 'evaluate', 'create'];
   var SUBJECTS = ['maths', 'science', 'english', 'social', 'language', 'ai', 'general'];
   var SAMPLES = ['fractions', 'cell', 'poem', 'medieval', 'story', 'ai'];
+  /* outside India (world.js): other samples, a school week of five days, the teacher's own standards, a time instead of a period number, names for the rows of a week. null in India: a plan is then exactly as before. */
+  var W = window.LPM_WORLD || null;
+  if (W) SAMPLES = W.samples;
   var DAYS = 6, MAX_PERIODS = 8, MAX_STEPS = 30, MAX_MATERIALS = 40, MAX_PLANS = 200;
   var SHORT = 120, LONG = 3000, CELL = 300;
 
@@ -23,11 +26,12 @@
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
   }
   /* the Monday of the week that holds an ISO date (Sunday rolls forward to the next Monday) */
-  function mondayOf(iso) {
+  function mondayOf(iso, wk) {
     var p = isoDate(iso) ? iso.split('-').map(Number) : null;
     var d = p ? new Date(p[0], p[1] - 1, p[2]) : new Date();
     var wd = d.getDay();                           /* 0 = Sunday */
     var diff = wd === 0 ? 1 : 1 - wd;
+    if (W) { var w = W.weeks[wk] || W.weeks[W.week], since = (wd - w[0] + 7) % 7; diff = since >= w[1] ? 7 - since : -since; }        /* a day of the weekend rolls forward */
     d.setDate(d.getDate() + diff);
     var m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
@@ -38,7 +42,10 @@
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
   }
   /* dd/mm/yyyy, the way Indian schools write dates */
-  function dmy(iso) { if (!isoDate(iso)) return ''; var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function dmy(iso) { if (!isoDate(iso)) return ''; if (W) return W.date(iso); var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+  /* the days of a plan's week: Monday to Saturday in India, abroad what the teacher picked */
+  function days(p) { return W ? (W.weeks[p.wk] || W.weeks[W.week])[1] : DAYS; }
 
   /* ---------------- the plan ---------------- */
   function blankPhase() { return { act: '', min: 0, mat: '' }; }
@@ -46,7 +53,7 @@
     var e5 = {};
     PHASES.forEach(function (p) { e5[p] = blankPhase(); });
     var now = Date.now();
-    return {
+    return abroad({
       id: uid(), format: 'cbse', created: now, updated: now,
       school: '', teacher: '', cls: '', section: '', subject: '', subjectKey: 'general', topic: '', date: todayISO(), period: 1, duration: 40,
       outcomes: '', prev: '', materials: [], comp: [],
@@ -54,7 +61,18 @@
       e5: e5,
       support: '', extension: '',
       weekStart: mondayOf(todayISO()), periods: 6, week: {}
-    };
+    }, {});
+  }
+  /* what a plan has only outside India */
+  function abroad(p, r) {
+    if (!W) return p;
+    if (r.duration === undefined) p.duration = W.minutes;
+    if (r.periods === undefined) p.periods = W.lessons;
+    p.standards = str(r.standards, LONG); p.time = str(r.time, 40);
+    p.wk = Object.prototype.hasOwnProperty.call(W.weeks, r.wk) ? r.wk : W.week;
+    p.rows = []; for (var i = 0; i < MAX_PERIODS; i++) p.rows.push(str(Array.isArray(r.rows) ? r.rows[i] : '', 40));
+    p.weekStart = mondayOf(isoDate(r.weekStart) || todayISO(), p.wk);
+    return p;
   }
 
   function cleanStep(s) {
@@ -99,7 +117,7 @@
       var topic = str(c.topic, CELL), hw = str(c.hw, CELL);
       if (topic || hw) p.week[key] = { topic: topic, hw: hw };
     });
-    return p;
+    return abroad(p, r);
   }
 
   /* A plan from a content.js sample. base (optional) gives the school and teacher name to keep. */
@@ -125,6 +143,10 @@
       var topic = str(c[0], CELL), hw = str(c[1], CELL);
       if (topic || hw) p.week[d + '-1'] = { topic: topic, hw: hw };
     });
+    if (W && Array.isArray(s.rows)) {
+      p.periods = s.rows.length;
+      s.rows.forEach(function (row, n) { p.rows[n] = str(row[0], 40); row[1].forEach(function (c, d) { if (c[0] || c[1]) p.week[d + '-' + (n + 1)] = { topic: str(c[0], CELL), hw: str(c[1], CELL) }; }); });
+    }
     return clean(p);
   }
 
@@ -161,7 +183,7 @@
   }
   function haystack(p) {
     var cells = Object.keys(p.week).map(function (k) { return p.week[k].topic + ' ' + p.week[k].hw; }).join(' ');
-    return [p.topic, p.subject, p.cls, p.section, p.teacher, p.school, p.outcomes, p.intro, p.date, p.format, cells].join(' ').toLowerCase();
+    return [p.topic, p.subject, p.cls, p.section, p.teacher, p.school, p.outcomes, p.intro, p.date, p.format, cells].concat(W ? [p.standards].concat(p.rows) : []).join(' ').toLowerCase();
   }
   function search(plans, q) {
     q = String(q || '').trim().toLowerCase();
@@ -201,20 +223,21 @@
     add('📝 ' + L.formatName(p.format) + (p.school ? ' · ' + p.school : ''));
     kv('pv_teacher', p.teacher); kv('pv_class', (p.cls + (p.section ? ' ' + p.section : '')).trim()); kv('pv_subject', p.subject);
     if (p.format === 'weekly') {
-      kv('pv_week', dmy(p.weekStart) + ' – ' + dmy(addDays(p.weekStart, 5)));
-      for (var d = 0; d < DAYS; d++) {
+      kv('pv_week', dmy(p.weekStart) + ' – ' + dmy(addDays(p.weekStart, days(p) - 1)));
+      for (var d = 0; d < days(p); d++) {
         var row = [];
         for (var n = 1; n <= p.periods; n++) {
           var c = p.week[d + '-' + n]; if (!c) continue;
-          row.push(L.period(n) + ': ' + c.topic + (c.hw ? ' (' + L.label('cell_hw') + ': ' + c.hw + ')' : ''));
+          row.push((W && p.rows[n - 1] || L.period(n)) + ': ' + c.topic + (c.hw ? ' (' + L.label('cell_hw') + ': ' + c.hw + ')' : ''));
         }
-        if (row.length) { add(''); add(L.day(d) + ' ' + dmy(addDays(p.weekStart, d))); row.forEach(function (r) { add('  ' + r); }); }
+        if (row.length) { add(''); add(L.day(d, p) + ' ' + dmy(addDays(p.weekStart, d))); row.forEach(function (r) { add('  ' + r); }); }
       }
       return lines.join('\n');
     }
-    kv('pv_topic', p.topic); kv('pv_date', dmy(p.date)); kv('pv_period', String(p.period)); kv('pv_duration', L.minutes(p.duration));
+    kv('pv_topic', p.topic); kv('pv_date', dmy(p.date)); if (W) kv('pv_time', p.time); else kv('pv_period', String(p.period)); kv('pv_duration', L.minutes(p.duration));
     var block = function (key, v) { if (v && String(v).trim()) { add(''); add(L.label(key) + ':'); add(String(v).trim()); } };
     block('pv_outcomes', p.outcomes);
+    if (W) block('w_standards', p.standards);
     if (p.comp.length) { add(''); add(L.label('pv_comp') + ': ' + p.comp.map(L.compName).join(', ')); }
     block('pv_prev', p.prev);
     if (p.materials.length) { add(''); add(L.label('pv_materials') + ': ' + p.materials.map(function (m) { return m.text; }).join(', ')); }
@@ -241,7 +264,7 @@
 
   window.LPM = {
     FORMATS: FORMATS, COMPS: COMPS, PHASES: PHASES, LEVELS: LEVELS, SUBJECTS: SUBJECTS, SAMPLES: SAMPLES,
-    DAYS: DAYS, MAX_PERIODS: MAX_PERIODS, MAX_STEPS: MAX_STEPS, MAX_MATERIALS: MAX_MATERIALS, MAX_PLANS: MAX_PLANS,
+    DAYS: DAYS, days: days, MAX_PERIODS: MAX_PERIODS, MAX_STEPS: MAX_STEPS, MAX_MATERIALS: MAX_MATERIALS, MAX_PLANS: MAX_PLANS,
     uid: uid, todayISO: todayISO, mondayOf: mondayOf, addDays: addDays, dmy: dmy, isoDate: isoDate,
     blank: blank, clean: clean, fromSample: fromSample, duplicate: duplicate,
     minutes: minutes, timing: timing, title: title, search: search,

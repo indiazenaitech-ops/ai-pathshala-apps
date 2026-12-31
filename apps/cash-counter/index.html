@@ -35,8 +35,9 @@
     .step input { width: 76px; min-height: 44px; text-align: center; font-weight: 700; font-size: 1.05rem; padding: 6px 4px; }
     .den-total { text-align: end; font-weight: 700; overflow-wrap: anywhere; }
     .den-total.zero { color: var(--muted); font-weight: 400; }
+    .den-w { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; } .den-sub { color: var(--muted); font-weight: 500; font-size: .74rem; }
     .den-rm { min-width: 32px; min-height: 32px; padding: 0; margin-inline-start: 2px; }
-    @media (max-width: 420px) { .step button { width: 40px; } .step input { width: 70px; padding: 6px 2px; font-size: .98rem; } .den-ico { display: none; } .den { gap: 6px; } }
+    @media (max-width: 420px) { .step button { width: 40px; } .step input { width: 70px; padding: 6px 2px; font-size: .98rem; } .den-ico { display: none; } .den { gap: 6px; } .den-w ~ .x { display: none; } .den-w.s { font-size: .82em; } }
     .add-den { margin-top: 12px; }
     .add-den summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
     .add-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 8px; }
@@ -98,6 +99,7 @@
     #slip td.r, #slip th.r { text-align: end; }
     #slip tfoot td { font-weight: 700; }
     #slip .s-total { font-size: 15pt; font-weight: 800; margin: 8px 0 2px; }
+    #slip .s-gap { display: inline-block; min-width: 180px; border-bottom: 1px solid #777; }
     #slip .s-sign { margin-top: 44px; display: flex; justify-content: flex-end; }
     #slip .s-sign span { border-top: 1px solid #000; padding: 4px 30px 0; }
     @media print { #app > *:not(#slip) { display: none !important; } }
@@ -107,7 +109,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/cash-counter/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/cash-counter/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/cash-counter/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/cash-counter/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/cash-counter/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/cash-counter/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/cash-counter/">
@@ -119,7 +122,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/cash-counter/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/cash-counter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/cash-counter/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/cash-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/cash-counter/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/cash-counter/","hi":"https://apnipathshala.ai/hi/apps/cash-counter/","bn":"https://apnipathshala.ai/bn/apps/cash-counter/","mr":"https://apnipathshala.ai/mr/apps/cash-counter/","gu":"https://apnipathshala.ai/gu/apps/cash-counter/","pa":"https://apnipathshala.ai/pa/apps/cash-counter/","or":"https://apnipathshala.ai/or/apps/cash-counter/","ta":"https://apnipathshala.ai/ta/apps/cash-counter/","te":"https://apnipathshala.ai/te/apps/cash-counter/","kn":"https://apnipathshala.ai/kn/apps/cash-counter/","ml":"https://apnipathshala.ai/ml/apps/cash-counter/","ur":"https://apnipathshala.ai/ur/apps/cash-counter/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -283,7 +286,7 @@
       <li><a href="../image-to-text/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/image-to-text.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Image to Text (OCR)</span></a></li>
       <li><a href="../quotation-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/quotation-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Quotation Maker</span></a></li>
       <li><a href="../gst-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/gst-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="VAT &amp; Sales Tax Calculator">GST Calculator &amp; GSTIN Checker</span></a></li>
-      <li><a href="../data-cleaning-lab/"><span class="ic i3d" aria-hidden="true" data-emoji="🧹"><img src="../../shared/img/app3d/data-cleaning-lab.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Data Cleaning Lab</span></a></li>
+      <li><a href="../data-cleaning-lab/"><span class="ic i3d" aria-hidden="true" data-emoji="🧹"><img src="../../shared/img/app3d/data-cleaning-lab.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="CSV Data Cleaner">Data Cleaning Lab</span></a></li>
       <li><a href="../screen-recorder/"><span class="ic i3d" aria-hidden="true" data-emoji="🎬"><img src="../../shared/img/app3d/screen-recorder.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Screen Recorder</span></a></li>
     </ul>
     <p class="edu-related-hubs"><a href="../../free/business-tools/"><span aria-hidden="true">💼</span> Work &amp; business</a> <a href="../../free/calculators/"><span aria-hidden="true">🧮</span> Calculators</a> <a href="../../charts/numbers-1-to-100/"><span aria-hidden="true">🔢</span> Numbers 1 to 100</a> <a href="../../vedic-maths/"><span aria-hidden="true">🧮</span> Vedic maths and quick maths tricks</a> <a href="../../vedic-maths/subtract-from-1000/"><span aria-hidden="true">➖</span> Subtract from 100, 1000 or 10000</a></p>
@@ -292,6 +295,7 @@
   <!-- related:end -->
   <script src="../../shared/edu.js"></script>
   <script src="strings.js"></script>
+  <script src="world.js"></script>
   <script src="words.js"></script>
   <script src="app.js"></script>
 </body>

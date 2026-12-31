@@ -182,5 +182,76 @@ module.exports = async function ({ page, expect, t, log }) {
   await page.click('#tab-rules');
   expect((await page.$$eval('#rules .rule', a => a.length)) === 7, '7 golden rules');
   expect(await page.isVisible('#poster'), 'poster visible');
+
+  // --- outside India: 24 other messages, own help lines on the poster, Letter where people print on it; India and its scores stay as they are ---
+  const BY = require('../world/regions.js').BY, P = 'edu.phishing-spotter.';
+  const INDIAN = /\b(OTP|UPI|KYC|CVV|1930|SMS|lakh|crore|passbook|Chakshu|Sanchar|gov\.in|nic\.in|sbi|KBC|Aadhaar|rupee)\b|₹|\+91/i;
+  const saved = () => page.evaluate((p) => JSON.stringify(Object.keys(localStorage).filter((k) => k.indexOf(p) === 0 && k.indexOf(p + 'w_') !== 0).sort().map((k) => [k, localStorage[k]])), P);
+  const pageRule = () => page.evaluate(() => { const at = []; const walk = (l) => { for (const r of l) { if (r.type === 6) at.push(r.cssText); else if (r.cssRules) walk(r.cssRules); } }; for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (x) {} } return at.pop(); });
+  expect(/A4/i.test(await pageRule()) && !(await page.$('#segPaper')) && await page.isVisible('.hl-big') && (await page.textContent('#poster .helpline')).includes('cybercrime.gov.in'), 'India: the poster on A4 with its helpline');
+  const india = await saved();
+  expect(/"edu\.phishing-spotter\.best"/.test(india), 'India: scores are saved where they were');
+  const visit = async (c) => { await page.evaluate((r) => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await page.waitForSelector('#segPaper', { state: 'attached' }); };
+  const all = () => page.evaluate(() => window.SPOT_MSGS.map((m) => Object.assign({ m }, window.APP_CONTENT.en.msgs[m.id])));
+  const shown = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related').forEach((e) => e.remove()); return c.textContent; });
+  await visit('US');
+  expect((await page.textContent('.edu-title')).includes('Spot the Scam Quiz'), 'US: its name');
+  let msgs = await all();
+  expect(msgs.length === 24 && msgs.filter((x) => x.m.scam).length === 16, 'US: 24 messages, 16 of them scams');
+  for (const x of msgs) {
+    const txt = [x.ctx, x.who, x.text, x.why, x.todo, x.m.from].join(' ');
+    expect(x.ctx && x.text && x.why && x.todo && !/undefined|NaN/.test(txt), x.m.id + ' is complete');
+    expect(!INDIAN.test(txt), x.m.id + ': nothing Indian: ' + (txt.match(INDIAN) || ''));
+    // no address that could exist, no number that could be called
+    expect(!/\b[a-z0-9-]+\.(?!example\b)(com|net|org|xyz|top|info|link|site|online|io|co|us|uk|de|gov)\b/i.test(txt), x.m.id + ': only .example addresses');
+    expect(!(txt.match(/\+[\dX][\dX ]{6,}/g) || []).some((q) => !/XXX XXX/.test(q)), x.m.id + ': numbers are masked');
+    expect(x.m.scam ? /\[\[(?!ok)/.test(x.text) : /\[\[ok\|/.test(x.text) && !/\[\[(?!ok)/.test(x.text), x.m.id + ': its signs are marked');
+  }
+  const flags = [...new Set(msgs.flatMap((x) => [...x.text.matchAll(/\[\[(\w+)\|/g)].map((q) => q[1])))];
+  for (const f of flags) expect((await page.evaluate((k) => [EDU.t('flag_' + k), EDU.t('fdesc_' + k)], f)).every((v) => v && !/^f(lag|desc)_/.test(v)), 'the red flag "' + f + '" is explained');
+  expect(!INDIAN.test(await shown()), 'US: nothing Indian on the page: ' + ((await shown()).match(INDIAN) || ''));
+  expect((await page.textContent('#own-out')).includes('ReportFraud.ftc.gov') && !(await page.$('#own-report')), 'US: the official address to report to');
+  expect(/letter/i.test(await pageRule()), 'US: Letter paper');
+  await page.click('#tab-rules');
+  await page.fill('#own-bank', '555 010 0123');
+  expect((await page.textContent('#own-out')).includes('555 010 0123'), 'the own line stands on the poster');
+  await page.click('#segPaper [data-v="a4"]');
+  expect(/A4/i.test(await pageRule()), 'A4 can be chosen');
+  await page.click('#tab-play');
+  await page.click('#len-24'); await page.click('#len-8'); await page.click('#start');
+  const right = Object.fromEntries(msgs.map((x) => [x.m.id, x.m.scam]));
+  for (let i = 0; i < 8; i++) {
+    const q = await curId();
+    await page.click(right[q] ? '#ans-scam' : '#ans-safe');
+    await page.waitForSelector('#next');
+    expect((await page.getAttribute('#verdict', 'data-right')) === '1' && !INDIAN.test(await shown()), 'US: ' + q + ' answered, nothing Indian in the explanation');
+    await page.click('#next');
+  }
+  expect((await page.textContent('#final-score')).trim() === '8/8', 'US: 8 of 8');
+  await page.click('#tab-class'); await page.click('#class-start'); await page.waitForSelector('#class-phone');
+  expect((await page.textContent('#panel-class .topbar strong')).includes('12'), 'US: a group vote has 12 messages');
+  await visit('GB');
+  msgs = await all();
+  expect(msgs.some((x) => x.text.includes('Hi Mum') && x.text.includes('£')) && !msgs.some((x) => /\$|neighbor\b|apartment/.test(x.text + x.ctx)), 'United Kingdom: Mum, pounds and a flat');
+  expect((await page.textContent('#own-out')).includes('reportfraud.police.uk') && (await page.textContent('#own-out')).includes('Northern Ireland') && (await page.textContent('#own-out')).includes('555 010 0123'), 'United Kingdom: its own address, the own line is kept');
+  await page.evaluate((p) => localStorage.removeItem(p + 'w_paper'), P);
+  await visit('JP');
+  expect(/A4/i.test(await pageRule()) && !!(await page.$('#own-report')) && (await page.textContent('.own-card')).includes('Japan') && (await all()).some((x) => x.text.includes('¥')), 'Japan: A4, yen, and people write themselves where to report');
+  // where to report belongs to one country: it must not stand under the name of another
+  await page.click('#tab-rules'); await page.fill('#own-report', '<b>Japan line 12</b>');
+  expect((await page.textContent('#own-out')).includes('<b>Japan line 12</b>'), 'Japan: the own line to report to, shown as plain text');
+  await visit('FR');
+  expect((await page.inputValue('#own-report')) === '' && !(await page.textContent('#own-out')).includes('Japan') && (await page.textContent('#own-out')).includes('555 010 0123'), 'France: the line written for Japan is gone, the bank is kept');
+  await visit('JP');
+  expect((await page.inputValue('#own-report')) === '<b>Japan line 12</b>', 'Japan again: its line is back');
+  await visit('NG');
+  msgs = await all();
+  expect(msgs.some((x) => x.text.includes('\u20a6')) && !msgs.some((x) => /\u20a6[\d,]+\.\d/.test(x.text)), 'Nigeria: naira without kobo');
+  await visit('CA');
+  msgs = await all();
+  expect(!msgs.some((x) => /\bparcel\b/.test(x.text + x.ctx + x.why + x.todo)) && msgs.some((x) => /neighbour/.test(x.text)), 'Canada: packages and neighbours');
+  await page.evaluate(() => localStorage.removeItem('edu.region'));
+  await page.reload(); await page.waitForSelector('#tab-play');
+  expect(await saved() === india && (await page.evaluate(() => window.SPOT_MSGS.length)) === 16, 'back in India: 16 messages, scores untouched');
   log('played', seen.join(','), 'class', expected + '/16');
 };

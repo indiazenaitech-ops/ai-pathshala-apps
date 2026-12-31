@@ -12,22 +12,30 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
   var CODES = EDU.LANGS.map(function (l) { return l.code; });
+  var W = window.WA_WORLD || null, KEY = W ? 'w_state' : 'state';      // outside India (world.js): other messages, any country's numbers and money, our own look
+  if (W) CODES = CODES.concat(W.langs.map(function (l) { return l[0]; }));
 
   var HTTPS = 'https:' + '//';
   var WA = HTTPS + 'wa.me/';
   var WEB = HTTPS + 'web.whatsapp.com/send';
   var APP = 'whatsapp://send';
   var TPLS = ['order', 'payment', 'appt', 'offer', 'stock', 'delivery', 'review', 'thanks'];
-  var TPL_ICON = { order: '✅', payment: '💰', appt: '📅', offer: '🪔', stock: '🛍️', delivery: '🚚', review: '⭐', thanks: '🙏', blank: '📝' };
-  var PH = ['name', 'amount', 'date', 'shop', 'upi', 'link'];
-  var OPTIONAL = { upi: 1, link: 1 };          // an empty UPI ID / link drops its whole line
+  var TPL_ICON = { order: '✅', payment: '💰', appt: '📅', offer: W ? '🏷️' : '🪔', stock: '🛍️', delivery: '🚚', review: '⭐', thanks: W ? '💬' : '🙏', blank: '📝' };
+  var PH = ['name', 'amount', 'date', 'shop', W ? 'pay' : 'upi', 'link'];
+  var OPTIONAL = { upi: 1, pay: 1, link: 1 };  // an empty UPI ID / way to pay / link drops its whole line
   var COLS = ['name', 'phone', 'amount', 'date'];
   var MAX_ROWS = 1000, LONG_URL = 2000;
   var EMOJIS = ['🙏', '😊', '🎉', '✅', '📦', '🚚', '🛍️', '🛒', '💰', '💳', '📅', '⏰', '📍', '📞', '🎁', '🪔', '🌙', '✨', '🔥', '⭐', '👍', '❤️', '🥳', '🏷️', '💯', '👋', '🌸', '🎊'];
-  var SWATCHES = ['#25D366', '#128C7E', '#075E54', '#0F7A41', '#0B4F5C'];
+  if (W) EMOJIS[EMOJIS.indexOf('🪔')] = '💐';
+  var SWATCHES = W ? ['#1D4ED8', '#0F766E', '#7C3AED', '#C2410C', '#111827'] : ['#25D366', '#128C7E', '#075E54', '#0F7A41', '#0B4F5C'];
   var INK = { white: '#ffffff', dark: '#111b21' };
   var WA_PATH = 'M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z';
   var WA_PATH2 = 'M8.7 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2z';
+  /* outside India a plain speech bubble with three dots */
+  if (W) {
+    WA_PATH = 'M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9a2.5 2.5 0 0 1-2.5 2.5h-7L7 21.5v-4H5A2.5 2.5 0 0 1 2.5 15V6A2.5 2.5 0 0 1 5 3.5zm0 2a.5.5 0 0 0-.5.5v9c0 .3.2.5.5.5h4v1.9l2.3-1.9H19a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-.5-.5z';
+    WA_PATH2 = 'M8 9.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z';
+  }
   function waSvg(size) {
     return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + WA_PATH + '"/><path fill="currentColor" d="' + WA_PATH2 + '"/></svg>';
   }
@@ -36,13 +44,14 @@
   /* ------------------------------------------------------------ state */
   function str(v, d) { return typeof v === 'string' ? v : d; }
   function oneOf(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
-  var saved = store.get('state', null);
+  var saved = store.get(KEY, null);
   if (!saved || typeof saved !== 'object') saved = {};
+  if (W && saved.country !== EDU.region.c) { delete saved.cc; delete saved.msgLang; }      // another country: its code and its language first
   var su = saved.utm && typeof saved.utm === 'object' ? saved.utm : {};
   var sb = saved.b && typeof saved.b === 'object' ? saved.b : {};
   var S = {
     tab: oneOf(saved.tab, ['link', 'list', 'button'], 'link'),
-    cc: str(saved.cc, '91'),
+    cc: str(saved.cc, W ? EDU.region.tel : '91'),
     phone: str(saved.phone, ''),
     tpl: oneOf(saved.tpl, TPLS.concat(['blank']), 'order'),
     msg: str(saved.msg, null),                    // null = the chosen template, untouched (follows the language)
@@ -58,10 +67,11 @@
     b: {
       phone: str(sb.phone, ''), greet: str(sb.greet, null), text: str(sb.text, null),
       style: oneOf(sb.style, ['round', 'pill'], 'round'), pos: oneOf(sb.pos, ['right', 'left'], 'right'),
-      color: /^#[0-9a-f]{6}$/i.test(sb.color || '') ? sb.color : '#25D366', ink: oneOf(sb.ink, ['white', 'dark'], 'white'),
+      color: /^#[0-9a-f]{6}$/i.test(sb.color || '') ? sb.color : SWATCHES[0], ink: oneOf(sb.ink, ['white', 'dark'], 'white'),
       mobileIcon: typeof sb.mobileIcon === 'boolean' ? sb.mobileIcon : true
     }
   };
+  if (W) S.country = EDU.region.c;
   PH.forEach(function (k) { S.f[k] = saved.f && typeof saved.f[k] === 'string' ? saved.f[k] : null; });
   if (saved.map && typeof saved.map === 'object') {
     var okMap = COLS.every(function (k) { return typeof saved.map[k] === 'number' && saved.map[k] >= -1 && saved.map[k] < 50; });
@@ -72,16 +82,18 @@
   }
 
   var saveTimer = 0;
-  function saveNow() { clearTimeout(saveTimer); store.set('state', S); }
+  function saveNow() { clearTimeout(saveTimer); store.set(KEY, S); }
   function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 250); }
   window.addEventListener('pagehide', saveNow);
 
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
 
   /* ------------------------------------------------------------ language + content */
-  function msgL() { return S.msgLang || EDU.lang; }
-  function C(L) { var A = window.APP_CONTENT || {}; return A[L || msgL()] || A.en || {}; }
-  function langTag(L) { return EDU.langInfo(L || msgL()).tag; }
+  function firstL() { return W && EDU.lang === 'en' ? W.home : EDU.lang; }
+  function msgL() { return S.msgLang || firstL(); }
+  function rtlMsg() { return W ? W.rtl(msgL()) : EDU.langInfo(msgL()).dir === 'rtl'; }
+  function C(L) { if (W) return W.content(L || msgL()); var A = window.APP_CONTENT || {}; return A[L || msgL()] || A.en || {}; }
+  function langTag(L) { return W ? W.tag(L || msgL()) : EDU.langInfo(L || msgL()).tag; }
   function tplText(key, L) { return key === 'blank' ? '' : ((C(L).tpl || {})[key] || ''); }
   function msgText() { return S.msg !== null ? S.msg : tplText(S.tpl); }
   function dateFmt(L, opts) {
@@ -93,7 +105,7 @@
     var c = C(), s = c.sample || {};
     if (k === 'name') return s.name || '';
     if (k === 'shop') return s.shop || '';
-    if (k === 'amount') return '1250';
+    if (k === 'amount') return W ? String(EDU.sample(1250)) : '1250';
     if (k === 'date') return defaultDate();
     return '';
   }
@@ -123,6 +135,7 @@
     if (!s) return { kind: 'empty', digits: '' };
     var compact = s.replace(/\s/g, '');
     if (/^\d(\.\d+)?e\+?\d+$/i.test(compact)) return { kind: 'sci', digits: '' };
+    if (W) return W.phone(s, asciiDigits(cc));
     var d = s.replace(/\D/g, '');
     if (!d) return { kind: 'bad', digits: '' };
     if (compact.charAt(0) === '+') { /* already has the country code */ }
@@ -143,11 +156,13 @@
   }
   function phoneOk(p) { return p.kind === 'mobile' || p.kind === 'landline' || p.kind === 'intl'; }
   function prettyPhone(d) {
+    if (W) return W.pretty(d, asciiDigits(S.cc));
     if (/^91\d{10}$/.test(d)) return '+91 ' + d.slice(2, 7) + ' ' + d.slice(7);
     return d ? '+' + d : '';
   }
   /* for the CSV download: "+91 98765 43210" stays text in Excel ("+919876543210" would become 9.19877E+11) */
   function csvPhone(d) {
+    if (W && W.pretty(d, asciiDigits(S.cc)).indexOf(' ') > 0) return W.pretty(d, asciiDigits(S.cc));
     if (/^91\d{10}$/.test(d)) return prettyPhone(d);
     var code = asciiDigits(S.cc).replace(/\D/g, '');
     if (code && d.indexOf(code) === 0 && d.length > code.length) return '+' + code + ' ' + d.slice(code.length);
@@ -193,7 +208,7 @@
   }
 
   /* ------------------------------------------------------------ message building */
-  var PH_ANY = /\{(name|amount|date|shop|upi|link)\}/gi;
+  var PH_ANY = new RegExp('\\{(' + PH.join('|') + ')\\}', 'gi');
   /* Replace fill-in words. Lines with an empty optional word ({upi}, {link}) are dropped;
      other empty words stay visible as {name} and are reported in `missing`. */
   function fillMsg(tpl, v) {
@@ -244,6 +259,7 @@
   }
   /* ₹1,250 / Rs. 1250 / 1250.5 -> "1,250" / "1,250.50" (Indian grouping, Latin digits); other text as typed */
   function fmtAmount(v) {
+    if (W) { var am = W.amount(asciiDigits(v)); return am === null ? asciiDigits(v).trim() : W.money(am, msgL()); }      // with its sign: the message's language decides where it stands
     var s = asciiDigits(v).trim();
     var core = s.replace(/^(₹|rs\.?|inr)\s*/i, '').replace(/\s*\/-\s*$/, '').replace(/\s+/g, '');
     if (/^(\d{1,3}(,\d{2,3})+|\d+)(\.\d+)?$/.test(core) && core.replace(/\D/g, '').length <= 15) {   // more digits lose precision: keep as typed
@@ -293,7 +309,7 @@
     s = s.replace(/```([\s\S]*?)```/g, function (m, x) { return x ? tok('<span class="wa-mono">' + esc(x) + '</span>') : m; });
     s = s.replace(/`([^`\n]+)`/g, function (m, x) { return tok('<code class="wa-ic">' + esc(x) + '</code>'); });
     s = s.replace(URL_RE, function (url) { var p = splitTrail(url); return p[0] ? tok('<span class="wa-a">' + esc(p[0]) + '</span>') + p[1] : url; });
-    s = s.replace(/\{(name|amount|date|shop|upi|link)\}/gi, function (m) { return tok('<span class="wa-ph">' + esc(m) + '</span>'); });
+    s = s.replace(PH_ANY, function (m) { return tok('<span class="wa-ph">' + esc(m) + '</span>'); });
     function inline(x) {
       x = esc(x);
       MARKS.forEach(function (mk) { x = x.replace(mk.re, function (m, pre, body) { return pre + '<' + mk.tag + '>' + body + '</' + mk.tag + '>'; }); });
@@ -328,7 +344,7 @@
     MARKS.forEach(function (mk) { s = s.replace(mk.re, function (m, pre, body) { return pre + body; }); });
     return s.replace(/^>\s?|^[*-]\s+/gm, '');
   }
-  function nowTime() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function nowTime() { var d = new Date(); if (W) return new Intl.DateTimeFormat(EDU.tag, { hour: EDU.mdy ? 'numeric' : '2-digit', minute: '2-digit' }).format(d); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function bubbleHtml(text) {
     var body = String(text).trim() ? renderWa(text) : '<div class="wa-line wa-empty">…</div>';
     return body + '<span class="wa-meta" dir="ltr">' + nowTime() + '<span class="tick" aria-hidden="true">✓✓</span></span>';
@@ -411,7 +427,8 @@
     /* message language picker (native names, never translated) */
     var ml = $('#msgLang');
     ml.textContent = '';
-    EDU.LANGS.forEach(function (l) { ml.appendChild(el('option', { value: l.code, text: l.native })); });
+    if (W) W.langs.concat(EDU.lang === 'en' ? [] : [[EDU.lang, EDU.langInfo(EDU.lang).native]]).forEach(function (l) { ml.appendChild(el('option', { value: l[0], text: l[1] })); });
+    else EDU.LANGS.forEach(function (l) { ml.appendChild(el('option', { value: l.code, text: l.native })); });
     ml.value = msgL();
     /* template chips */
     var chips = $('#tplChips');
@@ -449,7 +466,7 @@
       var n = $('#f-' + k), ex = fillDefault(k);
       if (ex) n.placeholder = ex;
       /* dir="auto" looks only at the value: an empty box would show an Urdu example left-to-right */
-      if (k === 'name' || k === 'date' || k === 'shop') n.dir = n.value ? 'auto' : (EDU.langInfo(msgL()).dir === 'rtl' ? 'rtl' : 'auto');
+      if (k === 'name' || k === 'date' || k === 'shop') n.dir = n.value ? 'auto' : (rtlMsg() ? 'rtl' : 'auto');
     });
     $$('#tplChips .tpl').forEach(function (b) { b.setAttribute('aria-pressed', S.msg === null && b.dataset.tpl === S.tpl ? 'true' : 'false'); });
 
@@ -461,7 +478,7 @@
     $('#openWa').href = link;
     $('#openWeb').href = openUrl(p.digits, text, 'web');
     $('#openWeb').hidden = coarse;
-    $('#toQr').href = '../qr-code-maker/index.html?lang=' + EDU.lang;
+    $('#toQr').href = W ? '../qr-code-maker/' : '../qr-code-maker/index.html?lang=' + EDU.lang;
     $('#preview').innerHTML = bubbleHtml(text);
     $('#pvWho').textContent = p.digits ? prettyPhone(p.digits) : t('pv_anyone');
     $('#pvWho').dir = p.digits ? 'ltr' : 'auto';
@@ -511,7 +528,7 @@
   /* ------------------------------------------------------------ CUSTOMER LIST tab */
   function sampleList() {
     var c = C(), head = c.head || ['Name', 'Phone', 'Amount', 'Due date'], people = c.people || [];
-    var phones = ['98765 43210', '+91 91234 56789', '070000 12345'], amounts = ['1250', '2500', '800'];
+    var phones = W ? W.phones : ['98765 43210', '+91 91234 56789', '070000 12345'], amounts = W ? [EDU.sample(1250), EDU.sample(2500), EDU.sample(800)] : ['1250', '2500', '800'];
     var lines = [head.join(',')];
     people.slice(0, 3).forEach(function (p, i) {
       var d = new Date(); d.setDate(d.getDate() + 5 + i * 3);
@@ -529,6 +546,7 @@
     date: /date|\bdue\b|\bday\b|when|time|तारीख|तारीख़|दिनांक|तिथि|তারিখ|તારીખ|ਤਾਰੀਖ|ତାରିଖ|தேதி|తేదీ|ದಿನಾಂಕ|തീയതി|تاریخ/i,
     name: /customer|client|party|student|member|ग्राहक|গ্রাহক|ગ્રાહક|ਗਾਹਕ|ଗ୍ରାହକ|வாடிக்கையாளர்|కస్టమర్|ಗ್ರಾಹಕ|ഉപഭോക്താവ്|گاہک/i
   };
+  if (W) ['phone', 'amount', 'date', 'name'].forEach(function (k) { HEAD[k] = new RegExp(HEAD[k].source + '|' + W.head[k].source, 'i'); });
   /* "Sr No", "Bill No", "Invoice No", "Roll No", "Customer ID", "#", "क्रमांक": numbers that are not phones or amounts */
   var SERIAL_HEAD = /(^|[\s._\-\/(])(no|nos|num|number|#|id|code|नंबर|नम्बर|नं|सं|संख्या|क्रमांक)\.?\)?$|^(#|s\.?\s?no\.?|sr\.?(\s?no\.?)?|sl\.?(\s?no\.?)?|serial.*|roll.*|क्र.*|अनु.*|ক্রম.*|ક્રમ.*|வ\.?\s?எண்.*|ক্রমিক.*|نمبر شمار)$/i;
   /* all the meanings a heading can have (validated against the data in detect) */
@@ -554,9 +572,10 @@
     if (isSci(s)) return true;
     if (/\p{L}/u.test(s) || isDateLike(s)) return false;
     var d = s.replace(/\D/g, '');
-    return (d.length >= 10 && d.length <= 15) || (s.charAt(0) === '+' && d.length >= 8 && d.length <= 15);
+    return (d.length >= (W && /^[\d\s()\/-]+$/.test(s) ? 8 : 10) && d.length <= 15) || (s.charAt(0) === '+' && d.length >= 8 && d.length <= 15);
   }
   function isAmountLike(v) {
+    if (W) return W.amount(asciiDigits(v)) !== null && !isDateLike(v) && !/^\+|^0\d/.test(String(v).trim()) && String(v).replace(/\D/g, '').length <= 11;
     var s = asciiDigits(v).trim().replace(/^(₹|rs\.?|inr)\s*/i, '').replace(/\s*\/-$/, '');
     return /^\d[\d,]*(\.\d{1,2})?$/.test(s) && s.replace(/\D/g, '').length <= 9 && !isDateLike(v);
   }
@@ -699,9 +718,9 @@
       var cls = 'lrow' + (r.sent && r.valid ? ' sent' : '') + (!r.valid ? ' bad' : warns.length ? ' warn' : '');
       var meta = el('div', { class: 'lmeta' });
       meta.appendChild(el('bdi', { class: 'num-ltr no-i18n', dir: 'ltr', text: r.valid ? prettyPhone(r.p.digits) : (r.phoneRaw || '—') }));
-      if (r.amount) meta.appendChild(el('span', { class: 'no-i18n', text: '₹' + r.amount }));
+      if (r.amount) meta.appendChild(el('span', { class: 'no-i18n', text: (W ? '' : '₹') + r.amount }));
       if (r.date) meta.appendChild(el('span', { class: 'no-i18n', text: r.date }));
-      var open = el('a', { class: 'btn btn-wa btn-sm lopen', rel: 'noopener', dataset: { i: r.i } },
+      var open = el('a', { class: 'btn ' + (W ? '' : 'btn-wa ') + 'btn-sm lopen', rel: 'noopener', dataset: { i: r.i } },
         el('span', { 'aria-hidden': 'true', html: waSvg(18) }), el('span', { text: t('open_chat') }));
       if (r.valid) setOpen(open, r.p.digits, r.msg, S.openMode);
       else { open.setAttribute('aria-disabled', 'true'); open.removeAttribute('href'); }
@@ -753,7 +772,7 @@
   }
   function showRow(r) {
     var input = el('input', { type: 'text', class: 'modal-link no-i18n', readonly: true, value: r.link || '' });
-    var open = el('a', { class: 'btn btn-wa', rel: 'noopener' }, el('span', { 'aria-hidden': 'true', html: waSvg(18) }), el('span', { text: t('open_chat') }));
+    var open = el('a', { class: W ? 'btn btn-primary' : 'btn btn-wa', rel: 'noopener' }, el('span', { 'aria-hidden': 'true', html: waSvg(18) }), el('span', { text: t('open_chat') }));
     var close;
     if (r.valid) setOpen(open, r.p.digits, r.msg, S.openMode); else open.setAttribute('aria-disabled', 'true');
     open.addEventListener('click', function () { if (!r.valid) return; markSent(r, true); setTimeout(function () { if (close) close(); renderList(); }, 0); });
@@ -784,7 +803,7 @@
       return el('tr', {},
         el('td', { text: EDU.fmt(r.i + 1) }), el('td', { class: 'box', text: r.sent && r.valid ? '☑' : '☐' }),
         el('td', { dir: 'auto', text: r.name }), el('td', { dir: 'ltr', text: r.valid ? prettyPhone(r.p.digits) : r.phoneRaw }),
-        el('td', { text: r.amount ? '₹' + r.amount : '' }), el('td', { dir: 'auto', text: r.date }));
+        el('td', { text: r.amount ? (W ? '' : '₹') + r.amount : '' }), el('td', { dir: 'auto', text: r.date }));
     }));
     area.appendChild(el('table', {}, el('thead', {}, head), body));
     window.print();
@@ -847,6 +866,16 @@
     $('#contrastWarn').hidden = !(S.b.style === 'pill' && contrast(S.b.color, INK[S.b.ink]) < 3);
   }
 
+  /* ------------------------------------------------------------ outside India: the page itself */
+  if (W) (function () {
+    $('#f-upi').closest('.field').parentNode.insertBefore(el('label', { class: 'field' }, el('span', { 'data-i18n': 'f_pay', text: t('f_pay') }),
+      el('input', { id: 'f-pay', type: 'text', dir: 'auto', maxlength: '200', autocomplete: 'off', class: 'no-i18n', 'data-i18n-placeholder': 'f_pay_ph', placeholder: t('f_pay_ph') })), $('#f-link').closest('.field'));
+    $$('.btn-wa').forEach(function (b) { b.classList.remove('btn-wa'); b.classList.add('btn-primary'); }); $('#copyLink').classList.remove('btn-primary');
+    $('#phone').placeholder = $('#b-phone').placeholder = W.phones[0]; $('#utm-campaign').placeholder = 'spring_sale'; $('.mock-url').textContent = 'yourshop.example';
+    $('#f-amount').placeholder = String(EDU.sample(1250));
+    $('#helpBox .help-list').appendChild(el('li', { 'data-i18n': 'w_note', text: t('w_note') }));
+  })();
+
   /* ------------------------------------------------------------ tabs + render */
   function setTab(k, focus) {
     S.tab = k;
@@ -883,7 +912,7 @@
   $('#cc').addEventListener('input', function () { S.cc = this.value; renderLink(); save(); });
   $('#phone').addEventListener('input', function () { S.phone = this.value; renderLink(); save(); });
   $('#msgLang').addEventListener('change', function () {
-    S.msgLang = this.value === EDU.lang ? null : this.value;
+    S.msgLang = this.value === firstL() ? null : this.value;
     renderLink(); save();
   });
   $('#tplChips').addEventListener('click', function (e) { var b = e.target.closest('.tpl'); if (b) pickTemplate(b.dataset.tpl); });
@@ -1040,7 +1069,7 @@
     if (!window.confirm(t('confirm_reset'))) return;
     clearTimeout(saveTimer);
     window.removeEventListener('pagehide', saveNow);
-    store.remove('state');
+    store.remove(KEY);
     location.reload();
   });
 

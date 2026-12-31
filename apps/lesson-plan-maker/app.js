@@ -11,6 +11,27 @@
   var TABS = ['edit', 'preview', 'plans'];
   var SEG_COLORS = ['--c1', '--c4', '--c7', '--c2', '--c3', '--c5', '--c6', '--c8'];
   var DEFAULT_SAMPLE = 'fractions';
+  /* outside India (world.js): a Standards box, a time instead of the period number, a week of the country, US Letter or A4. What is saved there has its own keys (w_...), so nothing touches the plans saved in India. */
+  var W = window.LPM_WORLD || null;
+  if (W) {
+    store = (function (s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; })(store);
+    abroadFields();
+  }
+  function abroadFields() {
+    function field(cls, key, input) { return el('label', { class: 'field ' + cls }, el('span', { 'data-i18n': key }), input); }
+    var per = $('#f-period').parentNode, sel = el('select', { id: 'f-wk' }, Object.keys(W.weeks).map(function (k) { return el('option', { value: k, 'data-i18n': 'w_week_' + k }); }));
+    per.classList.remove('lesson-only'); per.hidden = true;
+    per.parentNode.insertBefore(field('lesson-only', 'w_time', el('input', { type: 'text', id: 'f-time', class: 'no-i18n', 'data-i18n-placeholder': 'w_time_ph', maxlength: '40' })), per);
+    $('#f-weekstart').parentNode.parentNode.insertBefore(field('weekly-only', 'w_week', sel), $('#f-periods').parentNode);
+    var out = $('#f-outcomes').closest('section');
+    out.parentNode.insertBefore(el('section', { class: 'card stack lesson-only', id: 'std-card', 'data-edu-view': 'sec_outcomes' },
+      el('h2', { class: 'h-sec', 'data-i18n': 'w_standards' }),
+      field('', 'w_standards_h', el('textarea', { id: 'f-standards', class: 'no-i18n short', 'data-i18n-placeholder': 'w_standards_ph' }))), out.nextSibling);
+    $('#std-card .field > span').className = 'muted small';
+    $('.pv-tools').appendChild(el('div', { class: 'row pv-paper' },
+      el('div', { class: 'seg', id: 'paper', role: 'group', 'data-i18n-aria-label': 'w_paper' }, Object.keys(W.papers).map(function (k) { return el('button', { type: 'button', class: 'no-i18n', 'data-paper': k, text: W.papers[k][0], onclick: function () { S.paper = k === W.paper ? '' : k; saveUI(); renderFormat(); } }); })),
+      el('label', { class: 'check' }, el('input', { type: 'checkbox', id: 'pv-signs', onchange: function () { S.sign = this.checked; saveUI(); renderPreview(); } }), el('span', { 'data-i18n': 'w_sign' }))));
+  }
 
   /* on a wide screen the buttons of "More actions" stay beside every part of the plan */
   if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.getElementById('acts-card').removeAttribute('data-edu-view');
@@ -28,8 +49,14 @@
     return EDU.t(key, vars);
   }
   function plain(s) { return String(s).replace(/[⁦-⁩]/g, ''); }
-  function C() { var A = window.APP_CONTENT || {}; return A[EDU.lang] || A.en || {}; }
+  function C() { if (W) return W.content(EDU.lang); var A = window.APP_CONTENT || {}; return A[EDU.lang] || A.en || {}; }
   function n(v) { return EDU.fmt(v); }
+  /* the d-th day of a plan's week, Sunday from the browser (our words start with Monday) */
+  function dayName(d, p) {
+    if (!W) return t('day_' + d);
+    var wd = (W.weeks[(p || S.draft).wk][0] + d) % 7;
+    return wd ? t('day_' + (wd - 1)) : new Intl.DateTimeFormat(EDU.lang, { weekday: 'long' }).format(new Date(2027, 0, 3));
+  }
   function isoFromTs(ts) {
     var d = new Date(ts), m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
@@ -43,8 +70,9 @@
     S.tab = TABS.indexOf(u.tab) >= 0 ? u.tab : 'edit';
     S.level = L.LEVELS.indexOf(u.level) >= 0 ? u.level : 'remember';
     S.dirty = !!u.dirty;
+    if (W) { S.paper = Object.prototype.hasOwnProperty.call(W.papers, u.paper) ? u.paper : ''; S.sign = u.sign === true; }
   }
-  function saveUI() { store.set('ui', { tab: S.tab, level: S.level, dirty: S.dirty }); }
+  function saveUI() { var u = { tab: S.tab, level: S.level, dirty: S.dirty }; if (W) { u.paper = S.paper; u.sign = S.sign; } store.set('ui', u); }
   function loadPlans() {
     var raw = store.get('plans', null), seen = {};
     S.plans = (Array.isArray(raw) ? raw : []).filter(function (p) { return p && typeof p === 'object'; }).map(L.clean)
@@ -111,6 +139,13 @@
     $$('.cbse-only').forEach(function (x) { x.hidden = f !== 'cbse'; });
     $$('.e5-only').forEach(function (x) { x.hidden = f !== '5e'; });
     $('#page-size').textContent = '@page { size: A4 ' + (f === 'weekly' ? 'landscape' : 'portrait') + '; margin: 12mm; }';
+    if (W) {
+      var id = S.paper || W.paper, P = W.papers[id];
+      $('#page-size').textContent = '@page { size: ' + P[1] + ' ' + (f === 'weekly' ? 'landscape' : 'portrait') + '; margin: 10mm 12mm; }';
+      $('#pv').style.setProperty('--sheet', P[f === 'weekly' ? 3 : 2]);
+      $$('#paper button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-paper') === id)); });
+      $('#pv-signs').checked = S.sign;
+    }
     document.body.setAttribute('data-format', f);
   }
 
@@ -133,6 +168,7 @@
   var TEXT = { 'f-school': 'school', 'f-teacher': 'teacher', 'f-class': 'cls', 'f-section': 'section', 'f-subject': 'subject', 'f-topic': 'topic',
     'f-outcomes': 'outcomes', 'f-prev': 'prev', 'f-intro': 'intro', 'f-recap': 'recap', 'f-assess': 'assess', 'f-hw': 'hw', 'f-reflect': 'reflect',
     'f-support': 'support', 'f-extension': 'extension' };
+  if (W) { TEXT['f-standards'] = 'standards'; TEXT['f-time'] = 'time'; }
   Object.keys(TEXT).forEach(function (id) {
     $('#' + id).addEventListener('input', function () { S.draft[TEXT[id]] = this.value; touch(); });
   });
@@ -142,17 +178,18 @@
   $('#f-period').addEventListener('change', function () { this.value = S.draft.period; });
   $('#f-duration').addEventListener('input', function () { if (this.value === '') return; S.draft.duration = L.clean({ duration: this.value }).duration; touch(); renderTiming(); });
   $('#f-duration').addEventListener('change', function () { this.value = S.draft.duration; });
-  function onWeekStart() { var v = $('#f-weekstart').value; if (!L.isoDate(v)) return; S.draft.weekStart = L.mondayOf(v); touch(); if (document.activeElement !== $('#f-weekstart')) $('#f-weekstart').value = S.draft.weekStart; renderWeek(); }
+  function onWeekStart() { var v = $('#f-weekstart').value; if (!L.isoDate(v)) return; S.draft.weekStart = L.mondayOf(v, S.draft.wk); touch(); if (document.activeElement !== $('#f-weekstart')) $('#f-weekstart').value = S.draft.weekStart; renderWeek(); }
   $('#f-weekstart').addEventListener('change', onWeekStart);
   $('#f-weekstart').addEventListener('blur', function () { this.value = S.draft.weekStart; });
   (function () { var sel = $('#f-periods'); for (var i = 1; i <= L.MAX_PERIODS; i++) sel.appendChild(el('option', { value: i, text: n(i) })); })();
+  if (W) $('#f-wk').addEventListener('change', function () { S.draft.wk = this.value; S.draft.weekStart = L.mondayOf(S.draft.weekStart, this.value); $('#f-weekstart').value = S.draft.weekStart; touch(); renderWeek(); });
   $('#f-periods').addEventListener('change', function () { S.draft.periods = L.clean({ periods: this.value }).periods; touch(); renderWeek(); });
 
   function fillForm() {
     var p = S.draft;
     Object.keys(TEXT).forEach(function (id) { $('#' + id).value = p[TEXT[id]]; });
     $('#f-date').value = p.date; $('#f-period').value = p.period; $('#f-duration').value = p.duration;
-    $('#f-weekstart').value = p.weekStart; $('#f-periods').value = p.periods;
+    $('#f-weekstart').value = p.weekStart; $('#f-periods').value = p.periods; if (W) $('#f-wk').value = p.wk;
   }
 
   /* ================================================================ Bloom's verbs */
@@ -294,7 +331,7 @@
     var mk = function (f, cls, phKey) {
       var c = S.draft.week[key] || { topic: '', hw: '' };
       var inp = el('input', { type: 'text', class: cls + ' no-i18n', maxlength: '300', dataset: { d: String(d), p: String(p), f: f }, placeholder: t(phKey),
-        'aria-label': plain(t('day_' + d)) + ' · ' + plain(t('period_n', { n: n(p) })) + ' · ' + t(phKey) });
+        'aria-label': plain(dayName(d)) + ' · ' + plain(t('period_n', { n: n(p) })) + ' · ' + t(phKey) });
       inp.value = c[f];
       inp.addEventListener('input', function () {
         var cur = S.draft.week[key] || (S.draft.week[key] = { topic: '', hw: '' });
@@ -306,16 +343,23 @@
     };
     return el('div', { class: 'wcell' }, mk('topic', 'w-topic', 'cell_topic'), mk('hw', 'w-hw', 'cell_hw'));
   }
+  /* outside India the teacher names the rows of the week: Reading, Math, 09:00 */
+  function rowName(k) {
+    var i = el('input', { type: 'text', class: 'w-row no-i18n', maxlength: '40', placeholder: plain(t('period_n', { n: n(k) })), 'aria-label': plain(t('w_row', { n: n(k) })) });
+    i.value = S.draft.rows[k - 1];
+    i.addEventListener('input', function () { S.draft.rows[k - 1] = i.value; touch(); });
+    return i;
+  }
   function renderWeek() {
     var p = S.draft, tbl = $('#week'); tbl.innerHTML = '';
     var head = el('tr'); head.appendChild(el('th', { class: 'pn', scope: 'col', text: '' }));
-    for (var d = 0; d < L.DAYS; d++) head.appendChild(el('th', { scope: 'col' }, el('span', { class: 'wd', text: t('day_' + d) }), el('span', { class: 'wdate ltr', text: L.dmy(L.addDays(p.weekStart, d)) })));
+    for (var d = 0; d < L.days(p); d++) head.appendChild(el('th', { scope: 'col' }, el('span', { class: 'wd', text: dayName(d) }), el('span', { class: 'wdate ltr', text: L.dmy(L.addDays(p.weekStart, d)) })));
     tbl.appendChild(el('thead', {}, head));
     var tb = el('tbody');
     for (var k = 1; k <= p.periods; k++) {
       var row = el('tr', { dataset: { p: String(k) } });
-      row.appendChild(el('th', { class: 'pn', scope: 'row', text: plain(t('period_short', { n: n(k) })) }));
-      for (d = 0; d < L.DAYS; d++) row.appendChild(el('td', {}, weekCell(d, k)));
+      row.appendChild(W ? el('th', { class: 'pn named', scope: 'row' }, rowName(k)) : el('th', { class: 'pn', scope: 'row', text: plain(t('period_short', { n: n(k) })) }));
+      for (d = 0; d < L.days(p); d++) row.appendChild(el('td', {}, weekCell(d, k)));
       tb.appendChild(row);
     }
     tbl.appendChild(tb);
@@ -367,6 +411,7 @@
     if (S.dirty && !confirm(t('confirm_new'))) return;
     var old = S.draft, p = L.blank();
     p.school = old.school; p.teacher = old.teacher; p.format = old.format; p.subjectKey = old.subjectKey; p.duration = old.duration;
+    if (W) { p.wk = old.wk; p.rows = old.rows.slice(); p.periods = old.periods; p.weekStart = L.mondayOf(p.date, p.wk); }
     S.draft = p; S.dirty = false; saveDraft(); saveUI();
     renderAll(); showTab('edit'); EDU.toast(t('new_ok'));
     $('#f-class').focus();
@@ -434,22 +479,29 @@
     var kv = function (key, id, v, ltr) { info.appendChild(el('div', { class: 'pv-kv' }, el('b', { text: t(key) + ':' }), pvVal(id, v, ltr))); };
     kv('pv_teacher', 'pv-teacher', p.teacher);
     kv('pv_class', 'pv-class', (p.cls + (p.section ? ' – ' + p.section : '')).trim());
-    kv('pv_subject', 'pv-subject', p.subject);
-    if (p.format === 'weekly') kv('pv_week', 'pv-week', L.dmy(p.weekStart) + ' – ' + L.dmy(L.addDays(p.weekStart, 5)), true);
+    if (!W || p.format !== 'weekly' || !p.rows.slice(0, p.periods).join('').trim()) kv('pv_subject', 'pv-subject', p.subject);        /* named rows say the subjects themselves */
+    if (p.format === 'weekly') kv('pv_week', 'pv-week', L.dmy(p.weekStart) + ' – ' + L.dmy(L.addDays(p.weekStart, L.days(p) - 1)), true);
     else {
       kv('pv_topic', 'pv-topic', p.topic);
       kv('pv_date', 'pv-date', L.dmy(p.date), true);
-      kv('pv_period', 'pv-period', n(p.period), true);
+      if (!W) kv('pv_period', 'pv-period', n(p.period), true);
+      else if (p.time.trim()) kv('pv_time', 'pv-time', p.time);
       kv('pv_duration', 'pv-duration', plain(t('min_n', { n: n(p.duration) })), true);
     }
     pv.appendChild(info);
     if (p.format === 'weekly') previewWeek(pv, p); else previewLesson(pv, p);
-    pv.appendChild(el('div', { class: 'pv-sign' }, ['teacher', 'hod', 'principal'].map(function (k) { return el('div', { text: t('pv_sign_' + k) }); })));
+    /* outside India short parts stand side by side, so that a whole plan is one sheet of paper */
+    if (W) [['standards', 'comp'], ['prev', 'materials'], ['recap', 'assess'], ['hw', 'reflect']].forEach(function (x) {
+      var a = $('#pv-sec-' + x[0], pv), b = $('#pv-sec-' + x[1], pv); if (!a || !b) return;
+      var two = el('div', { class: 'pv-pair' }); a.parentNode.insertBefore(two, a); two.appendChild(a); two.appendChild(b);
+    });
+    if (!W || S.sign) pv.appendChild(el('div', { class: 'pv-sign' }, (W ? ['pv_sign_teacher', 'w_sign_l', 'w_date_l'] : ['pv_sign_teacher', 'pv_sign_hod', 'pv_sign_principal']).map(function (k) { return el('div', { text: t(k) }); })));
     pv.appendChild(el('div', { class: 'pv-foot', text: t('pv_foot') }));
     updateWa();
   }
   function previewLesson(pv, p) {
     pv.appendChild(pvSec('pv_outcomes', 'pv-sec-outcomes', pvText(p.outcomes, 'pv-outcomes')));
+    if (W) pv.appendChild(pvSec('w_standards', 'pv-sec-standards', pvText(p.standards, 'pv-standards')));
     if (p.comp.length) pv.appendChild(pvSec('pv_comp', 'pv-sec-comp', el('div', { class: 'pv-tags', id: 'pv-comp' }, p.comp.map(function (c) { return el('span', { class: 'pv-tag', dataset: { comp: c }, text: t('c_' + c) }); }))));
     pv.appendChild(pvSec('pv_prev', 'pv-sec-prev', pvText(p.prev, 'pv-prev')));
     if (p.materials.length) pv.appendChild(pvSec('pv_materials', 'pv-sec-materials', el('ul', { class: 'pv-mats no-i18n', id: 'pv-materials' }, p.materials.map(function (m) { return el('li', { class: m.done ? 'done' : '', text: m.text }); }))));
@@ -489,7 +541,23 @@
     }
     if (p.format === 'cbse') pv.appendChild(pvSec('pv_reflect', 'pv-sec-reflect', pvText(p.reflect, 'pv-reflect')));
   }
+  /* outside India: the days across the top, the named lessons down the side */
+  function previewWeekAbroad(pv, p) {
+    var head = el('tr', {}, el('th', { text: t('w_lesson') })), tb = el('tbody'), d, k;
+    for (d = 0; d < L.days(p); d++) head.appendChild(el('th', { class: 'day', scope: 'col' }, dayName(d), el('small', { class: 'ltr', text: L.dmy(L.addDays(p.weekStart, d)) })));
+    for (k = 1; k <= p.periods; k++) {
+      var row = el('tr', { dataset: { p: String(k) } }, el('th', { scope: 'row', class: 'no-i18n', text: p.rows[k - 1].trim() || plain(t('period_n', { n: n(k) })) }));
+      for (d = 0; d < L.days(p); d++) {
+        var c = p.week[d + '-' + k];
+        row.appendChild(el('td', { dataset: { d: String(d), p: String(k) }, class: 'no-i18n' },
+          c && c.topic ? el('div', { class: 'wt', text: c.topic }) : null, c && c.hw ? el('div', { class: 'wh', text: t('pv_hw_short') + ': ' + c.hw }) : null));
+      }
+      tb.appendChild(row);
+    }
+    pv.appendChild(el('section', { class: 'pv-sec' }, el('div', { class: 'pv-scroll' }, el('table', { class: 'pv-table pv-week', id: 'pv-week-table' }, el('thead', {}, head), tb))));
+  }
   function previewWeek(pv, p) {
+    if (W) return previewWeekAbroad(pv, p);
     var head = el('tr'); head.appendChild(el('th', { text: t('pv_day') }));
     for (var k = 1; k <= p.periods; k++) head.appendChild(el('th', { class: 'num', text: plain(t('period_short', { n: n(k) })) }));
     var tb = el('tbody');
@@ -510,7 +578,7 @@
   /* ================================================================ share / copy / print / export / import */
   function labels() {
     return {
-      label: function (k) { return plain(EDU.t(k)); }, day: function (i) { return plain(EDU.t('day_' + i)); },
+      label: function (k) { return plain(EDU.t(k)); }, day: function (i, p) { return W ? dayName(i, p) : plain(EDU.t('day_' + i)); },
       period: function (k) { return plain(EDU.t('period_n', { n: k })); }, minutes: function (m) { return plain(EDU.t('min_n', { n: m })); },
       compName: function (c) { return plain(EDU.t('c_' + c)); }, phase: function (k) { return plain(EDU.t('e5_' + k)); }, formatName: function (f) { return plain(EDU.t('fmt_' + f + '_full')); }
     };
