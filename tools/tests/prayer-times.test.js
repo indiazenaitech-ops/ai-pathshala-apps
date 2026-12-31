@@ -28,6 +28,8 @@ module.exports = async function ({ page, expect, t, lang, base }) {
   Object.values(Q).forEach((v, i) => expect(Math.abs(q[i] - v) <= .3, 'Qibla ' + Object.keys(Q)[i] + ' ' + q[i]));
   /* 29 or 30 days, and the first day in the Gulf and in India */
   const ram = await T(() => { const R = window.PRAY, a = R.num(2026, 12, 31); return [0, -1, 1].map((s) => { const r = R.ramadan(a, s), p = R.parts(r.from); return r.y + ' ' + p.d + '.' + p.m + '.' + p.y; }).concat(R.hijri(a, -1).d + ' ' + R.hijri(a, -1).m); }); expect(ram.join() === '1448 8.2.2027,1448 9.2.2027,1448 7.2.2027,21 7', 'Ramadan 1448 ' + ram.join());
+  /* country, clock and moved days: the page quick/islamic-date-today/ asks the same function */
+  const wh = await T(() => { const R = window.PRAY, L = R.towns(window.PLACES), w = (kept, cc) => { const x = R.where(L, kept, cc); return x.cc + x.hand; }; return [w(null, 'SA'), w({ town: 'karachi', hs: { PK: 1, SA: 2 } }, 'SA'), w({ town: 'here', here: { lat: 23.8, lon: 90.4, tz: 'Asia/Dhaka' }, hs: { BD: -9 } }, ''), w({ town: 'here', here: { lat: 999, lon: 0, tz: 'x' } }, 'SA'), w('nonsense', 'SA'), ['IN', 'PK', 'BD', 'NP', 'LK', 'SA', 'US', 'TR'].map(R.usual).join('')].join(); }); expect(wh === 'SA0,PK1,BD-2,SA0,SA0,-1-1-1-1-1000', 'country and moved days: ' + wh);
 
   /* ---------- the first screen ---------- */
   expect((await T(() => window.__appTest.place().id)) === 'delhi' && await page.isVisible('#first') && (await n('#times li')) === 6 && (await text('#next')) === t('next_p', { p: names[3] }), 'first town and next prayer'); expect(/^1:1\d:\d\d$/.test(await text('#count')) && (await text('#times li.on .nm')) === names[2], 'time left ' + await text('#count'));

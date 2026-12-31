@@ -58,6 +58,19 @@
   /* k: 0 = Shukla 1 ... 14 = Purnima, 15 = Krishna 1 ... 29 = Amavasya; moon = number of the month since 2000 */
   const T = (n) => ({ n, k: mod(n, 30), moon: Math.floor(n / 30), from: tithi(n), to: tithi(n + 1) });
 
+  /* ---------- the face of the moon ---------- */
+  /* how it looks at an instant: a = degrees past the new moon (0 to 360), lit = the lit share (0 to 1), left = the light is on the left (seen from north of the equator: while it wanes; from the south the other way round),
+     d = the lit part as a path in a circle of radius 40 around 0,0 with its light on the right: turned over (scale -1 1) when "left" is true */
+  function face(ms, south) {
+    const a = mod(apart(ms), 360), b = a > 180 ? 360 - a : a, rx = Math.abs(Math.cos(b * Math.PI / 180)) * 40;
+    return { a, lit: (1 - cos(b)) / 2, left: (a > 180) !== !!south, d: 'M0 -40 A40 40 0 0 1 0 40 A' + rx.toFixed(2) + ' 40 0 0 ' + (b < 90 ? 0 : 1) + ' 0 -40 Z' };
+  }
+  /* its name: 0 new moon, 1 growing crescent, 2 first quarter, 3 growing, more than half, 4 full moon, 5 waning, more than half, 6 last quarter, 7 waning crescent.
+     The four that are only a moment give their name to the twelve hours before and after it */
+  function phase(ms) { const q = Math.round(apart(ms) / 90), at = tithi(q * 7.5), k = mod(q, 4); return Math.abs(ms - at) <= 12 * HOUR ? k * 2 : mod(Math.floor(apart(ms) / 90), 4) * 2 + 1; }
+  /* the first new moon (full = false) or full moon after an instant */
+  function nextMoon(ms, full) { let n = Math.floor(apart(ms) / 360) * 30 + (full ? 15 : 0); while (tithi(n) <= ms) n += 30; return tithi(n); }
+
   /* ---------- months and years ---------- */
   const MS = new Map();
   /* the month that begins at new moon number q: m 0 = Chaitra ... 11 = Phalguna; it takes the name of the sign the sun enters in it, and is an extra month when the sun enters none; two = the sun enters two signs, so the month stands for the next one as well (1963, 1983).
@@ -149,5 +162,5 @@
       const n = q * 30 + t0.k, s = sunrises(n, p), d = after ? most(n, p, 4) : s.d; if (d >= a) o.push({ n, d, years: old(x) - old(b), extra: x.extra, two: !after && s.at.length > 1 ? s.at[1] : null, none: !after && !s.at.length, noon: after && ![0, 1, 2].some((i) => share(s.t, s.first + i, p, 3 / 5, 4 / 5) > MIN) }); }
     return o;
   }
-  window.PAN = { MIN, HOUR, DAY, DAWN, deltaT, cent, sunLon, moonLon, moon, starSun, lahiri, apart, tithiAt, nakAt, tithi, nak, T, month, named, wall, offset, zoneOK, num, parts, today, instant, noon, sun, moonrise, moonUp, day, dayOf, sunrises, most, ekadashi, kept, specials, yearly, mod };
+  window.PAN = { MIN, HOUR, DAY, DAWN, deltaT, cent, sunLon, moonLon, moon, starSun, lahiri, apart, tithiAt, nakAt, tithi, nak, T, face, phase, nextMoon, month, named, wall, offset, zoneOK, num, parts, today, instant, noon, sun, moonrise, moonUp, day, dayOf, sunrises, most, ekadashi, kept, specials, yearly, mod };
 })();

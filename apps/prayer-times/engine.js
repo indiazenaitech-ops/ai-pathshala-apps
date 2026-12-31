@@ -63,6 +63,24 @@
   /* a browser without that calendar: the table calendar, which can be a day off */
   function table(n) { const j = n + 2440588 - 1948440 + 10632, k = Math.floor((j - 1) / 10631); let l = j - 10631 * k + 354; const q = Math.floor((10985 - l) / 5316) * Math.floor(50 * l / 17719) + Math.floor(l / 5670) * Math.floor(43 * l / 15238); l = l - Math.floor((30 - q) / 15) * Math.floor(17719 * q / 50) - Math.floor(q / 16) * Math.floor(15238 * q / 43) + 29; const m = Math.floor(24 * l / 709); return { y: 30 * k + q - 30, m, d: l - Math.floor(709 * m / 24) }; }
   function hijri(n, shift) { n += shift || 0; if (!H) return table(n); const p = {}; H.formatToParts(new Date(n * DAY)).forEach((x) => { p[x.type] = parseInt(x.value, 10); }); return { y: p.year || p.relatedYear, m: p.month, d: p.day }; }
+  /* ---- which country, which clock, how many days: used by the tool and by the page quick/islamic-date-today/ ---- */
+  /* in South Asia the months mostly begin a day later than in the Saudi calendar */
+  const SOUTH_ASIA = ['IN', 'PK', 'BD', 'NP', 'LK'], usual = (cc) => (SOUTH_ASIA.includes(cc) ? -1 : 0);
+  /* the days a person added or took away by hand: a whole number from -2 to 2 */
+  const byHand = (v) => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? Math.round(Math.max(-2, Math.min(2, n))) : 0; };
+  /* the towns of data.js (window.PLACES) */
+  const towns = (W) => W.list.map((x, i) => ({ id: x[0], lat: x[1], lon: x[2], tz: W.zones[x[3]], cc: x[4], i }));
+  const near = (list, p) => list.reduce((a, x) => { const d = km(p, x); return !a || d < a.d ? { x, d } : a; }, null), land = (a) => (a.d < 600 ? a.x.cc : '');
+  const same = (a, b) => { try { const f = (z) => new Intl.DateTimeFormat('en', { timeZone: z }).resolvedOptions().timeZone; return a === b || f(a) === f(b); } catch (e) { return false; } };
+  const deviceZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+  /* the first town of somebody who has not chosen one: by the country chosen on the site ('' = none) and the clock of the device */
+  const first = (list, cc, z) => { const here = list.filter((x) => (!cc || x.cc === cc) && same(x.tz, z)); return here[0] || list.find((x) => cc && x.cc === cc) || list.find((x) => same(x.tz, z)) || list[0]; };
+  const okPlace = (p) => !!p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && zoneOK(p.tz);
+  /* kept = what the tool keeps ('s' in its store) -> { cc, tz, hand }: the country and the clock the tool works with, and the days moved by hand there */
+  function where(list, kept, cc) {
+    kept = kept && typeof kept === 'object' ? kept : {}; const h = kept.here, x = kept.town === 'here' && okPlace(h) ? { cc: land(near(list, h)), tz: h.tz } : list.find((y) => y.id === kept.town) || first(list, cc, deviceZone());
+    return { cc: x.cc, tz: x.tz, hand: byHand((kept.hs || {})[x.cc]) };
+  }
   /* the first day of the Ramadan that is running or comes next */
   function ramadan(n, shift) { let k = n; const h = hijri(k, shift); if (h.m === 9) k -= h.d - 1; else { k += Math.max(0, ((9 - h.m + 12) % 12) * 29 - h.d); while (hijri(k, shift).m !== 9 || hijri(k, shift).d !== 1) k++; } return { from: k, y: hijri(k, shift).y }; }
 
@@ -81,5 +99,5 @@
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//prayer-times//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + esc(name)].concat(...list.map((e) => ['BEGIN:VEVENT', 'UID:prayer-' + z(e.at) + '-' + e.k + '@tools', 'DTSTAMP:' + z(e.at), 'DTSTART:' + z(e.at), 'DTEND:' + z(e.at + 10 * MIN), 'SUMMARY:' + esc(e.title), 'LOCATION:' + esc(e.place), 'DESCRIPTION:' + esc(e.note), 'TRANSP:TRANSPARENT', 'END:VEVENT']), ['END:VCALENDAR', '']).map(fold).join('\r\n');
   }
 
-  window.PRAY = { METHODS, MIN, DAY, day, wall, offset, zoneOK, num, parts, today, hijri, ramadan, qibla, km, sky, sunAt, sun, calendar };
+  window.PRAY = { METHODS, MIN, DAY, day, wall, offset, zoneOK, num, parts, today, hijri, ramadan, qibla, km, sky, sunAt, sun, calendar, usual, byHand, towns, near, land, same, deviceZone, first, okPlace, where };
 })();

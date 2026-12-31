@@ -64,3 +64,16 @@ window.UC_UNITS = [
     ex: [ { k: 'ex_unit', v: '1', a: 'kwh', b: 'j' }, { k: 'ex_food', v: '250', a: 'kcal', b: 'kj' } ],
     pr: [['kj', 'j'], ['kcal', 'cal'], ['kwh', 'wh'], ['wh', 'j'], ['kwh', 'kj']] }
 ];
+
+/* Feet and inches together, as people say a height. The inches are rounded first and carried after that, so 5 ft 12 in never comes out.
+   Also used by the page quick/cm-to-feet-and-inches/. window.UC_FEET:
+   split(metres, digits after the point of the inches) -> { ft, in }; join(feet, inches) -> metres */
+(function (list) {
+  'use strict';
+  function f(id) { return list.filter(function (u) { return u.id === id; })[0].f; }
+  var IN = f('in'), DOZEN = Math.round(f('ft') / IN);
+  window.UC_FEET = {
+    split: function (m, d) { var p = Math.pow(10, d || 0), all = Math.round(Number((m / IN * p).toPrecision(12))), ft = Math.floor(all / (DOZEN * p)); return { ft: ft, in: (all - ft * DOZEN * p) / p }; },
+    join: function (ft, inches) { return (ft * DOZEN + inches) * IN; }
+  };
+})(window.UC_UNITS[0].units);

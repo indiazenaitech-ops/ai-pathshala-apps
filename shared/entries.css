@@ -25,6 +25,22 @@
 .en-facts > div { padding: 10px 14px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
 .en-facts dt { color: var(--muted); font-size: .88rem; }
 .en-facts dd { margin: 2px 0 0; min-height: 1.5em; font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.en-lead { margin: 6px 0 0; } .en-page .en-lead dd { font-size: clamp(1.35rem, 5vw, 1.7rem); min-height: 1.35em; } .en-lead > div:first-child { background: var(--primary-soft); } .en-lead > div:first-child dt { color: var(--text); }
+.en-day { margin: 0; min-height: 1.6em; font-size: 1.1rem; font-weight: 600; } .en-label { margin: 0 0 6px; font-weight: 600; } .en-note { min-height: 1.6em; margin: -8px 0 0; text-align: center; color: var(--muted); font-size: .94rem; }
+/* two boxes that belong together stay side by side, also on a phone */
+.en-pair { display: flex; gap: 12px; flex: 1 1 230px; align-items: flex-end; min-width: 0; } .en-pair .field { flex: 1 1 80px; min-width: 0; }
+/* Roman numerals: letters with their feet, so that I and l cannot be mixed up; the parts of a number; charts of many small cells, as many columns as fit */
+.en-rom { font-family: Georgia, "Times New Roman", "Noto Serif", serif; letter-spacing: .03em; }
+.en-parts { list-style: none; margin: 0; padding: 0; min-height: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-variant-numeric: tabular-nums; } .en-parts li { padding: 6px 12px; border-radius: 10px; background: var(--surface-2); } .en-parts .en-rom { font-weight: 700; }
+.en-chart-box { margin: 26px 0 0; } .en-chart-box h2 { font-size: 1.2rem; margin: 0 0 8px; } .en-chart-box p { margin: 0 0 10px; } .en-seven { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 1.05rem; }
+.en-chart { list-style: none; margin: 0; padding: 0; columns: 5 126px; column-gap: 14px; font-variant-numeric: tabular-nums; } .en-chart.en-tall { columns: 6 134px; }
+.en-chart li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 8px; break-inside: avoid; border-bottom: 1px solid var(--border); line-height: 1.3; } .en-hundred li { justify-content: flex-start; } .en-hundred li > span:first-child { min-width: 2em; color: var(--muted); } .en-hundred .en-rom { font-weight: 600; }
+.en-chart .is-on { background: var(--primary-soft); border-radius: 8px; outline: 2px solid var(--primary); outline-offset: -2px; }
+.en-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; } .en-months li { padding: 9px 10px; border-radius: 10px; background: var(--surface-2); overflow-wrap: anywhere; display: flex; gap: 4px; font-size: clamp(.9rem, 4vw, 1rem); } .en-months li span { flex: none; min-width: 1.35em; color: var(--muted); font-variant-numeric: tabular-nums; } .en-months .is-on { background: var(--primary-soft); font-weight: 700; outline: 2px solid var(--primary); outline-offset: -2px; }
+@media (min-width: 700px) { .en-months { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); } }
+.en-two .btn { flex: 1 1 140px; }
+/* the two sides of "this = that": a line breaks between them first */
+.en-bit { display: inline-block; }
 .en-tab { width: 100%; border-collapse: collapse; margin: 14px 0 0; font-variant-numeric: tabular-nums; }
 .en-tab[hidden] { display: none; }
 .en-tab th, .en-tab td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; font-weight: 400; min-height: 1.5em; }
@@ -50,10 +66,28 @@
 .en-drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .en-files { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .en-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
-.en-files .en-ftx { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.en-files .en-ftx { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
 .en-files .bad .muted { color: var(--danger); }
 .en-thumb { flex: none; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
 .en-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* the moon: the same colours in light and dark, as in the calendar tool */
+.en-moon { display: block; width: min(46vw, 190px); aspect-ratio: 1; margin: 14px auto 8px; } .en-moon .rim, .en-dot { fill: #2b3145; stroke: #8d94ab; stroke-width: 1.5; } .en-moon .lit { fill: #f6e7b4; }
+.en-dot { display: inline-block; width: 14px; height: 14px; margin-inline-end: 4px; border-radius: 50%; background: #2b3145; border: 1px solid #8d94ab; vertical-align: -2px; box-sizing: border-box; } .en-dot.is-full { background: #f6e7b4; }
+.en-facts dd .muted { display: block; font-size: .92rem; font-weight: 500; } .en-tab td b { font-weight: 600; } .en-gap { margin-top: 18px; } @media (max-width: 520px) { .en-facts.en-first > div:first-child { grid-column: 1 / -1; } }
+/* one minute of typing: four numbers in a row, the time as a bar, the text in a box of four lines that follows the typing */
+.en-facts.en-four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; } .en-facts.en-four > div { padding: 8px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; } .en-facts.en-four dt { font-size: .78rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; } .en-page .en-facts.en-four dd { font-size: clamp(1.1rem, 5vw, 1.6rem); white-space: nowrap; }
+/* long words: on a phone two boxes in a row, the number beside its name */
+@media (max-width: 520px) { :root[lang="ta"] .en-facts.en-four, :root[lang="te"] .en-facts.en-four, :root[lang="kn"] .en-facts.en-four, :root[lang="ml"] .en-facts.en-four { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } :root[lang="ta"] .en-facts.en-four > div, :root[lang="te"] .en-facts.en-four > div, :root[lang="kn"] .en-facts.en-four > div, :root[lang="ml"] .en-facts.en-four > div { flex-direction: row; align-items: center; gap: 6px; padding: 6px 8px; text-align: start; } :root[lang="ta"] .en-page .en-facts.en-four dd, :root[lang="te"] .en-page .en-facts.en-four dd, :root[lang="kn"] .en-page .en-facts.en-four dd, :root[lang="ml"] .en-page .en-facts.en-four dd { font-size: 1.05rem; } }
+.en-left { height: 8px; margin: 10px 0; border-radius: 999px; background: var(--surface-2); overflow: hidden; } .en-left i { display: block; height: 100%; width: 100%; background: var(--primary); }
+.en-type { position: relative; height: 9.2em; margin: 0 0 12px; padding: 8px 14px; box-sizing: border-box; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-size: 1.2rem; line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+.en-type span { border-radius: 3px; } .en-type .ok { color: var(--success); } .en-type .bad { color: var(--danger); background: var(--danger-soft); text-decoration: underline wavy var(--danger); text-decoration-skip-ink: none; } .en-type .bad.sp { background: color-mix(in srgb, var(--danger) 55%, transparent); } .en-type .pend { color: var(--info); background: var(--info-soft); } .en-type .cur { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+.en-page .en-tool #en-ta { min-height: 76px; font-size: 1.2rem; line-height: 1.6; resize: none; }
+/* photos as small pages, with their buttons; a file with a password */
+.en-sheet-box { flex: none; width: 92px; height: 92px; display: grid; place-items: center; } .en-sheet { position: relative; display: block; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); direction: ltr; box-sizing: border-box; } .en-sheet canvas { position: absolute; display: block; }
+.en-ibs { display: flex; gap: 6px; flex: 0 0 auto; } .en-page main .en-ibs .en-ib { width: 46px; min-width: 46px; min-height: 46px; padding: 0; justify-content: center; font-size: 1.15rem; } .en-ib[aria-disabled="true"], .en-page .btn[aria-disabled="true"] { opacity: .5; cursor: default; }
+.en-beside { align-items: center; } .en-beside span { flex: 0 1 auto; min-height: 1.5em; font-weight: 700; } .en-help { margin: 6px 0 0; text-align: center; } .en-help a { display: inline-block; padding: 8px 4px; }
+.en-card { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; } .en-card .en-ftx { min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; } .en-card[hidden], .en-lock[hidden] { display: none; }
+.en-lock { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 0; } .en-lock .check { min-height: 44px; } .en-lock .btn { align-self: center; min-width: 140px; justify-content: center; } .en-warn { margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--accent); border-radius: 10px; background: var(--surface-2); }
 .en-bar { height: 12px; margin: 14px 0 0; border-radius: 999px; background: var(--success); overflow: hidden; }
 .en-bar i { display: block; height: 100%; width: 100%; background: var(--primary); }
 .en-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
@@ -76,7 +110,7 @@
 .en-more { margin: 26px 0 0; } .en-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; } .en-links .chip { text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
 .en-page .en-all { margin: 16px 0 0; }
 :root[lang="ur"] .en-text, :root[lang="ur"] .en-full p { line-height: 2.2; } :root[lang="ur"] .en-big { line-height: 1.9; } :root[lang="ur"] .en-face { line-height: 1.9; }
-:root[lang="ur"] .en-text h2, :root[lang="ur"] .en-page .hub-qa h2 { margin-bottom: 16px; } :root[lang="ur"] .en-clock { margin-bottom: 26px; } :root[lang="ur"] .en-page .en-tool .field > label { margin-bottom: 6px; }
+:root[lang="ur"] .en-text h2, :root[lang="ur"] .en-page .hub-qa h2, :root[lang="ur"] .en-chart-box h2 { margin-bottom: 16px; } :root[lang="ta"] .en-facts dd { font-size: 1.12rem; } :root[lang="ur"] .en-clock { margin-bottom: 26px; } .en-type[dir="rtl"] { line-height: 2.3; height: 10.6em; } :root[lang="ur"] .en-page .en-tool .field > label { margin-bottom: 6px; }
 [dir="rtl"] .en-full .arrow { display: inline-block; transform: scaleX(-1); }
 @media (min-width: 900px) { .en-page .en-tool { padding: 24px; } .en-paper { width: 340px; } }
 @media (prefers-reduced-motion: reduce) { .en-coin-in { transition: none; } }

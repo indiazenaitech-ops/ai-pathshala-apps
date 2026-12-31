@@ -9,7 +9,7 @@ function page(p, o) {
     Object.assign({ '@type': p ? 'WebPage' : 'CollectionPage', '@id': url + '#page', url, name: t.title, description: t.desc, inLanguage: 'en', isAccessibleForFree: true, isPartOf: { '@type': 'WebSite', '@id': W.URL + '#website', url: W.URL, name: W.FULL }, publisher: { '@type': 'Organization', name: W.FULL, url: W.URL } },
       p ? {} : { mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: E.textOf(x.id, 'en', true).name, url: url + x.id + '/' })) } }),
     { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }].concat(p ? b.faq : []) };
-  const conf = { id, dir: E.DIR, nav: 'world', s: Object.assign({ wa_hub: t.title + ' {url}' }, p ? b.s : {}) };
+  const conf = { id, dir: E.DIR, nav: 'world', s: Object.assign({ wa_hub: t.title + ' {url}' }, p ? b.s : {}), c: p ? b.c : undefined };
   return `<!doctype html>
 ${SEO.htmlTag('en', {}).replace(/>$/, ' data-region="US" data-own>')}
 <head>

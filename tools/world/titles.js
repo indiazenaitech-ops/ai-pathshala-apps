@@ -247,7 +247,7 @@ module.exports = {
   'mic-camera-test': 'Mic Test, Webcam Test and Keyboard Tester Online',
   'citation-maker': 'Citation Generator: APA, MLA, Chicago, Harvard, IEEE',
   'photo-date-stamp': 'Add Date, Time and GPS Location to Photos: Many at Once',
-  'number-to-words': 'Number to Words Converter: Amounts and Roman Numerals',
+  'number-to-words': 'Number to Words Converter: Amounts in Words for Checks',
   'fraction-calculator': 'Fraction Calculator with Steps: Mixed Numbers, Decimals',
   'photo-editor': 'Photo Editor: Crop, Circle Crop, Text and Arrows',
   'pdf-to-word': 'PDF to Word Converter: Free, Editable, No Upload',

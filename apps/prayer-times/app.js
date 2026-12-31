@@ -5,30 +5,27 @@
   EDU.init({ slug: 'prayer-times', title: 'app_title', waKey: 'shell_wa_tool', paper: 'own' });
 
   /* ---------- places ---------- */
-  const TOWNS = W.list.map((x, i) => ({ id: x[0], lat: x[1], lon: x[2], tz: W.zones[x[3]], cc: x[4], i })), BY = Object.create(null); TOWNS.forEach((x) => { BY[x.id] = x; });
-  const SOUTH_ASIA = ['IN', 'PK', 'BD', 'NP', 'LK'], KEYS = Object.keys(R.METHODS), EVENTS = [0, 2, 3, 4, 5];
+  const TOWNS = R.towns(W), BY = Object.create(null); TOWNS.forEach((x) => { BY[x.id] = x; });
+  const KEYS = Object.keys(R.METHODS), EVENTS = [0, 2, 3, 4, 5];
   /* the way of calculating that is usual in a country: a first choice only, the person can change it */
   const WAYS = { karachi: ['IN', 'PK', 'BD', 'NP', 'LK', 'AF', 'MM', 'MV', 'BH', 'OM', 'JO', 'TN', 'MY'], makkah: ['SA', 'QA', 'YE'], egypt: ['EG', 'SD', 'LY', 'SY', 'LB', 'IQ'], isna: ['US', 'CA', 'UZ'], turkey: ['TR'], singapore: ['SG', 'ID', 'BN'], uae: ['AE'], tehran: ['IR'] };
   /* the half hour more before Isha in Ramadan belongs to the Saudi timetable; the timetable of Qatar keeps 90 minutes */
   const NINETY = ['QA', 'YE'];
   /* Hanafi Asr is usual in these countries; not along the coast of Kerala, in Lakshadweep and in Bhatkal */
   const HANAFI = ['IN', 'PK', 'BD', 'NP', 'AF', 'UZ'], COAST = ['thiruvananthapuram', 'kochi', 'kozhikode', 'malappuram', 'kannur', 'kasaragod', 'thrissur', 'kollam', 'palakkad', 'kavaratti', 'bhatkal'];
-  const near = (p, cc) => TOWNS.reduce((a, x) => { if (cc && x.cc !== cc) return a; const d = R.km(p, x); return !a || d < a.d ? { x, d } : a; }, null);
-  const same = (a, b) => { try { const f = (z) => new Intl.DateTimeFormat('en', { timeZone: z }).resolvedOptions().timeZone; return a === b || f(a) === f(b); } catch (e) { return false; } };
-  const deviceZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+  const near = (p) => R.near(TOWNS, p), { same, deviceZone, okPlace } = R;
   /* the first town: by the country the visitor chose and the device's clock */
   let guessed = null;
   function guess() {
-    const z = deviceZone(), cc = EDU.abroad && EDU.region ? EDU.region.c : ''; if (guessed && guessed.k === z + cc) return guessed.id; const here = TOWNS.filter((x) => (!cc || x.cc === cc) && same(x.tz, z)); guessed = { k: z + cc, id: (here[0] || TOWNS.find((x) => cc && x.cc === cc) || TOWNS.find((x) => same(x.tz, z)) || TOWNS[0]).id }; return guessed.id;
+    const z = deviceZone(), cc = EDU.abroad && EDU.region ? EDU.region.c : ''; if (guessed && guessed.k === z + cc) return guessed.id; guessed = { k: z + cc, id: R.first(TOWNS, cc, z).id }; return guessed.id;
   }
 
   /* ---------- what is kept ---------- */
   const str = (s, n) => String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n), num = (v, a, b, d) => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : d; };
-  const okPlace = (p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && R.zoneOK(p.tz);
   function clean(s) {
     s = s && typeof s === 'object' ? s : {}; const o = { town: '', here: null, m: {}, own: { f: num(s.own && s.own.f, 5, 25, 18), i: num(s.own && s.own.i, 5, 25, 18) }, asr: [1, 2].includes(s.asr) ? s.asr : 0, high: ['angle', 'seventh', 'middle'].includes(s.high) ? s.high : 'angle', hs: {}, add: {}, h: ['12', '24'].includes(s.h) ? s.h : '', head: str(s.head, 60), sub: str(s.sub, 90), paper: ['a4', 'letter'].includes(s.paper) ? s.paper : '' };
     if (okPlace(s.here)) o.here = { lat: s.here.lat, lon: s.here.lon, tz: s.here.tz, name: str(s.here.name, 40) }; o.town = BY[s.town] || (s.town === 'here' && o.here) ? s.town : '';
-    Object.keys(s.m || {}).slice(0, 60).forEach((c) => { if (KEYS.includes(s.m[c])) o.m[c] = s.m[c]; }); Object.keys(s.hs || {}).slice(0, 60).forEach((c) => { const n = Math.round(num(s.hs[c], -2, 2, 0)); if (n) o.hs[c] = n; });
+    Object.keys(s.m || {}).slice(0, 60).forEach((c) => { if (KEYS.includes(s.m[c])) o.m[c] = s.m[c]; }); Object.keys(s.hs || {}).slice(0, 60).forEach((c) => { const n = R.byHand(s.hs[c]); if (n) o.hs[c] = n; });
     Object.keys(s.add || {}).slice(0, 60).forEach((c) => { const a = s.add[c]; if (Array.isArray(a)) { const l = EVENTS.map((_, k) => Math.round(num(a[k], -60, 60, 0))); if (l.some((x) => x)) o.add[c] = l; } }); return o;
   }
   let S = clean(store.get('s', null)), undo = null, off = 0, per = '', P, now = Date.now(), n0, next = null, comp = null;
@@ -39,7 +36,7 @@
   const land = (x) => (!x.cc || (x.cc === 'IN' && !EDU.abroad) ? '' : x.cc === 'IN' ? (Intl.DisplayNames ? new Intl.DisplayNames([EDU.lang], { type: 'region' }).of('IN') : 'India') : C().countries[x.cc] || '');
   function place() {
     const id = S.town || guess(); if (id !== 'here') { const x = BY[id]; return { id, key: id, name: townName(x), cc: x.cc, lat: x.lat, lon: x.lon, tz: x.tz }; }
-    const h = S.here, a = near(h); return { id, key: 'here', name: h.name || (a.d < 30 ? townName(a.x) : t('my_place')), cc: a.d < 600 ? a.x.cc : '', lat: h.lat, lon: h.lon, tz: h.tz, own: true };
+    const h = S.here, a = near(h); return { id, key: 'here', name: h.name || (a.d < 30 ? townName(a.x) : t('my_place')), cc: R.land(a), lat: h.lat, lon: h.lon, tz: h.tz, own: true };
   }
   const tag = () => (EDU.abroad ? EDU.tag : EDU.lang + '-IN'), F = {};
   function day(n, o) { const k = tag() + JSON.stringify(o); if (!F[k]) { try { F[k] = new Intl.DateTimeFormat(tag(), Object.assign({ numberingSystem: 'latn', calendar: 'gregory', timeZone: 'UTC' }, o)); } catch (e) { F[k] = new Intl.DateTimeFormat('en-IN', Object.assign({ timeZone: 'UTC' }, o)); } } return F[k].format(new Date(n * R.DAY)); }
@@ -53,7 +50,7 @@
 
   /* ---------- the sums for the chosen place ---------- */
   const way = () => S.m[P.cc] || KEYS.find((k) => WAYS[k] && WAYS[k].includes(P.cc)) || 'mwl', school = () => S.asr || (HANAFI.includes(P.cc) && !COAST.includes(P.id === 'here' ? near(P).x.id : P.id) ? 2 : 1);
-  const usual = () => (SOUTH_ASIA.includes(P.cc) ? -1 : 0), shift = () => usual() + (S.hs[P.cc] || 0), hijri = (n) => R.hijri(n, shift()), hText = (n) => { const h = hijri(n); return h.d + ' ' + list('hm')[h.m - 1] + ' ' + h.y; };
+  const usual = () => R.usual(P.cc), shift = () => usual() + (S.hs[P.cc] || 0), hijri = (n) => R.hijri(n, shift()), hText = (n) => { const h = hijri(n); return h.d + ' ' + list('hm')[h.m - 1] + ' ' + h.y; };
   function at(n, fast) {
     const k = way(), M = R.METHODS[k], mine = S.add[P.key] || [0, 0, 0, 0, 0], add = (M.add || [0, 0, 0, 0, 0, 0]).slice(); EVENTS.forEach((e, i) => { add[e] += mine[i]; });
     return R.day(n, P, { f: k === 'own' ? S.own.f : M.f, i: k === 'own' ? S.own.i : M.i, m: M.m && !NINETY.includes(P.cc) && (fast || hijri(n).m === 9) ? M.r : M.m, g: M.g, asr: school(), high: S.high, add });
@@ -204,5 +201,6 @@
     upright(comp && comp.a !== null ? comp.a : 0); }); addEventListener('beforeprint', paper); $('btn-print').onclick = () => { paper(); window.print(); }; $('btn-ics').onclick = () => { EDU.download(file(), ics(), 'text/calendar'); EDU.toast(t('ics_ok'), 5000); }; $('btn-comp').onclick = () => { if (comp) compassOff(); else compassOn(); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   EDU.onLang(all); P = place(); $('p-head').value = S.head; $('p-sub').value = S.sub; $('p-size').value = size(); all(); setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  EDU.part({ today: 'v_today', month: 'v_month', qibla: 'v_qibla' });        /* a part by its address */
   window.__appTest = { s: () => S, place: () => P, at: (n) => at(n), day: (n) => at(n).t.map((x) => { const w = R.wall(P.tz, x); return two(w.h) + ':' + two(w.i); }), n0: () => n0, next: () => next, ics, file, message, period, draw, tick, way, school };
 })();

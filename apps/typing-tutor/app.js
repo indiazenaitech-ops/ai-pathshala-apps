@@ -1,12 +1,13 @@
 /* Typing Tutor: lessons, free practice and "type in your language".
    The <textarea> value is the single source of truth, so it works with physical keyboards,
-   phone on-screen keyboards and Indian-language IMEs (Gboard, INSCRIPT, phonetic). Text is compared
-   grapheme by grapheme (Intl.Segmenter), so क्षि or கொ count as one character each. */
+   phone on-screen keyboards and Indian-language IMEs (Gboard, INSCRIPT, phonetic). Letters, right and
+   wrong, speed and accuracy: engine.js (window.TYPE), also used by the page quick/typing-speed-test/. */
 (function () {
   'use strict';
   var SLUG = 'typing-tutor';
   var store = EDU.store(SLUG);
   var D = window.TT_DATA;
+  var TYPE = window.TYPE, graphemes = TYPE.graphemes, normTarget = TYPE.normTarget;
   var CONTENT = window.APP_CONTENT || {};
   var LESSONS = D.lessons;
   var LANG_CODES = EDU.LANGS.map(function (l) { return l.code; });
@@ -36,63 +37,6 @@
   if ([0, 60, 120, 300].indexOf(S.limit) < 0) S.limit = 0;
 
   /* ---------------------------------------------------------------- text helpers */
-  var segCache = {};
-  function segmenter(lang) {
-    if (typeof Intl === 'undefined' || !Intl.Segmenter) return null;
-    var k = lang || 'und';
-    if (!segCache[k]) {
-      try { segCache[k] = new Intl.Segmenter(lang || undefined, { granularity: 'grapheme' }); }
-      catch (e) { segCache[k] = new Intl.Segmenter(undefined, { granularity: 'grapheme' }); }
-    }
-    return segCache[k];
-  }
-  var MARK;
-  try { MARK = new RegExp('^[\\p{M}]$', 'u'); } catch (e) { MARK = /^[̀-ͯऀ-ःऺ-ॏঁ-ঃ়-্ਁ-ਃ਼-੍ઁ-ઃ઼-્ଁ-ଃ଼-୍ஂா-்ఀ-ఄా-్ಁ-ಃ಼-್ഀ-ഃാ-്ً-ٟ]$/; }
-  /* split into user-perceived characters (grapheme clusters) */
-  function graphemes(s, lang) {
-    if (!s) return [];
-    var sg = segmenter(lang), out = [];
-    if (sg) {
-      var it = sg.segment(s)[Symbol.iterator](), r;
-      while (!(r = it.next()).done) out.push(r.value.segment);
-      return out;
-    }
-    Array.from(s).forEach(function (c) { if (out.length && MARK.test(c)) out[out.length - 1] += c; else out.push(c); });
-    return out;
-  }
-  /* make text from any keyboard / IME comparable: one Unicode form, plain quotes and dashes,
-     old Malayalam chillu sequences, Arabic → Urdu letters, no invisible joiners */
-  function normCommon(s) {
-    s = String(s == null ? '' : s);
-    try { s = s.normalize('NFC'); } catch (e) { }
-    return s
-      .replace(/ന്‍/g, 'ൻ').replace(/ണ്‍/g, 'ൺ').replace(/ര്‍/g, 'ർ')
-      .replace(/ല്‍/g, 'ൽ').replace(/ള്‍/g, 'ൾ').replace(/ക്‍/g, 'ൿ')
-      .replace(/[​‌‍⁠﻿­]/g, '')
-      .replace(/[‘’‚‛′]/g, '\'').replace(/[“”„‟″]/g, '"')
-      .replace(/[‐-―−]/g, '-').replace(/…/g, '...')
-      .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
-      .replace(/[  -   　\t\r\n]/g, ' ');
-  }
-  function normTarget(s) { return normCommon(s).replace(/ {2,}/g, ' ').trim(); }
-  function normTyped(s) { return normCommon(s); }
-  /* Is the typed letter g the same as the target letter? Indian-language keyboards often have no key for
-     the danda or the Urdu full stop / comma, so the plain keyboard sign is accepted too. */
-  var EQUIV = { '।': '|.', '۔': '.', '،': ',', '؟': '?', '؛': ';' };
-  function same(g, tg) { return g === tg || (g.length === 1 && EQUIV[tg] !== undefined && EQUIV[tg].indexOf(g) >= 0); }
-  /* Is the typed letter g a half-built version of the target letter (the keyboard is still adding to it)?
-     Compared in decomposed form, so two-part vowel signs typed in two steps (Tamil கெ + ா = கொ, Malayalam,
-     Kannada, Bengali, Odia) and Malayalam chillu letters typed as letter + virama + ZWJ are not mistakes. */
-  var CHILLU = { 'ൺ': 'ണ്', 'ൻ': 'ന്', 'ർ': 'ര്', 'ൽ': 'ല്', 'ൾ': 'ള്', 'ൿ': 'ക്' };
-  function cmpKey(s) {
-    try { s = s.normalize('NFD'); } catch (e) { }
-    return s.replace(/[ൺൻർൽൾൿ]/g, function (c) { return CHILLU[c]; }).replace(/[يى]/g, 'ی');
-  }
-  function building(g, tg) {
-    if (!g || g === tg) return false;
-    var kg = cmpKey(g), kt = cmpKey(tg);
-    return kt.length >= kg.length && kt.indexOf(kg) === 0;
-  }
   /* Which Indian script is a pasted free-practice text written in? null = English / Latin */
   var SCRIPTS = [['hi', /[ऀ-ॿ]/g], ['bn', /[ঀ-৿]/g], ['pa', /[਀-੿]/g], ['gu', /[઀-૿]/g],
     ['or', /[଀-୿]/g], ['ta', /[஀-௿]/g], ['te', /[ఀ-౿]/g], ['kn', /[ಀ-೿]/g],
@@ -243,8 +187,8 @@
     var lang = cfg.mode === 'lang' ? cfg.lang : (cfg.nat || 'en');
     var text = normTarget(cfg.text);
     if (cfg.easy) text = easify(text);
-    R = { cfg: cfg, lang: lang, nat: isLang, skip: cfg.mode === 'free' && !isLang, text: text, T: graphemes(text, lang), st: [], shown: [], committed: [], typedLen: 0,
-      strokes: 0, errors: 0, start: 0, end: 0, done: false, composing: false, cur: -1 };
+    R = Object.assign(TYPE.run(text, lang, isLang), { cfg: cfg, shown: [], start: 0, end: 0, done: false, composing: false, cur: -1,
+      any: cfg.mode === 'free' && !isLang ? function (c) { return !KEYMAP[c]; } : null });   /* free practice: a sign that is not on the English keyboard (₹, é, emoji) is skipped with any key */
     showTrainer();
     var nonLatin = /[^\u0000-ɏ\s]/.test(text);
     target.dir = isLang ? EDU.langInfo(lang).dir : (nonLatin ? 'auto' : 'ltr');
@@ -290,36 +234,18 @@
 
   function onInput() {
     if (!R || R.done) return;
-    var G = graphemes(normTyped(ta.value), R.lang), T = R.T;
+    var G = graphemes(TYPE.normTyped(ta.value), R.lang), T = R.T;
     if (G.length && !R.start) { R.start = Date.now(); startTick(); }
-    var n = Math.min(G.length, T.length), st = new Array(n);
-    for (var i = 0; i < n; i++) {
-      if (same(G[i], T[i])) st[i] = 'ok';
-      else if (R.skip && !KEYMAP[T[i]]) st[i] = 'ok';   /* free practice: a sign that is not on the English keyboard (₹, é, emoji) is skipped with any key */
-      else if (i === G.length - 1 && building(G[i], T[i])) st[i] = 'pend';   /* the keyboard is still building this letter */
-      else st[i] = 'bad';
-    }
+    var st = TYPE.judge(G, T, R.any);
     if (G.length > R.typedLen && G.length <= T.length && !R.nat) flashKey(G[G.length - 1], st[G.length - 1] !== 'bad');
     R.st = st; R.typedLen = G.length;
     /* Indian-language keyboards show half-built letters while composing, so those are judged when the letter is
        finished. English drills are judged on every key, also on phone keyboards that compose whole words. */
-    if (!R.composing || !R.nat) commit(st);
+    if (!R.composing || !R.nat) TYPE.commit(R, st);
     /* never finish in the middle of a composition: transliteration keyboards (Gboard "namaste → नमस्ते") show
        Latin letters until the word is converted, which can be longer than the rest of the text */
-    if (T.length && G.length >= T.length && st[T.length - 1] !== 'pend' && !(R.composing && R.nat)) { commit(st); finish('done'); return; }
+    if (T.length && G.length >= T.length && st[T.length - 1] !== 'pend' && !(R.composing && R.nat)) { TYPE.commit(R, st); finish('done'); return; }
     paint(); updateStats(); updateHint();
-  }
-
-  /* count a keystroke each time a position becomes right or wrong; a wrong one is a mistake */
-  function commit(st) {
-    var c = R.committed, len = Math.max(c.length, st.length);
-    for (var i = 0; i < len; i++) {
-      var ns = st[i];
-      if (ns === 'ok' || ns === 'bad') {
-        if (c[i] !== ns) { R.strokes++; if (ns === 'bad') R.errors++; c[i] = ns; }
-      } else c[i] = undefined;
-    }
-    c.length = st.length;
   }
 
   function paint() {
@@ -340,19 +266,12 @@
   }
 
   function elapsed() { if (!R || !R.start) return 0; return (R.done ? R.end : Date.now()) - R.start; }
-  function correctCount() { var n = 0; for (var i = 0; i < R.st.length; i++) if (R.st[i] === 'ok') n++; return n; }
-  function speedNow(ms) {
-    var min = Math.max(ms, 1000) / 60000, c = correctCount();
-    return R.nat ? c / min : c / 5 / min;
-  }
-  function accuracy() { return R.strokes ? (R.strokes - R.errors) / R.strokes * 100 : 100; }
-  function accShown(a) { var r = Math.round(a); if (r === 100 && R.errors > 0) r = 99; return r; }
 
   function updateStats() {
     if (!R) return;
     var ms = elapsed(), limit = R.cfg.limit || 0;
-    $('#st-speed').textContent = EDU.fmt(ms >= 2000 || R.done ? Math.round(speedNow(ms)) : 0);
-    $('#st-acc').textContent = EDU.fmt(accShown(accuracy())) + '%';
+    $('#st-speed').textContent = EDU.fmt(ms >= 2000 || R.done ? Math.round(TYPE.speed(R, ms)) : 0);
+    $('#st-acc').textContent = EDU.fmt(TYPE.shown(R, TYPE.accuracy(R))) + '%';
     var e = $('#st-err');
     e.textContent = EDU.fmt(R.errors);
     e.classList.toggle('bad', R.errors > 0);
@@ -367,7 +286,7 @@
     stopTick();
     tick = setInterval(function () {
       if (!R || R.done) return stopTick();
-      if (R.cfg.limit && elapsed() >= R.cfg.limit * 1000) { commit(R.st); finish('time'); return; }
+      if (R.cfg.limit && elapsed() >= R.cfg.limit * 1000) { TYPE.commit(R, R.st); finish('time'); return; }
       updateStats();
     }, 250);
   }
@@ -387,8 +306,8 @@
     R.end = reason === 'time' ? R.start + R.cfg.limit * 1000 : now;
     R.done = true; R.reason = reason;
     stopTick();
-    var ms = R.end - R.start, acc = accuracy();
-    var res = { speed: Math.round(speedNow(ms)), acc: acc, accShown: accShown(acc), errors: R.errors, ms: ms, correct: correctCount(), stars: null, best: false };
+    var ms = R.end - R.start, acc = TYPE.accuracy(R);
+    var res = { speed: Math.round(TYPE.speed(R, ms)), acc: acc, accShown: TYPE.shown(R, acc), errors: R.errors, ms: ms, correct: TYPE.correct(R), stars: null, best: false };
     var cfg = R.cfg;
     if (cfg.mode === 'lesson') {
       var L = lessonById(cfg.lessonId), p = obj(S.prog[cfg.lessonId]);
@@ -545,10 +464,11 @@
   function restart() { if (R) startRun(R.cfg); }
 
   /* ---------------------------------------------------------------- tabs */
-  var TABS = ['lessons', 'free', 'lang', 'progress'];
-  function setTab(tab) {
+  var TABS = ['lessons', 'free', 'lang', 'progress'], part = null;
+  /* byAddress: the tab the visitor had chosen before stays remembered */
+  function setTab(tab, byAddress) {
     if (TABS.indexOf(tab) < 0) tab = 'lessons';
-    S.tab = tab; store.set('tab', tab);
+    S.tab = tab; if (!byAddress) { store.set('tab', tab); if (part) part.leave(tab); }
     leaveTrainer();
     $$('#tabs [role="tab"]').forEach(function (b) {
       var on = b.dataset.tab === tab;
@@ -864,5 +784,6 @@
     else renderPanel(S.tab);
   });
   renderStatic();
-  setTab(S.tab);
+  setTab(S.tab, true);
+  part = EDU.part({ lessons: 'lessons', practice: 'free', language: 'lang', progress: 'progress' }, function (name) { setTab(name, true); });        /* a part by its address */
 })();

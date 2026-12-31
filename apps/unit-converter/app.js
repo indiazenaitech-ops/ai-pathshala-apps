@@ -16,7 +16,7 @@
     return { tab: 'convert', cat: 'length', pairs: {}, vals: {}, num: '12345678', digits: 8, quiz: false, revealed: false,
       pr: freshPr(), ws: { items: [], show: false } };
   }
-  var state = freshState();
+  var state = freshState(), part = null;
   (function load() {
     var tab = store.get('tab', 'convert');
     state.tab = TABS.indexOf(tab) >= 0 ? tab : 'convert';
@@ -46,6 +46,7 @@
   function save() {
     store.set('tab', state.tab); store.set('cat', state.cat); store.set('pairs', state.pairs);
     store.set('vals', state.vals); store.set('num', state.num); store.set('digits', state.digits); store.set('quiz', state.quiz);
+    if (part) part.leave();        /* the converter has the visitor's own numbers now: a reload shows them */
   }
   function savePr() { store.set('pr', state.pr); store.set('ws', state.ws); }
   /* A stored practice question must point to real units and hold finite numbers. */
@@ -319,6 +320,10 @@
     var res = $('#result');
     res.textContent = '';
     res.appendChild(el('span', { class: 'math no-i18n', id: 'result-math', text: lastResult }));
+    /* a number of feet also in feet and inches: 5.58 ft is 5 ft 7 in, not 5 ft 58 in */
+    var ft = cat.id !== 'length' ? null : dst.id === 'ft' ? dst : src.id === 'ft' ? src : null, feet = ft === null ? 0 : ft === dst ? r : v;
+    var both = feet > 0 && feet < 1000 ? window.UC_FEET.split(feet * ft.f, 1) : null;
+    if (both && (both.ft || both.in) && Math.abs(feet - Math.round(feet)) > 1e-9) res.appendChild(el('span', { class: 'math no-i18n', id: 'result-feet', text: '= ' + both.ft + ' ft ' + both.in + ' in' }));
     var fac = $('#factor');
     fac.textContent = '';
     ex.factor.forEach(function (line) { fac.appendChild(el('span', { class: 'math no-i18n', text: line })); });
@@ -406,7 +411,7 @@
     });
     store.set('tab', state.tab);
   }
-  TABS.forEach(function (n) { $('#tab-' + n).addEventListener('click', function () { setTab(n); }); });
+  TABS.forEach(function (n) { $('#tab-' + n).addEventListener('click', function () { setTab(n); if (part) part.leave(n); }); });
   /* Arrow keys move between tabs (mirrored for right-to-left Urdu); Home / End jump to the ends. */
   $('.uc-tabs').addEventListener('keydown', function (e) {
     var i = TABS.indexOf(state.tab), rtl = document.documentElement.dir === 'rtl';
@@ -771,4 +776,14 @@
   }
   EDU.onLang(function () { renderCats(); renderConverter(); renderNumCtrls(); renderNumbers(); renderPractice(); });
   renderAll();
+  /* a part by its address. #height = the converter with cm to feet; that is only lent: nothing is saved until the visitor changes something there */
+  part = EDU.part({ height: 'height', numbers: 'numbers', practice: 'practice' }, function (name) {
+    if (name === 'height') {
+      state.cat = 'length';
+      /* cm to feet with the visitor's own height stays as it is */
+      if (String(state.pairs.length) !== 'cm,ft' || !(state.vals.length && state.vals.length.v)) { state.pairs = Object.assign({}, state.pairs, { length: ['cm', 'ft'] }); state.vals = Object.assign({}, state.vals, { length: { v: '170', side: 'a' } }); }
+      renderConverter();
+    }
+    setTab(name === 'height' ? 'convert' : name);
+  });
 })();

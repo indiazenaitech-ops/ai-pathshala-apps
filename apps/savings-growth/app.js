@@ -3,7 +3,7 @@
   'use strict';
   const S = window.SAVE, store = EDU.store('savings-growth'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), MODES = ['cmp', 'ssy', 'ppf'], ICON = { cmp: '⚖️', sip: '🌱', rd: '🗓️', ppf: '📘', ssy: '👧🏽' };
   EDU.init({ slug: 'savings-growth', title: 'app_title', waKey: 'shell_wa_tool' });
-  if (EDU.abroad) return window.SAVE_WORLD.start();        /* another tool outside India: world.js */
+  if (EDU.abroad) { window.SAVE_WORLD.start(); EDU.part({ cd: 1 }, window.SAVE_WORLD.cd); return; }        /* another tool outside India: world.js; #cd = one deposit (certificate of deposit) */
   const rs = (n) => '\u2066₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(n)) + '\u2069';
   /* amounts are kept by kind (monthly, yearly), rates by way of saving */
   const D = { mode: 'cmp', m: 5000, y: 60000, r_sip: 12, r_rd: 6.7, r_ppf: 7.1, r_ssy: 8.2, years: 15, py: 15, infl: 5, pm: false }, saved = store.get('p', null) || {}, P = {};

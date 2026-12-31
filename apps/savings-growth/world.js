@@ -1,6 +1,6 @@
 /* Outside India this tool is a compound interest calculator: a start amount, monthly deposits, daily to yearly compounding, up to three rates
    side by side. No Indian schemes. Its sums, its texts (English in every language) and its page are all in this file; app.js hands over to it.
-   Kept apart from the Indian entries, per currency: EDU.store('savings-growth') 'w_USD' ... */
+   Kept apart from the Indian entries, per currency: EDU.store('savings-growth') 'w_USD' ...; opened as savings-growth/#cd (one deposit, the rate as an APY) it keeps its numbers in 'w_USD_cd', so what stood here before stays as it was. */
 (function (root) {
   'use strict';
   /* p: { start, add (every month), rate (% a year), per (times a year interest is added: 365, 12, 4, 1), years, early (deposit on the first day of the month) }
@@ -40,12 +40,16 @@
   $('cmp').remove(); $('note').textContent = TX.taxes; $('gain').parentNode.after(el('p', { class: 'muted', id: 'real' }));
 
   root.SAVE_WORLD.start = function () {
-    const t = EDU.t, store = EDU.store('savings-growth'), KEY = 'w_' + EDU.region.cur, dec = EDU.region.d ? 2 : 0;
+    const t = EDU.t, store = EDU.store('savings-growth'), dec = EDU.region.d ? 2 : 0; let KEY = 'w_' + EDU.region.cur;
     const nf = (n, d) => new Intl.NumberFormat(EDU.tag, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).format(n), cash = (n) => EDU.cur + nf(n, n < 1e7 ? dec : 0), whole = (n) => EDU.cur + nf(Math.round(n)), coin = (n) => Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec), pct = (n) => new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: 2 }).format(n);
     /* "10,000", "$10,000", "5%", where people write 12,50 also that; '' = nothing typed */
     const read = (s, money) => { s = String(s).split(EDU.region.s).join('').replace(/[\s'’\u00a0%]/g, ''); if (!s) return NaN; if (money && EDU.region.k && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); if (!s.includes('.') && /^\d+,\d{1,2}$/.test(s) && (EDU.region.k || /^0,/.test(s))) s = s.replace(',', '.'); s = s.replace(/,/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN; };
-    const D = { start: EDU.sample(200000), add: EDU.sample(4000), rate: 5, per: 12, years: 10, early: 0, infl: 2, b: '', c: '' }, saved = store.get(KEY, null) || {}, P = {};
-    Object.keys(D).forEach((k) => { const v = saved[k]; P[k] = k === 'per' ? ([365, 12, 4, 1].includes(v) ? v : 12) : k === 'early' ? (v ? 1 : 0) : v === '' || (typeof v === 'number' && Number.isFinite(v) && v >= 0) ? v : D[k]; });
+    const P = {};
+    function load(more) {
+      const D = Object.assign({ start: EDU.sample(200000), add: EDU.sample(4000), rate: 5, per: 12, years: 10, early: 0, infl: 2, b: '', c: '' }, more), saved = store.get(KEY, null) || {};
+      Object.keys(D).forEach((k) => { const v = saved[k]; P[k] = k === 'per' ? ([365, 12, 4, 1].includes(v) ? v : D.per) : k === 'early' ? (v ? 1 : 0) : v === '' || (typeof v === 'number' && Number.isFinite(v) && v >= 0) ? v : D[k]; });
+    }
+    load();
 
     /* ---------- the form ---------- */
     const val = (k) => (P[k] === '' ? NaN : P[k]);
@@ -56,8 +60,11 @@
       const set = () => { if (s) s.value = String(P[k] || 0); }; i.value = show(); set(); i.oninput = () => { const n = read(i.value, money); P[k] = Number.isNaN(n) ? '' : n; set(); draw(); }; i.onchange = () => { if (P[k] !== '') i.value = show(); }; return f;
     }
     function pick(k, list) { const s = el('select', { id: 'f-' + k }); list.forEach(([v, x]) => s.append(el('option', { value: String(v), text: x }))); s.value = String(P[k]); s.onchange = () => { P[k] = Number(s.value); draw(); }; return el('label', { class: 'field' }, el('span', { text: TX[k] }), s); }
-    $('fields').replaceChildren(box('start', EDU.sample(2000000), EDU.sample(10000)), box('add', EDU.sample(40000), EDU.sample(500)), box('rate', 15, 0.05), box('years', 50, 1, 1), pick('per', [365, 12, 4, 1].map((n) => [n, TX[n]])));
-    $('w-set').append(pick('early', [[0, TX.last], [1, TX.first]]), box('infl', 10, 0.5)); $('w-rates').append(box('b'), box('c'));
+    function form() {
+      $('fields').replaceChildren(box('start', EDU.sample(2000000), EDU.sample(10000)), box('add', EDU.sample(40000), EDU.sample(500)), box('rate', 15, 0.05), box('years', 50, 1, 1), pick('per', [365, 12, 4, 1].map((n) => [n, TX[n]])));
+      $('w-set').replaceChildren(pick('early', [[0, TX.last], [1, TX.first]]), box('infl', 10, 0.5)); $('w-rates').replaceChildren(box('b'), box('c'));
+    }
+    form();
     $('btn-wa').before(el('button', { class: 'btn', type: 'button', id: 'btn-csv', text: TX.csv, onclick: csv }));
 
     /* ---------- the answer ---------- */
@@ -80,5 +87,7 @@
     /* where people write 12,50 their spreadsheet wants ; between the columns */
     function csv() { const k = EDU.region.k, n = (x) => { const s = x.toFixed(dec); return k ? s.replace('.', ',') : s; }; EDU.download('compound-interest.csv', '\ufeff' + [[t('th_y'), t('paid'), t('gain'), TX.bal]].concat(R.rows.map((x) => [x.y, n(x.paid), n(x.value - x.paid), n(x.value)])).map((r) => r.join(k ? ';' : ',')).join('\r\n') + '\r\n', 'text/csv'); }
     $('btn-print').onclick = () => window.print(); EDU.onLang(() => draw()); draw(); root.__appTest = { p: () => P, r: () => R };
+    /* savings-growth/#cd: one deposit, nothing every month, a yearly rate that already includes the compounding */
+    root.SAVE_WORLD.cd = () => { KEY = 'w_' + EDU.region.cur + '_cd'; load({ add: 0, rate: 4, per: 1, years: 5 }); form(); draw(); };
   };
 })(typeof window === 'undefined' ? globalThis : window);

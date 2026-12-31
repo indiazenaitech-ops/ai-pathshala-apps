@@ -27,6 +27,17 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   await page.fill('#in-a', '3.048');
   expect(num(await val('#in-b')) === 10, '3.048 m = 10 ft, got ' + await val('#in-b'));
   expect((await txt('#steps')).includes('÷ 0.3048'), 'm → ft divides by 0.3048: ' + await txt('#steps'));
+  expect(await page.locator('#result-feet').count() === 0, 'whole feet need no line in feet and inches');
+  /* a height also in feet and inches: the inches are rounded first, then 12 of them become a foot */
+  await setup('length', 'cm', 'ft');
+  for (const [cm, says] of [['170', '= 5 ft 6.9 in'], ['182.5', '= 5 ft 11.9 in'], ['182.8', '= 6 ft 0 in'], ['183', '= 6 ft 0 in'], ['152.4', null], ['30', '= 0 ft 11.8 in'], ['0.0001', null]]) {
+    await page.fill('#in-a', cm);
+    expect((await page.locator('#result-feet').count() ? await txt('#result-feet') : null) === says, cm + ' cm in feet and inches: ' + (await page.locator('#result-feet').count() ? await txt('#result-feet') : 'no line') + ', expected ' + says);
+  }
+  await page.fill('#in-b', '5.5');
+  expect((await txt('#result-feet')) === '= 5 ft 6 in', '5.5 ft is 5 ft 6 in: ' + await txt('#result-feet'));
+  await setup('length', 'cm', 'in');
+  expect(await page.locator('#result-feet').count() === 0, 'only where feet are asked for');
 
   /* ---------- temperature formulas + absolute zero ---------- */
   await setup('temp', 'c', 'f');

@@ -66,8 +66,8 @@
   /* ---------- the picture of the moon ---------- */
   const NS = 'http://www.w3.org/2000/svg', svg = (n, a) => { const e = document.createElementNS(NS, n); Object.keys(a).forEach((k) => e.setAttribute(k, a[k])); return e; };
   function moon(ms) {
-    const a = R.mod(R.apart(ms), 360), b = a > 180 ? 360 - a : a, rx = Math.abs(Math.cos(b * Math.PI / 180)) * 40, left = (a > 180) !== (P.lat < 0), s = svg('svg', { viewBox: '-44 -44 88 88', class: 'moon', 'aria-hidden': 'true' });
-    s.append(svg('circle', { r: 41, class: 'rim' }), svg('path', { class: 'lit', d: 'M0 -40 A40 40 0 0 1 0 40 A' + rx.toFixed(2) + ' 40 0 0 ' + (b < 90 ? 0 : 1) + ' 0 -40 Z', transform: left ? 'scale(-1 1)' : 'scale(1 1)' })); return s;
+    const f = R.face(ms, P.lat < 0), s = svg('svg', { viewBox: '-44 -44 88 88', class: 'moon', 'aria-hidden': 'true' });
+    s.append(svg('circle', { r: 41, class: 'rim' }), svg('path', { class: 'lit', d: f.d, transform: f.left ? 'scale(-1 1)' : 'scale(1 1)' })); return s;
   }
 
   /* ---------- one day ---------- */
@@ -232,5 +232,6 @@
   $('b-ics').onclick = () => { EDU.download('tithi.ics', birthFile(), 'text/calendar'); EDU.toast(t('ics_ok'), 5000); }; $('b-copy').onclick = () => EDU.copy(bMessage());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   EDU.onLang(all); P = place(); form(); $('p-size').value = size(); all(); setInterval(() => { if (!document.hidden) tick(); }, 15000);
+  EDU.part({ today: 'v_today', month: 'v_month', birthday: 'v_tithi' });        /* a part by its address */
   window.__appTest = { s: () => S, place: () => P, n0: () => n0, sel: () => sel, way, message, bMessage, yearFile, birthFile, birth, sheet, paper, go: (y, m, z) => { mon = { y, m }; S.paper = z || ''; month(); paper(); }, draw, tick, tithiName, title, search: (q) => search(q, P.cc).l.map((x) => x.id) };
 })();

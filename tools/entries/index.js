@@ -1,7 +1,7 @@
 /* Pages for one question each: quick/<id>/ on both sites, /<lang>/quick/<id>/ in the Indian languages, and quick/ = the list of them.
    A page answers the question by itself: a small tool that works on the page (HTML: widgets.js here, script: shared/entries.js, look: shared/entries.css), a worked example, own text, real questions, and a button into the full tool at the right part (EDU.part in shared/edu.js).
    The sums of the small tools and of the examples come from the engine files of the tools (apps/<tool>/engine.js ...): nothing is worked out twice.
-   Texts: texts.json, all in one file: T[language][id]; T.world[id] = what is different on toolsforeveryone.ai (English, the rest comes from T.en).
+   Texts: texts.json, all in one file: T[language][id]; T.world[id] = what is different on toolsforeveryone.ai (English, the rest comes from T.en). The four long texts per language of the typing test: typing.json.
    Used by tools/build_entries.js (Indian site), tools/build_world_site.js (world site), seo.js (link under a tool), build_hubs.js and world/topic_page.js (links on topic pages), build_catalog.js (sitemap), world/index.js (hreflang).
    A new page: a line in PAGES, a widget, its texts in all languages, then node tools/build_all.js and node tools/tests/_entries.check.js. No page that only repeats a tool, and no second page for another number of the same question. */
 'use strict';
@@ -16,8 +16,17 @@ const PAGES = [
   { id: 'coin-toss', app: 'flip-coin-roll-dice', part: 'coin', icon: '🪙', color: '--c4', on: 'both', topics: ['games', 'for-home'], js: ['apps/flip-coin-roll-dice/engine.js'] },
   { id: 'random-number-generator', app: 'flip-coin-roll-dice', part: 'number', icon: '🔢', color: '--c7', on: 'both', topics: ['games', 'maths-tools', 'teacher-tools'], js: ['apps/flip-coin-roll-dice/engine.js'] },
   { id: 'ratio-calculator', app: 'hcf-lcm-factors', part: 'ratio', icon: '➗', color: '--c3', on: 'both', topics: ['maths-tools', 'calculators', 'for-students'], js: ['apps/hcf-lcm-factors/engine.js'] },
+  { id: 'roman-numerals', app: 'number-to-words', part: 'roman', icon: '🏛️', color: '--c5', on: 'both', topics: ['maths-tools', 'for-students', 'teacher-tools'], js: ['apps/number-to-words/engine.js'] },
+  { id: 'cm-to-feet-and-inches', app: 'unit-converter', part: 'height', icon: '📏', color: '--c2', on: 'both', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/unit-converter/units.js'] },
+  { id: 'islamic-date-today', app: 'prayer-times', part: 'today', icon: '🌙', color: '--c7', on: 'both', topics: ['everyday-tools', 'planners', 'for-home', 'time-tools'], js: ['apps/prayer-times/data.js', 'apps/prayer-times/engine.js'] },
+  { id: 'moon-phase-today', app: 'tithi-panchang', part: 'today', icon: '🌔', color: '--c5', on: 'both', topics: ['planners', 'for-home', 'printables', 'everyday-tools'], js: ['apps/tithi-panchang/engine.js'] },
+  { id: 'typing-speed-test', app: 'typing-tutor', part: 'practice', icon: '⌨️', color: '--c1', on: 'both', topics: ['typing-tools', 'for-students', 'for-office', 'exam-forms'], js: ['apps/typing-tutor/engine.js'] },
+  { id: 'jpg-to-pdf', app: 'pdf-compress-convert', part: 'jpg-to-pdf', icon: '📄', color: '--c6', on: 'both', topics: ['pdf-tools', 'exam-forms', 'photo-tools', 'for-office'], js: ['apps/pdf-compress-convert/layout.js', 'apps/pdf-compress-convert/kit.js'] },
+  { id: 'remove-password-from-pdf', app: 'pdf-compress-convert', part: 'unlock', icon: '🔓', color: '--c4', on: 'both', topics: ['pdf-tools', 'for-office', 'everyday-tools'], js: ['apps/pdf-compress-convert/layout.js', 'apps/pdf-compress-convert/kit.js'] },
   { id: 'heic-to-jpg', app: 'image-compressor', part: 'heic', icon: '🖼️', color: '--c6', on: 'both', topics: ['photo-tools', 'exam-forms'], js: ['apps/image-compressor/heic.js'] },
   { id: 'tip-calculator', app: 'split-bill', part: 'tip', icon: '🍽️', color: '--c4', on: 'world', topics: ['calculators', 'everyday-tools', 'money-calculators'], js: ['apps/split-bill/engine.js'] },
+  { id: 'cd-calculator', app: 'savings-growth', part: 'cd', icon: '🏦', color: '--c2', on: 'world', topics: ['calculators', 'money-calculators'], js: ['apps/savings-growth/engine.js'] },
+  { id: 'fd-calculator', app: 'emi-savings-calculator', part: 'fd', icon: '🏦', color: '--c2', on: 'in', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/emi-savings-calculator/engine.js'] },
   { id: 'sip-calculator', app: 'emi-savings-calculator', part: 'sip', icon: '🌱', color: '--c4', on: 'in', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/emi-savings-calculator/engine.js'] },
   { id: 'aadhaar-pan-front-back-one-page', app: 'pdf-compress-convert', part: 'id-card', icon: '🪪', color: '--c5', on: 'in', topics: ['pdf-tools', 'exam-forms', 'for-office'], js: ['apps/pdf-compress-convert/layout.js'] }
 ];
