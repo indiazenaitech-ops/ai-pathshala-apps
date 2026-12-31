@@ -247,4 +247,6 @@ module.exports = {
   'mic-camera-test': 'Mic Test, Webcam Test and Keyboard Tester Online',
   'citation-maker': 'Citation Generator: APA, MLA, Chicago, Harvard, IEEE',
   'photo-date-stamp': 'Add Date, Time and GPS Location to Photos: Many at Once',
+  'jigsaw-puzzle': 'Jigsaw Puzzle Maker: Your Own Photo or a Daily Picture',
+  'mp3-converter': 'MP4 to MP3 Converter: Video to Audio, WAV, M4A, 50 Files',
 };

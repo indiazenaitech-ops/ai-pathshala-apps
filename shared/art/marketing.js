@@ -143,3 +143,13 @@ EDU_ART.add({ 'video-cutter': function (g) {
   g.at(-.62, -.42, .5, .8, function () { var o = g.mix(.42, .06, shut);
     [1, -1].forEach(function (s) { g.at(0, 0, s * o, 1, function () { g.line(0, 0, .34, 0, { w: .05 }).line(0, 0, -.17, 0, { w: .045 }).ring(-.26, s * .06, .085, { w: .045 }); }); }); g.disc(0, 0, .035, {}); });
 } });
+/* a film picture between the ear cups of a pair of headphones: it folds away to a line, and its sound rises out of that line and dances */
+EDU_ART.add({ 'mp3-converter': function (g) {
+  var u = g.loop(7.4), k = g.ease(Math.max(0, Math.min(1, (u - .12) / .16))) * (1 - g.ease(Math.max(0, Math.min(1, (u - .84) / .13)))), y = .34, film = 1 - Math.min(1, k * 2), snd = Math.max(0, k * 2 - 1), i, h, beat = .5 + .5 * g.wave(1.3);
+  g.arc(0, .06, .76, Math.PI * 1.02, Math.PI * 1.98, { w: .07 });
+  [-1, 1].forEach(function (s) { g.box(s * .77, y, .2, .62, .09, { w: .05, fill: .2 + .5 * snd * beat }); });
+  if (film > .02) { h = .78 * film; g.box(0, y, 1.14, h, .05 * film, { w: .05, fill: .1 });
+    for (i = 0; i < 5; i++) [-1, 1].forEach(function (s) { g.box(-.42 + i * .21, y + s * h * .37, .09, .07 * film, .01, { w: .02, a: .7, fill: .4 }); });
+    g.poly(-.12, y - .17 * film, .18, y, -.12, y + .17 * film, { hi: 1, w: .045, fill: .7 }, true); }
+  if (k > .3) for (i = 0; i < 7; i++) { h = snd * (.07 + (.1 + .06 * ((i * 3 + 1) % 4)) * (.45 + .55 * Math.abs(g.wave(.95 + (i % 3) * .31, i * .27)))) + .012; h *= 1 + .55 * Math.cos((i - 3) * .5) * snd; g.line(-.45 + i * .15, y - h, -.45 + i * .15, y + h, { hi: 1, w: .075 }); }
+} });

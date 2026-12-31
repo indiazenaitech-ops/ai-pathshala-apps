@@ -339,3 +339,21 @@ EDU_ART.add({
     g.disc(0, sy + .06, .1, { w: 0, fill: 1, hi: 1 }).disc(0, sy - .06, .06, { w: 0, fill: 1, hi: 1 });
   }
 });
+/* Jigsaw Puzzle from Your Photo: three pieces of a photo (sun and hills) lie together, the last one floats in, turns and snaps into its place. */
+EDU_ART.add({
+  'jigsaw-puzzle': function (g) {
+    var S = .82, u = g.loop(7), come = g.ease((u - .04) / .3), go = g.ease((u - .86) / .1), snap = g.ease((u - .33) * 16) * (1 - g.ease((u - .4) * 5)), k = come * (1 - go);
+    /* one side of a piece from (x, y) to (x + dx, y + dy); s: the knob to the left (1), to the right (-1), or a plain side (0) */
+    var side = function (p, x, y, dx, dy, s) {
+      if (s) for (var i = 0; i <= 14; i++) { var a = -.522 - 5.239 * i / 14, t = .5 + .15 * Math.sin(a), h = (.13 - .15 * Math.cos(a)) * s; p.push(x + dx * t + dy * h, y + dy * t - dx * h); }
+      p.push(x + dx, y + dy);
+    };
+    var shape = function (x, y, a, b, c, d) { var p = [x, y]; side(p, x, y, S, 0, a); side(p, x + S, y, 0, S, b); side(p, x + S, y + S, -S, 0, c); side(p, x, y + S, 0, -S, d); return p; };
+    var photo = function (o) { g.disc(-.53, -.52, .14, { hi: 1, a: o }); g.line(-.84, .3, -.42, -.1, -.1, .24, .28, -.34, .84, .3, { w: .04, a: o }); g.curve(function (v) { return [-.84 + 1.68 * v, .56 + .07 * Math.sin(v * 9)]; }, { w: .03, a: .7 * o }); };
+    var draw = function (p, o) { g.path(p, true).done(o); g.x.save(); g.path(p, true); g.x.clip(); photo(o.pic || .75); g.x.restore(); };
+    var A = shape(-S, -S, 0, 1, -1, 0), B = shape(0, -S, 0, 0, 1, -1), C = shape(-S, 0, 1, -1, 0, 0), D = shape(0, 0, -1, 0, 0, 1);
+    [A, B, C].forEach(function (p) { draw(p, { w: .038, fill: .08 + .24 * snap }); });
+    /* the piece on its way: from the lower right, a little turned, larger in the hand */
+    var c = S / 2, lift = 1 - k; g.at(c + .06 * lift, c + .06 * lift, .5 * lift, 1 - .16 * lift, function () { g.x.translate(-c, -c); var x = g.x; x.save(); if (k < .98) { g.path(D, true); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 1; x.fill(); x.globalCompositeOperation = g.light ? 'source-over' : 'lighter'; } x.restore(); draw(D, { w: .05, hi: 1, fill: .12 + .3 * snap, pic: .95 }); });
+  }
+});
