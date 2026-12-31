@@ -120,7 +120,7 @@
     var step = x < 10 ? (REGION.d ? 0.5 : 1) : Math.pow(10, Math.floor(Math.log(x) / Math.LN10 + 1e-9) - 1); return n ? Math.max(step, Math.round(x / step) * step) : 0;
   }
   /* English texts abroad: our name there, "Grade 7" for "Class 7", first names and shops everybody knows in the examples */
-  var NAMES = { Aarav: 'Liam', Ananya: 'Sofia', Priya: 'Emma', Rohan: 'Noah', Arjun: 'Lucas', Ramesh: 'Daniel', Suresh: 'Peter', Kumar: 'Fisher', Sharma: 'Baker', Gupta: 'Cook', Verma: 'Miller', Mehta: 'Carter', Patel: 'Porter', Iyer: 'Hughes', Nair: 'Turner', Rahul: 'Oliver', Meera: 'Clara', Sneha: 'Hannah', Kavya: 'Alice', Vikram: 'Victor' }, NAMERX = new RegExp('\\b(' + Object.keys(NAMES).join('|') + ')\\b', 'g');
+  var NAMES = { Aarav: 'Liam', Ananya: 'Sofia', Priya: 'Emma', Rohan: 'Noah', Arjun: 'Lucas', Ramesh: 'Daniel', Suresh: 'Peter', Kumar: 'Fisher', Sharma: 'Baker', Gupta: 'Cook', Verma: 'Miller', Mehta: 'Carter', Patel: 'Porter', Iyer: 'Hughes', Nair: 'Turner', Rahul: 'Oliver', Meera: 'Clara', Sneha: 'Hannah', Kavya: 'Alice', Vikram: 'Victor' }, NAMERX = new RegExp('\\b(' + Object.keys(NAMES).join('|') + ')\\b(?! Samvat)', 'g');
   function plainAbroad(v) {
     return v.replace(/AI Pathshala/g, WORLD.name).replace(/\bClass(es)? (?=\d)/g, function (m, many) { return many ? 'Grades ' : 'Grade '; }).replace(NAMERX, function (n) { return NAMES[n]; });
   }

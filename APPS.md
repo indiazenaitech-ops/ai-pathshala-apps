@@ -1,4 +1,4 @@
-# App list (245)
+# App list (249)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -71,6 +71,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔀 | [Flowchart & Algorithm Lab](https://apnipathshala.ai/apps/flowchart-maker/) | coding | 6-12 | Build a program from blocks and see it as a flowchart, pseudocode and Python at once. Run it step by step with a dry-run table. |
 | 💡 | [Logic Gates Lab](https://apnipathshala.ai/apps/logic-gates/) | coding | 8-12 | Play with AND, OR, NOT, NAND, NOR, XOR gates, turn Boolean expressions into truth tables and circuits, and build adders. CBSE Class 11. |
 | 🧭 | [Maze Solver (Search)](https://apnipathshala.ai/apps/pathfinding-visualizer/) | coding | 8-12 | Draw walls and mud, then watch BFS, DFS, Dijkstra, Greedy and A* find a path. Compare cells explored, steps and cost. |
+| 📻 | [Morse Code & Binary Translator](https://apnipathshala.ai/apps/morse-code/) | coding | 6-12 | Turn text into Morse code and back, hear it, tap it and learn it step by step. Also text to binary and hex, and back again. |
 | 🔢 | [Number System Converter](https://apnipathshala.ai/apps/number-systems/) | coding | 6-12 | Binary, octal, decimal and hex with step-by-step working, 8-bit switches, binary addition and a Unicode / UTF-8 explorer. |
 | 🐍 | [Python Playground](https://apnipathshala.ai/apps/python-playground/) | coding | 8-12 | Write and run real Python in the browser: CBSE Class 11–12 examples, input(), pandas and charts. No install. |
 | 📶 | [Sorting Algorithms Visualizer](https://apnipathshala.ai/apps/sorting-visualizer/) | coding | 9-12 | Watch bubble, selection, insertion, merge and quick sort step by step with Python code, counters and a side-by-side race. |
@@ -176,6 +177,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🖼️ | [Photo Collage Maker](https://apnipathshala.ai/apps/photo-collage-maker/) | everyday | all | Join 2 to 9 photos into one picture: grids, strips, square, story or A4, with a caption. PNG or JPG. Photos never leave your device. |
 | 🪴 | [Plant Care Diary](https://apnipathshala.ai/apps/plant-care/) | everyday | all | Free plant diary: which pots to check today and when each was last watered. It learns how fast each plant dries. Works offline. |
 | 🕌 | [Prayer Times & Ramadan Calendar](https://apnipathshala.ai/apps/prayer-times/) | everyday | all | Namaz times for any town, time left until the next prayer, Ramadan 2027 timetable with sehri and iftar to print, Qibla, Hijri date. |
+| 🧸 | [Pregnancy Due Date Calculator](https://apnipathshala.ai/apps/due-date-calculator/) | everyday | all | Due date and weeks pregnant today, from the last period, conception, IVF or a scan. Week calendar to print. Nothing leaves your device. |
 | 🗓️ | [Printable Calendar Maker](https://apnipathshala.ai/apps/printable-calendar-maker/) | everyday | all | Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays, in 12 languages. |
 | 📔 | [Private Diary](https://apnipathshala.ai/apps/private-diary/) | everyday | all | Daily diary with mood calendar and a real password lock. Stays on your device: no account, search, backup, print. In 12 languages. |
 | 🌸 | [Private Period Calendar](https://apnipathshala.ai/apps/period-calendar/) | everyday | all | Free period calendar that stays on your phone: mark your days and see when the next period may come. No account needed. |
@@ -194,6 +196,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎟️ | [Tambola Tickets & Caller](https://apnipathshala.ai/apps/tambola-housie/) | everyday | all | Print valid Tambola (Housie) tickets, call numbers 1–90 aloud on a big screen and check every claim. Free, offline. |
 | ✍️ | [Text to Handwriting](https://apnipathshala.ai/apps/text-to-handwriting/) | everyday | all | Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline. |
 | 🔤 | [Text Tools: Clean & Compare](https://apnipathshala.ai/apps/text-tools/) | everyday | all | Change case, remove extra spaces and duplicate lines, sort, find and replace, extract e-mails and mobile numbers, and compare two texts. |
+| 🌕 | [Tithi & Panchang Calendar](https://apnipathshala.ai/apps/tithi-panchang/) | everyday | all | Today's tithi and panchang for any town with end times, Ekadashi, Purnima and Amavasya dates, a month to print, birthday by tithi. |
 | ✅ | [To-Do List](https://apnipathshala.ai/apps/todo-list/) | everyday | all | Free to-do list for home, study and work: day, person and repeat for each task. Send lists on WhatsApp. No sign-up, works offline. |
 | 🏆 | [Tournament Fixture Maker](https://apnipathshala.ai/apps/tournament-fixtures/) | everyday | all | Free fixture maker for cricket, kabaddi, badminton or carrom: knockout draw or league, dates, scores and points table. |
 | 🎙️ | [Voice Note to Text](https://apnipathshala.ai/apps/voice-to-text/) | everyday | all | Turn voice notes, recordings and videos into text and subtitles (SRT) with on-device AI. Your audio is not uploaded. |
@@ -236,6 +239,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📝 | [Score Sheet for Cards & Games](https://apnipathshala.ai/apps/score-sheet/) | games | all | Free score sheet for rummy 101 and 201 and any card or board game: totals, who is out, who deals, winner. No ads, works offline. |
 | 🐍 | [Snakes & Ladders](https://apnipathshala.ai/apps/snakes-ladders/) | games | all | Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads. |
 | 🃏 | [Solitaire](https://apnipathshala.ai/apps/solitaire/) | games | all | Classic Klondike Solitaire with big cards. Every deal can be won. Hints, undo and a daily puzzle. No ads, works offline. |
+| 🕷️ | [Spider Solitaire & FreeCell](https://apnipathshala.ai/apps/spider-freecell/) | games | all | Spider with 1, 2 or 4 suits and FreeCell, with big clear cards. Every deal can be won. Hints, undo, a daily puzzle. No ads, works offline. |
 | 🔢 | [Sudoku](https://apnipathshala.ai/apps/sudoku/) | games | all | Ad-free Sudoku in 9×9, 6×6 and 4×4: real difficulty levels, a daily puzzle, notes, hints that explain each step and printable puzzles. |
 | ⭕ | [Tic-Tac-Toe & More](https://apnipathshala.ai/apps/pen-paper-games/) | games | all | Tic-Tac-Toe, Four in a Row, Dots and Boxes and Bulls and Cows: play a friend or a fair computer and see how it thinks. Works offline. |
 | 🀄 | [Tile Pairs](https://apnipathshala.ai/apps/tile-pairs/) | games | all | Mahjong-style tile matching with big Indian pictures: clear the board pair by pair. No ads, no timer, new daily puzzle, works offline. |

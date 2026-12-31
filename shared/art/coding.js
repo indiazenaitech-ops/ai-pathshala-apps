@@ -61,3 +61,23 @@ EDU_ART.add({
     g.line(x, -.48, x, .78, { hi: 1, w: .045 }).disc(x, .15, .075, { hi: 1 });
   }
 });
+EDU_ART.add({
+  'morse-code': function (g) {
+    /* a telegraph key sends SOS: each press leaves a dot or a dash on the paper tape, and the letters appear below it */
+    var s = g.loop(8) * 8, u = (s - .35) / .2, out = 1 - g.ease((s - 7.2) / .6), code = '... --- ...', x = 0, on = 0, done = [0, 0, 0], k = 0, i, L, a, px;
+    g.box(0, -.62, 1.8, .36, .06, { fill: .1, w: .04 });
+    for (i = 0; i < code.length; i++) {
+      if (code[i] === ' ') { done[k++] = g.ease((u - x + 1) / 2); x += 2; continue; }
+      L = code[i] === '-' ? 3 : 1; a = Math.max(0, Math.min(1, (u - x) / L)); if (u >= x && u < x + L) on = 1;
+      if (a > 0) { px = -.79 + x * .0585; if (L === 1) g.disc(px + .029, -.62, .034, { hi: 1, a: out }); else g.line(px + .03, -.62, px + .03 + .116 * a, -.62, { hi: 1, w: .066, a: out }); }
+      x += L + 1;
+    }
+    done[2] = g.ease((u - x + 1) / 2);
+    ['S', 'O', 'S'].forEach(function (c, j) { if (done[j] * out > .01) g.text(c, [-.57, 0, .57][j], -.2, .34, { a: done[j] * out }); });
+    /* the key: base, pivot, lever with its knob; it tilts by a few degrees */
+    var dip = 0; if (on) dip = 1; else { x = 0; for (i = 0; i < code.length; i++) { if (code[i] === ' ') { x += 2; continue; } L = code[i] === '-' ? 3 : 1; if (u >= x + L && u < x + L + .5) dip = 1 - (u - x - L) / .5; if (u < x && u > x - .3) dip = Math.max(dip, 1 - (x - u) / .3); x += L + 1; } }
+    var y = .1 * dip; g.line(-.86, .84, .86, .84, { w: .06 }).line(-.2, .84, -.2, .52, { w: .055 }).line(-.8, .5 - y * .7, .5, .5 + y, { w: .055 }).line(-.7, .84, -.7, .72, { w: .05, a: .6 }).line(.5, .84, .5, .74, { w: .06, a: .7 });
+    g.line(.5, .5 + y, .5, .38 + y, { w: .05 }).box(.5, .32 + y, .42, .12, .06, { hi: 1, fill: .35, w: .045 }).disc(-.2, .5, .05, { hi: 1 });
+    if (dip > .02) { g.line(.8, .22, .87, .16, { hi: 1, a: dip, w: .04 }).line(.82, .34, .91, .33, { hi: 1, a: dip, w: .04 }).line(.2, .22, .13, .16, { hi: 1, a: dip, w: .04 }).line(.18, .34, .09, .33, { hi: 1, a: dip, w: .04 }); }
+  }
+});

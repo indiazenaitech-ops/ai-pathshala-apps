@@ -450,3 +450,28 @@ EDU_ART.add({
     for (i = 0; i < 5; i++) { on = i === last ? fade : 0; g.box(-.72 + i * .36, .83, .28, .1, .05, { a: .35 + .65 * on, w: .025, hi: on > .5, fill: .15 + .75 * on }); }
   }
 });
+/* a teddy bear looks over a calendar: the weeks fill up one by one until the ringed day */
+EDU_ART.add({ 'due-date-calculator': function (g) {
+  var u = g.loop(7.8) * 1.18, n = 14, at = Math.min(n, u * n), out = 1 - g.ease((u - 1.1) / .08), i, x, y, k, b = .025 * g.wave(3.9), X = function (q) { return -.56 + (q % 5) * .28; }, Y = function (q) { return .12 + Math.floor(q / 5) * .27; };
+  g.arc(0, -.36 - b, .36, 2.72, 6.7, { w: .045, fill: .1 }).arc(-.3, -.68 - b, .15, 2.1, 5.9, { w: .045, fill: .1 }).arc(.3, -.68 - b, .15, 3.5, 7.3, { w: .045, fill: .1 });
+  g.disc(-.14, -.44 - b, .036, { hi: 1 }).disc(.14, -.44 - b, .036, { hi: 1 }).oval(0, -.29 - b, .1, .07, { w: .035 }).disc(0, -.32 - b, .03, { hi: 1 });
+  g.box(0, .35, 1.6, 1.02, .1, { w: .05, fill: .1 }).line(-.8, -.03, .8, -.03, { w: .04 }).arc(-.4, -.16, .1, 1.6, 4.7, { w: .045 }).arc(.4, -.16, .1, 4.7, 7.8, { w: .045 });
+  for (i = 0; i <= n; i++) { x = X(i); y = Y(i); k = g.ease(at - i + .5) * out; g.disc(x, y, .04, { a: .4 }); if (i < n) g.disc(x, y, .062, { hi: 1, a: k }); }
+  g.ring(X(n), Y(n), .115 + .02 * g.wave(1.3), { hi: 1, w: .045, fill: .25 + .6 * g.ease((at - n + .4) * 2.5) * out });
+} });
+/* Tithi & Panchang Calendar: the moon grows and shrinks in the middle while a mark goes round the thirty tithis; full moon, new moon and the two elevenths are the big ones, and the arc behind the mark is what has passed. */
+EDU_ART.add({
+  'tithi-panchang': function (g) {
+    var PI = Math.PI, u = g.loop(9), at = (u + .06) % 1, i, a, k, p = [], b, side, rx, y, R = .76, r = .43, big, d;
+    function pos(v, q) { a = -PI / 2 + v * 2 * PI; return [Math.cos(a) * q, Math.sin(a) * q]; }
+    for (i = 0; i < 30; i++) {
+      big = i === 0 || i === 15 || i === 11 || i === 26; k = pos(i / 30, R); d = (at * 30 - i + 30) % 30;
+      if (big) { g.ring(k[0], k[1], .07, { w: .035 }); if (d < 2.4) g.ring(k[0], k[1], .08 + d * .035, { hi: 1, a: 1 - d / 2.4, w: .03 }); } else g.disc(k[0], k[1], .024, { a: .55 });
+    }
+    b = at < .5 ? at * 2 : 2 - at * 2; side = at < .5 ? 1 : -1; rx = Math.cos(b * PI);
+    for (i = 0; i <= 24; i++) { y = -1 + i / 12; p.push(side * Math.sqrt(Math.max(0, 1 - y * y)) * r, y * r); }
+    for (i = 24; i >= 0; i--) { y = -1 + i / 12; p.push(side * rx * Math.sqrt(Math.max(0, 1 - y * y)) * r, y * r); }
+    if (b > .03) g.poly(p, { hi: 1, fill: .8, w: .02 }); g.ring(0, 0, r + .03, { w: .035, a: .8 });
+    k = pos(at, R); g.disc(k[0], k[1], .075, { hi: 1 }); k = [pos(at, .56), pos(at, .64)]; g.line(k[0][0], k[0][1], k[1][0], k[1][1], { hi: 1, w: .04 });
+  }
+});

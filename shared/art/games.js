@@ -319,3 +319,23 @@ EDU_ART.add({
     g.line(.16, .82, .78, .82, { a: .35, w: .025 });
   }
 });
+/* Spider Solitaire & FreeCell: a run of cards (7 6 5) moves over to the 8, while a small spider hangs on its thread between the rows. */
+EDU_ART.add({
+  'spider-freecell': function (g) {
+    var u = g.loop(8), k = g.ease((u - .1) / .2), away = g.ease((u - .84) / .07), back = g.ease((u - .93) / .06), glow = g.ease((u - .3) * 14) * (1 - g.ease((u - .72) * 10)), i;
+    var card = function (x, y, n, o) {
+      o = o || {}; var a = o.a === undefined ? 1 : o.a; if (a <= .01) return;
+      g.x.globalCompositeOperation = 'destination-out'; g.box(x, y, .5, .66, .07, { w: 0, fill: 1, a: a }); g.x.globalCompositeOperation = g.light ? 'source-over' : 'lighter';
+      g.box(x, y, .48, .64, .07, { w: .036, hi: o.hi, a: a * (o.dim || 1), fill: o.fill || .08 }); if (n) g.text(n, x - (n.length > 1 ? .1 : .14), y - .215, .2, { hi: o.hi, a: a }); else g.line(x - .13, y - .22, x + .13, y - .22, { w: .03, a: a * .45 });
+    };
+    ['10', '9', '8'].forEach(function (n, j) { card(-.62, -.5 + j * .215, n, { fill: .08 + .16 * glow }); });
+    for (i = 0; i < 2; i++) card(.62, -.5 + i * .13, '', { dim: .5 });
+    var show = u > .92 ? back : 1 - away, x = u > .92 ? .62 : g.mix(.62, -.62, k), y = u > .92 ? -.24 : g.mix(-.24, .145, k) + .1 * Math.sin(3.14 * k);
+    ['7', '6', '5'].forEach(function (n, j) { card(x, y + j * .215, n, { hi: 1, a: show, fill: .16 }); });
+    var q = { hi: 1, a: show, w: 0, fill: .9 }, sx = x + .06, sy0 = y + .43 + .09; g.poly(sx, sy0 - .15, sx + .13, sy0 + .02, sx - .13, sy0 + .02, q).disc(sx - .065, sy0 + .04, .068, q).disc(sx + .065, sy0 + .04, .068, q).line(sx, sy0 + .03, sx, sy0 + .15, { w: .04, hi: 1, a: show });
+    /* the spider */
+    var sy = -.5 + .07 * g.wave(4), s = g.wave(2) * .02; g.line(0, -.9, 0, sy - .1, { w: .022, a: .8 });
+    [-1, 1].forEach(function (d) { for (var j = 0; j < 4; j++) { var h = [-.16, -.07, .05, .15][j], kx = d * (.17 + (j % 3 ? .03 : 0)), e = [.0, .05, .14, .27][j]; g.line(d * .05, sy + .02, kx, sy + h - .05 + s * d, { w: .026 }).line(kx, sy + h - .05 + s * d, d * (.23 + (j === 1 || j === 2 ? .04 : 0)), sy + e + .02 - s * d, { w: .026 }); } });
+    g.disc(0, sy + .06, .1, { w: 0, fill: 1, hi: 1 }).disc(0, sy - .06, .06, { w: 0, fill: 1, hi: 1 });
+  }
+});

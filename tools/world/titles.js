@@ -239,4 +239,8 @@ module.exports = {
   'phishing-spotter': 'Spot the Scam Quiz: Real or Fake Message? (Free)',
   'whatsapp-business-kit': 'WhatsApp Link Generator: Chat Link with Message, Free',
   'workplace-scam-drill': 'Phishing Quiz for Employees: Free, with Certificate',
+  'due-date-calculator': 'Due Date Calculator: Weeks Pregnant Today, Also for IVF',
+  'spider-freecell': 'Spider Solitaire and FreeCell: Every Deal Can Be Won',
+  'tithi-panchang': 'Panchang Today by City: Tithi, Ekadashi Dates, Moonrise',
+  'morse-code': 'Morse Code Translator with Sound, Plus Text to Binary',
 };

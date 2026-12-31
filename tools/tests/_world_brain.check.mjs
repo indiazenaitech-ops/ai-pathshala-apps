@@ -39,6 +39,13 @@ T('Make an emergency contact card', 'emergency-card'); T('Print a medical card f
 T('Clean up a messy CSV file', 'data-cleaning-lab'); T('Remove duplicates from a list of customers', ['data-cleaning-lab', 'contact-list-vcf']); T('Change dates to one format in a CSV', 'data-cleaning-lab'); T('Put phone numbers into the same format', 'data-cleaning-lab');
 T('Make a report card', 'marks-report-card'); T('Printable report card template with letter grades', 'marks-report-card'); T('Homeschool report card', 'marks-report-card'); T('Turn a class list with scores into report cards', 'marks-report-card');
 T('split the bill with friends', 'split-bill');
+/* due date, Spider and FreeCell, moon and panchang, Morse */
+T('due date calculator', 'due-date-calculator'); T('how far along am I', 'due-date-calculator'); T('IVF due date', 'due-date-calculator'); T('How many weeks pregnant am I?', 'due-date-calculator');
+T('spider solitaire', 'spider-freecell'); T('freecell', 'spider-freecell'); T('Play spider with four suits', 'spider-freecell');
+T('panchang today', 'tithi-panchang'); T('When is the next full moon?', 'tithi-panchang'); T('What time is moonrise tonight?', 'tithi-panchang');
+T('morse code translator', 'morse-code'); T('binary to text', 'morse-code'); T('SOS in Morse code', 'morse-code'); T('... --- ...', 'morse-code');
+T('Play klondike solitaire', 'solitaire'); T('binary to decimal', 'number-systems'); T('When is my next period?', 'period-calendar'); T('homework due date', 'todo-list'); T('photo calendar', 'printable-calendar-maker');
+for (const q of ['Is my baby a boy or a girl?', 'baby gender predictor', 'boy or girl prediction']) T(q, r => !r.items.length && !r.action && !r.near && !r.hint);
 /* sums, in dollars */
 T('15% tip on 84', /15% tip on \$84 is \$12\.60\. The total is \$96\.60/); T('what is a 20 percent tip on $45', /\$9\. The total is \$54/); T('tip 18% on 60 dollars', /\$10\.80.*\$70\.80/); T('20% VAT on 250', /20% VAT on \$250 is \$50/); T('8.25% sales tax on 40', /\$3\.30.*\$43\.30/); T('8% tax on $19.99', /\$1\.60.*\$21\.59/); T('20% tip on 8 dollars 50', /\$8\.50 is \$1\.70/); T('10% tip on 12 dollars and 50 cents', /\$12\.50 is \$1\.25/); T('split 90 dollars 10 people', r => !/\$90\.10/.test(r.say));
 T('15% of 2400', /is 360/); T('450 out of 600', /75%/); T('what is 23*47', /1,081/); T('12 plus 30 times 2', /72/); T('10 / 0', /zero/); T('1234567 + 1', /1,234,568/);
