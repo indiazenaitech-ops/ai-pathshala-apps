@@ -1,4 +1,4 @@
-# App list (259)
+# App list (261)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -178,6 +178,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |
 | #️⃣ | [Number to Words & Roman Numerals](https://apnipathshala.ai/apps/number-to-words/) | everyday | all | Write any number or amount in words, change million to lakh and crore, and read or write Roman numerals with a chart and a quiz. |
+| 🗒️ | [Online Notepad](https://apnipathshala.ai/apps/online-notepad/) | everyday | all | An empty page to type in at once. Notes save themselves on this device: search, tick boxes, text files, print and backup. No account. |
 | 🧳 | [Packing List](https://apnipathshala.ai/apps/packing-list/) | everyday | all | Packing list for train, flight, wedding, hostel, hospital or exam day. Counts clothes by days; add your own things, print or copy. |
 | 🧱 | [Paint, Tile & Cement Calculator](https://apnipathshala.ai/apps/home-materials/) | everyday | all | How much paint, tiles, bricks, cement and sand for your room, wall or slab, with cost and a shopping list. In 12 languages. |
 | 🪪 | [Passport Photo Sheet Maker](https://apnipathshala.ai/apps/passport-photo-sheet/) | everyday | all | One photo to a print-ready sheet of passport-size photos on 4 × 6, 5 × 7 or A4 at true size. Nothing is uploaded. |
@@ -225,6 +226,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💍 | [Bangle Sort](https://apnipathshala.ai/apps/bangle-sort/) | games | all | Ad-free colour sort puzzle: move bangles between stands until each stand has one colour. Many levels, hints and undo, works offline. |
 | 🐝 | [Bee Garden](https://apnipathshala.ai/apps/bee-garden/) | games | all | Number logic puzzle like Minesweeper, with sleeping bees. Never needs a guess, hints give the reason. New daily puzzle, works offline. |
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
+| ♠️ | [Call Break, Spades & Hearts](https://apnipathshala.ai/apps/call-break/) | games | all | Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline. |
 | 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
 | 🐚 | [Chowka Bara (Ashta Chamma)](https://apnipathshala.ai/apps/chowka-bara/) | games | all | The old Indian cowrie game, a cousin of Ludo: 5 x 5 board, 2 to 4 players, family or computer, with your own house rules. |

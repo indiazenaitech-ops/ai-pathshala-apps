@@ -505,3 +505,19 @@ EDU_ART.add({ 'photo-editor': function (g) {
   [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (c) { g.line(c[0], c[1] + c[3] * L, c[0], c[1], c[0] + c[2] * L, c[1], { hi: 1, w: .09 }); });
   if (draw > .03) { var ax = g.mix(-.32, .2, draw), ay = g.mix(.38, -.14, draw); g.line(-.32, .38, ax, ay, { hi: 1, w: .075 }).line(ax - .2, ay + .01, ax, ay, ax - .01, ay + .2, { hi: 1, w: .075 }); }
 } });
+EDU_ART.add({
+  'online-notepad': function (g) {
+    /* a pad with a wire at the top: a line is typed, and a moment later it lies by itself in the box below */
+    var s = g.loop(7.2) * 7.2, out = 1 - g.ease((s - 6.4) / .7), W = [[1.02, .8], [.7, .95], [.88, .6]], L = -.52, i, X = L, Y = -.34;
+    g.box(0, -.18, 1.5, 1.24, .1, { w: .05, fill: .06 }).line(-.75, -.56, .75, -.56, { w: .03, a: .5 });
+    for (i = 0; i < 5; i++) g.line(-.5 + i * .25, -.9, -.5 + i * .25, -.68, { w: .055 });
+    g.line(-.86, .56, -.86, .88, .86, .88, .86, .56, { w: .05 });
+    W.forEach(function (w, k) {
+      var c = .2 + k * 1.75, u = Math.max(0, Math.min(1, (s - c) / .95)), f = g.ease((s - c - 1.05) / .6), y = -.34 + k * .3, now = s < c + 1.7;
+      if (u > 0) { g.line(L, y, L + w[0] * u, y, { w: .07, hi: now, a: (now ? 1 : .8) * out }); X = L + w[0] * u; Y = y; }
+      if (f > 0) g.box(-.52 + k * .52, g.mix(y + .1, .72, f), .4, .13, .04, { w: .035, fill: .3, hi: f < 1 || now, a: out * Math.min(1, f * 3) });
+    });
+    /* the cursor */
+    g.line(X + .08, Y - .11, X + .08, Y + .11, { hi: 1, w: .05, a: out * (.35 + .65 * g.wave(1.2)) });
+  }
+});

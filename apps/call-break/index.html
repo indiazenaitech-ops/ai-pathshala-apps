@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="games" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Break Offline, Spades and Hearts: Play the Computer</title>
+  <meta name="description" content="Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    [hidden] { display: none !important; } .sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+    /* the game fills the free height: the table takes what the buttons leave; sizes of the cards come from layout() in app.js */
+    #cb { --pad: 26px; --w: 46px; --h: 64px; --tw: 46px; display: flex; flex-direction: column; gap: 8px; max-width: 1240px; margin-inline: auto; min-height: calc(var(--edu-h) - var(--pad)); } #cb > * { flex: none; min-width: 0; }
+    #head { display: grid; gap: 4px; } #kinds { display: grid; grid-template-columns: repeat(3, minmax(min-content, 1fr)); gap: 6px; } #kinds .btn { min-height: 44px; padding: 4px 8px; font-weight: 700; white-space: normal; } #kinds .btn[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--text); }
+    #line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; min-height: 24px; padding-inline: 2px; font-size: .95rem; color: var(--muted); } #where { color: var(--text); font-weight: 700; } #mine { font-variant-numeric: tabular-nums; }
+    #cb > .mat { flex: 1 1 auto; position: relative; display: flex; min-height: 250px; margin: 0; padding: 7px 6px; background: #14613f; border-color: #0d4a2f; color: #fff; } #in { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 6px; }
+    #seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .seat { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 0 8px; min-height: 40px; padding: 3px 6px; border-radius: 12px; border: 2px solid transparent; background: rgba(0, 0, 0, .34); text-align: center; line-height: 1.25; }
+    .seat .nm { font-weight: 600; font-size: .92rem; } .seat .pt { font: 700 1.12rem/1.2 "Noto Sans", system-ui, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; } .seat .pr { flex: 1 0 100%; font-size: .78rem; font-weight: 500; } .seat.on { border-color: #ffd54a; } .seat.met .pt { color: #9df0b8; } .seat.pal { background: rgba(8, 40, 74, .72); }
+    #spot { position: relative; min-height: 100px; } .tc { position: absolute; width: var(--tw); height: calc(var(--tw) * 1.4); left: calc(50% - var(--tw) / 2 + var(--x, 0px)); top: var(--y, 0px); }
+    .pc { border-radius: calc(var(--cw) * .12); border: 1px solid #8d8d8d; background: #fff; color: #161616; font-family: Arial, "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); overflow: hidden; } .tc { --cw: var(--tw); }
+    .pc.red { color: #c40f1f; } .four .pc.s2 { color: #0a6b2c; } .four .pc.s3 { color: #1646bd; }
+    .pc span { position: absolute; line-height: 1; pointer-events: none; font-variant-emoji: text; } .pc .v { left: 7%; top: 5%; font-size: calc(var(--cw) * .47); letter-spacing: -.05em; } .pc .s { right: 6%; top: 6%; font-size: calc(var(--cw) * .42); } .pc .mid { left: 0; right: 0; bottom: 5%; text-align: center; font-size: calc(var(--cw) * .66); } .pc.ten .v { transform-origin: 0 0; transform: scaleX(.86); letter-spacing: -.09em; }
+    .tc.in { animation: in .2s ease-out; } @keyframes in { from { transform: translate(var(--fx, 0), var(--fy, 0)); opacity: 0; } } .tc.win { box-shadow: 0 0 0 4px #ffd54a, 0 3px 10px rgba(0, 0, 0, .5); } .tc.go { transition: transform .24s ease-in, opacity .24s ease-in; transform: translate(var(--gx, 0), var(--gy, 0)) scale(.7); opacity: 0; }
+    #ask { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; } #ask .nums { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 6px; width: min(100%, 520px); flex: 0 1 130px; min-height: 74px; } #ask .tip { margin: 0; max-width: 560px; text-align: center; font-size: .84rem; line-height: 1.25; } html[lang="ur"] #ask .tip { line-height: 1.5; } #ask .tip .su { font-family: Arial, "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; } #ask .num { font: 700 1.3rem/1 "Noto Sans", system-ui, "Segoe UI", sans-serif; min-height: 32px; padding: 0; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .55); background: #0c3f29; color: #fff; cursor: pointer; } #ask .num:hover { background: #0a3421; } #ask .num.hint { background: #ffd54a; color: #1b1300; border-color: #ffd54a; } #ask .btn { min-height: 52px; min-width: 190px; font-size: 1.08rem; white-space: normal; }
+    #me { display: flex; align-items: center; gap: 10px; min-height: 54px; } #me .seat { flex: none; min-width: 92px; } #msg { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.3; font-weight: 600; text-align: start; } #msg.sm { font-size: .84rem; } #msg .su { font-family: Arial, "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; font-variant-emoji: text; white-space: nowrap; } html[lang="ur"] #msg { line-height: 1.75; } html[lang="ur"] .seat { line-height: 1.7; }
+    #hand { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 3px var(--g, 5px); } #hand .br { flex: 1 0 100%; height: 0; }
+    .hc { --cw: var(--w); position: relative; flex: none; width: var(--w); height: var(--h); padding: 0; cursor: pointer; touch-action: manipulation; transition: transform .12s ease-out; } .hc .mid { font-size: min(calc(var(--w) * .66), calc(var(--h) * .47)); } .hc.off { cursor: default; } .hc.no { background: #b9bdb9; color: #565656; box-shadow: none; } .hc.no.red { color: #7c4348; } .four .hc.no.s2 { color: #35563f; } .four .hc.no.s3 { color: #3f4d74; }
+    .hc.up { transform: translateY(-9px); box-shadow: 0 0 0 3px #7fd4ff, 0 6px 12px rgba(0, 0, 0, .45); } .hc.new { box-shadow: 0 0 0 3px #7fd4ff; } .hc.hint { box-shadow: 0 0 0 4px #ffd54a, 0 0 14px 4px rgba(255, 213, 74, .8); } .hc.shake { animation: no .25s; } @keyframes no { 25% { translate: -4px 0; } 75% { translate: 4px 0; } } #cb .hc:focus-visible, #ask .num:focus-visible, #ask .btn:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+    #end { position: absolute; inset: 0; z-index: 5; width: min(calc(100% - 12px), 560px); height: fit-content; max-height: calc(100% - 12px); margin: auto; overflow: auto; text-align: center; padding: 14px 12px; background: var(--surface); color: var(--text); border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); } #end h2 { margin: 0 0 8px; } #end-p { margin: 8px 0 0; } #end-p:empty { display: none; } #end .btn { margin-top: 12px; min-height: 48px; min-width: 170px; white-space: normal; }
+    .pts { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.3; } .pts th, .pts td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: center; } .pts td { font-variant-numeric: tabular-nums; font-family: "Noto Sans", system-ui, "Segoe UI", sans-serif; } .pts thead th { font-size: .8rem; font-weight: 600; color: var(--muted); } .pts tbody th { font-weight: 600; } .pts.res th { text-align: start; } .pts .lead { background: var(--primary-soft); } .pts small { display: block; color: var(--muted); font-size: .78rem; } .pts .sum > * { font-weight: 700; border-bottom: 0; }
+    #acts { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 6px; } #acts .btn { min-height: 48px; padding: 4px 6px; white-space: normal; font-weight: 700; } @media (max-width: 420px) { #acts .btn { font-size: .88rem; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #acts .btn { font-size: .78rem; padding-inline: 3px; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #kinds .btn { font-size: .88rem; padding-inline: 4px; } }
+    #opts h2 { margin: 0 0 8px; font-size: 1.1rem; } #opts > .small { margin: 6px 0 0; } .ask-row { margin-bottom: 12px; } .ask-row p { margin: 0 0 6px; font-weight: 600; } .ask-row .seg button { min-height: 44px; min-width: 84px; } .checks { display: grid; gap: 2px 20px; } .check { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; } .check input { width: 24px; height: 24px; flex: none; }
+    .help summary { cursor: pointer; min-height: 32px; padding: 4px 0; } .help h3 { margin: 16px 0 0; font-size: 1.05rem; } .tips { margin: 8px 0 0; padding-inline-start: 1.2em; } .tips li + li { margin-top: 8px; } .help h3 ~ .tips:last-child { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .cb-new { display: grid; gap: 12px; } .cb-new p { margin: 0; } .cb-lv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cb-lv .btn { min-width: 0; min-height: 56px; padding-inline: 4px; font-size: 1.05rem; white-space: normal; } @media (max-width: 420px) { html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .cb-lv .btn { font-size: .88rem; } }
+    @media (max-width: 420px) { html:is([lang="ta"], [lang="ml"]) .seat { gap: 0 5px; padding-inline: 2px; } html:is([lang="ta"], [lang="ml"]) .seat .nm { font-size: .8rem; } html:is([lang="ta"], [lang="ml"]) .seat .pt { font-size: 1rem; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #line { font-size: .86rem; } .pts.res thead th { font-size: .74rem; } .pts.res th, .pts.res td { padding-inline: 3px; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .pts.res :is(th, td) { font-size: .8rem; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .pts.res thead th { font-size: .64rem; } html:is([lang="ta"], [lang="ml"]) #end { padding-inline: 6px; } }
+    @media (max-width: 899px) { html[lang="ur"] #cb { --pad: 36px; } #cb > .mat { margin-inline: -9px; border-radius: 14px; } }
+    @media (max-width: 559px) and (max-height: 600px) { #cb { --pad: 16px; gap: 6px; } #kinds .btn { min-height: 38px; } #me { min-height: 44px; } #msg { font-size: .9rem; line-height: 1.2; } #spot { min-height: 84px; } #acts .btn { min-height: 44px; } #cb > .mat { padding-block: 5px; } #in { gap: 5px; } #ask .tip { display: none; } }
+    /* room at the sides: the players sit round the table */
+    .side #seats { position: absolute; inset-inline: 0; top: 0; height: calc(var(--ph) + 6px + var(--area)); display: block; pointer-events: none; } .side #seats .seat { position: absolute; width: 150px; min-height: 48px; } .side .seat[data-s="1"] { left: clamp(4px, 8vw - 62px, 60px); top: calc(var(--ph) + var(--area) / 2 - 24px); } .side .seat[data-s="3"] { right: clamp(4px, 8vw - 62px, 60px); top: calc(var(--ph) + var(--area) / 2 - 24px); } .side .seat[data-s="2"] { left: calc(50% - 75px); top: 0; } .side #spot { margin-top: calc(var(--ph) + 6px); } .side #me { justify-content: center; } .side #me .seat { min-width: 150px; } .side #msg { flex: 0 1 auto; font-size: 1.1rem; min-width: 260px; }
+    /* a phone held sideways: the table on one side, the cards on the other, the buttons beside them */
+    .flat #in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 5px 12px; } .flat #seats { grid-area: 1 / 1; } .flat #spot { grid-area: 2 / 1; min-height: 0; } .flat #me { grid-area: 1 / 2; min-height: 44px; } .flat #hand { grid-area: 2 / 2; } .flat .seat { min-height: 34px; padding-block: 1px; }
+    @media (min-width: 900px) { #cb { --pad: 50px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 10px 16px; } #head { display: flex; align-items: center; gap: 18px; } #kinds { display: flex; } #kinds .btn { min-width: 110px; } #line { justify-content: flex-start; gap: 0 18px; font-size: 1rem; } #cb > .mat { grid-area: 2 / 1 / 3 / 3; padding: 14px; } #acts { grid-area: 1 / 2; grid-template-columns: repeat(4, auto); } #acts .btn { min-width: 96px; } .checks { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); } #opts { margin-top: 16px; } }
+    @media (min-width: 900px) and (max-width: 1279px) and (min-height: 501px) { #head { gap: 12px; } #kinds .btn { min-width: 84px; } #line { flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: flex-start; font-size: .9rem; line-height: 1.3; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #acts .btn { font-size: .84rem; padding-inline: 6px; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) :is(#kinds .btn, #line) { font-size: .84rem; } }
+    @media (min-width: 560px) and (max-height: 500px) { #cb { --pad: 38px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 17vw, 160px); grid-template-rows: auto 1fr; gap: 6px 8px; } #cb > .mat { grid-area: 1 / 1 / 3 / 2; min-height: 180px; margin: 0; padding: 5px; } #head { grid-area: 1 / 2; display: grid; gap: 4px; align-content: start; } #kinds { display: grid; gap: 4px; grid-template-columns: 1fr; } #kinds .btn { min-width: 0; min-height: 32px; padding: 1px 4px; font-size: .84rem; } #line { display: none; } #acts { grid-area: 2 / 2; grid-template-columns: 1fr 1fr; align-self: end; gap: 4px; } #acts .btn { min-width: 0; min-height: 44px; padding: 2px; font-size: .8rem; line-height: 1.15; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #acts .btn { font-size: .68rem; } html[lang="ur"] #acts .btn, html[lang="ur"] #kinds .btn { line-height: 1.35; padding-block: 0; } html[lang="ur"] #acts .btn { font-size: .72rem; } html[lang="ur"] #kinds .btn { font-size: .8rem; } html[lang="ur"] #cb.flat #msg { line-height: 1.25; font-size: .85rem; } html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) #cb.flat #msg { font-size: .76rem; line-height: 1.15; } #end { padding: 5px 8px; max-height: calc(100% - 4px); } #end h2 { margin: 0; font-size: 1.1rem; line-height: 1.3; } #end .btn { margin-top: 5px; min-height: 40px; } .pts th, .pts td { padding: 2px 4px; } #ask .btn { min-height: 46px; } #ask .tip { font-size: .8rem; } html[lang="ur"] #end h2 { margin-bottom: 0; line-height: 1.4; } html[lang="ur"] #end .pts { line-height: 1.2; } }
+    @media (min-width: 900px) and (max-height: 500px) { #cb { --pad: 52px; } }
+    @media (prefers-reduced-motion: reduce) { .hc { transition: none; } .hc.shake, .tc.in { animation: none; } .tc.go { transition: none; } }
+  </style>
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/call-break/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/call-break/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/call-break/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/call-break/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/call-break/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/call-break/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/call-break/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/call-break/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/call-break/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/call-break/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/call-break/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/call-break/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/call-break/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/call-break/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/call-break/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/call-break/","hi":"https://apnipathshala.ai/hi/apps/call-break/","bn":"https://apnipathshala.ai/bn/apps/call-break/","mr":"https://apnipathshala.ai/mr/apps/call-break/","gu":"https://apnipathshala.ai/gu/apps/call-break/","pa":"https://apnipathshala.ai/pa/apps/call-break/","or":"https://apnipathshala.ai/or/apps/call-break/","ta":"https://apnipathshala.ai/ta/apps/call-break/","te":"https://apnipathshala.ai/te/apps/call-break/","kn":"https://apnipathshala.ai/kn/apps/call-break/","ml":"https://apnipathshala.ai/ml/apps/call-break/","ur":"https://apnipathshala.ai/ur/apps/call-break/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/call-break/">
+  <meta property="og:title" content="Call Break Offline, Spades and Hearts: Play the Computer">
+  <meta property="og:description" content="Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Call Break Offline, Spades and Hearts: Play the Computer">
+  <meta name="twitter:description" content="Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Call Break, Spades & Hearts","alternateName":"कॉल ब्रेक, स्पेड्स और हार्ट्स","url":"https://apnipathshala.ai/apps/call-break/","description":"Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Games & fun","item":"https://apnipathshala.ai/free/games/"},{"@type":"ListItem","position":3,"name":"Call Break, Spades & Hearts","item":"https://apnipathshala.ai/apps/call-break/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app">
+<h1 class="edu-static-title" id="edu-static-title">Call Break, Spades &amp; Hearts</h1>
+    <p class="edu-intro" data-i18n="intro">Three card games for four: you and three computer players. One round of 13 cards takes about two minutes. You play for points, nothing else.</p>
+    <section class="game" id="cb">
+      <div id="head">
+        <div id="kinds" role="group" aria-label="Choose the game"><button class="btn" id="k-call-break" type="button" aria-pressed="true" data-i18n="k_cb">Call Break</button><button class="btn" id="k-spades" type="button" aria-pressed="false" data-i18n="k_sp">Spades</button><button class="btn" id="k-hearts" type="button" aria-pressed="false" data-i18n="k_he">Hearts</button></div>
+        <div id="line"><span id="where"></span><span id="mine"></span></div>
+      </div>
+      <div class="card mat" id="mat">
+        <div id="in">
+          <div id="seats" dir="ltr"></div>
+          <div id="spot" dir="ltr" role="group" aria-label="Cards on the table"><div id="ask" hidden></div></div>
+          <div id="me"><p id="msg"></p></div>
+          <div id="hand" dir="ltr" role="group" aria-label="Your cards"></div>
+        </div>
+        <div id="end" tabindex="-1" role="group" aria-labelledby="end-h" hidden><h2 id="end-h"></h2><div id="end-t"></div><p id="end-p"></p><button class="btn btn-primary" id="btn-next" type="button"></button></div>
+      </div>
+      <div id="acts"><button class="btn" id="btn-hint" type="button" data-i18n="hint">Hint</button><button class="btn" id="btn-last" type="button" aria-pressed="false" data-i18n="last">Last trick</button><button class="btn" id="btn-scores" type="button" data-i18n="scores">Scores</button><button class="btn" id="btn-new" type="button" data-i18n="new_h">New game</button></div>
+      <p class="sr" id="say" role="status"></p>
+    </section>
+    <section class="card" id="opts" data-edu-pane="settings">
+      <h2 data-i18n="set_h">Card table and sound</h2>
+      <div class="ask-row"><p id="lvl-q" data-i18n="level_q">How strong are the computer players?</p><div class="seg" role="group" aria-labelledby="lvl-q" id="o-level"><button type="button" data-v="easy" data-i18n="lvl_easy">Easy</button><button type="button" data-v="medium" data-i18n="lvl_medium">Medium</button><button type="button" data-v="hard" data-i18n="lvl_hard">Hard</button></div></div>
+      <div class="ask-row"><p id="spd-q" data-i18n="speed">Speed of the game</p><div class="seg" role="group" aria-labelledby="spd-q" id="o-speed"><button type="button" data-v="slow" data-i18n="sp_slow">Slow</button><button type="button" data-v="mid" data-i18n="sp_mid">Normal</button><button type="button" data-v="fast" data-i18n="sp_fast">Fast</button></div></div>
+      <div class="checks"><label class="check"><input type="checkbox" id="o-four"><span data-i18n="o_four">Four colours: clubs green, diamonds blue</span></label><label class="check"><input type="checkbox" id="o-snd"><span data-i18n="o_snd">Sounds</span></label><label class="check"><input type="checkbox" id="o-beat"><span data-i18n="o_beat">Call Break: beat the highest card if you can</span></label><label class="check"><input type="checkbox" id="o-spade"><span data-i18n="o_spade">Call Break: deal again when somebody has no ♠</span></label></div>
+      <p class="small muted" data-i18n="o_note">These two rules count from the next round, or at once if no card has been played yet.</p>
+    </section>
+    <details class="card help">
+      <summary><strong data-i18n="how_h">How to play and tips</strong></summary>
+      <ul class="tips"><li data-i18n="g1">Everybody puts down one card. These four cards are one trick. The highest card of the suit that was led wins it, and its owner leads the next trick. A is the highest card, 2 the lowest.</li><li data-i18n="g2">You must follow suit: when the first card is ♥ and you have a ♥, you play ♥. Cards you may not play now are grey, and the reason stands above your cards.</li><li data-i18n="g3">1/3 next to a name means: 1 trick won, 3 called. In Hearts you see the points of this round there, such as +5.</li></ul>
+      <h3 data-i18n="k_cb">Call Break</h3>
+      <ul class="tips"><li data-i18n="c1">♠ is trump: every ♠ beats every other suit, and you may lead it at any time. Before the first card, everybody calls how many tricks they will win, from 1 to 13.</li><li data-i18n="c2">Follow suit and beat the highest card if you can. If you have none of that suit, play a ♠ if it wins, otherwise any card.</li><li data-i18n="c3">Five rounds. If you make your call, you get that many points and 0.1 for each extra trick: call 4, win 6 = 4.2. If not, you lose the whole call: call 4, win 3 = −4.</li><li data-i18n="c4">Play goes round to the right. The player to the right of the dealer calls first and leads the first card. Families play it differently, so two rules can be switched off in the settings.</li></ul>
+      <h3 data-i18n="k_sp">Spades</h3>
+      <ul class="tips"><li data-i18n="s1">You and the player opposite are partners: your calls and your tricks are added up. ♠ is trump, but nobody may lead ♠ until one has been thrown on another suit.</li><li data-i18n="s2">You must follow suit, but you need not beat the highest card. If you have none of that suit, play what you like.</li><li data-i18n="s3">If your side makes its call, you get 10 points for each trick called and 1 for each extra one. If not, you lose 10 for each trick called. Every ten extra tricks cost 100 points.</li><li data-i18n="s4">Calling 0 means: I will not win a single trick. That is worth 100 points if it works and costs 100 if it does not. The first side with 500 points wins.</li></ul>
+      <h3 data-i18n="k_he">Hearts</h3>
+      <ul class="tips"><li data-i18n="e1">No trump, no calls, and here points are bad: every ♥ counts 1 and Q♠ counts 13. The player with the fewest points wins.</li><li data-i18n="e2">Before play you give three cards away: first to the left, next round to the right, then to the player opposite. In every fourth round everybody keeps their cards.</li><li data-i18n="e3">2♣ starts. The first trick must stay free of ♥ and Q♠. Nobody may lead ♥ until one has been thrown on another suit.</li><li data-i18n="e4">Did you win all 26 points? Then you get 0 and the three others get 26 each. The game ends when somebody has 100.</li></ul>
+      <ul class="tips"><li data-i18n="t1">“Hint” thinks about your hand like the strongest computer player. It does not see the hidden cards, and the computer players do not see yours.</li><li data-i18n="t2">Your game is saved after every card. Close the page and go on later.</li><li data-i18n="t3">Tap the table to go on faster after a trick. “Last trick” shows the last four cards once more.</li><li data-i18n="t4">On a keyboard: arrow keys go from card to card, Enter plays, H = hint, L = last trick.</li></ul>
+    </details>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Call Break, Spades &amp; Hearts</h2>
+    <p>Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Call Break, Spades &amp; Hearts free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../spider-freecell/"><span class="ic i3d" aria-hidden="true" data-emoji="🕷️"><img src="../../shared/img/app3d/spider-freecell.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Spider Solitaire &amp; FreeCell</span></a></li>
+      <li><a href="../solitaire/"><span class="ic i3d" aria-hidden="true" data-emoji="🃏"><img src="../../shared/img/app3d/solitaire.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Solitaire</span></a></li>
+      <li><a href="../kite-tangle/"><span class="ic i3d" aria-hidden="true" data-emoji="🪁"><img src="../../shared/img/app3d/kite-tangle.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Kite Tangle</span></a></li>
+      <li><a href="../score-sheet/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/score-sheet.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Score Sheet for Cards &amp; Games</span></a></li>
+      <li><a href="../hand-cricket/"><span class="ic i3d" aria-hidden="true" data-emoji="✊"><img src="../../shared/img/app3d/hand-cricket.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Hand Cricket</span></a></li>
+      <li><a href="../flip-coin-roll-dice/"><span class="ic i3d" aria-hidden="true" data-emoji="🪙"><img src="../../shared/img/app3d/flip-coin-roll-dice.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Flip a Coin &amp; Roll Dice</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/games/"><span aria-hidden="true">🎮</span> Games &amp; fun</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="rules.js"></script>
+  <script src="brain.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

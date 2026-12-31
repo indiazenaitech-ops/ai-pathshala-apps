@@ -26,7 +26,7 @@ const HUBS = [
     more: ['teacher-tools', 'quiz-exam-tools', 'printables', 'planners', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
   { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
-      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'password-checker', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter', 'mic-camera-test', 'photo-date-stamp', 'number-to-words', 'photo-editor', 'pdf-to-word', 'mp3-converter'],
+      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'password-checker', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter', 'mic-camera-test', 'photo-date-stamp', 'number-to-words', 'photo-editor', 'pdf-to-word', 'mp3-converter', 'online-notepad'],
     more: ['exam-forms', 'pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'planners', 'business-tools', 'data-tools', 'team-games', 'online-safety'] },
   { id: 'for-shops', kind: 'who', icon: '🏪', color: '--c7',
     pick: ['gst-invoice-maker', 'gst-calculator', 'quotation-maker', 'upi-qr-standee', 'udhaar-khata', 'stock-register', 'barcode-label-maker', 'cash-counter', 'menu-card-maker', 'visiting-card-maker',
@@ -38,7 +38,7 @@ const HUBS = [
     more: ['marketing-tools', 'photo-tools', 'poster-card-makers', 'voice-audio-tools'] },
   { id: 'for-home', kind: 'who', icon: '🏠', color: '--c4',
     pick: ['monthly-hisab', 'monthly-budget-planner', 'grocery-list', 'weekly-menu', 'recipe-finder', 'todo-list', 'electricity-bill-calculator', 'gold-silver-calculator', 'emi-savings-calculator', 'medicine-chart', 'vaccine-dates', 'emergency-card',
-      'holiday-planner', 'packing-list', 'renewal-reminder', 'where-is-it', 'wedding-planner', 'invitation-card-maker', 'biodata-maker', 'shagun-register', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'raja-mantri', 'tambola-housie', 'japa-counter', 'prayer-times', 'flip-coin-roll-dice', 'yoga-timer', 'cricket-scorer', 'due-date-calculator', 'spider-freecell', 'tithi-panchang', 'jigsaw-puzzle'],
+      'holiday-planner', 'packing-list', 'renewal-reminder', 'where-is-it', 'wedding-planner', 'invitation-card-maker', 'biodata-maker', 'shagun-register', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'raja-mantri', 'tambola-housie', 'japa-counter', 'prayer-times', 'flip-coin-roll-dice', 'yoga-timer', 'cricket-scorer', 'due-date-calculator', 'spider-freecell', 'tithi-panchang', 'jigsaw-puzzle', 'call-break'],
     more: ['everyday-tools', 'planners', 'calculators', 'printables', 'games', 'photo-tools', 'pdf-tools', 'online-safety'] },
 
   /* ---- what do you want to do? ---- */
@@ -61,11 +61,11 @@ const HUBS = [
   /* "planners" and "printables" have a partner page on the world site (tools/world/topics.js): same id = the same topic for search engines */
   { id: 'planners', kind: 'task', icon: '🗓️', color: '--c3',
     pick: ['todo-list', 'study-planner', 'timetable-maker', 'holiday-planner', 'monthly-budget-planner', 'printable-calendar-maker', 'habit-tracker', 'weekly-menu', 'grocery-list', 'packing-list', 'wedding-planner',
-      'medicine-chart', 'vaccine-dates', 'renewal-reminder', 'work-hours', 'duty-roster', 'timezone-meeting-planner', 'lesson-plan-maker', 'tournament-fixtures', 'vehicle-log', 'plant-care', 'period-calendar', 'where-is-it', 'private-diary', 'prayer-times', 'due-date-calculator', 'tithi-panchang'],
+      'medicine-chart', 'vaccine-dates', 'renewal-reminder', 'work-hours', 'duty-roster', 'timezone-meeting-planner', 'lesson-plan-maker', 'tournament-fixtures', 'vehicle-log', 'plant-care', 'period-calendar', 'where-is-it', 'private-diary', 'prayer-times', 'due-date-calculator', 'tithi-panchang', 'online-notepad'],
     more: ['everyday-tools', 'printables', 'calculators', 'for-home'] },
   { id: 'typing-tools', kind: 'task', icon: '⌨️', color: '--c3',
     pick: ['indian-typing', 'typing-tutor', 'krutidev-unicode', 'voice-to-text', 'text-to-handwriting', 'image-to-text', 'read-aloud', 'text-tools', 'word-counter', 'alphabet-explorer', 'handwriting-practice-sheets',
-      'indian-languages-phrasebook', 'stylish-text'],
+      'indian-languages-phrasebook', 'stylish-text', 'online-notepad'],
     more: ['language-learning', 'voice-audio-tools', 'exam-forms', 'document-makers'] },
   { id: 'document-makers', kind: 'task', icon: '📝', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'biodata-maker', 'hr-letter-maker', 'salary-slip-maker', 'rent-receipt-maker', 'fee-receipt-maker', 'notice-circular-maker', 'certificate-maker',
