@@ -26,11 +26,11 @@ const HUBS = [
     more: ['teacher-tools', 'quiz-exam-tools', 'printables', 'planners', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
   { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
-      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'password-checker', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter', 'mic-camera-test', 'photo-date-stamp', 'number-to-words', 'photo-editor', 'pdf-to-word', 'mp3-converter', 'online-notepad'],
+      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'password-checker', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter', 'mic-camera-test', 'photo-date-stamp', 'number-to-words', 'photo-editor', 'pdf-to-word', 'mp3-converter', 'online-notepad', 'pdf-to-excel'],
     more: ['exam-forms', 'pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'planners', 'business-tools', 'data-tools', 'team-games', 'online-safety'] },
   { id: 'for-shops', kind: 'who', icon: '🏪', color: '--c7',
     pick: ['gst-invoice-maker', 'gst-calculator', 'quotation-maker', 'upi-qr-standee', 'udhaar-khata', 'stock-register', 'barcode-label-maker', 'cash-counter', 'menu-card-maker', 'visiting-card-maker',
-      'whatsapp-business-kit', 'festival-poster-maker', 'salary-slip-maker', 'shopping-calculator', 'image-compressor', 'background-remover', 'qr-code-maker', 'logo-maker', 'contact-list-vcf', 'duty-roster', 'work-hours', 'tailor-book', 'invoice-maker', 'photo-date-stamp'],
+      'whatsapp-business-kit', 'festival-poster-maker', 'salary-slip-maker', 'shopping-calculator', 'image-compressor', 'background-remover', 'qr-code-maker', 'logo-maker', 'contact-list-vcf', 'duty-roster', 'work-hours', 'tailor-book', 'invoice-maker', 'photo-date-stamp', 'pdf-to-excel'],
     more: ['business-tools', 'marketing-tools', 'calculators', 'poster-card-makers', 'document-makers', 'photo-tools'] },
   { id: 'for-creators', kind: 'who', icon: '🎬', color: '--c5',
     pick: ['thumbnail-maker', 'background-remover', 'image-compressor', 'social-post-resizer', 'festival-poster-maker', 'logo-maker', 'gif-maker', 'sticker-meme-maker', 'photo-watermark', 'colour-palette-tool',
@@ -43,7 +43,7 @@ const HUBS = [
 
   /* ---- what do you want to do? ---- */
   { id: 'pdf-tools', kind: 'task', icon: '📄', color: '--c5',
-    pick: ['pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'image-to-text', 'signature-maker', 'pdf-to-word'],
+    pick: ['pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'image-to-text', 'signature-maker', 'pdf-to-word', 'pdf-to-excel'],
     more: ['photo-tools', 'exam-forms', 'document-makers', 'for-office'] },
   { id: 'photo-tools', kind: 'task', icon: '🖼️', color: '--c6',
     pick: ['form-photo-resizer', 'image-compressor', 'background-remover', 'passport-photo-sheet', 'photo-enhancer', 'photo-collage-maker', 'photo-watermark', 'face-blur', 'social-post-resizer', 'gif-maker',

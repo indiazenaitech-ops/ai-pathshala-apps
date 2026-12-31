@@ -255,4 +255,5 @@ module.exports = {
   'mp3-converter': 'MP4 to MP3 Converter: Video to Audio, WAV, M4A, 50 Files',
   'call-break': 'Spades and Hearts Card Games Against the Computer, No Ads',
   'online-notepad': 'Online Notepad: Write Notes Online, Autosave, No Login',
+  'pdf-to-excel': 'PDF to Excel Converter: Free, XLSX or CSV, No Upload',
 };
