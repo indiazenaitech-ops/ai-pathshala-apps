@@ -46,7 +46,7 @@ export function createFacts(langs) {
     for (const k in words) words[k].split('|').forEach(p => add(k, p, true));
     (nums || (l === 'en' ? EN_NUMS.join('|') : '')).split('|').forEach((w, i) => w && add('n:' + (i + 1), w));
     /* names of festivals, units, cities, days and months, as the site's own tools write them */
-    const alias = t => [...new Set([bare(t).split(/,|:/).join(' '), ...bare(t).split(/, | \/ /), ...[...t.matchAll(/\(([^)]+)\)/g)].map(x => x[1])].map(x => x.trim()).filter(Boolean))];
+    const alias = t => [...new Set([bare(t).split(/[,،:]/).join(' '), ...bare(t).split(/[,،] | \/ /), ...[...t.matchAll(/\(([^)]+)\)/g)].map(x => x[1])].map(x => x.trim()).filter(Boolean))];
     data.hol.forEach(([id, , , , name]) => alias(name.replace(':', '')).forEach(n => add('f:' + id, n)));
     for (const u in data.units) { add('u:' + u, bare(data.units[u])); if (l === 'en') add('u:' + u, many(bare(data.units[u]), 2)); }
     const lands = Object.values(data.cities).map(c => c.split(', ')[1]); for (const z in data.cities) { const [c, land] = data.cities[z].split(', '); c.split(' / ').forEach(x => add('z:' + z, x)); if (land && lands.indexOf(land) === lands.lastIndexOf(land)) add('z:' + z, land); }
@@ -104,9 +104,14 @@ export function createFacts(langs) {
     return out;
   }
 
+  /* where a festival stands on the page calendar-<year>/festivals/ (tools/festivals.js; only the addresses, _ai_facts.check.mjs compares them). The dates come from the planner, as on that page */
+  const LIST = /^(list|suchi|soochi|calend[ae]r|kalender|pdf|(hindu|indian|sab|sabhi|saa?re|all)$|सूची|लिस्ट|कै?लेंडर|हिंदू|सारे|सभी|यादी|सगळे|तालिका|তালিকা|লিস্ট|ক্যালেন্ডার|সব|યાદી|લિસ્ટ|કૅ?ે?લેન્ડર|બધા|ਸੂਚੀ|ਲਿਸਟ|ਕੈਲੰਡਰ|ਸਾਰੇ|ତାଲିକା|ଲିଷ୍ଟ|କ୍ୟାଲେଣ୍ଡର|ସବୁ|பட்டியல்|லிஸ்ட்|காலண்டர்|நாட்காட்டி|எல்லா|அனைத்து|జాబితా|లిస్ట్|క్యాలెండర్|అన్ని|ಪಟ್ಟಿ|ಲಿಸ್ಟ್|ಕ್ಯಾಲೆಂಡರ್|ಎಲ್ಲ|ലിസ്റ്റ|പട്ടിക|കലണ്ട|എല്ലാ|فهرست|لسٹ|کیلنڈر|سارے|تمام|سب)/;        /* with a word for festivals: all of them */
+  const FEST = new Map('sank:makar-sankranti pong:pongal rep:republic-day bas:basant-panchami mshi:maha-shivratri fitr:eid-ul-fitr hdah:holika-dahan holi gfri:good-friday east:easter ugadi:ugadi-gudi-padwa vais:baisakhi-vishu bihu:bengali-new-year ram:ram-navami mahv:mahavir-jayanti zuha:bakrid budh:buddha-purnima muh:muharram rath:rath-yatra ind:independence-day milad:milad-un-nabi rakh:raksha-bandhan jan:janmashtami gane:ganesh-chaturthi onam gan:gandhi-jayanti sap:durga-puja duss:dussehra karwa:karwa-chauth nark:naraka-chaturdashi diw:diwali gov:govardhan-puja bhai:bhai-dooj chh:chhath-puja gnj:guru-nanak-jayanti xmas:christmas ash:durga-puja mnav:durga-puja'.split(' ').map(x => [x.split(':')[0], x.split(':').pop()]));
+
   /* ---------- answers ---------- */
   function answer(text, lang, ctx = {}) {
     const F = langs[lang] || langs.en, S = F.say, D = F.data, H = D.hol, now = ctx.now || new Date(), today = midnight(now), talk = !!ctx.talk, T = read(text); if (!T) return null;
+    const fests = !SITE && T.some(t => t.k === 'fests'); T.forEach(t => { if (t.k === 'fests') t.k = 'hol'; else if (fests && t.k === '?' && LIST.test(t.src)) t.k = 'list'; });        /* a festival is a holiday, only the page with all of them is another */
     /* words it does not know */
     const odd = T.filter(t => t.k === '?'), loose = odd.length; let known = T.filter(t => t.k !== '_' && t.k !== '?');
     if (known.length > 1 && !known.some(t => t.k === 'talkonly')) known = known.filter(t => !['stop', 'mode', 'speed', 'open', 'again'].includes(t.k));        /* "is it a holiday or not" */
@@ -143,27 +148,31 @@ export function createFacts(langs) {
     if ((talk || SITE) && has('table') && !loose && N.length === 1 && Number.isInteger(N[0]) && N[0] > 0 && N[0] < 1000 && only('table', 'n')) { const n = N[0]; return done(Array.from({ length: 10 }, (x, i) => n + ' × ' + (i + 1) + ' = ' + num(n * (i + 1))).join('. ') + '.', []); }
 
     /* festivals and holidays. The list is for one year (H.year); days that never move are known for every year */
-    const YEAR = D.year, FIXED = D.fixed || ['rep', 'ind', 'gan', 'xmas', 'ny'], hol = ([id, d]) => dayOf(YEAR, Number(d.slice(0, 2)) - 1, Number(d.slice(3))), nm = x => bare(x[4]);
-    const fest = kind('f:')[0], asks = has('when', 'date', 'day', 'left', 'howmany', 'hol', 'which', 'next', 'month', 'after', 'tom', 'kal');
-    if (fest && (!loose || (talk && loose < 2 && has('when', 'left'))) && kind('f:').every(f => f.k === fest.k) && (asks || talk) && only('f:', 'when', 'day', 'date', 'left', 'howmany', 'hol', 'next', 'month', 'year', 'after', 'was', 'time', 'today', 'tom', 'kal', 'now', 'n', 'week') && (!N.length || (N.length === 1 && N[0] === YEAR))) {
+    const YEAR = D.year, FIXED = D.fixed || ['rep', 'ind', 'gan', 'xmas', 'ny'], hol = ([id, d]) => dayOf(YEAR, Number(d.slice(0, 2)) - 1, Number(d.slice(3))), nm = x => bare(x[4]), FESTS = 'calendar-' + YEAR + '/festivals/', page = id => (SITE || (id && !FEST.has(id)) ? {} : { page: { href: FESTS + (id ? '#' + FEST.get(id) : ''), name: F.page + ' ' + YEAR } });
+    const same = t => FEST.get(t.k.slice(2)) || t.k, fest = kind('f:').pop(), asks = has('when', 'date', 'day', 'left', 'howmany', 'hol', 'which', 'next', 'month', 'after', 'tom', 'kal');
+    if (fest && (!loose || (talk && loose < 2 && has('when', 'left'))) && kind('f:').every(f => same(f) === same(fest)) && (asks || talk || (N.length && !/\bhap+y\b|\bshubh\b|शुभ|हैप्पी/i.test(text))) && only('f:', 'when', 'day', 'date', 'left', 'howmany', 'hol', 'next', 'month', 'year', 'after', 'was', 'time', 'today', 'tom', 'kal', 'now', 'n', 'week') && (!N.length || (N.length === 1 && (N[0] === YEAR || (N[0] > 2019 && N[0] < 2100))))) {
       const id = fest.k.slice(2), all = H.filter(x => (id === 'eid' ? x[0] === 'fitr' || x[0] === 'zuha' : x[0] === id)).map(x => [hol(x), x]).sort((a, b) => a[0] - b[0]), next = all.find(x => x[0] >= today); let n = next ? next[0] : NaN; const x = (next || all[all.length - 1])[1];
+      if (N.length && N[0] !== YEAR && !FIXED.includes(id)) return done(put(S.only, { y: YEAR }), ['holiday-planner'], page(x[0]));
       if (has('next') && has('year')) { const y = back(today).y + 1; if (y !== YEAR && !FIXED.includes(id)) return done(put(S.only, { y: YEAR }), ['holiday-planner']); if (y !== YEAR) n = dayOf(y, Number(x[1].slice(0, 2)) - 1, Number(x[1].slice(3))); }
-      else if (FIXED.includes(id)) { n = at({ m: Number(x[1].slice(0, 2)) - 1, d: Number(x[1].slice(3)) }); if (N.length) n = hol(x); else if (has('was') && n > today) { const b = back(n); n = dayOf(b.y - 1, b.m, b.d); } }
-      const items = ['holiday-planner', 'festival-poster-maker'], gone = isNaN(n); if (gone) n = hol(x); if (n < today) return done(put(S.festwas, { name: nm(x), date: date(n) }) + (gone ? ' ' + S.nonext : ''), items);
-      if (has('hol') && x[3] && !has('when', 'date', 'day', 'left', 'howmany', 'next')) return done(put(S.holyes, { date: date(n), name: nm(x) }), items);
-      return done(inDays(S.fest, n, { name: nm(x) }) + (x[2] ? ' ' + S.moon : ''), items);
+      else if (FIXED.includes(id)) { n = at({ m: Number(x[1].slice(0, 2)) - 1, d: Number(x[1].slice(3)) }); if (N.length) n = dayOf(N[0], Number(x[1].slice(0, 2)) - 1, Number(x[1].slice(3))); else if (has('was') && n > today) { const b = back(n); n = dayOf(b.y - 1, b.m, b.d); } }
+      const items = ['holiday-planner', 'festival-poster-maker'], gone = isNaN(n); if (gone) n = hol(x); if (n < today) return done(put(S.festwas, { name: nm(x), date: date(n) }) + (gone ? ' ' + S.nonext : ''), items, page(x[0]));
+      if (has('hol') && x[3] && !has('when', 'date', 'day', 'left', 'howmany', 'next')) return done(put(S.holyes, { date: date(n), name: nm(x) }), items, page(x[0]));
+      return done(inDays(S.fest, n, { name: nm(x) }) + (x[2] ? ' ' + S.moon : ''), items, page(x[0]));
     }
     if (loose && !(N.length > 1 && has('pct', 'split', 'rs', 'total', 'saikda'))) return null;
     const near1 = () => { if (has('tom2')) return today + 2; if (has('tom', 'kal') && has('next', 'after') && !has('was')) return today + 2; if (has('tom')) return today + 1; if (has('yest')) return today - 1; if (has('yest2')) return today - 2; if (has('kal')) return today + (has('was') ? -1 : 1); if (has('parso')) return today + (has('was') ? -2 : 2); if (has('today')) return today; const w = kind('w:'); if (w.length === 1) { const d = Number(w[0].k.slice(2)); return today + ((d - back(today).wd + 7) % 7 || 7); } return NaN; };
     const NEAR = ['tom', 'tom2', 'yest', 'yest2', 'kal', 'parso', 'today', 'w:'];
     if (has('hol')) {
       const list = H.filter(x => x[3]).map(x => [hol(x), x]).sort((a, b) => a[0] - b[0]), n = dt.length === 1 ? at(dt[0]) : near1();
+      /* "festivals 2027", "list of festivals", "festival dates": the page. "next festival": its date */
+      if (fests && only('hol', 'list', 'n', 'year', 'date', 'when', 'day', 'howmany', 'month') && (!N.length || (N.length === 1 && N[0] === YEAR)) && (N.length || has('date', 'when', 'list'))) return { fact: true, say: '', items: [], action: { href: FESTS, label: 'calendar' } };
+      if (fests && has('next') && only('hol', 'next', 'when', 'day', 'date', 'left', 'howmany', 'now', 'after')) { const x = H.filter(y => FEST.has(y[0])).map(y => [hol(y), y]).sort((a, b) => a[0] - b[0]).find(y => y[0] > today); if (x) return done(inDays(S.fest, x[0], { name: nm(x[1]) }) + (x[1][2] ? ' ' + S.moon : ''), PLAN, page(x[1][0])); }
       if (mon || (has('month') && only('hol', 'month', 'next', 'when', 'now', 'howmany', 'day', 'date'))) {
         if (!only('hol', 'mon', 'month', 'next', 'when', 'howmany', 'day', 'date', 'now')) return null; const b = back(today), m = mon ? mon.m : (b.m + (has('next') ? 1 : 0)) % 12, y = mon && mon.y ? mon.y : mon ? b.y + (m < b.m ? 1 : 0) : b.y + (b.m + (has('next') ? 1 : 0) > 11 ? 1 : 0), v = { month: D.months[m], y };
-        if (y !== YEAR) return done(put(S.only, { y: YEAR }), PLAN); const mine = list.filter(x => back(x[0]).m === m); return done(mine.length ? put(S.inmonth, { ...v, list: mine.map(x => nm(x[1]) + ' ' + back(x[0]).d).join(', ') }) : put(S.nomonth, v), PLAN);
+        if (y !== YEAR) return done(put(S.only, { y: YEAR }), PLAN); const mine = list.filter(x => back(x[0]).m === m); return done(mine.length ? put(S.inmonth, { ...v, list: mine.map(x => nm(x[1]) + ' ' + back(x[0]).d).join(', ') }) : put(S.nomonth, v), PLAN, fests ? page() : {});
       }
       if (!isNaN(n) && only('hol', 'dt', 'day', 'date', 'was', ...NEAR)) {
-        const x = list.find(y => y[0] === n), sun = back(n).wd === 0; if (x) return done(put(S.holyes, { date: date(n), name: nm(x[1]) }), PLAN); if (sun) return done(put(S.holsun, { date: short(n) }), PLAN);
+        const x = list.find(y => y[0] === n), sun = back(n).wd === 0; if (x) return done(put(S.holyes, { date: date(n), name: nm(x[1]) }), PLAN); const f = fests && H.find(y => FEST.has(y[0]) && hol(y) === n); if (f) return done(n < today ? put(S.festwas, { name: nm(f), date: date(n) }) : inDays(S.fest, n, { name: nm(f) }), PLAN, page(f[0])); if (sun) return done(put(S.holsun, { date: short(n) }), PLAN);
         const fixed = FIXED.slice(0, 4).map(id => H.find(y => y[0] === id)).find(y => { const b = back(n); return Number(y[1].slice(0, 2)) - 1 === b.m && Number(y[1].slice(3)) === b.d; }); if (fixed) return done(put(S.holyes, { date: date(n), name: nm(fixed) }), PLAN);
         return done(back(n).y === YEAR ? put(S.holno, { date: date(n) }) : date(n) + '. ' + put(S.only, { y: YEAR }), PLAN);
       }

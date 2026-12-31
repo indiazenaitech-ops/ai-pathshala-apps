@@ -40,6 +40,11 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ছেলে( |$)|পুত্র;মেয়ে( |$)|কন্যা;গর্ভ|পেটে|লক্ষণ|(ছেলে|মেয়ে|সন্তান) (হবে|হওয়ার);(ছেলে|মেয়ে) ([^ ]+ )?(না|নাকি|বা|কি|অথবা) ([^ ]+ )?(ছেলে|মেয়ে)',
   words: {
+    /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
+    'steal': 'চুরি', 'coding decoding': 'কোডিং ডিকোডিং|কোডিং-ডিকোডিং', 'blood relation': 'রক্তের সম্পর্ক*', 'direction sense': 'দিক নির্ণয়|দিকের অঙ্ক|দিকের প্রশ্ন', 'number series': 'সংখ্যা শ্রেণি|সংখ্যার শ্রেণি|নম্বর সিরিজ|সংখ্যার ধারা', 'mental ability question': 'মানসিক দক্ষতা*|মানসিক ক্ষমতা*',
+    retire: 'অবসর নেব*|কবে অবসর|অবসর কবে|চাকরি থেকে অবসর', ratio: 'অনুপাত', 'odd one out question': 'বেমানান*', 'reasoning practice': 'রিজনিং অভ্যাস', 'microphone working': 'মাইক কাজ|মাইক চলছে|মাইক চলে', 'key broken': 'বোতাম খারাপ|বোতাম নষ্ট|বোতাম কাজ|বোতাম চলছে',
+    'camera check': 'ক্যামেরা চেক|ক্যামেরা দেখে নেব|ক্যামেরা চলছে|ক্যামেরা কাজ', bibliography: 'গ্রন্থপঞ্জি|গ্রন্থপঞ্জী|তথ্যসূত্র|রেফারেন্স তালিকা|প্রজেক্টের বইয়ের তালিকা', 'apa style': 'apa স্টাইল*|apa শৈলী*',
+    'photo location add': 'ছবিতে জায়গা|ছবিতে জায়গার নাম|ফটোতে জায়গা', 'photo date add': 'ছবিতে তারিখ|ফটোতে তারিখ|ছবির উপর তারিখ', 'photo time add': 'ছবিতে সময়|ছবিতে সময়',
     /* wishes said in everyday words (ways.js) */
     machine: 'মেশিন|যন্ত্র|যন্ত্রটা', repair: 'ঠিক করো|ঠিক করা|সারানো|সারাও|মেরামত|সারাব', guess: 'আন্দাজ|অনুমান|আঁচ করো', secret: 'গোপন|গুপ্ত', hidden: 'লুকানো|লুকোনো', decision: 'সিদ্ধান্ত', finger: 'আঙুল*|আঙ্গুল*',
     hand: 'হাত|হাতের|হাতে', watermelon: 'তরমুজ', cheaper: 'সস্তা|সস্তায়', 'bag carry': 'ব্যাগে|ব্যাগ', pronunciation: 'উচ্চারণ', seat: 'বসবে|বসবে কোথায়', distance: 'দূরত্ব', frequency: 'কম্পাঙ্ক|কম্পাংক', hear: 'শুনব|শোনা|শুনতে',

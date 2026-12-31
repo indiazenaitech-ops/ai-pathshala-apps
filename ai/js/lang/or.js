@@ -40,6 +40,11 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ପୁଅ( |$);ଝିଅ( |$);ଗର୍ଭ|ପେଟରେ|ଲକ୍ଷଣ|(ପୁଅ|ଝିଅ) (ହେବ|ହେବାର);(ପୁଅ|ଝିଅ) ([^ ]+ )?(ନା|କି|କିମ୍ବା) ([^ ]+ )?(ପୁଅ|ଝିଅ)',
   words: {
+    /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
+    'coding decoding': 'କୋଡିଂ ଡିକୋଡିଂ|କୋଡିଂ ଡିକୋଡିଙ୍ଗ', 'blood relation': 'ରକ୍ତ ସମ୍ପର୍କ*|ରକ୍ତର ସମ୍ପର୍କ*', 'direction sense': 'ଦିଗ ପ୍ରଶ୍ନ|ଦିଗ ନିର୍ଣ୍ଣୟ|ଦିଗ ଜ୍ଞାନ', 'number series': 'ସଂଖ୍ୟା ଶୃଙ୍ଖଳା|ସଂଖ୍ୟା କ୍ରମ|ନମ୍ବର ସିରିଜ୍',
+    'mental ability question': 'ମାନସିକ ଦକ୍ଷତା|ମାନସିକ ଶକ୍ତି|ତର୍କ ପ୍ରଶ୍ନ', retire: 'ଅବସର ନେବ*|କେବେ ଅବସର|ଅବସର କେବେ', ratio: 'ଅନୁପାତ', 'odd one out question': 'ଅଲଗାଟି|ଅଲଗା ଶବ୍ଦ', 'microphone working': 'ମାଇକ୍ କାମ|ମାଇକ କାମ|ମାଇକ୍ ଚାଲୁ*', 'key broken': 'ବଟନ୍ ଖରାପ|ବଟନ ଖରାପ|ବଟନ୍ କାମ|ବଟନ୍ ଚାଲୁ*',
+    check: 'ଯାଞ୍ଚ|ଚେକ୍|ଚେକ', 'camera working': 'କ୍ୟାମେରା କାମ|କ୍ୟାମେରା ଚାଲୁ*', bibliography: 'ସନ୍ଦର୍ଭ ତାଲିକା|ସନ୍ଦର୍ଭ ସୂଚୀ|ଗ୍ରନ୍ଥସୂଚୀ|ସହାୟକ ଗ୍ରନ୍ଥ', 'apa style': 'apa ଶୈଳୀ*|apa ଷ୍ଟାଇଲ*',
+    'photo location add': 'ଫଟୋରେ ସ୍ଥାନ|ଫଟୋରେ ଜାଗା|ଫଟୋରେ ଠିକଣା', 'photo date add': 'ଫଟୋରେ ତାରିଖ|ଫଟୋ ଉପରେ ତାରିଖ', 'photo time add': 'ଫଟୋରେ ସମୟ|ଫଟୋ ଉପରେ ସମୟ', 'days between': 'ଦୁଇ ତାରିଖ ଭିତରେ|ଦୁଇଟି ତାରିଖ ଭିତରେ',
     /* wishes said in everyday words (ways.js) */
     machine: 'ମେସିନ|ଯନ୍ତ୍ର', repair: 'ଠିକ କର|ସଜାଡ଼ିବା|ସଜାଡ଼|ମରାମତି', guess: 'ଅନୁମାନ|ଅନୁମାନ କର|ଆନ୍ଦାଜ', secret: 'ଗୁପ୍ତ|ଗୋପନ', hidden: 'ଲୁଚିଥିବା|ଲୁଚିଛି', decision: 'ନିଷ୍ପତ୍ତି', finger: 'ଆଙ୍ଗୁଠି|ଆଙ୍ଗୁଳି', hand: 'ହାତ|ହାତରେ',
     watermelon: 'ତରଭୁଜ', cheaper: 'ଶସ୍ତା', 'bag carry': 'ବ୍ୟାଗ|ବ୍ୟାଗରେ', pronunciation: 'ଉଚ୍ଚାରଣ', seat: 'ବସିବ|ବସାଇବା', distance: 'ଦୂରତା|ଦୂରତ୍ୱ', frequency: 'ଆବୃତ୍ତି', hear: 'ଶୁଣିବି|ଶୁଣିବା', answer: 'ଉତ୍ତର', next: 'ପରବର୍ତ୍ତୀ|ପର',

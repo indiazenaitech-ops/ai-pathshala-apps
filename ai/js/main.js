@@ -28,7 +28,7 @@ let scene = null, brain = null, apps = [], videos = [], bySlug = new Map(), byVi
 const L = () => STR[lang], base = () => (lang === 'en' ? '/' : '/' + lang + '/');
 /* a category is a card too (type 'cat'): its topic page, for whoever opens it as a link, and its picture */
 const HUB = { 'learn-ai': 'learn-ai', everyday: 'everyday-tools', business: 'business-tools', marketing: 'marketing-tools', 'teacher-tools': 'teacher-tools', 'study-skills': 'study-tools', math: 'maths-tools', science: 'science-labs', coding: 'coding-practice', languages: 'language-learning', data: 'data-tools', 'digital-safety': 'online-safety', games: 'games', team: 'team-games' };
-const href = it => it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/';
+const href = it => it.type === 'cat' ? base() + 'free/' + HUB[it.cat] + '/' : it.type === 'video' ? 'https://www.youtube.com/watch?v=' + it.id : base() + 'apps/' + it.slug + '/' + (it.part ? '#' + it.part : '');
 const name = it => it.type === 'cat' ? L().cats[it.cat] : it.type === 'video' ? byVid.get(it.id).title : bySlug.get(it.slug).title[lang];
 
 /* ---------- data ---------- */
@@ -103,6 +103,7 @@ function present(r, said, held) {
     if (!scene || reader) { if (body.classList.contains('no3d')) plainOpen(); else { const id = job; setTimeout(() => { if (id === job && !scene) plainOpen(); }, 6000); } } acts.append(button(L().ui.clear, 'quiet', clear));
     r.items.forEach(it => { const li = document.createElement('li'), a = link(it, name(it)); a.onfocus = () => scene && scene.focus(it.slug || it.id); a.onblur = () => scene && scene.focus(null); li.append(a); hits.append(li); });
   } else if (said) acts.append(button(L().ui.clear, 'quiet', clear));
+  if (r.page) { const a = document.createElement('a'); a.className = 'btn hot late'; a.href = base() + r.page.href; a.textContent = r.page.name; acts.prepend(a); }        /* a festival's date: its place on the page with all of them. In place of the ordinary Open button (late): two fit beside each other */
   if (r.retry) acts.replaceChildren(...acts.querySelectorAll('.late'), ...retry());        /* two buttons fit beside each other on a phone, three do not */
   if (offer && !said && !r.items.length && !acts.children.length) acts.append(mover()); tries(!r.items.length); measure();
 }
@@ -162,7 +163,8 @@ function ask(text, spoken, guesses) {        /* guesses: what else the microphon
     if (id !== job) return; const look = () => { try { return brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 }); } catch (e) { console.error(e); return { say: L().unknown, items: [] }; } };        /* never left thinking */
     await within(facts(), 4000, null); if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
     if ((r.hint || r.cover < 1) && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
-    if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } r.retry = spoken && r.hint;
+    if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } const W = facts.got && facts.got.ways, en = W && brain.inWords(text, lang); if (W) r.items = r.items.map(it => (it.type === 'tool' ? { ...it, part: W.part(it.slug, text, en) } : it));        /* "sip calculator": the tool opens at that part */
+    r.retry = spoken && r.hint; if (a.href && !r.say) r.say = L().opening;
     if (a.stop) return home();
     if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
     if (a.go === 'voice') return go('voice', true);

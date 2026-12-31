@@ -40,8 +40,13 @@ export default {
 
   /* words that end in ് or ം stand here without it (രസീത, പ്രസംഗ): `ends` takes it off, so രസീത്, രസീതിന്റെ, രസീതുകൾ all fit */
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
-  boygirl: 'ആണോ|ആൺകു(ട്ടി|ഞ്ഞ)(യാണോ|ാണോ|യോ|ോ)?( |$);പെണ്ണോ|പെൺകു(ട്ടി|ഞ്ഞ)(യാണോ|ാണോ|യോ|ോ)?( |$);ഗർഭ|വയറ്റി|ലക്ഷണ|(ആൺ|പെൺ)കുട്ടി (ഉണ്ടാക|ജനിക്ക);[^ ]*(ണോ|ണ്ണോ|ട്ടിയോ|ുമോ)( |$)|അഥവാ|അല്ലെങ്കിൽ',
+  boygirl: 'ആണോ|ആൺകു(ട്ടി|ഞ്ഞ)(യാണോ|ാണോ|യോ|ോ)?( |$);പെണ്ണോ|പെൺകു(ട്ടി|ഞ്ഞ)(യാണോ|ാണോ|യോ|ോ)?( |$);ഗർഭ|വയറ്റി|ലക്ഷണ|(ആൺ|പെൺ)കു(ട്ടി|ഞ്ഞ) (ഉണ്ടാക|ജനിക്ക|ആക|ആവ|ആയി);[^ ]*(ണോ|ണ്ണോ|ട്ടിയോ|ുമോ)( |$)|അഥവാ|അല്ലെങ്കിൽ',
   words: {
+    /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
+    'blood relation': 'രക്തബന്ധ*|രക്ത ബന്ധ*', 'direction sense': 'ദിശ ചോദ്യ*|ദിശകളുടെ ചോദ്യ*|ദിശാബോധ*', 'number series': 'സംഖ്യാ ശ്രേണി*|സംഖ്യാശ്രേണി*|നമ്പർ സീരീസ്',
+    'mental ability question': 'മാനസികശേഷി*|മാനസിക ശേഷി*|യുക്തി ചോദ്യ*|മെന്റൽ എബിലിറ്റി', retire: 'വിരമിക്ക*', ratio: 'അനുപാതം', 'odd one out question': 'വേറിട്ടത്*|ഒറ്റയാനെ', 'microphone working': 'മൈക്ക് വർക്ക്|മൈക്ക് പ്രവർത്തി*|മൈക്ക് ശരി*',
+    'key broken': 'ബട്ടൺ കേട*|ബട്ടൺ ആണ് കേട*|ബട്ടൺ വർക്ക്|കീ വർക്ക്|കീ കേട*', camera: 'ക്യാമറ|കാമറ', 'camera check': 'ക്യാമറ ചെക്ക്|ക്യാമറ പരിശോധ*|ക്യാമറ വർക്ക്|ക്യാമറ പ്രവർത്തി*', bibliography: 'ഗ്രന്ഥസൂചി*|ഗ്രന്ഥ സൂചി*|റഫറൻസ് ലിസ്റ്റ്',
+    'apa style': 'apa ശൈലി*|apa രീതി*|apa സ്റ്റൈൽ*', 'photo location add': 'ഫോട്ടോയിൽ സ്ഥലം|ഫോട്ടോയിൽ സ്ഥലപ്പേര്', 'photo date add': 'ഫോട്ടോയിൽ തീയതി*|ഫോട്ടോയിൽ തിയതി*|ഫോട്ടോയിൽ ഡേറ്റ്', 'photo time add': 'ഫോട്ടോയിൽ സമയം',
     /* wishes said in everyday words (ways.js) */
     machine: 'മെഷീൻ|യന്ത്രം', repair: 'ശരിയാക്കുക|നന്നാക്കുക|നന്നാക്കാൻ|റിപ്പയർ', guess: 'ഊഹിക്കൂ|ഊഹിക്കുക|ഊഹിക്കുന്ന', secret: 'രഹസ്യ|രഹസ്യം', hidden: 'ഒളിഞ്ഞിരിക്കുന്ന|മറഞ്ഞിരിക്കുന്ന', spy: 'ചാരൻ|ചാരനെ|ചാരൻ ആര്',
     decision: 'തീരുമാനമെടുക്കുന്ന|തീരുമാനം', finger: 'വിരൽ|വിരൽ കൊണ്ട്', hand: 'കൈ കൊണ്ട്|കൈ', watermelon: 'തണ്ണിമത്തൻ', cheaper: 'ലാഭം|വിലക്കുറവ്|വില കുറഞ്ഞ', 'bag carry': 'ബാഗിൽ|ബാഗ്', pronunciation: 'ഉച്ചാരണം|ഉച്ചാരണ',
