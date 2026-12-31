@@ -40,6 +40,11 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ಗಂಡು|ಗಂಡಾ|ಗಂಡೋ|ಮಗನಾ;ಹೆಣ್ಣು|ಹೆಣ್ಣಾ|ಹೆಣ್ಣೋ|ಮಗಳಾ;ಗರ್ಭ|ಹೊಟ್ಟೆ|ಲಕ್ಷಣ|(ಗಂಡು|ಹೆಣ್ಣು) ಮಗು (ಆಗ|ಹುಟ್ಟ);(ಗಂಡಾ|ಹೆಣ್ಣಾ|ಗಂಡೋ|ಹೆಣ್ಣೋ|ಮಗನಾ|ಮಗಳಾ)( |$)|ಮಗು(ವೋ|ನಾ)|ಅಥವಾ|[^ ]*ತ್ತಾ( |$)',
   words: {
+    /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
+    'navratri kab': 'ನವರಾತ್ರಿ ಯಾವಾಗ', 'blood relation': 'ರಕ್ತ ಸಂಬಂಧ*|ರಕ್ತಸಂಬಂಧ*', 'direction sense': 'ದಿಕ್ಕು ಪ್ರಶ್ನೆ*|ದಿಕ್ಕುಗಳ ಪ್ರಶ್ನೆ*|ದಿಕ್ಕಿನ ಪ್ರಶ್ನೆ*', 'number series': 'ಸಂಖ್ಯಾ ಸರಣಿ|ಸಂಖ್ಯೆ ಸರಣಿ|ಸಂಖ್ಯೆಗಳ ಸರಣಿ|ನಂಬರ್ ಸೀರೀಸ್',
+    'mental ability question': 'ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ*|ತಾರ್ಕಿಕ ಪ್ರಶ್ನೆ*|ಬೌದ್ಧಿಕ ಸಾಮರ್ಥ್ಯ*|ತರ್ಕ ಪ್ರಶ್ನೆ*|ತರ್ಕಶಕ್ತಿ*', retire: 'ನಿವೃತ್ತ*', ratio: 'ಅನುಪಾತ', 'odd one out question': 'ಬೇರೆಯಾದದ್ದ*|ಗುಂಪಿಗೆ ಸೇರದ*', 'microphone working': 'ಮೈಕ್ ಕೆಲಸ|ಮೈಕು ಕೆಲಸ', 'key broken': 'ಬಟನ್ ಹಾಳ*|ಬಟನ್ ಕೆಲಸ|ಕೀ ಕೆಲಸ',
+    'camera check': 'ಕ್ಯಾಮೆರಾ ಚೆಕ್|ಕ್ಯಾಮೆರಾ ಪರೀಕ್ಷ*|ಕ್ಯಾಮೆರಾ ಕೆಲಸ', bibliography: 'ಉಲ್ಲೇಖ ಪಟ್ಟಿ|ಉಲ್ಲೇಖಗಳ ಪಟ್ಟಿ|ಗ್ರಂಥಸೂಚಿ|ಗ್ರಂಥ ಸೂಚಿ|ಆಧಾರ ಗ್ರಂಥಗಳು', 'apa style': 'apa ಶೈಲಿ*|apa ಸ್ಟೈಲ್*',
+    'photo location add': 'ಫೋಟೋದಲ್ಲಿ ಸ್ಥಳ|ಫೋಟೋ ಮೇಲೆ ಸ್ಥಳ|ಫೋಟೋದಲ್ಲಿ ಜಾಗ', 'photo date add': 'ಫೋಟೋ ಮೇಲೆ ದಿನಾಂಕ|ಫೋಟೋದಲ್ಲಿ ದಿನಾಂಕ|ಫೋಟೋ ಮೇಲೆ ತಾರೀಖು|ಫೋಟೋದಲ್ಲಿ ತಾರೀಖು', 'photo time add': 'ಫೋಟೋ ಮೇಲೆ ಸಮಯ|ಫೋಟೋದಲ್ಲಿ ಸಮಯ',
     /* wishes said in everyday words (ways.js) */
     machine: 'ಯಂತ್ರ|ಮಷಿನ್|ಯಂತ್ರವನ್ನು', repair: 'ಸರಿ ಮಾಡು|ಸರಿ ಮಾಡುವುದು|ರಿಪೇರಿ|ದುರಸ್ತಿ', guess: 'ಊಹಿಸು|ಊಹಿಸುವ|ಊಹೆ', secret: 'ರಹಸ್ಯ|ಗುಪ್ತ', hidden: 'ಅಡಗಿದ|ಅಡಗಿರುವ', decision: 'ನಿರ್ಧಾರ|ತೀರ್ಮಾನ', finger: 'ಬೆರಳು|ಬೆರಳಿನಿಂದ|ಬೆರಳಿನ',
     watermelon: 'ಕಲ್ಲಂಗಡಿ', cheaper: 'ಅಗ್ಗ|ಅಗ್ಗದ|ಕಡಿಮೆ ಬೆಲೆ', 'bag carry': 'ಬ್ಯಾಗಿನಲ್ಲಿ|ಬ್ಯಾಗ್', seat: 'ಕೂರಬೇಕು|ಕುಳಿತುಕೊಳ್ಳಬೇಕು', distance: 'ದೂರ', time: 'ಕಾಲ', graph: 'ನಕ್ಷೆ', frequency: 'ಆವರ್ತನ', hear: 'ಕೇಳಬೇಕು|ಕೇಳು',
