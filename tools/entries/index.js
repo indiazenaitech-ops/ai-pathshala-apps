@@ -8,6 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), ROOT = path.resolve(__dirname, '..', '..');
 const DIR = 'quick/';
 /* on: 'both', 'in' (India only: rupees, Indian papers) or 'world'; part = the part of the tool the button opens; topics = topic pages that link here (an id that only one of the two sites has counts only there); js = files in the page, after edu.js and hub.js */
+/* hold: 'why' = finished, but not on the sites yet: the builds and checks leave it out. To see and check it on this PC: EDU_HELD=1 in front of the command (then build again without it); to publish it: take the hold away */
 const PAGES = [
   { id: 'days-from-today', app: 'age-date-calculator', part: 'add', icon: '📅', color: '--c3', on: 'both', topics: ['calculators', 'planners', 'for-office', 'time-tools'], js: ['apps/age-date-calculator/engine.js'] },
   { id: 'hours-between-two-times', app: 'time-calculator', part: 'between', icon: '🕘', color: '--c2', on: 'both', topics: ['calculators', 'maths-tools', 'for-office', 'time-tools'], js: ['apps/time-calculator/engine.js'] },
@@ -18,7 +19,7 @@ const PAGES = [
   { id: 'ratio-calculator', app: 'hcf-lcm-factors', part: 'ratio', icon: '➗', color: '--c3', on: 'both', topics: ['maths-tools', 'calculators', 'for-students'], js: ['apps/hcf-lcm-factors/engine.js'] },
   { id: 'roman-numerals', app: 'number-to-words', part: 'roman', icon: '🏛️', color: '--c5', on: 'both', topics: ['maths-tools', 'for-students', 'teacher-tools'], js: ['apps/number-to-words/engine.js'] },
   { id: 'cm-to-feet-and-inches', app: 'unit-converter', part: 'height', icon: '📏', color: '--c2', on: 'both', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/unit-converter/units.js'] },
-  { id: 'islamic-date-today', app: 'prayer-times', part: 'today', icon: '🌙', color: '--c7', on: 'both', topics: ['everyday-tools', 'planners', 'for-home', 'time-tools'], js: ['apps/prayer-times/data.js', 'apps/prayer-times/engine.js'] },
+  { id: 'islamic-date-today', hold: 'waits for a Muslim reader to look at the wording (1 Jan 2027)', app: 'prayer-times', part: 'today', icon: '🌙', color: '--c7', on: 'both', topics: ['everyday-tools', 'planners', 'for-home', 'time-tools'], js: ['apps/prayer-times/data.js', 'apps/prayer-times/engine.js'] },
   { id: 'moon-phase-today', app: 'tithi-panchang', part: 'today', icon: '🌔', color: '--c5', on: 'both', topics: ['planners', 'for-home', 'printables', 'everyday-tools'], js: ['apps/tithi-panchang/engine.js'] },
   { id: 'typing-speed-test', app: 'typing-tutor', part: 'practice', icon: '⌨️', color: '--c1', on: 'both', topics: ['typing-tools', 'for-students', 'for-office', 'exam-forms'], js: ['apps/typing-tutor/engine.js'] },
   { id: 'jpg-to-pdf', app: 'pdf-compress-convert', part: 'jpg-to-pdf', icon: '📄', color: '--c6', on: 'both', topics: ['pdf-tools', 'exam-forms', 'photo-tools', 'for-office'], js: ['apps/pdf-compress-convert/layout.js', 'apps/pdf-compress-convert/kit.js'] },
@@ -29,7 +30,7 @@ const PAGES = [
   { id: 'fd-calculator', app: 'emi-savings-calculator', part: 'fd', icon: '🏦', color: '--c2', on: 'in', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/emi-savings-calculator/engine.js'] },
   { id: 'sip-calculator', app: 'emi-savings-calculator', part: 'sip', icon: '🌱', color: '--c4', on: 'in', topics: ['calculators', 'everyday-tools', 'for-home'], js: ['apps/emi-savings-calculator/engine.js'] },
   { id: 'aadhaar-pan-front-back-one-page', app: 'pdf-compress-convert', part: 'id-card', icon: '🪪', color: '--c5', on: 'in', topics: ['pdf-tools', 'exam-forms', 'for-office'], js: ['apps/pdf-compress-convert/layout.js'] }
-];
+].filter(p => !p.hold || process.env.EDU_HELD);
 const BY_ID = Object.fromEntries(PAGES.map(p => [p.id, p]));
 const there = (p, world) => p.on === 'both' || p.on === (world ? 'world' : 'in');
 const pagesOf = world => PAGES.filter(p => there(p, world));
