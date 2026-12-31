@@ -9,6 +9,7 @@ const cp = require('child_process'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const steps = [
+  ['number_words.js'],                  /* apps/<slug>/words.js: amounts in words, from tools/number-words/ */
   ['build_catalog.js'],                 /* catalog.js, catalog/<lang>.js, APPS.md, index.html blocks */
   ['build_hubs.js'],                    /* free/<id>/ and <lang>/free/<id>/ */
   ['build_learn.js'],                   /* learn/<language>/ and <lang>/learn/<language>/ (their PDFs: learn_pdf.js, only after a change) */

@@ -1,8 +1,7 @@
-/* Amount in words, Indian system (crore / lakh / thousand / hundred), for all 12 languages.
- *   GST_WORDS.say(n, lang)  -> words for a whole number 0 .. 99,99,99,99,999 (999 crore)
- * The "Rupees ... Only" frame comes from strings.js (words_rs / words_rs_paise), so every language
- * can put the currency word where it naturally goes. Tables are hand-checked; numbers 1-99 are
- * irregular in most Indian languages, so they are listed in full. */
+/* Amounts in words, 12 languages. Written by tools/number_words.js from tools/number-words/: change a word there, never here.
+ *   GST_WORDS.say(n, lang)         words for a whole number 0 .. 99,99,99,99,999 (999 crore)
+ *   GST_WORDS.before(words, lang)  the same words in front of a noun
+ * The sentence around the amount comes from the tool's own texts, so every language puts the currency where it belongs. */
 (function (root) {
   'use strict';
 
@@ -35,7 +34,7 @@
       'એકવીસ બાવીસ ત્રેવીસ ચોવીસ પચ્ચીસ છવ્વીસ સત્તાવીસ અઠ્ઠાવીસ ઓગણત્રીસ ત્રીસ એકત્રીસ બત્રીસ તેત્રીસ ચોત્રીસ પાંત્રીસ છત્રીસ સાડત્રીસ આડત્રીસ ઓગણચાલીસ ચાલીસ ' +
       'એકતાલીસ બેતાલીસ તેતાલીસ ચુંમાલીસ પિસ્તાલીસ છેતાલીસ સુડતાલીસ અડતાલીસ ઓગણપચાસ પચાસ એકાવન બાવન ત્રેપન ચોપન પંચાવન છપ્પન સત્તાવન અઠ્ઠાવન ઓગણસાઠ સાઠ ' +
       'એકસઠ બાસઠ ત્રેસઠ ચોસઠ પાંસઠ છાસઠ સડસઠ અડસઠ ઓગણોસિત્તેર સિત્તેર એકોતેર બોતેર તોતેર ચુમોતેર પંચોતેર છોતેર સિત્યોતેર ઇઠ્યોતેર ઓગણાએંસી એંસી ' +
-      'એક્યાસી બ્યાસી ત્યાસી ચોર્યાસી પંચ્યાસી છ્યાસી સિત્યાસી ઈઠ્યાસી નેવ્યાસી નેવું એકાણું બાણું ત્રાણું ચોરાણું પંચાણું છન્નું સત્તાણું અઠ્ઠાણું નવ્વાણું'),
+      'એક્યાસી બ્યાસી ત્યાસી ચોર્યાસી પંચ્યાસી છ્યાસી સિત્યાસી ઇઠ્યાસી નેવ્યાસી નેવું એકાણું બાણું ત્રાણું ચોરાણું પંચાણું છન્નું સત્તાણું અઠ્ઠાણું નવ્વાણું'),
     pa: list('ਸਿਫ਼ਰ ਇੱਕ ਦੋ ਤਿੰਨ ਚਾਰ ਪੰਜ ਛੇ ਸੱਤ ਅੱਠ ਨੌਂ ਦਸ ਗਿਆਰਾਂ ਬਾਰਾਂ ਤੇਰਾਂ ਚੌਦਾਂ ਪੰਦਰਾਂ ਸੋਲਾਂ ਸਤਾਰਾਂ ਅਠਾਰਾਂ ਉੱਨੀ ਵੀਹ ' +
       'ਇੱਕੀ ਬਾਈ ਤੇਈ ਚੌਵੀ ਪੱਚੀ ਛੱਬੀ ਸਤਾਈ ਅਠਾਈ ਉਨੱਤੀ ਤੀਹ ਇਕੱਤੀ ਬੱਤੀ ਤੇਤੀ ਚੌਂਤੀ ਪੈਂਤੀ ਛੱਤੀ ਸੈਂਤੀ ਅਠੱਤੀ ਉਨਤਾਲੀ ਚਾਲੀ ' +
       'ਇਕਤਾਲੀ ਬਿਆਲੀ ਤਿਰਤਾਲੀ ਚੁਤਾਲੀ ਪੰਤਾਲੀ ਛਿਆਲੀ ਸੰਤਾਲੀ ਅਠਤਾਲੀ ਉਨੰਜਾ ਪੰਜਾਹ ਇਕਵੰਜਾ ਬਵੰਜਾ ਤਰਵੰਜਾ ਚਰਵੰਜਾ ਪਚਵੰਜਾ ਛਪੰਜਾ ਸਤਵੰਜਾ ਅਠਵੰਜਾ ਉਨਾਹਠ ਸੱਠ ' +
@@ -46,7 +45,7 @@
       'একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ পঞ্চাশ একান্ন বাহান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট ষাট ' +
       'একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর সত্তর একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি আশি ' +
       'একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি অষ্টআশি ঊননব্বই নব্বই একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই'),
-    or: list('ଶୂନ ଏକ ଦୁଇ ତିନି ଚାରି ପାଞ୍ଚ ଛଅ ସାତ ଆଠ ନଅ ଦଶ ଏଗାର ବାର ତେର ଚଉଦ ପନ୍ଦର ଷୋହଳ ସତର ଅଠର ଉଣେଇଶି କୋଡ଼ିଏ ' +
+    or: list('ଶୂନ୍ୟ ଏକ ଦୁଇ ତିନି ଚାରି ପାଞ୍ଚ ଛଅ ସାତ ଆଠ ନଅ ଦଶ ଏଗାର ବାର ତେର ଚଉଦ ପନ୍ଦର ଷୋହଳ ସତର ଅଠର ଉଣେଇଶି କୋଡ଼ିଏ ' +
       'ଏକୋଇଶି ବାଇଶି ତେଇଶି ଚବିଶି ପଚିଶି ଛବିଶି ସତେଇଶି ଅଠେଇଶି ଅଣତିରିଶି ତିରିଶି ଏକତିରିଶି ବତିଶି ତେତିଶି ଚଉତିରିଶି ପଞ୍ଚତିରିଶି ଛତିଶି ସଇଁତିରିଶି ଅଠତିରିଶି ଅଣଚାଳିଶି ଚାଳିଶି ' +
       'ଏକଚାଳିଶି ବୟାଳିଶି ତେୟାଳିଶି ଚଉରାଳିଶି ପଞ୍ଚଚାଳିଶି ଛୟାଳିଶି ସତଚାଳିଶି ଅଠଚାଳିଶି ଅଣଚାଶ ପଚାଶ ଏକାବନ ବାଉନ ତେପନ ଚଉବନ ପଞ୍ଚାବନ ଛପନ ସତାବନ ଅଠାବନ ଅଣଷଠି ଷାଠିଏ ' +
       'ଏକଷଠି ବାଷଠି ତେଷଠି ଚଉଷଠି ପଞ୍ଚଷଠି ଛଅଷଠି ସତଷଠି ଅଠଷଠି ଅଣସ୍ତରୀ ସତୂରୀ ଏକସ୍ତରୀ ବାସ୍ତରୀ ତେସ୍ତରୀ ଚଉସ୍ତରୀ ପଞ୍ଚସ୍ତରୀ ଛଅସ୍ତରୀ ସତସ୍ତରୀ ଅଠସ୍ତରୀ ଅଣାଅଶୀ ଅଶୀ ' +
@@ -104,8 +103,11 @@
   /* ---------------- hundreds / thousand / lakh / crore per language ----------------
      Each function gets the multiplier (1-99, crore may be larger) and "more" = something follows. */
   function sp(a, b) { return a + ' ' + b; }
-  /* Tamil counting adjective: பதினொன்று லட்சம் -> பதினோரு லட்சம், இருபத்தொன்றாயிரம் -> இருபத்தோராயிரம் */
-  function taAdj(w) { return w.replace(/ொன்று$/, 'ோரு'); }
+  /* Tamil counting adjective: பதினொன்று லட்சம் -> பதினோரு லட்சம், இருபத்தொன்றாயிரம் -> இருபத்தோராயிரம், நூற்று ஒன்று கோடி -> நூற்று ஒரு கோடி */
+  function taAdj(w) { return w.replace(/ொன்று$/, 'ோரு').replace(/(^|\s)ஒன்று$/, '$1ஒரு'); }
+  /* Telugu: ఇరవై ఒకటి వేలు -> ఇరవై ఒక్క వేలు */
+  function teAdj(w) { return w === 'ఒకటి' ? 'ఒక' : w.replace(/ఒకటి$/, 'ఒక్క'); }
+  function before(w, lang) { return lang === 'ta' ? taAdj(w) : lang === 'te' ? teAdj(w) : lang === 'ml' && w === 'ഒന്ന്' ? 'ഒരു' : w; }
   var RULES = {
     hi: { h: function (h) { return sp(N.hi[h], 'सौ'); }, th: 'हज़ार', lk: 'लाख', cr: 'करोड़' },
     ur: { h: function (h) { return sp(N.ur[h], 'سو'); }, th: 'ہزار', lk: 'لاکھ', cr: 'کروڑ' },
@@ -123,7 +125,7 @@
         return w.slice(-1) === 'ு' ? w.slice(0, -1) + tail : sp(w, more ? 'ஆயிரத்து' : 'ஆயிரம்');
       },
       lkf: function (l, more) { return sp(l === 1 ? 'ஒரு' : taAdj(N.ta[l]), more ? 'லட்சத்து' : 'லட்சம்'); },
-      crf: function (c) { return sp(c === 1 ? 'ஒரு' : say(c, 'ta'), 'கோடி'); }
+      crf: function (c) { return sp(taAdj(say(c, 'ta')), 'கோடி'); }
     },
     ml: {
       h: function (h, more) { return (more ? ['', 'നൂറ്റി', 'ഇരുനൂറ്റി', 'മുന്നൂറ്റി', 'നാനൂറ്റി', 'അഞ്ഞൂറ്റി', 'അറുനൂറ്റി', 'എഴുനൂറ്റി', 'എണ്ണൂറ്റി', 'തൊള്ളായിരത്തി'] : ['', 'നൂറ്', 'ഇരുനൂറ്', 'മുന്നൂറ്', 'നാനൂറ്', 'അഞ്ഞൂറ്', 'അറുനൂറ്', 'എഴുനൂറ്', 'എണ്ണൂറ്', 'തൊള്ളായിരം'])[h]; },
@@ -143,9 +145,9 @@
     },
     te: {
       h: function (h, more) { return h === 1 ? (more ? 'నూట' : 'వంద') : sp(N.te[h], more ? 'వందల' : 'వందలు'); },
-      thf: function (t, more) { return t === 1 ? 'వెయ్యి' : sp(N.te[t], more ? 'వేల' : 'వేలు'); },
-      lkf: function (l, more) { return l === 1 ? 'ఒక లక్ష' : sp(N.te[l], more ? 'లక్షల' : 'లక్షలు'); },
-      crf: function (c, more) { return c === 1 ? 'ఒక కోటి' : sp(say(c, 'te'), more ? 'కోట్ల' : 'కోట్లు'); }
+      thf: function (t, more) { return t === 1 ? 'వెయ్యి' : sp(teAdj(N.te[t]), more ? 'వేల' : 'వేలు'); },
+      lkf: function (l, more) { return l === 1 ? 'ఒక లక్ష' : sp(teAdj(N.te[l]), more ? 'లక్షల' : 'లక్షలు'); },
+      crf: function (c, more) { return c === 1 ? 'ఒక కోటి' : sp(teAdj(say(c, 'te')), more ? 'కోట్ల' : 'కోట్లు'); }
     }
   };
 
@@ -181,5 +183,5 @@
     return out.join(' ');
   }
 
-  root.GST_WORDS = { say: say, langs: ['en'].concat(Object.keys(N)) };
+  root.GST_WORDS = { say: say, before: before, langs: ['en'].concat(Object.keys(N)) };
 })(typeof window !== 'undefined' ? window : this);
