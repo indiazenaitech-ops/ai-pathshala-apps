@@ -234,6 +234,9 @@
   $('#mine').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); route(); });
   addEventListener('hashchange', route); addEventListener('popstate', route);
   EDU.onLang(draw);
+  /* "How do you want to play?" (shared/play.js): it can still be changed after Start */
+  const WAY = ['own', 'one', 'paper'], way = (w) => () => { S.set('way', w); };
+  EDUPlay({ box: $('#how-many'), ways: [{ id: 'own', n: [3, 12], pick: way(0) }, { id: 'one', n: [3, 12], pick: way(1) }, { id: 'paper', sub: () => t('print_b'), pick: way(2) }], now: () => WAY[S.get('way')] || 'own' });
   route();
   window.__appTest = { engine: D, get host() { return host; }, get my() { return my; }, get game() { return game; }, sheet: sheet, url: () => (host ? gameUrl() : '') };
 })();

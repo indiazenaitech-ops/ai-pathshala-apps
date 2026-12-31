@@ -55,14 +55,19 @@
     return false;
   }
   var S = load();
+  var TB = null, epoch = 0, quick = false;       /* a game on several phones is on: {own: the person's own games, kinds, acts, script, done}; the hook is at the end */
   var saveT = 0;
-  function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 200); }
-  function saveNow() { clearTimeout(saveT); store.set('state', S); }
+  function save() { if (TB) return; clearTimeout(saveT); saveT = setTimeout(saveNow, 200); }
+  function saveNow() { clearTimeout(saveT); store.set('state', TB ? TB.own : S); if (PLAY) PLAY.draw(); }
+  var PLAY = null;       /* "How do you want to play?" (at the end) */
   window.addEventListener('pagehide', saveNow);
 
   function G() { return S.games[S.tab]; }
-  function isCpu(g, p) { return g.mode === 'cpu' && p === 2; }
+  function isCpu(g, p) { return TB ? TB.kinds[p - 1] === 'cpu' : g.mode === 'cpu' && p === 2; }
+  /* may the person at this screen make the next move? */
+  function mine(g) { return TB ? !TB.script && TB.kinds[g.turn - 1] === 'me' : !isCpu(g, g.turn); }
   function pname(p, g) {
+    if (TB) return EDUTable.name(p - 1) || mark(p);
     g = g || G();
     if (isCpu(g, p)) return t('computer');
     var n = (S.names[p] || '').trim();
@@ -98,16 +103,17 @@
   function later(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function cpuTurn(id) {
     var g = S.games[id];
-    if (g.mode !== 'cpu' || g.over || g.turn !== 2 || busy[id]) return;
+    if (!isCpu(g, g.turn) || g.over || busy[id] || (TB && TB.script)) return;
     if (id === 'bulls' && g.phase !== 'play') return;
-    var req;
-    if (id === 'ttt') req = { game: 'ttt', board: g.board.slice(), n: g.size, k: g.size === 3 ? 3 : 4, p: 2, level: g.level, timeMs: 700 };
-    else if (id === 'c4') req = { game: 'c4', board: g.board.slice(), p: 2, level: g.level, timeMs: 900 };
-    else if (id === 'dots') req = { game: 'dots', R: g.size, C: g.size, lines: g.lines.slice(), boxes: g.boxes.slice(), p: 2, level: g.level };
+    var req, p = g.turn;
+    if (id === 'ttt') req = { game: 'ttt', board: g.board.slice(), n: g.size, k: g.size === 3 ? 3 : 4, p: p, level: g.level, timeMs: 700 };
+    else if (id === 'c4') req = { game: 'c4', board: g.board.slice(), p: p, level: g.level, timeMs: 900 };
+    else if (id === 'dots') req = { game: 'dots', R: g.size, C: g.size, lines: g.lines.slice(), boxes: g.boxes.slice(), p: p, level: g.level };
     else req = { game: 'bulls', len: g.len, zero: true, hist: g.hist[2].slice(), level: g.level };
     busy[id] = g.gen; render();
-    var gen = g.gen;
-    Promise.all([think(req), later(id === 'dots' && g.again ? 380 : 480)]).then(function (out) {
+    var gen = g.gen, ep = epoch, now = TB && (quick || document.hidden);       /* the host's page plays for the computer even while nobody looks at it: no worker, no waiting */
+    (now ? Promise.resolve([PPG.ai(Object.assign(req, { timeMs: 300 }))]) : Promise.all([think(req), later(id === 'dots' && g.again ? 380 : 480)])).then(function (out) {
+      if (ep !== epoch) return;       /* another set of games is on the screen by now */
       busy[id] = 0;
       var res = out[0], g2 = S.games[id];
       if (g2 !== g || g.gen !== gen || g.over) { render(); return; }
@@ -160,16 +166,43 @@
     newGame(S.tab);
   }
 
+  /* one move of Tic-Tac-Toe, Four in a Row or Dots and Boxes: only the rules, no picture and no sound; false = not allowed, nothing changed.
+     This phone, the computer and the others in a room all go through it. */
+  function move(id, g, a) {
+    if (g.over || typeof a !== 'number' || a !== Math.floor(a) || a < 0) return false;
+    var p = g.turn, st, r, dg;
+    if (id === 'ttt') {
+      if (a >= g.board.length || g.board[a]) return false;
+      g.board[a] = p; g.last = a; st = PPG.ttt.status(g.board, g.size, tttK(g));
+      if (st.over) { g.line = st.line; g.blocked = !!st.blocked; }
+    } else if (id === 'c4') {
+      r = a < 7 ? PPG.c4.row(g.board, a) : -1;
+      if (r < 0) return false;
+      g.last = a * 6 + r; g.board[g.last] = p; st = PPG.c4.status(g.board);
+      if (st.over) g.line = st.line;
+    } else {
+      dg = PPG.dots.geom(g.size, g.size);
+      if (a >= dg.L || g.lines[a]) return false;
+      r = PPG.dots.play(dg, g.lines, g.boxes, a, p).length; g.last = a; g.pts[p] += r; g.again = r > 0;
+      st = { over: g.pts[1] + g.pts[2] === dg.B, winner: g.pts[1] > g.pts[2] ? 1 : g.pts[2] > g.pts[1] ? 2 : 0 };
+    }
+    g.moves++;
+    if (st.over) { g.over = true; g.winner = st.winner; } else if (!g.again) g.turn = 3 - p;
+    return true;
+  }
+  /* after a move: the end of the game, the picture, whose turn it is */
+  function after(id, g, a) {
+    if (g.over) { if (TB) beep(g.winner ? 'win' : 'draw'); else finish(g, g.winner); }
+    save(); render();
+    if (TB) tableStep(id, g, a); else cpuTurn(id);
+  }
+
   /* ------------------------------------------------------------ Tic-Tac-Toe */
   function tttK(g) { return g.size === 3 ? 3 : 4; }
   function tttPlay(g, i) {
-    if (g.over || i < 0 || g.board[i]) return;
-    g.board[i] = g.turn; g.moves++; g.last = i;
-    beep(g.turn);
-    var st = PPG.ttt.status(g.board, g.size, tttK(g));
-    if (st.over) { g.line = st.line; g.blocked = !!st.blocked; finish(g, st.winner); }
-    else g.turn = 3 - g.turn;
-    save(); render(); cpuTurn('ttt');
+    var p = g.turn;
+    if (!move('ttt', g, i)) return;
+    beep(p); after('ttt', g, i);
   }
   var rateCache = {}, ratePending = '';
   function rateKey(g) { return g.gen + ':' + g.size + ':' + g.board.join(''); }
@@ -187,7 +220,7 @@
   var RATE_SYM = { win: '✓', good: '▲', draw: '=', even: '=', bad: '▼', lose: '✗' };
   var focusCell = 0;
   function renderTtt(host, g) {
-    var n = g.size, r = wantRate(g) ? rateCache[rateKey(g)] : null, cpuNow = isCpu(g, g.turn) || !!busy.ttt;
+    var n = g.size, r = wantRate(g) ? rateCache[rateKey(g)] : null, away = TB && !mine(g);
     var grid = el('div', { class: 'ttt n' + n, id: 'ttt-board', role: 'grid', 'aria-label': t('tab_ttt'), style: { gridTemplateColumns: 'repeat(' + n + ', minmax(0, 1fr))' } });
     if (focusCell >= n * n) focusCell = 0;
     for (var i = 0, row; i < n * n; i++) {
@@ -197,7 +230,7 @@
       var b = el('button', { type: 'button', class: (v ? 'm' + v : '') + (g.line && g.line.indexOf(i) >= 0 ? ' win' : '') + (i === g.last ? ' last' : '') + (cat ? ' r-' + cat : ''),
         role: 'gridcell', 'data-cell': i, 'aria-label': lbl, tabindex: i === focusCell ? '0' : '-1' }, v ? mark(v) : '');
       if (cat) b.appendChild(el('span', { class: 'rt', 'aria-hidden': 'true', text: RATE_SYM[cat] }));
-      if (v || g.over || cpuNow) b.disabled = !!(v || g.over);
+      if (v || g.over) b.disabled = true; else if (away) b.setAttribute('aria-disabled', 'true');
       row.appendChild(b);
     }
     host.appendChild(grid);
@@ -217,19 +250,13 @@
   var dropAnim = -1, focusCol = 3;
   function c4Play(g, c) {
     if (g.over || c < 0 || c > 6) return;
-    var r = PPG.c4.row(g.board, c);
-    if (r < 0) { EDU.toast(t('col_full')); return; }
-    var idx = c * 6 + r;
-    g.board[idx] = g.turn; g.moves++; g.last = idx; dropAnim = idx;
-    beep(g.turn);
-    var st = PPG.c4.status(g.board);
-    if (st.over) { g.line = st.line; finish(g, st.winner); }
-    else g.turn = 3 - g.turn;
-    save(); render(); cpuTurn('c4');
+    var p = g.turn;
+    if (!move('c4', g, c)) { EDU.toast(t('col_full')); return; }
+    dropAnim = g.last; beep(p); after('c4', g, c);
   }
   function svg(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function renderC4(host, g) {
-    var cpuNow = isCpu(g, g.turn) || !!busy.c4;
+    var cpuNow = !mine(g) || !!busy.c4;
     var wrap = el('div', { class: 'c4' });
     var cols = el('div', { class: 'c4-cols', id: 'c4-cols' });
     for (var c = 0; c < 7; c++) {
@@ -258,7 +285,7 @@
     dropAnim = -1;
     s.addEventListener('click', function (e) {
       var gg = S.games.c4;
-      if (gg.over || isCpu(gg, gg.turn) || busy.c4) return;
+      if (gg.over || !mine(gg) || busy.c4) return;
       var box = s.getBoundingClientRect(), col = Math.floor((e.clientX - box.left) / box.width * 7);
       if (col >= 0 && col < 7) c4Play(gg, col);
     });
@@ -267,26 +294,19 @@
   }
 
   /* ------------------------------------------------------------ Dots and Boxes */
-  var focusLine = 0, DS = 100, DP = 30;
+  var focusLine = 0, DS = 100, DP = 30, tapped = 0;
   function dotsXY(dg, l) {          /* end points of line l */
     if (l < dg.H) { var r = Math.floor(l / dg.C), c = l % dg.C; return [c, r, c + 1, r]; }
     var k = l - dg.H, rr = Math.floor(k / (dg.C + 1)), cc = k % (dg.C + 1);
     return [cc, rr, cc, rr + 1];
   }
   function dotsDraw(g, l) {
-    var dg = PPG.dots.geom(g.size, g.size);
-    if (g.over || l < 0 || l >= dg.L || g.lines[l]) return;
-    var done = PPG.dots.play(dg, g.lines, g.boxes, l, g.turn);
-    g.moves++; g.last = l;
-    g.pts[g.turn] += done.length;
-    g.again = done.length > 0;
-    beep(done.length ? 'box' : g.turn);
-    if (g.pts[1] + g.pts[2] === dg.B) finish(g, g.pts[1] > g.pts[2] ? 1 : g.pts[2] > g.pts[1] ? 2 : 0);
-    else if (!done.length) g.turn = 3 - g.turn;
-    save(); render(); cpuTurn('dots');
+    var p = g.turn;
+    if (!move('dots', g, l)) return;
+    beep(g.again ? 'box' : p); after('dots', g, l);
   }
   function renderDots(host, g) {
-    var dg = PPG.dots.geom(g.size, g.size), W = g.size * DS + 2 * DP, cpuNow = isCpu(g, g.turn) || !!busy.dots;
+    var dg = PPG.dots.geom(g.size, g.size), W = g.size * DS + 2 * DP, cpuNow = !mine(g) || !!busy.dots;
     var wrap = el('div', { class: 'dots' });
     var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + W, id: 'dots-svg', role: 'group', 'aria-label': t('dots_board_label') });
     var b, l, p;
@@ -313,9 +333,10 @@
     for (var r = 0; r <= dg.R; r++) for (var c = 0; c <= dg.C; c++) s.appendChild(svg('circle', { class: 'dt', cx: c * DS + DP, cy: r * DS + DP, r: 9 }));
     s.addEventListener('click', function (e) {
       var gg = S.games.dots;
-      if (gg.over || isCpu(gg, gg.turn) || busy.dots) return;
+      if (gg.over || !mine(gg) || busy.dots) return;
       var tl = e.target && e.target.getAttribute && e.target.getAttribute('data-line');
-      if (tl !== null && tl !== undefined && !gg.lines[+tl]) { focusLine = +tl; dotsDraw(gg, +tl); return; }
+      if (tl !== null && tl !== undefined && !gg.lines[+tl]) { focusLine = +tl; tapped = e.timeStamp; dotsDraw(gg, +tl); return; }
+      if (e.timeStamp - tapped < 400) return;      /* pressed twice: not one more line beside it */
       var box = s.getBoundingClientRect(), sc = W / box.width, x = (e.clientX - box.left) * sc, y = (e.clientY - box.top) * sc, best = -1, bd = 40;
       for (var q = 0; q < dg.L; q++) {
         if (gg.lines[q]) continue;
@@ -323,13 +344,13 @@
         var dd = pp[0] === pp[2] ? Math.max(Math.abs(x - mx), Math.max(0, Math.abs(y - my) - DS / 2) * 3) : Math.max(Math.abs(y - my), Math.max(0, Math.abs(x - mx) - DS / 2) * 3);
         if (dd < bd) { bd = dd; best = q; }
       }
-      if (best >= 0) { focusLine = best; dotsDraw(gg, best); }
+      if (best >= 0) { focusLine = best; tapped = e.timeStamp; dotsDraw(gg, best); }
     });
     s.addEventListener('keydown', function (e) {
       var gg = S.games.dots, cur = focusLine;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        if (!gg.over && !isCpu(gg, gg.turn) && !busy.dots && !gg.lines[cur]) dotsDraw(gg, cur);
+        if (!gg.over && mine(gg) && !busy.dots && !gg.lines[cur]) dotsDraw(gg, cur);
         return;
       }
       var dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
@@ -477,6 +498,7 @@
     }
     var nm = pname(g.turn, g);
     if (busy[id] || isCpu(g, g.turn)) return { p: g.turn, txt: t('st_thinking', { name: nm }) };
+    if (TB && mine(g) && !g.again) return { p: g.turn, txt: EDUTable.tr('your') + (id === 'ttt' ? ' (' + mark(g.turn) + ')' : '') };
     var s = id === 'ttt' ? t('st_turn_mark', { name: nm, mark: mark(g.turn) }) : t('st_turn', { name: nm });
     if (id === 'dots' && g.again) s = t('dots_again', { name: nm });
     return { p: g.turn, txt: s };
@@ -484,6 +506,14 @@
   function renderScores(g) {
     var box = $('#scores');
     box.innerHTML = '';
+    box.style.gridTemplateColumns = TB ? 'repeat(2, minmax(0, 1fr))' : '';
+    if (TB) {       /* who plays which mark, disc or colour, and where they sit; in Dots and Boxes also the boxes of this game */
+      [1, 2].forEach(function (p) {
+        box.appendChild(el('div', { class: 'sc p' + p, id: 'score-' + p, title: pname(p, g) }, el('span', { class: 'k' }, el('span', { class: 'no-i18n', dir: 'auto', text: pname(p, g) }), ' · ', EDUTable.tag(p - 1)),
+          el('span', { class: 'v' }, S.tab === 'dots' ? fmt(g.pts[p]) : S.tab === 'ttt' ? mark(p) : dotHtml(p))));
+      });
+      return;
+    }
     if (S.tab === 'bulls' && g.mode === 'solo') {
       box.appendChild(el('div', { class: 'sc p1' }, el('span', { class: 'k', text: t('bc_played') }), el('span', { class: 'v', text: fmt(g.played) })));
       box.appendChild(el('div', { class: 'sc p2' }, el('span', { class: 'k', text: t('bc_best') }), el('span', { class: 'v', text: g.best ? fmt(g.best) : '–' })));
@@ -505,6 +535,7 @@
   function renderOpts(g) {
     var box = $('#opts');
     box.innerHTML = '';
+    if (TB) return;       /* the host has chosen before the start */
     var id = S.tab;
     if (id === 'ttt' || id === 'dots') {
       var sizes = id === 'ttt' ? [3, 4, 5] : [3, 4, 5, 6];
@@ -574,6 +605,7 @@
     if (si.p) st.appendChild(dotHtml(si.p));
     st.appendChild(el('span', { id: 'status-txt', text: si.txt }));
     $('#new-game-txt').textContent = t(g.over ? 'play_again' : 'new_game');
+    $('#tbDoor').hidden = id === 'bulls';
     $('#give-up').hidden = !(id === 'bulls' && g.mode === 'solo' && !g.over && g.hist[1].length > 0);
     renderScores(g);
     renderOpts(g);
@@ -625,7 +657,7 @@
     if (S.tab === 'bulls') { g.best = 0; g.played = 0; }
     save(); render();
   });
-  $('#sound').addEventListener('change', function () { S.sound = this.checked; save(); });
+  $('#sound').addEventListener('change', function () { S.sound = this.checked; if (TB) { TB.own.sound = S.sound; saveNow(); } else save(); });
   $('#fs-btn').addEventListener('click', function () { EDU.fullscreen($('#stage')); });
 
   /* board clicks + keyboard (event delegation, the boards are re-rendered) */
@@ -633,7 +665,7 @@
     var b = e.target.closest && e.target.closest('button');
     if (!b || b.disabled) return;
     var g = G();
-    if (busy[S.tab] || isCpu(g, g.turn) || g.over) return;
+    if (busy[S.tab] || !mine(g) || g.over) return;
     if (S.tab === 'ttt' && b.hasAttribute('data-cell')) { focusCell = +b.getAttribute('data-cell'); tttPlay(g, focusCell); }
     if (S.tab === 'c4' && b.hasAttribute('data-col')) { focusCol = +b.getAttribute('data-col'); c4Play(g, focusCol); }
   });
@@ -650,7 +682,7 @@
       var nb = $('#ttt-board [data-cell="' + focusCell + '"]'); if (nb) nb.focus();
     } else if (S.tab === 'c4' && e.target.hasAttribute('data-col')) {
       dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (/^[1-7]$/.test(e.key)) { e.preventDefault(); focusCol = +e.key - 1; if (!g.over && !isCpu(g, g.turn) && !busy.c4) c4Play(g, focusCol); return; }
+      if (/^[1-7]$/.test(e.key)) { e.preventDefault(); focusCol = +e.key - 1; if (!g.over && mine(g) && !busy.c4) c4Play(g, focusCol); return; }
       if (!dir) return;
       e.preventDefault();
       focusCol = (focusCol + dir + 7) % 7;
@@ -659,8 +691,82 @@
     }
   });
 
+  /* ------------------------------------------------------------ one of these games on two phones (shared/table.js)
+     Not Bulls and Cows: each person hides a number there, and only their own phone could say how near a guess is. Nobody could check that answer. */
+  var ROOMS = ['ttt', 'c4', 'dots'], SIZES = { ttt: [3, 4, 5], dots: [3, 4, 5, 6] }, DO = { ttt: tttPlay, c4: c4Play, dots: dotsDraw }, chosen = null;
+  var FIELDS = { ttt: ['size', 'board', 'line', 'blocked', 'last'], c4: ['board', 'line', 'last'], dots: ['size', 'lines', 'boxes', 'last', 'pts', 'again'] };
+  function keep(id) { return FIELDS[id].concat('turn', 'over', 'winner', 'moves'); }
+  function pack(id, g) { var T = { g: id }; keep(id).forEach(function (k) { T[k] = g[k]; }); return JSON.parse(JSON.stringify(T)); }
+  function unpack(T) {
+    if (!T || ROOMS.indexOf(T.g) < 0 || (SIZES[T.g] && SIZES[T.g].indexOf(T.size) < 0)) return null;
+    var g = freshGame(T.g, { mode: 'two', size: T.size }); T = JSON.parse(JSON.stringify(T));
+    keep(T.g).forEach(function (k) { g[k] = T[k]; });
+    return valid(T.g, g) ? g : null;
+  }
+  function putTable(T, kinds) {
+    var g = unpack(T), own, games = {}; if (!g) return false;
+    if (!TB) saveNow();
+    own = TB ? TB.own : S; games[T.g] = g; epoch++; busy = {}; dropAnim = -1;
+    S = { tab: T.g, sound: own.sound, think: false, names: { 1: '', 2: '' }, games: games };
+    TB = { own: own, kinds: kinds.slice(), acts: [], script: null, done: null };
+    render(); cpuTurn(T.g); return true;
+  }
+  /* after every move in a room. A turn is over when the other one is on turn: a closed box plays again */
+  function tableStep(id, g, a) {
+    if (TB.script) {
+      if (TB.script.length) { var ep = epoch; setTimeout(function () { if (ep === epoch && TB && TB.script) DO[id](g, TB.script.shift()); }, quick || document.hidden ? 0 : 420); return; }
+      var d = TB.done; TB.script = TB.done = null; render(); d(true); return;
+    }
+    TB.acts.push(a);
+    if (g.over || !g.again) { var acts = TB.acts, my = epoch; TB.acts = []; if (TABLE.onTurn) TABLE.onTurn(acts, TABLE.state()); if (my !== epoch) return; }
+    cpuTurn(id);
+  }
+  function choice() {
+    if (!chosen) {
+      var c = store.get('tbPick', null), own = TB ? TB.own : S;
+      if (!c || ROOMS.indexOf(c.g) < 0) c = { g: ROOMS.indexOf(own.tab) < 0 ? 'ttt' : own.tab, size: 0 };
+      chosen = { g: c.g, size: c.size }; fitChoice();
+    }
+    return { g: chosen.g, size: chosen.size };
+  }
+  function fitChoice() { var l = SIZES[chosen.g], own = (TB ? TB.own : S).games[chosen.g]; if (!l) chosen.size = 0; else if (l.indexOf(chosen.size) < 0) chosen.size = own && l.indexOf(own.size) >= 0 ? own.size : l[0]; }
+  function forget() { chosen = null; store.remove('tbPick'); }       /* the way in was pressed: the game that is open now comes first */
+  var TABLE = window.EDU_TABLE_GAME = {
+    min: 2, max: 2, rnd: null, onTurn: null,
+    start: function (seats) { var c = choice(); putTable(pack(c.g, freshGame(c.g, { mode: 'two', size: c.size })), seats.map(function (s) { return s.kind; })); },
+    load: function (T, kinds) { return putTable(T, kinds); },
+    state: function () { return TB ? pack(S.tab, G()) : null; },
+    turn: function (T) { return !T || T.over ? -1 : T.turn - 1; },
+    check: function (T, acts) {
+      var g = unpack(T), i; if (!g || !Array.isArray(acts) || !acts.length) return null;
+      for (i = 0; i < acts.length; i++) if ((i && !g.again) || !move(T.g, g, acts[i])) return null;
+      return g.over || !g.again ? pack(T.g, g) : null;
+    },
+    kinds: function (kinds) { if (TB) { TB.kinds = kinds.slice(); render(); cpuTurn(S.tab); } },
+    play: function (acts, done) {
+      if (!TB || TB.script || !TABLE.check(TABLE.state(), acts)) return done(false);
+      TB.script = acts.slice(); TB.done = done; DO[S.tab](G(), TB.script.shift());
+    },
+    leave: function () { if (!TB) return; S = TB.own; TB = null; epoch++; busy = {}; dropAnim = -1; render(); cpuAll(); if (PLAY) PLAY.draw(); },
+    /* the host chooses the game and how big it is */
+    choice: choice, named: true,
+    told: function (c) { return ROOMS.indexOf(c.g) < 0 ? '' : t('tab_' + c.g) + (SIZES[c.g] && SIZES[c.g].indexOf(c.size) >= 0 ? ' · ' + fmt(c.size) + ' × ' + fmt(c.size) : ''); },
+    pick: function (changed) {
+      var c = choice(), f = document.createDocumentFragment(), size = el('label', { class: 'field', for: 'tb-size' });
+      function set() { fitChoice(); store.set('tbPick', chosen); sizes(); changed(); }
+      function options(list, now) { return list.map(function (o) { return el('option', { value: o[0], selected: o[0] === now, text: o[1] }); }); }
+      function sizes() {
+        var l = SIZES[chosen.g]; size.hidden = !l; if (!l) return;
+        size.replaceChildren(el('span', { text: t(chosen.g === 'ttt' ? 'ttt_size' : 'dots_size') }), el('select', { id: 'tb-size', onchange: function () { chosen.size = +this.value; set(); } }, options(l.map(function (n) { return [n, fmt(n) + ' × ' + fmt(n)]; }), chosen.size)));
+      }
+      f.appendChild(el('label', { class: 'field', for: 'tb-game' }, el('span', { text: t('tb_which') }), el('select', { id: 'tb-game', onchange: function () { chosen.g = this.value; chosen.size = 0; set(); } }, options(ROOMS.map(function (g) { return [g, t('tab_' + g)]; }), c.g))));
+      sizes(); f.appendChild(size); f.appendChild(el('p', { class: 'small muted', style: { flex: '1 1 100%' }, text: t('tb_bulls') })); return f;
+    }
+  };
+
   /* deterministic hooks for the interaction test (they never run in normal play) */
   window.__gameTest = {
+    fast: function (on) { quick = !!on; },
     setSecret: function (s) { var g = S.games.bulls; if (PPG.bc.check(s, g.len, true)) return false; g.secret[1] = s; save(); render(); return true; },
     setSeed: function (n) { testSeed = typeof n === 'number' ? n : null; },
     state: function () { return JSON.parse(JSON.stringify({ tab: S.tab, games: S.games, busy: busy })); },
@@ -672,4 +778,15 @@
   EDU.onTheme(function () { render(); });
   render();
   cpuAll();
+  function way(m) { return function () { changeSetting(function (g) { g.mode = m; }); }; }
+  PLAY = EDUPlay({       /* shared/play.js */
+    box: $('#ways'), ways: [{ id: 'one', n: [2, 2], pick: way('two') }, { id: 'cpu', pick: way('cpu') }, { id: 'solo', pick: way('solo'), off: function () { return S.tab !== 'bulls'; } }],
+    now: function () { return G().mode === 'two' ? 'one' : G().mode; }, over: function () { return G().over; },
+    begun: function () { var g = G(); return S.tab === 'bulls' ? inProgress(g) || g.over || (g.mode !== 'solo' && g.phase !== 'setup1') : g.moves > (g.mode === 'cpu' && g.starter === 2 && !g.over ? 1 : 0); }
+  });
+  $('#tbDoor').addEventListener('click', forget, true);
+  EDULive.table({
+    slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('.pg'),
+    play: { get shown() { return PLAY.shown; }, add: function (w, f) { var go = w.pick; w.pick = function () { forget(); go(); }; w.off = function () { return S.tab === 'bulls'; }; PLAY.add(w, f); } }
+  });
 })();

@@ -811,4 +811,5 @@
   akReset();
   renderAll();
   showTab(S.tab);
+  EDUPlay({ before: document.getElementById('party'), ways: [{ id: 'lead' }] });       /* "How do you want to play?" (shared/play.js): there is one way */
 })();

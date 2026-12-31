@@ -99,13 +99,15 @@ plus `npx firebase emulators:exec --project demo-apni-pathshala --only firestore
 
 ### 4d. Re-paste the rules for the live rooms (December 2026, owner action)
 
-`firestore.rules` has a new block, `match /rooms/{code}`: the live rooms of the team games and of Live Survey. Until it is published, those
+`firestore.rules` has a new block, `match /rooms/{code}`: the live rooms of the board games, the team games and Live Survey. Until it is published, those
 buttons stay hidden on the website (`var LIVE = false` in `shared/live.js`). Nothing else in the file changed.
 
 1. Open `https://github.com/indiazenaitech-ops/ai-pathshala-apps/blob/main/firebase/firestore.rules` → **Raw**, select all, copy.
 2. Firebase console: Firestore Database → **Rules** → select all the old text → paste → **Publish**.
-3. Set `var LIVE = true` in `shared/live.js`, publish the website, then open a room in Team Race with two devices: join, answer, close, delete.
-4. Optional, like step 5: automatic deletion on the field `expireAt` for `rooms`, `people`, `sent`, `cards` and `slips`.
+3. Test one room with two phones, while the rooms are still hidden from visitors: [HOST_TEST.md](HOST_TEST.md) (the address ends in `?live=1`).
+4. When that worked: set `var LIVE = true` in `shared/live.js`. In the same step add `raja-mantri`, `ludo`, `snakes-ladders` and `chowka-bara` to `team-games` in
+   `tools/hubs.js`, and name the live rooms next to the Live Quiz in `footer_free` (`shared/edu.js`). Then `node tools/build_all.js`, the checks, and publish the website.
+5. Optional, like section 5: automatic deletion on the field `expireAt` for `rooms`, `people`, `sent`, `cards` and `slips`.
 
 To go back: set `LIVE` to `false` and publish the website. The rules can stay.
 

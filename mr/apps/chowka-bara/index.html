@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">चौका बारा (चंफूल)</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">मित्र खेळात कसे सामील होतात?</h2><p data-i18n="friends_a">सुरुवातीला “एकत्र, याच फोनवर” निवडा आणि किती जण खेळणार ते सांगा (2 ते 4), मग फोन हातोहाती द्या. कोणाला काही इन्स्टॉल करायचे किंवा कुठे सामील व्हायचे नाही. एकटे आहात? “कॉम्प्युटरविरुद्ध” निवडा. लांब आहात? व्हिडिओ कॉल करा, तुमची स्क्रीन शेअर करा आणि इतर सांगतील त्या चाली तुम्ही करा.</p></section>
     <p class="edu-intro" data-i18n="intro">कवड्यांचा जुना भारतीय खेळ, लुडोसारखा: चार कवड्या टाका, पटाला फेरी मारा, सोंगट्या मारा आणि सगळ्यांत आधी मध्यभागी पोहोचा. 2 ते 4 खेळाडू, कुटुंबासोबत किंवा कॉम्प्युटरसोबत.</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">चौका बारा (चंफूल) विषयी</h2>
     <p>कवड्यांचा जुना भारतीय खेळ, लुडोसारखा: 5 x 5 पट, 2 ते 4 खेळाडू, कुटुंब किंवा कॉम्प्युटर, तुमच्या घरच्या नियमांसह.</p>
     <div class="edu-about-faq">
+      <div><h3>मित्र खेळात कसे सामील होतात?</h3><p>सुरुवातीला “एकत्र, याच फोनवर” निवडा आणि किती जण खेळणार ते सांगा (2 ते 4), मग फोन हातोहाती द्या. कोणाला काही इन्स्टॉल करायचे किंवा कुठे सामील व्हायचे नाही. एकटे आहात? “कॉम्प्युटरविरुद्ध” निवडा. लांब आहात? व्हिडिओ कॉल करा, तुमची स्क्रीन शेअर करा आणि इतर सांगतील त्या चाली तुम्ही करा.</p></div>
       <div><h3>चौका बारा (चंफूल) मोफत आहे का?</h3><p>हो. हे पूर्णपणे मोफत आहे, साइन-अप नाही आणि जाहिराती नाहीत.</p></div>
       <div><h3>काही इन्स्टॉल करावे लागेल का?</h3><p>नाही. हे फोन, टॅबलेट किंवा कॉम्प्युटरच्या ब्राउझरमध्येच उघडते.</p></div>
       <div><h3>हे कोणत्या भाषांमध्ये वापरता येते?</h3><p>12 भाषांमध्ये: इंग्रजी, हिंदी, बंगाली, मराठी, गुजराती, पंजाबी, ओडिया, तमिळ, तेलुगू, कन्नड, मल्याळम आणि उर्दू.</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>

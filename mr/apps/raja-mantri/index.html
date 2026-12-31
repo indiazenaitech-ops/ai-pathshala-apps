@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">राजा राणी चोर पोलीस</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">मित्र खेळात कसे सामील होतात?</h2><p data-i18n="friends_a">सुरुवातीला “एकत्र, याच फोनवर” निवडा आणि किती जण खेळणार ते सांगा (2 ते 8), मग फोन हातोहाती द्या. कोणाला काही इन्स्टॉल करायचे किंवा कुठे सामील व्हायचे नाही. एकटे आहात? “कॉम्प्युटरविरुद्ध” निवडा.</p></section>
     <p class="edu-intro" data-i18n="intro">घराघरातला चिठ्ठ्यांचा खेळ: चार घडी घातलेल्या चिठ्ठ्या, एक चोर. चिठ्ठी उचला, चेहरा गंभीर ठेवा आणि चोर शोधा.</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">किती जण खेळणार?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">खेळ सुरू करा</button>
         <details id="names"><summary><span data-i18n="names_opt">नावे, हवी असल्यास</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 ते 8 जण असतील तर आणखी चिठ्ठ्या येतात, प्रत्येकीचे वेगळे गुण. मग शोधणाऱ्याला जास्त जणांमधून निवडावे लागते.</p>
         <p data-i18n="who_p">प्रधान राजाला सल्ला देतो, सेनापती सैन्य सांभाळतो, विदूषक सगळ्यांना हसवतो आणि प्रजा म्हणजे राज्यातले लोक.</p>
         <h3 data-i18n="tips_h">उपयोगी सूचना</h3>
-        <ul class="steps"><li data-i18n="t1">एकटे आहात? 1 जण निवडा: बाकी तिघांच्या जागी संगणक खेळेल.</li><li data-i18n="t2">चुकून कोणी दुसऱ्याची चिठ्ठी पाहू शकत नाही: बोट उचलताच ती बंद होते.</li></ul>
+        <ul class="steps"><li data-i18n="t1">एकटे आहात? “कॉम्प्युटरविरुद्ध” निवडा: बाकी तिघांच्या जागी संगणक खेळेल.</li><li data-i18n="t2">चुकून कोणी दुसऱ्याची चिठ्ठी पाहू शकत नाही: बोट उचलताच ती बंद होते.</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">राजा राणी चोर पोलीस विषयी</h2>
     <p>राजा राणी चोर पोलीस हा चिठ्ठ्यांचा खेळ एकाच फोनवर: 1 ते 8 खेळाडू, घडीच्या चिठ्ठ्या, चोराचा शोध आणि गुणांची वही.</p>
     <div class="edu-about-faq">
+      <div><h3>मित्र खेळात कसे सामील होतात?</h3><p>सुरुवातीला “एकत्र, याच फोनवर” निवडा आणि किती जण खेळणार ते सांगा (2 ते 8), मग फोन हातोहाती द्या. कोणाला काही इन्स्टॉल करायचे किंवा कुठे सामील व्हायचे नाही. एकटे आहात? “कॉम्प्युटरविरुद्ध” निवडा.</p></div>
       <div><h3>राजा राणी चोर पोलीस मोफत आहे का?</h3><p>हो. हे पूर्णपणे मोफत आहे, साइन-अप नाही आणि जाहिराती नाहीत.</p></div>
       <div><h3>काही इन्स्टॉल करावे लागेल का?</h3><p>नाही. हे फोन, टॅबलेट किंवा कॉम्प्युटरच्या ब्राउझरमध्येच उघडते.</p></div>
       <div><h3>हे कोणत्या भाषांमध्ये वापरता येते?</h3><p>12 भाषांमध्ये: इंग्रजी, हिंदी, बंगाली, मराठी, गुजराती, पंजाबी, ओडिया, तमिळ, तेलुगू, कन्नड, मल्याळम आणि उर्दू.</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

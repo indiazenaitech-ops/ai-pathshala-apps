@@ -37,4 +37,5 @@
   $('f-order').onchange = () => { S.order = $('f-order').value; keep(); }; $('zero').onclick = () => { S.people.forEach((p) => { p.p = 0; }); S.at = 0; S.card.td = ''; keep(); draw(); };
   function lang() { const a = $('f-order'), b = $('f-kind'), k = b.value || 't'; a.replaceChildren(el('option', { value: 'turn', text: t('order_turn') }), el('option', { value: 'rnd', text: t('order_rnd') })); a.value = S.order; b.replaceChildren(el('option', { value: 't', text: t('truth') }), el('option', { value: 'd', text: t('dare') })); b.value = k; draw(); }
   EDU.onLang(lang); lang(); window.__appTest = { s: () => S };
+  EDUPlay({ box: $('how-many'), ways: [{ id: 'one', sub: () => EDUPlay.word('lead_p') }] });      /* "How do you want to play?" (shared/play.js): there is one way */
 })();

@@ -2,7 +2,7 @@
 /* Board games on several phones (shared/table.js) in Demo mode: the host and three people in tabs of one browser, with the real games.
  *   node tools/tests/_table.check.js                 both parts of every game, one after the other      exit code 0 = PASS
  *   node tools/tests/_table.check.js --only ludo     one game (several at once in several windows are fine)
- * A new game: one entry in GAMES. Pictures: tools/shots/table-<slug>-*.png */
+ * A new game: one entry in GAMES. A game that is quite different (two places, no dice) brings its own test: own = a file beside this one, as chess does. Pictures: tools/shots/table-<slug>-*.png */
 'use strict';
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright-core'), ROOT = path.resolve(__dirname, '..', '..'), BASE = 'http://127.0.0.1:9';
 const TYPE = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -26,7 +26,12 @@ const GAMES = {
     bad: [[8, 0], [8, 0], [8, 0]],
     end: s => { s.players.forEach((p, i) => { p.pawns = i ? [2 + i, -1, -1, -1] : [24, 24, 24, 23]; p.cut = !i; p.place = 0; }); s.places = []; s.rules.first = true; s.rules.exact = false; s.turn = 0; s.phase = 'throw'; s.run = 0; return s; },
     calm: s => s, board: '#board'
-  }
+  },
+  chess: { own: './_table_chess.js', board: '#play-board', ready: '#type-btn' },
+  carrom: { own: './_table_carrom.js', board: '#cv', ready: '#strike' },
+  'pen-paper-games': { own: './_table_pick.js', board: '#stage', ready: '#new-game' },
+  'indian-board-games': { own: './_table_pick.js', board: '#board', ready: '#newGame' },
+  'memory-match': { own: './_table_pick.js', board: '#board', ready: '#newGame' }
 };
 const args = process.argv.slice(2), only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : Object.keys(GAMES);
 let ok = 0, bad = 0; const check = (c, m) => { if (c) ok++; else { bad++; console.log('FAIL  ' + m); } };
@@ -37,9 +42,10 @@ function words() {
 }
 
 async function game(b, slug) {
-  const g = GAMES[slug], x = await b.newContext({ viewport: { width: 1280, height: 860 } }); x.setDefaultTimeout(9000); const errs = [], out = [], C = (c, m) => check(c, slug + ': ' + m);
-  await x.route('**/*', r => {
+  const g = GAMES[slug], x = await b.newContext({ viewport: { width: 1280, height: 860 } }); x.setDefaultTimeout(9000); const errs = [], out = [], C = (c, m) => check(c, slug + ': ' + m); let slow = true;
+  await x.route('**/*', async r => {
     const u = new URL(r.request().url()); if (u.origin !== BASE) { if (!/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) out.push(u.href); return r.abort(); }
+    if (slow && /room-ui\.js$/.test(u.pathname)) await new Promise(z => setTimeout(z, 900));      /* a slow connection: what does the host see meanwhile? */
     let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     return fs.existsSync(f) ? r.fulfill({ contentType: TYPE[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' });
   });
@@ -54,13 +60,20 @@ async function game(b, slug) {
   const auto = async (pages, fn, ms) => { const t = Date.now(); while (Date.now() - t < ms) { await Promise.all(pages.map(p => p.evaluate('(' + g.play + ')()').catch(() => { }))); if (await fn()) return true; await pages[0].waitForTimeout(25); } return false; };
 
   /* ---- the own game first: it must be there again afterwards */
+  const focus = (p, sel) => until(p, x => { const e = document.activeElement; return !!e && e !== document.body && e.matches(x) && e.getClientRects().length > 0; }, sel);
   const h = await tab('', 'en'); await h.emulateMedia({ reducedMotion: 'reduce' }); C(await h.waitForSelector('#tb-open', { state: 'visible' }).then(() => true, () => false), 'the button is there'); C(!(await h.evaluate(() => !!window.EDURoom)), 'nothing of the rooms is loaded before it is pressed');
   const mine = await h.evaluate(s => localStorage.getItem('edu.' + s + '.game'), slug);
-  await h.click('#tb-open'); C(await h.isHidden(g.board), 'the own game is hidden meanwhile'); await h.click('#room-signin'); await h.click('#room-open'); await h.waitForSelector('#room-num');
+  await h.click('#tb-open'); C(await h.isHidden(g.board), 'the own game is hidden meanwhile');
+  const steps = () => h.evaluate(() => { const l = [...document.querySelectorAll('.live-steps > li')]; return { n: l.length, now: l.findIndex(e => e.getAttribute('aria-current') === 'step') + 1, moment: !!document.querySelector('#live-moment') }; });
+  { const s = await steps(); C(s.n === 3 && s.now === 1 && s.moment, 'at once: three steps and "One moment", before anything has arrived ' + JSON.stringify(s)); C(!(await h.evaluate(() => !!window.EDURoomUI)), '(it really had not arrived)'); }
+  await h.waitForSelector('#room-signin'); slow = false; C((await steps()).now === 1 && !(await steps()).moment, 'step 1: sign in'); await h.click('#room-signin'); await h.waitForSelector('#room-open'); C((await steps()).now === 2 && await h.isVisible('#tb-name'), 'step 2: the name, then the link'); C(await focus(h, '.live-steps .now .ls-h'), 'the focus goes on to step 2 (screen reader, Tab key)'); await h.click('#room-open'); await h.waitForSelector('#room-num'); C(await focus(h, '#room-panel'), 'and on to the link');
   const code = (await h.textContent('#room-num')).replace(/\D/g, ''); C(/^\d{6}$/.test(code), 'a room code'); C(await h.isDisabled('#tb-start'), 'nobody plays alone'); await h.fill('#tb-name', 'Meera');
-  const J = async (n, l, w, late) => { const p = await tab('#room=' + code, l, w); await p.emulateMedia({ reducedMotion: 'reduce' }); await p.waitForSelector('#room-name'); await p.fill('#room-name', n); await p.click('#room-join'); await p.waitForSelector(late ? g.board : '#tb-wait', { state: 'visible' }); return p; };
+  /* the big actions first, and why Start does not go yet */
+  { const s = await h.evaluate(() => { const y = q => { const e = document.querySelector(q); return e ? Math.round(e.getBoundingClientRect().top) : -1; }, w = document.querySelector('#room-wa'), n = document.getElementById(document.querySelector('#tb-start').getAttribute('aria-describedby')); return { wa: y('#room-wa'), copy: y('#room-copy'), num: y('#room-num'), seats: y('#tb-seats'), start: y('#tb-start'), href: decodeURIComponent(w.href), share: !!navigator.share === !!document.querySelector('#room-share'), why: n && n.textContent, count: document.querySelector('#tb-count').textContent, del: document.querySelector('#room-more').open }; });
+    C(s.wa > 0 && s.wa < s.copy && s.copy < s.num && s.num < s.seats && s.seats < s.start, 'WhatsApp, copy, code, who is here, Start: in this order ' + JSON.stringify([s.wa, s.copy, s.num, s.seats, s.start])); C(/wa\.me|whatsapp/.test(s.href) && s.href.includes('#room=' + code), 'the message carries the link'); C(s.share, 'the share menu only where there is one'); C(/1/.test(s.count) && /4/.test(s.count) && /3/.test(s.count), 'one of four is here, three places are free: ' + s.count); C(s.why, 'the reason beside the grey Start: ' + s.why); C(!s.del, 'closing and deleting stand apart'); }
+  const J = async (n, l, w, late) => { const p = await tab('#room=' + code, l, w); await p.emulateMedia({ reducedMotion: 'reduce' }); await p.waitForSelector('#room-name'); if (n === 'Asha') C(await until(p, () => /Meera/.test(document.querySelector('#room-invite').textContent)), 'the guest reads who invites'); C(await p.isVisible('#room-hint') === !!late && await p.locator('#room-alone:visible').count() === (late ? 1 : 0), late ? 'full: said before a name is typed, with a way to play alone' : 'no word about a full room'); await p.fill('#room-name', n); await p.click('#room-join'); await p.waitForSelector(late ? g.board : '#tb-wait', { state: 'visible' }); if (!late) C(await focus(p, '.room-bar'), 'the focus goes on to "You are in"'); return p; };
   const a = await J('Asha', 'hi', 390), r = await J('Ravi', 'ur', 390);
-  C(await until(h, () => document.querySelectorAll('#tb-seats li').length === 3), 'the host sees who plays'); C(await until(a, () => document.querySelectorAll('#tb-seats li').length === 3), 'and so do the people'); C(await a.isHidden(g.board), 'no board before the start');
+  C(await until(h, () => document.querySelectorAll('#tb-seats li').length === 3), 'the host sees who plays'); C(/3/.test(await h.textContent('#tb-count')) && /1/.test(await h.textContent('#tb-count')) && !(await h.isDisabled('#tb-start')), 'three of four are here, one place is free, Start goes'); C(/Asha/.test(await a.textContent('#room-me')) && await a.isVisible('#tb-wait'), 'the guest is in and waits'); C(await until(a, () => document.querySelectorAll('#tb-seats li').length === 3), 'and so do the people'); C(await a.isHidden(g.board), 'no board before the start');
   await h.selectOption('#tb-cpus', '1'); C(await until(a, () => document.querySelectorAll('#tb-seats li').length === 4), 'a computer player joins'); await shot(h, 'lobby'); await shot(a, 'wait'); await h.setViewportSize({ width: 390, height: 844 }); await h.screenshot({ path: path.join(ROOT, 'tools/shots/table-' + slug + '-lobby-phone.png'), fullPage: true }); await h.setViewportSize({ width: 1280, height: 860 });
   const w = await J('Zoya', 'ta', 390); C(await until(h, () => /Zoya/.test(document.querySelector('#tb-seats').textContent)), 'a person takes the place of the computer player'); await h.click('#tb-play'); await h.selectOption('#tb-cpus', '1').catch(() => { }); await h.click('#tb-play');
 
@@ -84,7 +97,9 @@ async function game(b, slug) {
 
   /* ---- a turn that is not allowed */
   C(await until(a, () => !document.querySelector('#rollBtn').disabled), 'Asha still on turn'); let P = await pub(h); const before = JSON.stringify(P.S);
-  await a.evaluate(([k, v]) => EDURoom.send(EDURoomUI.code(), k, v).catch(e => { window.E = e.code; }), ['t' + P.n, g.bad]); C(await until(h, n => JSON.parse(localStorage.getItem('edu.' + location.pathname.split('/')[2] + '.tb')).n === n, P.n + 1), 'the host does not take it'); C(JSON.stringify((await pub(h)).S) === before, 'and nothing moved');
+  /* by chance the dice may really fall like that (Ludo 6, 6, 5: once in 216): then another one */
+  const bad = await h.evaluate(([S, d, l]) => l.find(v => !EDU_TABLE_GAME.check(JSON.parse(JSON.stringify(S)), v, EDUTable.stream(d))), [P.S, P.d, [g.bad, g.bad.slice(0, -1).concat([Array.isArray(g.bad[0]) ? [4, 0] : 2])]]); C(P.d !== undefined && bad, 'a turn the rules do not allow');
+  await a.evaluate(([k, v]) => EDURoom.send(EDURoomUI.code(), k, v).catch(e => { window.E = e.code; }), ['t' + P.n, bad]); C(await until(h, n => JSON.parse(localStorage.getItem('edu.' + location.pathname.split('/')[2] + '.tb')).n === n, P.n + 1), 'the host does not take it'); C(JSON.stringify((await pub(h)).S) === before, 'and nothing moved');
   C(await until(a, () => !document.querySelector('#rollBtn').disabled), 'Asha plays the turn again'); n0 = P.n + 1; C(await auto([a], async () => (await pub(h)).n > n0, 8000), 'the real turn is taken'); C(await same([h, a, r, w]), 'and everybody sees it');
   /* somebody sends a turn although it is not theirs */
   P = await pub(h); { const who = await at(), other = [a, r, w].find(p => p !== who); await other.evaluate(([k, v]) => EDURoom.send(EDURoomUI.code(), k, v).catch(() => { }), ['t' + P.n, g.bad]); await h.waitForTimeout(400); C((await pub(h)).n === P.n, 'nobody plays for somebody else'); }
@@ -107,7 +122,7 @@ async function game(b, slug) {
   C(await until(h, () => !!document.querySelector('#tb-lost')), 'the host is told that nothing goes out'); await h.evaluate(() => { window.OFF = 0; EDUTable.wait.lost = 6000; }); await h.evaluate(() => { EDUTable.wait.lost = 500; }); C(await until(h, () => !document.querySelector('#tb-lost')), 'and it is sent again by itself'); C(await same([h, a, r, w]), 'the same everywhere again');
   await w.click('#room-leave'); C(await until(h, () => JSON.parse(localStorage.getItem('edu.' + location.pathname.split('/')[2] + '.tb')).seats[3].auto), 'Zoya leaves: the computer plays');
   /* her page is now the start page of the game, in the host's own browser: it opens as a second host, and only one of the two may run the game */
-  C(await until(h, () => !!document.querySelector('#tb-twin')), 'a second tab: the first one says so and stops'); await w.close(); await h.click('#tb-here'); await h.waitForSelector(g.board, { state: 'visible' }); await quick(h); C(await h.isHidden('#tb-twin'), 'the host goes on in the first tab'); n0 = (await pub(h)).n; C(await auto([h, a, r], async () => (await pub(h)).n >= n0 + 8, 20000), 'the game goes on'); C(await same([h, a, r]), 'the same everywhere');
+  C(await until(h, () => !!document.querySelector('#tb-twin')), 'a second tab: the first one says so and stops'); await w.close(); await h.click('#tb-here'); await h.waitForSelector(g.board, { state: 'visible' }); await quick(h); C(await h.isHidden('#tb-twin'), 'the host goes on in the first tab'); await put(g.calm); C(await same([h, a, r]), 'the position from the start once more: the game is not over before the next steps'); n0 = (await pub(h)).n; C(await auto([h, a, r], async () => (await pub(h)).n >= n0 + 8, 20000), 'the game goes on'); C(await same([h, a, r]), 'the same everywhere');
 
   /* ---- late arrival: watches */
   const z = await J('Kabir', 'ml', 390, true).catch(() => null); C(!!z && await z.waitForSelector(g.board, { state: 'visible' }).then(() => true, () => false), 'who comes late sees the game'); if (z) { await quick(z); C(await until(z, () => !!document.querySelector('#tb-watch')), 'and is told that they watch'); C(await same([h, z]), 'in the same position'); C(await z.isDisabled('#rollBtn'), 'but cannot throw'); await shot(z, 'watch'); }
@@ -119,12 +134,20 @@ async function game(b, slug) {
   await h.click('#tb-start'); C(await until(h, () => document.body.classList.contains('table-on')), 'the second game'); const nm = (await pub(h)).seats.map(s => s.name); C(nm[0] !== 'Meera', 'somebody else begins: ' + nm); for (const p of [h, a, r, z].filter(Boolean)) await quick(p); C(await same([h, a, r, z].filter(Boolean)), 'the same start everywhere'); n0 = (await pub(h)).n; C(await auto([h, a, r, z].filter(Boolean), async () => (await pub(h)).n >= n0 + 8, 20000), 'it runs');
 
   /* ---- back to the own game */
-  await h.click('#tb-room'); await h.click('#tb-stop'); await h.click('#live-back'); C(await h.isVisible('#tb-open') && await h.isVisible(g.board), 'back to the own game'); C(await h.evaluate(s => localStorage.getItem('edu.' + s + '.game'), slug) === mine, 'it is as it was');
+  await h.click('#tb-room'); await h.click('#tb-stop'); await h.click('#live-back'); C(await h.isVisible('#tb-open') && await h.isVisible(g.board), 'back to the own game'); C(await focus(h, '#tb-open'), 'the focus is back on the button that opened the room'); C(await h.evaluate(s => localStorage.getItem('edu.' + s + '.game'), slug) === mine, 'it is as it was');
   C(errs.length === 0, 'no error on any page: ' + errs.slice(0, 3)); C(out.length === 0, 'nothing went online: ' + out.slice(0, 3)); await x.close();
+}
+
+/* a link that leads nowhere, in a browser of its own: a plain sentence, and the game alone */
+async function nowhere(b, slug) {
+  const x = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await x.newPage(), C = (c, m) => check(c, slug + ' (wrong link): ' + m); x.setDefaultTimeout(9000); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await x.route('**/*', r => { const u = new URL(r.request().url()); if (u.origin !== BASE) return r.abort(); let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); return fs.existsSync(f) ? r.fulfill({ contentType: TYPE[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' }); });
+  await p.goto(BASE + '/apps/' + slug + '/?lang=en#room=999999'); await p.waitForSelector('#room-alone'); C((await p.textContent('#room-msg')).length > 15, 'a sentence says what is wrong'); await p.click('#room-alone');
+  await p.waitForSelector('.wtp', { state: 'visible' }); C(await p.isVisible(GAMES[slug].board) && !(await p.isDisabled(GAMES[slug].ready || '#rollBtn')) && !(await p.evaluate(() => location.hash)), 'one touch later the game can be played alone'); C(!errs.length, 'no error ' + errs[0]); await x.close();
 }
 
 (async () => {
   words(); const b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true });
-  try { for (const s of only) { if (!GAMES[s]) { check(false, 'no such game ' + s); continue; } const t = Date.now(); await game(b, s).catch(e => check(false, s + ' stopped: ' + String(e.message).split('\n').slice(0, 3).join(' '))); console.log(s + ': ' + Math.round((Date.now() - t) / 1000) + ' s'); } } finally { await b.close(); }
+  try { for (const s of only) { if (!GAMES[s]) { check(false, 'no such game ' + s); continue; } const t = Date.now(); await nowhere(b, s).catch(e => check(false, s + ' wrong link stopped: ' + e.message.split('\n')[0])); await (GAMES[s].own ? require(GAMES[s].own)(b, s, { check, ROOT, BASE, TYPE }) : game(b, s)).catch(e => check(false, s + ' stopped: ' + String(e.message).split('\n').slice(0, 3).join(' '))); console.log(s + ': ' + Math.round((Date.now() - t) / 1000) + ' s'); } } finally { await b.close(); }
   console.log((bad ? 'FAIL' : 'PASS') + '  ' + ok + ' ok, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
 })();

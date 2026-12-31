@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">എട്ടും പൊടിയും</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">കൂട്ടുകാർ എങ്ങനെ ചേരും?</h2><p data-i18n="friends_a">തുടക്കത്തിൽ “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുത്ത് എത്ര പേർ കളിക്കുന്നു എന്ന് പറയൂ (2 മുതൽ 4 വരെ), പിന്നെ ഫോൺ കൈമാറുക. ആരും ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യേണ്ട, എവിടെയും ചേരേണ്ട. ഒറ്റയ്ക്കാണോ? “കമ്പ്യൂട്ടറിനെതിരെ” തിരഞ്ഞെടുക്കൂ. അകലെയാണോ? വീഡിയോ കോളിൽ നിങ്ങളുടെ സ്ക്രീൻ പങ്കിടൂ, മറ്റുള്ളവർ പറയുന്ന നീക്കങ്ങൾ നിങ്ങൾ ചെയ്യൂ.</p></section>
     <p class="edu-intro" data-i18n="intro">കവടികൾ കൊണ്ട് കളിക്കുന്ന പഴയ ഇന്ത്യൻ കളി, ലൂഡോ പോലെ: നാല് കവടി എറിയുക, ബോർഡ് ചുറ്റുക, കരുക്കളെ വെട്ടുക, ആദ്യം നടുവിൽ എത്തുക. 2 മുതൽ 4 പേർ, കുടുംബത്തോടൊപ്പം അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിനോട്.</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">എട്ടും പൊടിയും എന്നതിനെക്കുറിച്ച്</h2>
     <p>കവടികൾ കൊണ്ട് കളിക്കുന്ന പഴയ ഇന്ത്യൻ കളി: 5 x 5 ബോർഡ്, 2 മുതൽ 4 പേർ, കുടുംബം അല്ലെങ്കിൽ കമ്പ്യൂട്ടർ, നിങ്ങളുടെ വീട്ടുനിയമങ്ങളോടെ.</p>
     <div class="edu-about-faq">
+      <div><h3>കൂട്ടുകാർ എങ്ങനെ ചേരും?</h3><p>തുടക്കത്തിൽ “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുത്ത് എത്ര പേർ കളിക്കുന്നു എന്ന് പറയൂ (2 മുതൽ 4 വരെ), പിന്നെ ഫോൺ കൈമാറുക. ആരും ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യേണ്ട, എവിടെയും ചേരേണ്ട. ഒറ്റയ്ക്കാണോ? “കമ്പ്യൂട്ടറിനെതിരെ” തിരഞ്ഞെടുക്കൂ. അകലെയാണോ? വീഡിയോ കോളിൽ നിങ്ങളുടെ സ്ക്രീൻ പങ്കിടൂ, മറ്റുള്ളവർ പറയുന്ന നീക്കങ്ങൾ നിങ്ങൾ ചെയ്യൂ.</p></div>
       <div><h3>എട്ടും പൊടിയും സൗജന്യമാണോ?</h3><p>അതെ. ഇത് പൂർണ്ണമായും സൗജന്യമാണ്, സൈൻ-അപ്പ് വേണ്ട, പരസ്യങ്ങളില്ല.</p></div>
       <div><h3>എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യണോ?</h3><p>വേണ്ട. ഇത് ഫോൺ, ടാബ്‌ലെറ്റ് അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിന്റെ ബ്രൗസറിൽ തന്നെ തുറക്കും.</p></div>
       <div><h3>ഏതൊക്കെ ഭാഷകളിൽ ഉപയോഗിക്കാം?</h3><p>12 ഭാഷകളിൽ: ഇംഗ്ലീഷ്, ഹിന്ദി, ബംഗാളി, മറാഠി, ഗുജറാത്തി, പഞ്ചാബി, ഒഡിയ, തമിഴ്, തെലുങ്ക്, കന്നഡ, മലയാളം, ഉറുദു.</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>

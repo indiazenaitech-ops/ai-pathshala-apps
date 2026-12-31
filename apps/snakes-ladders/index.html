@@ -46,7 +46,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px - var(--wtp-h, 0px)) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -228,6 +228,7 @@
     @media (max-width: 899px) {
       .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
       .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .wtp-on .g-board { max-width: min(max(270px, calc((var(--edu-h) - 268px) * .917)), max(190px, calc((var(--edu-h) - var(--wtp-h, 0px) - 190px) * .917))); }       /* the choices at the start: board and dice stay in sight */
       .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
@@ -271,6 +272,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">Snakes &amp; Ladders</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">How do my friends join?</h2><p data-i18n="friends_a">At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Far apart? Start a video call, share your screen and make the moves the others tell you.</p></section>
     <p class="edu-intro" data-i18n="intro">Play Saanp-Seedhi with 2 to 4 players or the computer, on a classic board, the Moksha Patam values board or a fair random board.</p>
 
     <!-- ===================== GAME ===================== -->
@@ -417,6 +419,7 @@
     <h2 id="edu-about-h">About Snakes &amp; Ladders</h2>
     <p>Play Saanp-Seedhi with 2-4 players or the computer, incl. the Moksha Patam values board. Free, offline, no ads.</p>
     <div class="edu-about-faq">
+      <div><h3>How do my friends join?</h3><p>At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Far apart? Start a video call, share your screen and make the moves the others tell you.</p></div>
       <div><h3>Is Snakes &amp; Ladders free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
       <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
       <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
@@ -442,6 +445,7 @@
   <script src="engine.js"></script>
   <script src="board.js"></script>
   <script src="../../shared/live.js"></script>
+  <script src="../../shared/play.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carrom Board Game Online: 2 Players or vs Computer (Free)</title>
-  <meta name="description" content="Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.">
+  <title>Carrom Board Game Online: 2-4 Players or Computer (Free)</title>
+  <meta name="description" content="Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
   <style>
@@ -41,6 +41,9 @@
     .cr-end h3 { margin: 0 0 6px; font-size: 1.15rem; }
     .cr-end p { margin: 0 0 10px; }
     .cr-end .row { justify-content: center; }
+    /* never higher than the board: long words scroll, the button stays in sight */
+    .cr-end { max-height: 100%; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; padding-bottom: 0; } .cr-end .row { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 14px; }
+    .cr-end.tight { inset-inline: 2%; padding: 6px 8px 0; } .cr-end.tight .row { padding-bottom: 6px; } .cr-end.tight h3 { font-size: 1rem; margin-bottom: 2px; line-height: 1.3; } .cr-end.tight p { font-size: .86rem; margin-bottom: 6px; line-height: 1.4; } .cr-end.tight .btn { min-height: 44px; padding-block: 4px; }
 
     /* controls */
     .cr-ctrl { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.6rem; gap: 6px 10px; align-items: center; margin-top: 10px; }
@@ -51,7 +54,7 @@
     .cr-acts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
     .cr-acts .grow { flex: 1 1 0; }
     .cr-strike { min-width: 9rem; }
-    .cr-acts .check { min-height: 40px; }
+    .cr-acts .check { min-height: 40px; } .cr-play .check input, #turn-row input { flex: none; }
     .cr-hint { margin: 8px 0 0; }
     .cr-thinking { display: inline-flex; align-items: center; gap: 6px; }
 
@@ -72,6 +75,7 @@
     .cr-rules ol { margin: 0; padding-inline-start: 1.3rem; }
     .cr-rules li + li { margin-top: 6px; }
     .cr-src { margin: 10px 0 0; }
+    .cr-tb { flex: 1 1 100%; display: grid; gap: 10px; } .cr-tb .field { margin: 0; } .cr-tb select { width: 100%; }
     details.card summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; min-height: 32px; }
     details.card ul { margin: 12px 0 0; padding-inline-start: 1.2rem; }
     details.card li + li { margin-top: 6px; }
@@ -85,12 +89,20 @@
     /* the board and the controls for a shot in one screen: below each other on a phone, side by side on a laptop */
     @media (max-width: 979px) {
       .cr-stage { max-width: max(230px, calc(var(--edu-h) - var(--rest, 384px))); margin-inline: auto; }
+      .wtp-on .cr-stage { max-width: max(210px, calc(var(--edu-h) - var(--wtp-h, 0px) - var(--rest, 384px))); }   /* the choices at the start; the empty line for messages gives its place to the board */
+      .wtp-on .cr-msg:empty { min-height: 0; margin: 0; }
       .cr-status { margin: 0; } .cr-msg { margin: 0 0 4px; line-height: 1.35; min-height: 2.7em; }
       .cr-ctrl { margin-top: 4px; gap: 0 10px; } .cr-ctrl input[type="range"] { min-height: 44px; } .cr-meter { height: 6px; } .cr-acts { margin-top: 8px; }
     }
+    /* a phone held sideways: the whole board on the left, everything else beside it */
+    @media (min-width: 540px) and (max-width: 979px) and (max-height: 500px) and (orientation: landscape) {
+      .cr-play { display: grid; gap: 0 14px; align-items: start; grid-template-columns: min(52vw, max(170px, calc(var(--edu-h) - 14px))) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; padding-block: 6px; scroll-margin-top: 2px; }
+      .cr-play > .cr-stage { grid-column: 1; grid-row: 1 / 8; width: 100%; max-width: none; margin: 0; } .wtp-on .cr-play > .cr-stage { max-width: none; }
+      .cr-play > :not(.cr-stage, h2) { grid-column: 2; } .cr-msg { min-height: 0; } .cr-pl .nm { white-space: normal; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.3; }
+    }
     @media (min-width: 980px) {
       .cr-wrap { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); }
-      .cr-play { display: grid; gap: 0 18px; grid-template-columns: minmax(0, max(320px, calc(var(--edu-h) - 124px))) minmax(220px, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
+      .cr-play { display: grid; gap: 0 18px; grid-template-columns: minmax(0, max(320px, calc(var(--edu-h) - 124px - var(--wtp-h, 0px)))) minmax(220px, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
       .cr-play > .cr-score { grid-column: 1 / -1; }
       .cr-play > .cr-stage { grid-column: 1; grid-row: 2 / 7; align-self: start; width: 100%; }
       .cr-play > :not(.cr-score, .cr-stage, h2) { grid-column: 2; }
@@ -124,27 +136,28 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/carrom/">
-  <meta property="og:title" content="Carrom Board Game Online: 2 Players or vs Computer (Free)">
-  <meta property="og:description" content="Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:title" content="Carrom Board Game Online: 2-4 Players or Computer (Free)">
+  <meta property="og:description" content="Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Carrom Board Game Online: 2 Players or vs Computer (Free)">
-  <meta name="twitter:description" content="Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:title" content="Carrom Board Game Online: 2-4 Players or Computer (Free)">
+  <meta name="twitter:description" content="Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Carrom","alternateName":"कैरम","url":"https://apnipathshala.ai/apps/carrom/","description":"Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Carrom","alternateName":"कैरम","url":"https://apnipathshala.ai/apps/carrom/","description":"Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Games & fun","item":"https://apnipathshala.ai/free/games/"},{"@type":"ListItem","position":3,"name":"Carrom","item":"https://apnipathshala.ai/apps/carrom/"}]}</script>
   <!-- og:end -->
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">Carrom</h1>
-    <p class="edu-intro" data-i18n="intro">Play carrom on one phone or computer: two players, against the computer, or solo practice. Real physics: the heavy striker, bounces and pockets work like on a real board.</p>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">How do my friends join?</h2><p data-i18n="friends_a">At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Four people play as two pairs.</p></section>
+    <p class="edu-intro" data-i18n="intro">Play carrom on one phone or computer: 2 to 4 players, against the computer, or solo practice. Real physics: the heavy striker, bounces and pockets work like on a real board.</p>
     <div class="cr-wrap">
       <div class="cr-col">
-        <section class="card cr-play" id="play" aria-labelledby="h-play">
+        <section class="card cr-play tb-game" id="play" aria-labelledby="h-play">
           <h2 id="h-play" class="edu-sr" data-i18n="app_title">Carrom</h2>
           <div class="cr-score" id="scorebar">
             <div class="cr-pl" id="pl0"><span class="cr-dot" id="dot0"></span><span class="nm no-i18n" id="nm0"></span><span class="pts" id="pts0">0</span><span class="sub" id="sub0"></span></div>
@@ -159,7 +172,7 @@
               <p id="end-p"></p>
               <div class="row">
                 <button type="button" class="btn btn-primary" id="next-board" data-i18n="next_board">Next board</button>
-                <button type="button" class="btn btn-primary" id="again" data-i18n="play_again" hidden>New match</button>
+                <button type="button" class="btn btn-primary no-table" id="again" data-i18n="play_again" hidden>New match</button>
               </div>
             </div>
           </div>
@@ -179,17 +192,19 @@
             <button type="button" class="btn btn-accent btn-lg cr-strike" id="strike"><span aria-hidden="true">🎯</span> <span data-i18n="strike">Strike</span></button>
             <span class="grow small muted cr-thinking" id="thinking" hidden><span aria-hidden="true">🤔</span> <span data-i18n="thinking">Computer is thinking…</span></span>
             <span class="grow"></span>
+            <span class="tb-door no-table" id="tbDoor"></span>
             <button type="button" class="btn btn-sm" id="fs"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen"></span></button>
           </div>
           <div class="cr-acts cr-opts no-print" data-edu-pane="settings">
             <label class="check"><input type="checkbox" id="guide" checked> <span data-i18n="guide">Aim guide</span></label>
             <label class="check"><input type="checkbox" id="paths"> <span data-i18n="paths">Show paths</span></label>
             <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound">Sound</span></label>
+            <label class="check no-table" id="turn-row"><input type="checkbox" id="turn-board"> <span data-i18n="turn_board">Turn the board to whoever plays</span></label>
           </div>
           <p class="small muted cr-hint no-print" id="hint" data-i18n="hint" data-edu-pane="how">Drag the striker along your line. Pull back from it like a slingshot and let go. Or tap the board to aim, set the power and press Strike.</p>
         </section>
 
-        <section class="card cr-phys" aria-labelledby="h-phys">
+        <section class="card cr-phys tb-game" aria-labelledby="h-phys">
           <h2 id="h-phys" data-i18n="h_phys">Physics of the last shot</h2>
           <p class="muted small mb0" id="phys-none" data-i18n="phys_none">Take a shot to see the speeds and momentum here.</p>
           <dl id="phys" hidden></dl>
@@ -197,11 +212,13 @@
       </div>
 
       <div class="cr-col">
-        <section class="card" aria-labelledby="h-game" data-edu-pane="settings">
+        <section class="card no-table" aria-labelledby="h-game" data-edu-pane="settings">
           <h2 id="h-game" data-i18n="h_game">Game</h2>
           <div class="cr-set no-print">
             <div class="seg" role="group" data-i18n-aria-label="mode">
               <button type="button" id="mode-pvp" aria-pressed="true" data-i18n="mode_pvp">2 players</button>
+              <button type="button" id="mode-n3" aria-pressed="false">3 players</button>
+              <button type="button" id="mode-n4" aria-pressed="false">4 players</button>
               <button type="button" id="mode-cpu" aria-pressed="false" data-i18n="mode_cpu">vs Computer</button>
               <button type="button" id="mode-practice" aria-pressed="false" data-i18n="mode_practice">Practice</button>
             </div>
@@ -214,9 +231,12 @@
               </div>
             </div>
             <div class="cr-names" id="names-row">
-              <div class="field"><label for="name1" data-i18n="name1">Player 1 name (bottom)</label><input type="text" id="name1" maxlength="20" class="no-i18n" autocomplete="off"></div>
-              <div class="field" id="name2-f"><label for="name2" data-i18n="name2">Player 2 name (top)</label><input type="text" id="name2" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field"><label for="name1" id="name1-l">Player 1 name (bottom)</label><input type="text" id="name1" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field" id="name2-f"><label for="name2" id="name2-l">Player 2 name (top)</label><input type="text" id="name2" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field" id="name3-f" hidden><label for="name3" id="name3-l">Player 3 name</label><input type="text" id="name3" maxlength="20" class="no-i18n" autocomplete="off"></div>
+              <div class="field" id="name4-f" hidden><label for="name4" id="name4-l">Player 4 name</label><input type="text" id="name4" maxlength="20" class="no-i18n" autocomplete="off"></div>
             </div>
+            <p class="small muted mb0" id="pairs" hidden></p>
             <div class="field" id="match-f">
               <label for="match" data-i18n="match_len">Match length</label>
               <select id="match">
@@ -233,7 +253,7 @@
           </div>
         </section>
 
-        <section class="card" aria-labelledby="h-match">
+        <section class="card tb-game" aria-labelledby="h-match">
           <h2 id="h-match" data-i18n="h_match">Match</h2>
           <p class="small muted cr-target" id="target"></p>
           <div class="scroll-x" id="boards-wrap">
@@ -242,13 +262,13 @@
               <tbody id="boards"></tbody>
             </table>
           </div>
-          <p class="small muted mb0" id="saved" data-i18n="saved_note">The match is saved on this device after every shot, so you can close the page and continue later.</p>
+          <p class="small muted mb0 no-table" id="saved" data-i18n="saved_note">The match is saved on this device after every shot, so you can close the page and continue later.</p>
         </section>
 
         <section class="card cr-rules" aria-labelledby="h-rules" data-edu-pane="how">
           <h2 id="h-rules" data-i18n="h_rules">Rules we use</h2>
           <ol>
-            <li data-i18n="r1">White breaks. Players take turns to break, so the colours swap every board. The break must touch a coin (3 tries).</li><li data-i18n="r2">Put the striker on your base line, anywhere between the two red circles but not on a coin, and shoot forward.</li><li data-i18n="r3">Pocket your own coin: shoot again. Pocket the other side's coin: it stays pocketed and your turn ends.</li><li data-i18n="r4">Queen: after pocketing her, cover her by pocketing one of your own coins in the same shot or the next shot. If not, she goes back to the centre.</li>
+            <li data-i18n="r1">White breaks. Players take turns to break, so the colours swap every board. The break must touch a coin (3 tries).</li><li data-i18n="r2">Put the striker on your base line, anywhere between the two red circles but not on a coin, and shoot forward.</li><li data-i18n="r_pairs">Four people play as two pairs: partners sit opposite each other and share a colour. The turn always goes to the player on the right. With three people (our own house rule), one plays alone against the other two and has every second turn.</li><li data-i18n="r3">Pocket your own coin: shoot again. Pocket the other side's coin: it stays pocketed and your turn ends.</li><li data-i18n="r4">Queen: after pocketing her, cover her by pocketing one of your own coins in the same shot or the next shot. If not, she goes back to the centre.</li>
             <li data-i18n="r5">Striker in a pocket is a foul: your turn ends and one of your pocketed coins comes back to the centre (if you have none yet, you owe one).</li><li data-i18n="r6">Nobody can finish before the queen is covered: a last coin that goes in while the queen is still on the board comes back to the centre.</li><li data-i18n="r7">The side that pockets all its coins first wins the board: 1 point for every coin the other side still has on the board, plus the queen points if it covered the queen.</li><li data-i18n="r8">Match: Family = 3 boards, most points wins. ICF = first to 25 points or 8 boards; no queen points once you have 22. Club = 29 points, queen 5, none once you have 24.</li><li data-i18n="r9">Practice: pocket all 19 pieces in as few shots as you can. If the striker goes in, one coin comes back.</li>
           </ol>
           <p class="small muted cr-src mb0" data-i18n="r_src">Simplified from the laws of the International Carrom Federation (ICF) and the All India Carrom Federation (board 74 cm, pockets 4.45 cm, coins 5.5 g, striker 15 g). Clubs have many house rules: agree on yours before you play.</p>
@@ -267,8 +287,9 @@
   <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
   <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
     <h2 id="edu-about-h">About Carrom</h2>
-    <p>Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.</p>
+    <p>Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring.</p>
     <div class="edu-about-faq">
+      <div><h3>How do my friends join?</h3><p>At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Four people play as two pairs.</p></div>
       <div><h3>Is Carrom free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
       <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
       <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
@@ -292,6 +313,8 @@
   <script src="strings.js"></script>
   <script src="physics.js"></script>
   <script src="rules.js"></script>
+  <script src="../../shared/live.js"></script>
+  <script src="../../shared/play.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

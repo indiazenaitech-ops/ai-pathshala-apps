@@ -37,6 +37,9 @@ module.exports = async ({ page, lang, expect, log }) => {
   const all = (s) => s.seats.map((_, i) => role(s, i)), pointAt = async (right) => { const s = await g(), r = all(s), c = r.indexOf('C'), can = await page.$$eval('button.seat', (l) => l.map((b) => Number(b.id.slice(5)))); await page.click('#seat-' + (right ? c : can.find((i) => i !== c))); await page.click('#point'); };
 
   /* ---------- four people ---------- */
+  /* how do we play? The row says it (shared/play.js); alone there is no number of people to choose */
+  const rowOf = () => page.$$eval('#ways .wtp-b', (l) => l.map((b) => (b.id || '') + ' ' + b.getAttribute('aria-pressed')));
+  { const r = await rowOf(); expect(r[0] === 'wtp-one true' && r[1] === 'men-1 false', 'together on this phone comes first: ' + r); expect(/2/.test(await page.textContent('#wtp-one small')) && /8/.test(await page.textContent('#wtp-one small')), 'it says how many people'); }
   await page.click('#men-4'); await page.click('#rounds-5'); expect(await page.$$eval('#name-list input', (l) => l.length) === 4, 'four names'); if (!(await page.isVisible('#name-0'))) await page.click('#names summary'); for (let i = 0; i < 4; i++) await page.fill('#name-' + i, names4[i]);
   const set4 = await ev(() => __appTest.engine.fit(APP_CONTENT[EDU.lang].set, 4)); expect(set4 === (lang === 'en' || lang === 'hi' ? 'mantri' : set4), 'usual version'); await page.click('#go'); let s = await g(); expect(s.seats.length === 4 && s.set === set4 && s.rounds === 5 && s.ph === 'take', 'four slips fall');
   expect((await deal(true)) === 4, 'four people have taken a slip'); expect((await roleWords()) === 0, 'all have one, nothing is shown');
@@ -57,7 +60,7 @@ module.exports = async ({ page, lang, expect, log }) => {
   await page.click('#men-4'); await page.click('#go'); s = await g(); expect(s.pts.S === 650 && s.pts.R === 1000, 'own points count'); await page.click('#new'); await page.click('#m-yes'); await page.click('#pts-usual'); expect((await page.inputValue('#pts-S')) === '500' && await page.isDisabled('#pts-usual'), 'the usual points again');
 
   /* ---------- one person and three computer players ---------- */
-  await page.click('#men-1'); await page.click('#rounds-10'); await page.click('#go'); let chance = 0, mine = 0;
+  await page.click('#men-1'); expect(!(await page.isVisible('#men-4')) && (await rowOf())[1] === 'men-1 true', 'alone: no question how many'); await page.click('#rounds-10'); await page.click('#go'); let chance = 0, mine = 0;
   for (let k = 1; k <= 10; k++) {
     s = await g(); expect(s.r === k && !(await page.$('#iam')), 'alone: no passing on'); await page.click('.lies:not(:disabled)'); s = await g(); expect((await text('#my-role')) === W[role(s, 0)], 'my slip is open'); await page.click('#fold'); expect((await roleWords()) === 1, 'only my own slip can be seen'); await page.click('#call');
     if (await page.$('#cpu-go')) { chance++; expect(!(await page.$('button.seat')), 'the computer searches'); await page.click('#cpu-go'); } else { mine++; await pointAt(k % 2 === 1); } s = await g(); expect(s.ph === 'end' && (await page.$$('#mat .seat .w')).length === 4, 'all open'); await page.click('#next');
@@ -65,6 +68,6 @@ module.exports = async ({ page, lang, expect, log }) => {
   s = await g(); expect(s.ph === 'over' && s.log.length === 10, 'ten rounds'); log('alone: ' + mine + ' times my turn to search, ' + chance + ' times the computer'); await page.click('#home-go');
 
   /* ---------- eight people ---------- */
-  await page.click('#men-8'); await page.click('#go'); s = await g(); expect(s.floor.length === 8 && new Set(s.floor).size === 8, 'eight different slips'); expect((await deal(false)) === 8, 'eight people'); await page.click('#call'); expect((await page.$$('button.seat')).length === 6, 'six can be the thief'); await pointAt(false); expect(await page.isVisible('#next'), 'a round of eight'); expect((await page.$$('#sheet thead th')).length === 9, 'eight columns');
+  await page.click('#wtp-one'); await page.click('#men-8'); await page.click('#go'); s = await g(); expect(s.floor.length === 8 && new Set(s.floor).size === 8, 'eight different slips'); expect((await deal(false)) === 8, 'eight people'); await page.click('#call'); expect((await page.$$('button.seat')).length === 6, 'six can be the thief'); await pointAt(false); expect(await page.isVisible('#next'), 'a round of eight'); expect((await page.$$('#sheet thead th')).length === 9, 'eight columns');
   await page.click('#new'); await page.click('#m-yes'); await page.click('#set-babu'); await page.click('#men-5'); expect((await page.$$('#hand .paper')).length === 5, 'the version for four gives way to five slips'); await page.click('#men-4'); await page.click('#go'); s = await g(); expect(s.set === 'babu' && s.floor.slice().sort().join() === 'B,C,D,S', 'Babu, Dakat, Police, Chor'); await page.click('#new'); await page.click('#m-yes');
 };

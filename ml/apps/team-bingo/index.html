@@ -75,7 +75,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -153,6 +153,7 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">ടീം ബിങ്കോ &amp; പരിചയ കാർഡുകൾ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">കൂട്ടുകാർ എങ്ങനെ ചേരും?</h2><p data-i18n="friends_a">“തുടങ്ങി ലിങ്ക് എടുക്കുക” അമർത്തി ലിങ്ക് അയയ്ക്കൂ. ഓരോരുത്തരും അത് തുറന്ന് പേര് എഴുതുമ്പോൾ വേറെ വേറെ കാർഡ് കിട്ടും. ആർക്കും അക്കൗണ്ട് വേണ്ട. ഫോൺ ഇല്ലേ? “കടലാസിൽ” തിരഞ്ഞെടുത്ത് കാർഡുകൾ പ്രിന്റ് ചെയ്യൂ.</p></section>
     <section id="bad" class="card stack pform" hidden>
       <p class="callout warning" data-i18n="bad_link" role="alert">ഈ ലിങ്ക് പൂർണ്ണമല്ല, അല്ലെങ്കിൽ വളരെ പഴയതാണ്. വീണ്ടും അയക്കാൻ ഹോസ്റ്റിനോട് പറയുക.</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">സ്വന്തം കളി തുടങ്ങുക</button>
@@ -163,6 +164,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">കാർഡുകൾ എന്തിനെക്കുറിച്ച്?</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -180,7 +182,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">തുടങ്ങി ലിങ്ക് എടുക്കുക</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">കാർഡുകൾ പ്രിന്റ് ചെയ്യുക</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">കാർഡ് ഇങ്ങനെയിരിക്കും</h2><div id="sample"></div></section>
       </div>
@@ -258,6 +259,7 @@
     <h2 id="edu-about-h">ടീം ബിങ്കോ &amp; പരിചയ കാർഡുകൾ എന്നതിനെക്കുറിച്ച്</h2>
     <p>ഓൺലൈൻ കോൾ, ഓഫീസ്, കുടുംബം എന്നിവയ്ക്ക് ബിങ്കോ, പരിചയ കാർഡുകൾ. ഒരു ലിങ്ക്, ഓരോരുത്തർക്കും വേറെ കാർഡ്, A4 ൽ പ്രിന്റും ചെയ്യാം.</p>
     <div class="edu-about-faq">
+      <div><h3>കൂട്ടുകാർ എങ്ങനെ ചേരും?</h3><p>“തുടങ്ങി ലിങ്ക് എടുക്കുക” അമർത്തി ലിങ്ക് അയയ്ക്കൂ. ഓരോരുത്തരും അത് തുറന്ന് പേര് എഴുതുമ്പോൾ വേറെ വേറെ കാർഡ് കിട്ടും. ആർക്കും അക്കൗണ്ട് വേണ്ട. ഫോൺ ഇല്ലേ? “കടലാസിൽ” തിരഞ്ഞെടുത്ത് കാർഡുകൾ പ്രിന്റ് ചെയ്യൂ.</p></div>
       <div><h3>ടീം ബിങ്കോ &amp; പരിചയ കാർഡുകൾ സൗജന്യമാണോ?</h3><p>അതെ. ഇത് പൂർണ്ണമായും സൗജന്യമാണ്, സൈൻ-അപ്പ് വേണ്ട, പരസ്യങ്ങളില്ല.</p></div>
       <div><h3>എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യണോ?</h3><p>വേണ്ട. ഇത് ഫോൺ, ടാബ്‌ലെറ്റ് അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിന്റെ ബ്രൗസറിൽ തന്നെ തുറക്കും.</p></div>
       <div><h3>ഏതൊക്കെ ഭാഷകളിൽ ഉപയോഗിക്കാം?</h3><p>12 ഭാഷകളിൽ: ഇംഗ്ലീഷ്, ഹിന്ദി, ബംഗാളി, മറാഠി, ഗുജറാത്തി, പഞ്ചാബി, ഒഡിയ, തമിഴ്, തെലുങ്ക്, കന്നഡ, മലയാളം, ഉറുദു.</p></div>
@@ -282,6 +284,7 @@
   <script src="../../../apps/team-bingo/strings.js"></script>
   <script src="../../../apps/team-bingo/content.js"></script>
   <script src="../../../apps/team-bingo/engine.js"></script>
+  <script src="../../../apps/team-bingo/../../shared/play.js"></script>
   <script src="../../../apps/team-bingo/app.js"></script>
 </body>
 </html>

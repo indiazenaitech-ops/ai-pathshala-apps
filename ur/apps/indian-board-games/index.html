@@ -51,6 +51,7 @@
     .ibg-play { display: flex; flex-direction: column; gap: 10px; }
     .ibg-tools { display: flex; flex-wrap: wrap; gap: 8px; }
     .ibg-tools .btn { min-height: 42px; }
+    .table-on .ibg-play { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .ibg-tools { grid-area: 1 / 2; align-items: center; } .table-on .ibg-play > :not(.ibg-tools, .ibg-status) { grid-column: 1 / -1; }       /* in a room only one button is left: beside the words */
     .ibg-tools #fs { margin-inline-start: auto; min-width: 42px; padding-inline: 10px; }
     .ibg-status { min-height: 3.2em; font-weight: 600; display: flex; align-items: center; }
     .ibg-status.win { border-color: var(--success); background: var(--success-soft); }
@@ -62,7 +63,8 @@
     .ibg-score .nums { font-size: .86rem; color: var(--muted); }
     .ibg-score .nums b { color: var(--text); font-size: 1.05rem; }
     .ibg-board { padding: 6px; display: flex; justify-content: center; background: var(--surface); }
-    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px)); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .ibg-scores { display: none; } }       /* nothing is counted before the first move: the board comes into sight */
+    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px - var(--wtp-h, 0px))); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .ibg-board svg .pt { cursor: pointer; outline: none; }
     .ibg-board svg .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 2 1.2; }
     .ibg-board svg .hit { fill: transparent; }
@@ -104,25 +106,27 @@
     @media (max-width: 560px) { .ibg-tabs { margin-bottom: 10px; } .ibg-play { padding: 12px; gap: 8px; } .ibg-status { min-height: 3em; padding-block: 6px; line-height: 1.4; } .ibg-board { padding: 2px; } }
     @media (max-width: 560px) {
       .ibg-tab small { display: none; } .ibg-tools { gap: 6px; } .ibg-tools .btn { padding-inline: 10px; }
-      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px)); }
+      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px - var(--wtp-h, 0px))); }
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ہندوستانی بورڈ گیمز</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">شروع میں “ساتھ میں، اسی فون پر” چنیں: دو لوگ باری باری کھیلتے ہیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></section>
     <p class="edu-intro" data-i18n="intro">ہندوستان کے تین روایتی کھیل کھیلیں: آڈو پُلی آٹّم (بکریاں اور باگھ)، پلّانگُژی (گڑھے اور بیج) اور نوکنکری (نو گوٹیوں کا کھیل)، ایک ہی اسکرین پر دوست کے ساتھ یا کمپیوٹر کے خلاف۔</p>
-    <div class="ibg-tabs" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
+    <div class="ibg-tabs no-table" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
       <button class="ibg-tab" role="tab" id="tab-apl" data-game="apl" aria-controls="playCard"><span class="ic" aria-hidden="true">🐅</span><b data-i18n="g_apl">آڈو پُلی آٹّم</b><small data-i18n="g_apl_sub">بکریاں اور باگھ</small></button>
       <button class="ibg-tab" role="tab" id="tab-pal" data-game="pal" aria-controls="playCard"><span class="ic" aria-hidden="true">🌰</span><b data-i18n="g_pal">پلّانگُژی</b><small data-i18n="g_pal_sub">گڑھے اور بیج</small></button>
       <button class="ibg-tab" role="tab" id="tab-nav" data-game="nav" aria-controls="playCard"><span class="ic" aria-hidden="true">⚪</span><b data-i18n="g_nav">نوکنکری</b><small data-i18n="g_nav_sub">نو گوٹیوں کا کھیل</small></button>
     </div>
-    <div class="ibg-layout">
+    <div class="ibg-layout tb-game">
       <section class="card ibg-play" id="playCard" role="tabpanel">
         <div class="ibg-tools">
-          <button class="btn btn-primary" id="newGame" data-i18n="new_game">نیا کھیل</button>
-          <button class="btn" id="undo" data-i18n="undo">چال واپس</button>
-          <button class="btn" id="hint" data-i18n="hint">اشارہ</button>
+          <button class="btn btn-primary no-table" id="newGame" data-i18n="new_game">نیا کھیل</button>
+          <button class="btn no-table" id="undo" data-i18n="undo">چال واپس</button>
+          <button class="btn no-table" id="hint" data-i18n="hint">اشارہ</button>
+          <span class="tb-door no-table" id="tbDoor"></span>
           <button class="btn btn-ghost" id="fs" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
         <div class="callout ibg-status" id="status" aria-live="polite"></div>
@@ -134,7 +138,7 @@
         <section class="card" data-edu-pane="settings">
           <h2 data-i18n="settings_title" style="margin-top:0;font-size:1.1rem">کھیل کی سیٹنگ</h2>
           <div class="ibg-sets" id="sets"></div>
-          <p class="muted small" data-i18n="settings_note" style="margin-bottom:0">کوئی بھی سیٹنگ بدلنے پر (کمپیوٹر کے لیول کے سوا) نیا کھیل شروع ہوتا ہے۔</p>
+          <p class="muted small no-table" data-i18n="settings_note" style="margin-bottom:0">کوئی بھی سیٹنگ بدلنے پر (کمپیوٹر کے لیول کے سوا) نیا کھیل شروع ہوتا ہے۔</p>
         </section>
         <details data-edu-pane="how" class="card" id="rulesBox" open>
           <summary data-i18n="rules_title">ہم یہ اصول مانتے ہیں</summary>
@@ -162,6 +166,7 @@
     <h2 id="edu-about-h">ہندوستانی بورڈ گیمز کے بارے میں</h2>
     <p>آڈو پُلی آٹّم (بکری-باگھ)، پلّانگُژی اور نوکنکری دوست یا کمپیوٹر کے ساتھ کھیلیں، اصولوں اور تھوڑی تاریخ کے ساتھ۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>شروع میں “ساتھ میں، اسی فون پر” چنیں: دو لوگ باری باری کھیلتے ہیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></div>
       <div><h3>کیا ہندوستانی بورڈ گیمز مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -184,6 +189,8 @@
   <script src="../../../apps/indian-board-games/../../shared/edu.js"></script>
   <script src="../../../apps/indian-board-games/strings.js"></script>
   <script src="../../../apps/indian-board-games/engine.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/live.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/play.js"></script>
   <script src="../../../apps/indian-board-games/app.js"></script>
 </body>
 </html>

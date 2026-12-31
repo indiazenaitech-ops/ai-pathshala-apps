@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ਰਾਜਾ ਮੰਤਰੀ ਚੋਰ ਸਿਪਾਹੀ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h2><p data-i18n="friends_a">ਸ਼ੁਰੂ ਵਿੱਚ “ਇਕੱਠੇ, ਇਸੇ ਫ਼ੋਨ 'ਤੇ” ਚੁਣੋ ਅਤੇ ਦੱਸੋ ਕਿ ਕਿੰਨੇ ਜਣੇ ਖੇਡਣਗੇ (2 ਤੋਂ 8), ਫਿਰ ਫ਼ੋਨ ਵਾਰੀ-ਵਾਰੀ ਦਿਓ। ਕਿਸੇ ਨੇ ਕੁਝ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਨਾ ਅਤੇ ਕਿਤੇ ਜੁੜਨਾ ਨਹੀਂ। ਇਕੱਲੇ ਹੋ? “ਕੰਪਿਊਟਰ ਦੇ ਖ਼ਿਲਾਫ਼” ਚੁਣੋ।</p></section>
     <p class="edu-intro" data-i18n="intro">ਘਰ-ਘਰ ਦੀ ਪਰਚੀਆਂ ਵਾਲੀ ਖੇਡ: ਚਾਰ ਮੁੜੀਆਂ ਪਰਚੀਆਂ, ਇੱਕ ਚੋਰ। ਪਰਚੀ ਚੁੱਕੋ, ਚਿਹਰਾ ਗੰਭੀਰ ਰੱਖੋ ਤੇ ਚੋਰ ਲੱਭੋ।</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">ਕਿੰਨੇ ਜਣੇ ਖੇਡਣਗੇ?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ</button>
         <details id="names"><summary><span data-i18n="names_opt">ਨਾਂ, ਜੇ ਲਿਖਣੇ ਹੋਣ</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 ਤੋਂ 8 ਜਣੇ ਹੋਣ ਤਾਂ ਹੋਰ ਪਰਚੀਆਂ ਜੁੜਦੀਆਂ ਹਨ, ਹਰ ਇੱਕ ਦੇ ਆਪਣੇ ਅੰਕ ਹਨ। ਉਦੋਂ ਲੱਭਣ ਵਾਲੇ ਨੂੰ ਵੱਧ ਜਣਿਆਂ ਵਿੱਚੋਂ ਚੁਣਨਾ ਪੈਂਦਾ ਹੈ।</p>
         <p data-i18n="who_p">ਸੈਨਾਪਤੀ ਰਾਜੇ ਦੀ ਫ਼ੌਜ ਸੰਭਾਲਦਾ ਹੈ, ਮਸਖ਼ਰਾ ਸਾਰਿਆਂ ਨੂੰ ਹਸਾਉਂਦਾ ਹੈ ਤੇ ਪਰਜਾ ਰਾਜ ਦੇ ਲੋਕ ਹਨ।</p>
         <h3 data-i18n="tips_h">ਕੰਮ ਦੀਆਂ ਗੱਲਾਂ</h3>
-        <ul class="steps"><li data-i18n="t1">ਇਕੱਲੇ ਹੋ? 1 ਜਣਾ ਚੁਣੋ: ਬਾਕੀ ਤਿੰਨਾਂ ਦੀ ਥਾਂ ਕੰਪਿਊਟਰ ਖੇਡੇਗਾ।</li><li data-i18n="t2">ਗ਼ਲਤੀ ਨਾਲ ਕੋਈ ਦੂਜੇ ਦੀ ਪਰਚੀ ਨਹੀਂ ਦੇਖ ਸਕਦਾ: ਉਂਗਲ ਹਟਦੇ ਹੀ ਪਰਚੀ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।</li></ul>
+        <ul class="steps"><li data-i18n="t1">ਇਕੱਲੇ ਹੋ? “ਕੰਪਿਊਟਰ ਦੇ ਖ਼ਿਲਾਫ਼” ਚੁਣੋ: ਬਾਕੀ ਤਿੰਨਾਂ ਦੀ ਥਾਂ ਕੰਪਿਊਟਰ ਖੇਡੇਗਾ।</li><li data-i18n="t2">ਗ਼ਲਤੀ ਨਾਲ ਕੋਈ ਦੂਜੇ ਦੀ ਪਰਚੀ ਨਹੀਂ ਦੇਖ ਸਕਦਾ: ਉਂਗਲ ਹਟਦੇ ਹੀ ਪਰਚੀ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">ਰਾਜਾ ਮੰਤਰੀ ਚੋਰ ਸਿਪਾਹੀ ਬਾਰੇ</h2>
     <p>ਪਰਚੀਆਂ ਵਾਲੀ ਖੇਡ ਰਾਜਾ ਮੰਤਰੀ ਚੋਰ ਸਿਪਾਹੀ ਇੱਕੋ ਫ਼ੋਨ 'ਤੇ: 1 ਤੋਂ 8 ਖਿਡਾਰੀ, ਮੁੜੀਆਂ ਪਰਚੀਆਂ, ਚੋਰ ਦੀ ਭਾਲ ਤੇ ਅੰਕਾਂ ਦਾ ਪੰਨਾ।</p>
     <div class="edu-about-faq">
+      <div><h3>ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h3><p>ਸ਼ੁਰੂ ਵਿੱਚ “ਇਕੱਠੇ, ਇਸੇ ਫ਼ੋਨ 'ਤੇ” ਚੁਣੋ ਅਤੇ ਦੱਸੋ ਕਿ ਕਿੰਨੇ ਜਣੇ ਖੇਡਣਗੇ (2 ਤੋਂ 8), ਫਿਰ ਫ਼ੋਨ ਵਾਰੀ-ਵਾਰੀ ਦਿਓ। ਕਿਸੇ ਨੇ ਕੁਝ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਨਾ ਅਤੇ ਕਿਤੇ ਜੁੜਨਾ ਨਹੀਂ। ਇਕੱਲੇ ਹੋ? “ਕੰਪਿਊਟਰ ਦੇ ਖ਼ਿਲਾਫ਼” ਚੁਣੋ।</p></div>
       <div><h3>ਕੀ ਰਾਜਾ ਮੰਤਰੀ ਚੋਰ ਸਿਪਾਹੀ ਮੁਫ਼ਤ ਹੈ?</h3><p>ਹਾਂ। ਇਹ ਬਿਲਕੁਲ ਮੁਫ਼ਤ ਹੈ, ਨਾ ਸਾਈਨ-ਅੱਪ, ਨਾ ਕੋਈ ਇਸ਼ਤਿਹਾਰ।</p></div>
       <div><h3>ਕੀ ਕੁਝ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ?</h3><p>ਨਹੀਂ। ਇਹ ਫ਼ੋਨ, ਟੈਬਲੈੱਟ ਜਾਂ ਕੰਪਿਊਟਰ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਖੁੱਲ੍ਹ ਜਾਂਦਾ ਹੈ।</p></div>
       <div><h3>ਇਸ ਨੂੰ ਕਿਹੜੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹਾਂ?</h3><p>12 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ: ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ, ਬੰਗਾਲੀ, ਮਰਾਠੀ, ਗੁਜਰਾਤੀ, ਪੰਜਾਬੀ, ਓੜੀਆ, ਤਮਿਲ, ਤੇਲਗੂ, ਕੰਨੜ, ਮਲਿਆਲਮ ਅਤੇ ਉਰਦੂ।</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

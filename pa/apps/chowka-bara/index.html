@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ਚੌਕਾ ਬਾਰਾ (ਅਸ਼ਟਾ ਚੰਮਾ)</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h2><p data-i18n="friends_a">ਸ਼ੁਰੂ ਵਿੱਚ “ਇਕੱਠੇ, ਇਸੇ ਫ਼ੋਨ 'ਤੇ” ਚੁਣੋ ਅਤੇ ਦੱਸੋ ਕਿ ਕਿੰਨੇ ਜਣੇ ਖੇਡਣਗੇ (2 ਤੋਂ 4), ਫਿਰ ਫ਼ੋਨ ਵਾਰੀ-ਵਾਰੀ ਦਿਓ। ਕਿਸੇ ਨੇ ਕੁਝ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਨਾ ਅਤੇ ਕਿਤੇ ਜੁੜਨਾ ਨਹੀਂ। ਇਕੱਲੇ ਹੋ? “ਕੰਪਿਊਟਰ ਦੇ ਖ਼ਿਲਾਫ਼” ਚੁਣੋ। ਦੂਰ ਹੋ? ਵੀਡੀਓ ਕਾਲ ਕਰੋ, ਆਪਣੀ ਸਕ੍ਰੀਨ ਸਾਂਝੀ ਕਰੋ ਅਤੇ ਦੂਜੇ ਜੋ ਚਾਲ ਦੱਸਣ ਉਹ ਤੁਸੀਂ ਚੱਲੋ।</p></section>
     <p class="edu-intro" data-i18n="intro">ਕੌਡੀਆਂ ਵਾਲੀ ਪੁਰਾਣੀ ਭਾਰਤੀ ਖੇਡ, ਲੂਡੋ ਵਰਗੀ: ਚਾਰ ਕੌਡੀਆਂ ਸੁੱਟੋ, ਬੋਰਡ ਦਾ ਚੱਕਰ ਲਾਓ, ਗੋਟੀਆਂ ਕੱਟੋ ਅਤੇ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਵਿਚਕਾਰ ਪਹੁੰਚੋ। 2 ਤੋਂ 4 ਖਿਡਾਰੀ, ਪਰਿਵਾਰ ਨਾਲ ਜਾਂ ਕੰਪਿਊਟਰ ਦੇ ਸਾਹਮਣੇ।</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">ਚੌਕਾ ਬਾਰਾ (ਅਸ਼ਟਾ ਚੰਮਾ) ਬਾਰੇ</h2>
     <p>ਕੌਡੀਆਂ ਵਾਲੀ ਪੁਰਾਣੀ ਭਾਰਤੀ ਖੇਡ, ਲੂਡੋ ਵਰਗੀ: 5 x 5 ਬੋਰਡ, 2 ਤੋਂ 4 ਖਿਡਾਰੀ, ਪਰਿਵਾਰ ਜਾਂ ਕੰਪਿਊਟਰ, ਆਪਣੇ ਘਰ ਦੇ ਨਿਯਮਾਂ ਨਾਲ।</p>
     <div class="edu-about-faq">
+      <div><h3>ਦੋਸਤ ਖੇਡ ਵਿੱਚ ਕਿਵੇਂ ਜੁੜਨ?</h3><p>ਸ਼ੁਰੂ ਵਿੱਚ “ਇਕੱਠੇ, ਇਸੇ ਫ਼ੋਨ 'ਤੇ” ਚੁਣੋ ਅਤੇ ਦੱਸੋ ਕਿ ਕਿੰਨੇ ਜਣੇ ਖੇਡਣਗੇ (2 ਤੋਂ 4), ਫਿਰ ਫ਼ੋਨ ਵਾਰੀ-ਵਾਰੀ ਦਿਓ। ਕਿਸੇ ਨੇ ਕੁਝ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਨਾ ਅਤੇ ਕਿਤੇ ਜੁੜਨਾ ਨਹੀਂ। ਇਕੱਲੇ ਹੋ? “ਕੰਪਿਊਟਰ ਦੇ ਖ਼ਿਲਾਫ਼” ਚੁਣੋ। ਦੂਰ ਹੋ? ਵੀਡੀਓ ਕਾਲ ਕਰੋ, ਆਪਣੀ ਸਕ੍ਰੀਨ ਸਾਂਝੀ ਕਰੋ ਅਤੇ ਦੂਜੇ ਜੋ ਚਾਲ ਦੱਸਣ ਉਹ ਤੁਸੀਂ ਚੱਲੋ।</p></div>
       <div><h3>ਕੀ ਚੌਕਾ ਬਾਰਾ (ਅਸ਼ਟਾ ਚੰਮਾ) ਮੁਫ਼ਤ ਹੈ?</h3><p>ਹਾਂ। ਇਹ ਬਿਲਕੁਲ ਮੁਫ਼ਤ ਹੈ, ਨਾ ਸਾਈਨ-ਅੱਪ, ਨਾ ਕੋਈ ਇਸ਼ਤਿਹਾਰ।</p></div>
       <div><h3>ਕੀ ਕੁਝ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ?</h3><p>ਨਹੀਂ। ਇਹ ਫ਼ੋਨ, ਟੈਬਲੈੱਟ ਜਾਂ ਕੰਪਿਊਟਰ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਖੁੱਲ੍ਹ ਜਾਂਦਾ ਹੈ।</p></div>
       <div><h3>ਇਸ ਨੂੰ ਕਿਹੜੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹਾਂ?</h3><p>12 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ: ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ, ਬੰਗਾਲੀ, ਮਰਾਠੀ, ਗੁਜਰਾਤੀ, ਪੰਜਾਬੀ, ਓੜੀਆ, ਤਮਿਲ, ਤੇਲਗੂ, ਕੰਨੜ, ਮਲਿਆਲਮ ਅਤੇ ਉਰਦੂ।</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>

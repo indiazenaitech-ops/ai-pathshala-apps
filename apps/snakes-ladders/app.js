@@ -71,7 +71,8 @@
   }
   if (!game) game = makeGame();
   var TB = null;                                              // a game on several phones is on: {kinds, acts, script, done}; the hook is at the end
-  function saveGame() { if (!TB) store.set('game', game); }
+  var PLAY = null;                                            // "How do you want to play?" (at the end)
+  function saveGame() { if (!TB) { store.set('game', game); if (PLAY) PLAY.draw(); } }
   function mine() { return TB ? TB.kinds[game.turn] === 'me' : game.players[game.turn].type !== 'cpu'; }
   saveGame();
 
@@ -636,5 +637,16 @@
   renderSetup();
   renderPanel();
   scheduleCpu();
-  EDULive.table({ slug: SLUG, game: TABLE, button: $('#tbDoor'), before: $('#gameCard') });
+  /* "How do you want to play?" (shared/play.js) */
+  function preset(n) {      // n people, or one person and the computer (0); names, board and rules stay
+    settings.count = n || 2; settings.players.forEach(function (p, i) { if (i < settings.count) p.type = !n && i ? 'cpu' : 'human'; });
+    saveSettings(); renderSetup(); restart();
+  }
+  function people() { return game.players.filter(function (p) { return p.type !== 'cpu'; }).length; }
+  PLAY = EDUPlay({
+    before: $('#gameCard'), ways: [{ id: 'one', n: [2, 4], counts: [2, 3, 4], pick: function (n) { preset(n || 2); } }, { id: 'cpu', pick: function () { preset(0); } }],
+    now: function () { return people() > 1 ? 'one' : 'cpu'; }, count: function () { return people() === game.players.length ? people() : 0; },
+    begun: function () { return game.moves > 0; }, over: function () { return game.status !== 'playing'; }
+  });
+  EDULive.table({ slug: SLUG, game: TABLE, play: PLAY, button: $('#tbDoor'), before: $('#gameCard') });
 })();

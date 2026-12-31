@@ -66,7 +66,7 @@
     /* ---------- layout: phone = board, then dice; laptop = board | side panel ---------- */
     .ld-game { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; --pc: var(--ld-red); }
     @media (min-width: 900px) { .ld-game { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); } }
-    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px)); margin-inline: auto; position: relative; }
+    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px - var(--wtp-h, 0px))); margin-inline: auto; position: relative; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: manipulation; user-select: none; -webkit-user-select: none;
       border-radius: 12px; box-shadow: var(--shadow); background: var(--ld-board); -webkit-tap-highlight-color: transparent; }
     .ld-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -226,12 +226,14 @@
     @media (max-width: 899px) {
       .ld-game { gap: 10px; } .ld-side { gap: 10px; } .ld-side > * { order: 3; } .ld-side > .ld-turn { order: 1; padding-block: 8px; } .ld-side > .ld-tools { order: 2; }
       .ld-boardwrap { max-width: max(280px, calc(var(--edu-h) - 250px)); }
+      .wtp-on .ld-boardwrap { max-width: min(max(280px, calc(var(--edu-h) - 250px)), max(200px, calc(var(--edu-h) - var(--wtp-h, 0px) - 150px))); }       /* the choices at the start: board and dice stay in sight */
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">لوڈو</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></section>
     <p class="edu-intro" data-i18n="intro">2 سے 4 کھلاڑیوں کا کلاسک لوڈو: گھر والوں کے ساتھ فون گھما کر کھیلیں یا کمپیوٹر سے مقابلہ کریں۔ مفت، کوئی اشتہار نہیں، آف لائن بھی چلتا ہے۔</p>
 
     <section id="game" class="ld-game tb-game" data-phase="roll">
@@ -362,6 +364,7 @@
     <h2 id="edu-about-h">لوڈو کے بارے میں</h2>
     <p>2–4 کھلاڑیوں کا کلاسک لوڈو: گھر والوں کے ساتھ باری باری یا کمپیوٹر سے، ہندوستانی گھریلو اصولوں کے ساتھ۔ کوئی اشتہار نہیں، آف لائن بھی۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>شروع میں “ساتھ میں، اسی فون پر” چنیں اور بتائیں کہ کتنے لوگ کھیلیں گے (2 سے 4)، پھر فون باری باری دیں۔ کسی کو کچھ انسٹال نہیں کرنا اور کہیں شامل نہیں ہونا۔ اکیلے ہیں؟ “کمپیوٹر کے خلاف” چنیں۔ دور دور ہیں؟ ویڈیو کال کریں، اپنی اسکرین شیئر کریں اور دوسرے جو چال بتائیں وہ آپ چلیں۔</p></div>
       <div><h3>کیا لوڈو مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -385,6 +388,7 @@
   <script src="../../../apps/ludo/strings.js"></script>
   <script src="../../../apps/ludo/engine.js"></script>
   <script src="../../../apps/ludo/../../shared/live.js"></script>
+  <script src="../../../apps/ludo/../../shared/play.js"></script>
   <script src="../../../apps/ludo/app.js"></script>
 </body>
 </html>

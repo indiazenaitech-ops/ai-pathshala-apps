@@ -138,13 +138,17 @@
   }
 
   /* ---------- before the game ---------- */
+  const men = (n) => { P.men = n; keepP(); setup(); settings(); };
+  /* "How do you want to play?" (shared/play.js): alone, the computer plays the other three */
+  const PLAY = EDUPlay({ box: $('ways'), ways: [{ id: 'one', n: [2, E.MAX], pick: () => men(4) }, { id: 'cpu', dom: 'men-1', pick: () => men(1) }, { id: 'room', dom: 'live', n: [2, E.MAX], pick: () => { store.set('live', true); show(true); } }], now: () => (P.men > 1 ? 'one' : 'cpu') });
   function setup() {
     const n = size(), s = E.fit(set(), n), r = E.roles(s, n), press = (id, on, text, act, name) => el('button', { type: 'button', class: 'opt', id, 'aria-pressed': String(on), 'aria-label': name || null, text, onclick: act }), old = document.activeElement && $('home').contains(document.activeElement) ? document.activeElement.id : '';
     $('hand').className = 'hand' + (n > 4 ? ' many' : ''); $('hand').replaceChildren(...r.map((k, i) => { const f = face(k, i); f.style.setProperty('--r', (n > 4 ? mess(i, 5) * 8 - 4 : (i - 1.5) * 5).toFixed(1) + 'deg'); return f; }));
-    $('men').replaceChildren(...Array.from({ length: E.MAX }, (_, i) => press('men-' + (i + 1), P.men === i + 1, F(i + 1), () => { P.men = i + 1; keepP(); setup(); settings(); }))); $('fill').textContent = P.men < E.MIN ? '💻 ' + t('cpu_fill', { n: F(E.MIN - P.men) }) : '';
+    $('men-h').hidden = $('men').hidden = P.men < 2; PLAY.draw();
+    $('men').replaceChildren(...Array.from({ length: E.MAX - 1 }, (_, i) => press('men-' + (i + 2), P.men === i + 2, F(i + 2), () => men(i + 2)))); $('fill').textContent = P.men < E.MIN ? '💻 ' + t('cpu_fill', { n: F(E.MIN - P.men) }) : '';
     $('rounds').replaceChildren(...E.ROUNDS.map((x) => press('rounds-' + x, P.rounds === x, F(x), () => { P.rounds = x; keepP(); setup(); })));
     if ($('name-list').children.length !== P.men || $('name-list').lang !== EDU.lang) { $('name-list').lang = EDU.lang; $('name-list').replaceChildren(...Array.from({ length: P.men }, (_, i) => el('input', { type: 'text', class: 'no-i18n', dir: 'auto', id: 'name-' + i, maxlength: '20', autocomplete: 'off', spellcheck: 'false', value: P.names[i], placeholder: plain('p_n', { n: i + 1 }), 'aria-label': plain('p_n', { n: i + 1 }), oninput: (e) => { P.names[i] = e.target.value; keepP(); } }))); }
-    if ($('live-box').lang !== EDU.lang) { $('live-box').lang = EDU.lang; const b = EDULive.button(() => { store.set('live', true); show(true); }); $('live-box').replaceChildren(...(b ? [b] : [])); }
+
     if (old && $(old)) $(old).focus({ preventScroll: true });
   }
   /* slips, points, sound: the Settings tab on a phone, below the game on a big screen */
@@ -170,7 +174,7 @@
   function leaveLive() { if (!live) return; if (live.ui) live.ui.stop(); forget(); live = null; $('view').replaceChildren(); }
   function openLive() {
     const me = live = { tick() { }, again() { } }, person = EDULive.code(), v = $('view'), out = () => { store.set('live', false); leaveLive(); show(true); scrollTo(0, 0); };
-    forget(); $('home').hidden = true; v.hidden = false; settings(); EDULive.open(v, () => { if (live === me) (person ? livePerson : liveHost)(v, out); }, person ? null : out);
+    forget(); $('home').hidden = true; v.hidden = false; settings(); EDULive.open(v, () => { if (live === me) (person ? livePerson : liveHost)(v, out); }, person ? null : out, 'tb_h');
   }
 
   /* ---------- the host of a room. V = everything secret and the points; it stays in this browser (store 'lv') ---------- */
@@ -248,7 +252,7 @@
       side.replaceChildren(state.hidden ? el('p', { class: 'callout', id: 'live-hidden', text: ui.tr('hidden_mine') }) : V.cols.length ? sheet(called(V.cols), V.cols.map(isCpu), V.log.map((l) => ({ g: V.cols.map((id) => (l[id] === undefined ? null : l[id])) })), V.cols.map((id) => V.base[id] || 0)) : '', !state.hidden && list.length > V.cols.length ? ui.table(list, null, 'sum') : '');
     }
     live.tick = () => { if (!state) return; const no = Date.now() - sentAt > 6000 && sign(room()) !== sign(pub()); if (no !== lost) { lost = no; draw(); } };
-    live.again = () => { drawn = ''; top.replaceChildren(EDULive.head(out)); draw(); }; live.again(); view.replaceChildren(top, place);
+    live.again = () => { drawn = ''; top.replaceChildren(EDULive.head(out, 'tb_h')); draw(); }; live.again(); view.replaceChildren(top, place);
     live.ui = ui.host(place, {
       slug: 'raja-mantri', title: () => t('app_title'), teams: () => null, make: () => { store.remove('lv'); V = loadV(); save(); return { pub: pub(), ask: [] }; }, onClose: () => { state = null; drawn = ''; store.remove('lv'); V = loadV(); },
       /* read again each time: the page may be open in two tabs */
@@ -299,7 +303,7 @@
       if (p.ph === 'look' && c) after(p); const r = state.room; score.replaceChildren(p.r && !(p.ph === 'over' && boardRows()) && (r.board || typeof state.own === 'number' || r.show === 'none') ? ui.scores(r, state.me, state.own) : '');
     }
     live.tick = () => { if (live.soon) draw(); }; live.again = () => { key = ''; draw(); }; view.replaceChildren(place);
-    live.ui = ui.player(place, { slug: 'raja-mantri', title: () => t('app_title'), onState: (x, a, box) => { state = x; api = a; if (!box.contains(page)) { key = ''; box.replaceChildren(page); } draw(); } });
+    live.ui = ui.player(place, { alone: true, slug: 'raja-mantri', title: () => t('app_title'), onState: (x, a, box) => { state = x; api = a; if (!box.contains(page)) { key = ''; box.replaceChildren(page); } draw(); } });
   }
 
   /* ---------- draw the page; first = go to the button of the new step ---------- */

@@ -75,7 +75,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -153,6 +153,7 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">ટીમ બિંગો અને ઓળખ કાર્ડ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">મિત્રો રમતમાં કેવી રીતે જોડાય?</h2><p data-i18n="friends_a">“શરૂ કરો અને લિંક મેળવો” દબાવો અને લિંક મોકલો. દરેક તે ખોલીને નામ લખે છે અને તેને અલગ કાર્ડ મળે છે. કોઈને ખાતાની જરૂર નથી. ફોન નથી? “કાગળ પર” પસંદ કરો અને કાર્ડ પ્રિન્ટ કરો.</p></section>
     <section id="bad" class="card stack pform" hidden>
       <p class="callout warning" data-i18n="bad_link" role="alert">આ લિંક અધૂરી છે અથવા ઘણી જૂની છે. હોસ્ટ પાસેથી ફરી મંગાવો.</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">મારી પોતાની ગેમ શરૂ કરો</button>
@@ -163,6 +164,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">કાર્ડ શેના વિશે હોય?</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -180,7 +182,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">શરૂ કરો અને લિંક મેળવો</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">કાર્ડ પ્રિન્ટ કરો</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">કાર્ડ આવું દેખાય છે</h2><div id="sample"></div></section>
       </div>
@@ -258,6 +259,7 @@
     <h2 id="edu-about-h">ટીમ બિંગો અને ઓળખ કાર્ડ વિશે</h2>
     <p>ઑનલાઇન કૉલ, ઑફિસ અને કુટુંબ માટે બિંગો અને ઓળખ કાર્ડ. એક લિંક, દરેકનું અલગ કાર્ડ, અથવા A4 પર પ્રિન્ટ કરો.</p>
     <div class="edu-about-faq">
+      <div><h3>મિત્રો રમતમાં કેવી રીતે જોડાય?</h3><p>“શરૂ કરો અને લિંક મેળવો” દબાવો અને લિંક મોકલો. દરેક તે ખોલીને નામ લખે છે અને તેને અલગ કાર્ડ મળે છે. કોઈને ખાતાની જરૂર નથી. ફોન નથી? “કાગળ પર” પસંદ કરો અને કાર્ડ પ્રિન્ટ કરો.</p></div>
       <div><h3>શું ટીમ બિંગો અને ઓળખ કાર્ડ મફત છે?</h3><p>હા. તે સંપૂર્ણ મફત છે, સાઇન-અપ નથી અને કોઈ જાહેરાત નથી.</p></div>
       <div><h3>શું કંઈ ઇન્સ્ટોલ કરવું પડશે?</h3><p>ના. તે ફોન, ટેબ્લેટ કે કમ્પ્યુટરના બ્રાઉઝરમાં જ ખૂલે છે.</p></div>
       <div><h3>તેને કઈ ભાષાઓમાં વાપરી શકાય?</h3><p>12 ભાષાઓમાં: અંગ્રેજી, હિન્દી, બંગાળી, મરાઠી, ગુજરાતી, પંજાબી, ઓડિયા, તમિલ, તેલુગુ, કન્નડ, મલયાલમ અને ઉર્દૂ.</p></div>
@@ -282,6 +284,7 @@
   <script src="../../../apps/team-bingo/strings.js"></script>
   <script src="../../../apps/team-bingo/content.js"></script>
   <script src="../../../apps/team-bingo/engine.js"></script>
+  <script src="../../../apps/team-bingo/../../shared/play.js"></script>
   <script src="../../../apps/team-bingo/app.js"></script>
 </body>
 </html>

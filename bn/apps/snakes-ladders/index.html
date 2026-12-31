@@ -76,7 +76,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px - var(--wtp-h, 0px)) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -258,6 +258,7 @@
     @media (max-width: 899px) {
       .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
       .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .wtp-on .g-board { max-width: min(max(270px, calc((var(--edu-h) - 268px) * .917)), max(190px, calc((var(--edu-h) - var(--wtp-h, 0px) - 190px) * .917))); }       /* the choices at the start: board and dice stay in sight */
       .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
@@ -265,6 +266,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">সাপ-লুডো</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h2><p data-i18n="friends_a">শুরুতে “একসঙ্গে, এই ফোনেই” বেছে নিন, কতজন খেলবেন তা বলুন (2 থেকে 4), তারপর ফোনটি হাতে হাতে দিন। কাউকে কিছু ইনস্টল করতে বা কোথাও যোগ দিতে হয় না। একা আছেন? “কম্পিউটারের সঙ্গে” বেছে নিন। দূরে আছেন? ভিডিও কল করুন, নিজের স্ক্রিন শেয়ার করুন, আর অন্যরা যে চাল বলেন তা আপনি দিন।</p></section>
     <p class="edu-intro" data-i18n="intro">2 থেকে 4 জন বা কম্পিউটারের সঙ্গে সাপ-লুডো খেলুন: ক্লাসিক বোর্ড, মোক্ষ পটম (গুণের) বোর্ড বা ন্যায্য র‍্যান্ডম বোর্ডে।</p>
 
     <!-- ===================== GAME ===================== -->
@@ -411,6 +413,7 @@
     <h2 id="edu-about-h">সাপ-লুডো সম্পর্কে</h2>
     <p>2-4 জন বা কম্পিউটারের সঙ্গে সাপ-লুডো খেলুন, মোক্ষ পটম (গুণের) বোর্ডও আছে। বিনামূল্যে, অফলাইনে, বিজ্ঞাপন ছাড়া।</p>
     <div class="edu-about-faq">
+      <div><h3>বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h3><p>শুরুতে “একসঙ্গে, এই ফোনেই” বেছে নিন, কতজন খেলবেন তা বলুন (2 থেকে 4), তারপর ফোনটি হাতে হাতে দিন। কাউকে কিছু ইনস্টল করতে বা কোথাও যোগ দিতে হয় না। একা আছেন? “কম্পিউটারের সঙ্গে” বেছে নিন। দূরে আছেন? ভিডিও কল করুন, নিজের স্ক্রিন শেয়ার করুন, আর অন্যরা যে চাল বলেন তা আপনি দিন।</p></div>
       <div><h3>সাপ-লুডো কি বিনামূল্যে?</h3><p>হ্যাঁ। এটি সম্পূর্ণ বিনামূল্যে, সাইন-আপ লাগে না, কোনো বিজ্ঞাপন নেই।</p></div>
       <div><h3>কিছু ইনস্টল করতে হবে কি?</h3><p>না। এটি ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারেই খোলে।</p></div>
       <div><h3>কোন কোন ভাষায় ব্যবহার করা যায়?</h3><p>12টি ভাষায়: ইংরেজি, হিন্দি, বাংলা, মারাঠি, গুজরাটি, পাঞ্জাবি, ওড়িয়া, তামিল, তেলুগু, কন্নড়, মালয়ালম ও উর্দু।</p></div>
@@ -436,6 +439,7 @@
   <script src="../../../apps/snakes-ladders/engine.js"></script>
   <script src="../../../apps/snakes-ladders/board.js"></script>
   <script src="../../../apps/snakes-ladders/../../shared/live.js"></script>
+  <script src="../../../apps/snakes-ladders/../../shared/play.js"></script>
   <script src="../../../apps/snakes-ladders/app.js"></script>
 </body>
 </html>

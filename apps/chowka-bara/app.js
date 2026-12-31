@@ -35,7 +35,8 @@
 
   var S = ownGame(), table = false, own = null, names = [], who = [], view = 0;
   var busy = false, gen = 0, ticket = 0, acts = [], playing = null, flush = null, queue = [], fast = false, subFn = null, faces = null;
-  function save() { if (!table) store.set('game', S); }
+  var PLAY = null;      /* "How do you want to play?" (at the end) */
+  function save() { if (!table) { store.set('game', S); if (PLAY) PLAY.draw(); } }
 
   /* ---------------- helpers ---------------- */
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -519,5 +520,17 @@
   };
 
   drawWays(); show(S); schedule();
-  EDULive.table({ slug: SLUG, game: API, button: $('#tbDoor'), before: $('#game') });
+  /* "How do you want to play?" (shared/play.js) */
+  function preset(n) {      /* n people, or one person and the computer (0); names and house rules stay */
+    var d = JSON.parse(JSON.stringify(setup));
+    d.seats.forEach(function (x, c) { x.on = n === 0 || n === 2 ? (c === 0 || c === 2) : c < n; x.type = n === 0 && c === 2 ? 'cpu' : 'human'; });
+    startGame(d);
+  }
+  function people() { return S.players.filter(function (P) { return P.type === 'human'; }).length; }
+  PLAY = EDUPlay({
+    before: $('#game'), ways: [{ id: 'one', n: [2, 4], counts: [2, 3, 4], pick: function (n) { preset(n || 2); } }, { id: 'cpu', pick: function () { preset(0); } }],
+    now: function () { return people() > 1 ? 'one' : 'cpu'; }, count: function () { return people() === S.players.length ? people() : 0; },
+    begun: function () { return S.stats.some(function (n) { return n > 0; }); }, over: function () { return S.phase === 'over'; }
+  });
+  EDULive.table({ slug: SLUG, game: API, play: PLAY, button: $('#tbDoor'), before: $('#game') });
 })();

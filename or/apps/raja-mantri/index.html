@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ରାଜା ରାଣୀ ଚୋର ପୋଲିସ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h2><p data-i18n="friends_a">ଆରମ୍ଭରେ “ଏକାଠି, ଏହି ଫୋନରେ” ବାଛନ୍ତୁ ଓ କେତେ ଜଣ ଖେଳିବେ କୁହନ୍ତୁ (2 ରୁ 8), ତାପରେ ଫୋନ୍ ପାଳି କରି ଦିଅନ୍ତୁ। କାହାକୁ କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ କିମ୍ବା କେଉଁଠି ଯୋଗ ଦେବାକୁ ପଡ଼େ ନାହିଁ। ଏକା ଅଛନ୍ତି? “କମ୍ପ୍ୟୁଟର ସହ” ବାଛନ୍ତୁ।</p></section>
     <p class="edu-intro" data-i18n="intro">ଘରେ ଘରେ ଜଣାଶୁଣା ଚିରକୁଟ ଖେଳ: ଚାରିଟି ଭଙ୍ଗା ଚିରକୁଟ, ଜଣେ ଚୋର। ଚିରକୁଟ ଉଠାନ୍ତୁ, ମୁହଁ ଗମ୍ଭୀର ରଖନ୍ତୁ ଓ ଚୋର ଧରନ୍ତୁ।</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">କେତେ ଜଣ ଖେଳିବେ?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ</button>
         <details id="names"><summary><span data-i18n="names_opt">ନାମ, ଇଚ୍ଛା ହେଲେ</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 ରୁ 8 ଜଣ ହେଲେ ଆଉ କିଛି ଚିରକୁଟ ଯୋଡ଼ାଯାଏ, ପ୍ରତ୍ୟେକର ନିଜ ପଏଣ୍ଟ ଅଛି। ସେତେବେଳେ ଅଧିକ ଲୋକଙ୍କ ଭିତରୁ ବାଛିବାକୁ ହୁଏ।</p>
         <p data-i18n="who_p">ମନ୍ତ୍ରୀ ରାଜାଙ୍କୁ ପରାମର୍ଶ ଦିଅନ୍ତି, ସେନାପତି ସେନା ସମ୍ଭାଳନ୍ତି, ବିଦୂଷକ ସମସ୍ତଙ୍କୁ ହସାନ୍ତି ଆଉ ପ୍ରଜା ରାଜ୍ୟର ଲୋକ।</p>
         <h3 data-i18n="tips_h">କାମର କଥା</h3>
-        <ul class="steps"><li data-i18n="t1">ଏକା ଅଛନ୍ତି? 1 ଜଣ ବାଛନ୍ତୁ: ଅନ୍ୟ ତିନି ଜଣଙ୍କ ବଦଳରେ କମ୍ପ୍ୟୁଟର ଖେଳିବ।</li><li data-i18n="t2">ଭୁଲରେ କେହି ଅନ୍ୟର ଚିରକୁଟ ଦେଖିପାରିବ ନାହିଁ: ଆଙ୍ଗୁଠି ଉଠାଇବା ମାତ୍ରେ ତାହା ବନ୍ଦ ହୋଇଯାଏ।</li></ul>
+        <ul class="steps"><li data-i18n="t1">ଏକା ଅଛନ୍ତି? “କମ୍ପ୍ୟୁଟର ସହ” ବାଛନ୍ତୁ: ଅନ୍ୟ ତିନି ଜଣଙ୍କ ବଦଳରେ କମ୍ପ୍ୟୁଟର ଖେଳିବ।</li><li data-i18n="t2">ଭୁଲରେ କେହି ଅନ୍ୟର ଚିରକୁଟ ଦେଖିପାରିବ ନାହିଁ: ଆଙ୍ଗୁଠି ଉଠାଇବା ମାତ୍ରେ ତାହା ବନ୍ଦ ହୋଇଯାଏ।</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">ରାଜା ରାଣୀ ଚୋର ପୋଲିସ ବିଷୟରେ</h2>
     <p>ଗୋଟିଏ ଫୋନରେ ରାଜା ରାଣୀ ଚୋର ପୋଲିସ ଚିରକୁଟ ଖେଳ: 1 ରୁ 8 ଖେଳାଳି, ଭଙ୍ଗା ଚିରକୁଟ, ଚୋର ଖୋଜା ଓ ପଏଣ୍ଟ ଖାତା।</p>
     <div class="edu-about-faq">
+      <div><h3>ସାଙ୍ଗମାନେ ଖେଳରେ କିପରି ଯୋଗ ଦେବେ?</h3><p>ଆରମ୍ଭରେ “ଏକାଠି, ଏହି ଫୋନରେ” ବାଛନ୍ତୁ ଓ କେତେ ଜଣ ଖେଳିବେ କୁହନ୍ତୁ (2 ରୁ 8), ତାପରେ ଫୋନ୍ ପାଳି କରି ଦିଅନ୍ତୁ। କାହାକୁ କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ କିମ୍ବା କେଉଁଠି ଯୋଗ ଦେବାକୁ ପଡ଼େ ନାହିଁ। ଏକା ଅଛନ୍ତି? “କମ୍ପ୍ୟୁଟର ସହ” ବାଛନ୍ତୁ।</p></div>
       <div><h3>ରାଜା ରାଣୀ ଚୋର ପୋଲିସ କଣ ମାଗଣା?</h3><p>ହଁ। ଏହା ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା, ସାଇନ୍-ଅପ୍ ଦରକାର ନାହିଁ, କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ।</p></div>
       <div><h3>କିଛି ଇନଷ୍ଟଲ୍ କରିବାକୁ ପଡ଼ିବ କି?</h3><p>ନା। ଏହା ଫୋନ୍, ଟାବଲେଟ୍ କିମ୍ବା କମ୍ପ୍ୟୁଟରର ବ୍ରାଉଜରରେ ହିଁ ଖୋଲେ।</p></div>
       <div><h3>ଏହାକୁ କେଉଁ ଭାଷାରେ ବ୍ୟବହାର କରିହେବ?</h3><p>12ଟି ଭାଷାରେ: ଇଂରାଜୀ, ହିନ୍ଦୀ, ବଙ୍ଗଳା, ମରାଠୀ, ଗୁଜରାଟୀ, ପଞ୍ଜାବୀ, ଓଡ଼ିଆ, ତାମିଲ, ତେଲୁଗୁ, କନ୍ନଡ଼, ମାଲାୟାଲମ ଓ ଉର୍ଦ୍ଦୁ।</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

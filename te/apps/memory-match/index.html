@@ -70,7 +70,8 @@
     .mm-stat { display: inline-flex; align-items: baseline; gap: 5px; background: var(--surface-2); border-radius: 999px; padding: 4px 11px; font-size: .9rem; white-space: nowrap; }
     .mm-stat b { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
     .mm-stat span { color: var(--muted); }
-    .mm-stat.best { background: var(--accent-soft); }
+    .mm-stat.best { background: var(--accent-soft); white-space: normal; border-radius: 14px; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .mm-stat { display: none; } }       /* nothing is counted before the first two cards: the cards come into sight */
     .mm-tools { display: flex; gap: 6px; margin-inline-start: auto; }
     .mm-tools .btn { min-height: 40px; }
     .mm-players { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -89,7 +90,7 @@
     /* ---------- board + cards ---------- */
     .mm-board {
       --cols: 4; --rows: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(5px, 1.3vw, 12px);
-      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
+      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail) - var(--wtp-h, 0px)) * var(--cols) / var(--rows) * .8)));
       margin: 0 auto; touch-action: manipulation;
     }
     .mm-card {
@@ -135,6 +136,16 @@
     @keyframes mm-pop { 0% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.08); } 100% { transform: rotateY(180deg) scale(1); } }
     .mm-card.justdone .mm-inner { animation: mm-pop .4s; }
     .mm-kbd { text-align: center; margin: 10px 0 0; }
+
+    /* ---------- everyone on their own phone ---------- */
+    .mm-card.ask .mm-back { filter: brightness(1.35); } .mm-card.ask .mm-inner { transform: scale(.95); }       /* asked for: the answer is on its way */
+    .table-on { --mm-avail: 285px; }       /* the room's line and the names of up to four people stand above the cards */
+    .table-on .mm-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .mm-stats { display: contents; } .table-on .mm-stat { justify-self: start; }
+    .table-on .mm-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; } .table-on .mm-pl:not(.on) .arrow { display: none; }
+    .table-on .mm-pl { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; }
+    .table-on .mm-pl .arrow { grid-area: 1 / 1 / 3; margin-inline-end: 6px; } .table-on .mm-pl > .mm-sym { grid-area: 1 / 2 / 3; margin-inline-end: 6px; } .table-on .mm-pl .nm { grid-area: 1 / 3; justify-self: start; max-width: 100%; } .table-on .mm-pl .sc { grid-area: 1 / 4 / 3; margin-inline-start: 6px; }
+    .mm-tag2 { grid-area: 2 / 3; color: var(--muted); font-size: .8rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 760px) { .table-on { --mm-avail: 250px; } .table-on .mm-players { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (hover: none) { .mm-kbd { display: none; } }
 
     /* ---------- result ---------- */
@@ -197,16 +208,17 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">జ్ఞాపకశక్తి కార్డుల ఆట</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 4), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “ఒక్కరే” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే కార్డులను మీరు తిప్పండి.</p></section>
     <p class="edu-intro" data-i18n="intro">ఒకేసారి రెండు కార్డులు తిప్పి ఒకేలాంటి జతలను కనుక్కోండి. చిన్నపిల్లలకు బొమ్మల కార్డులు, అంకెలు, అక్షరాలు, పదాలు, ఆకారాలు, లెక్కలు నేర్పే కార్డులు. ఒంటరిగా లేదా 4 మంది వరకు కలిసి ఆడండి.</p>
 
-    <div class="mm-layout">
+    <div class="mm-layout tb-game">
       <section class="card mm-settings no-print" aria-labelledby="setTitle" data-edu-pane="settings">
         <h2 id="setTitle" class="sr" data-i18n="set_title">ఆట సెట్టింగ్‌లు</h2>
-        <div class="mm-pick">
+        <div class="mm-pick no-table">
           <label class="field"><span data-i18n="deck">కార్డులు</span><select id="deck"></select></label>
           <label class="field"><span data-i18n="size">బోర్డు పరిమాణం</span><select id="size"></select></label>
         </div>
-        <div class="field">
+        <div class="field no-table">
           <span id="modeLbl" data-i18n="mode">విధానం</span>
           <div class="seg mm-seg" id="modeSeg" role="group" aria-labelledby="modeLbl">
             <button type="button" data-mode="solo" data-i18n="m_solo">ఒంటరిగా</button>
@@ -214,8 +226,8 @@
             <button type="button" data-mode="practice" data-i18n="m_practice">సాధన</button>
           </div>
         </div>
-        <p class="small muted mm-hint" id="modeHint"></p>
-        <div id="playersBox" class="stack" hidden>
+        <p class="small muted mm-hint no-table" id="modeHint"></p>
+        <div id="playersBox" class="stack no-table" hidden>
           <div class="field">
             <span id="pcLbl" data-i18n="players_n">ఎంతమంది ఆటగాళ్లు</span>
             <div class="seg mm-seg" id="countSeg" role="group" aria-labelledby="pcLbl">
@@ -228,7 +240,7 @@
           <label class="check"><input type="checkbox" id="soundChk"> <span data-i18n="sound">శబ్దం</span></label>
           <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="read_aloud">పదాలను చదివి వినిపించు</span></label>
         </div>
-        <div class="row">
+        <div class="row no-table">
           <button type="button" class="btn" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_cards">కార్డులు ప్రింట్ చేయండి</span></button>
         </div>
       </section>
@@ -239,7 +251,8 @@
           <div class="mm-tools no-print">
             <button type="button" class="btn" id="sayBtn" hidden data-i18n-aria-label="say_last" data-i18n-title="say_last"><span aria-hidden="true">🔊</span></button>
             <button type="button" class="btn" id="fsBtn" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span></button>
-            <button type="button" class="btn btn-primary" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">కొత్త ఆట</span></button>
+            <span class="tb-door no-table" id="tbDoor"></span>
+            <button type="button" class="btn btn-primary no-table" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">కొత్త ఆట</span></button>
           </div>
         </div>
         <p class="mm-msg" id="msg" aria-live="polite"></p>
@@ -257,7 +270,7 @@
             <ol class="mm-res-rank" id="resRank"></ol>
             <p class="mm-newbest" id="resBest" hidden><span aria-hidden="true">🏆 </span><span data-i18n="res_new_best">కొత్త ఉత్తమ స్కోరు!</span></p>
             <p class="small muted mb0" id="resPractice" hidden data-i18n="res_practice">సాధన ఆట: ఉత్తమ స్కోర్లలో సేవ్ కాలేదు.</p>
-            <div class="mm-res-actions">
+            <div class="mm-res-actions no-table">
               <button type="button" class="btn btn-accent btn-lg" id="againBtn"><span aria-hidden="true">🔁</span> <span data-i18n="play_again">మళ్ళీ ఆడండి</span></button>
               <button type="button" class="btn" id="changeBtn" data-i18n="change_settings">కార్డులు లేదా పరిమాణం మార్చండి</button>
             </div>
@@ -266,7 +279,7 @@
       </section>
     </div>
 
-    <section class="card mt stack no-print" id="bestCard" aria-labelledby="bestTitle">
+    <section class="card mt stack no-print no-table" id="bestCard" aria-labelledby="bestTitle">
       <div class="row spread">
         <h2 class="mb0" id="bestTitle"><span aria-hidden="true">🏆 </span><span data-i18n="best_title">ఉత్తమ స్కోర్లు</span></h2>
         <button type="button" class="btn btn-danger btn-sm" id="resetScores" data-i18n="reset_scores">స్కోర్లు తుడిచివేయండి</button>
@@ -295,6 +308,7 @@
     <h2 id="edu-about-h">జ్ఞాపకశక్తి కార్డుల ఆట గురించి</h2>
     <p>కార్డులు తిప్పి జతలు కనుక్కోండి: చిన్నారులకు బొమ్మలు, మీ భాషలో అంకెలు, అక్షరాలు, పదాలు, లెక్కలు. ఒంటరిగా లేదా 2–4 ఆటగాళ్లు.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకుని ఎంతమంది ఆడతారో చెప్పండి (2 నుండి 4), తర్వాత ఫోన్‌ను వంతులవారీగా ఇవ్వండి. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “ఒక్కరే” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే కార్డులను మీరు తిప్పండి.</p></div>
       <div><h3>జ్ఞాపకశక్తి కార్డుల ఆట ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -317,6 +331,8 @@
   <script src="../../../apps/memory-match/../../shared/edu.js"></script>
   <script src="../../../apps/memory-match/strings.js"></script>
   <script src="../../../apps/memory-match/content.js"></script>
+  <script src="../../../apps/memory-match/../../shared/live.js"></script>
+  <script src="../../../apps/memory-match/../../shared/play.js"></script>
   <script src="../../../apps/memory-match/app.js"></script>
 </body>
 </html>

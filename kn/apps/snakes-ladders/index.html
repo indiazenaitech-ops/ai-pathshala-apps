@@ -76,7 +76,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px - var(--wtp-h, 0px)) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -258,6 +258,7 @@
     @media (max-width: 899px) {
       .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
       .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .wtp-on .g-board { max-width: min(max(270px, calc((var(--edu-h) - 268px) * .917)), max(190px, calc((var(--edu-h) - var(--wtp-h, 0px) - 190px) * .917))); }       /* the choices at the start: board and dice stay in sight */
       .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
@@ -265,6 +266,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ಹಾವು-ಏಣಿ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">ಸ್ನೇಹಿತರು ಹೇಗೆ ಸೇರುತ್ತಾರೆ?</h2><p data-i18n="friends_a">ಆರಂಭದಲ್ಲಿ “ಒಟ್ಟಿಗೆ, ಇದೇ ಫೋನ್‌ನಲ್ಲಿ” ಆರಿಸಿ, ಎಷ್ಟು ಜನ ಆಡುತ್ತಾರೆ ಎಂದು ತಿಳಿಸಿ (2 ರಿಂದ 4), ನಂತರ ಫೋನ್ ಅನ್ನು ಸರದಿಯಂತೆ ಕೊಡಿ. ಯಾರೂ ಏನನ್ನೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕಿಲ್ಲ, ಎಲ್ಲಿಯೂ ಸೇರಬೇಕಿಲ್ಲ. ಒಬ್ಬರೇ ಇದ್ದೀರಾ? “ಕಂಪ್ಯೂಟರ್ ವಿರುದ್ಧ” ಆರಿಸಿ. ದೂರ ಇದ್ದೀರಾ? ವೀಡಿಯೊ ಕಾಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೊಳ್ಳಿ, ಇತರರು ಹೇಳುವ ನಡೆಗಳನ್ನು ನೀವು ಮಾಡಿ.</p></section>
     <p class="edu-intro" data-i18n="intro">2 ರಿಂದ 4 ಆಟಗಾರರು ಅಥವಾ ಕಂಪ್ಯೂಟರ್ ಜೊತೆ ಹಾವು-ಏಣಿ ಆಡಿ: ಕ್ಲಾಸಿಕ್ ಬೋರ್ಡ್, ಮೋಕ್ಷ ಪಟ (ಸದ್ಗುಣಗಳ) ಬೋರ್ಡ್ ಅಥವಾ ನ್ಯಾಯಯುತ ರ‍್ಯಾಂಡಮ್ ಬೋರ್ಡ್ ಮೇಲೆ.</p>
 
     <!-- ===================== GAME ===================== -->
@@ -411,6 +413,7 @@
     <h2 id="edu-about-h">ಹಾವು-ಏಣಿ ಬಗ್ಗೆ</h2>
     <p>2-4 ಆಟಗಾರರು ಅಥವಾ ಕಂಪ್ಯೂಟರ್ ಜೊತೆ ಹಾವು-ಏಣಿ ಆಡಿ, ಮೋಕ್ಷ ಪಟ (ಸದ್ಗುಣಗಳ) ಬೋರ್ಡ್ ಕೂಡ. ಉಚಿತ, ಆಫ್‌ಲೈನ್, ಜಾಹೀರಾತು ಇಲ್ಲ.</p>
     <div class="edu-about-faq">
+      <div><h3>ಸ್ನೇಹಿತರು ಹೇಗೆ ಸೇರುತ್ತಾರೆ?</h3><p>ಆರಂಭದಲ್ಲಿ “ಒಟ್ಟಿಗೆ, ಇದೇ ಫೋನ್‌ನಲ್ಲಿ” ಆರಿಸಿ, ಎಷ್ಟು ಜನ ಆಡುತ್ತಾರೆ ಎಂದು ತಿಳಿಸಿ (2 ರಿಂದ 4), ನಂತರ ಫೋನ್ ಅನ್ನು ಸರದಿಯಂತೆ ಕೊಡಿ. ಯಾರೂ ಏನನ್ನೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕಿಲ್ಲ, ಎಲ್ಲಿಯೂ ಸೇರಬೇಕಿಲ್ಲ. ಒಬ್ಬರೇ ಇದ್ದೀರಾ? “ಕಂಪ್ಯೂಟರ್ ವಿರುದ್ಧ” ಆರಿಸಿ. ದೂರ ಇದ್ದೀರಾ? ವೀಡಿಯೊ ಕಾಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೊಳ್ಳಿ, ಇತರರು ಹೇಳುವ ನಡೆಗಳನ್ನು ನೀವು ಮಾಡಿ.</p></div>
       <div><h3>ಹಾವು-ಏಣಿ ಉಚಿತವೇ?</h3><p>ಹೌದು. ಇದು ಸಂಪೂರ್ಣ ಉಚಿತ, ಸೈನ್-ಅಪ್ ಬೇಕಿಲ್ಲ, ಜಾಹೀರಾತುಗಳಿಲ್ಲ.</p></div>
       <div><h3>ಏನಾದರೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ?</h3><p>ಇಲ್ಲ. ಇದು ಫೋನ್, ಟ್ಯಾಬ್ಲೆಟ್ ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ತೆರೆಯುತ್ತದೆ.</p></div>
       <div><h3>ಇದನ್ನು ಯಾವ ಭಾಷೆಗಳಲ್ಲಿ ಬಳಸಬಹುದು?</h3><p>12 ಭಾಷೆಗಳಲ್ಲಿ: ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಬಂಗಾಳಿ, ಮರಾಠಿ, ಗುಜರಾತಿ, ಪಂಜಾಬಿ, ಒಡಿಯಾ, ತಮಿಳು, ತೆಲುಗು, ಕನ್ನಡ, ಮಲಯಾಳಂ ಮತ್ತು ಉರ್ದು.</p></div>
@@ -436,6 +439,7 @@
   <script src="../../../apps/snakes-ladders/engine.js"></script>
   <script src="../../../apps/snakes-ladders/board.js"></script>
   <script src="../../../apps/snakes-ladders/../../shared/live.js"></script>
+  <script src="../../../apps/snakes-ladders/../../shared/play.js"></script>
   <script src="../../../apps/snakes-ladders/app.js"></script>
 </body>
 </html>

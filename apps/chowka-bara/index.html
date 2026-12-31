@@ -33,12 +33,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -201,6 +202,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">Chowka Bara (Ashta Chamma)</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">How do my friends join?</h2><p data-i18n="friends_a">At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Far apart? Start a video call, share your screen and make the moves the others tell you.</p></section>
     <p class="edu-intro" data-i18n="intro">The old Indian cowrie game, a cousin of Ludo: throw four shells, go round the board, cut pawns and reach the middle first. For 2 to 4 players, with family or against the computer.</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -317,6 +319,7 @@
     <h2 id="edu-about-h">About Chowka Bara (Ashta Chamma)</h2>
     <p>The old Indian cowrie game, a cousin of Ludo: 5 x 5 board, 2 to 4 players, family or computer, with your own house rules.</p>
     <div class="edu-about-faq">
+      <div><h3>How do my friends join?</h3><p>At the start choose “Together on this phone” and how many people play (2 to 4), then pass it round. Nobody has to install or join anything. Alone? Choose “Against the computer”. Far apart? Start a video call, share your screen and make the moves the others tell you.</p></div>
       <div><h3>Is Chowka Bara (Ashta Chamma) free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
       <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
       <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
@@ -340,6 +343,7 @@
   <script src="strings.js"></script>
   <script src="engine.js"></script>
   <script src="../../shared/live.js"></script>
+  <script src="../../shared/play.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

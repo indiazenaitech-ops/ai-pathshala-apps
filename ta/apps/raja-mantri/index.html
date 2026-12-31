@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ராஜா ராணி திருடன் போலீஸ்</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">நண்பர்கள் எப்படிச் சேர்வது?</h2><p data-i18n="friends_a">தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 8 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “கணினிக்கு எதிராக” என்பதைத் தேர்ந்தெடுங்கள்.</p></section>
     <p class="edu-intro" data-i18n="intro">வீடுதோறும் தெரிந்த சீட்டு விளையாட்டு: மடித்த நான்கு சீட்டுகள், ஒரு திருடன். சீட்டை எடுங்கள், முகத்தில் எதுவும் காட்டாதீர்கள், திருடனைக் கண்டுபிடியுங்கள்.</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">எத்தனை பேர் விளையாடுகிறீர்கள்?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">ஆட்டத்தைத் தொடங்கு</button>
         <details id="names"><summary><span data-i18n="names_opt">பெயர்கள், விரும்பினால்</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 முதல் 8 பேர் என்றால் மேலும் சீட்டுகள் சேரும், ஒவ்வொன்றுக்கும் தனிப் புள்ளிகள். அப்போது தேடுபவர் அதிகம் பேரிலிருந்து தேர்ந்தெடுக்க வேண்டும்.</p>
         <p data-i18n="who_p">மந்திரி ராஜாவுக்கு ஆலோசனை சொல்வார், தளபதி படையை நடத்துவார், கோமாளி எல்லோரையும் சிரிக்க வைப்பார், குடிமகன் நாட்டு மக்களில் ஒருவர்.</p>
         <h3 data-i18n="tips_h">பயனுள்ள யோசனைகள்</h3>
-        <ul class="steps"><li data-i18n="t1">தனியாக இருக்கிறீர்களா? 1 நபரைத் தேர்ந்தெடுங்கள்: மற்ற மூவருக்குப் பதில் கணினி விளையாடும்.</li><li data-i18n="t2">தவறுதலாக யாரும் அடுத்தவர் சீட்டைப் பார்க்க முடியாது: விரலை எடுத்ததும் சீட்டு மூடிவிடும்.</li></ul>
+        <ul class="steps"><li data-i18n="t1">தனியாக இருக்கிறீர்களா? “கணினிக்கு எதிராக” என்பதைத் தேர்ந்தெடுங்கள்: மற்ற மூவருக்குப் பதில் கணினி விளையாடும்.</li><li data-i18n="t2">தவறுதலாக யாரும் அடுத்தவர் சீட்டைப் பார்க்க முடியாது: விரலை எடுத்ததும் சீட்டு மூடிவிடும்.</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">ராஜா ராணி திருடன் போலீஸ் பற்றி</h2>
     <p>ராஜா ராணி திருடன் போலீஸ் சீட்டு விளையாட்டு ஒரே போனில்: 1 முதல் 8 பேர், மடித்த சீட்டுகள், புள்ளிப் பட்டியல்.</p>
     <div class="edu-about-faq">
+      <div><h3>நண்பர்கள் எப்படிச் சேர்வது?</h3><p>தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 8 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “கணினிக்கு எதிராக” என்பதைத் தேர்ந்தெடுங்கள்.</p></div>
       <div><h3>ராஜா ராணி திருடன் போலீஸ் இலவசமா?</h3><p>ஆம். இது முற்றிலும் இலவசம், பதிவு தேவையில்லை, விளம்பரங்கள் இல்லை.</p></div>
       <div><h3>எதையாவது நிறுவ வேண்டுமா?</h3><p>இல்லை. இது போன், டேப்லெட் அல்லது கணினியின் உலாவியிலேயே திறக்கும்.</p></div>
       <div><h3>எந்த மொழிகளில் பயன்படுத்தலாம்?</h3><p>12 மொழிகளில்: ஆங்கிலம், இந்தி, வங்காளம், மராத்தி, குஜராத்தி, பஞ்சாபி, ஒடியா, தமிழ், தெலுங்கு, கன்னடம், மலையாளம், உருது.</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

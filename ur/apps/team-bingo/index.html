@@ -75,7 +75,7 @@
     .pk[aria-checked="true"] { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .go { display: flex; flex-wrap: wrap; gap: 10px; } .go .btn { flex: 1 1 200px; }
     #own textarea { min-height: 170px; }
-    @media (max-width: 520px) { .pk { flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
+    @media (max-width: 899px) { .set > * + * { margin-top: 14px; } } @media (max-width: 520px) { .pk { min-height: 50px; flex-basis: 135px; font-size: .92rem; padding: 6px 7px; gap: 6px; } .pk .em { font-size: 1.25rem; } :root:is([lang="ta"], [lang="ml"]) .pk { font-size: .8rem; gap: 4px; padding-inline: 6px; } }
 
     /* host */
     .strip { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 16px; }
@@ -153,8 +153,9 @@
 <body>
   <main id="app" class="tb">
 <h1 class="edu-static-title" id="edu-static-title">ٹیم بنگو اور تعارفی کارڈ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">دوست کھیل میں کیسے شامل ہوں؟</h2><p data-i18n="friends_a">“شروع کریں اور لنک لیں” دبائیں اور لنک بھیجیں۔ ہر کوئی اسے کھول کر نام لکھتا ہے اور اسے الگ کارڈ ملتا ہے۔ کسی کو اکاؤنٹ نہیں چاہیے۔ فون نہیں ہیں؟ “کاغذ پر” چنیں اور کارڈ پرنٹ کریں۔</p></section>
     <section id="bad" class="card stack pform" hidden>
-      <p class="callout warning" data-i18n="bad_link" role="alert">یہ لنک ادھورا ہے یا بہت پرانا ہے۔ ہوسٹ سے دوبارہ منگائیں۔</p>
+      <p class="callout warning" data-i18n="bad_link" role="alert">یہ لنک ادھورا ہے یا بہت پرانا ہے۔ میزبان سے دوبارہ منگائیں۔</p>
       <button class="btn btn-primary btn-lg" id="mine" data-i18n="own_game">اپنا گیم شروع کریں</button>
     </section>
 
@@ -163,6 +164,7 @@
       <ul class="facts" id="facts" data-edu-pane="how"></ul>
       <div class="two">
         <section class="card set">
+          <div id="ways"></div>
           <div>
             <h2 id="packL" data-i18n="s_pack">کارڈ کس بارے میں ہوں؟</h2>
             <div class="packs" id="packs" role="radiogroup" aria-labelledby="packL"></div>
@@ -180,7 +182,6 @@
           </details>
           <p class="callout danger" id="setErr" role="alert" hidden></p>
           <div class="go"><button class="btn btn-primary btn-lg" id="start" data-i18n="start_b">شروع کریں اور لنک لیں</button><button class="btn btn-lg" id="startPrint">🖨️ <span data-i18n="print_i">کارڈ پرنٹ کریں</span></button></div>
-          <div id="liveDoor"></div>
         </section>
         <section class="card"><h2 data-i18n="sample_h">کارڈ ایسا نظر آتا ہے</h2><div id="sample"></div></section>
       </div>
@@ -258,6 +259,7 @@
     <h2 id="edu-about-h">ٹیم بنگو اور تعارفی کارڈ کے بارے میں</h2>
     <p>آن لائن کال، دفتر اور خاندان کے لیے بنگو اور تعارفی کارڈ۔ ایک لنک، ہر ایک کا الگ کارڈ، یا A4 پر پرنٹ کریں۔</p>
     <div class="edu-about-faq">
+      <div><h3>دوست کھیل میں کیسے شامل ہوں؟</h3><p>“شروع کریں اور لنک لیں” دبائیں اور لنک بھیجیں۔ ہر کوئی اسے کھول کر نام لکھتا ہے اور اسے الگ کارڈ ملتا ہے۔ کسی کو اکاؤنٹ نہیں چاہیے۔ فون نہیں ہیں؟ “کاغذ پر” چنیں اور کارڈ پرنٹ کریں۔</p></div>
       <div><h3>کیا ٹیم بنگو اور تعارفی کارڈ مفت ہے؟</h3><p>جی ہاں۔ یہ بالکل مفت ہے، نہ سائن اپ کی ضرورت، نہ کوئی اشتہار۔</p></div>
       <div><h3>کیا کچھ انسٹال کرنا ہوگا؟</h3><p>نہیں۔ یہ فون، ٹیبلیٹ یا کمپیوٹر کے براؤزر میں ہی کھل جاتا ہے۔</p></div>
       <div><h3>اسے کن زبانوں میں استعمال کر سکتے ہیں؟</h3><p>12 زبانوں میں: انگریزی، ہندی، بنگالی، مراٹھی، گجراتی، پنجابی، اوڑیا، تمل، تیلگو، کنڑ، ملیالم اور اردو۔</p></div>
@@ -282,6 +284,7 @@
   <script src="../../../apps/team-bingo/strings.js"></script>
   <script src="../../../apps/team-bingo/content.js"></script>
   <script src="../../../apps/team-bingo/engine.js"></script>
+  <script src="../../../apps/team-bingo/../../shared/play.js"></script>
   <script src="../../../apps/team-bingo/app.js"></script>
 </body>
 </html>

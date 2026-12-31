@@ -76,7 +76,7 @@
     .g-main { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 900px) { .g-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); } }
     .g-board { position: relative; width: 100%; max-width: 680px; margin-inline: auto; }
-    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px) * .917))); } }
+    @media (min-width: 900px) { .g-board { width: max(340px, min(100%, calc((var(--edu-h) - 118px - var(--wtp-h, 0px)) * .917))); } }
     #board { direction: ltr; unicode-bidi: isolate; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1090; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .board-info { margin: 8px 0 0; text-align: center; }
 
@@ -258,6 +258,7 @@
     @media (max-width: 899px) {
       .game { padding: 8px; } .g-head { margin-bottom: 8px; flex-wrap: nowrap; } .banner { flex: 1 1 0; } .g-tools { flex-wrap: nowrap; flex: none; width: auto; } .g-tools .btn { min-height: 44px; min-width: 44px; } .g-tools .btn .lbl-txt { display: none; } .below { margin-top: 0; }
       .g-main { gap: 10px; } .g-side { gap: 10px; } .g-board { max-width: max(270px, calc((var(--edu-h) - 268px) * .917)); }
+      .wtp-on .g-board { max-width: min(max(270px, calc((var(--edu-h) - 268px) * .917)), max(190px, calc((var(--edu-h) - var(--wtp-h, 0px) - 190px) * .917))); }       /* the choices at the start: board and dice stay in sight */
       .dice-btn { width: 80px; height: 80px; border-radius: 20px; margin: 4px; } .msg { min-height: 0; padding: 8px 12px; }
     }
   </style>
@@ -265,6 +266,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">പാമ്പും കോണിയും</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">കൂട്ടുകാർ എങ്ങനെ ചേരും?</h2><p data-i18n="friends_a">തുടക്കത്തിൽ “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുത്ത് എത്ര പേർ കളിക്കുന്നു എന്ന് പറയൂ (2 മുതൽ 4 വരെ), പിന്നെ ഫോൺ കൈമാറുക. ആരും ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യേണ്ട, എവിടെയും ചേരേണ്ട. ഒറ്റയ്ക്കാണോ? “കമ്പ്യൂട്ടറിനെതിരെ” തിരഞ്ഞെടുക്കൂ. അകലെയാണോ? വീഡിയോ കോളിൽ നിങ്ങളുടെ സ്ക്രീൻ പങ്കിടൂ, മറ്റുള്ളവർ പറയുന്ന നീക്കങ്ങൾ നിങ്ങൾ ചെയ്യൂ.</p></section>
     <p class="edu-intro" data-i18n="intro">2 മുതൽ 4 വരെ കളിക്കാരോടോ കമ്പ്യൂട്ടറിനോടോ പാമ്പും കോണിയും കളിക്കൂ: ക്ലാസിക് ബോർഡ്, മോക്ഷ പടം (നല്ല ഗുണങ്ങളുടെ) ബോർഡ് അല്ലെങ്കിൽ ന്യായമായ റാൻഡം ബോർഡിൽ.</p>
 
     <!-- ===================== GAME ===================== -->
@@ -411,6 +413,7 @@
     <h2 id="edu-about-h">പാമ്പും കോണിയും എന്നതിനെക്കുറിച്ച്</h2>
     <p>2-4 പേരോടോ കമ്പ്യൂട്ടറിനോടോ പാമ്പും കോണിയും കളിക്കൂ, മോക്ഷ പടം (ഗുണങ്ങളുടെ) ബോർഡും. സൗജന്യം, ഓഫ്‌ലൈൻ, പരസ്യമില്ല.</p>
     <div class="edu-about-faq">
+      <div><h3>കൂട്ടുകാർ എങ്ങനെ ചേരും?</h3><p>തുടക്കത്തിൽ “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുത്ത് എത്ര പേർ കളിക്കുന്നു എന്ന് പറയൂ (2 മുതൽ 4 വരെ), പിന്നെ ഫോൺ കൈമാറുക. ആരും ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യേണ്ട, എവിടെയും ചേരേണ്ട. ഒറ്റയ്ക്കാണോ? “കമ്പ്യൂട്ടറിനെതിരെ” തിരഞ്ഞെടുക്കൂ. അകലെയാണോ? വീഡിയോ കോളിൽ നിങ്ങളുടെ സ്ക്രീൻ പങ്കിടൂ, മറ്റുള്ളവർ പറയുന്ന നീക്കങ്ങൾ നിങ്ങൾ ചെയ്യൂ.</p></div>
       <div><h3>പാമ്പും കോണിയും സൗജന്യമാണോ?</h3><p>അതെ. ഇത് പൂർണ്ണമായും സൗജന്യമാണ്, സൈൻ-അപ്പ് വേണ്ട, പരസ്യങ്ങളില്ല.</p></div>
       <div><h3>എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യണോ?</h3><p>വേണ്ട. ഇത് ഫോൺ, ടാബ്‌ലെറ്റ് അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിന്റെ ബ്രൗസറിൽ തന്നെ തുറക്കും.</p></div>
       <div><h3>ഏതൊക്കെ ഭാഷകളിൽ ഉപയോഗിക്കാം?</h3><p>12 ഭാഷകളിൽ: ഇംഗ്ലീഷ്, ഹിന്ദി, ബംഗാളി, മറാഠി, ഗുജറാത്തി, പഞ്ചാബി, ഒഡിയ, തമിഴ്, തെലുങ്ക്, കന്നഡ, മലയാളം, ഉറുദു.</p></div>
@@ -436,6 +439,7 @@
   <script src="../../../apps/snakes-ladders/engine.js"></script>
   <script src="../../../apps/snakes-ladders/board.js"></script>
   <script src="../../../apps/snakes-ladders/../../shared/live.js"></script>
+  <script src="../../../apps/snakes-ladders/../../shared/play.js"></script>
   <script src="../../../apps/snakes-ladders/app.js"></script>
 </body>
 </html>

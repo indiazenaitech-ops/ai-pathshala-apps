@@ -509,7 +509,7 @@
       if (!x || !n) g = null; else if (!g || g.id !== x.id || no !== n) { g = x; no = n; used = {}; err = ''; busy = false; seenWin = null; document.querySelectorAll('.edu-modal-back').forEach((y) => y.remove()); if (status._sig) scrollTo(0, 0); }
       document.documentElement.classList.toggle('on-card', !!g);
       if (st.room.show === 'none' && !g) score.replaceChildren(); else if (st.room.board || typeof st.own === 'number' || st.room.show === 'none') score.replaceChildren(UI.scores(st.room, st.me, st.own)); else score.replaceChildren();
-      if (!g) { calls.hidden = true; status._sig = ''; status.replaceChildren(); cardBox._sig = ''; cardBox.replaceChildren(el('section', { class: 'card', style: { textAlign: 'center' } }, el('p', { class: 'em', style: { fontSize: '3rem', margin: '0' }, 'aria-hidden': 'true', text: '🎯' }), el('p', { id: 'live-wait', style: { fontSize: '1.1rem', fontWeight: 700 }, text: t('lv_wait') }), el('p', { class: 'muted mb0', text: t('r3') }))); return; }
+      if (!g) { calls.hidden = true; status._sig = ''; status.replaceChildren(); cardBox._sig = ''; cardBox.replaceChildren(el('section', { class: 'card', style: { textAlign: 'center' } }, el('p', { class: 'em', style: { fontSize: '3rem', margin: '0' }, 'aria-hidden': 'true', text: '🎯' }), el('p', { id: 'live-wait', style: { fontSize: '1.1rem', fontWeight: 700 }, text: st.room.live ? t('lv_wait') : UI.tr('ended') }), el('p', { class: 'muted mb0', text: t('r3') }))); return; }
       const called = isLines(p.calls) ? p.calls.filter((k) => k < g.count) : [], m = mem(), v = verdict(); drawCalls(called, Math.max(1, Math.min(9, p.last | 0))); drawStatus(m, v, called); drawMine(m, v);
     }
     root.replaceChildren(place);
@@ -533,11 +533,14 @@
   function draw() {
     [['#hs', 'h', 5], ['#rs', 'r', 5], ['#ts', 't', 4]].forEach(([id, k, n]) => $(id).replaceChildren(...Array.from({ length: n }, (_, i) => el('li', { text: t(k + (i + 1)) }))));
     if (live) { live.again(); return; }
-    if (game) drawPlayer(); else if (!$('#host').hidden) drawHost(); else if (!$('#setup').hidden) { drawSetup(); $('#liveDoor').replaceChildren(...[EDULive.button(() => { S.set('live', Object.assign(okLive(S.get('live')), { on: true })); route(); scrollTo(0, 0); })].filter(Boolean)); }
+    if (game) drawPlayer(); else if (!$('#host').hidden) drawHost(); else if (!$('#setup').hidden) drawSetup();
   }
   $('#mine').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); route(); });
   addEventListener('hashchange', route); addEventListener('popstate', route);
   EDU.onLang(draw);
+  /* "How do you want to play?" (shared/play.js): link or paper decides which of the two buttons stands out */
+  let paper = false; const way = (p) => () => { paper = p; $('#start').classList.toggle('btn-primary', !p); $('#startPrint').classList.toggle('btn-primary', p); $('#startPrint').style.order = p ? -1 : ''; };
+  EDUPlay({ box: $('#ways'), ways: [{ id: 'own', n: [3, 100], pick: way(false) }, { id: 'paper', pick: way(true) }, { id: 'live', dom: 'live', pick: () => { S.set('live', Object.assign(okLive(S.get('live')), { on: true })); route(); scrollTo(0, 0); } }], now: () => (paper ? 'paper' : 'own') });
   route();
   window.__appTest = { engine: B, get game() { return game; }, get host() { return host; }, get live() { return live; }, link: () => (host ? linkOf(host.g) : ''), sheets: buildSheets };
 })();

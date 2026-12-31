@@ -109,6 +109,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">പറയൂ, നന്നാക്കൂ: ടീം കളി</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">കൂട്ടുകാർ എങ്ങനെ ചേരും?</h2><p data-i18n="friends_a">“എല്ലാവരും സ്വന്തം ഫോണിൽ” തിരഞ്ഞെടുത്ത് “മെക്കാനിക്കായി തുടങ്ങൂ” അമർത്തൂ. പിന്നെ റിപ്പയർ പുസ്തകത്തിന്റെ ലിങ്ക് അയയ്ക്കൂ, അല്ലെങ്കിൽ കോഡ് പറയൂ: മറ്റുള്ളവർ ഈ പേജ് തുറന്ന് കോഡ് എഴുതും. വേറെ ഫോൺ ഇല്ലേ? “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുക്കൂ, അല്ലെങ്കിൽ “കടലാസിൽ” തിരഞ്ഞെടുത്ത് പുസ്തകം പ്രിന്റ് ചെയ്യൂ.</p></section>
     <svg id="defs" aria-hidden="true" focusable="false"><defs>
       <pattern id="p0" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f0" width="12" height="12"/><path class="ki" stroke-width="3.4" d="M-3 3L3-3M0 12L12 0M9 15L15 9"/></pattern>
       <pattern id="p1" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="f1" width="12" height="12"/><circle class="kf" cx="6" cy="6" r="3"/></pattern>
@@ -123,6 +124,7 @@
       <div class="card" id="again" hidden></div>
       <div class="two">
         <section class="card">
+          <div id="ways"></div>
           <p class="lab" id="lv-l" data-i18n="level">നില</p>
           <div class="levels" id="levels" role="group" aria-labelledby="lv-l"></div>
           <p class="lab" id="pp-l" data-i18n="how_many">എത്ര പേർ കളിക്കുന്നു?</p>
@@ -153,6 +155,7 @@
     <h2 id="edu-about-h">പറയൂ, നന്നാക്കൂ: ടീം കളി എന്നതിനെക്കുറിച്ച്</h2>
     <p>2 മുതൽ 8 പേർക്കുള്ള സൗജന്യ ടീം കളി: ഒരാൾക്ക് കേടായ യന്ത്രം കാണാം, മറ്റുള്ളവർക്ക് റിപ്പയർ പുസ്തകം. പറഞ്ഞും കേട്ടും ഒരുമിച്ച് നന്നാക്കൂ.</p>
     <div class="edu-about-faq">
+      <div><h3>കൂട്ടുകാർ എങ്ങനെ ചേരും?</h3><p>“എല്ലാവരും സ്വന്തം ഫോണിൽ” തിരഞ്ഞെടുത്ത് “മെക്കാനിക്കായി തുടങ്ങൂ” അമർത്തൂ. പിന്നെ റിപ്പയർ പുസ്തകത്തിന്റെ ലിങ്ക് അയയ്ക്കൂ, അല്ലെങ്കിൽ കോഡ് പറയൂ: മറ്റുള്ളവർ ഈ പേജ് തുറന്ന് കോഡ് എഴുതും. വേറെ ഫോൺ ഇല്ലേ? “ഒരുമിച്ച്, ഈ ഫോണിൽ തന്നെ” തിരഞ്ഞെടുക്കൂ, അല്ലെങ്കിൽ “കടലാസിൽ” തിരഞ്ഞെടുത്ത് പുസ്തകം പ്രിന്റ് ചെയ്യൂ.</p></div>
       <div><h3>പറയൂ, നന്നാക്കൂ: ടീം കളി സൗജന്യമാണോ?</h3><p>അതെ. ഇത് പൂർണ്ണമായും സൗജന്യമാണ്, സൈൻ-അപ്പ് വേണ്ട, പരസ്യങ്ങളില്ല.</p></div>
       <div><h3>എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യണോ?</h3><p>വേണ്ട. ഇത് ഫോൺ, ടാബ്‌ലെറ്റ് അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിന്റെ ബ്രൗസറിൽ തന്നെ തുറക്കും.</p></div>
       <div><h3>ഏതൊക്കെ ഭാഷകളിൽ ഉപയോഗിക്കാം?</h3><p>12 ഭാഷകളിൽ: ഇംഗ്ലീഷ്, ഹിന്ദി, ബംഗാളി, മറാഠി, ഗുജറാത്തി, പഞ്ചാബി, ഒഡിയ, തമിഴ്, തെലുങ്ക്, കന്നഡ, മലയാളം, ഉറുദു.</p></div>
@@ -177,6 +180,7 @@
   <script src="../../../apps/talk-and-fix/strings.js"></script>
   <script src="../../../apps/talk-and-fix/engine.js"></script>
   <script src="../../../apps/talk-and-fix/draw.js"></script>
+  <script src="../../../apps/talk-and-fix/../../shared/play.js"></script>
   <script src="../../../apps/talk-and-fix/app.js"></script>
 </body>
 </html>

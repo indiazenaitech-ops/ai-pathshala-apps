@@ -107,13 +107,23 @@ function relatedBlock(app, apps, lang) {
  * that does not run scripts saw about 70 words. The answers are true for every tool except the Live Class Quiz, which
  * needs a sign-in to host: it gets the description only. Strings: tools/seo-strings.json -> about. */
 const ABOUT_SHORT = new Set(['live-quiz', 'quiz-join']);
+/* games for several people have one question more, "How do my friends join?": the words of their own Help part (friends_h, friends_a in apps/<slug>/strings.js) */
+const FRIENDS = {};
+function friends(slug, lang) {
+  if (!(slug in FRIENDS)) {
+    const f = path.join(__dirname, '..', 'apps', slug, 'strings.js'), w = {}; FRIENDS[slug] = null;
+    if (fs.existsSync(f)) { const s = fs.readFileSync(f, 'utf8'); if (/\bfriends_a\b/.test(s)) { new Function('window', s)(w); FRIENDS[slug] = w.APP_STRINGS; } }
+  }
+  const t = FRIENDS[slug]; return t ? [(t[lang] || t.en).friends_h, (t[lang] || t.en).friends_a] : null;
+}
 function aboutBlock(app, lang) {
   const A = DATA.about && (DATA.about[lang] || DATA.about.en);
   if (!A) return null;
   const name = (app.title && app.title[lang]) || app.title.en;
   const desc = (app.desc && (app.desc[lang] || app.desc.en)) || '';
   const f = s => esc(String(s).replace(/\{name\}/g, name));
-  const qa = ABOUT_SHORT.has(app.slug) ? [] : [1, 2, 3].map(i => `      <div><h3>${f(A['q' + i])}</h3><p>${f(A['a' + i])}</p></div>`);
+  const qa = ABOUT_SHORT.has(app.slug) ? [] : [1, 2, 3].map(i => `      <div><h3>${f(A['q' + i])}</h3><p>${f(A['a' + i])}</p></div>`), fr = friends(app.slug, lang);
+  if (fr && qa.length) qa.unshift(`      <div><h3>${esc(fr[0])}</h3><p>${esc(fr[1])}</p></div>`);
   return [
     `  <section class="edu-about no-print" data-lang="${lang}" aria-labelledby="edu-about-h">`,
     `    <h2 id="edu-about-h">${f(A.h)}</h2>`,
@@ -144,4 +154,4 @@ function withRelated(html, block) {
 function htmlTag(l, o) { o = o || {}; return `<html lang="${l}" dir="${l === 'ur' ? 'rtl' : 'ltr'}" data-theme="dark"${o.cat ? ` data-cat="${o.cat}"` : ''}${o.app ? ' data-app' : ''}>`; }
 const THEME = `<script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>`;
 
-module.exports = { htmlTag, THEME, title, related, relatedBlock, withRelated, withStaticTitle, aboutBlock, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };
+module.exports = { htmlTag, THEME, title, related, relatedBlock, withRelated, withStaticTitle, aboutBlock, friends, crumbs, clip, BLOCK_RE, esc, MAX_TITLE };

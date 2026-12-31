@@ -51,6 +51,7 @@
     .ibg-play { display: flex; flex-direction: column; gap: 10px; }
     .ibg-tools { display: flex; flex-wrap: wrap; gap: 8px; }
     .ibg-tools .btn { min-height: 42px; }
+    .table-on .ibg-play { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .ibg-tools { grid-area: 1 / 2; align-items: center; } .table-on .ibg-play > :not(.ibg-tools, .ibg-status) { grid-column: 1 / -1; }       /* in a room only one button is left: beside the words */
     .ibg-tools #fs { margin-inline-start: auto; min-width: 42px; padding-inline: 10px; }
     .ibg-status { min-height: 3.2em; font-weight: 600; display: flex; align-items: center; }
     .ibg-status.win { border-color: var(--success); background: var(--success-soft); }
@@ -62,7 +63,8 @@
     .ibg-score .nums { font-size: .86rem; color: var(--muted); }
     .ibg-score .nums b { color: var(--text); font-size: 1.05rem; }
     .ibg-board { padding: 6px; display: flex; justify-content: center; background: var(--surface); }
-    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px)); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .ibg-scores { display: none; } }       /* nothing is counted before the first move: the board comes into sight */
+    .ibg-board svg { display: block; width: 100%; max-width: 620px; max-height: max(260px, calc(var(--edu-h) - 300px - var(--wtp-h, 0px))); height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .ibg-board svg .pt { cursor: pointer; outline: none; }
     .ibg-board svg .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 2 1.2; }
     .ibg-board svg .hit { fill: transparent; }
@@ -104,25 +106,27 @@
     @media (max-width: 560px) { .ibg-tabs { margin-bottom: 10px; } .ibg-play { padding: 12px; gap: 8px; } .ibg-status { min-height: 3em; padding-block: 6px; line-height: 1.4; } .ibg-board { padding: 2px; } }
     @media (max-width: 560px) {
       .ibg-tab small { display: none; } .ibg-tools { gap: 6px; } .ibg-tools .btn { padding-inline: 10px; }
-      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px)); }
+      :root:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) .ibg-board svg { max-height: max(240px, calc(var(--edu-h) - 455px - var(--wtp-h, 0px))); }
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">భారతీయ బోర్డు ఆటలు</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">స్నేహితులు ఎలా చేరతారు?</h2><p data-i18n="friends_a">మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకోండి: ఇద్దరు వంతులవారీగా ఆడతారు. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></section>
     <p class="edu-intro" data-i18n="intro">భారతదేశపు మూడు సంప్రదాయ ఆటలు ఆడండి: ఆడు పులి ఆట్టం (మేకలు, పులులు), పల్లాంగుళి (గుంటలు, గింజలు), నవకంకరి (తొమ్మిది కాయల ఆట). ఒకే తెరపై స్నేహితుడితో లేదా కంప్యూటర్‌తో.</p>
-    <div class="ibg-tabs" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
+    <div class="ibg-tabs no-table" role="tablist" data-i18n-aria-label="games_aria" id="tabs">
       <button class="ibg-tab" role="tab" id="tab-apl" data-game="apl" aria-controls="playCard"><span class="ic" aria-hidden="true">🐅</span><b data-i18n="g_apl">ఆడు పులి ఆట్టం</b><small data-i18n="g_apl_sub">మేకలు, పులులు</small></button>
       <button class="ibg-tab" role="tab" id="tab-pal" data-game="pal" aria-controls="playCard"><span class="ic" aria-hidden="true">🌰</span><b data-i18n="g_pal">పల్లాంగుళి</b><small data-i18n="g_pal_sub">గుంటలు, గింజలు</small></button>
       <button class="ibg-tab" role="tab" id="tab-nav" data-game="nav" aria-controls="playCard"><span class="ic" aria-hidden="true">⚪</span><b data-i18n="g_nav">నవకంకరి</b><small data-i18n="g_nav_sub">తొమ్మిది కాయల ఆట</small></button>
     </div>
-    <div class="ibg-layout">
+    <div class="ibg-layout tb-game">
       <section class="card ibg-play" id="playCard" role="tabpanel">
         <div class="ibg-tools">
-          <button class="btn btn-primary" id="newGame" data-i18n="new_game">కొత్త ఆట</button>
-          <button class="btn" id="undo" data-i18n="undo">ఎత్తు వెనక్కి</button>
-          <button class="btn" id="hint" data-i18n="hint">సూచన</button>
+          <button class="btn btn-primary no-table" id="newGame" data-i18n="new_game">కొత్త ఆట</button>
+          <button class="btn no-table" id="undo" data-i18n="undo">ఎత్తు వెనక్కి</button>
+          <button class="btn no-table" id="hint" data-i18n="hint">సూచన</button>
+          <span class="tb-door no-table" id="tbDoor"></span>
           <button class="btn btn-ghost" id="fs" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
         <div class="callout ibg-status" id="status" aria-live="polite"></div>
@@ -134,7 +138,7 @@
         <section class="card" data-edu-pane="settings">
           <h2 data-i18n="settings_title" style="margin-top:0;font-size:1.1rem">ఆట సెట్టింగ్‌లు</h2>
           <div class="ibg-sets" id="sets"></div>
-          <p class="muted small" data-i18n="settings_note" style="margin-bottom:0">ఏ సెట్టింగ్ మార్చినా (కంప్యూటర్ స్థాయి తప్ప) కొత్త ఆట మొదలవుతుంది.</p>
+          <p class="muted small no-table" data-i18n="settings_note" style="margin-bottom:0">ఏ సెట్టింగ్ మార్చినా (కంప్యూటర్ స్థాయి తప్ప) కొత్త ఆట మొదలవుతుంది.</p>
         </section>
         <details data-edu-pane="how" class="card" id="rulesBox" open>
           <summary data-i18n="rules_title">మేము పాటించే నియమాలు</summary>
@@ -162,6 +166,7 @@
     <h2 id="edu-about-h">భారతీయ బోర్డు ఆటలు గురించి</h2>
     <p>ఆడు పులి ఆట్టం (మేకలు-పులులు), పల్లాంగుళి, నవకంకరిని స్నేహితుడితో లేదా కంప్యూటర్‌తో ఆడండి; నియమాలు, కొంచెం చరిత్రతో.</p>
     <div class="edu-about-faq">
+      <div><h3>స్నేహితులు ఎలా చేరతారు?</h3><p>మొదట “కలిసి, ఇదే ఫోన్‌లో” ఎంచుకోండి: ఇద్దరు వంతులవారీగా ఆడతారు. ఎవరూ ఏదీ ఇన్‌స్టాల్ చేయాల్సిన లేదా ఎక్కడా చేరాల్సిన అవసరం లేదు. ఒంటరిగా ఉన్నారా? “కంప్యూటర్‌తో” ఎంచుకోండి. దూరంగా ఉన్నారా? వీడియో కాల్‌లో మీ స్క్రీన్ షేర్ చేసి, మిగతావారు చెప్పే ఎత్తులను మీరు వేయండి.</p></div>
       <div><h3>భారతీయ బోర్డు ఆటలు ఉచితమా?</h3><p>అవును. ఇది పూర్తిగా ఉచితం, సైన్-అప్ అవసరం లేదు, ప్రకటనలు లేవు.</p></div>
       <div><h3>ఏదైనా ఇన్‌స్టాల్ చేయాలా?</h3><p>లేదు. ఇది ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్ బ్రౌజర్‌లోనే తెరుచుకుంటుంది.</p></div>
       <div><h3>ఏ భాషల్లో వాడవచ్చు?</h3><p>12 భాషల్లో: ఇంగ్లీష్, హిందీ, బెంగాలీ, మరాఠీ, గుజరాతీ, పంజాబీ, ఒడియా, తమిళం, తెలుగు, కన్నడ, మలయాళం, ఉర్దూ.</p></div>
@@ -184,6 +189,8 @@
   <script src="../../../apps/indian-board-games/../../shared/edu.js"></script>
   <script src="../../../apps/indian-board-games/strings.js"></script>
   <script src="../../../apps/indian-board-games/engine.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/live.js"></script>
+  <script src="../../../apps/indian-board-games/../../shared/play.js"></script>
   <script src="../../../apps/indian-board-games/app.js"></script>
 </body>
 </html>

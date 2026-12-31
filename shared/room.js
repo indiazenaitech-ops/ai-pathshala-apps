@@ -16,7 +16,7 @@
  * EDURoom.host.watch(code, cb({room, people, sent, slips}), onError) → stop()     people: [{id, name, team, at}], sent: [{id, k, v, at}], slips: [{k, v}]
  * EDURoom.host.set(code, {pub, board, show, ask, locked, title}) · .cards(code, {uid: value}) · .change(code, uid, {team, name}) · .remove(code, uid)
  * EDURoom.host.end(code) · .del(code) · .list(app) → [{code, title, app, at, closeAt, live}] · .purge()
- * EDURoom.join(code, name, team) → Promise<{id}> · EDURoom.watch(code, cb({room, me, card, sent}), onError, light) → stop() · EDURoom.send(code, k, value) · .leave(code)
+ * EDURoom.join(code, name, team) → Promise<{id}> · EDURoom.watch(code, cb({room, me, card, sent}), onError, light) → stop() · EDURoom.send(code, k, value) · .leave(code) · .who() → Promise<id>
  * EDURoom.anon.watch(code, cb({room, done:{k:true}}), onError) → stop() · EDURoom.anon.send(code, k, value)
  * EDURoom.board(show, rows, names, by) → what the host's page may publish for that choice (see there)
  * room = {code, app, title, anon, live, locked, ask, show, pub, board, closeAt}. pub, board, card and v are plain values (JSON).
@@ -280,6 +280,8 @@
         .then(function () { sendLs.forEach(function (f) { f(c, k, value); }); });
     });
   }
+  /* the id of this device in every room (the same after leaving and coming back) */
+  function who() { return D.user('guest'); }
   function leave(code) {
     return start(function () { var c = need(code), p = 'rooms/' + c; return D.user('guest').then(function (uid) { return D.write('guest', [{ op: 'del', at: p + '/people/' + uid }]); }); });
   }
@@ -323,6 +325,6 @@
 
   window.EDURoom = {
     on: DEMO || window.EDU_ROOMS === true, isDemo: DEMO, SHOW: SHOW,
-    host: host, join: join, watch: watch, send: send, leave: leave, anon: anon, board: board, codeOk: codeOk, normalizeName: U.normalizeName
+    host: host, join: join, watch: watch, send: send, leave: leave, who: who, anon: anon, board: board, codeOk: codeOk, normalizeName: U.normalizeName
   };
 })();

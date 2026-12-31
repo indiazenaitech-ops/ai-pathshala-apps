@@ -1,4 +1,4 @@
-/* Fake Firebase compat SDK (window.firebase), used ONLY by firebase/tests/firebase_mode.sim.js.
+/* Fake Firebase compat SDK (window.firebase), used ONLY by firebase/tests/firebase_mode.sim.js and rooms_mode.sim.js.
  *
  * The simulation serves this file in place of https://cdn.jsdelivr.net/npm/firebase@12.19.0/firebase-app-compat.js,
  * so shared/cloud.js runs its real Firebase-mode code. Every call goes to the in-memory backend in the top page
@@ -89,9 +89,10 @@
     }, 5); });
   };
   Auth.prototype.signInWithRedirect = function () { return this.signInWithPopup().then(function () { }); };
+  /* like the real one: two calls at the same moment make two accounts, and the later answer wins (here the first call is the slow one) */
   Auth.prototype.signInAnonymously = function () {
-    var self = this;
-    return new Promise(function (res) { setTimeout(function () { res({ user: self._set({ uid: 'anon' + DEV.replace(/[^A-Za-z0-9]/g, '') + rnd(8), anon: true, at: Date.now() }) }); }, 5); });
+    var self = this, n = window.__fakeSignIns = (window.__fakeSignIns || 0) + 1;
+    return new Promise(function (res) { setTimeout(function () { res({ user: self._set({ uid: 'anon' + DEV.replace(/[^A-Za-z0-9]/g, '') + rnd(8), anon: true, at: Date.now() }) }); }, n === 1 ? 40 : 5); });
   };
   Auth.prototype.signOut = function () { var self = this; return Promise.resolve().then(function () { self._set(null); }); };
   function GoogleAuthProvider() { this.params = {}; }
@@ -106,6 +107,7 @@
     return { client: DEV, auth: u ? { uid: u.uid, provider: u.isAnonymous ? 'anonymous' : 'google.com' } : null };
   };
   Firestore.prototype.collection = function (path) { return new CollRef(this, path); };
+  Firestore.prototype.doc = function (path) { return new DocRef(this, path); };
   Firestore.prototype.batch = function () { return new Batch(this); };
   Firestore.prototype.runTransaction = function (fn) {
     var db = this, tries = 0;

@@ -175,7 +175,7 @@ module.exports = {
   'bangle-sort': 'Color Sort Puzzle: Free, No Ads, Hints and Undo',
   'bee-garden': 'Bee Garden: Minesweeper Without Guessing, No Ads',
   'brain-puzzles': '2048, 15 Puzzle and Lights Out: Free, No Ads',
-  'carrom': 'Carrom Board Game Online: vs Computer or 2 Players, Free',
+  'carrom': 'Carrom Board Game Online: vs Computer or 2-4 Players, Free',
   'chess': 'Chess Online: Play the Computer (6 Levels) or a Friend',
   'chowka-bara': 'Chowka Bara (Ashta Chamma) Online: Free, No Ads',
   'colouring-book': 'Coloring Book for Kids: 24 Pages, Online or to Print',

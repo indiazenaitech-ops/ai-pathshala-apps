@@ -52,11 +52,12 @@
     .opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
     .fill { margin: 8px 0 0; color: var(--muted); font-size: .92rem; min-height: 1.5em; } .big { width: 100%; min-height: 56px; font-size: 1.15rem; justify-content: center; margin-top: 18px; white-space: normal; }
     #names { margin-top: 12px; } #names summary, #set summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; gap: 8px; } #names summary::before { content: "✏️"; }
-    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; } #live-box:not(:empty) { margin-top: 12px; text-align: center; }
+    #name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #name-list input { width: 100%; min-height: 44px; }
     #set h2 { font-size: 1.2rem; margin-bottom: 12px; } .edu-sheet #set h2 { display: none; } #set h3 { font-size: 1rem; margin: 18px 0 8px; } .sets { display: grid; gap: 8px; } .sets .opt { text-align: start; padding: 9px 14px; font-weight: 700; } .sets small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; } .sets .opt[aria-pressed="true"]::before { content: "✓ "; color: var(--primary); }
     .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; } .pts label { display: grid; gap: 3px; font-weight: 600; min-width: 0; align-content: end; } .pts input { width: 100%; min-height: 44px; }
     .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; margin-top: 14px; cursor: pointer; } .check input { width: 22px; height: 22px; flex: none; }
     @media (min-width: 900px) { #home, .under { max-width: 640px; margin-inline: auto; } .under { margin-top: 18px; display: grid; gap: 16px; } #setup { padding: 22px; } }
+    @media (max-width: 899px) and (max-height: 700px) { #setup .hand { display: none; } }       /* a small phone: the choices and the start button in one screen */
     @media (max-width: 420px) { .pick:not(.three) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* ---------- a slip of ruled paper ---------- */
@@ -125,9 +126,11 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">રાજા મંત્રી ચોર સિપાહી</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">મિત્રો રમતમાં કેવી રીતે જોડાય?</h2><p data-i18n="friends_a">શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 8), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “કમ્પ્યુટર સામે” પસંદ કરો.</p></section>
     <p class="edu-intro" data-i18n="intro">ઘેર ઘેર રમાતી ચિઠ્ઠીની રમત: ચાર વાળેલી ચિઠ્ઠી, એક ચોર. ચિઠ્ઠી ઉપાડો, ચહેરો ગંભીર રાખો અને ચોર શોધો.</p>
     <div id="home">
       <section class="card" id="setup">
+        <div id="ways"></div>
         <div class="hand" id="hand" aria-hidden="true"></div>
         <h2 id="men-h" data-i18n="how_many">કેટલા લોકો રમશે?</h2>
         <div class="pick" id="men" role="group" aria-labelledby="men-h"></div>
@@ -136,7 +139,7 @@
         <div class="pick three" id="rounds" role="group" aria-labelledby="rounds-h"></div>
         <button type="button" class="btn btn-primary big" id="go" data-i18n="start_game">રમત શરૂ કરો</button>
         <details id="names"><summary><span data-i18n="names_opt">નામ, લખવાં હોય તો</span></summary><div id="name-list"></div></details>
-        <div id="live-box"></div>
+
       </section>
     </div>
     <div id="view" hidden></div>
@@ -149,7 +152,7 @@
         <p data-i18n="v2">5 થી 8 લોકો હોય તો વધુ ચિઠ્ઠીઓ ઉમેરાય છે, દરેકના પોતાના પૉઇન્ટ. ત્યારે શોધનારે વધુ લોકોમાંથી પસંદ કરવું પડે છે.</p>
         <p data-i18n="who_p">સેનાપતિ રાજાની સેના સંભાળે છે, વિદૂષક બધાને હસાવે છે અને પ્રજા એટલે રાજ્યના લોકો.</p>
         <h3 data-i18n="tips_h">કામની વાતો</h3>
-        <ul class="steps"><li data-i18n="t1">એકલા છો? 1 વ્યક્તિ પસંદ કરો: બાકીના ત્રણની જગ્યાએ કમ્પ્યુટર રમશે.</li><li data-i18n="t2">ભૂલથી કોઈ બીજાની ચિઠ્ઠી જોઈ શકતું નથી: આંગળી ઊંચકતાં જ તે બંધ થઈ જાય છે.</li></ul>
+        <ul class="steps"><li data-i18n="t1">એકલા છો? “કમ્પ્યુટર સામે” પસંદ કરો: બાકીના ત્રણની જગ્યાએ કમ્પ્યુટર રમશે.</li><li data-i18n="t2">ભૂલથી કોઈ બીજાની ચિઠ્ઠી જોઈ શકતું નથી: આંગળી ઊંચકતાં જ તે બંધ થઈ જાય છે.</li></ul>
       </details>
     </div>
   </main>
@@ -158,6 +161,7 @@
     <h2 id="edu-about-h">રાજા મંત્રી ચોર સિપાહી વિશે</h2>
     <p>ચિઠ્ઠીની રમત રાજા મંત્રી ચોર સિપાહી એક જ ફોન પર: 1 થી 8 ખેલાડી, વાળેલી ચિઠ્ઠીઓ, ચોરની શોધ અને પૉઇન્ટનું પાનું.</p>
     <div class="edu-about-faq">
+      <div><h3>મિત્રો રમતમાં કેવી રીતે જોડાય?</h3><p>શરૂઆતમાં “સાથે, આ જ ફોન પર” પસંદ કરો અને કેટલા લોકો રમશે તે જણાવો (2 થી 8), પછી ફોન વારાફરતી આપો. કોઈએ કંઈ ઇન્સ્ટોલ કરવાનું કે ક્યાંય જોડાવાનું નથી. એકલા છો? “કમ્પ્યુટર સામે” પસંદ કરો.</p></div>
       <div><h3>શું રાજા મંત્રી ચોર સિપાહી મફત છે?</h3><p>હા. તે સંપૂર્ણ મફત છે, સાઇન-અપ નથી અને કોઈ જાહેરાત નથી.</p></div>
       <div><h3>શું કંઈ ઇન્સ્ટોલ કરવું પડશે?</h3><p>ના. તે ફોન, ટેબ્લેટ કે કમ્પ્યુટરના બ્રાઉઝરમાં જ ખૂલે છે.</p></div>
       <div><h3>તેને કઈ ભાષાઓમાં વાપરી શકાય?</h3><p>12 ભાષાઓમાં: અંગ્રેજી, હિન્દી, બંગાળી, મરાઠી, ગુજરાતી, પંજાબી, ઓડિયા, તમિલ, તેલુગુ, કન્નડ, મલયાલમ અને ઉર્દૂ.</p></div>
@@ -183,6 +187,7 @@
   <script src="../../../apps/raja-mantri/content.js"></script>
   <script src="../../../apps/raja-mantri/engine.js"></script>
   <script src="../../../apps/raja-mantri/figures.js"></script>
+  <script src="../../../apps/raja-mantri/../../shared/play.js"></script>
   <script src="../../../apps/raja-mantri/app.js"></script>
 </body>
 </html>

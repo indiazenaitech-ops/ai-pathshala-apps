@@ -201,6 +201,9 @@
   function route() { const m = /^#b=([^-]*)(?:-(\d))?$/.exec(location.hash); if (!m) return false; let s = m[1]; try { s = decodeURIComponent(s); } catch (e) { /* as it is */ } const c = E.parse(s); if (!c) { go('home', true); $('code').value = E.digits(s).slice(0, 12); bad('e_code'); return true; } if (mine()) keep(); const w = m[2] === undefined ? null : Number(m[2]); openBook(c, c.helpers < 2 ? 0 : w !== null && w <= c.helpers ? w : null); return true; }
   window.addEventListener('hashchange', route);
   EDU.onLang(() => { if (act && act.on) stopNeedle(); if (S === 'home') home(); else draw(); if (!$('err').hidden) $('err').textContent = t($('err').dataset.k); });
+  /* "How do you want to play?" (shared/play.js): how the others get the repair book; it can still be changed after Start */
+  const way = (w) => () => { cfg.way = w; keepCfg(); };
+  EDUPlay({ box: $('ways'), ways: [{ id: 'own', n: [2, 8], pick: way('phone') }, { id: 'one', n: [2, 8], pick: way('one') }, { id: 'paper', sub: () => t('print_book'), pick: way('paper') }], now: () => (cfg.way === 'phone' ? 'own' : cfg.way) });
   if (!route()) home();
   window.__appTest = { s: () => ({ S, G: G && JSON.parse(JSON.stringify(G)), M, cur, act, book, cfg }), hurry: (ms) => { G.left = ms; }, begin: (code, level, id) => { cfg.level = level; newGame(code); G.id = id; load(); G.done = M.parts.map(() => 0); keep(); go('play'); }, solve: () => E.solve(info().book, M.parts[cur]), link: () => link(G.code) };
 })();

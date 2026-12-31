@@ -66,7 +66,7 @@
     /* ---------- layout: phone = board, then dice; laptop = board | side panel ---------- */
     .ld-game { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; --pc: var(--ld-red); }
     @media (min-width: 900px) { .ld-game { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); } }
-    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px)); margin-inline: auto; position: relative; }
+    .ld-boardwrap { width: 100%; max-width: max(300px, calc(var(--edu-h) - 24px - var(--wtp-h, 0px))); margin-inline: auto; position: relative; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: manipulation; user-select: none; -webkit-user-select: none;
       border-radius: 12px; box-shadow: var(--shadow); background: var(--ld-board); -webkit-tap-highlight-color: transparent; }
     .ld-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -226,12 +226,14 @@
     @media (max-width: 899px) {
       .ld-game { gap: 10px; } .ld-side { gap: 10px; } .ld-side > * { order: 3; } .ld-side > .ld-turn { order: 1; padding-block: 8px; } .ld-side > .ld-tools { order: 2; }
       .ld-boardwrap { max-width: max(280px, calc(var(--edu-h) - 250px)); }
+      .wtp-on .ld-boardwrap { max-width: min(max(280px, calc(var(--edu-h) - 250px)), max(200px, calc(var(--edu-h) - var(--wtp-h, 0px) - 150px))); }       /* the choices at the start: board and dice stay in sight */
     }
   </style>
 </head>
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">லூடோ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">நண்பர்கள் எப்படிச் சேர்வது?</h2><p data-i18n="friends_a">தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 4 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “கணினிக்கு எதிராக” என்பதைத் தேர்ந்தெடுங்கள். தொலைவில் இருக்கிறீர்களா? வீடியோ அழைப்பில் உங்கள் திரையைப் பகிருங்கள்; மற்றவர்கள் சொல்லும் நகர்வுகளை நீங்கள் செய்யுங்கள்.</p></section>
     <p class="edu-intro" data-i18n="intro">2 முதல் 4 பேர் விளையாடும் கிளாசிக் லூடோ: குடும்பத்துடன் போனைச் சுற்றிக் கொடுத்து விளையாடுங்கள், அல்லது கணினியுடன் விளையாடுங்கள். இலவசம், விளம்பரம் இல்லை, இணையம் இல்லாமலும் இயங்கும்.</p>
 
     <section id="game" class="ld-game tb-game" data-phase="roll">
@@ -362,6 +364,7 @@
     <h2 id="edu-about-h">லூடோ பற்றி</h2>
     <p>2–4 பேருக்கான கிளாசிக் லூடோ: குடும்பத்துடன் மாறி மாறி அல்லது கணினியுடன், இந்திய வீட்டு விதிகளுடன். விளம்பரம் இல்லை, இணையம் தேவையில்லை.</p>
     <div class="edu-about-faq">
+      <div><h3>நண்பர்கள் எப்படிச் சேர்வது?</h3><p>தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 4 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “கணினிக்கு எதிராக” என்பதைத் தேர்ந்தெடுங்கள். தொலைவில் இருக்கிறீர்களா? வீடியோ அழைப்பில் உங்கள் திரையைப் பகிருங்கள்; மற்றவர்கள் சொல்லும் நகர்வுகளை நீங்கள் செய்யுங்கள்.</p></div>
       <div><h3>லூடோ இலவசமா?</h3><p>ஆம். இது முற்றிலும் இலவசம், பதிவு தேவையில்லை, விளம்பரங்கள் இல்லை.</p></div>
       <div><h3>எதையாவது நிறுவ வேண்டுமா?</h3><p>இல்லை. இது போன், டேப்லெட் அல்லது கணினியின் உலாவியிலேயே திறக்கும்.</p></div>
       <div><h3>எந்த மொழிகளில் பயன்படுத்தலாம்?</h3><p>12 மொழிகளில்: ஆங்கிலம், இந்தி, வங்காளம், மராத்தி, குஜராத்தி, பஞ்சாபி, ஒடியா, தமிழ், தெலுங்கு, கன்னடம், மலையாளம், உருது.</p></div>
@@ -385,6 +388,7 @@
   <script src="../../../apps/ludo/strings.js"></script>
   <script src="../../../apps/ludo/engine.js"></script>
   <script src="../../../apps/ludo/../../shared/live.js"></script>
+  <script src="../../../apps/ludo/../../shared/play.js"></script>
   <script src="../../../apps/ludo/app.js"></script>
 </body>
 </html>

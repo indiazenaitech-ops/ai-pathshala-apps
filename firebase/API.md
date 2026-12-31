@@ -266,7 +266,7 @@ Apps do not call EDUCloud for these. They load `shared/live.js` (`EDULive`), whi
 
 - Turn-by-turn games (Ludo, Snakes & Ladders ...) use the same paths through `shared/table.js`: `pub` holds the seats, the whole position and the last turn; a turn of another
   phone is one `sent` step `t<number>`; "I am back" is a step `b...`. Estimate, not measured: about 2 writes and 7 reads a turn with four phones, so about 20 to 30 games of Ludo
-  a day fit the free plan.
+  a day fit the free plan. In the Memory Card Game every card that is turned is one such turn (a board of 12 cards: about 25 to 40 turns).
 - Scores the host hides are never written to the room, so they cannot be found in the browser's tools either. `board` holds only what others may see.
 - The hash of a slip is SHA-256 of the device's random id, the room code and the step: one answer per device and question, and two answers of one device do
   not look alike. Do not add a time, a name or a counter to slips.
@@ -289,6 +289,8 @@ It is called only after the person has said a clear yes to that one question (`c
 - `node firebase/tests/firebase_mode.sim.js` runs the real cloud.js in **Firebase mode** against a fake SDK and an in-memory
   Firestore with a model of the rules (no Java, no internet, ~10 s): one teacher, 40 students, 10 questions, lock, kick, nickname
   rules, ended sessions, reload, "Remove me", deletes. It prints the reads / writes / deletes / downloads of each phase.
+- `node firebase/tests/rooms_mode.sim.js` does the same for the live rooms: two phones, the real game pages with `?live=1`, from the sign-in to the deleted room
+  (`--only ludo` for one game). The test by hand with two real phones: [HOST_TEST.md](HOST_TEST.md).
 - `node tools/tests/_signup.check.js` checks the sign-up form (Demo mode, 12 languages, validation, honeypot, errors).
 - Firebase emulators from a local page: `http://localhost:…/apps/live-quiz/?emulator=1` (or `emulator: true` in the config)
   connects to Auth on 127.0.0.1:9099 and Firestore on 127.0.0.1:8080.

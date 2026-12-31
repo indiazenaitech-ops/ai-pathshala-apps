@@ -70,7 +70,8 @@
     .mm-stat { display: inline-flex; align-items: baseline; gap: 5px; background: var(--surface-2); border-radius: 999px; padding: 4px 11px; font-size: .9rem; white-space: nowrap; }
     .mm-stat b { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
     .mm-stat span { color: var(--muted); }
-    .mm-stat.best { background: var(--accent-soft); }
+    .mm-stat.best { background: var(--accent-soft); white-space: normal; border-radius: 14px; }
+    @media (max-width: 899px) { .wtp-on:not(.table-on) .mm-stat { display: none; } }       /* nothing is counted before the first two cards: the cards come into sight */
     .mm-tools { display: flex; gap: 6px; margin-inline-start: auto; }
     .mm-tools .btn { min-height: 40px; }
     .mm-players { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -89,7 +90,7 @@
     /* ---------- board + cards ---------- */
     .mm-board {
       --cols: 4; --rows: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(5px, 1.3vw, 12px);
-      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail)) * var(--cols) / var(--rows) * .8)));
+      width: min(100%, max(240px, calc((var(--edu-h) - var(--mm-avail) - var(--wtp-h, 0px)) * var(--cols) / var(--rows) * .8)));
       margin: 0 auto; touch-action: manipulation;
     }
     .mm-card {
@@ -135,6 +136,16 @@
     @keyframes mm-pop { 0% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.08); } 100% { transform: rotateY(180deg) scale(1); } }
     .mm-card.justdone .mm-inner { animation: mm-pop .4s; }
     .mm-kbd { text-align: center; margin: 10px 0 0; }
+
+    /* ---------- everyone on their own phone ---------- */
+    .mm-card.ask .mm-back { filter: brightness(1.35); } .mm-card.ask .mm-inner { transform: scale(.95); }       /* asked for: the answer is on its way */
+    .table-on { --mm-avail: 285px; }       /* the room's line and the names of up to four people stand above the cards */
+    .table-on .mm-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .table-on .mm-stats { display: contents; } .table-on .mm-stat { justify-self: start; }
+    .table-on .mm-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; } .table-on .mm-pl:not(.on) .arrow { display: none; }
+    .table-on .mm-pl { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; }
+    .table-on .mm-pl .arrow { grid-area: 1 / 1 / 3; margin-inline-end: 6px; } .table-on .mm-pl > .mm-sym { grid-area: 1 / 2 / 3; margin-inline-end: 6px; } .table-on .mm-pl .nm { grid-area: 1 / 3; justify-self: start; max-width: 100%; } .table-on .mm-pl .sc { grid-area: 1 / 4 / 3; margin-inline-start: 6px; }
+    .mm-tag2 { grid-area: 2 / 3; color: var(--muted); font-size: .8rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 760px) { .table-on { --mm-avail: 250px; } .table-on .mm-players { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (hover: none) { .mm-kbd { display: none; } }
 
     /* ---------- result ---------- */
@@ -197,16 +208,17 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">நினைவாற்றல் அட்டை விளையாட்டு</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">நண்பர்கள் எப்படிச் சேர்வது?</h2><p data-i18n="friends_a">தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 4 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “தனியாக” என்பதைத் தேர்ந்தெடுங்கள். தொலைவில் இருக்கிறீர்களா? வீடியோ அழைப்பில் உங்கள் திரையைப் பகிருங்கள்; மற்றவர்கள் சொல்லும் அட்டைகளை நீங்கள் திருப்புங்கள்.</p></section>
     <p class="edu-intro" data-i18n="intro">ஒரே நேரத்தில் இரண்டு அட்டைகளைத் திருப்பி ஒரே மாதிரியான ஜோடிகளைக் கண்டுபிடியுங்கள். குழந்தைகளுக்குப் படங்கள், எண்கள், எழுத்துகள், சொற்கள், வடிவங்கள், கணக்குகள் கற்க அட்டைகள். தனியாகவோ 4 பேர் வரை சேர்ந்தோ விளையாடலாம்.</p>
 
-    <div class="mm-layout">
+    <div class="mm-layout tb-game">
       <section class="card mm-settings no-print" aria-labelledby="setTitle" data-edu-pane="settings">
         <h2 id="setTitle" class="sr" data-i18n="set_title">விளையாட்டு அமைப்புகள்</h2>
-        <div class="mm-pick">
+        <div class="mm-pick no-table">
           <label class="field"><span data-i18n="deck">அட்டைகள்</span><select id="deck"></select></label>
           <label class="field"><span data-i18n="size">பலகை அளவு</span><select id="size"></select></label>
         </div>
-        <div class="field">
+        <div class="field no-table">
           <span id="modeLbl" data-i18n="mode">முறை</span>
           <div class="seg mm-seg" id="modeSeg" role="group" aria-labelledby="modeLbl">
             <button type="button" data-mode="solo" data-i18n="m_solo">தனியாக</button>
@@ -214,8 +226,8 @@
             <button type="button" data-mode="practice" data-i18n="m_practice">பயிற்சி</button>
           </div>
         </div>
-        <p class="small muted mm-hint" id="modeHint"></p>
-        <div id="playersBox" class="stack" hidden>
+        <p class="small muted mm-hint no-table" id="modeHint"></p>
+        <div id="playersBox" class="stack no-table" hidden>
           <div class="field">
             <span id="pcLbl" data-i18n="players_n">எத்தனை பேர்</span>
             <div class="seg mm-seg" id="countSeg" role="group" aria-labelledby="pcLbl">
@@ -228,7 +240,7 @@
           <label class="check"><input type="checkbox" id="soundChk"> <span data-i18n="sound">ஒலி</span></label>
           <label class="check"><input type="checkbox" id="speakChk"> <span data-i18n="read_aloud">சொற்களை வாசித்துக் காட்டு</span></label>
         </div>
-        <div class="row">
+        <div class="row no-table">
           <button type="button" class="btn" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_cards">அட்டைகளை அச்சிடு</span></button>
         </div>
       </section>
@@ -239,7 +251,8 @@
           <div class="mm-tools no-print">
             <button type="button" class="btn" id="sayBtn" hidden data-i18n-aria-label="say_last" data-i18n-title="say_last"><span aria-hidden="true">🔊</span></button>
             <button type="button" class="btn" id="fsBtn" data-i18n-aria-label="fullscreen" data-i18n-title="fullscreen"><span aria-hidden="true">⛶</span></button>
-            <button type="button" class="btn btn-primary" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">புதிய ஆட்டம்</span></button>
+            <span class="tb-door no-table" id="tbDoor"></span>
+            <button type="button" class="btn btn-primary no-table" id="newGame"><span aria-hidden="true">🔄</span> <span data-i18n="new_game">புதிய ஆட்டம்</span></button>
           </div>
         </div>
         <p class="mm-msg" id="msg" aria-live="polite"></p>
@@ -257,7 +270,7 @@
             <ol class="mm-res-rank" id="resRank"></ol>
             <p class="mm-newbest" id="resBest" hidden><span aria-hidden="true">🏆 </span><span data-i18n="res_new_best">புதிய சிறந்த மதிப்பெண்!</span></p>
             <p class="small muted mb0" id="resPractice" hidden data-i18n="res_practice">பயிற்சி ஆட்டம்: சிறந்த மதிப்பெண்ணில் சேமிக்கப்படவில்லை.</p>
-            <div class="mm-res-actions">
+            <div class="mm-res-actions no-table">
               <button type="button" class="btn btn-accent btn-lg" id="againBtn"><span aria-hidden="true">🔁</span> <span data-i18n="play_again">மீண்டும் விளையாடு</span></button>
               <button type="button" class="btn" id="changeBtn" data-i18n="change_settings">அட்டைகள் அல்லது அளவை மாற்று</button>
             </div>
@@ -266,7 +279,7 @@
       </section>
     </div>
 
-    <section class="card mt stack no-print" id="bestCard" aria-labelledby="bestTitle">
+    <section class="card mt stack no-print no-table" id="bestCard" aria-labelledby="bestTitle">
       <div class="row spread">
         <h2 class="mb0" id="bestTitle"><span aria-hidden="true">🏆 </span><span data-i18n="best_title">சிறந்த மதிப்பெண்கள்</span></h2>
         <button type="button" class="btn btn-danger btn-sm" id="resetScores" data-i18n="reset_scores">மதிப்பெண்களை அழி</button>
@@ -295,6 +308,7 @@
     <h2 id="edu-about-h">நினைவாற்றல் அட்டை விளையாட்டு பற்றி</h2>
     <p>அட்டைகளைத் திருப்பி ஜோடிகளைக் கண்டுபிடியுங்கள்: குழந்தைகளுக்குப் படங்கள், உங்கள் மொழியில் எண்கள், எழுத்துகள், சொற்கள், கணக்குகள். தனியாக அல்லது 2–4 பேர்.</p>
     <div class="edu-about-faq">
+      <div><h3>நண்பர்கள் எப்படிச் சேர்வது?</h3><p>தொடக்கத்தில் “சேர்ந்து, இதே போனில்” என்பதைத் தேர்ந்தெடுத்து எத்தனை பேர் என்று சொல்லுங்கள் (2 முதல் 4 வரை), பிறகு போனைக் கை மாற்றுங்கள். யாரும் எதையும் நிறுவவோ எங்கும் சேரவோ வேண்டாம். தனியாக இருக்கிறீர்களா? “தனியாக” என்பதைத் தேர்ந்தெடுங்கள். தொலைவில் இருக்கிறீர்களா? வீடியோ அழைப்பில் உங்கள் திரையைப் பகிருங்கள்; மற்றவர்கள் சொல்லும் அட்டைகளை நீங்கள் திருப்புங்கள்.</p></div>
       <div><h3>நினைவாற்றல் அட்டை விளையாட்டு இலவசமா?</h3><p>ஆம். இது முற்றிலும் இலவசம், பதிவு தேவையில்லை, விளம்பரங்கள் இல்லை.</p></div>
       <div><h3>எதையாவது நிறுவ வேண்டுமா?</h3><p>இல்லை. இது போன், டேப்லெட் அல்லது கணினியின் உலாவியிலேயே திறக்கும்.</p></div>
       <div><h3>எந்த மொழிகளில் பயன்படுத்தலாம்?</h3><p>12 மொழிகளில்: ஆங்கிலம், இந்தி, வங்காளம், மராத்தி, குஜராத்தி, பஞ்சாபி, ஒடியா, தமிழ், தெலுங்கு, கன்னடம், மலையாளம், உருது.</p></div>
@@ -317,6 +331,8 @@
   <script src="../../../apps/memory-match/../../shared/edu.js"></script>
   <script src="../../../apps/memory-match/strings.js"></script>
   <script src="../../../apps/memory-match/content.js"></script>
+  <script src="../../../apps/memory-match/../../shared/live.js"></script>
+  <script src="../../../apps/memory-match/../../shared/play.js"></script>
   <script src="../../../apps/memory-match/app.js"></script>
 </body>
 </html>

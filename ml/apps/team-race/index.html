@@ -54,7 +54,7 @@
     .hero .strip span { width: 58px; height: 58px; display: grid; place-items: center; background: var(--surface-2); border-radius: 14px; }
     .facts { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .facts li { background: var(--surface-2); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .95rem; }
-    .hero .btn { width: 100%; max-width: 420px; } .hero .btn + .btn, .hero p + .btn { margin-top: 10px; } .hero p { margin: 10px auto 0; max-width: 46ch; }
+    .hero .wtp { max-width: 420px; margin-inline: auto; } .hero .btn { width: 100%; max-width: 420px; } .hero .btn + .btn, .hero p + .btn { margin-top: 10px; } .hero p { margin: 10px auto 0; max-width: 46ch; }
     .names { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-top: 10px; }
     .names label { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; } .names input { flex: 1; width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; }
     .kinds { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
@@ -142,13 +142,14 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">ടീം റേസ്: ബുദ്ധിയുടെ വേഗ റൗണ്ടുകൾ</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">കൂട്ടുകാർ എങ്ങനെ ചേരും?</h2><p data-i18n="friends_a">“റേസ് ലിങ്ക് ഉണ്ടാക്കൂ” അമർത്തി ലിങ്ക് WhatsApp-ലോ കോളിന്റെ ചാറ്റിലോ അയയ്ക്കൂ. ഓരോരുത്തരും അത് സ്വന്തം ഫോണിലോ ലാപ്ടോപ്പിലോ തുറന്ന്, പേര് എഴുതി കളിക്കും. ആർക്കും അക്കൗണ്ട് വേണ്ട.</p></section>
     <p class="edu-intro" data-i18n="intro">വീഡിയോ കോളിൽ ടീമുകൾക്ക് കളിക്കാവുന്ന ചെറിയ ഓൺലൈൻ ഗെയിം. എല്ലാവരും സ്വന്തം ഫോണിലോ ലാപ്ടോപ്പിലോ ഒരേ ചെറിയ പസിലുകൾ ചെയ്യുന്നു. പോയിന്റുകൾ അവരുടെ ടീമിന് കിട്ടുന്നു.</p>
     <div class="tr" id="view"></div>
     <details class="card no-room" id="help" open style="margin-top:16px">
       <summary><strong data-i18n="how_h">കോളിൽ ഈ ഗെയിം എങ്ങനെ നടത്താം</strong></summary>
       <ol><li data-i18n="how1">ടീമുകളും റൗണ്ടുകളുടെ എണ്ണവും തിരഞ്ഞെടുത്ത് ലിങ്ക് ഉണ്ടാക്കൂ.</li><li data-i18n="how2">ലിങ്ക് കോളിന്റെ ചാറ്റിൽ ഇടൂ. എല്ലാവരും അത് തുറന്ന്, പേരെഴുതി, ടീം തിരഞ്ഞെടുക്കും.</li><li data-i18n="how3">എല്ലാവരും തയ്യാറായാൽ മൂന്നു വരെ എണ്ണി ഗോ പറയൂ. ഓരോരുത്തരും ഗോ അമർത്തും.</li><li data-i18n="how4">അവസാന റൗണ്ടിനു ശേഷം എല്ലാവരും സ്വന്തം ഫലത്തിന്റെ വരി പകർത്തി കോളിന്റെ ചാറ്റിൽ ഇടും.</li><li data-i18n="how5">മുഴുവൻ ചാറ്റും പകർത്തി ഇവിടെ പേസ്റ്റ് ചെയ്ത് നിങ്ങളുടെ സ്ക്രീൻ പങ്കിടൂ. ഒരു റേസ് കൂടി വേണമെങ്കിൽ അടുത്ത റേസ് അമർത്തൂ.</li></ol>
       <h3 data-i18n="rules_h">നിയമങ്ങൾ</h3>
-      <ul><li data-i18n="rule1">എല്ലാവർക്കും ഒരേ ചോദ്യങ്ങൾ ഒരേ ക്രമത്തിൽ കിട്ടുന്നു.</li><li data-i18n="rule2">ഒരു റൗണ്ട് 30 സെക്കൻഡാണ്. ഓരോ ശരിയുത്തരത്തിനും പോയിന്റ് കിട്ടും.</li><li data-i18n="rule3">തെറ്റായ ഉത്തരത്തിന് അൽപ്പം സമയം പോകും, പോയിന്റ് ഒരിക്കലും കുറയില്ല.</li><li data-i18n="rule4">ഒരു ഉപകരണത്തിൽ ആദ്യത്തെ കളിയാണ് എണ്ണുന്നത്. പിന്നെയുള്ളവ പരിശീലനമാണ്.</li><li data-i18n="rule5">ഹോസ്റ്റ് വേറെ രീതി തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, മികച്ച ശരാശരിയുള്ള ടീം ജയിക്കും.</li></ul>
+      <ul><li data-i18n="rule1">എല്ലാവർക്കും ഒരേ ചോദ്യങ്ങൾ ഒരേ ക്രമത്തിൽ കിട്ടുന്നു.</li><li data-i18n="rule2">ഒരു റൗണ്ട് 30 സെക്കൻഡാണ്. ഓരോ ശരിയുത്തരത്തിനും പോയിന്റ് കിട്ടും.</li><li data-i18n="rule3">തെറ്റായ ഉത്തരത്തിന് അൽപ്പം സമയം പോകും, പോയിന്റ് ഒരിക്കലും കുറയില്ല.</li><li data-i18n="rule4">ഒരു ഉപകരണത്തിൽ ആദ്യത്തെ കളിയാണ് എണ്ണുന്നത്. പിന്നെയുള്ളവ പരിശീലനമാണ്.</li><li data-i18n="rule5">നടത്തുന്നയാൾ വേറെ രീതി തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, മികച്ച ശരാശരിയുള്ള ടീം ജയിക്കും.</li></ul>
       <h3 data-i18n="tips_h">നുറുങ്ങുകൾ</h3>
       <ul><li data-i18n="tip1">ചെറിയ സംഘം: ഓരോരുത്തരും തനിയെ കളിക്കൂ, അല്ലെങ്കിൽ രണ്ടുപേർ വീതമുള്ള രണ്ടു ടീമുകൾ ഉണ്ടാക്കൂ.</li><li data-i18n="tip2">വലിയ സംഘം: കോളിലെ പേരിനു മുന്നിൽ ടീമിന്റെ ഒരക്ഷരം ചേർക്കാൻ പറയൂ. എല്ലാവർക്കും ടീം വേഗം തിരിച്ചറിയാം.</li><li data-i18n="tip3">മുറിയിൽ ഫോണില്ലെങ്കിൽ: ലിങ്ക് വലിയ സ്ക്രീനിൽ തുറന്ന്, ടീമുകൾ മാറിമാറി ഓരോ റൗണ്ട് കളിക്കട്ടെ.</li><li data-i18n="tip4">ക്ലാസിൽ: 3 എളുപ്പ റൗണ്ടുകൾ കളിച്ചിട്ട്, ഉത്തരം എങ്ങനെ കണ്ടുപിടിച്ചു എന്ന് കുട്ടികൾ പറയട്ടെ.</li><li data-i18n="tip5">ഉപകരണങ്ങൾ തമ്മിൽ ബന്ധിപ്പിച്ചിട്ടില്ല. ഫലങ്ങൾ നിങ്ങളുടെ ചാറ്റിലൂടെ മാത്രം പോകുന്നു, ഞങ്ങൾക്ക് ഒന്നും വരുന്നില്ല.</li></ul>
     </details>
@@ -158,6 +159,7 @@
     <h2 id="edu-about-h">ടീം റേസ്: ബുദ്ധിയുടെ വേഗ റൗണ്ടുകൾ എന്നതിനെക്കുറിച്ച്</h2>
     <p>വീഡിയോ കോളിനുള്ള സൗജന്യ ടീം ഗെയിം: 2 മുതൽ 100 പേർ വരെ ഒരേ 30 സെക്കൻഡ് റൗണ്ടുകൾ കളിക്കുന്നു, പോയിന്റ് ടീമിന്. സൈൻ-അപ്പ് ഇല്ല.</p>
     <div class="edu-about-faq">
+      <div><h3>കൂട്ടുകാർ എങ്ങനെ ചേരും?</h3><p>“റേസ് ലിങ്ക് ഉണ്ടാക്കൂ” അമർത്തി ലിങ്ക് WhatsApp-ലോ കോളിന്റെ ചാറ്റിലോ അയയ്ക്കൂ. ഓരോരുത്തരും അത് സ്വന്തം ഫോണിലോ ലാപ്ടോപ്പിലോ തുറന്ന്, പേര് എഴുതി കളിക്കും. ആർക്കും അക്കൗണ്ട് വേണ്ട.</p></div>
       <div><h3>ടീം റേസ്: ബുദ്ധിയുടെ വേഗ റൗണ്ടുകൾ സൗജന്യമാണോ?</h3><p>അതെ. ഇത് പൂർണ്ണമായും സൗജന്യമാണ്, സൈൻ-അപ്പ് വേണ്ട, പരസ്യങ്ങളില്ല.</p></div>
       <div><h3>എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യണോ?</h3><p>വേണ്ട. ഇത് ഫോൺ, ടാബ്‌ലെറ്റ് അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിന്റെ ബ്രൗസറിൽ തന്നെ തുറക്കും.</p></div>
       <div><h3>ഏതൊക്കെ ഭാഷകളിൽ ഉപയോഗിക്കാം?</h3><p>12 ഭാഷകളിൽ: ഇംഗ്ലീഷ്, ഹിന്ദി, ബംഗാളി, മറാഠി, ഗുജറാത്തി, പഞ്ചാബി, ഒഡിയ, തമിഴ്, തെലുങ്ക്, കന്നഡ, മലയാളം, ഉറുദു.</p></div>
@@ -182,6 +184,7 @@
   <script src="../../../apps/team-race/strings.js"></script>
   <script src="../../../apps/team-race/qr.js"></script>
   <script src="../../../apps/team-race/engine.js"></script>
+  <script src="../../../apps/team-race/../../shared/play.js"></script>
   <script src="../../../apps/team-race/app.js"></script>
 </body>
 </html>

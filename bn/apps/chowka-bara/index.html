@@ -63,12 +63,13 @@
     .cb-game { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); --pc: var(--cb-red); }
     .cb-boardwrap { width: 100%; max-width: max(270px, calc(var(--edu-h) - 262px)); margin-inline: auto; position: relative; direction: ltr; }
     #board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+    @media (max-width: 899px) { .wtp-on .cb-boardwrap { max-width: min(max(270px, calc(var(--edu-h) - 262px)), max(190px, calc(var(--edu-h) - var(--wtp-h, 0px) - 236px))); } }       /* the choices at the start: board and shells stay in sight */
     .cb-more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .cb-game .card { padding: 10px 12px; margin: 0; }
     .cb-game h2 { font-size: 1rem; margin: 0 0 8px; }
     @media (min-width: 900px) {
       .cb-game { gap: 12px 16px; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); grid-template-rows: auto auto auto 1fr; align-items: start; }
-      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px)); }
+      .cb-boardwrap { grid-column: 1; grid-row: 1 / -1; max-width: max(320px, calc(var(--edu-h) - 28px - var(--wtp-h, 0px))); }
       .cb-turn, .cb-plist, .cb-tools, .cb-more { grid-column: 2; }
       .cb-turn { grid-row: 1; } .cb-plist { grid-row: 2; } .cb-tools { grid-row: 3; } .cb-more { grid-row: 4; }
     }
@@ -195,6 +196,7 @@
 <body>
   <main id="app">
 <h1 class="edu-static-title" id="edu-static-title">চৌকা বারা (অষ্টা চাম্মা)</h1>
+    <section class="card join-help no-print" data-edu-pane="how" data-join><h2 data-i18n="friends_h">বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h2><p data-i18n="friends_a">শুরুতে “একসঙ্গে, এই ফোনেই” বেছে নিন, কতজন খেলবেন তা বলুন (2 থেকে 4), তারপর ফোনটি হাতে হাতে দিন। কাউকে কিছু ইনস্টল করতে বা কোথাও যোগ দিতে হয় না। একা আছেন? “কম্পিউটারের সঙ্গে” বেছে নিন। দূরে আছেন? ভিডিও কল করুন, নিজের স্ক্রিন শেয়ার করুন, আর অন্যরা যে চাল বলেন তা আপনি দিন।</p></section>
     <p class="edu-intro" data-i18n="intro">কড়ি দিয়ে খেলার পুরোনো ভারতীয় খেলা, অনেকটা লুডোর মতো: চারটি কড়ি ফেলুন, বোর্ড ঘুরে আসুন, গুটি কাটুন আর সবার আগে মাঝখানে পৌঁছন। 2 থেকে 4 জন, পরিবারের সঙ্গে বা কম্পিউটারের বিরুদ্ধে।</p>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -311,6 +313,7 @@
     <h2 id="edu-about-h">চৌকা বারা (অষ্টা চাম্মা) সম্পর্কে</h2>
     <p>কড়ি দিয়ে পুরোনো ভারতীয় খেলা, লুডোর মতো: 5 x 5 বোর্ড, 2 থেকে 4 জন, পরিবার বা কম্পিউটার, নিজের ঘরোয়া নিয়মে।</p>
     <div class="edu-about-faq">
+      <div><h3>বন্ধুরা খেলায় কীভাবে যোগ দেবে?</h3><p>শুরুতে “একসঙ্গে, এই ফোনেই” বেছে নিন, কতজন খেলবেন তা বলুন (2 থেকে 4), তারপর ফোনটি হাতে হাতে দিন। কাউকে কিছু ইনস্টল করতে বা কোথাও যোগ দিতে হয় না। একা আছেন? “কম্পিউটারের সঙ্গে” বেছে নিন। দূরে আছেন? ভিডিও কল করুন, নিজের স্ক্রিন শেয়ার করুন, আর অন্যরা যে চাল বলেন তা আপনি দিন।</p></div>
       <div><h3>চৌকা বারা (অষ্টা চাম্মা) কি বিনামূল্যে?</h3><p>হ্যাঁ। এটি সম্পূর্ণ বিনামূল্যে, সাইন-আপ লাগে না, কোনো বিজ্ঞাপন নেই।</p></div>
       <div><h3>কিছু ইনস্টল করতে হবে কি?</h3><p>না। এটি ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারেই খোলে।</p></div>
       <div><h3>কোন কোন ভাষায় ব্যবহার করা যায়?</h3><p>12টি ভাষায়: ইংরেজি, হিন্দি, বাংলা, মারাঠি, গুজরাটি, পাঞ্জাবি, ওড়িয়া, তামিল, তেলুগু, কন্নড়, মালয়ালম ও উর্দু।</p></div>
@@ -334,6 +337,7 @@
   <script src="../../../apps/chowka-bara/strings.js"></script>
   <script src="../../../apps/chowka-bara/engine.js"></script>
   <script src="../../../apps/chowka-bara/../../shared/live.js"></script>
+  <script src="../../../apps/chowka-bara/../../shared/play.js"></script>
   <script src="../../../apps/chowka-bara/app.js"></script>
 </body>
 </html>
