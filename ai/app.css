@@ -1,10 +1,22 @@
 /* The home page in 12 languages: the AI assistant. The site's own colours (near-black, saffron, teal). One screen: a 3D world behind,
    and on top of it only what you say, what the assistant says, and the way to the next thing. */
+/* Our letters come in the background (#letters in the page). Until then a Windows computer shows its own (Nirmala UI), made as wide as ours: lines break in the same places and nothing jumps when ours arrive. 
+   Widths measured on the page's own words, 1 Jan 2027 (the same idea as "Wide Script" in shared/edu.css). Phones have narrow letters of their own. */
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 90%; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2026; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 90%; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2026; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 87%; unicode-range: U+0900-097F; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 87%; unicode-range: U+0900-097F; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 87%; unicode-range: U+0980-09FF; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 87%; unicode-range: U+0980-09FF; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 95%; unicode-range: U+0A00-0A7F; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 95%; unicode-range: U+0A00-0A7F; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 88%; unicode-range: U+0A80-0AFF; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 88%; unicode-range: U+0A80-0AFF; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 107%; unicode-range: U+0B00-0B7F; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 107%; unicode-range: U+0B00-0B7F; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 94%; unicode-range: U+0B80-0BFF; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 94%; unicode-range: U+0B80-0BFF; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 89%; unicode-range: U+0C00-0C7F; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 89%; unicode-range: U+0C00-0C7F; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 87%; unicode-range: U+0C80-0CFF; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 87%; unicode-range: U+0C80-0CFF; }
+@font-face { font-family: "Stand-in"; src: local("Nirmala UI"); font-weight: 100 549; size-adjust: 87%; unicode-range: U+0D00-0D7F; } @font-face { font-family: "Stand-in"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); font-weight: 550 900; size-adjust: 87%; unicode-range: U+0D00-0D7F; }
 :root {
   --bg: #08090b; --panel: #14161a; --line: #2b2f36; --text: #f2f1ed; --muted: #a9abb2; --saffron: #ff8a3d; --on-saffron: #1a0900; --teal: #4cc3d1; --on-teal: #02161a;
   --veil: 8, 9, 11; --lift: #1d2026; --edge: #565c67; --hot: #ffa466; --bad: #ff8f7d;
-  --latin: "Anek Latin", "Anek Devanagari", "Nirmala UI", system-ui, sans-serif; --own: "Anek Devanagari", "Anek Latin", "Nirmala UI", system-ui, sans-serif;
-  --deva-only: "Anek Devanagari", "Nirmala UI", system-ui, sans-serif; --pad: clamp(16px, 3vw, 36px); --dock: 0px; color-scheme: dark;
+  --latin: "Anek Latin", "Anek Devanagari", "Stand-in", "Nirmala UI", system-ui, sans-serif; --own: "Anek Devanagari", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif;
+  --deva-only: "Anek Devanagari", "Stand-in", "Nirmala UI", system-ui, sans-serif; --pad: clamp(16px, 3vw, 36px); --dock: 0px; color-scheme: dark;
 }
 /* the light look (the button in the header, js/main.js): paper, white glass and ink. The same colours as shared/edu.css; the 3D world: light() in js/scene.js */
 :root[data-theme="light"] {
@@ -12,8 +24,8 @@
   --veil: 246, 244, 239; --lift: #e8e3d8; --edge: #8b877d; --hot: #9a3412; --bad: #b42318; color-scheme: light;
 }
 /* each language in its own letters (the same names in FONTS, js/strings.js) */
-:root:lang(bn) { --own: "Anek Bangla", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(gu) { --own: "Anek Gujarati", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(pa) { --own: "Anek Gurmukhi", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(or) { --own: "Anek Odia", "Anek Latin", "Nirmala UI", system-ui, sans-serif; }
-:root:lang(ta) { --own: "Anek Tamil", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(te) { --own: "Anek Telugu", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(kn) { --own: "Anek Kannada", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(ml) { --own: "Anek Malayalam", "Anek Latin", "Nirmala UI", system-ui, sans-serif; } :root:lang(ur) { --own: "Anek Latin", "Noto Nastaliq Urdu", system-ui, sans-serif; }
+:root:lang(bn) { --own: "Anek Bangla", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(gu) { --own: "Anek Gujarati", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(pa) { --own: "Anek Gurmukhi", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(or) { --own: "Anek Odia", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; }
+:root:lang(ta) { --own: "Anek Tamil", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(te) { --own: "Anek Telugu", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(kn) { --own: "Anek Kannada", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(ml) { --own: "Anek Malayalam", "Anek Latin", "Stand-in", "Nirmala UI", system-ui, sans-serif; } :root:lang(ur) { --own: "Anek Latin", "Noto Nastaliq Urdu", system-ui, sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 450 1rem/1.5 var(--latin); overflow: hidden; -webkit-tap-highlight-color: transparent; }

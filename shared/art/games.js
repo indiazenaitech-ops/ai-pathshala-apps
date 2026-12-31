@@ -339,3 +339,38 @@ EDU_ART.add({
     g.disc(0, sy + .06, .1, { w: 0, fill: 1, hi: 1 }).disc(0, sy - .06, .06, { w: 0, fill: 1, hi: 1 });
   }
 });
+/* Jigsaw Puzzle from Your Photo: three pieces of a photo (sun and hills) lie together, the last one floats in, turns and snaps into its place. */
+EDU_ART.add({
+  'jigsaw-puzzle': function (g) {
+    var S = .82, u = g.loop(7), come = g.ease((u - .04) / .3), go = g.ease((u - .86) / .1), snap = g.ease((u - .33) * 16) * (1 - g.ease((u - .4) * 5)), k = come * (1 - go);
+    /* one side of a piece from (x, y) to (x + dx, y + dy); s: the knob to the left (1), to the right (-1), or a plain side (0) */
+    var side = function (p, x, y, dx, dy, s) {
+      if (s) for (var i = 0; i <= 14; i++) { var a = -.522 - 5.239 * i / 14, t = .5 + .15 * Math.sin(a), h = (.13 - .15 * Math.cos(a)) * s; p.push(x + dx * t + dy * h, y + dy * t - dx * h); }
+      p.push(x + dx, y + dy);
+    };
+    var shape = function (x, y, a, b, c, d) { var p = [x, y]; side(p, x, y, S, 0, a); side(p, x + S, y, 0, S, b); side(p, x + S, y + S, -S, 0, c); side(p, x, y + S, 0, -S, d); return p; };
+    var photo = function (o) { g.disc(-.53, -.52, .14, { hi: 1, a: o }); g.line(-.84, .3, -.42, -.1, -.1, .24, .28, -.34, .84, .3, { w: .04, a: o }); g.curve(function (v) { return [-.84 + 1.68 * v, .56 + .07 * Math.sin(v * 9)]; }, { w: .03, a: .7 * o }); };
+    var draw = function (p, o) { g.path(p, true).done(o); g.x.save(); g.path(p, true); g.x.clip(); photo(o.pic || .75); g.x.restore(); };
+    var A = shape(-S, -S, 0, 1, -1, 0), B = shape(0, -S, 0, 0, 1, -1), C = shape(-S, 0, 1, -1, 0, 0), D = shape(0, 0, -1, 0, 0, 1);
+    [A, B, C].forEach(function (p) { draw(p, { w: .038, fill: .08 + .24 * snap }); });
+    /* the piece on its way: from the lower right, a little turned, larger in the hand */
+    var c = S / 2, lift = 1 - k; g.at(c + .06 * lift, c + .06 * lift, .5 * lift, 1 - .16 * lift, function () { g.x.translate(-c, -c); var x = g.x; x.save(); if (k < .98) { g.path(D, true); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 1; x.fill(); x.globalCompositeOperation = g.light ? 'source-over' : 'lighter'; } x.restore(); draw(D, { w: .05, hi: 1, fill: .12 + .3 * snap, pic: .95 }); });
+  }
+});
+/* Call Break, Spades & Hearts: four players put down one card each; the spade beats the three hearts, and the trick goes to its owner. */
+EDU_ART.add({
+  'call-break': function (g) {
+    var u = g.loop(7), P = [[-.55, -.02], [0, -.5], [.55, -.02], [0, .46]], F = [[-.3, 0], [0, -.05], [.3, 0], [0, .06]], N = ['9', 'K', '4', '2'], win = g.ease((u - .37) * 12) * (1 - g.ease((u - .84) * 12)), go = g.ease((u - .74) * 7), i;
+    var suit = function (spade, x, y, s, a, hi) {
+      var o = { w: 0, fill: .95, a: a, hi: hi }, d = spade ? 1 : -1; g.disc(x - s * .5, y + d * s * .22, s * .54, o).disc(x + s * .5, y + d * s * .22, s * .54, o).poly(x - s * .98, y + d * s * .02, x + s * .98, y + d * s * .02, x, y - d * s * 1.15, o);
+      if (spade) g.poly(x, y + s * .1, x + s * .42, y + s * 1.15, x - s * .42, y + s * 1.15, o);
+    };
+    var card = function (j, last) {     /* last: the spade of the round before lies there until the first new card is down, so the table is never empty */
+      var k = g.ease((u - .03 - j * .085) * 11), sp = j === 3, a = last ? 1 - g.ease((u - .13) * 11) : k * (sp ? 1 : 1 - g.ease((u - .84) * 10)), x, y; if (last) k = 1; if (a <= .01) return;
+      x = P[j][0] + F[j][0] * -(1 - k) * .4; y = P[j][1] + F[j][1] * (1 - k); x = g.mix(x, 0, go); y = g.mix(y, .46, go);
+      g.x.globalCompositeOperation = 'destination-out'; g.box(x, y, .58, .8, .09, { w: 0, fill: 1, a: a }); g.x.globalCompositeOperation = g.light ? 'source-over' : 'lighter';
+      g.box(x, y, .56, .78, .09, { w: sp ? .04 + .025 * win : .036, hi: sp, a: a, fill: sp ? .1 + .14 * win : .08 }); g.text(N[j], x - .14, y - .22, .25, { hi: sp, a: a }); suit(sp, x + .06, y + .1, .15 + (sp ? .025 * win : 0), a, sp);
+    };
+    if (u < .28) card(3, true); for (i = 0; i < 4; i++) card(i);
+  }
+});

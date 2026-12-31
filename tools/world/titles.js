@@ -247,4 +247,13 @@ module.exports = {
   'mic-camera-test': 'Mic Test, Webcam Test and Keyboard Tester Online',
   'citation-maker': 'Citation Generator: APA, MLA, Chicago, Harvard, IEEE',
   'photo-date-stamp': 'Add Date, Time and GPS Location to Photos: Many at Once',
+  'number-to-words': 'Number to Words Converter: Amounts and Roman Numerals',
+  'fraction-calculator': 'Fraction Calculator with Steps: Mixed Numbers, Decimals',
+  'photo-editor': 'Photo Editor: Crop, Circle Crop, Text and Arrows',
+  'pdf-to-word': 'PDF to Word Converter: Free, Editable, No Upload',
+  'jigsaw-puzzle': 'Jigsaw Puzzle Maker: Your Own Photo or a Daily Picture',
+  'mp3-converter': 'MP4 to MP3 Converter: Video to Audio, WAV, M4A, 50 Files',
+  'call-break': 'Spades and Hearts Card Games Against the Computer, No Ads',
+  'online-notepad': 'Online Notepad: Write Notes Online, Autosave, No Login',
+  'pdf-to-excel': 'PDF to Excel Converter: Free, XLSX or CSV, No Upload',
 };

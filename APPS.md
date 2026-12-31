@@ -1,4 +1,4 @@
-# App list (253)
+# App list (262)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -48,6 +48,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🔠 | [Word Puzzle Maker](https://apnipathshala.ai/apps/word-puzzle-maker/) | teacher-tools | 1-12 | Make printable word search, crossword and word scramble sheets from your own words in any Indian language, with an answer key. |
 | 📐 | [Area & Volume Lab](https://apnipathshala.ai/apps/mensuration-lab/) | math | 6-10 | Area, perimeter, volume and surface area of 17 shapes with scale drawings, step-by-step working, unit conversion and practice. |
 | 🧮 | [Equation Solver with Steps](https://apnipathshala.ai/apps/equation-solver/) | math | 7-10 | Solve linear, pair of linear and quadratic equations with every NCERT-style step, graphs, word problems, practice and a printable worksheet. |
+| 🥧 | [Fraction Calculator with Steps](https://apnipathshala.ai/apps/fraction-calculator/) | math | 4-8 | Add, subtract, multiply and divide fractions and mixed numbers step by step, simplify, turn decimals into fractions, print practice sheets. |
 | 🍕 | [Fraction Lab](https://apnipathshala.ai/apps/fraction-lab/) | math | 3-8 | See fractions as pies, bars and laddoos: compare, find equal fractions, add and subtract step by step, play on the number line. |
 | 📈 | [Graph Plotter](https://apnipathshala.ai/apps/graph-plotter/) | math | 8-12 | Draw graphs of y = f(x) with sliders, and find zeroes, meeting points and turning points. Linear, quadratic, trig and more. |
 | ➗ | [HCF, LCM and Factors with Steps](https://apnipathshala.ai/apps/hcf-lcm-factors/) | math | 4-10 | HCF and LCM of up to ten numbers with full working, factor trees, prime check, ratios and practice sheets to print. |
@@ -114,6 +115,8 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
 | 📃 | [Offer & Experience Letter Maker](https://apnipathshala.ai/apps/hr-letter-maker/) | business | all | Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF. |
 | 📑 | [PDF Merge, Split & Organise](https://apnipathshala.ai/apps/pdf-merge-split/) | business | all | Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or KYC watermarks. Files never leave your device. |
+| 📗 | [PDF to Excel & Excel to PDF](https://apnipathshala.ai/apps/pdf-to-excel/) | business | all | Turn PDF tables into an Excel file or CSV, and Excel sheets into PDF. For bank statements, price lists and marks. Files stay with you. |
+| 📘 | [PDF to Word Converter](https://apnipathshala.ai/apps/pdf-to-word/) | business | all | Turn a PDF into an editable Word file, or Word into PDF. Headings, lists, tables and pictures stay. Files never leave your device. |
 | 📍 | [Photo with Date & Place Stamp](https://apnipathshala.ai/apps/photo-date-stamp/) | business | all | Stamp date, time, GPS place, plus code and your own lines on up to 100 photos at once. Typed words are marked as typed. |
 | 📝 | [Quotation Maker](https://apnipathshala.ai/apps/quotation-maker/) | business | all | Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you. |
 | 🏠 | [Rent Receipt Maker (HRA)](https://apnipathshala.ai/apps/rent-receipt-maker/) | business | all | Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator. |
@@ -134,6 +137,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎞️ | [GIF Maker](https://apnipathshala.ai/apps/gif-maker/) | marketing | all | Turn 2 to 50 photos or a short video clip into a moving GIF, with caption, speed and loop. Made on your device; nothing is uploaded. |
 | 🖼️ | [Image Compressor & Resizer](https://apnipathshala.ai/apps/image-compressor/) | marketing | all | Resize, compress and watermark 100 photos at once for Instagram, WhatsApp, YouTube, Amazon and websites. Photos never leave your device. |
 | 🔰 | [Logo Maker](https://apnipathshala.ai/apps/logo-maker/) | marketing | all | Simple logos for shops, clubs, events and YouTube channels: name, icon, layout, colours. Transparent PNG or SVG, made on your device. |
+| 🎧 | [MP3 Converter: Video to Audio](https://apnipathshala.ai/apps/mp3-converter/) | marketing | all | Turn videos and recordings into MP3, M4A or WAV, up to 50 files in a row. Nothing is uploaded: the files stay on your device. |
 | 💧 | [Photo Watermark](https://apnipathshala.ai/apps/photo-watermark/) | marketing | all | Add your name or logo to one or many photos at once: corner, centre or repeated. Saves JPGs at original size and removes GPS details. |
 | 📐 | [Social Post Resizer](https://apnipathshala.ai/apps/social-post-resizer/) | marketing | all | One photo or poster into every size: Instagram post, story, YouTube thumbnail, WhatsApp DP, Facebook cover and more. Drag, zoom, download. |
 | 🏷️ | [Sticker & Meme Maker](https://apnipathshala.ai/apps/sticker-meme-maker/) | marketing | all | Make a 512 × 512 WhatsApp-size sticker (PNG / WebP) or a bold-text meme from your own photo, in any language. Nothing is uploaded. |
@@ -150,6 +154,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💉 | [Child Vaccination Dates](https://apnipathshala.ai/apps/vaccine-dates/) | everyday | all | Free vaccination chart for Indian children: enter the date of birth, see every date up to 16 years, tick, print and set reminders. |
 | 🏏 | [Cricket Scorer](https://apnipathshala.ai/apps/cricket-scorer/) | everyday | all | Score gully, school and office cricket ball by ball: live score, run rate, target, full scorecard and a WhatsApp summary. Offline. |
 | 🧶 | [Crochet Chart & Row Counter](https://apnipathshala.ai/apps/crochet-helper/) | everyday | all | Row counter for crochet, knitting and cross stitch. Turn a photo into a colour chart and follow it row by row. No ads, works offline. |
+| 🖌️ | [Crop & Edit Photo](https://apnipathshala.ai/apps/photo-editor/) | everyday | all | Crop a photo to any shape, make it round, turn it, write on it, cover something or split it into parts. Nothing is uploaded. |
 | 📄 | [Document Scanner: Photo to PDF](https://apnipathshala.ai/apps/document-scanner/) | everyday | all | Phone photos of marksheets, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded. |
 | 🗓️ | [Duty Roster Maker](https://apnipathshala.ai/apps/duty-roster/) | everyday | all | Free duty roster maker: morning, evening, night shifts or home chores shared fairly, with weekly offs, leave, print and message. |
 | 💡 | [Electricity Bill Calculator](https://apnipathshala.ai/apps/electricity-bill-calculator/) | everyday | all | Appliance energy audit in units, slab-wise bill estimate for 12 states, savings coach, meter and solar check, and a Class 10 science corner. |
@@ -173,6 +178,8 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ⛽ | [Mileage & Vehicle Log](https://apnipathshala.ai/apps/vehicle-log/) | everyday | all | Work out the real mileage of your bike, scooter or car from each fuel fill, with cost per km, monthly spending and next service due. |
 | 💰 | [Monthly Budget Planner](https://apnipathshala.ai/apps/monthly-budget-planner/) | everyday | all | Plan a month's home budget: income, planned and spent by category, daily expenses, what is left, chart, CSV, print. Stays on your device. |
 | 🥛 | [Monthly Hisab: Milk, Maid, Paper](https://apnipathshala.ai/apps/monthly-hisab/) | everyday | all | Home hisab for milk, newspaper, maid, cook, driver: tap the days, get bill, dues and balance, share on WhatsApp. Stays on your device. |
+| #️⃣ | [Number to Words & Roman Numerals](https://apnipathshala.ai/apps/number-to-words/) | everyday | all | Write any number or amount in words, change million to lakh and crore, and read or write Roman numerals with a chart and a quiz. |
+| 🗒️ | [Online Notepad](https://apnipathshala.ai/apps/online-notepad/) | everyday | all | An empty page to type in at once. Notes save themselves on this device: search, tick boxes, text files, print and backup. No account. |
 | 🧳 | [Packing List](https://apnipathshala.ai/apps/packing-list/) | everyday | all | Packing list for train, flight, wedding, hostel, hospital or exam day. Counts clothes by days; add your own things, print or copy. |
 | 🧱 | [Paint, Tile & Cement Calculator](https://apnipathshala.ai/apps/home-materials/) | everyday | all | How much paint, tiles, bricks, cement and sand for your room, wall or slab, with cost and a shopping list. In 12 languages. |
 | 🪪 | [Passport Photo Sheet Maker](https://apnipathshala.ai/apps/passport-photo-sheet/) | everyday | all | One photo to a print-ready sheet of passport-size photos on 4 × 6, 5 × 7 or A4 at true size. Nothing is uploaded. |
@@ -220,7 +227,8 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 💍 | [Bangle Sort](https://apnipathshala.ai/apps/bangle-sort/) | games | all | Ad-free colour sort puzzle: move bangles between stands until each stand has one colour. Many levels, hints and undo, works offline. |
 | 🐝 | [Bee Garden](https://apnipathshala.ai/apps/bee-garden/) | games | all | Number logic puzzle like Minesweeper, with sleeping bees. Never needs a guess, hints give the reason. New daily puzzle, works offline. |
 | 🧠 | [Brain Puzzles: 2048 & More](https://apnipathshala.ai/apps/brain-puzzles/) | games | all | 2048, Number Slide (15-puzzle), Memory Sequence and Lights Out: classic brain games with best scores, undo and hints. No ads, works offline. |
-| 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 to 4 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
+| ♠️ | [Call Break, Spades & Hearts](https://apnipathshala.ai/apps/call-break/) | games | all | Call Break, Spades and Hearts against three computer players. Hints, score table, saved after every card. No ads, no sign-up, works offline. |
+| 🎯 | [Carrom](https://apnipathshala.ai/apps/carrom/) | games | all | Real-physics carrom for 2 players on one device, vs the computer, or solo practice, with simple Indian rules and scoring. |
 | ♟️ | [Chess](https://apnipathshala.ai/apps/chess/) | games | all | Play chess with a friend or the computer (6 levels), solve mate puzzles and learn how each piece moves. Works offline. |
 | 🐚 | [Chowka Bara (Ashta Chamma)](https://apnipathshala.ai/apps/chowka-bara/) | games | all | The old Indian cowrie game, a cousin of Ludo: 5 x 5 board, 2 to 4 players, family or computer, with your own house rules. |
 | 🖍️ | [Colouring Book for Kids](https://apnipathshala.ai/apps/colouring-book/) | games | all | Free online colouring book with 24 pictures: touch to colour, colour by number, save the picture or print empty pages. Works offline. |
@@ -230,6 +238,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✊ | [Hand Cricket](https://apnipathshala.ai/apps/hand-cricket/) | games | all | Hand cricket against the computer or a friend: toss, overs, wickets and a target. See how the computer learns your habits. Free, no ads. |
 | 🧩 | [Hidden Picture (Nonogram)](https://apnipathshala.ai/apps/picture-logic/) | games | all | Nonogram picture puzzles without ads: use the number clues to find hidden pictures and rangoli patterns. New daily puzzle, works offline. |
 | 🐅 | [Indian Board Games](https://apnipathshala.ai/apps/indian-board-games/) | games | all | Play Aadu Puli Attam (goats and tigers), Pallanguzhi and Navakankari with a friend or the computer, with rules and a little history. |
+| 🖼️ | [Jigsaw Puzzle from Your Photo](https://apnipathshala.ai/apps/jigsaw-puzzle/) | games | all | Make a jigsaw puzzle from your own photo or play one of 20 pictures. 6 to 200 pieces, a new picture each day, works offline. |
 | 🛒 | [Kirana Shelves](https://apnipathshala.ai/apps/kirana-shelves/) | games | all | Goods sorting puzzle in an Indian shop: put three alike on one shelf to sell them. 200 levels, daily puzzle, hints. No timer, no ads. |
 | 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |

@@ -181,7 +181,7 @@
   function wordsFor(paise) {
     var lang = docLang(), r = Math.floor(paise / 100), p = paise % 100;
     if (EDU.abroad) return sayMoney(r, p);
-    return tl(p ? 'words_rs_paise' : 'words_rs').replace('{w}', GST_WORDS.say(r, lang)).replace('{p}', GST_WORDS.say(p, lang));
+    return tl(p ? 'words_rs_paise' : 'words_rs').replace('{w}', GST_WORDS.say(r, lang)).replace('{p}', GST_WORDS.before(GST_WORDS.say(p, lang), lang));
   }
   function signed(p) { return (p > 0 ? '+' : '') + money(p); }
 

@@ -34,7 +34,7 @@ function titleOf(a) { const c = W.TITLES[a.slug]; if (!c) throw new Error('tools
 /* which page is meant for whom: ours for India (English) and the 11 languages, this one for English everywhere else. Our pages carry the same list (langLinks in build_lang_pages.js, inject_og.js) once OPEN is true. A page that only this site has names nobody. */
 const alternates = p => W.OPEN && W.twin(p) ? [`<link rel="alternate" hreflang="en" href="${W.URL + p}">`, `<link rel="alternate" hreflang="x-default" href="${W.URL + p}">`, `<link rel="alternate" hreflang="en-IN" href="${SITE + p}">`, ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE + l + '/' + p}">`)] : [];
 const share = (u, t, d) => [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(W.FULL)}">`, `<meta property="og:url" content="${u}">`, `<meta property="og:title" content="${esc(t)}">`, `<meta property="og:description" content="${esc(d)}">`, `<meta property="og:image" content="${W.URL}shared/img/og.png">`, `<meta name="twitter:card" content="summary_large_image">`];
-/* parts only for India (data-in) are never shown here: their words go, so that no search engine reads them; the elements stay, because the tool's script may look for them */
+/* parts only for India (data-in) are never shown here: their words and the addresses of their links go, so that no search engine reads them; the elements stay, because the tool's script may look for them */
 function noIndia(h) {
   const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i, ANY = () => /<(\/?)([a-z][\w-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi, re = ANY(); let out = '', from = 0, m;
   while ((m = re.exec(h))) {
@@ -42,7 +42,7 @@ function noIndia(h) {
     if (m[1] || VOID.test(m[2]) || !/\sdata-in(?=[\s=]|$)/.test(m[3])) continue;
     const in_ = ANY(); let depth = 1, k; in_.lastIndex = re.lastIndex; while (depth && (k = in_.exec(h))) if (!VOID.test(k[2]) && !/\/$/.test(k[3])) depth += k[1] ? -1 : 1;
     if (depth) throw new Error('data-in: no end found: ' + m[0].slice(0, 120));
-    out += h.slice(from, re.lastIndex) + h.slice(re.lastIndex, k.index).split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|<[^>]*>)/i).map((x, i) => (i % 2 ? x : x.replace(/\S[^\n]*/g, ''))).join(''); from = re.lastIndex = k.index;
+    out += h.slice(from, re.lastIndex) + h.slice(re.lastIndex, k.index).split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|<[^>]*>)/i).map((x, i) => (i % 2 ? x.replace(/^(<a\b[^>]*?)\shref="[^"]*"/i, '$1') : x.replace(/\S[^\n]*/g, ''))).join(''); from = re.lastIndex = k.index;
   }
   return out + h.slice(from);
 }

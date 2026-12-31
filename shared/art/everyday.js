@@ -475,3 +475,49 @@ EDU_ART.add({
     k = pos(at, R); g.disc(k[0], k[1], .075, { hi: 1 }); k = [pos(at, .56), pos(at, .64)]; g.line(k[0][0], k[0][1], k[1][0], k[1][1], { hi: 1, w: .04 });
   }
 });
+EDU_ART.add({
+  'number-to-words': function (g) {
+    /* one number, two ways to write it: 44 runs down on the left into words that a pen writes on a slip, on the right into the letters X L I V */
+    var s = g.loop(8) * 8, out = 1 - g.ease((s - 7.3) / .6), pen = g.ease((s - 1.3) / 1), pen2 = g.ease((s - 2.3) / .9), i, k, n, x, y;
+    g.box(0, -.58, .86, .56, .13, { w: .055, fill: .1 }).text('44', 0, -.565, .46, { hi: 1 });
+    var L = [-.2, -.28, -.2, -.12, -.5, -.12, -.5, .04], R = [.2, -.28, .2, -.12, .5, -.12, .5, .04]; g.line(L, { a: .4, w: .035 }).line(R, { a: .4, w: .035 });
+    if (s > .4 && s < 2) { g.spark(L, g.ease((s - .4) / 1), .05); g.spark(R, g.ease((s - .4) / 1), .05); }
+    g.box(-.47, .45, .82, .76, .08, { w: .045, fill: .08 }).line(-.76, .4, -.18, .4, { a: .3, w: .03 }).line(-.76, .66, -.18, .66, { a: .3, w: .03 });
+    /* handwriting: a row of loops that grows from left to right */
+    var write = function (y0, len, u) { var p = []; if (u <= 0 || out <= 0) return; n = 26; for (i = 0; i <= n * u; i++) { k = i / n; p.push(-.74 + len * k, y0 - .055 - .055 * Math.sin(k * 25)); } if (p.length > 3) { g.line(p, { hi: 1, w: .042, a: out }); x = p[p.length - 2]; y = p[p.length - 1]; if (u < 1) g.disc(x, y, .045, { hi: 1 }); } };
+    write(.36, .54, pen); write(.62, .36, pen2);
+    'XLIV'.split('').forEach(function (c, j) { var u = g.ease((s - 1.3 - j * .45) / .5) * out, beat = s > 3.6 && s < 7.2 ? .8 + .2 * Math.cos((s - 3.6) * 3.49 - j * .8) : 1; x = [.24, .74, .24, .74][j]; y = [.27, .27, .68, .68][j]; g.text(c, x, y, .4, { a: .22 }); if (u > 0) g.text(c, x, y, .4, { hi: 1, a: u * beat }); });
+  }
+});
+/* cropping and marking: a crooked photo is turned straight, the four bright corners of the frame close in on the part one wants and the rest goes dark, then an arrow is drawn into it */
+EDU_ART.add({ 'photo-editor': function (g) {
+  var u = g.loop(7, .5), back = g.ease((u - .92) / .08), str = g.ease((u - .06) / .16) * (1 - back), k = g.ease((u - .28) / .22) * (1 - back), draw = g.ease((u - .58) / .14) * (1 - back);
+  var x0 = g.mix(-.84, -.5, k), x1 = g.mix(.84, .62, k), y0 = g.mix(-.66, -.6, k), y1 = g.mix(.66, .56, k), L = .26, quiet = g.mix(.6, .22, k);
+  var photo = function (a, f) {
+    g.at(0, 0, (1 - str) * .12, 1, function () {
+      g.box(0, 0, 1.6, 1.22, .06, { w: .045, a: a, fill: f });
+      g.clip(0, 0, 1.56, 1.18, function () { g.line(-.86, .3, -.42, -.12, -.14, .2, .16, -.2, .5, .22, .86, -.02, { w: .045, a: a }).line(-.86, .42, .86, .42, { w: .04, a: a }).ring(.38, -.34, .12, { w: .04, a: a, fill: f * 3 }); });
+    });
+  };
+  photo(quiet, .04);
+  g.clip((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, function () { photo(.95, .1); });
+  if (k > .02) g.line(g.mix(x0, x1, .333), y0, g.mix(x0, x1, .333), y1, { w: .02, a: .4 * k }).line(g.mix(x0, x1, .667), y0, g.mix(x0, x1, .667), y1, { w: .02, a: .4 * k }).line(x0, g.mix(y0, y1, .333), x1, g.mix(y0, y1, .333), { w: .02, a: .4 * k }).line(x0, g.mix(y0, y1, .667), x1, g.mix(y0, y1, .667), { w: .02, a: .4 * k });
+  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (c) { g.line(c[0], c[1] + c[3] * L, c[0], c[1], c[0] + c[2] * L, c[1], { hi: 1, w: .09 }); });
+  if (draw > .03) { var ax = g.mix(-.32, .2, draw), ay = g.mix(.38, -.14, draw); g.line(-.32, .38, ax, ay, { hi: 1, w: .075 }).line(ax - .2, ay + .01, ax, ay, ax - .01, ay + .2, { hi: 1, w: .075 }); }
+} });
+EDU_ART.add({
+  'online-notepad': function (g) {
+    /* a pad with a wire at the top: a line is typed, and a moment later it lies by itself in the box below */
+    var s = g.loop(7.2) * 7.2, out = 1 - g.ease((s - 6.4) / .7), W = [[1.02, .8], [.7, .95], [.88, .6]], L = -.52, i, X = L, Y = -.34;
+    g.box(0, -.18, 1.5, 1.24, .1, { w: .05, fill: .06 }).line(-.75, -.56, .75, -.56, { w: .03, a: .5 });
+    for (i = 0; i < 5; i++) g.line(-.5 + i * .25, -.9, -.5 + i * .25, -.68, { w: .055 });
+    g.line(-.86, .56, -.86, .88, .86, .88, .86, .56, { w: .05 });
+    W.forEach(function (w, k) {
+      var c = .2 + k * 1.75, u = Math.max(0, Math.min(1, (s - c) / .95)), f = g.ease((s - c - 1.05) / .6), y = -.34 + k * .3, now = s < c + 1.7;
+      if (u > 0) { g.line(L, y, L + w[0] * u, y, { w: .07, hi: now, a: (now ? 1 : .8) * out }); X = L + w[0] * u; Y = y; }
+      if (f > 0) g.box(-.52 + k * .52, g.mix(y + .1, .72, f), .4, .13, .04, { w: .035, fill: .3, hi: f < 1 || now, a: out * Math.min(1, f * 3) });
+    });
+    /* the cursor */
+    g.line(X + .08, Y - .11, X + .08, Y + .11, { hi: 1, w: .05, a: out * (.35 + .65 * g.wave(1.2)) });
+  }
+});

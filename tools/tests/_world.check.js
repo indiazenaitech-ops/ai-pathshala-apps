@@ -10,7 +10,7 @@ const cat = {}; new Function('window', require('fs').readFileSync(path.join(R, '
 const tools = [...new Set([...cat.EDU_CATALOG.map(a => a.slug), ...arg('only').split(',').filter(s => s && require('fs').existsSync(path.join(R, 'apps', s, 'index.html')))])].filter(s => !W.INDIA.has(s) && (!arg('only') || arg('only').split(',').includes(s)));
 const rec = c => { const r = BY[c]; return JSON.stringify({ c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p }); };
 /* words that may stay: a unit converter explains lakh and crore; languages, games and history are about India on purpose */
-const OK = { 'unit-converter': /lakh|crore|arab|\d,\d{2},\d{3}/i, 'indian-typing': /^₹$/ };
+const OK = { 'unit-converter': /lakh|crore|arab|\d,\d{2},\d{3}/i, 'number-to-words': /lakh|crore|\d,\d{2},\d{3}/i, 'indian-typing': /^₹$/ };
 (async () => {
   await new Promise(r => setTimeout(r, 700)); const b = await chromium.launch({ executablePath: require('../chrome-path')(), headless: true }); let bad = 0; const say = (ok, what) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + what); };
   const ctx = async (c, o = {}) => { const x = await b.newContext(Object.assign({ viewport: { width: 1100, height: 800 }, timezoneId: o.tz || (BY[c] ? BY[c].z[0] : 'Asia/Kolkata') }, o.v || {})); if (c) await x.addInitScript(r => { try { if (!localStorage.getItem('edu.region')) localStorage.setItem('edu.region', r); } catch (e) { } }, rec(c)); return x; };

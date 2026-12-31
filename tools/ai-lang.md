@@ -95,3 +95,43 @@ weather): they stop a near word from being taken for them.
 
 Four texts belong to listening: `ui.again` (say it again), `ui.speak_in` ("Speak in <this language>", in this language), `nearly` (not sure, did you mean one of these?) and
 `notHeard`. `ui.theme` is the name of the light/dark button.
+
+## Added on 31 December
+- **Festivals.** `ai/js/facts/<code>.js` has the words for a festival under `fests` (they were in `hol`, which now holds only holidays) and `page`: the name of the page
+  `calendar-<year>/festivals/` without the year, the same as `T[code].name` in `tools/festivals.js`. The answer with a festival's date gets a button to its place on that page
+  (`FEST` in `facts.js`: addresses only; the dates come from the planner, as on the page). "Festivals 2027", "list of festivals" open the page (`LIST`: words for a list, all, calendar).
+  The word for a fast (vrat) means nothing there, it stands in `_`. `_ai_facts.check.mjs` compares names and addresses with the page. A new year: nothing to do here once planner and page have it.
+- **A part of a tool**: `PARTS` in `ways.js` ("tool#part: ways"): "sip calculator" opens the EMI tool at SIP. It looks at the question as typed and at its known words, so give a language the
+  exact key (`stopwatch`, `sip`, `ratio`), not a general one (`timer`), when the tool has such a part.
+- **English words in Indian letters** (`LOANS` in `ways.js`, "sound:word"): write the sound as `sound.js` hears it, not as English spells it: it makes "ay", "ai" and "ei" one sound (e), "ph" is f. A word that is also
+  a word of one of the languages may not stand there (kamara is a room, not a camera): put it into that language's file then.
+- **Boy or girl before birth**: no tool and no guess. `boygirl` in each language file: boys;girls;words that make it that question;or. "Will it be a girl" counts even without "or". Questions: `BABY` in `_ai_lang.check.mjs`.
+- **The sound of a video, MP3** (`mp3-converter`): the file names stand under `mp3` and `mp4`, written with a gap before the digit ("एमपी 3": a digit is split off before the table is read); "only" is `sirf`. In
+  many languages one verb means both "take out" and "take away". "Take the audio out of the video" is `extract audio` (the converter), "take the sound away" is `remove` (the Video Cutter): give the whole
+  phrase, not the verb alone, and ask both questions afterwards. A recording that is to become an MP3 is `recording mp3`; `record` alone leads to the recorder. A song is `gaana` where nobody plays songs here.
+- **Songs and videos from YouTube, Instagram, Spotify**: no tool, in every language (the lines with `ytmp3` and `!download` in `NONE`). The words needed for that are `youtube`, `instagram`, `spotify`, `download`, `gaana`.
+- **Sound off, a song into a video** (`off`, `video sound off`, `add song video`): "switch the sound of the video off" is the Video Cutter; putting a song into a video has no tool here. AVI, WMA and AMR files get
+  the honest "no tool" too: neither the converter nor the cutter can read them (tried in Chrome on 31 December 2026).
+- **`ways.js` is nearly full** (at most 63,500 bytes with gzip -9, 63,490 now: whoever adds a rule takes an old one out, or has the limit raised first): a word and its plural with "s" need not both be listed (`stem()` makes them one), a word of `ABOUT` that stands in a way of the same tool
+  counts already and is not written again, and no `(?<=` or `(?<!` in a rule (old iPhones). `^whole question^` goes before the
+  other rules only as `!^whole question^`.
+- **"Puzzle" alone** leads to the jigsaw with three other games next to it; a word in front (number, word, block, hidden) decides for another one.
+- **Fractions**: the word itself is the key `fraction`; with `plus`, `minus`, `guna`, `divide`, `simplify`, `mixed`, `decimal` or `steps` beside it the Fraction Calculator comes, with a word for learning, teaching or a picture
+  the Fraction Lab. Two fractions divided ("1/2 ÷ 3/4") go to the calculator and never get an answer of the assistant's own: read from left to right that is another number.
+- **Numbers in words** (`number-to-words`): `amount in words` for the whole phrase ("the amount in words", "on the cheque in letters"), `in words` for the ending alone, `roman numeral` (with number or digit) and `roman` (the bare word: it is also
+  "Roman Urdu"), `million`, `billion` (100 crore: where that number is also the word for Arabia, only in a phrase, "one arab", "how many arab"), `how many zero`, `cheque write` (the word for a bank cheque is also "check the mic": never alone). "Numbers 1 to 100 in words", number names and a chart are the printable chart (`charts/numbers-1-to-100/`).
+- **A photo cut, turned, written on** (`photo-editor`): `photo crop`, `photo rotate`, `photo write on`, `round`, `arrow`, `screenshot`, `black white`, `brightness`, `equal part`, `hide` and `number hide` (covering a number; a face goes on to `face blur`). A name or a logo on a photo stays `photo watermark`, a date `photo date add`, KB and centimetres
+  the resizers, pieces to put together again the jigsaw.
+- **PDF and Word** (`pdf-to-word`, both ways): `word file` or `word` beside `pdf`; give "Word" with the endings people add (from Word, into Word), it must not become `words`, and "word search" stays the puzzle. `pdf text change`: writing inside a PDF is to be changed. A scan or a photo of a page is text recognition (`image to text ocr`, `ocr image`). PDF to Excel
+  and Excel to PDF have a tool of their own (next line); Excel to Word, PowerPoint to PDF and PDF to PowerPoint get the honest "no tool".
+- **PDF and Excel** (`pdf-to-excel`, both ways, also CSV): `pdf` beside `excel` is enough, in either order, and so is `statement` or `bank statement` beside `excel`. `photo` or `scan` beside `excel` goes to
+  `image-to-text`: the text recognition reads the table of a picture and keeps it as CSV. Excel to CSV, CSV to Excel, XLS to XLSX and "teach me Excel" have no tool (`NONE`): the tables here open CSV, none of them saves an Excel file. The password of a statement is `pdf-compress-convert`. In the files give Excel and PDF with their endings.
+- **A note written at once** (`online-notepad`): the keys are `notepad` (the word itself), `note write` (write, save, a new note) and `notepad write save` ("write something and keep it", "write on an empty
+  page", "write down a phone number": give the whole phrase, because the words for "something" stand under `kuch bhi` or `surprise`). `$nn` in `WITH` holds the words that make it another tool: spoken
+  (`voice-to-text`), questions to notes (`ask-your-notes`), counted (`cash-counter`), by hand, a lock (`private-diary`), jobs, expenses, a budget, a loan. A plain "write and keep" that people also say of money is `kuch write save`; `save` alone is no key (it brought the notepad for "save the video").
+  In Hinglish `likhna` is one of the little words (STOP in brain.js): "kuch likhna" stands as a phrase in `hi-words.js`. "My notes", "where are my notes" and "show my notes" lead here, a search in them to `ask-your-notes`. In Urdu "notes" is also a notice: only "note" leads here.
+- **Playing cards**: the word for playing cards is `taash` ("to play cards": `taash game`), no longer `solitaire` or `score sheet`. Bare it brings Solitaire first with Call Break beside it; with `computer`, `four` (the key for "four people"; `char` also finds the making charges of gold), a friend,
+  `with computer`, spades or hearts it is Call Break; with `alone` Solitaire; with score or points the score sheet. `rummy`, `teen patti`, `poker` are keys of their own and get the honest "no tool"
+  (`NONE`, with `!`), as do cards for money (`money` beside `taash`), gambling (`jua`), uno, bridge, 29 and the like; their score still goes to `score-sheet`: give "rummy score" as a phrase there. "Download" of a game we have (`ludo`, `chess`, `carrom`, `call break`) shows our game; other downloads get "no tool". In Gujarati and Urdu the word
+  for rummy means something else too (played; the stoning at the Hajj): only whole phrases stand there.
+- In `"_asks"` the slug `"-"` means: nothing here fits, and no card may come.
