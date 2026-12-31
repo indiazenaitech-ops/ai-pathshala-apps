@@ -380,13 +380,16 @@ let looks = {}, built = null; const world = () => built || (built = build()); as
   if (SITE) { const box = $('#m-country'), note = $('#loc-note'); SITE.fill(box); box.onchange = () => { note.textContent = SITE.looks(box.value); }; note.textContent = SITE.looks(box.value); $('#loc').onclick = () => country(box.value, t => { note.textContent = t; }); } else $('#loc').onclick = () => byPlace(t => { $('#loc-note').textContent = t; });
   $('#more-langs').addEventListener('click', e => { e.preventDefault(); go('languages'); });
   if (!location.hash && !question && keep.get('voice', '') === '1') history.replaceState(null, '', '#voice'); if (location.hash === '#voice') arrive();
-  const fontsIn = Promise.race([Promise.all(PAIR.flatMap(l => ['700 40px', '450 32px'].map(f => document.fonts.load(f + ' "' + FONTS[l] + '"', STR[l].ui.start)))), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
+  /* our letters never hold up the page: their style sheet (#letters) comes in the background, until then the device's own letters stand there. The 3D cards wait for them at most 2.5 s; if they come later, the cards are written again */
+  const sheet = $('#letters'), sheetIn = new Promise(r => { if (!sheet || sheet.media !== 'print') r(); else ['load', 'error'].forEach(e => sheet.addEventListener(e, () => r())); });
+  const letters = sheetIn.then(() => Promise.all(PAIR.flatMap(l => ['700 40px', '450 32px'].map(f => document.fonts.load(f + ' "' + FONTS[l] + '"', STR[l].ui.start))))).catch(() => { }); let lettersIn = false, late = false;
+  letters.then(() => { lettersIn = true; if (late && scene) scene.relabel(); }); const fontsIn = Promise.race([letters, new Promise(r => setTimeout(r, 2500))]);
   const greeting = RECORDED.includes(lang) ? within(voice.loadClips(), 5000, 0) : Promise.resolve(), clipsIn = within(Promise.all([greeting, voice.loadTools(lang)]), 8000, 0), data = load(); ready = data.catch(() => { });
   /* the first screen does not wait for the tools or the 3D world: as soon as there is a voice to greet with, there is a Start button */
   await greeting; const first = (location.hash.slice(1) || 'talk') === 'talk' && loud && !question && !met.now && !!voice.take(lang, 'back'), early = first && view === 'talk' && state === 'idle' && !job; if (early) { setState('idle'); gate(); }
   try { await data; } catch (e) { console.error(e); $('#reply').textContent = L().ui.load_fail; tell(L().ui.load_fail); return; }
-  await fontsIn;
-  if (reader) plainOpen(); else if (view !== 'voice') await world();
+  await fontsIn; late = !lettersIn;
+  if (reader) plainOpen(); else if (view !== 'voice') await world(); if (late && lettersIn && scene) scene.relabel();
   await clipsIn; const waiting = early && gated;      /* or has someone started already? then nothing they see is changed */
   setLang(lang, early || !!job || view === 'voice'); arrive(); setTimeout(facts, 1500); if (view === 'voice') { /* it waits for a touch */ } else if (question) ask(question); else if (waiting) introduce(introKey()); else voice.warm(lang, ['found', 'one', 'lesson', 'opening', 'notHeard']);      /* where the browser allows it, it simply starts talking */
   addEventListener('resize', measure); new ResizeObserver(measure).observe($('#stage-talk')); new ResizeObserver(measure).observe($('#stage-explore'));
