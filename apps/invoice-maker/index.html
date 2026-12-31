@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-cat="business" data-app>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill Maker without GST: Invoice, Cash Memo, Receipt PDF</title>
+  <meta name="description" content="Make an invoice, bill, receipt or quote with your logo, tax and due date. Save it as a PDF and see what is paid. Free, no sign-up.">
+  <link rel="icon" href="../../shared/img/icon-32.png">
+  <link rel="stylesheet" href="../../shared/edu.css">
+  <style>
+    .im-privacy { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 6px; font-weight: 600; color: var(--success); max-width: 75ch; }
+    .h-sec { font-size: 1.12rem; margin: 0; }
+    .im-grid { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    @media (min-width: 1180px) { .im-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .im-grid { grid-template-rows: auto auto minmax(0, 1fr); } .im-grid > .edu-views { grid-column: 1 / -1; grid-row: 1; } .im-form { grid-column: 1; grid-row: 2; } #listCard { grid-column: 1; grid-row: 3; } .im-side { position: sticky; top: 72px; grid-column: 2; grid-row: 2 / span 2; } }
+    .off { display: none !important; }
+    .fgrid { display: grid; gap: 10px 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-items: end; }
+    @media (min-width: 1180px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fg2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); } .checks { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+    .fgrid .wide { grid-column: 1 / -1; }
+    .fgrid input, .fgrid textarea, .fgrid select { width: 100%; }
+    .fgrid textarea { min-height: 58px; } .fgrid input, .fgrid select { min-height: 44px; }
+    #type { font-weight: 700; }
+    .num-in { font-variant-numeric: tabular-nums; }
+    .bad { border-color: var(--danger) !important; outline: 1px solid var(--danger); }
+    .note0 { margin-bottom: 0; }
+    .nx { display: flex; justify-content: flex-end; }
+    [dir="rtl"] .arr { display: inline-block; transform: scaleX(-1); }
+    #bizBox > summary, .more > summary { cursor: pointer; }
+    #bizSum { overflow-wrap: anywhere; font-weight: 400; }
+    .logo-row img { max-height: 54px; max-width: 150px; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 3px; }
+    .cur-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+    .cur-row label { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: .84rem; color: var(--muted); }
+    .cur-row select { max-width: min(230px, 56vw); }
+
+    /* one line of the invoice */
+    .ln { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface-2); display: grid; gap: 8px 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; }
+    .ln + .ln { margin-top: 10px; }
+    .ln label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-weight: 400; font-size: .8rem; color: var(--muted); }
+    .ln input, .ln select { width: 100%; min-width: 0; }
+    .ln .c-desc, .ln .c-foot, .ln .c-disc, .ln .c-tax { grid-column: 1 / -1; }
+    .ln .c-disc { display: flex; gap: 8px; align-items: end; } .ln .c-disc label { flex: 1 1 auto; } .ln .c-disc select { width: auto; min-width: 74px; }
+    .ln .c-tax { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ln .c-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ln .c-no { font-weight: 700; color: var(--muted); }
+    .ln .amt { font-weight: 700; margin-inline-start: auto; }
+    .amt, .mny { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .tx-chip { font-family: inherit; padding: 4px 10px; font-size: .82rem; min-height: 32px; }
+    .tx-row { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) 92px auto; align-items: end; }
+    .tx-row label { display: flex; flex-direction: column; gap: 3px; font-size: .8rem; color: var(--muted); min-width: 0; } .tx-row input { width: 100%; min-width: 0; }
+
+    .sum { display: grid; gap: 8px; }
+    .sum > div { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; align-items: center; }
+    .sum .sub { display: grid; gap: 8px; justify-content: stretch; } .sum .sub[hidden] { display: none; }
+    .sum input { width: 130px; max-width: 45%; text-align: end; margin-inline-start: auto; }
+    .sum .g { font-weight: 800; font-size: 1.15rem; border-top: 2px solid var(--border); padding-top: 8px; }
+    .sum .tx-chip { margin-inline-end: auto; }
+    .errs:empty, #dupBox:empty, #state:empty, #nextActs:empty, #noDocs:empty { display: none; }
+    .errs button { display: block; width: 100%; text-align: start; background: none; border: 0; color: inherit; font: inherit; font-size: .92rem; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .btn { flex: 1 1 130px; }
+    #printBtn { white-space: nowrap; }
+    @media (max-width: 379px) { #printBtn { flex-basis: 100%; } }
+
+    /* saved papers */
+    .doc { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); padding: 10px; }
+    .doc + .doc, #restDocs { margin-top: 10px; }
+    .doc-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; padding: 2px; }
+    .doc-main b, .doc-main .who { overflow-wrap: anywhere; }
+    .doc-main .r { text-align: end; }
+    [dir="rtl"] .doc-main > :not(.r) { text-align: right; } [dir="rtl"] .doc-main > .r { text-align: left; }
+    .doc-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .doc-acts .btn { flex: 1 1 auto; } .doc-acts .btn-danger { flex: 0 0 auto; min-width: 44px; margin-inline-start: auto; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mem li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); } .mem ul { list-style: none; margin: 0; padding: 0; } .mem span { overflow-wrap: anywhere; min-width: 0; }
+    .sw { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .sw button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; padding: 0; } .sw button[aria-pressed="true"] { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .sw input[type="color"] { width: 48px; height: 38px; padding: 2px; }
+    #undo { position: sticky; bottom: calc(12px + var(--edu-dock, 0px)); z-index: 5; margin-top: 12px; }
+
+    /* the paper: always black on white, real pages in the size of A4 or Letter */
+    #prevWrap { overflow: hidden; border-radius: var(--radius); } #prevWrap.full { overflow: auto; }
+    .pages { transform-origin: 0 0; } [dir="rtl"] .pages { transform-origin: 100% 0; }
+    .pages .sheet + .sheet { margin-top: 22px; } .pages .sheet { box-shadow: 0 2px 14px rgba(0, 0, 0, .22); }
+    .measure { position: fixed; top: 0; inset-inline-start: 0; height: 0; width: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+    #printRoot { display: none; }
+    .sheet { --ac: #1d4f5c; --ai: #fff; box-sizing: border-box; width: 210mm; height: 297mm; padding: 12mm; background: #fff; color: #15181b; font-size: 13px; line-height: 1.42; position: relative; display: flex; flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Noto Sans", sans-serif; }
+    .sheet.letter { width: 8.5in; height: 11in; }
+    .sheet[lang="ur"] { line-height: 1.7; }
+    .sheet .pg-b { flex: 1 1 auto; position: relative; } .sheet .pg-b > div { display: flow-root; }
+    .sheet .pg-f { flex: none; display: flex; justify-content: space-between; gap: 14px; font-size: 10.5px; color: #555c62; padding-top: 8px; min-height: 24px; } .sheet .pg-f span { overflow-wrap: anywhere; } .sheet .pg-f span:last-child { flex: none; }
+    .s-top { display: flex !important; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 3px solid var(--ac); padding-bottom: 12px; }
+    .s-biz { display: flex; gap: 14px; min-width: 0; flex: 1 1 auto; } .s-biz img { max-width: 150px; max-height: 74px; object-fit: contain; flex: none; } .s-biz > div { min-width: 0; }
+    .s-name { font-size: 20px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; margin-bottom: 2px; }
+    .s-sm { color: #3a4045; white-space: pre-line; overflow-wrap: anywhere; }
+    .s-t { flex: none; max-width: 46%; text-align: end; } .s-h { font-size: 25px; font-weight: 800; line-height: 1.15; color: var(--act, var(--ac)); overflow-wrap: anywhere; } .s-n { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .s-mid { display: flex !important; justify-content: space-between; gap: 26px; margin: 14px 0; } .s-to { flex: 1 1 0; min-width: 0; }
+    .s-l { font-size: 11px; font-weight: 700; color: #555c62; margin-bottom: 1px; } .s-cn { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+    .s-meta { flex: 0 1 46%; border-collapse: collapse; align-self: flex-start; margin-inline-start: auto; } .s-meta td { padding: 2px 0; vertical-align: top; } .s-meta td:first-child { color: #555c62; padding-inline-end: 14px; } .s-meta td:last-child { text-align: end; font-weight: 600; overflow-wrap: anywhere; }
+    .s-tab { width: 100%; border-collapse: collapse; } .s-tab.fix { table-layout: fixed; }
+    .s-tab th { background: var(--ac); color: var(--ai); font-size: 11.5px; font-weight: 700; padding: 6px 7px; text-align: start; vertical-align: bottom; }
+    .s-tab td { padding: 6px 7px; border-bottom: 1px solid #d9dde1; vertical-align: top; overflow-wrap: anywhere; } .s-tab .d { min-width: 190px; } .s-tab .r { text-align: end; } .s-tab td.r { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .s-mini { margin: 0 0 10px !important; overflow-wrap: anywhere; } .s-mini .e { text-align: end; } .s-tab td.u { overflow-wrap: break-word; }
+    .sheet .s-tab.slim { font-size: 10.5px; } .sheet .s-tab.slim td, .sheet .s-tab.slim th { padding-inline: 4px; } .sheet .s-tab.slim .d { min-width: 110px; } .sheet .s-tab.slim td.u { overflow-wrap: anywhere; }
+    .s-tot { display: flex !important; justify-content: space-between; gap: 26px; padding-top: 10px; align-items: flex-start; } .s-left { flex: 1 1 0; min-width: 0; } .s-left > div + div { margin-top: 10px; }
+    .s-sum { flex: none; width: 320px; max-width: 52%; } .s-sum > div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 7px; } .s-sum span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; } .s-sum span:first-child { overflow-wrap: anywhere; min-width: 0; }
+    .s-sum .g { background: var(--ac); color: var(--ai); font-weight: 800; font-size: 16px; padding: 7px; margin: 5px 0; } .s-sum .b { font-weight: 800; border-top: 2px solid #15181b; border-bottom: 2px solid #15181b; font-size: 15px; padding: 6px 7px; } .s-sum .q { color: #555c62; font-size: 12px; }
+    .s-nt { padding-top: 12px; } .s-nl { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.42em; }
+    .s-sg { padding-top: 26px; } .s-sg > div { width: 250px; margin-inline-start: auto; text-align: center; overflow-wrap: anywhere; } .s-sg .sp { height: 46px; border-bottom: 1px solid #555; margin-bottom: 4px; }
+    .s-wm { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 2; overflow: hidden; } .s-wm span { transform: rotate(-32deg); font-size: 96px; font-weight: 800; color: rgba(200, 60, 20, .17); white-space: nowrap; } .s-wm .long { font-size: 72px; }
+    .tight { font-size: 12px; line-height: 1.34; } .tight .s-tab td { padding: 3.5px 6px; } .tight .s-tab th { padding: 4px 6px; } .tight .s-top { padding-bottom: 8px; } .tight .s-mid { margin: 9px 0; } .tight .s-nt { padding-top: 7px; } .tight .s-sg { padding-top: 12px; } .tight .s-sg .sp { height: 36px; } .tight .s-sum .g { padding: 5px 7px; margin: 3px 0; } .tight .s-sum .b { padding: 4px 7px; } .tight .s-sum > div { padding: 2px 7px; }
+    .m { direction: ltr; unicode-bidi: isolate; }
+    @media print {
+      body > *:not(#printRoot):not(.measure), .edu-dockbar { display: none !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #printRoot { display: block; }
+      #printRoot .sheet { width: auto; height: auto; min-height: 269mm; padding: 0; break-after: page; page-break-after: always; break-inside: avoid; }
+      #printRoot .sheet.letter { min-height: 251mm; }
+      #printRoot .sheet:last-child { break-after: auto; page-break-after: auto; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ---- in the frame (AGENTS.md, "the tool fills the screen") ---- */
+    @media screen and (max-width: 899px) { .im-form { display: flex; flex-direction: column; gap: 12px; } .im-form > * { margin-top: 0; } .im-grid { gap: 0; } .im-grid .card { padding: 14px; } }
+    @media screen and (min-width: 1180px) {   /* the page stays beside every part of the form */
+      .edu-views-wide .im-side.edu-view-off { display: block !important; } .edu-views-wide .edu-views button[data-view="preview"] { display: none; } .nx-p { display: none; }
+      .im-side { top: 126px; max-height: calc(100vh - 140px); overflow: auto; }
+    }
+  </style>
+  <!-- og:start (generated by tools/inject_og.js from meta.json; do not edit by hand) -->
+  <script>try{if(localStorage.getItem('edu.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="canonical" href="https://apnipathshala.ai/apps/invoice-maker/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="edu-title-lang" content="en">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/invoice-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/invoice-maker/">
+  <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/invoice-maker/">
+  <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/invoice-maker/">
+  <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/invoice-maker/">
+  <link rel="alternate" hreflang="gu" href="https://apnipathshala.ai/gu/apps/invoice-maker/">
+  <link rel="alternate" hreflang="pa" href="https://apnipathshala.ai/pa/apps/invoice-maker/">
+  <link rel="alternate" hreflang="or" href="https://apnipathshala.ai/or/apps/invoice-maker/">
+  <link rel="alternate" hreflang="ta" href="https://apnipathshala.ai/ta/apps/invoice-maker/">
+  <link rel="alternate" hreflang="te" href="https://apnipathshala.ai/te/apps/invoice-maker/">
+  <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/invoice-maker/">
+  <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/invoice-maker/">
+  <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/invoice-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/invoice-maker/">
+  <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/invoice-maker/","hi":"https://apnipathshala.ai/hi/apps/invoice-maker/","bn":"https://apnipathshala.ai/bn/apps/invoice-maker/","mr":"https://apnipathshala.ai/mr/apps/invoice-maker/","gu":"https://apnipathshala.ai/gu/apps/invoice-maker/","pa":"https://apnipathshala.ai/pa/apps/invoice-maker/","or":"https://apnipathshala.ai/or/apps/invoice-maker/","ta":"https://apnipathshala.ai/ta/apps/invoice-maker/","te":"https://apnipathshala.ai/te/apps/invoice-maker/","kn":"https://apnipathshala.ai/kn/apps/invoice-maker/","ml":"https://apnipathshala.ai/ml/apps/invoice-maker/","ur":"https://apnipathshala.ai/ur/apps/invoice-maker/"};</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Pathshala">
+  <meta property="og:url" content="https://apnipathshala.ai/apps/invoice-maker/">
+  <meta property="og:title" content="Bill Maker without GST: Invoice, Cash Memo, Receipt PDF">
+  <meta property="og:description" content="Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bill Maker without GST: Invoice, Cash Memo, Receipt PDF">
+  <meta name="twitter:description" content="Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open. Free, no sign-up, no ads, 12 Indian languages.">
+  <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice & Bill Maker","alternateName":"इनवॉइस और बिल मेकर","url":"https://apnipathshala.ai/apps/invoice-maker/","description":"Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Pathshala","item":"https://apnipathshala.ai/"},{"@type":"ListItem","position":2,"name":"Work & business","item":"https://apnipathshala.ai/free/business-tools/"},{"@type":"ListItem","position":3,"name":"Invoice & Bill Maker","item":"https://apnipathshala.ai/apps/invoice-maker/"}]}</script>
+  <!-- og:end -->
+</head>
+<body>
+  <main id="app" data-edu-views="wide">
+<h1 class="edu-static-title" id="edu-static-title">Invoice &amp; Bill Maker</h1>
+    <p class="edu-intro" data-i18n="intro">Make an invoice, bill or receipt and save it as a PDF. Your customers and items are remembered on this device.</p>
+
+    <div class="im-grid no-print">
+      <div class="im-form stack">
+        <section class="card stack" data-edu-view="tab_details">
+          <div class="fgrid">
+            <label class="field"><span data-i18n="doc_type">Document type</span><select id="type" class="no-i18n"></select></label>
+            <label class="field"><span data-i18n="doc_no">Number</span><input type="text" id="no" class="no-i18n" maxlength="30" autocomplete="off" spellcheck="false" dir="ltr"></label>
+            <div id="dupBox" class="wide callout danger small" role="alert"></div>
+            <label class="field"><span data-i18n="doc_date">Date</span><input type="date" id="date" class="no-i18n"></label>
+            <label class="field" id="dueBox"><span id="dueLbl">Due date</span><select id="dueSel"></select></label>
+            <label class="field" id="ownBox" hidden><span id="ownLbl">Due date</span><input type="date" id="dueOwn" class="no-i18n"></label>
+            <label class="field" id="byBox" hidden><span data-i18n="rc_mode">Paid by</span><input type="text" id="by" class="no-i18n" list="byList" maxlength="40" autocomplete="off" dir="auto"></label>
+          </div>
+          <p id="noHint" class="small muted note0" data-i18n="num_hint" hidden>Write your own number, for example 2027-001. The next ones count on from it.</p>
+          <details class="more" id="moreBox">
+            <summary class="small" data-i18n="more_l">More: reference number, own heading</summary>
+            <div class="fgrid" style="margin-top:10px">
+              <label class="field"><span id="refLbl">Reference or order number</span><input type="text" id="ref" class="no-i18n" list="refList" maxlength="40" autocomplete="off" dir="auto"></label>
+              <label class="field"><span data-i18n="head_l">Own heading</span><input type="text" id="head" class="no-i18n" list="headList" maxlength="40" autocomplete="off" dir="auto"></label>
+            </div>
+          </details>
+          <p id="gstLine" class="small note0" hidden></p>
+          <datalist id="byList"></datalist><datalist id="refList"></datalist><datalist id="headList"></datalist>
+        </section>
+
+        <details class="card" id="bizBox" data-edu-view="tab_details" open>
+          <summary><strong data-i18n="biz_title">Business details</strong> <span id="bizSum" class="no-i18n muted small"></span></summary>
+          <div class="fgrid" style="margin-top:12px">
+            <label class="field wide"><span data-i18n="biz_name">Business name</span><input type="text" id="bName" class="no-i18n" maxlength="90" autocomplete="off" dir="auto"></label>
+            <label class="field wide"><span data-i18n="address">Address</span><textarea id="bAddr" class="no-i18n" rows="2" maxlength="300" dir="auto"></textarea></label>
+            <label class="field wide"><span data-i18n="contact">Phone, email</span><input type="text" id="bContact" class="no-i18n" maxlength="120" autocomplete="off" dir="auto"></label>
+            <label class="field wide"><span><span data-i18n="tax_no">Tax or licence number</span> (<span data-i18n="optional">optional</span>)</span><input type="text" id="bTaxno" class="no-i18n" maxlength="80" autocomplete="off" dir="auto" data-i18n-placeholder="tax_ph" placeholder="Licence no. 12345"></label>
+            <label class="field wide"><span><span data-i18n="pay_l">How to pay</span> (<span data-i18n="optional">optional</span>)</span><textarea id="bPay" class="no-i18n" rows="2" maxlength="400" dir="auto" data-i18n-placeholder="pay_ph" placeholder="Bank details or a payment link"></textarea></label>
+          </div>
+          <div class="row logo-row" style="margin-top:12px">
+            <strong class="small"><span data-i18n="logo">Logo</span> (<span data-i18n="optional">optional</span>)</strong>
+            <img id="logoThumb" alt="" hidden>
+            <button type="button" class="btn btn-sm" id="logoPick" data-i18n="pick_image">Choose image</button>
+            <button type="button" class="btn btn-sm btn-danger" id="logoDel" data-i18n="remove" hidden>Remove</button>
+          </div>
+        </details>
+
+        <section class="card stack" data-edu-view="tab_details">
+          <h2 class="h-sec" data-i18n="col_customer">Customer</h2>
+          <div class="fgrid">
+            <label class="field wide"><span data-i18n="cust_name">Customer name</span><input type="text" id="cName" class="no-i18n" list="custList" maxlength="90" autocomplete="off" dir="auto"></label>
+            <label class="field wide"><span data-i18n="address">Address</span><textarea id="cAddr" class="no-i18n" rows="2" maxlength="300" dir="auto"></textarea></label>
+            <label class="field wide"><span data-i18n="contact">Phone, email</span><input type="text" id="cContact" class="no-i18n" maxlength="120" autocomplete="off" dir="auto"></label>
+          </div>
+          <datalist id="custList"></datalist>
+          <div class="nx"><button type="button" class="btn btn-primary" id="toItems"><span data-i18n="items">Items</span> <span class="arr" aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="card stack" data-edu-view="items">
+          <div class="cur-row"><h2 class="h-sec" data-i18n="items">Items</h2>
+            <label><span data-i18n="currency">Currency</span><select id="cur" class="no-i18n"></select></label></div>
+          <div id="lines"></div>
+          <div><button type="button" class="btn" id="addLine">＋ <span data-i18n="add_line">Add line</span></button></div>
+          <datalist id="itemList"></datalist>
+        </section>
+
+        <section class="card stack off" id="taxCard" data-edu-view="items">
+          <h2 class="h-sec" data-i18n="tax">Tax</h2>
+          <div id="taxes" class="stack"></div>
+          <div class="acts"><button type="button" class="btn btn-sm" id="addTax">＋ <span id="addTaxTxt">Add tax</span></button></div>
+          <label class="field" id="inclBox" hidden><select id="incl" data-i18n-aria-label="tax" aria-label="Tax"><option value="0" data-i18n="p_ex">Tax is added to the prices</option><option value="1" data-i18n="p_in">The prices already contain the tax</option></select></label>
+          <p id="calcLink" class="small note0" hidden></p>
+        </section>
+
+        <section class="card stack" data-edu-view="items">
+          <div class="sum">
+            <div><span data-i18n="subtotal">Subtotal</span><span id="tSub" class="mny no-i18n"></span></div>
+            <div><label for="ship" data-i18n="ship">Delivery charge</label><span id="shipTx" class="chips"></span><input type="text" id="ship" class="num-in no-i18n" inputmode="decimal" maxlength="18" autocomplete="off" dir="ltr"></div>
+            <div id="tTaxes" class="sub"></div>
+            <div class="g" aria-live="polite"><span id="tTotalL">Total</span><span id="tTotal" class="mny no-i18n"></span></div>
+            <div id="paidRow"><label for="paid" data-i18n="paid_l">Already paid</label><input type="text" id="paid" class="num-in no-i18n" inputmode="decimal" maxlength="18" autocomplete="off" dir="ltr"></div>
+            <div id="tLinks" class="sub"></div>
+            <div id="balRow"><strong data-i18n="bal">Balance due</strong><strong id="tBal" class="mny no-i18n"></strong></div>
+          </div>
+          <div id="errs" class="errs callout danger" role="alert"></div>
+          <label class="field"><span data-i18n="notes">Notes</span><textarea id="notes" class="no-i18n" rows="2" maxlength="1000" dir="auto"></textarea></label>
+          <div class="nx nx-p"><button type="button" class="btn btn-primary" id="toPrev"><span data-i18n="preview">Preview</span> <span class="arr" aria-hidden="true">→</span></button></div>
+        </section>
+      </div>
+
+      <div class="im-side stack" data-edu-view="preview" id="side">
+        <section class="card stack">
+          <div class="acts">
+            <button type="button" class="btn btn-primary btn-lg" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_pdf">Print / PDF</span></button>
+            <button type="button" class="btn" id="saveBtn"><span aria-hidden="true">💾</span> <span data-i18n="save">Save</span></button>
+          </div>
+          <p id="state" class="small muted note0" role="status"></p>
+          <div id="errs2" class="errs callout danger" role="alert"></div>
+          <div class="acts" id="nextActs"></div>
+        </section>
+        <p id="sampleNote" class="callout accent small" hidden data-i18n="look_sample">This is a sample. It goes away as soon as you write something.</p>
+        <div class="row spread"><h2 class="h-sec" data-i18n="preview">Preview</h2><button type="button" class="btn btn-sm" id="zoomBtn"></button></div>
+        <div id="prevWrap"><div class="pages no-i18n" id="sheet"></div></div>
+      </div>
+
+      <section class="card stack" data-edu-view="tab_saved" id="listCard">
+        <div class="chips" id="filters" role="group"></div>
+        <input type="search" id="find" class="no-i18n" data-i18n-placeholder="find" placeholder="Name or number" data-i18n-aria-label="find" maxlength="60" style="width:100%" hidden>
+        <p id="toGet" class="note0" hidden></p>
+        <p id="noDocs" class="muted note0"></p>
+        <div id="docs"></div>
+        <div><button type="button" class="btn btn-sm" id="csvBtn" hidden>⬇ <span data-i18n="hist_csv">Download CSV</span></button></div>
+      </section>
+    </div>
+
+    <div class="im-set stack no-print" style="margin-top:16px">
+      <section class="card stack" data-edu-pane="settings">
+        <h2 class="h-sec" data-i18n="look">How the page looks</h2>
+        <div class="field"><span id="colLbl" data-i18n="theme_label">Colour</span><div class="sw" id="sw" role="group" aria-labelledby="colLbl"></div></div>
+        <div class="fgrid fg2">
+          <label class="field"><span data-i18n="paper_l">Paper</span><select id="paper"><option value="a4">A4</option><option value="letter" data-i18n="letter">Letter (USA, Canada)</option></select></label>
+          <label class="field" id="rndBox"><span data-i18n="rnd_l">Work out the tax</span><select id="mode"><option value="total" data-i18n="rnd_t">on the total</option><option value="line" data-i18n="rnd_e">on each line</option></select></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="sign"> <span data-i18n="sign_opt">A line for the signature</span></label>
+          <label class="check" id="wordsBox"><input type="checkbox" id="words"> <span data-i18n="words_opt">Write the amount in words</span></label>
+          <label class="check" id="enBox"><input type="checkbox" id="enLabels"> <span data-i18n="en_labels">Print the headings in English</span></label>
+        </div>
+      </section>
+      <section class="card stack mem" data-edu-pane="settings">
+        <h2 class="h-sec" data-i18n="mem">Remembered customers and items</h2>
+        <p id="memNone" class="muted small note0" data-i18n="mem_none">They appear here after you have saved for the first time.</p>
+        <ul id="memCust"></ul><ul id="memItem"></ul>
+      </section>
+      <section class="card stack" data-edu-pane="settings">
+        <h2 class="h-sec" data-i18n="bk_t">Backup</h2>
+        <p class="small muted note0" data-i18n="backup_hint">One JSON file with your business details, customers, items and documents. Keep a copy safe, or restore it on another phone or computer.</p>
+        <div class="acts"><button type="button" class="btn" id="bkSave" data-i18n="backup">Download backup</button><button type="button" class="btn" id="bkOpen" data-i18n="restore">Restore backup</button></div>
+      </section>
+    </div>
+    <div id="undo" class="callout row spread no-print" role="status" hidden><span id="undoT" class="no-i18n"></span><button class="btn" id="undoBtn" type="button" data-i18n="btn_undo">Undo</button></div>
+
+    <details class="card help no-print" data-edu-pane="how">
+      <summary><strong data-i18n="help_title">How to use · ideas for work</strong></summary>
+      <ul class="stack" style="margin-top:10px">
+        <li data-i18n="tip1">Write your business details once. They are used for every new invoice or bill.</li><li data-i18n="tip2">Write one line for each item or service. An empty quantity counts as 1. A line without a price is printed as a note.</li><li data-i18n="tip3">“Print / PDF” also puts it into the list. On a phone, choose to save as PDF in the print window.</li><li data-i18n="tip4">When the money has come, press “Mark as paid” in the list or make a receipt. A receipt with the invoice number counts as payment.</li><li data-i18n="tip5">A price with a minus sign takes money off, for example an advance you have already billed.</li><li data-i18n="tip6">Everything is kept only in this browser. Save a backup now and then.</li><li data-i18n="tip7">Not registered for GST? Then do not add GST to the bill: only registered sellers may collect it.</li>
+      </ul>
+    </details>
+    <p class="im-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span> <span data-i18n="privacy">Your details, prices and logo stay on this device. Nothing is uploaded.</span></p>
+  </main>
+  <!-- related:start (generated by tools/seo.js; do not edit by hand) -->
+  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">
+    <h2 id="edu-about-h">About Invoice &amp; Bill Maker</h2>
+    <p>Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open.</p>
+    <div class="edu-about-faq">
+      <div><h3>Is Invoice &amp; Bill Maker free?</h3><p>Yes. It is completely free to use, with no sign-up and no ads.</p></div>
+      <div><h3>Do I need to install anything?</h3><p>No. It opens in the web browser on a phone, tablet or computer.</p></div>
+      <div><h3>Which languages can I use it in?</h3><p>12 languages: English, Hindi, Bengali, Marathi, Gujarati, Punjabi, Odia, Tamil, Telugu, Kannada, Malayalam and Urdu.</p></div>
+    </div>
+  </section>
+  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
+    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
+    <ul>
+      <li><a href="../gst-invoice-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/gst-invoice-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>GST Invoice &amp; Quotation Maker</span></a></li>
+      <li><a href="../split-bill/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/split-bill.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Tip Calculator &amp; Bill Splitter">Split Bill &amp; Trip Expenses</span></a></li>
+      <li><a href="../electricity-bill-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="💡"><img src="../../shared/img/app3d/electricity-bill-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Electricity Cost Calculator">Electricity Bill Calculator</span></a></li>
+      <li><a href="../cash-counter/"><span class="ic i3d" aria-hidden="true" data-emoji="💵"><img src="../../shared/img/app3d/cash-counter.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Cash Counter</span></a></li>
+      <li><a href="../krutidev-unicode/"><span class="ic i3d" aria-hidden="true" data-emoji="🔤"><img src="../../shared/img/app3d/krutidev-unicode.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Kruti Dev - Unicode Converter</span></a></li>
+      <li><a href="../live-poll/"><span class="ic i3d" aria-hidden="true" data-emoji="📊"><img src="../../shared/img/app3d/live-poll.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Live Poll &amp; Voting</span></a></li>
+    </ul>
+    <p class="edu-related-hubs"><a href="../../free/business-tools/"><span aria-hidden="true">💼</span> Work &amp; business</a> <a href="../../free/document-makers/"><span aria-hidden="true">📝</span> Resume &amp; documents</a></p>
+    <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
+  </nav>
+  <!-- related:end -->
+  <div id="printRoot" class="no-i18n" aria-hidden="true"></div>
+  <script src="../../shared/edu.js"></script>
+  <script src="strings.js"></script>
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

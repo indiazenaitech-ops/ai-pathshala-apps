@@ -63,3 +63,16 @@ EDU_ART.add({
     var n = last ? g.mix(4.6, -.4, g.ease(s[1] * 2)) : s[0] - .4 + g.ease(s[1] * 2.2); g.line(-.7 + n * .32, -.74, -.7 + n * .32, -.38, { w: .045 }).line(-.86, -.28, .86, -.28, { w: .035, a: .5 });
   }
 });
+EDU_ART.add({
+  'grade-calculator': function (g) {
+    /* a result that is put together: three parts are there, the final exam is still open, then it fills up to the wished grade and the A lights up */
+    var s = g.loop(7) * 7, out = 1 - g.ease((s - 6.2) / .7), last = g.ease((s - 1.5) / .9), x = -.34, w = .56, y = .78, goal = -.44, on = g.ease((s - 2.1) / .4) * out;
+    g.box(x, 0, w + .14, 1.72, .16, { w: .045, a: .9 });
+    [.38, .3, .24].forEach(function (h, i) { var u = g.ease((s - i * .28) / .5) * out; g.box(x, y - h * u / 2, w, h * u - .05, .06, { w: .035, fill: .3, a: .85 * Math.min(1, u * 1.4) }); y -= h; });
+    var open = (1 - last) * out; if (open > .02) { g.box(x, (y + goal) / 2 - .01, w, y - goal - .05, .06, { w: .03, dash: [.06, .06], a: .7 * open }); g.text('?', x, (y + goal) / 2, .25, { a: open * (.55 + .45 * g.wave(1)) }); }
+    if (last > .05) { var h = (y - goal) * last; g.box(x, y - h / 2, w, Math.max(.02, h - .05), .06, { hi: 1, w: .045, fill: .3, a: out }); }
+    g.line(-.86, goal, .22, goal, { w: .04, dash: [.09, .07], a: .8 });
+    g.line(.22, goal, .34, goal, { w: .04, a: .8 }).ring(.58, goal, .24, { w: .045, a: .6 + .4 * on, hi: on > .5 }).text('A', .58, goal, .3, { hi: on > .5, a: .55 + .45 * on });
+    if (on > 0) g.trace([.42, .26, .55, .4, .8, .08], on, { hi: 1, w: .06, a: out });
+  }
+});

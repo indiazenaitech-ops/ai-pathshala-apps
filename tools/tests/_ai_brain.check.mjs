@@ -51,6 +51,55 @@ for (const q of ['class timetable', 'school timetable to print']) T(q, r => /cla
 T('period calendar', 'period-calendar'); T('ramadan poster', 'festival-poster-maker'); T('isha birthday card', r => r.items[0]?.slug !== 'prayer-times'); T('जुम्मे की छुट्टी', r => r.items[0]?.slug !== 'prayer-times', { lang: 'hi' });
 for (const q of ['pick a random student', 'pick a name', 'random name picker', 'spin the wheel', 'random naam chuno']) T(q, 'name-picker'); T('flip a coin 1000 times', 'probability-lab'); T('probability of getting heads', 'probability-lab'); T('guess the number', 'same-wave'); T('1 to 100 numbers', r => /charts/.test(JSON.stringify(r.action || {}))); T('learn english words', 'daily-english-words'); T('word search game', 'word-search');
 T('yes, open it', r => r.items.length === 0); T('हाँ खोलो', r => r.items.length === 0, { lang: 'hi' });
+T('what do I need on my final exam to get an A', 'grade-calculator'); T('how many marks do I need in the end semester exam to pass', 'grade-calculator'); T('weighted grade calculator with homework and tests', 'grade-calculator'); T('weighted GPA calculator with honors and AP', 'grade-calculator'); T('what is my course grade if I drop the lowest score', 'grade-calculator'); T('pass hone ke liye final exam me kitne marks chahiye', 'grade-calculator'); T('internal me 28 hai to end sem me kitne number lane honge', 'grade-calculator'); T('weighted gpa calculate karo', 'grade-calculator'); T('पास होने के लिए फ़ाइनल परीक्षा में कितने अंक चाहिए', 'grade-calculator', { lang: 'hi' }); T('इंटरनल में 28 आए हैं, फ़ाइनल में कितने अंक लाने होंगे', 'grade-calculator', { lang: 'hi' }); T('सेमेस्टर परीक्षा में 60 प्रतिशत के लिए कितने नंबर चाहिए', 'grade-calculator', { lang: 'hi' }); T('क्रेडिट वाला GPA कैसे निकालें', 'grade-calculator', { lang: 'hi' });
+T('make an invoice', 'invoice-maker'); T('invoice generator without sign up', 'invoice-maker'); T('make a simple bill without GST', 'invoice-maker'); T('cash memo format', 'invoice-maker'); T('make a credit note', 'invoice-maker'); T('simple bill kaise banaye', 'invoice-maker'); T('bina gst ka bill banana hai', 'invoice-maker'); T('cash memo banana hai', 'invoice-maker'); T('बिना GST का बिल बनाना है', 'invoice-maker', { lang: 'hi' }); T('कैश मेमो बनाओ', 'invoice-maker', { lang: 'hi' }); T('साधारण बिल बनाने वाला ऐप', 'invoice-maker', { lang: 'hi' }); T('इनवॉइस बनाना है', 'invoice-maker', { lang: 'hi' });
+T('add 2 hours 45 minutes and 1 hour 30 minutes', 'time-calculator'); T('how many hours between 9:15 am and 5:40 pm', 'time-calculator'); T('convert 7 hours 45 minutes to decimal hours', 'time-calculator'); T('total length of my songs in minutes and seconds', 'time-calculator'); T('what time is it 3 hours 20 minutes after 10:50 pm', 'time-calculator'); T('ghante aur minute kaise jode', 'time-calculator'); T('2 ghante 45 minute aur 1 ghanta 30 minute jodo', 'time-calculator'); T('do time ke beech kitna samay hua', 'time-calculator'); T('2 घंटे 45 मिनट और 1 घंटा 30 मिनट जोड़ो', 'time-calculator', { lang: 'hi' }); T('सुबह 9 बजे से शाम 5:30 बजे तक कितने घंटे हुए', 'time-calculator', { lang: 'hi' }); T('घंटे मिनट जोड़ने वाला कैलकुलेटर', 'time-calculator', { lang: 'hi' }); T('7 घंटे 45 मिनट को दशमलव में बदलो', 'time-calculator', { lang: 'hi' });
+T('cut a video', 'video-cutter'); T('make this video smaller for email', 'video-cutter'); T('split a long video into 30 second parts', 'video-cutter'); T('crop a video to 9:16', 'video-cutter'); T('remove the sound from a video', 'video-cutter'); T('long video status kaise lagaye', 'video-cutter'); T('video ka size kam karna hai', 'video-cutter'); T('video cut karna hai', 'video-cutter'); T('वीडियो काटना है', 'video-cutter', { lang: 'hi' }); T('वीडियो का साइज़ कम करना है', 'video-cutter', { lang: 'hi' }); T('स्टेटस के लिए लंबा वीडियो काटना है', 'video-cutter', { lang: 'hi' }); T('वीडियो से आवाज़ हटानी है', 'video-cutter', { lang: 'hi' });
+// the same four in other words, then the questions of their neighbours
+for (const [slug, a, b] of [
+  ['grade-calculator', ['what score do I need on my final to get a B', 'how much do I need to score in the final exam to get 75 percent', 'final grade calculator', 'I have 28 in internals how much do I need in the external', 'passing marks calculator', 'college gpa calculator with credits', 'I got 62 so far, final is worth 40%, what do I need', 'can I still pass if I got 35 in the midterm', 'average of my homework and test grades with weights', 'end sem me kitne marks laane padenge', 'internal 30 me se 22 hai external me kitna chahiye', 'theory paper me pass hone ke liye kitne number lane honge', 'grade calculate karna hai', 'mid term me 20 aaye final me kitne laun ki pass ho jau'],
+    ['फाइनल में कितने नंबर लाने होंगे', 'एंड सेमेस्टर में कितने मार्क्स चाहिए पास होने के लिए', 'इंटरनल 25 है एक्सटर्नल में कितना चाहिए', 'ग्रेड कैलकुलेटर', 'पासिंग मार्क्स कैसे निकालें', '75 प्रतिशत के लिए फाइनल परीक्षा में कितना स्कोर करना होगा']],
+  ['invoice-maker', ['send an invoice to my client', 'free invoice maker', 'non gst invoice', 'I am not registered for gst, how do I bill my customer', 'make a cash receipt', 'bill for labour work', 'invoice for freelance work', 'bill banane wala app', 'customer ko bill dena hai', 'kaccha bill banana hai', 'gst number nahi hai bill kaise banaye', 'bina tax ka bill', 'rasid banani hai', 'bill kaatna hai', 'paise mile uski rasid banani hai'],
+    ['दुकान का बिल बनाना है', 'ग्राहक के लिए बिल बनाना है', 'कच्चा बिल बनाना है', 'GST नंबर नहीं है बिल कैसे बनाएँ', 'रसीद बनानी है', 'सादा बिल बनाना है', 'क्रेडिट नोट बनाना है']],
+  ['time-calculator', ['hours calculator', '9am to 5pm how many hours', 'difference between two times', 'subtract 45 minutes from 8 hours', 'what time is 90 minutes after 3 pm', 'how many hours until 5 pm', '1h 20m + 2h 50m', 'total time of my playlist', 'minutes to decimal hours', 'movie starts 6:45 and runs 2 hours 20 minutes what time does it end', 'subah 9 se shaam 6 tak kitne ghante hue', '10:30 se 1:15 tak kitna time hua', 'time jodna hai', '3 ghante baad kitne baje honge', '2 ghante 10 minute me se 50 minute ghatao', 'kitne ghante hue 8 se 4'],
+    ['9 से 5:30 तक कितने घंटे', 'दो समय के बीच का अंतर', '3 घंटे बाद कितने बजे होंगे', '8 घंटे में से 45 मिनट घटाओ', 'मिनट को घंटे में बदलना है', 'शाम 6 बजे तक कितना समय बचा है', '5 घंटे 30 मिनट को दशमलव में']],
+  ['video-cutter', ['trim a video', 'compress a video', 'video is too big for whatsapp', 'shorten my clip', 'split video for whatsapp status', 'rotate a video', 'mute a video', 'my video is 200 mb how to reduce', 'make my video vertical', 'video chhota karna hai', 'video ke tukde karne hain', 'video ki awaz band karni hai', 'video 30 second ke parts me karna hai', 'lamba video status par lagana hai', 'video ke beech ka hissa katna hai', 'video tedha hai seedha karna hai'],
+    ['वीडियो छोटा करना है', 'वीडियो कंप्रेस करना है', 'वीडियो के टुकड़े करने हैं', 'वीडियो की आवाज बंद करनी है', 'व्हाट्सएप पर बड़ा वीडियो भेजना है', 'वीडियो घुमाना है', 'वीडियो का बीच का हिस्सा हटाना है']],
+  ['gst-invoice-maker', ['tax invoice', 'bill with GST', 'gst wala bill banao', 'pakka bill banana hai', 'delivery challan'],
+    ['जीएसटी बिल बनाना है', 'टैक्स इनवॉइस']],
+  ['class-timer', ['5 minute timer', 'timer for 45 minutes', 'countdown timer 30 minutes', '2 minute timer lagao'],
+    ['10 मिनट का टाइमर लगाओ', 'पांच मिनट का टाइमर']],
+  ['work-hours', ['work hours calculator', 'overtime calculator', 'timesheet', 'how many hours did I work from 9 to 6', 'shift timing se kitne ghante kaam kiya', 'hourly pay calculator'],
+    ['ओवरटाइम का हिसाब']],
+  ['age-date-calculator', ['days between two dates', 'how many days between 1 march and 5 april', 'age calculator'],
+    ['उम्र निकालनी है']],
+  ['quotation-maker', ['quotation banana hai', 'estimate for a customer'],
+    ['कोटेशन बनाना है']],
+  ['rent-receipt-maker', ['rent receipt', 'kiraye ki rasid'],
+    ['किराए की रसीद बनानी है']],
+  ['split-bill', ['split the bill', 'divide the bill between 4 people'],
+    []],
+  ['electricity-bill-calculator', ['electricity bill', 'bijli ka bill kitna aayega', 'light bill calculator'],
+    ['बिजली का बिल']],
+  ['attendance-calculator', ['75 percent attendance ke liye kitni class chahiye', 'how many classes can I bunk'],
+    []],
+  ['cgpa-percentage-calculator', ['cgpa to percentage'],
+    []],
+  ['audio-recorder-trimmer', ['cut mp3', 'trim an audio', 'video to mp3', 'extract audio from video'],
+    ['ऑडियो काटना है']],
+  ['background-remover', ['photo ka background hatao', 'remove background'],
+    ['बैकग्राउंड हटाना है']],
+  ['social-post-resizer', ['instagram post size', 'social post resizer'],
+    []],
+  ['gif-maker', ['video to gif'],
+    []],
+  ['pdf-compress-convert', ['pdf size kam karna hai', 'compress pdf'],
+    ['पीडीएफ का साइज कम करना है']]
+]) { for (const q of a) T(q, slug); for (const q of b) T(q, slug, { lang: 'hi' }); }
+for (const q of ['bill banana hai', 'make an invoice', 'dukaan ka bill banana hai', 'receipt maker']) T(q, r => r.items[0]?.slug === 'invoice-maker' && r.items[1]?.slug === 'gst-invoice-maker');        // a plain bill: both, side by side
+const FOUR = ['grade-calculator', 'invoice-maker', 'time-calculator', 'video-cutter'], notFour = r => !FOUR.includes(r.items[0]?.slug);
+for (const q of ['what is the time now', 'time in London', 'time zones for a meeting', 'india aur america ka time difference', 'stopwatch', 'breathing timer 5 minutes', 'plank timer 1 minute', 'study 3 hours a day plan', 'report card', 'marks percentage calculator', 'percentage nikalna hai', 'exam timetable', 'neet me kitne marks chahiye', 'fee receipt', 'salary slip', 'scan a bill', 'doodh ka bill', 'gst calculator', 'photo ka size kam karna hai', 'crop a photo', 'screen recorder video', 'how do deepfake videos work', 'how to make videos with AI', 'video call scam', 'dosto me bill baantna hai', 'cgpa calculator', 'sgpa calculator']) T(q, notFour);
+for (const q of ['अभी टाइम क्या है', 'टाइम टेबल बनाना है', 'मार्कशीट बनानी है', 'प्रतिशत निकालना है', 'फीस की रसीद', 'दूध का बिल', 'फोटो का साइज कम करना है', 'वीडियो दिखाओ', 'दो तारीखों के बीच कितने दिन', 'खाने का बिल बांटना है', '75 प्रतिशत हाजिरी के लिए कितनी क्लास चाहिए', 'सीजीपीए कैलकुलेटर', 'वीडियो से गिफ बनाना है']) T(q, notFour, { lang: 'hi' });
 // sums
 T('18% GST on 4,500', /₹810.*₹5,310/); T('gst on 4500', /18%, the usual rate.*₹810.*₹5,310/); T('5% gst on 2 lakh', /₹10,000.*₹2,10,000/); T('remove 18% gst from 5310', /₹4,500 plus ₹810/); T('4500 पर 18% GST', /₹810.*₹5,310/, { lang: 'hi' });
 T('EMI for 5 lakh at 9% for 5 years', /60 months, the EMI is ₹10,379/); T('home loan 30 lakh 8.5 percent 20 years', /240 months, the EMI is ₹26,035/); T('5 लाख का लोन 9% 5 साल', /₹10,379/, { lang: 'hi' });

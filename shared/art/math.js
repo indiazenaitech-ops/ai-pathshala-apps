@@ -90,3 +90,21 @@ EDU_ART.add({
     prime('2', -.68, 0, one, 0); prime('2', -.2, .68, two, 1); prime('3', .7, .68, two, 2);
   }
 });
+EDU_ART.add({
+  'time-calculator': function (g) {
+    /* two clocks run to 1:45 and 2:30, a plus sign between them; both times run down into the display, which counts up to 4:15 */
+    var PI = Math.PI, s = g.loop(8) * 8, out = 1 - g.ease((s - 7.3) / .6), in1 = g.ease((s - .1) / 1), in2 = g.ease((s - .7) / 1), sum = g.ease((s - 1.4) / 1), i;
+    var clock = function (x, y, min, u) {
+      var m = min * u * out, h = m / 720 * 2 * PI - PI / 2, k = m / 60 * 2 * PI - PI / 2; g.ring(x, y, .335, { w: .05, fill: .08 });
+      for (i = 0; i < 4; i++) g.line(x + Math.cos(i * PI / 2) * .235, y + Math.sin(i * PI / 2) * .235, x + Math.cos(i * PI / 2) * .285, y + Math.sin(i * PI / 2) * .285, { w: .035, a: .6 });
+      g.line(x, y, x + Math.cos(k) * .225, y + Math.sin(k) * .225, { hi: 1, w: .04 }).line(x, y, x + Math.cos(h) * .15, y + Math.sin(h) * .15, { hi: 1, w: .06 }).disc(x, y, .04, { hi: 1 });
+    };
+    clock(-.55, -.46, 105, in1); clock(.55, -.46, 150, in2);
+    var p = 1 + .16 * Math.max(0, Math.sin((s - 1.1) * 3.2)) * (s > 1.1 && s < 2.1 ? 1 : 0); g.line(-.085 * p, -.46, .085 * p, -.46, { w: .055 }).line(0, -.46 - .085 * p, 0, -.46 + .085 * p, { w: .055 });
+    var L = [-.55, -.08, -.55, .08, -.22, .08, -.22, .22], R = [.55, -.08, .55, .08, .22, .08, .22, .22]; g.line(L, { a: .4, w: .035 }).line(R, { a: .4, w: .035 });
+    if (s > 1 && s < 2.6) { g.spark(L, g.ease((s - 1) / 1.2), .045); g.spark(R, g.ease((s - 1.3) / 1.2), .045); }
+    g.box(0, .53, 1.7, .6, .13, { w: .055, fill: .1 });
+    var t = Math.round(255 * sum * out), pulse = s > 2.7 && s < 7.2 ? .72 + .28 * Math.cos((s - 2.7) * PI) : 1;
+    g.text(Math.floor(t / 60), -.36, .545, .5, { hi: 1 }).text(('0' + t % 60).slice(-2), .24, .545, .5, { hi: 1 }).disc(-.12, .44, .04, { hi: 1, a: pulse }).disc(-.12, .63, .04, { hi: 1, a: pulse });
+  }
+});

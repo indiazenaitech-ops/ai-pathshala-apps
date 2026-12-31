@@ -160,3 +160,14 @@
     }
   });
 })();
+EDU_ART.add({
+  'invoice-maker': function (g) {
+    /* an invoice writes itself line by line; the coins beside it take turns, so the total stands in rupees, dollars or euros; at the end the "paid" tick lands */
+    var u = g.loop(8), k = function (a, b) { return g.ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); }, a = 1 - k(.93, .99), S = ['₹', '$', '€'], n = Math.min(2, Math.floor(u / .2)), s = k(.6, .68), i, p, y;
+    g.box(-.27, 0, 1.18, 1.76, .08, { w: .05, fill: .07 }).disc(-.65, -.62, .12, { a: .8 }).line(-.42, -.68, .06, -.68, { w: .05 }).line(-.42, -.55, -.12, -.55, { w: .04, a: .55 }).line(-.74, -.36, .2, -.36, { w: .04, a: .6 });
+    for (i = 0; i < 3; i++) { p = k(.02 + i * .1, .1 + i * .1); y = -.17 + i * .19; if (p > .02) g.line(-.7, y, -.7 + .5 * p, y, { w: .05, a: a }).line(.16 - .2 * p, y, .16, y, { w: .05, a: a }); }
+    g.box(-.27, .59, .94, .34, .06, { hi: 1, w: .045, fill: .16 }).text(S[n], -.52, .595, .3, { hi: 1 }).line(-.26, .59, .06, .59, { hi: 1, w: .06, a: .5 + .5 * g.wave(2) });
+    for (i = 0; i < 3; i++) { p = i === n; g.ring(.65, -.66 + i * .45, .19, { hi: p, w: .04, fill: p ? .3 : .08, a: p ? 1 : .6 }).text(S[i], .65, -.655 + i * .45, .24, { hi: p, a: p ? 1 : .7 }); }
+    if (s > .02) g.at(.62, .67, -.2, 1.5 - .5 * s, function () { g.ring(0, 0, .2, { hi: 1, w: .05, fill: .35, a: a * s }).line(-.09, .01, -.02, .08, .11, -.08, { hi: 1, w: .06, a: a * s }); });
+  }
+});

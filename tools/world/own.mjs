@@ -39,8 +39,7 @@ export function make({ name, url, usual }) {
       const one = '\\d{1,3}(?:' + esc(g) + '\\d{2,3})+(?:' + esc(d) + '\\d+)?|\\d+(?:' + esc(d) + '\\d+)?', plain = n => n.split(g).join('').replace(d, '.');
       return text.replace(new RegExp(esc(region().s.trim()) + '\\s?(' + one + ')', 'g'), (m, n) => plain(n) + ' ' + spoken()).replace(new RegExp('(^|[^\\d.,])(' + one + ')(?![\\d])', 'g'), (m, a, n) => a + plain(n));
     },
-    /* there is no invoice tool there: the closest one makes quotations, not bills to share */
-    same: { invoice: ['quotation', 'quote'] },
+    same: {},
     glyphs: ['A', 'b', '7', '&', 'G', '+', 'e', '?', 'R', '%', 'k', '3', 'S', '@', 'n', '='],
     thumb: id => '/shared/img/lessons/' + id + '.webp',
     /* where the assistant may lead besides the tools */

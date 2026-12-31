@@ -1,4 +1,4 @@
-# App list (241)
+# App list (245)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -56,6 +56,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎲 | [Probability Lab](https://apnipathshala.ai/apps/probability-lab/) | math | 6-12 | Toss coins, roll dice, spin, draw balls and cards up to 10,000 times, and watch experimental probability approach theory. |
 | 🧮 | [Scientific Calculator](https://apnipathshala.ai/apps/scientific-calculator/) | math | 6-12 | Scientific calculator with sin cos tan, log, powers, nCr, fractions and history, plus a quadratic and linear equation solver with steps. |
 | 📊 | [Statistics Calculator](https://apnipathshala.ai/apps/statistics-calculator/) | math | 8-12 | Mean, median, mode, quartiles, variance and SD with NCERT-style step-by-step working, plus histograms and ogives. |
+| 🕒 | [Time Calculator: Hours & Minutes](https://apnipathshala.ai/apps/time-calculator/) | math | all | Add and subtract hours and minutes, find the time between two times and convert to decimal hours. With working, print and CSV. |
 | 📐 | [Trigonometry Lab](https://apnipathshala.ai/apps/trigonometry-lab/) | math | 9-12 | Drag a point on the unit circle, learn the exact table, solve heights-and-distances sums with steps, and drill standard values. |
 | 📏 | [Unit Converter](https://apnipathshala.ai/apps/unit-converter/) | math | 4-12 | Convert length, mass, temperature, area, speed, data and more with steps; read big numbers in lakh–crore and million–billion. |
 | 🧮 | [Vedic Maths](https://apnipathshala.ai/apps/vedic-maths/) | math | 5-10 | 10 mental-maths tricks with animated steps: multiply by 11, Nikhilam, squares, cube roots. Then timed drills and printable worksheets. |
@@ -89,6 +90,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📝 | [Essay & Word Counter](https://apnipathshala.ai/apps/word-counter/) | study-skills | 6-12 | Live word, character and sentence counts in any Indian language, with exam word-limit bars, long-sentence checks and format guides. |
 | 📆 | [Exam Study Planner](https://apnipathshala.ai/apps/study-planner/) | study-skills | 6-12 | Turn your date sheet into a day-by-day revision plan: weighted chapters, Pomodoro breaks, 2 revision rounds, light days, progress. |
 | 📇 | [Flashcards](https://apnipathshala.ai/apps/flashcards/) | study-skills | all | Make flashcard decks and remember them with spaced repetition, a typing quiz and a match game. Share on WhatsApp, print. |
+| 💯 | [Grade and Final Exam Calculator](https://apnipathshala.ai/apps/grade-calculator/) | study-skills | 6-12 | What you need in the final exam to pass or to reach your total, subject totals from marks and weights, and your GPA with credits. |
 | 🧠 | [Mind Map Maker](https://apnipathshala.ai/apps/mind-map/) | study-skills | 4-12 | Make colourful mind maps for notes, revision, essays and projects. Templates, outline view, PNG, print. Works offline. |
 | 📝 | [OMR Sheet Maker & Practice](https://apnipathshala.ai/apps/omr-sheet-maker/) | study-skills | 6-12 | Print an A4 OMR bubble sheet (5 to 300 questions, NEET/JEE/SSC presets), practise on screen with a timer, and score with negative marking. |
 | ⌨️ | [Typing Tutor](https://apnipathshala.ai/apps/typing-tutor/) | study-skills | 3-12 | Learn touch typing with colour-coded fingers, live speed and accuracy, stars for every lesson and practice in 12 Indian languages. |
@@ -102,6 +104,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧾 | [GST Calculator & GSTIN Checker](https://apnipathshala.ai/apps/gst-calculator/) | business | all | Add or remove GST with the CGST/SGST/IGST split, make a quick bill, plan prices against MRP and check a GSTIN. Offline. |
 | 🧾 | [GST Invoice & Quotation Maker](https://apnipathshala.ai/apps/gst-invoice-maker/) | business | all | Make GST tax invoices, quotations, challans and receipts with CGST/SGST/IGST, HSN summary, UPI QR and PDF. Data stays on your device. |
 | 📝 | [Image to Text (OCR)](https://apnipathshala.ai/apps/image-to-text/) | business | all | Turn photos, screenshots and scanned PDFs into editable text in 12 Indian languages. Runs on your device: nothing is uploaded. |
+| 💼 | [Invoice & Bill Maker](https://apnipathshala.ai/apps/invoice-maker/) | business | all | Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open. |
 | 🔤 | [Kruti Dev - Unicode Converter](https://apnipathshala.ai/apps/krutidev-unicode/) | business | all | Convert Kruti Dev 010 typing to Unicode Hindi and back, for Hindi, Marathi and Sanskrit. Your text never leaves your device. |
 | 📊 | [Live Poll & Voting](https://apnipathshala.ai/apps/live-poll/) | business | all | Run a live poll on the big screen. People vote on phones with a code or QR, no account. Live bar chart, CSV. Free. |
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
@@ -131,6 +134,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🏷️ | [Sticker & Meme Maker](https://apnipathshala.ai/apps/sticker-meme-maker/) | marketing | all | Make a 512 × 512 WhatsApp-size sticker (PNG / WebP) or a bold-text meme from your own photo, in any language. Nothing is uploaded. |
 | ✒️ | [Stylish Text & Name Maker](https://apnipathshala.ai/apps/stylish-text/) | marketing | all | Type a name or a text once, see it in 40 styles, add a frame or symbols and copy it with one tap. |
 | 🔗 | [UTM Campaign Link Builder](https://apnipathshala.ai/apps/utm-link-builder/) | marketing | all | Tag links for GA4: see which WhatsApp status, Instagram post, ad or poster brought each visitor. Bulk links, CSV, QR, history. |
+| 📹 | [Video Cutter & Compressor](https://apnipathshala.ai/apps/video-cutter/) | marketing | all | Cut, split, shrink, crop or turn a video and save it without a watermark. Nothing is uploaded: the video stays on your device. |
 | 💬 | [WhatsApp Business Link Kit](https://apnipathshala.ai/apps/whatsapp-business-kit/) | marketing | all | Click-to-chat links, ready messages in 12 languages, payment reminders for a customer list and a website chat button. |
 | 🎬 | [YouTube Thumbnail Maker](https://apnipathshala.ai/apps/thumbnail-maker/) | marketing | all | Click-worthy YouTube thumbnails and Shorts covers with a big Hindi or regional headline, stickers and your photo, all on your device. |
 | 🎂 | [Age & Date Calculator](https://apnipathshala.ai/apps/age-date-calculator/) | everyday | all | Exact age on any date, exam/job age eligibility, days between dates, add working days, notice period and countdown. Works offline. |

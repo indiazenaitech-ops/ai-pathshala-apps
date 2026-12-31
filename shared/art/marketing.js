@@ -130,3 +130,16 @@ EDU_ART.add({
     }
   }
 });
+/* a strip of film between two handles: the handles come together, the chosen piece lifts out and plays, the scissors wait beside it */
+EDU_ART.add({ 'video-cutter': function (g) {
+  var u = g.loop(8), go = g.ease(Math.min(1, u / .28)), up = g.ease(Math.max(0, Math.min(1, (u - .34) / .16))), home = g.ease(Math.max(0, Math.min(1, (u - .86) / .12)));
+  go *= 1 - home; up *= 1 - home;
+  var a = g.mix(-.8, -.2, go), b = g.mix(.8, .5, go), y = .46, i, x, lift = -.84 * up, shut = u > .28 && u < .36 ? .5 - .5 * Math.cos((u - .28) / .08 * 6.2832) : 0;
+  g.box(0, y, 1.72, .56, .05, { w: .045, a: .75 });
+  for (i = 0; i < 8; i++) { x = -.735 + i * .21; g.box(x, y - .2, .09, .055, .015, { w: .02, a: .55, fill: .25 }).box(x, y + .2, .09, .055, .015, { w: .02, a: .55, fill: .25 }); }
+  g.box((a + b) / 2, y + lift, b - a, .56, .05, { hi: 1, w: .05, fill: .14 });
+  g.poly((a + b) / 2 - .09, y + lift - .13, (a + b) / 2 + .13, y + lift, (a + b) / 2 - .09, y + lift + .13, { hi: 1, w: .045, fill: .7 }, true);
+  [a, b].forEach(function (p) { g.line(p, y - .37 + lift, p, y + .37 + lift, { hi: 1, w: .07 }); g.disc(p, y - .37 + lift, .05, { hi: 1 }); });
+  g.at(-.62, -.42, .5, .8, function () { var o = g.mix(.42, .06, shut);
+    [1, -1].forEach(function (s) { g.at(0, 0, s * o, 1, function () { g.line(0, 0, .34, 0, { w: .05 }).line(0, 0, -.17, 0, { w: .045 }).ring(-.26, s * .06, .085, { w: .045 }); }); }); g.disc(0, 0, .035, {}); });
+} });

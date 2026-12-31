@@ -226,4 +226,8 @@ module.exports = {
   'savings-growth': 'Compound Interest Calculator with Monthly Deposits (Free)',
   'size-finder': 'Ring Size Chart, Shoe Size Chart and Online Ruler',
   'visiting-card-maker': 'Business Card Maker: Free, Print at Home, QR Code',
+  'grade-calculator': 'Final Grade Calculator: What You Need on the Final, GPA',
+  'invoice-maker': 'Invoice Generator: Free Invoice and Receipt Template, PDF',
+  'time-calculator': 'Time Calculator: Add Hours, Minutes and Seconds (Free)',
+  'video-cutter': 'Video Cutter and Compressor: Trim, Split, No Watermark',
 };
