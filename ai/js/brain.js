@@ -232,7 +232,7 @@ function sums(raw, L, now) {
   }
   const ex = s.replace(/^(what is|what's|whats|calculate|solve|how much is|kitna hota hai|kya hai)\s+/, '').replace(/\b(plus|jama)\b|जोड़?/g, '+').replace(/\bminus\b|घटा/g, '-').replace(/\b(times|multiplied by|into|guna)\b|गुणा/g, '*').replace(/\b(divided by|over)\b|भाग/g, '/').replace(/[x×]/g, '*').replace(/÷/g, '/')
     .replace(/\b(kitna hota hai|kitna hai|equals?|is)\b|कितना होता है|कितना है|क्या है|[=?]/g, ' ').trim();
-  if (/\d\s*[+\-*/^]\s*[\d(.]/.test(ex)) { const v = arithmetic(ex); if (v !== null && isFinite(v)) return { say: L.sum(ex.replace(/\s*([+\-*/^])\s*/g, ' $1 ').replace(/\*/g, '×').replace(/\//g, '÷'), num(v)), items: tool('scientific-calculator') }; if (v !== null) return { say: L.divZero, items: [] }; }
+  if (/\d\s*[+\-*/^]\s*[\d(.]/.test(ex)) { const v = arithmetic(ex); if (v !== null && isFinite(v)) return { say: L.sum(ex.replace(/\s*([+\-*/^])\s*/g, ' $1 ').replace(/\*/g, '×').replace(/\//g, '÷'), num(v)), items: tool(...(/\d\/\d+ ?[-+*] ?\d+\/\d/.test(ex) ? ['fraction-calculator'] : []), 'scientific-calculator') }; if (v !== null) return { say: L.divZero, items: [] }; }
   return null;
 }
 
@@ -439,7 +439,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = SITE 
       const chart = is(/\b(pahad[ae]|pahar[ae]|times tables?|multiplication (tables?|chart)|tables? (of )?\d+ (to|se) \d+|\d+ (to|se) \d+ (tak )?(ke |ki |ka )?tables?|tables? of \d{1,2}|tables chart|(the|hear|say) \d{1,2} table|\d{1,2} ka table|^\d{1,2} table(?=$| ((sun|bat|bol|dikh)a?o|read)\b))\b|पहाडे|पहाडा/) ? 'tables-1-to-20/' + (n >= 1 && n <= 20 ? '#t' + n : '')
         : is(/\b(bara?a?h?khadi|barakhari|kagunitha?|gunintham|guninthalu)\b|बारहखडी|बाराखडी/) ? 'barakhadi/'
         : is(/\b(varnamala|varnmala|(alphabets?|abcd?|a to z) chart|chart of (the )?(alphabets?|letters))\b|वर्णमाला/) ? 'alphabet/'
-        : !is(/ult[ia] ginti|उल्टी गिनती|bhool|भूल|jaap|\bjap|mantra|मंत्र|जाप|namaskar|नमस्कार|\byoga|योग|timer|टाइमर|मिनट|bolta rahe|बोलता रहे/) && is(/\b(ginti|(number|counting) (names?|chart|spellings?)|(numbers?|counting) (from )?1 (to|se) 100|1 (to|se) 100( tak)?( ki| ke)?( hindi)? (numbers?|counting|spellings?|names?))\b|गिनती/) ? 'numbers-1-to-100/'
+        : !is(/ult[ia] ginti|उल्टी गिनती|bhool|भूल|jaap|\bjap|mantra|मंत्र|जाप|namaskar|नमस्कार|\byoga|योग|timer|टाइमर|मिनट|bolta rahe|बोलता रहे/) && is(/\b(ginti|(number|counting) (names?|chart|spellings?)|(numbers?|counting) (from )?1 (to|se) 100|1 (to|se) (5|10)0( tak)?( ki| ke| in| mein)?( hindi)? (numbers?|counting|spellings?|names?|words|shabd\w*)|numbers? in words (chart|1 to|for))\b|गिनती/) ? 'numbers-1-to-100/'
         : is(/^(show |open |see )?(me )?(the )?(printable )?(wall )?charts?$|^चार्ट( दिखाओ)?$/) ? ''
         /* "fruits name in hindi", "फलों के नाम", "body parts chart" */
         : is(/\b(names?|naam|chart|in (hindi|english)|with pictures?)\b|नाम|चार्ट/) && !is(/\b(make|maker|list|bill|price|picker|badge|slips?|domain|file|business|my|your|baby|place|jagah|sthan)\b|बनाओ|मेरा|आपका|तुम्हारा|जगह|स्थान/) ? ([
