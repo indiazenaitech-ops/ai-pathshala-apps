@@ -83,6 +83,15 @@ const DESC = {
   'savings-growth': 'See savings grow with a starting amount, monthly deposits and daily, monthly or yearly compounding. Compare up to three interest rates.',
   'size-finder': 'Ring and shoe sizes in US, UK and EU from a finger or a foot, on a screen set to real size, plus a chart to print and an online ruler.',
   'visiting-card-maker': 'Design a business card with a logo and a QR code, front and back, and print ten on a Letter or A4 sheet or save it as a picture.',
+  'ai-dictionary': '120 words about AI in plain English, each with an everyday example. Look one up, learn with flashcards, take the quiz, print the list.',
+  'cash-counter': 'Count bills, coins and coin rolls. See the total, take off the starting cash, plan the bank deposit and print the count sheet.',
+  'data-cleaning-lab': 'Fix a messy CSV list: spaces, duplicates, mixed dates, phone numbers and amounts. Save the steps and run them again next month.',
+  'emergency-card': 'Print a wallet card for adults, children and older people, with a lock screen picture and a phone list for the fridge. Letter or A4.',
+  'lesson-plan-maker': 'Write a lesson plan in a standard, 5E or weekly format with your own standards, then print it on one page, Letter or A4.',
+  'marks-report-card': 'Enter scores once and print a report card for every student, with your own grade scale, terms and comments. Letter or A4.',
+  'phishing-spotter': '24 texts, emails and chats: real, or a scam? Every answer shows the warning signs. Play alone or as a group, and print the safety rules.',
+  'whatsapp-business-kit': 'Make a chat link with your message inside, ready texts in 10 languages, reminders for a list and a chat button for your website.',
+  'workplace-scam-drill': '24 office situations, real or scam: fake boss, new bank details, cloned voice, sign-in requests. With team quiz, posters and certificate.',
 };
 /* the categories in the order of the start page */
 const CATS = ['everyday', 'business', 'games', 'team', 'study-skills', 'learn-ai', 'math', 'science', 'coding', 'data', 'languages', 'teacher-tools', 'marketing', 'digital-safety'];
@@ -126,7 +135,16 @@ const TAGS = {
   'rent-receipt-maker': 'rent receipt|rent receipt template|rental receipt|landlord receipt|tenant|proof of rent|late fee|security deposit receipt|printable rent receipt',
   'size-finder': 'ring size|ring sizer|ring size chart|shoe size|shoe size chart|shoe size converter|us to eu shoe size|uk shoe size|online ruler|actual size ruler|bangle size',
   'visiting-card-maker': 'business card|business card maker|business card template|printable business cards|qr code business card|vcard|contact card|avery 8371',
-  'prompt-builder': 'ai prompt generator|prompt generator|prompt builder|chatgpt prompts|gemini prompts|claude prompts|prompt template|email prompt|resume prompt|write a better prompt'
+  'prompt-builder': 'ai prompt generator|prompt generator|prompt builder|chatgpt prompts|gemini prompts|claude prompts|prompt template|email prompt|resume prompt|write a better prompt',
+  'ai-dictionary': 'ai glossary|ai terms|ai dictionary|ai vocabulary|ai definitions|ai terminology|machine learning terms|generative ai terms|what is an llm|ai flashcards|ai for beginners|ai buzzwords',
+  'cash-counter': 'cash drawer counter|cash register count|till count sheet|money counter|bill counter|coin counter|coin roll calculator|end of day cash count|cash up|opening float|bank deposit|petty cash',
+  'data-cleaning-lab': 'clean csv|data cleaning|remove duplicates|fix dates|phone number format|csv cleaner|trim spaces|messy data|spreadsheet|mailing list|decimal comma|data quality',
+  'emergency-card': 'emergency contact card|medical id card|wallet card|ice card|allergy card|emergency phone list|babysitter emergency sheet|school bag card|senior emergency card|lock screen medical info|blood type card|travel emergency card',
+  'lesson-plan-maker': 'lesson plan|lesson plan template|5e lesson plan|weekly lesson plan|teacher planner|learning objectives|bloom\'s taxonomy|standards|printable|elementary|substitute teacher',
+  'marks-report-card': 'report card|report card template|homeschool report card|progress report|grade book|letter grades|grading scale|report card comments|standards based grading|printable|teacher|class average',
+  'phishing-spotter': 'scam quiz|phishing quiz|phishing test|scam or not|fake text message|phishing examples|scam awareness|online safety quiz|hi mum scam|parcel scam|fraud quiz|internet safety for seniors',
+  'whatsapp-business-kit': 'whatsapp link generator|wa.me link|click to chat link|whatsapp link with message|chat button for website|payment reminder message|appointment reminder text|order confirmation message|message templates|link in bio|customer messages',
+  'workplace-scam-drill': 'phishing quiz for employees|phishing training|security awareness training|cyber security quiz|phishing examples|ceo fraud|invoice fraud|business email compromise|gift card scam|team quiz|certificate|security posters',
 };
 /* the search words of a tool outside India: its own list, or the English ones of meta.json */
 const tagsOf = a => (TAGS[a.slug] ? TAGS[a.slug].split('|') : (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)));

@@ -107,4 +107,95 @@ module.exports = async function ({ page, expect, t }) {
   await page.click('#tab-drill');
   await page.waitForSelector('#finalScore', { timeout: 5000 });
   expect((await page.textContent('#finalScore')).replace(/\s/g, '') === `${N - 1}/${N}`, 'results kept after reload');
+
+  // --- outside India: 24 other scenarios, own lines and official addresses on the posters, Letter where people print on it; India and its results stay as they are ---
+  const BY = require('../world/regions.js').BY, P = 'edu.workplace-scam-drill.';
+  const INDIAN = /\b(OTP|UPI|KYC|GSTIN?|TDS|PAN|1930|SMS|lakh|crore|Aadhaar|DPDP|Diwali|e-challan|digital arrest|pen drive|gov\.in|nic\.in|rupee)\b|\u20b9|\+91/i;
+  const saved = () => page.evaluate((p) => JSON.stringify(Object.keys(localStorage).filter((k) => k.indexOf(p) === 0 && k.indexOf(p + 'w_') !== 0).sort().map((k) => [k, localStorage[k]])), P);
+  // the last @page rule for sheets and for the certificate, as the browser reads them
+  const pages = () => page.evaluate(() => { const o = {}; const walk = (l) => { for (const r of l) { if (r.type === 6) o[r.selectorText || ''] = r.style.getPropertyValue('size'); else if (r.cssRules) walk(r.cssRules); } }; for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (x) {} } return o; });
+  const shown = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related, .edu-foot').forEach((e) => e.remove()); return c.textContent; });
+  let at = await pages();
+  expect(/a4/i.test(at['']) && /a4 landscape/i.test(at.cert) && !(await page.$('.paper-field')) && !(await page.$('.own-card')), 'India: A4, no choice of paper, no own lines');
+  await page.click('#tab-todo');
+  expect(await page.isVisible('.hl-big') && (await page.textContent('.helpline')).includes('sancharsaathi.gov.in'), 'India: its helplines');
+  await page.click('#tab-drill');
+  const india = await saved();
+  const visit = async (c) => { await page.evaluate((r) => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await page.waitForSelector('.own-card', { state: 'attached' }); };
+  const all = () => page.evaluate(() => window.DRILL_DATA.map((d) => Object.assign({ d }, window.APP_CONTENT.en.scenarios[d.id])));
+  await visit('US');
+  expect((await page.textContent('.edu-title')).includes('Phishing Quiz for Employees'), 'US: its name');
+  const list = await all();
+  expect(list.length === 24 && list.filter((x) => x.d.scam).length === 17, 'US: 24 scenarios, 17 of them scams');
+  for (const x of list) {
+    const txt = [x.title, x.ctx, x.who, x.subject, x.text.replace(/\[\[\w+\|/g, ''), x.why, x.todo, x.d.from, x.d.to].join(' ');
+    expect(x.title && x.ctx && x.text && x.why && x.todo && !/undefined|NaN/.test(txt), x.d.id + ' is complete');
+    expect(!INDIAN.test(txt), x.d.id + ': nothing Indian: ' + (txt.match(INDIAN) || ''));
+    // no address that could exist, no number that could be called
+    expect(!/\b[a-z0-9-]+\.(?!example\b)(com|net|org|xyz|top|info|link|site|online|io|co|us|uk|de|gov)\b/i.test(txt), x.d.id + ': only .example addresses');
+    expect(!(txt.match(/\+[\dX][\dX ]{6,}/g) || []).some((q) => !/XXX XXX/.test(q)), x.d.id + ': numbers are masked');
+    expect(x.d.scam ? /\[\[(?!ok)/.test(x.text) : /\[\[ok\|/.test(x.text) && !/\[\[(?!ok)/.test(x.text) && !x.d.senderFlag, x.d.id + ': its signs are marked');
+  }
+  const flags = [...new Set(list.flatMap((x) => [...x.text.matchAll(/\[\[(\w+)\|/g)].map((q) => q[1])))];
+  for (const f of flags) expect((await page.evaluate((k) => [EDU.t('flag_' + k), EDU.t('fdesc_' + k)], f)).every((v) => v && !/^f(lag|desc)_/.test(v)), 'the red flag "' + f + '" is explained');
+  const scam = Object.fromEntries(list.map((x) => [x.d.id, x.d.scam]));
+  for (let i = 0; i < 24; i++) {
+    const id = await page.getAttribute('#card', 'data-id');
+    await page.click(scam[id] ? '#ansScam' : '#ansSafe');
+    await page.waitForSelector('#verdict');
+    const txt = await shown();
+    expect((await page.getAttribute('#verdict', 'data-right')) === '1' && !INDIAN.test(txt), 'US: ' + id + ' answered, nothing Indian on the page: ' + (txt.match(INDIAN) || ''));
+    if (scam[id]) expect((await page.$$('#flagList li')).length === (list.find((x) => x.d.id === id).text.match(/\[\[/g).length + (list.find((x) => x.d.id === id).d.senderFlag && !/\[\[sender/.test(list.find((x) => x.d.id === id).text) ? 1 : 0)) || (await page.$$('#flagList li')).length >= 2, 'US: ' + id + ' lists its red flags');
+    // the last answer in an evening when the day in UTC is already tomorrow: the certificate needs the visitor's own day
+    if (i === 23) await page.evaluate(() => { const h = new Date().getUTCHours() + 1; window.realOffset = Date.prototype.getTimezoneOffset; Date.prototype.getTimezoneOffset = () => h * 60; });
+    await page.click('#next');
+  }
+  expect((await page.textContent('#finalScore')).replace(/\s/g, '') === '24/24', 'US: 24 of 24');
+  const day = await page.evaluate((p) => { Date.prototype.getTimezoneOffset = window.realOffset; return [JSON.parse(localStorage.getItem(p + 'w_lastResult')).date, new Date(Date.now() - 864e5).toISOString().slice(0, 10)]; }, P);
+  expect(day[0] === day[1], 'US: the certificate has the day of the visitor, got ' + day.join(' instead of '));
+  at = await pages();
+  expect(/letter/i.test(at['']) && /letter/i.test(at.cert), 'US: Letter for posters and certificate: ' + JSON.stringify(at));
+  await page.click('#getCert');
+  await page.fill('#certName', 'Emma Baker');
+  expect(/Emma Baker/.test(await page.textContent('#cert')) && /24/.test(await page.textContent('#cert')) && !INDIAN.test(await page.textContent('#cert')), 'US: the certificate');
+  const ratio = await page.evaluate(() => { const r = document.querySelector('#cert').getBoundingClientRect(); return r.width / r.height; });
+  expect(Math.abs(ratio - 279.4 / 215.9) < 0.02, 'US: the certificate has the shape of Letter paper, got ' + ratio.toFixed(3));
+  await page.click('#tab-todo');
+  expect((await page.textContent('.helpline')).includes('ic3.gov') && !(await page.$('#own-report')) && !(await page.$('#poster [data-in]')), 'US: the official addresses to report to');
+  await page.fill('#own-it', 'Help desk, room 12');
+  expect((await page.$$eval('#acts .own-line', (a) => a.filter((e) => e.textContent === 'Help desk, room 12').length)) === 6, 'the own line stands on all six posters');
+  // a long address without a space must stay inside the frame, or the browser shrinks the whole sheet
+  await page.fill('#own-it', 'it-security-helpdesk@a-subsidiary-with-a-long-name.example');
+  await page.evaluate(() => document.querySelector('#app').setAttribute('data-print', 'posters')); await page.emulateMedia({ media: 'print' });
+  const wide = await page.$$eval('#acts .act', (a) => a.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+  await page.emulateMedia({ media: null }); await page.evaluate(() => document.querySelector('#app').removeAttribute('data-print'));
+  expect(wide === 0, 'a long address stays inside the poster, too wide: ' + wide);
+  await page.fill('#own-it', 'Help desk, room 12');
+  await page.click('#panel-todo .seg-paper [data-v="a4"]');
+  at = await pages();
+  expect(/a4/i.test(at['']) && /a4/i.test(at.cert), 'A4 can be chosen');
+  await page.click('#tab-team');
+  expect((await page.$$eval('[data-count]', (a) => a.map((e) => e.dataset.count))).join() === '6,10,24', 'US: a team quiz of 6, 10 or 24');
+  await visit('GB');
+  const gb = (await all()).map((x) => [x.title, x.ctx, x.text].join(' ')).join(' ');
+  expect(/\u00a3/.test(gb) && /car park/.test(gb) && /P60/.test(gb) && !/\$|parking garage|W-2/.test(gb), 'United Kingdom: pounds, car park, P60');
+  await page.click('#tab-todo');
+  expect((await page.textContent('.helpline')).includes('reportfraud.police.uk') && (await page.textContent('.helpline')).includes('Northern Ireland') && (await page.textContent('.helpline')).includes('Help desk, room 12'), 'United Kingdom: its own address, the own line is kept');
+  await page.evaluate((p) => localStorage.removeItem(p + 'w_paper'), P);
+  await visit('JP');
+  at = await pages();
+  expect(/a4/i.test(at['']) && !!(await page.$('#own-report')) && (await page.textContent('.own-card')).includes('Japan') && (await all()).some((x) => x.text.includes('\u00a5')), 'Japan: A4, yen, and people write themselves where to report');
+  // where to report belongs to one country: it must not stand under the name of another
+  await page.click('#tab-todo'); await page.fill('#own-report', '<b>Japan line 12</b>');
+  expect((await page.textContent('.helpline')).includes('<b>Japan line 12</b>'), 'Japan: the own line to report to, shown as plain text');
+  await visit('FR');
+  expect((await page.inputValue('#own-report')) === '' && !(await page.textContent('.helpline')).includes('Japan') && (await page.textContent('.helpline')).includes('Help desk, room 12'), 'France: the line written for Japan is gone, the IT desk is kept');
+  await visit('JP');
+  expect((await page.inputValue('#own-report')) === '<b>Japan line 12</b>', 'Japan again: its line is back');
+  await visit('CA');
+  const ca = (await all()).map((x) => [x.title, x.ctx, x.subject, x.text, x.todo].join(' ')).join(' ');
+  expect(/elevator/.test(ca) && /favour/.test(ca) && !/\blift\b|Organiser|\bparcel\b/.test(ca), 'Canada: elevator, package, favour');
+  await page.evaluate(() => localStorage.removeItem('edu.region'));
+  await page.reload(); await page.waitForSelector('#tab-drill');
+  expect(await saved() === india && (await page.evaluate(() => window.DRILL_DATA.length)) === 32, 'back in India: 32 scenarios, results untouched');
 };

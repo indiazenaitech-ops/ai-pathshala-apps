@@ -147,6 +147,12 @@
     .hl-num { display: flex; align-items: center; gap: 10px; }
     .hl-big { font-size: 2.6rem; font-weight: 900; color: var(--danger); letter-spacing: 2px; line-height: 1; font-variant-numeric: tabular-nums; }
     .hl-web a { font-weight: 800; font-size: 1.25rem; }
+    /* outside India (app.js, posterAbroad) */
+    .own-card { margin-bottom: 16px; } .own-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; align-items: end; } .own-lines .field { margin: 0; }
+    .hl-steps { margin: 0 0 10px; padding-inline-start: 22px; } .hl-steps li { margin: 3px 0; }
+    .hl-own { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 22px; }
+    .hl-own li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; } .hl-own a, .hl-own strong { font-weight: 800; overflow-wrap: anywhere; } .hl-own .blank { flex: 1 1 130px; border-bottom: 2px dotted currentColor; height: 1.5em; }
+    #own-checked { margin-top: 8px; }
     .poster-foot { margin-top: 12px; text-align: center; color: var(--muted); font-size: .85rem; }
 
     /* Urdu Nastaliq needs taller lines */
@@ -182,7 +188,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/phishing-spotter/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/phishing-spotter/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/phishing-spotter/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/phishing-spotter/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/phishing-spotter/">
@@ -194,7 +201,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/phishing-spotter/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/phishing-spotter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/phishing-spotter/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/phishing-spotter/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/phishing-spotter/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/phishing-spotter/","hi":"https://apnipathshala.ai/hi/apps/phishing-spotter/","bn":"https://apnipathshala.ai/bn/apps/phishing-spotter/","mr":"https://apnipathshala.ai/mr/apps/phishing-spotter/","gu":"https://apnipathshala.ai/gu/apps/phishing-spotter/","pa":"https://apnipathshala.ai/pa/apps/phishing-spotter/","or":"https://apnipathshala.ai/or/apps/phishing-spotter/","ta":"https://apnipathshala.ai/ta/apps/phishing-spotter/","te":"https://apnipathshala.ai/te/apps/phishing-spotter/","kn":"https://apnipathshala.ai/kn/apps/phishing-spotter/","ml":"https://apnipathshala.ai/ml/apps/phishing-spotter/","ur":"https://apnipathshala.ai/ur/apps/phishing-spotter/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -253,12 +260,12 @@
         </ol>
         <div class="helpline">
           <h3 data-i18n="help_title">Cyber fraud? Act fast</h3>
-          <div class="hl-grid">
+          <div class="hl-grid" data-in>
             <div class="hl-num"><span class="hl-big" dir="ltr">1930</span><span data-i18n="helpline_name">National Cyber Crime Helpline (free call)</span></div>
             <div class="hl-web"><span data-i18n="help_web">Report online:</span> <a class="no-i18n" dir="ltr" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div>
           </div>
-          <p class="mb0" data-i18n="help_fast">Report in the first few hours: the bank may still be able to stop the money.</p>
-          <p class="small mb0" style="margin-top:6px"><span data-i18n="help_chakshu">Got a suspicious call, SMS or WhatsApp but lost no money? Report it on Sanchar Saathi (Chakshu):</span> <a class="no-i18n" dir="ltr" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener">sancharsaathi.gov.in</a></p>
+          <p class="mb0" data-in data-i18n="help_fast">Report in the first few hours: the bank may still be able to stop the money.</p>
+          <p class="small mb0" data-in style="margin-top:6px"><span data-i18n="help_chakshu">Got a suspicious call, SMS or WhatsApp but lost no money? Report it on Sanchar Saathi (Chakshu):</span> <a class="no-i18n" dir="ltr" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener">sancharsaathi.gov.in</a></p>
         </div>
         <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title">Spot the Scam</span></div>
       </article>
@@ -289,7 +296,7 @@
   <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>
-      <li><a href="../workplace-scam-drill/"><span class="ic i3d" aria-hidden="true" data-emoji="🛡️"><img src="../../shared/img/app3d/workplace-scam-drill.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Workplace Scam &amp; Cyber Drill</span></a></li>
+      <li><a href="../workplace-scam-drill/"><span class="ic i3d" aria-hidden="true" data-emoji="🛡️"><img src="../../shared/img/app3d/workplace-scam-drill.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Phishing Quiz for Employees">Workplace Scam &amp; Cyber Drill</span></a></li>
       <li><a href="../fake-news-detective/"><span class="ic i3d" aria-hidden="true" data-emoji="🕵️"><img src="../../shared/img/app3d/fake-news-detective.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Fake News Detective</span></a></li>
       <li><a href="../password-checker/"><span class="ic i3d" aria-hidden="true" data-emoji="🔐"><img src="../../shared/img/app3d/password-checker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Password Generator &amp; Checker">Password Strength Lab</span></a></li>
       <li><a href="../qr-barcode-scanner/"><span class="ic i3d" aria-hidden="true" data-emoji="📷"><img src="../../shared/img/app3d/qr-barcode-scanner.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>QR &amp; Barcode Scanner</span></a></li>
@@ -304,6 +311,7 @@
   <script src="strings.js"></script>
   <script src="data.js"></script>
   <script src="content.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

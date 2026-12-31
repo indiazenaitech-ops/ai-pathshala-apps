@@ -25,6 +25,14 @@
       --wa-head: #202c33; --wa-link: #53bdeb; --wa-code: rgba(255, 255, 255, .09); --wa-quote: #8696a0; --wa-ph: #5c4813; --wa-ph-ink: #ffe7a3;
     }
 
+    /* outside India: our own colours, not those of the brand */
+    :root[data-region] {
+      --wa-wall: var(--surface-2); --wa-dot: transparent; --wa-out: color-mix(in srgb, var(--holo, var(--primary)) 16%, var(--surface)); --wa-ink: var(--text); --wa-meta: var(--muted);
+      --wa-link: var(--text); --wa-tick: var(--muted);
+    }
+    :root[data-region] .wa-head { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); }
+    :root[data-region] .wa-avatar { background: var(--surface-2); color: var(--muted); }
+
     .privacy { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; }
     .privacy .ic { flex: none; }
 
@@ -258,7 +266,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/whatsapp-business-kit/">
@@ -270,7 +279,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/whatsapp-business-kit/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/whatsapp-business-kit/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/whatsapp-business-kit/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/whatsapp-business-kit/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/whatsapp-business-kit/","hi":"https://apnipathshala.ai/hi/apps/whatsapp-business-kit/","bn":"https://apnipathshala.ai/bn/apps/whatsapp-business-kit/","mr":"https://apnipathshala.ai/mr/apps/whatsapp-business-kit/","gu":"https://apnipathshala.ai/gu/apps/whatsapp-business-kit/","pa":"https://apnipathshala.ai/pa/apps/whatsapp-business-kit/","or":"https://apnipathshala.ai/or/apps/whatsapp-business-kit/","ta":"https://apnipathshala.ai/ta/apps/whatsapp-business-kit/","te":"https://apnipathshala.ai/te/apps/whatsapp-business-kit/","kn":"https://apnipathshala.ai/kn/apps/whatsapp-business-kit/","ml":"https://apnipathshala.ai/ml/apps/whatsapp-business-kit/","ur":"https://apnipathshala.ai/ur/apps/whatsapp-business-kit/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -360,7 +369,7 @@
             <label class="field"><span data-i18n="f_amount">Amount (₹)</span><input id="f-amount" type="text" inputmode="decimal" dir="ltr" maxlength="20" autocomplete="off" class="no-i18n" placeholder="1250"></label>
             <label class="field"><span data-i18n="f_date">Date or time</span><input id="f-date" type="text" dir="auto" maxlength="60" autocomplete="off" data-i18n-placeholder="f_date_ph"></label>
             <label class="field"><span data-i18n="f_shop">Your shop or business name</span><input id="f-shop" type="text" dir="auto" maxlength="80" autocomplete="organization"></label>
-            <label class="field"><span data-i18n="f_upi">Your UPI ID</span><input id="f-upi" type="text" dir="ltr" maxlength="60" autocomplete="off" spellcheck="false" class="no-i18n" placeholder="name@okaxis"></label>
+            <label class="field" data-in><span data-i18n="f_upi">Your UPI ID</span><input id="f-upi" type="text" dir="ltr" maxlength="60" autocomplete="off" spellcheck="false" class="no-i18n" placeholder="name@okaxis"></label>
             <label class="field"><span data-i18n="f_link">Website, catalogue or review link</span><input id="f-link" type="url" dir="ltr" maxlength="500" autocomplete="url" spellcheck="false" class="no-i18n" placeholder="https://…"></label>
           </div>
         </div>
@@ -595,6 +604,7 @@
   <script src="../../shared/edu.js"></script>
   <script src="strings.js"></script>
   <script src="content.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

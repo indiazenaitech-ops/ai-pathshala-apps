@@ -1,11 +1,13 @@
 /* Workplace Scam & Cyber Drill: cyber-safety training for adults at work.
    Facts per scenario: data.js (window.DRILL_DATA). Words in 12 languages: content.js (window.APP_CONTENT).
    In message texts, [[code|words]] marks a red flag (or a safe sign when code is "ok").
-   Everything stays on the device: EDU.store only, no server, no employee tracking. */
+   Everything stays on the device: EDU.store only, no server, no employee tracking.
+   Outside India (EDU.abroad): 24 other scenarios, own lines on the posters and Letter or A4 from world.js (W), and saved data of its own. */
 (function () {
   'use strict';
   var SLUG = 'workplace-scam-drill';
-  var store = EDU.store(SLUG);
+  var W = window.DRILL_WORLD || null;
+  var store = W ? apart(EDU.store(SLUG)) : EDU.store(SLUG);
   var DATA = window.DRILL_DATA || [];
   var BY_ID = {};
   DATA.forEach(function (d) { BY_ID[d.id] = d; });
@@ -15,6 +17,7 @@
   var MARK = /\[\[(\w+)\|([^\]]*)\]\]/g;
   var SENT_END = /[.!?।۔؟]+(?=\s|$)/g;
   var URL_RE = /((?:[a-z0-9-]+\.)+example\.(?:com|net|org)(?:\/[\w\-./?=&]*)?)/gi;
+  if (W) { URL_RE = W.url; Object.assign(CH_ICON, W.ch); }
 
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
   var $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t;
@@ -68,6 +71,8 @@
   }
   function hasLetters(s) { return /\p{L}/u.test(s); }
   function n(x) { return EDU.fmt(x); }
+  /* the results of a visitor abroad stand apart from those of the Indian scenarios */
+  function apart(s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; }
   function pct(a, b) { return b ? Math.round(a * 100 / b) : 0; }
 
   /* Fake links never open; they stay left-to-right inside Urdu text. */
@@ -274,10 +279,12 @@
     return { found: found, total: total };
   }
   function answeredCount() { return Object.keys(drill.answers).length; }
+  /* the visitor's own day: in the American evening the day in UTC is already tomorrow */
+  function localDay() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   /* result of the last finished drill, used by the certificate */
   function saveResult() {
     var ft = flagTotals();
-    store.set('lastResult', { score: drillScore(), n: DATA.length, found: ft.found, total: ft.total, date: new Date().toISOString().slice(0, 10) });
+    store.set('lastResult', { score: drillScore(), n: DATA.length, found: ft.found, total: ft.total, date: localDay() });
   }
 
   var liveMarks = new Set();      // marks of the current, unanswered scenario
@@ -683,6 +690,52 @@
   }
   $('#printCert').addEventListener('click', function () { doPrint('cert'); });
   $('#goDrill').addEventListener('click', function () { showTab('drill'); window.scrollTo(0, 0); });
+
+  /* ---------------- outside India: own lines on the posters, paper ---------------- */
+  if (W) abroadParts();
+  function abroadParts() {
+    var vars = { country: EDU.region.n }, rule = document.head.appendChild(el('style')), segs = [];
+    var paper = W.papers[store.get('paper', '')] ? store.get('paper', '') : W.paper;
+    function setPaper() {
+      var p = W.papers[paper], w = p[0], h = p[1];
+      rule.textContent = '@page { size: ' + p[2] + '; margin: 12mm; } @page cert { size: ' + p[2] + ' landscape; margin: 0; } .cert { aspect-ratio: ' + w + ' / ' + h + '; }'
+        + ' @media print { #app[data-print="cert"] .cert { --u: ' + (w / 100) + 'mm; width: ' + w + 'mm; height: ' + h + 'mm; } #app[data-print="posters"] .act { min-height: ' + (w - 57) + 'mm; } }';
+      segs.forEach(function (s) { $$('button', s).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === paper ? 'true' : 'false'); }); });
+    }
+    function paperField() {
+      var s = el('div', { class: 'seg seg-paper', role: 'group', 'aria-label': t('w_paper') }, Object.keys(W.papers).map(function (id) {
+        return el('button', { type: 'button', class: 'no-i18n', 'data-v': id, text: W.papers[id][3], onclick: function () { paper = id; store.set('paper', id); setPaper(); } });
+      }));
+      segs.push(s);
+      return el('div', { class: 'field paper-field' }, el('span', { text: t('w_paper') }), s);
+    }
+    var lines = [['it', 'w_it'], ['bank', 'w_bank']]; if (!W.report) lines.push(['report', 'w_report']);
+    /* where to report belongs to the country: what was written for one must not stand on the poster of another */
+    function key(k) { return 'own_' + k + (k === 'report' ? '_' + EDU.region.c : ''); }
+    function own(k) { return String(store.get(key(k), '') || '').trim(); }
+    function line(k) { return own(k) ? el('strong', { class: 'no-i18n own-line', text: own(k) }) : el('span', { class: 'own-line blank', 'aria-hidden': 'true' }); }
+    var fields = el('div', { class: 'cert-form' }, lines.map(function (l) {
+      var i = el('input', { type: 'text', id: 'own-' + l[0], class: 'no-i18n', maxlength: '60', autocomplete: 'off', value: own(l[0]) });
+      i.addEventListener('input', function () { if (i.value.trim()) store.set(key(l[0]), i.value.trim()); else store.remove(key(l[0])); draw(); });
+      return el('label', { class: 'field' }, el('span', { text: t(l[1] + '_f', vars) }), i);
+    }));
+    var grid = $('#poster .hl-grid'), rows = [];
+    $$('[data-in]', grid).forEach(function (e) { e.remove(); });
+    function draw() {
+      rows.forEach(function (e) { e.remove(); }); rows = [];
+      function row(icon, p) { rows.push(el('span', { class: 'hl-ic', 'aria-hidden': 'true', text: icon }), p); }
+      row('🏦', el('p', { class: 'own-row' }, el('span', { text: t('w_bank') }), line('bank')));
+      row('🧑‍💻', el('p', { class: 'own-row' }, el('span', { text: t('w_it') }), line('it')));
+      if (W.report) W.report.forEach(function (x) { row('🌐', el('p', { class: 'no-i18n' }, el('a', { class: 'hl-web', dir: 'ltr', href: x[1], target: '_blank', rel: 'noopener', html: x[0].replace(/\./g, '.<wbr>') }), el('br'), x[2])); });
+      else row('🌐', el('p', { class: 'own-row' }, el('span', { text: t('w_report', vars) }), line('report')));
+      rows.forEach(function (e) { grid.appendChild(e); });
+      $$('#acts .p-foot').forEach(function (f) { var o = $('.own-line', f); if (o) o.remove(); f.firstElementChild.after(line('it')); });
+    }
+    if (W.report) $('#poster .helpline').appendChild(el('p', { class: 'tiny muted mb0', id: 'own-checked', text: t('w_checked', { date: W.checked }) }));
+    $('#poster').before(el('div', { class: 'card no-print own-card' }, el('h3', { text: t('w_own_t') }), el('p', { class: 'muted', text: t('w_own_d') }), fields, paperField()));
+    $('#printCert').parentNode.before(paperField());
+    setPaper(); draw();
+  }
 
   /* ---------------- render everything ---------------- */
   function renderAll() {

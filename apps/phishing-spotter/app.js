@@ -1,10 +1,12 @@
 /* Spot the Scam: a cyber-safety game with Indian SMS / WhatsApp / email / call messages.
    Structure of messages: data.js (window.SPOT_MSGS). Words in 12 languages: content.js (window.APP_CONTENT).
-   In message texts, [[code|words]] marks a red flag (or a safe sign when code is "ok"). */
+   In message texts, [[code|words]] marks a red flag (or a safe sign when code is "ok").
+   Outside India (EDU.abroad): 24 other messages, paper and help lines from world.js (W), and saved data of its own. */
 (function () {
   'use strict';
   var SLUG = 'phishing-spotter';
-  var store = EDU.store(SLUG);
+  var W = window.SPOT_WORLD || null;
+  var store = W ? apart(EDU.store(SLUG)) : EDU.store(SLUG);
   var MSGS = window.SPOT_MSGS || [];
   var BY_ID = {};
   MSGS.forEach(function (m) { BY_ID[m.id] = m; });
@@ -14,6 +16,8 @@
   /* Group 1: a web address (shown as an inert fake link). Group 2: a masked phone number such as
      "98301 XXXXX", kept left-to-right so it does not turn into "XXXXX 98301" inside Urdu text. */
   var TOKEN_RE = /((?:[a-z0-9-]+\.)+(?:xyz|top|net|com|org|in|info|link|site|online)(?:\/[\w\-./?=&]*)?)|((?:\+\d{1,3} )?\d{4,5} X{4,6})/gi;
+  var LENS = [8, 16], GROUP = W ? '👥' : '🏫';
+  if (W) { TOKEN_RE = W.token; LENS = W.lens; Object.assign(FLAG_ICON, W.flags); Object.assign(CH_ICON, W.ch); }
 
   EDU.init({ slug: SLUG, title: 'app_title' });
   var $ = EDU.$, el = EDU.el, t = EDU.t;
@@ -44,6 +48,8 @@
     return list;
   }
   function n(x) { return EDU.fmt(x); }
+  /* the scores of a visitor abroad stand apart from those of the Indian messages */
+  function apart(s) { return { get: function (k, d) { return s.get('w_' + k, d); }, set: function (k, v) { return s.set('w_' + k, v); }, remove: function (k) { return s.remove('w_' + k); } }; }
 
   /* Toasts appended to <body> are invisible while an element is full screen, so in full screen
      the class panel's own copy of the message is shown instead. */
@@ -190,7 +196,7 @@
   /* ---------------- solo game ---------------- */
   var view = 'start';           // start | game | results
   var lenPref = store.get('len', 8);
-  if ([8, 16].indexOf(lenPref) < 0) lenPref = 8;
+  if (LENS.indexOf(lenPref) < 0) lenPref = 8;
   var game = loadGame();
   var lastGame = null;
 
@@ -275,7 +281,7 @@
     root.innerHTML = '';
     var best = getBest(), bestStreak = getNum('bestStreak'), played = getNum('played');
     var seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('len_label') });
-    [8, 16].forEach(function (len) {
+    LENS.forEach(function (len) {
       seg.appendChild(el('button', { type: 'button', id: 'len-' + len, 'aria-pressed': lenPref === len ? 'true' : 'false', text: t('len_n', { n: n(len) }),
         onclick: function () { lenPref = len; store.set('len', len); renderStart(); } }));
     });
@@ -297,7 +303,7 @@
       el('div', { class: 'row spread' },
         el('span', { class: 'tiny muted', text: '🔒 ' + t('saved_local') }),
         el('button', { type: 'button', class: 'btn btn-sm btn-ghost', id: 'reset-scores', onclick: resetScores }, '↺ ', el('span', { text: t('reset_scores') }))));
-    var demo = BY_ID.kyc || MSGS[0];
+    var demo = BY_ID[W ? W.demo : 'kyc'] || MSGS[0];
     var right = el('div', null, phone(demo, { id: 'preview-phone', warn: true }), el('p', { class: 'preview-cap', text: t('preview_q') }));
     root.appendChild(el('div', { class: 'card hero' }, left, right));
   }
@@ -452,7 +458,7 @@
   var cls = loadCls();
   function classStart() {
     EDU.stopSpeaking();
-    cls = { ids: EDU.shuffle(MSGS).map(function (m) { return m.id; }), idx: 0, votes: { safe: 0, scam: 0 }, revealed: false, results: [] };
+    cls = { ids: W ? pickIds(W.group) : EDU.shuffle(MSGS).map(function (m) { return m.id; }), idx: 0, votes: { safe: 0, scam: 0 }, revealed: false, results: [] };
     saveCls();
     renderClass();
   }
@@ -468,9 +474,9 @@
         card.appendChild(el('div', { class: 'big-number', id: 'class-final', dir: 'ltr', text: n(sc) + '/' + n(cls.ids.length) }));
         card.appendChild(el('p', { text: t('class_summary', { score: n(sc), n: n(cls.ids.length) }) }));
       } else {
-        card.appendChild(el('h2', { class: 'mb0', text: '🏫 ' + t('class_title') }));
+        card.appendChild(el('h2', { class: 'mb0', text: GROUP + ' ' + t('class_title') }));
         card.appendChild(el('p', { class: 'mb0', text: t('class_desc') }));
-        card.appendChild(el('p', { class: 'mb0 muted', text: t('class_desc2', { n: n(MSGS.length) }) }));
+        card.appendChild(el('p', { class: 'mb0 muted', text: t('class_desc2', { n: n(W ? W.group : MSGS.length) }) }));
       }
       card.appendChild(el('div', { class: 'row' },
         el('button', { type: 'button', class: 'btn btn-primary btn-lg', id: 'class-start', onclick: classStart }, '▶ ', el('span', { text: cls ? t('class_restart') : t('class_start') }))));
@@ -544,6 +550,45 @@
 
   /* ---------------- misc ---------------- */
   $('#print-poster').addEventListener('click', function () { window.print(); });
+  if (W) { $('#tab-class').firstChild.nodeValue = GROUP + ' '; posterAbroad(); }
+
+  /* Outside India the poster names the visitor's own places instead of the Indian helpline: the bank, who helps here and, where world.js has no official address for the country, where to report. Paper: Letter or A4. */
+  function posterAbroad() {
+    var box = $('#poster .helpline'), rule = document.head.appendChild(el('style')), paper = store.get('paper', '') === 'letter' || store.get('paper', '') === 'a4' ? store.get('paper', '') : W.paper, vars = { country: EDU.region.n };
+    var NAMES = { letter: 'US Letter', a4: 'A4' };
+    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('w_paper'), id: 'segPaper' }, Object.keys(NAMES).map(function (id) {
+      return el('button', { type: 'button', class: 'no-i18n', 'data-v': id, text: NAMES[id], onclick: function () { paper = id; store.set('paper', id); setPaper(); } });
+    }));
+    function setPaper() {
+      rule.textContent = '@media print { @page { size: ' + (paper === 'letter' ? 'letter' : 'A4') + '; margin: 10mm; } }';
+      EDU.$$('button', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === paper ? 'true' : 'false'); });
+    }
+    var lines = [['bank', 'w_bank'], ['help', 'w_help']]; if (!W.report) lines.splice(1, 0, ['report', 'w_report']);
+    /* where to report belongs to the country: what was written for one must not stand on the poster of another */
+    function key(id) { return 'own_' + id + (id === 'report' ? '_' + EDU.region.c : ''); }
+    var fields = el('div', { class: 'own-lines no-print' }, lines.map(function (l) {
+      var i = el('input', { type: 'text', id: 'own-' + l[0], maxlength: '60', autocomplete: 'off', value: String(store.get(key(l[0]), '') || '') });
+      i.addEventListener('input', function () { if (i.value.trim()) store.set(key(l[0]), i.value.trim()); else store.remove(key(l[0])); draw(); });
+      return el('label', { class: 'field' }, el('span', { text: t(l[1] + '_f', vars) }), i);
+    }));
+    var grid = el('ul', { class: 'hl-own', id: 'own-out' });
+    function draw() {
+      grid.innerHTML = '';
+      lines.forEach(function (l) {
+        var v = String(store.get(key(l[0]), '') || '');
+        grid.appendChild(el('li', null, el('span', { text: t(l[1], vars) }), v ? el('strong', { class: 'no-i18n', text: v }) : el('span', { class: 'blank', 'aria-hidden': 'true' })));
+      });
+      if (W.report) W.report.forEach(function (x) {
+        grid.appendChild(el('li', { class: 'no-i18n' }, el('span', { text: x[0] + ':' }), x[2] ? el('a', { href: x[2], target: '_blank', rel: 'noopener', dir: 'ltr', text: x[1] }) : el('strong', { dir: 'ltr', text: x[1] })));
+      });
+    }
+    EDU.$$('[data-in]', box).forEach(function (e) { e.remove(); });
+    box.appendChild(el('ol', { class: 'hl-steps' }, ['w_step1', 'w_step2', 'w_step3'].map(function (k) { return el('li', { text: t(k) }); })));
+    box.appendChild(grid);
+    if (W.report) box.appendChild(el('p', { class: 'tiny muted mb0', id: 'own-checked', text: t('w_checked', { date: W.checked }) }));
+    $('#poster').before(el('div', { class: 'card own-card no-print' }, el('h3', { text: t('w_own_t') }), el('p', { class: 'muted', text: t('w_own_d') }), fields, el('div', { class: 'field' }, el('span', { text: t('w_paper') }), seg)));
+    setPaper(); draw();
+  }
 
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
