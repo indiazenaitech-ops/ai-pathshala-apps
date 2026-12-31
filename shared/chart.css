@@ -131,6 +131,40 @@
 .cal-list tr:last-child > * { border-bottom: 0; }
 .cal-files { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); margin-top: 20px; }
 .cal-also { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.cal-list th a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+/* festival dates (calendar-2027/festivals/, tools/build_festivals.js): the room for "days left" is there before the script fills it */
+.fe-next { min-height: 118px; margin-top: 16px; }
+.fe-next a { display: block; min-height: 118px; padding: 14px 16px; border-radius: 16px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text); text-decoration: none; line-height: 1.6; }
+.fe-next b { font-size: 1.1rem; }
+.fe-next .fe-date { margin: 2px 0 0; }
+.fe-jump ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.fe-jump a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; line-height: 1.45; overflow-wrap: anywhere; }
+.fe-jump a:hover { border-color: var(--accent); }
+.fe-jump b { font-weight: 600; }
+.fe-jump span { color: var(--muted); font-size: .92rem; }
+.fe-list { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.fe-day { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 16px; min-width: 0; scroll-margin-top: 90px; line-height: 1.65; }
+.fe-day:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.fe-day h2 { font-size: 1.18rem; line-height: 1.45; margin: 0 0 6px; font-weight: 700; }
+.fe-day p { margin: 8px 0 0; overflow-wrap: anywhere; }
+.fe-date time { font-weight: 700; font-size: 1.1rem; }
+.fe-left { display: block; min-height: 1.65em; color: var(--primary); font-weight: 700; }
+.fe-day.is-over .fe-left, .fe-day.is-over time { color: var(--muted); }
+.fe-latin { color: var(--muted); font-size: .95rem; }
+.fe-day a { color: var(--primary); }
+.fe-marks { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.fe-marks li, .fe-help dt { font-size: .86rem; line-height: 1.5; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); }
+.fe-marks .fe-g, .fe-help .fe-g { background: #c2410c; border-color: #c2410c; color: #fff; }
+.fe-marks .fe-moon, .fe-help .fe-moon { border-color: var(--accent); background: var(--accent-soft); }
+.fe-help dl { margin: 0; display: grid; gap: 12px; }
+.fe-help dt { display: inline-block; font-weight: 600; }
+.fe-help dd { margin: 4px 0 0; line-height: 1.65; }
+.fe-help > p { margin: 14px 0 0; line-height: 1.65; }
+.fe-all { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+:root[lang="ur"] .fe-day, :root[lang="ur"] .fe-help dd, :root[lang="ur"] .fe-next a { line-height: 2.1; }
+:root[lang="ur"] .fe-marks li, :root[lang="ur"] .fe-help dt { line-height: 2; padding: 0 12px 6px; border-radius: 14px; }
+@media print { .fe-list { display: block; } .fe-day { break-inside: avoid; margin: 0 0 10px; } .fe-left { display: none; } .fe-marks .fe-g, .fe-help .fe-g { background: none; color: #c2410c; } }        /* on paper: no "14 days left" that is wrong tomorrow, no white letters without their colour behind them */
 
 /* ready letters (/letters/, tools/build_letters.js) */
 .letter-page .ch-act { display: flex; flex-wrap: wrap; gap: 8px; }

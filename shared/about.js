@@ -15,6 +15,7 @@
     $('#v4').textContent = t('v4', { langs: EDU.LANGS.map(function (l) { return l.native; }).join(', ') });
     ['#browse', '#browse-2'].forEach(function (s) { setHref(s, EDU.pageHref('index.html')); });
     ['#contact', '#contact-2'].forEach(function (s) { setHref(s, EDU.pageHref('contact.html')); });
+    setHref('#press-kit', EDU.pageHref('press/'));
     setHref('#guides', EDU.pageHref('guides/index.html'));
     setHref('#yt', CONF.youtube || EDU.YOUTUBE);
     document.title = t('doc_title');

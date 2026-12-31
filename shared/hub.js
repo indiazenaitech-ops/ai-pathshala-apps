@@ -1,5 +1,5 @@
 /* Topic pages (/free/<id>/ and /<lang>/free/<id>/, written by tools/build_hubs.js) and the printable charts
-   (/charts/, tools/build_charts.js) and language pages (/learn/, tools/build_learn.js): EDU_HUB.dir = 'charts/', 'forms/' or 'learn/',
+   (/charts/, tools/build_charts.js) and language pages (/learn/, tools/build_learn.js): EDU_HUB.dir = 'charts/', 'forms/', 'learn/' or 'quick/' (tools/build_entries.js),
    and their first page, with everything on it, has no id.
    The page is already complete as plain HTML in ONE language. This script only adds:
    - the site header and footer (EDU.init), the WhatsApp share text;
@@ -35,9 +35,9 @@
 
   var forced = false;
   try { forced = pageLang === 'en' && new URLSearchParams(location.search).get('lang') === 'en'; } catch (e) { }
-  if (FILE || forced) $$('main a[href$="/"]').forEach(function (a) {
-    var h = a.getAttribute('href'); if (/^[a-z]+:/i.test(h)) return;
-    a.setAttribute('href', h + (FILE ? 'index.html' : '') + (forced ? '?lang=en' : ''));
+  if (FILE || forced) $$('main a[href$="/"], main a[href*="/#"]').forEach(function (a) {
+    var h = a.getAttribute('href').split('#'); if (/^[a-z]+:/i.test(h[0])) return;
+    a.setAttribute('href', h[0] + (FILE ? 'index.html' : '') + (forced ? '?lang=en' : '') + (h[1] ? '#' + h[1] : ''));
   });
   /* on a test server or a downloaded copy the links to other languages are made local (the HTML has the public ones) */
   if (location.hostname !== 'apnipathshala.ai') $$('.site-langs a[hreflang]').forEach(function (a) { a.setAttribute('href', pageIn(a.getAttribute('hreflang'))); });

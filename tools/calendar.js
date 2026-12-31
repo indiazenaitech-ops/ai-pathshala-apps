@@ -31,7 +31,7 @@ const pathOf = l => (l === 'en' ? '' : l + '/') + DIR;
 function data(l) {
   const g = W.words('days-and-months', l, ['', '', '']), mon = g[0].items.map(x => x.w), days = [mon[6], ...mon.slice(0, 6)], names = HS[l].names.split('|');
   if (names.length !== H.LIST.length) throw new Error(l + ': holiday names');
-  const list = H.LIST.map((x, i) => ({ d: x.d, day: H.dom(x.d), m: H.month(x.d), wd: days[H.dow(x.d)], name: names[i], g: x.g, moon: x.moon })).sort((a, b) => a.d - b.d || b.g - a.g);
+  const list = H.LIST.map((x, i) => ({ id: x.id, d: x.d, day: H.dom(x.d), m: H.month(x.d), wd: days[H.dow(x.d)], name: names[i], g: x.g, moon: x.moon })).sort((a, b) => a.d - b.d || b.g - a.g);
   const months = g[1].items.map((x, m) => {
     const first = new Date(Date.UTC(YEAR, m, 1)).getUTCDay(), n = new Date(Date.UTC(YEAR, m + 1, 0)).getUTCDate(), cells = Array(first).fill(0).concat(Array.from({ length: n }, (_, i) => i + 1));
     while (cells.length % 7) cells.push(0);

@@ -12,13 +12,30 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   });
   const today = () => page.evaluate(() => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); });
 
-  /* 1. sample decks in the page language, all 10 states due today */
+  /* 1. sample decks in the page language, all 28 states and 8 union territories due today */
   await page.waitForSelector('#deckSel option', { state: 'attached' });
   expect(await count('#deckSel option') === 3, 'three sample decks, got ' + await count('#deckSel option'));
   const sample = await curDeck();
   const wantName = await page.evaluate((L) => window.APP_CONTENT[L].decks[0].name, lang);
-  expect(sample.name === wantName && sample.cards.length === 10, `sample deck is in ${lang}: "${sample.name}"`);
-  expect(await txt('#dueCount') === '10', 'ten new cards due today');
+  expect(sample.name === wantName && sample.cards.length === 36 && /28/.test(sample.name) && /8/.test(sample.name), `sample deck is in ${lang}: "${sample.name}" (${sample.cards.length} cards)`);
+  expect(await txt('#dueCount') === '36', '36 new cards due today');
+  const shapes = await page.evaluate(() => Object.keys(window.APP_CONTENT).map(l => { const c = window.APP_CONTENT[l].decks[0].cards; return [l, c.length, new Set(c.map(x => x[0])).size, c.slice(0, 28).filter(x => /\)$/.test(x[0]) && x[0] !== c[11][0]).length, c.slice(28).filter(x => /\)$/.test(x[0])).length, new Set(c.map(x => x[1])).size].join(' '); }));
+  expect(shapes.length === 12 && shapes.every(x => / 36 36 0 8 34$/.test(x)), 'every language: 36 different names, the 8 union territories marked, 34 different capitals: ' + shapes.join(' | '));
+
+  /* 1b. a device that still has the old deck of 10: the 26 new cards come to it, what was learnt stays */
+  await page.evaluate(() => {
+    const ds = JSON.parse(localStorage.getItem('edu.flashcards.decks')), d = ds[0];
+    d.name = 'old name'; d.cards = d.cards.slice(0, 10); d.cards[2].box = 3; d.cards[2].seen = 4; d.cards[2].ok = 4; d.cards[2].due += 4;
+    localStorage.setItem('edu.flashcards.decks', JSON.stringify(ds));
+  });
+  await page.reload();
+  await page.waitForSelector('#dueCount');
+  const grown = await curDeck();
+  expect(grown.name === wantName && grown.cards.length === 36 && grown.cards[2].box === 3 && grown.cards[2].seen === 4 && grown.cards[35].box === 1, 'the old deck of 10 grows to 36 and keeps its progress');
+  expect(await txt('#dueCount') === '35', '35 due after the update, got ' + await txt('#dueCount'));
+  await page.evaluate(() => { localStorage.removeItem('edu.flashcards.decks'); });
+  await page.reload();
+  await page.waitForSelector('#dueCount');
 
   /* 2. new deck + editor: one card by form, three by bulk paste (one bad line) */
   await page.click('#newDeck');
@@ -246,6 +263,23 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   }
   await page.waitForSelector('#quizResult:not([hidden])');
   expect(await txt('#quizFinal') === '2 / 5', 'maths quiz score 2 / 5, got ' + await txt('#quizFinal'));
+  await page.click('#quizNew');
+
+  /* 10b. two cards with the same back: asked for the front, the name on either card is right */
+  await page.click('#newDeck');
+  await page.fill('#deckName', 'Two answers');
+  await page.fill('#bulkText', 'Haryana - Chandigarh\nPunjab - Chandigarh');
+  await page.click('#bulkAdd');
+  await page.click('#tab-quiz');
+  await page.click('#sideSeg button[data-side="f"]');
+  await page.click('#startQuiz');
+  for (let i = 0; i < 2; i++) {
+    await page.fill('#quizInput', 'Punjab');
+    await page.click('#quizCheck');
+    expect(await page.getAttribute('#quizFeedback', 'class') === 'callout success', 'Punjab is right for Chandigarh, whichever card is asked');
+    await page.click('#quizNext');
+  }
+  await page.waitForSelector('#quizResult:not([hidden])');
   await page.click('#quizNew');
 
   /* 11. a deck of picture-only cards: the quiz shows the picture and asks for the back; no empty share link */

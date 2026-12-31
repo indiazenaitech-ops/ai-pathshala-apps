@@ -8,7 +8,7 @@ const UI = JSON.parse(fs.readFileSync(path.join(__dirname, 'hub-strings.json'), 
 const has = f => fs.existsSync(path.join(ROOT, f));
 
 /* o: l, url, L (B.langLinks), up, root, by (file that made it), title, desc, og, ld, conf, color, cls, css [], js [], icon,
-      crumbs [[name, href]] after the home page (the last one is this page), h1, intro, act (under the intro), body, langs [codes] */
+      crumbs [[name, href]] after the home page (the last one is this page), js: '/apps/...' = from the root of the site, h1, intro, act (under the intro), body, langs [codes] */
 function shell(o) {
   const { l, up, url, L, title, og } = o, desc = B.short(o.desc), last = o.crumbs.length - 1, sep = ' <span aria-hidden="true">›</span> ';
   const others = o.langs.filter(x => x !== l).map(x => `<a href="${L.url(x)}" lang="${x}" hreflang="${x}"${x === 'ur' ? ' dir="rtl"' : ''}>${NATIVE[x]}</a>`).join(' ');
@@ -63,7 +63,7 @@ ${SEO.htmlTag(l, { cat: o.cat })}
       <p>${others}</p>
     </nav>
   </main>
-  ${o.js.map(f => `<script src="${up}shared/${f}"></script>`).join('\n  ')}
+  ${o.js.map(f => `<script src="${up}${f[0] === '/' ? f.slice(1) : 'shared/' + f}"></script>`).join('\n  ')}
 </body>
 </html>
 `;

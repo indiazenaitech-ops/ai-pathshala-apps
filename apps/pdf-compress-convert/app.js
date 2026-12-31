@@ -36,10 +36,7 @@
   /* 1 KB = 1000 bytes here: a file "under 200 KB" then passes a portal that counts either 1000 or 1024. */
   var TARGETS = [100, 200, 500, 1000, 2000];
   var LIMITS = [0, 100, 200, 500, 1000, 2000, 5000];
-  var MM = 72 / 25.4;
-  var PAGE = { a4: [595.28, 841.89], letter: [612, 792] };
-  var MARGIN = { none: 0, small: 6 * MM, large: 15 * MM };
-  var CARD = [85.6 * MM, 53.98 * MM];   /* ID-1 card size: Aadhaar PVC, PAN, voter ID, bank cards */
+  var L2 = window.PDFLAY, PAGE = L2.PAGE, MARGIN = L2.MARGIN, fitBox = L2.fitBox;        /* layout.js */
   /* quality ladder: a JPEG quality is used only if the page can stay at least this sharp (dpi) */
   /* (small text stays readable longer with more dpi and a lower quality than the other way round) */
   var QL = [0.8, 0.7, 0.6, 0.5, 0.42, 0.34, 0.25, 0.18, 0.12];
@@ -78,7 +75,14 @@
     S.uDpi = oneOf(S.uDpi, [150, 200, 300], DEF.uDpi);
   }
   fixSettings();
-  function save() { store.set('settings', S); }
+  /* settings that only the address asked for (#id-card): what the visitor had chosen before stays remembered until they change it themselves */
+  var lent = {};
+  function lend(k, v) { if (S[k] !== v) { if (!lent[k]) lent[k] = [S[k]]; lent[k][1] = v; S[k] = v; } }
+  function save() {
+    var o = {}; Object.keys(S).forEach(function (k) { o[k] = S[k]; });
+    Object.keys(lent).forEach(function (k) { if (S[k] === lent[k][1]) o[k] = lent[k][0]; else delete lent[k]; });
+    store.set('settings', o);
+  }
 
   var C = { file: null, result: null, err: null };                 /* compress */
   var I = { items: [], result: null, err: null, name: '' };          /* photos -> PDF */
@@ -635,28 +639,16 @@
   }
 
   /* Page layout in PDF points (y measured from the top). Every slot keeps the photo's shape. */
-  function fitBox(d, box, card) {
-    var bw = box.w, bh = box.h;
-    if (card) { var cw = CARD[0], ch = CARD[1]; if (d.h > d.w) { cw = CARD[1]; ch = CARD[0]; } bw = Math.min(bw, cw); bh = Math.min(bh, ch); }
-    var s = Math.min(bw / d.w, bh / d.h), w = d.w * s, h = d.h * s;
-    return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w: w, h: h };
-  }
   function layoutPages(items) {
     var pages = [], m = MARGIN[S.iMargin], size = S.iSize;
     if (S.iPer === 2) {
       if (size === 'fit') size = 'a4';
-      var gap = Math.max(m, 5 * MM), base = PAGE[size];
       for (var i = 0; i < items.length; i += 2) {
         var pair = items.slice(i, i + 2);
         var build = function (land) {
-          var pw = land ? base[1] : base[0], ph = land ? base[0] : base[1], slots = [];
-          var cw = pw - 2 * m, ch = ph - 2 * m;
-          pair.forEach(function (it, j) {
-            var box = land ? { x: m + j * (cw + gap) / 2, y: m, w: (cw - gap) / 2, h: ch } : { x: m, y: m + j * (ch + gap) / 2, w: cw, h: (ch - gap) / 2 };
-            var s = fitBox(effDims(it), box, S.iCard);
-            s.item = it; slots.push(s);
-          });
-          return { w: pw, h: ph, slots: slots };
+          var p = L2.two(pair.map(effDims), PAGE[size], m, S.iCard, land);
+          p.slots.forEach(function (s, j) { s.item = pair[j]; });
+          return p;
         };
         var page, prev = pages[pages.length - 1];
         if (S.iOrient === 'portrait') page = build(false);
@@ -1426,7 +1418,7 @@
   }
 
   /* ------------------------------------------------------------------ tabs */
-  function selectTab(name, focus) {
+  function selectTab(name, focus, byAddress) {
     S.tab = oneOf(name, TABS, 'compress');
     save();
     TABS.forEach(function (tb) {
@@ -1436,7 +1428,7 @@
       $('#p-' + tb).hidden = !on;
     });
     if (focus) $('#tab-' + S.tab).focus();
-    try { history.replaceState(history.state, '', location.pathname + location.search + '#' + HASH[S.tab]); } catch (e) { }
+    if (!byAddress) try { history.replaceState(history.state, '', location.pathname + location.search + '#' + HASH[S.tab]); } catch (e) { }
     if (S.tab === 'img') drawLayout(I.items.length ? layoutPages(I.items) : []);
   }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) selectTab(b.getAttribute('data-tab')); });
@@ -1623,10 +1615,13 @@
   }
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
   EDU.onLang(renderAll);
-  var fromHash = (location.hash || '').replace('#', '');
-  TABS.forEach(function (tb) { if (HASH[tb] === fromHash) S.tab = tb; });
   renderAll();
-  selectTab(S.tab);
+  /* a part by its address: the four names above, and #id-card = both sides of a card on one page, in the real size of a card */
+  var PART = { 'id-card': 'card' }; TABS.forEach(function (tb) { PART[HASH[tb]] = tb; });
+  if (!EDU.part(PART, function (what) {
+    if (what === 'card') { lend('iPer', 2); lend('iCard', true); if (S.iSize === 'fit') lend('iSize', 'a4'); I.result = null; dropUrls('i'); renderImgs(); }
+    selectTab(what === 'card' ? 'img' : what, false, true);
+  }).name) selectTab(S.tab);
   engine().catch(function () { });
 
   /* hooks for the automated test (read-only views of the current results) */

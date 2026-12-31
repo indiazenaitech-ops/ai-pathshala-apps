@@ -17,7 +17,7 @@ const HUBS = [
   { id: 'for-students', kind: 'who', icon: '🎒', color: '--c3',
     pick: ['flashcards', 'study-planner', 'typing-tutor', 'percentage-calculator', 'cgpa-percentage-calculator', 'scientific-calculator', 'equation-solver', 'graph-plotter', 'periodic-table', 'python-playground',
       'ai-basics-quiz', 'prompt-builder', 'ask-your-notes', 'mind-map', 'text-to-handwriting', 'omr-sheet-maker', 'daily-english-words', 'resume-builder',
-      'vedic-maths', 'trigonometry-lab', 'circuit-ohms-law', 'equation-balancer', 'sql-playground', 'chart-maker', 'ai-project-cycle', 'teachable-machine', 'hcf-lcm-factors', 'word-unscrambler', 'grade-calculator', 'time-calculator'],
+      'vedic-maths', 'trigonometry-lab', 'circuit-ohms-law', 'equation-balancer', 'sql-playground', 'chart-maker', 'ai-project-cycle', 'teachable-machine', 'hcf-lcm-factors', 'word-unscrambler', 'grade-calculator', 'time-calculator', 'fake-news-detective'],
     more: ['learn-ai', 'maths-tools', 'science-labs', 'coding-practice', 'study-tools', 'exam-forms', 'language-learning', 'quiz-exam-tools', 'planners', 'games'] },
   { id: 'for-teachers', kind: 'who', icon: '🧑‍🏫', color: '--c2',
     pick: ['quiz-maker', 'live-quiz', 'question-paper-maker', 'worksheet-generator', 'lesson-plan-maker', 'marks-report-card', 'report-card-remarks', 'attendance-register', 'timetable-maker', 'seating-chart-maker',
@@ -26,7 +26,7 @@ const HUBS = [
     more: ['teacher-tools', 'quiz-exam-tools', 'printables', 'planners', 'learn-ai', 'maths-tools', 'science-labs', 'document-makers'] },
   { id: 'for-office', kind: 'who', icon: '💼', color: '--c1',
     pick: ['resume-builder', 'application-letter-writer', 'pdf-compress-convert', 'pdf-merge-split', 'pdf-sign-fill', 'document-scanner', 'form-photo-resizer', 'passport-photo-sheet', 'krutidev-unicode', 'indian-typing',
-      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter'],
+      'typing-tutor', 'salary-tax-calculator', 'salary-slip-maker', 'hr-letter-maker', 'rent-receipt-maker', 'image-to-text', 'text-tools', 'workplace-scam-drill', 'password-checker', 'team-activities', 'team-bingo', 'secret-words', 'team-survival', 'talk-and-fix', 'same-wave', 'timezone-meeting-planner', 'pivot-table-maker', 'invoice-maker', 'time-calculator', 'video-cutter'],
     more: ['exam-forms', 'pdf-tools', 'document-makers', 'typing-tools', 'calculators', 'planners', 'business-tools', 'data-tools', 'team-games', 'online-safety'] },
   { id: 'for-shops', kind: 'who', icon: '🏪', color: '--c7',
     pick: ['gst-invoice-maker', 'gst-calculator', 'quotation-maker', 'upi-qr-standee', 'udhaar-khata', 'stock-register', 'barcode-label-maker', 'cash-counter', 'menu-card-maker', 'visiting-card-maker',
@@ -38,7 +38,7 @@ const HUBS = [
     more: ['marketing-tools', 'photo-tools', 'poster-card-makers', 'voice-audio-tools'] },
   { id: 'for-home', kind: 'who', icon: '🏠', color: '--c4',
     pick: ['monthly-hisab', 'monthly-budget-planner', 'grocery-list', 'weekly-menu', 'recipe-finder', 'todo-list', 'electricity-bill-calculator', 'gold-silver-calculator', 'emi-savings-calculator', 'medicine-chart', 'vaccine-dates', 'emergency-card',
-      'holiday-planner', 'packing-list', 'renewal-reminder', 'where-is-it', 'wedding-planner', 'invitation-card-maker', 'biodata-maker', 'shagun-register', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'raja-mantri', 'tambola-housie', 'japa-counter', 'prayer-times', 'flip-coin-roll-dice'],
+      'holiday-planner', 'packing-list', 'renewal-reminder', 'where-is-it', 'wedding-planner', 'invitation-card-maker', 'biodata-maker', 'shagun-register', 'qr-barcode-scanner', 'phishing-spotter', 'ludo', 'raja-mantri', 'tambola-housie', 'japa-counter', 'prayer-times', 'flip-coin-roll-dice', 'yoga-timer', 'cricket-scorer'],
     more: ['everyday-tools', 'planners', 'calculators', 'printables', 'games', 'photo-tools', 'pdf-tools', 'online-safety'] },
 
   /* ---- what do you want to do? ---- */

@@ -139,6 +139,11 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   Sentences and words per language: `ai/js/facts/<code>.js` (`say`, `words`; `a+b` = one word with two meanings, `not` = words of other sums), numbers and `_` words also from `lang/<code>.js`; names of holidays, helplines,
   units and cities come from the tools' own lists into `ai/data/facts-<code>.json` (`build_ai.js`). GST, EMI, age and sums stay in `brain.js`. Check: `node tools/tests/_ai_facts.check.mjs [codes] [--show]`
   (about 4,000 questions in 12 languages; set 2 was written later and unseen: 82 to 96% were understood at first sight; no native speaker has read the ten languages). A new holiday year or helpline: change the planner or the Emergency Card.
+  How a tool is found by the words people really use (31 Dec): `ai/js/ways.js`, loaded a moment after the page with `facts.js` so that `brain.js` stays small. Five tables, each explained above it: `LEAD` (rules), `WAYS` (whole wishes:
+  "tool: a/b c/d -not with|..."), `ABOUT` + `HINGLISH` (single words for the search), `NONE` (wishes no tool fulfils: tickets, songs, weather; said honestly, no card), `LOANS` (English words in Indian letters, by sound). **A new tool gets a
+  line in `WAYS` and in `ABOUT`**, the words of the ten languages stay in `lang/<code>.js`, and what only people abroad say goes into `SAY` in `tools/world/own.mjs`. A wrong answer: look for the cause (a missing word, a way too wide),
+  not for the one sentence. Questions: `tools/tests/ai-asks.json`, `"_asks"` in `ai-questions/<code>.json`, `tools/tests/world-asks.json` (part of the checks below and of `_world_brain.check.mjs`).
+  A tool asked for by its own name (whole, or up to ":" or "(", with small words around it such as "open" or "chahiye") always comes first (`byName` in `brain.js`); the checks ask every tool by its name in all 12 languages and on the world site.
   Checks: `node tools/tests/_ai_voice.check.mjs` (about 1,950 independent spoken Hindi questions; the shares must not fall; `--show` lists the misses), `node tools/tests/_ai_mic.check.js` (microphone and
   light look in the browser), `node tools/tests/_ai_brain.check.mjs` (questions, English + Hindi), `node tools/tests/_ai_lang.check.mjs [codes]` (texts and questions of the
   ten; `ta --ask "..."` tries one), `node tools/tests/_place.check.mjs` (towns and their language), `node tools/tests/_ai.check.js` and `node tools/tests/_ai_langs.check.js [codes]` (browser).
@@ -180,6 +185,9 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
   `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July
   2027), update the planner first, then `YEAR`, the texts and the `calendar-2027` links (`git grep calendar-2027`); keep the 2027 page.
+  **Festival dates** (31 Dec): `calendar-2027/festivals/` in 12 languages, 36 festivals, each with its own heading and address (`#holi`): date, weekday, days left
+  (counted in the browser), one or two sentences. Dates come from the planner; order and marks `tools/festivals.js`, texts `tools/festivals/a.js`, `b.js`, `c.js`, page
+  `tools/build_festivals.js`. A date that moves in the planner stops the build when a sentence no longer fits it (`SURE`, `WEEKDAY`).
 - **Maths lessons** (26 Dec): `vedic-maths/` and `vedic-maths/<lesson>/` in 12 languages: 26 lessons (the ten tricks of the Vedic Maths tool and 16 more: finger tables, line and
   lattice multiplication, abacus, magic square, 6174, the weekday of a date ...), each with steps, three worked examples, why it works, own numbers and practice, and one booklet (PDF)
   per language. Which lessons, groups, links: `tools/maths/index.js`; sums and pictures: `tools/maths/engine.js`; what the page does: `tools/maths/page.js` (both go into
@@ -277,6 +285,12 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   * One switch for search engines: `OPEN` in `tools/world/index.js`: **true since 30 Dec 2026** (the owner's yes). Our pages and theirs name each other, so a page added or removed on one side means building and publishing both. false = the second site is noindex and our pages do not mention it; true = both sites carry the same hreflang links (ours = English for India, theirs =
     English for everybody else). Then `build_all.js`, publish both, sitemap in Search Console.
   * Publish it (owner's PC, only on the owner's word): `node tools/publish_world_site.js "message"`, own repository, in parts of 8 MB. Check: `node tools/tests/_world_site.check.js` (parts `disk t1 t2 t3 start voice ask topics pages look`; `--live` = the real site), and `node tools/tests/_world_brain.check.mjs` (what its assistant answers; from disk).
+- **Pages for one question** (31 Dec 2026): `quick/<id>/` on both sites, `/<lang>/quick/<id>/` in the Indian languages, `quick/` = the list "Quick answers": days from today, hours between two times, stopwatch, wheel, coin,
+  random number, ratio, HEIC to JPG; only here SIP and both sides of a card on one page; only there the tip. Each answers by itself: a small tool that works on the page, an example, own text, real questions, a button into the full tool.
+  Which pages: `tools/entries/index.js` (also how to add one), texts `tools/entries/texts.json` (12 languages + `world`), HTML `widgets.js` and `page.js` there, script `shared/entries.js`, look `shared/entries.css`; pages `tools/build_entries.js`
+  (part of `build_all.js`; never edit `quick/`), for the second site `tools/world/entry_page.js`. The sums come from the tools' own engine files (`apps/<tool>/engine.js`, `wheel.js`, `heic.js`, `layout.js`): change them there. **No page that only repeats a
+  tool and none for another number of the same question** (no "45 days from today" beside "days from today"): Google calls those doorway pages.
+  **A part of a tool by its address**: `apps/<tool>/#<part>` (`EDU.part` in `shared/edu.js`, AGENTS.md). Check: `node tools/tests/_entries.check.js`.
 - **IndexNow**: `node tools/indexnow.js --only charts/` sends those pages in every language, `--all` sends everything, `--dry-run` sends nothing. Without
   an option, or with one it does not know, it only prints how to use it.
 
@@ -314,6 +328,7 @@ node tools/tests/_world.check.js --part us  # the tools as a visitor from anothe
 node tools/tests/_world_site.check.js --part t1 # the second site (_world_site/) as if it stood at its address (disk, t1, t2, t3, start, voice, ask, topics, pages, look; two at once)
 node tools/tests/_world_brain.check.mjs      # questions to the second site's assistant (from disk)
 node tools/tests/_hubs.check.js             # home navigation + topic pages (free/<id>/)
+node tools/tests/_entries.check.js           # the pages for one question (quick/) on both sites and the parts of tools by address (--part files|pages-1|pages-2|world|parts|saved|photo at once; photo opens two real iPhone photos and needs the internet)
 node tools/tests/_learn.check.js             # the language pages (144 pages, 456 lines in the right script)
 node tools/tests/_charts.check.js            # the printable charts (144 pages, tables' sums, PDFs exist)
 node tools/tests/_forms.check.js             # the blank forms (108 pages, PDF, Excel and Word files, links)
@@ -321,6 +336,7 @@ node tools/tests/_maths_sums.check.js        # the maths lessons from disk; in a
 node tools/tests/_calendar.check.js          # the 2027 calendar (from disk: 365 days, 49 holidays, 12 languages, PDFs)
 node tools/tests/_lang_pages.check.js       # the 11 language versions of home, site pages and three apps
 node tools/seo_audit.js                     # what search engines see, from disk (no browser)
+node tools/tests/_search.check.js           # both sites as a search engine meets them, from disk (20 s): titles twice, headings, dead links and places, pages nobody links to, language pairs, sitemap
 ```
 The browser is found by `tools/chrome-path.js` (installed Chrome/Edge, Linux chromium, or Playwright's Chromium;
 override with `EDU_CHROME=/path/to/chrome`). Screenshots land in `tools/shots/` and reports in `tools/reports/`

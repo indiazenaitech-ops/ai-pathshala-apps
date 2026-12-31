@@ -9,14 +9,10 @@
 
   var PRESETS = window.IC_PRESETS || [];
   var GROUPS = window.IC_GROUPS || ['social', 'shop', 'web', 'general'];
-  var HEIC_URL = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+  var HEIC = window.HEIC;        /* heic.js: photos of an iPhone */
   var MAX_FILES = 100;
   var MAX_FILE_MB = 80;
-  /* Canvas limits: iOS Safari will not draw more than 16.7 million pixels (4096 x 4096); phones have little memory. */
-  var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var COARSE = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  var MAX_AREA = IS_IOS ? 16777216 : COARSE ? 33554432 : 67108864;
-  var MAX_SIDE = IS_IOS ? 8192 : 16384;
+  var MAX_AREA = HEIC.maxArea, MAX_SIDE = HEIC.maxSide;
   var MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', avif: 'image/avif' };
   var FMT_NAME = { jpg: 'JPG', png: 'PNG', webp: 'WebP', avif: 'AVIF' };
   var POS = ['tl', 'tc', 'tr', 'ml', 'mc', 'mr', 'bl', 'bc', 'br'];
@@ -173,10 +169,7 @@
         r = d + wl + (wl & 1);
       }
     } else if (ascii(b, 4, 4) === 'ftyp') {
-      var boxLen = Math.min(u32(b, 0), 256), brands = [ascii(b, 8, 4)];
-      for (var bi = 16; bi + 4 <= boxLen; bi += 4) brands.push(ascii(b, bi, 4));
-      if (brands.indexOf('avif') >= 0 || brands.indexOf('avis') >= 0) info.type = 'avif';
-      else if (brands.some(function (x) { return /^(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1)$/.test(x); })) info.type = 'heic';
+      info.type = HEIC.sniff(b) || info.type;
       var ex = findBytes(b, 'Exif\u0000\u0000', 0);
       if (ex >= 0) parseTiff(b, ex + 6, info);
       info.w = 0; info.h = 0;              /* rotation boxes (irot) make header sizes unreliable: use the decoded size */
@@ -218,18 +211,7 @@
   }
 
   /* ================================================================ decoding */
-  function decodeImg(blob) {
-    return new Promise(function (res, rej) {
-      var url = URL.createObjectURL(blob), img = new Image();
-      img.onload = function () {
-        var w = img.naturalWidth, h = img.naturalHeight;
-        if (!w || !h) { URL.revokeObjectURL(url); return rej(new Error('empty')); }
-        res({ src: img, w: w, h: h, close: function () { URL.revokeObjectURL(url); img.removeAttribute('src'); } });
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('decode')); };
-      img.src = url;
-    });
-  }
+  var decodeImg = HEIC.decodeImg;
 
   /* Rotate manually only if the browser ignored the EXIF orientation (very old browsers). */
   function orientManually(d, o) {
@@ -282,26 +264,19 @@
     $('#heicRetry').hidden = state !== 'failed';
   }
   function loadHeicLib() {
-    if (window.heic2any) return Promise.resolve();
+    if (HEIC.ready()) return Promise.resolve();
     if (heicPromise) return heicPromise;
     /* after a failed load, wait for the "Try again" button instead of asking the CDN again for every HEIC photo */
     if (heicState === 'failed') return Promise.reject(new Error('offline'));
     setHeicBox('loading');
-    heicPromise = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = HEIC_URL; s.async = true; s.crossOrigin = 'anonymous';
-      var timer = setTimeout(function () { s.remove(); reject(new Error('timeout')); }, 60000);
-      s.onload = function () { clearTimeout(timer); window.heic2any ? resolve() : reject(new Error('missing')); };
-      s.onerror = function () { clearTimeout(timer); s.remove(); reject(new Error('load')); };
-      document.head.appendChild(s);
-    }).then(function () { setHeicBox('ready'); }, function (e) { heicPromise = null; setHeicBox('failed'); throw e; });
+    heicPromise = HEIC.load().then(function () { setHeicBox('ready'); }, function (e) { heicPromise = null; setHeicBox('failed'); throw e; });
     return heicPromise;
   }
   function convertHeic(item) {
     return loadHeicLib().then(function () {
-      return window.heic2any({ blob: item.file, toType: 'image/jpeg', quality: 0.95 });
+      return HEIC.convert(item.file, 0.95);
     }).then(function (out) {
-      item.converted = Array.isArray(out) ? out[0] : out;
+      item.converted = out;
       item.info.orientation = 1; item.info.w = 0; item.info.h = 0;
       item.flags.heic = true;
     });
@@ -832,7 +807,14 @@
   function dimsPlain(w, h) { return w + ' × ' + h; }
 
   /* ================================================================ settings UI */
-  function save() { store.set('settings', S); }
+  /* settings that only the address asked for (#heic): what the visitor had chosen before stays remembered until they change it themselves */
+  var lent = {};
+  function lend(k, v) { if (S[k] !== v) { if (!lent[k]) lent[k] = [S[k]]; lent[k][1] = v; S[k] = v; } }
+  function save() {
+    var o = {}; Object.keys(S).forEach(function (k) { o[k] = S[k]; });
+    Object.keys(lent).forEach(function (k) { if (S[k] === lent[k][1]) o[k] = lent[k][0]; else delete lent[k]; });
+    store.set('settings', o);
+  }
   function changed(delay) { save(); renderSettings(); invalidateAll(delay === undefined ? 250 : delay); }
 
   function presetDims(P) {
@@ -1518,5 +1500,7 @@
   $('#shareBtn').hidden = !canShareFiles();
   renderAll();
   EDU.onLang(renderAll);
+  /* by its address: #heic = an iPhone photo becomes a JPG in its own size */
+  EDU.part({ heic: 1 }, function () { lend('preset', 'original'); lend('format', 'jpg'); lend('cmode', 'quality'); renderPresets(); renderSettings(); if (items.length) invalidateAll(0); });
   Promise.all([detectSupport(), restoreLogo()]).then(function () { renderSettings(); if (items.length) invalidateAll(0); });
 })();

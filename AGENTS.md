@@ -122,6 +122,9 @@ Home, Tool, How to use, Settings (only when the app has one), More (related tool
 - **A long tool in parts**: `data-edu-view="string key"` on two or more blocks shows them one at a time on a phone, with a row of buttons (blocks with the same key belong
   together; no key = the block's own `<h2 data-i18n>`). `<main data-edu-views="wide">`: on a wide screen too. A block that the script un-hides, scrolls to
   (`scrollIntoView`) or reveals (`EDU.pane.reveal(el)`) comes to the front. An input and the answer it changes belong in the same part.
+- **A part by its address**: `var part = EDU.part({ stopwatch: 'stopwatch' }, function (what, name, again) { open it })` as the last line of the start makes `apps/<tool>/#stopwatch` open that part, also when the page is open already (without a
+  function the values are `data-edu-view` keys). Without a known name in the address nothing changes. When the visitor goes to another part by hand: `part.leave(what)`, so that a reload stays there. A part that needs other settings only
+  lends them (`lend()` in the Image Compressor): what the visitor chose before stays kept. Check: `node tools/tests/_entries.check.js --part parts` and `--part saved`.
 - **Sizes**: `--edu-h` = the free height for a tool; a board: `width: min(100%, calc(var(--edu-h) - 180px))`. Anything fixed or sticky at the bottom: `bottom: calc(8px + var(--edu-dock, 0px))`.
 - **Look**: dark glass is the standard, light for those who pick it: colours only through the tokens of `edu.css` (`--surface`, `--text`, `--holo` = the colour of the
   category ...), never a fixed `#fff` or `#000` on a surface. Paper is white: `edu.js` puts the light look on while printing.

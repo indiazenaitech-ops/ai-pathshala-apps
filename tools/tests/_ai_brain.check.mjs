@@ -142,6 +142,26 @@ T('open it', r => r.action?.open.slug === 'gst-invoice-maker', { last }); T('the
 T('How does UPI work?', 'Vg2k6LYqWuY'); T('how do chatbots work', 'bLMKevonnRQ'); T('how does gps work', 'wN1n04Zt854'); T('explain deepfakes', 'fZRbcA6GcAo'); T('UPI कैसे काम करता है?', 'Vg2k6LYqWuY', { lang: 'hi' });
 // things it cannot do: say so, do not guess
 T('book me a flight to goa', r => !r.items.length || !/goa/i.test(r.say)); T('asdf qwer zxcv', /do not have a tool/); T('who won the cricket world cup in 1983', r => true); T('weather in delhi', /do not have a tool/);
+// said by people who do not know the name of the tool (31 December): the examples first, each has to be right
+T('compress image to 50kb', ['image-compressor', 'form-photo-resizer']); T('75 attendance ke liye kitni class lagani padegi', 'attendance-calculator'); T('divide the restaurant bill', 'split-bill'); T('dosto me bill baantna hai', 'split-bill'); T('sgpa calculator', 'cgpa-percentage-calculator'); T('cgpa calculator', 'cgpa-percentage-calculator');
+T('timesheet for my maid', ['monthly-hisab', 'work-hours']); T('notice period last working day', 'age-date-calculator'); T('age on 1 january 2027', 'age-date-calculator'); T('timer for exam 3 hours', 'class-timer');
+// what a second reader found: a question about a time is not "what time is it"; a fraud call to recognise is not a call for help; "logo" is people; "no" is not a search
+T('what time should we meet with our team in usa', 'timezone-meeting-planner'); T('what time is it', /6:05/); T('how do I spot a fraud call', 'phishing-spotter'); T('fraud call kaise pehchane', 'phishing-spotter'); T('online fraud ho gaya kahan call kare', /1930/);
+T('50 logo ki party me kitna khana lagega', r => !r.items.some(i => i.slug === 'logo-maker')); T('dukan ka logo banana hai', 'logo-maker'); T('do logo ka khel', 'pen-paper-games'); T('lemon ph', 'acid-base-ph-lab');
+for (const q of ['no', 'nahi', 'no no']) T(q, r => !r.items.length && !r.action, { last, query: 'gst bill' }); T('not this one', r => r.items.length > 0 && !r.items.some(i => i.slug === 'gst-invoice-maker'), { last, query: 'gst bill' });
+T('add music to my video', r => !r.items.length); T('gst add karna sikhao', r => r.items.length > 0);
+// every tool by its own name, in English and Hindi
+for (const a of apps) if (a.slug !== 'team-activities') { T(a.title.en, a.slug); T(a.title.en + ' kholo', a.slug); T(a.title.hi, a.slug, { lang: 'hi' }); T('मुझे ' + a.title.hi + ' चाहिए', a.slug, { lang: 'hi' }); }
+T('byaj calculator kholo', 'byaj-calculator'); T('calculator kholo', 'scientific-calculator'); T('free online calculator', 'scientific-calculator')
+for (const q of ['login', 'sign in', 'teacher login', 'log in to my account']) T(q, r => r.action?.go === 'signin'); T('facebook login', r => !r.items.length && !r.action);
+// on a slow line the first answer may come before ways.js: a tool whose title holds every word asked for still comes first
+{ const bare = createBrain({ apps, videos, popular: en.pop, strings: STR }); for (const [q, want] of [['cgpa calculator', 'cgpa-percentage-calculator'], ['rent receipt', 'rent-receipt-maker'], ['attendance calculator', 'attendance-calculator'], ['invoice maker', 'invoice-maker'], ['image compressor', 'image-compressor'], ['unit converter', 'unit-converter']]) T('without the rules: ' + q, () => (bare.ask(q, { lang: 'en', last: [], shown: [], query: '', said: null, max: 5 }).items[0] || {}).slug === want); }
+// odd words are only words
+for (const q of ['constructor', 'java constructor kya hai', 'hasOwnProperty', '__proto__ toString', '\\\\', '[a-z', '%', '१/०', 'x'.repeat(3000)]) T(q, r => typeof r.say === 'string' && !/undefined|NaN/.test(r.say));
+// then the whole list, ai-asks.json: { "tool": ["question", ...], "tool|other tool that is just as right": [...], "tool|>page/": [...], " none": [wishes no tool fulfils: no card may come] }
+{ const asks = JSON.parse(fs.readFileSync(path.join(here, 'ai-asks.json'), 'utf8')), miss = [], full = createBrain({ apps, videos, popular: en.pop, strings: STR }); let m = 0; full.facts(await loadFacts('hi')); full.learn((await import('../../ai/js/lang/hi-words.js')).default);      /* with the table of Hindi words, which the page loads after the first question */
+  for (const [want, qs] of Object.entries(asks)) for (const q of qs) { m++; const r = full.ask(q, { lang: /[\u0900-\u097f]/.test(q) ? 'hi' : 'en', now }), first = r.items[0] ? r.items[0].slug || r.items[0].id : r.action?.href ? '>' + r.action.href : r.action?.cat ? '>explore:' + r.action.cat : ''; if (want === ' none' ? first : !want.split('|').includes(first)) miss.push(`${q}\n       got ${first || 'nothing'}, wanted ${want}`); }
+  console.log(`ai-asks.json: ${m - miss.length} of ${m} right` + miss.map(x => '\n  ' + x).join('')); n += m; if (miss.length > m * .01) bad += miss.length; }      /* a new tool may take a question from another now and then; more than one in a hundred is a fault */
 // the maths itself
 if (arithmetic('2^3^2') !== 512 || arithmetic('-(3+4)*2') !== -14 || arithmetic('2+') !== null) { bad++; console.log('FAIL arithmetic'); }
 const a = ageOn(new Date(2000, 0, 31), new Date(2026, 2, 1)); if (a.y !== 26 || a.m < 0 || a.d < 0) { bad++; console.log('FAIL age', a); }

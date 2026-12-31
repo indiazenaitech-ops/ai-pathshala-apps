@@ -159,9 +159,9 @@ function ask(text, spoken, guesses) {        /* guesses: what else the microphon
   const you = $('#you'); you.hidden = false; you.textContent = text; setState('thinking');
   if (view !== 'talk') go('talk');
   setTimeout(async () => {
-    if (id !== job) return; const look = () => brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 });
-    await within(facts(), 2500, null); if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
-    if (r.hint && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
+    if (id !== job) return; const look = () => { try { return brain.hear([text].concat(guesses || []), { lang, last, shown, query: lastQuery, said: lastSaid, max: 5 }); } catch (e) { console.error(e); return { say: L().unknown, items: [] }; } };        /* never left thinking */
+    await within(facts(), 4000, null); if (!L().words && (spoken || lang === 'hi' || /[\u0900-\u097f]/.test(text))) await within(hindi(), 2500, null); let r = look();
+    if ((r.hint || r.cover < 1) && !L().words) { await within(hindi(), 2500, null); r = look(); } if (id !== job) return; const a = r.action || {}; if (r.heard) text = r.heard;
     if (r.near && r.near.length) { r.say = L().nearly; r.items = r.near; } r.retry = spoken && r.hint;
     if (a.stop) return home();
     if (a.lang) { if (speak(a.lang)) return; setLang(a.lang, true); }
@@ -327,10 +327,10 @@ function countVisit() {
   const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; document.head.append(s); };
   add('/shared/firebase-config.js', () => { window.EDU = { lang }; add('/shared/visits.js', () => { delete window.EDU; }); });
 }
-/* the page keeps working without internet, like the rest of the site (sw.js) */
+/* the page keeps working without internet, like the rest of the site (sw.js); the rules that know a tool by people's words come with facts(), so the list waits for them */
 function offline() {
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return; const first = !navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('/sw.js').then(() => first && navigator.serviceWorker.ready).then(r => { if (r && r.active) r.active.postMessage({ type: 'edu-cache', urls: [location.origin + location.pathname, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin + '/') && !/\.mp3/.test(u))] }); }).catch(() => { });
+  navigator.serviceWorker.register('/sw.js').then(() => first && navigator.serviceWorker.ready).then(async r => { if (r) await facts(); if (r && r.active) r.active.postMessage({ type: 'edu-cache', urls: [location.origin + location.pathname, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin + '/') && !/\.mp3/.test(u))] }); }).catch(() => { });
 }
 
 /* ---------- start ---------- */

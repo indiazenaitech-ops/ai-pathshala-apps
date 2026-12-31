@@ -19,7 +19,7 @@ const tools = (l, up, list) => P.toolCards(list.map(s => bySlug[s]), l, up, a =>
 /* a worked example: the question, the picture if there is one, the steps */
 function example(x, l, p) {
   const tx = text(x.id, l), L = M.L[x.id], pic = L.pic ? L.pic(p) : '';
-  return `<li class="mx-ex"><h3>${sample(L.sum(p)) || M.question(x.id, tx, p, days(l))}</h3>${pic}<ol class="mx-steps">${M.steps(x.id, tx, p, days(l)).map(s => `<li${s.end ? ' class="end"' : ''}><span>${s.h}</span></li>`).join('')}</ol></li>`;
+  return `<li class="mx-ex"><h3>${L.sum(p) ? sample(L.sum(p)) : M.question(x.id, tx, p, days(l))}</h3>${pic}<ol class="mx-steps">${M.steps(x.id, tx, p, days(l)).map(s => `<li${s.end ? ' class="end"' : ''}><span>${s.h}</span></li>`).join('')}</ol></li>`;
 }
 function lesson(x, l) {
   const tx = text(x.id, l), u = T[l].ui, L = M.L[x.id], at = X.pathOf(x.slug, ''), links = B.langLinks(X.DIR + x.slug + '/'), url = links.url(l), up = l === 'en' ? '../../' : '../../../', root = up + (l === 'en' ? '' : l + '/'), home = SITE + (l === 'en' ? '' : l + '/'), rtl = l === 'ur', pl = s => M.plain(s, rtl);

@@ -8,7 +8,7 @@ const axe = fs.readFileSync(require.resolve('../node_modules/axe-core/axe.min.js
 /* the same thing can be done another way */
 const FINGER = {
   'apps/whiteboard/': 'drawing: the page says it needs sight', 'apps/rangoli-maker/': 'drawing: the page says it needs sight',
-  'apps/fraction-lab/': 'plus and minus buttons', 'apps/ludo/': 'keys 1 to 4 and Enter', 'apps/name-picker/': 'Spin button', 'apps/snakes-ladders/': 'Roll button',
+  'apps/fraction-lab/': 'plus and minus buttons', 'apps/ludo/': 'keys 1 to 4 and Enter', 'apps/name-picker/': 'Spin button', 'quick/spin-the-wheel/': 'Spin button', 'ur/quick/spin-the-wheel/': 'Spin button', 'apps/snakes-ladders/': 'Roll button',
   'apps/photo-enhancer/': 'slider for before and after', 'apps/confusion-matrix-lab/': 'slider and buttons for the threshold', 'apps/kmeans-clustering/': 'the form with x and y',
   'apps/linear-regression-lab/': 'Paste data and the sliders', 'apps/neural-network-playground/': 'the form with x and y', 'apps/sticker-meme-maker/': 'arrow buttons'
 };
@@ -18,7 +18,7 @@ const LEFT = {
   'apps/math-practice/ target-size': 'only while the bar at the bottom lies over them; they scroll clear',
   'apps/acid-base-ph-lab/ target-size': 'the same choices are big buttons below the scale'
 };
-const site = ['', 'hi/', 'ur/', 'library.html', 'about.html', 'contact.html', 'schools.html', 'business.html', 'login.html', 'videos.html', 'course.html', 'charts/', 'forms/', 'letters/', 'learn/', 'calendar-2027/', 'vedic-maths/', 'voice-apps/', 'vedic-maths/lattice-multiplication/', 'guides/', 'guides/leave-application-format/', 'legal/privacy.html', 'free/games/', 'hi/apps/age-date-calculator/', 'ur/apps/age-date-calculator/'].filter(u => has(file(u)));
+const site = ['', 'hi/', 'ur/', 'library.html', 'about.html', 'contact.html', 'schools.html', 'business.html', 'login.html', 'videos.html', 'course.html', 'charts/', 'forms/', 'letters/', 'learn/', 'calendar-2027/', 'calendar-2027/festivals/', 'vedic-maths/', 'voice-apps/', 'quick/', 'quick/days-from-today/', 'quick/spin-the-wheel/', 'ur/quick/ratio-calculator/', 'vedic-maths/lattice-multiplication/', 'guides/', 'guides/leave-application-format/', 'legal/privacy.html', 'free/games/', 'hi/apps/age-date-calculator/', 'ur/apps/age-date-calculator/'].filter(u => has(file(u)));
 const tools = fs.readdirSync(path.join(R, 'apps')).filter(s => s[0] !== '_' && has('apps/' + s + '/index.html')).map(s => 'apps/' + s + '/');
 const jobs = (only ? only.split(',') : [...site, ...tools]).filter((x, i) => i % of === part - 1);
 

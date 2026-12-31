@@ -73,6 +73,7 @@ ${SEO.htmlTag('en', { cat: hub(t).kind === 'cat' ? hub(t).cat : '' }).replace(/>
     </form>
     ${body}
     <p class="muted center" id="hub-none" hidden>${esc(conf.s.none)}</p>
+    ${require('./entry_page').onTopic(t)}
     ${qa}
     <section class="hub-more" aria-labelledby="hub-more-h">
       <h2 class="hub-h" id="hub-more-h">Browse more</h2>

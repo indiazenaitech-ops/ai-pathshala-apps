@@ -176,26 +176,38 @@
     var out = { id: typeof d.id === 'string' && d.id ? d.id.slice(0, 40) : uid(), name: str(d.name, MAX_NAME), cards: cards,
       side: d.side === 'f' || d.side === 'b' ? d.side : '', best: {} };
     if (d.best && typeof d.best === 'object') for (var p = 2; p <= 8; p++) { var v = parseInt(d.best[p], 10); if (v > 0) out.best[p] = v; }
-    if (d.sample && typeof d.sample === 'object' && typeof d.sample.i === 'number') out.sample = { i: d.sample.i, lang: String(d.sample.lang || 'en') };
+    if (d.sample && typeof d.sample === 'object' && typeof d.sample.i === 'number') { out.sample = { i: d.sample.i, lang: String(d.sample.lang || 'en') }; if (d.sample.w) out.sample.w = 1; }
     return out;
   }
-  function sampleSet(lang) { var C = window.APP_CONTENT || {}; return ((C[lang] || C.en || {}).decks) || []; }
+  /* outside India another deck stands in the place of the Indian states (content.js) */
+  var ELSEWHERE = EDU.abroad && window.APP_CONTENT_WORLD ? window.APP_CONTENT_WORLD.decks : {};
+  function sampleSet(lang) { var C = window.APP_CONTENT || {}; return ((C[lang] || C.en || {}).decks || []).map(function (d, i) { return ELSEWHERE[i] || d; }); }
   function makeSample(i, lang) {
     var src = sampleSet(lang)[i];
     if (!src) return null;
     var d = normDeck({ name: src.name, cards: src.cards.map(function (p) { return { f: p[0], b: p[1] }; }) });
     d.sample = { i: i, lang: lang };
+    if (ELSEWHERE[i]) d.sample.w = 1;
     return d;
   }
-  /* Untouched sample decks follow the page language (progress is kept). */
+  /* Untouched sample decks follow the page language and get the cards that were added to them later (progress is kept). */
   function relocalize() {
     var changed = false;
-    decks.forEach(function (d) {
-      if (!d.sample || d.sample.lang === EDU.lang) return;
-      var src = sampleSet(EDU.lang)[d.sample.i];
-      if (!src || src.cards.length !== d.cards.length) return;
+    decks.forEach(function (d, k) {
+      if (!d.sample) return;
+      var src = sampleSet(EDU.lang)[d.sample.i], had = d.cards.length;
+      if (!src) return;
+      if (!d.sample.w !== !ELSEWHERE[d.sample.i]) {           // the deck of another country: exchanged only while nobody has studied it
+        if (d.cards.some(function (c) { return c.seen; })) return;
+        decks[k] = makeSample(d.sample.i, EDU.lang);
+        decks[k].id = d.id;
+        changed = true;
+        return;
+      }
+      if (had > src.cards.length || (d.sample.lang === EDU.lang && had === src.cards.length)) return;
       d.name = src.name;
       d.cards.forEach(function (c, j) { c.f = src.cards[j][0]; c.b = src.cards[j][1]; });
+      src.cards.slice(had).forEach(function (p) { d.cards.push(newCard(p[0], p[1])); });
       d.sample.lang = EDU.lang;
       changed = true;
     });
@@ -567,6 +579,12 @@
     var it = quiz.items[quiz.i], given = skip ? '' : $('#quizInput').value;
     if (!skip && !given.trim()) { focus($('#quizInput')); return; }
     var r = skip ? 0 : grade(given, it.answer);
+    /* the same question on several cards (Chandigarh is the capital of two states and of itself): each answer is right */
+    if (!r && !skip) deck().cards.forEach(function (c) {
+      var q = quiz.side === 'b' ? c.f : c.b, a = quiz.side === 'b' ? c.b : c.f;
+      if (r || c.id === it.id || !norm(q) || norm(q) !== norm(it.prompt)) return;
+      if ((r = grade(given, a))) it.answer = a;
+    });
     quiz.results.push({ id: it.id, prompt: it.prompt, img: it.img, answer: it.answer, given: given.trim(), ok: r > 0, skip: !!skip, grade: r });
     if (r > 0) quiz.score++;
     quiz.state = 'shown';
@@ -750,7 +768,16 @@
       if (tile.img && imgs[tile.img]) b.appendChild(el('img', { src: imgs[tile.img], alt: '' }));
       if (txt) b.appendChild(el('span', { class: 'no-i18n', dir: 'auto', text: txt }));
       box.appendChild(b);
+      fitTile(b);
     });
+  }
+  /* a long name stays in one piece: its letters get smaller before a word is broken */
+  function fitTile(b) {
+    var s = b.querySelector('span'), room = b.clientWidth - 16;
+    if (!s || room <= 0) return;
+    s.style.overflowWrap = 'normal';
+    ['sm', 'xs'].forEach(function (c) { if (s.offsetWidth > room) b.classList.add(c); });
+    s.style.overflowWrap = '';
   }
   function renderMatch() {
     var d = deck(), can = matchPool(d).length >= 2;

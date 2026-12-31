@@ -16,9 +16,10 @@ const steps = [
   ['build_forms.js'],                   /* forms/<id>/ and <lang>/forms/<id>/ (their files: forms_pdf.js, only after a change) */
   ['build_letters.js'],                 /* letters/<id>/ and <lang>/letters/<id>/ (their files: letters_pdf.js, only after a change) */
   ['build_speeches.js'],                /* speeches/<id>/ (their files: letters_pdf.js --set speeches) */
-  ['build_calendar.js'],                /* calendar-2027/ and <lang>/calendar-2027/ (their files: calendar_pdf.js, only after a change) */
+  ['build_calendar.js'], ['build_festivals.js'],                /* calendar-2027/ and <lang>/calendar-2027/ (their files: calendar_pdf.js, only after a change) */
   ['build_maths.js'],                   /* vedic-maths/ and vedic-maths/<lesson>/, shared/maths.js (their PDFs: maths_pdf.js, only after a change) */
   ['build_voice_apps.js'],              /* voice-apps/ and <lang>/voice-apps/: the apps that need no screen */
+  ['build_entries.js'],                 /* quick/<id>/ and <lang>/quick/<id>/: pages for one question each (tools/entries/) */
   ['build_world.js'],                   /* world/ (the world version: English, choice of country), shared/region.js, shared/world.js */
   ['inject_og.js', '--write'],          /* title, share tags, JSON-LD and "more tools" links in every app page */
   ['build_lang_pages.js'],              /* <lang>/library.html, apps and site pages */

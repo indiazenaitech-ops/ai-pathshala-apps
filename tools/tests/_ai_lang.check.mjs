@@ -16,6 +16,9 @@ const NEED = { 'ui.reader_on': 'explore', 'ui.open_x': 'x', 'ui.list_h': 'n', 'u
 const MAX = { 'ui.talk': 13, 'ui.explore': 13, 'ui.learn': 13, 'ui.more': 13, 'ui.open': 14, 'ui.start': 18, 'ui.clear': 24, 'ui.placeholder': 38, 'ui.hear': 30, 'ui.as_list': 26, 'ui.watch': 14, og: 32, 'try.0': 30, 'try.1': 30, 'try.2': 30, 'try.3': 30, 'try.4': 30 };
 const UNUSED = ['heard', 'thinking', 'close', 'no3d', 'page_desc'];
 let failed = 0;
+const OPEN = { bn: ' খোলো', mr: ' उघडा', gu: ' ખોલો', pa: ' ਖੋਲ੍ਹੋ', or: ' ଖୋଲ', ta: ' வேண்டும்', te: ' కావాలి', kn: ' ಬೇಕು', ml: ' വേണം', ur: ' کھولیں' };
+const PAPER = { bn: 'জন্ম সনদ', mr: 'जन्म दाखला', gu: 'જન્મ પ્રમાણપત્ર', pa: 'ਜਨਮ ਸਰਟੀਫਿਕੇਟ', or: 'ଜନ୍ମ ପ୍ରମାଣପତ୍ର', ta: 'பிறப்பு சான்றிதழ்', te: 'జనన ధృవీకరణ పత్రం', kn: 'ಜನನ ಪ್ರಮಾಣ ಪತ್ರ', ml: 'ജനന സർട്ടിഫിക്കറ്റ്', ur: 'پیدائش سرٹیفکیٹ' };
+const BABY = { bn: ['ছেলে হবে না মেয়ে', 'গর্ভের বাচ্চা ছেলে না মেয়ে'], mr: ['मुलगा होईल की मुलगी', 'पोटात मुलगा आहे की मुलगी'], gu: ['દીકરો થશે કે દીકરી', 'પેટમાં છોકરો છે કે છોકરી'], pa: ['ਮੁੰਡਾ ਹੋਵੇਗਾ ਜਾਂ ਕੁੜੀ', 'ਪੇਟ ਵਿੱਚ ਮੁੰਡਾ ਹੈ ਜਾਂ ਕੁੜੀ'], or: ['ପୁଅ ହେବ ନା ଝିଅ', 'ଗର୍ଭରେ ପୁଅ ଅଛି ନା ଝିଅ'], ta: ['ஆண் குழந்தையா பெண் குழந்தையா', 'வயிற்றில் இருப்பது ஆணா பெண்ணா'], te: ['అబ్బాయి పుడతాడా అమ్మాయి పుడుతుందా', 'కడుపులో అబ్బాయా అమ్మాయా'], kn: ['ಗಂಡು ಮಗುವೋ ಹೆಣ್ಣು ಮಗುವೋ', 'ಹೊಟ್ಟೆಯಲ್ಲಿ ಗಂಡಾ ಹೆಣ್ಣಾ'], ml: ['ആൺകുട്ടിയാണോ പെൺകുട്ടിയാണോ', 'വയറ്റിലുള്ളത് ആണോ പെണ്ണോ'], ur: ['لڑکا ہوگا یا لڑکی', 'پیٹ میں لڑکا ہے یا لڑکی'] };
 for (const l of LANGS) {
   const bad = [], no = m => bad.push(m); let D = null, n = 0, right = 0;
   if (l !== 'en') {
@@ -60,6 +63,14 @@ for (const l of LANGS) {
     n++; const r = brain.ask(q, ctx), got = r.items.map(i => i.slug || i.id); want.split('|').forEach(w => { if (!apps.some(a => a.slug === w)) no('_tools: no such tool: ' + w); });
     if (want.split('|').includes(got[0]) && (!says || new RegExp(says).test(r.say.replace(/[\u2066-\u2069]/g, '')))) right++; else no(`_tools: "${q}"\n        in known words: ${brain.inWords(q, l)}\n        got: ${got.slice(0, 3).join(', ') || r.say.slice(0, 60)} ${r.action ? JSON.stringify(r.action) : ''}\n        wanted first: ${want}`);
   }
+  /* "_asks": the same, for the long list of 31 December: how people ask who do not know the tool. A new tool may take a question from another now and then; more than two in a hundred is a fault */
+  { const asks = Q._asks || [], miss = []; for (const [q, want] of asks) { const r = brain.ask(q, ctx), got = r.items.map(i => i.slug || i.id); if (!want.split('|').includes(got[0])) miss.push(`_asks: "${q}"\n        in known words: ${brain.inWords(q, l)}\n        got: ${got.slice(0, 3).join(', ') || r.say.slice(0, 60)}\n        wanted first: ${want}`); } n += asks.length; right += asks.length - miss.length; if (miss.length > asks.length * .02) miss.forEach(no); else miss.forEach(x => console.log('  (' + l + ') ' + x)); }
+  /* every tool by its own name, in this language and in English */
+  for (const a of apps) if (a.slug !== 'team-activities') for (const q of [a.title[l], a.title.en, a.title[l] + OPEN[l], 'open ' + a.title.en]) { n++; const r = brain.ask(q, ctx); if (r.items[0] && r.items[0].slug === a.slug) right++; else no(`own name: "${q}"  ${r.items.map(i => i.slug || i.id).slice(0, 3).join(', ')} ${r.action ? JSON.stringify(r.action) : ''}`); }
+  /* papers only an office can give: no certificate maker */
+  { n++; const r = brain.ask(PAPER[l], ctx); if (!r.items.length && !r.action) right++; else no(`birth certificate: "${PAPER[l]}"\n        got: ${r.items.map(i => i.slug).join(', ')}`); }
+  /* boy or girl before birth: no tool, no guess ("boygirl" in lang/) */
+  for (const q of BABY[l]) { n++; const r = brain.ask(q, ctx); if (!r.items.length && !r.action && !(r.near && r.near.length)) right++; else no(`boy or girl: "${q}"\n        got: ${r.items.map(i => i.slug).join(', ')} ${r.say.slice(0, 60)}`); }
   if (bad.length) failed++; console.log(`${l}: ${right} of ${n} questions right, ${bad.length} problems` + bad.map(b => '\n  - ' + b).join(''));
 }
 process.exit(failed ? 1 : 0);

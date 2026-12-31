@@ -40,19 +40,10 @@
 
   /* ------------------------------------------------------------ helpers */
   function now() { return Date.now(); }
-  function num(v, d) { if (v === '' || v === null || v === undefined) return d; v = Number(v); return isFinite(v) ? v : d; }
+  var CTX = window.CTX, num = CTX.num, pad = CTX.pad, fmtDown = CTX.fmtDown, fmtUp = CTX.fmtUp, fmtSw = CTX.fmtSw;        /* engine.js */
   function clampInt(v, lo, hi, d) { return Math.min(hi, Math.max(lo, Math.round(num(v, d)))); }
   /* keep a Latin time like "5:58 AM" in one piece inside right-to-left (Urdu) text */
   function ltr(s) { return document.documentElement.dir === 'rtl' ? '⁦' + s + '⁩' : s; }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function hms(s) {
-    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
-    return h ? h + ':' + pad(m) + ':' + pad(x) : pad(m) + ':' + pad(x);
-  }
-  /* countdowns round UP: "05:00" shows for the whole first second, "00:00" only when time is really up */
-  function fmtDown(ms) { return hms(Math.max(0, Math.ceil(ms / 1000))); }
-  function fmtUp(ms) { return hms(Math.max(0, Math.floor(ms / 1000))); }
-  function fmtSw(ms) { ms = Math.max(0, ms); return fmtUp(ms) + '.' + pad(Math.floor(ms / 10) % 100); }
   function clockTime(ts) {
     try {
       return new Intl.DateTimeFormat(EDU.langInfo(EDU.lang).tag, { hour: 'numeric', minute: '2-digit', numberingSystem: 'latn' }).format(new Date(ts));
@@ -188,12 +179,7 @@
   if (cd.running && !(cd.endAt > 0)) cd.running = false;
   if (cd.running) cd.total = Math.max(cd.total, Math.min(MAX_MS, cd.endAt - now()));
 
-  var s0 = store.get('sw', null) || {};
-  var sw = {
-    acc: Math.max(0, num(s0.acc, 0)), startAt: num(s0.startAt, 0), running: !!s0.running,
-    laps: Array.isArray(s0.laps) ? s0.laps.filter(function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; }).slice(0, 999) : []
-  };
-  if (sw.running && !(sw.startAt > 0)) sw.running = false;
+  var sw = CTX.stopwatch(store.get('sw', null));
 
   var p0 = store.get('po', null) || {};
   var po = {
@@ -297,24 +283,19 @@
   }
 
   /* ------------------------------------------------------------ stopwatch */
-  function swElapsed(n) { return sw.acc + (sw.running ? Math.max(0, n - sw.startAt) : 0); }
+  var swElapsed = sw.elapsed, splits = sw.splits;
   function swToggle() {
-    var n = now();
-    if (sw.running) { sw.acc = swElapsed(n); sw.running = false; }
-    else { sw.startAt = n; sw.running = true; }
+    sw.toggle(now());
     saveSw(); wake(); loop(); tick();
   }
   function swLap() {
-    if (!sw.running || sw.laps.length >= 999) return;
-    /* store whole hundredths, so the lap times shown (and in the CSV) add up exactly to the total */
-    sw.laps.push(Math.floor(swElapsed(now()) / 10) * 10);
+    if (!sw.lap(now())) return;
     saveSw(); renderLaps(); tick();
   }
   function swReset() {
-    sw.acc = 0; sw.startAt = 0; sw.running = false; sw.laps = [];
+    sw.reset();
     saveSw(); renderLaps(); wake(); tick();
   }
-  function splits() { return sw.laps.map(function (v, i) { return v - (i ? sw.laps[i - 1] : 0); }); }
   function renderLaps() {
     var L = sw.laps, sp = splits(), tb = E.swTbody;
     tb.innerHTML = '';
@@ -323,11 +304,7 @@
     E.swSummary.hidden = !L.length;
     E.swCsv.disabled = !L.length;
     if (!L.length) { E.swSummary.textContent = ''; return; }
-    var minI = -1, maxI = -1;
-    if (L.length >= 2) {
-      minI = 0; maxI = 0;
-      sp.forEach(function (v, i) { if (v < sp[minI]) minI = i; if (v > sp[maxI]) maxI = i; });
-    }
+    var ends = sw.ends(), minI = ends[0], maxI = ends[1];
     for (var i = L.length - 1; i >= 0; i--) {
       var tag = i === minI ? '<span class="badge success">' + EDU.esc(t('fastest')) + '</span>' : i === maxI ? '<span class="badge danger">' + EDU.esc(t('slowest')) + '</span>' : '';
       var tr = document.createElement('tr');
@@ -584,11 +561,12 @@
     raf = requestAnimationFrame(function () { raf = 0; renderSw(now()); loop(); });
   }
 
-  /* ------------------------------------------------------------ tabs */
+  /* ------------------------------------------------------------ tabs (also from the address: #stopwatch, #pomodoro ...) */
+  var part = null;
   function showTab(name, focus) {
     if (TABS.indexOf(name) < 0) name = 'countdown';
     tab = name;
-    store.set('tab', name);
+    store.set('tab', name); if (part) part.leave(name);
     TABS.forEach(function (k) {
       var b = $('#tab-' + k), on = k === name;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -781,6 +759,7 @@
   if (cdState() === 'done' && (!cd.doneAt || now() - cd.doneAt > 3600000)) cdReset();   // tidy a finish from long ago
   booting = false;
   showTab(tab);
+  part = EDU.part({ countdown: 'countdown', stopwatch: 'stopwatch', pomodoro: 'pomodoro', signs: 'signs' }, function (name) { showTab(name); });
   setInterval(tick, 200);
   /* after a reload with a timer running, the first tap anywhere re-arms the alarm sound */
   ['pointerdown', 'keydown'].forEach(function (ev) {

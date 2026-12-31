@@ -193,6 +193,7 @@
   }
   $('f-in').value = S.f; $('p-in').value = S.p; $('r-amt-in').value = S.amt; if (!P.set.length) fresh();
   EDU.onLang(draw); draw(); if (S.view !== 'v_hl') EDU.pane.view(S.view);
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.edu-views [data-view]'); if (b) { S.view = b.getAttribute('data-view'); keep(); } });
+  const part = EDU.part({ hcf: 'v_hl', gcf: 'v_hl', factors: 'v_fac', ratio: 'col_ratio', practice: 'v_pra' });        /* a part by its address */
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.edu-views [data-view]'); if (b) { S.view = b.getAttribute('data-view'); keep(); part.leave(S.view); } });
   window.__appTest = { S: () => S, P: () => P, working, solve, ask, sheet, tree };
 })();

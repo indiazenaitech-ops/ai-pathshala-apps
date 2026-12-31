@@ -220,11 +220,14 @@ for (const l of OTHER) {
 /* ready speeches (tools/build_speeches.js) */
 { const X = require('./speeches'); for (const l of LANGS) for (const id of X.IDS) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', 'tools/speeches.js', 'tools/speech-strings.js', 'tools/speech-farewell-strings.js', 'speeches/files/'); }
 /* the calendar (tools/build_calendar.js) */
-{ const K = require('./calendar'), files = ['tools/calendar.js', K.DIR + 'files/']; for (const l of LANGS) if (fs.existsSync(path.join(ROOT, K.pathOf(l), 'index.html'))) add(K.pathOf(l), '0.9', ...files); }
+{ const K = require('./calendar'), files = ['tools/calendar.js', K.DIR + 'files/']; for (const l of LANGS) if (fs.existsSync(path.join(ROOT, K.pathOf(l), 'index.html'))) add(K.pathOf(l), '0.9', ...files);
+  const F = require('./festivals'); for (const l of LANGS) if (fs.existsSync(path.join(ROOT, F.pathOf(l), 'index.html'))) add(F.pathOf(l), '0.9', 'tools/festivals.js', 'tools/festivals/', 'tools/calendar.js'); }
 /* the maths lessons (tools/build_maths.js) */
 { const X = require('./maths'); for (const l of LANGS) for (const s of ['', ...X.LESSONS.map(x => x.slug)]) if (fs.existsSync(path.join(ROOT, X.pathOf(s, l), 'index.html'))) add(X.pathOf(s, l), l === 'en' ? '0.9' : '0.8', 'tools/maths/', 'apps/vedic-maths/content.js', X.DIR + 'files/'); }
 /* the apps that need no screen (tools/build_voice_apps.js) */
 { const X = require('./voice_apps'); for (const l of LANGS) if (fs.existsSync(path.join(ROOT, X.pathOf(l), 'index.html'))) add(X.pathOf(l), l === 'en' ? '0.9' : '0.8', 'tools/voice_apps/', 'ai/js/vapps/words/' + l + '.js'); }
+/* the pages for one question (tools/build_entries.js) */
+{ const X = require('./entries'); for (const l of LANGS) for (const p of [{ id: '', js: [] }, ...X.pagesOf(false)]) if (fs.existsSync(path.join(ROOT, X.pathOf(p.id, l), 'index.html'))) add(X.pathOf(p.id, l), l === 'en' ? '0.9' : '0.8', 'tools/entries/', 'shared/entries.js', 'shared/entries.css', ...p.js); }
 /* free how-to guides, one static page per language (guides/index.html, guides/<slug>/, guides/<lang>/, guides/<lang>/<slug>/;
    built by guides/_build/build.js). Folders starting with _ and the img/ i18n/ assets are skipped. */
 const guidesDir = path.join(ROOT, 'guides');

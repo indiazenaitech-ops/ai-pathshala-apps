@@ -8,6 +8,7 @@
  * JSON-LD (parses; which types), Open Graph (title, description, url, image file exists), internal links (target file
  * exists), sitemap.xml (every indexable page listed, every listed URL exists), robots.txt, static <h1>, and the weight
  * of the home page (HTML + the scripts and styles it loads).
+ * Pages for one question (quick/, tools/entries/) are held to more: title <= 60, description <= 155, all languages, the small tool in the page, FAQ data, and a way to them from the home page (errors, not notes).
  * Lengths are counted in characters; Google cuts titles at roughly 60 Latin characters and descriptions at about 160. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -43,6 +44,7 @@ const kind = rel => {
   const m = rel.match(/^(?:(hi|bn|mr|gu|pa|or|ta|te|kn|ml|ur)\/)?(.*)$/), rest = m[2];
   if (/^apps\/[^/]+\/index\.html$/.test(rest)) return 'app';
   if (/^free\//.test(rest)) return 'hub';
+  if (/^quick\//.test(rest)) return 'quick';
   if (/^guides\//.test(rel)) return 'guide';
   if (/^legal\//.test(rel)) return 'legal';
   if (rest === 'index.html') return 'home';
@@ -82,6 +84,7 @@ for (const rel of pages) {
   p.links = [];
   for (const m of text.matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)) p.links.push(dec(m[1]));
   p.scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]*)"/gi)].map(m => m[1]);
+  p.entry = /<section\b[^>]*\sdata-entry="[a-z-]+"/.test(text);
   p.styles = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/gi)].map(m => attr(m[0], 'href'));
 }
 
@@ -121,6 +124,12 @@ for (const rel of indexable) {
   if (!p.og.title || !p.og.image) stat.noOg++;
   else if (p.og.image.indexOf(SITE) === 0 && !exists(relOf(p.og.image))) { stat.ogImageMissing++; err(rel, 'og:image file is missing: ' + p.og.image); }
   if (!p.h1.filter(Boolean).length) stat.noH1++;
+  if (p.kind === 'quick') {
+    if (len(p.title) > 60 || len(p.desc) > 155 || !p.desc) err(rel, `title ${len(p.title)} (60) or description ${len(p.desc)} (155) letters`);
+    if (hl.length < LANGS.length + 1) err(rel, 'not in all languages: ' + hl.join(' '));
+    if (p.h1.filter(Boolean).length !== 1 || p.canonical !== p.url) err(rel, 'heading or canonical is wrong');
+    if (!/quick\/index\.html$/.test(rel) && (!p.entry || !p.ld.includes('FAQPage'))) err(rel, 'no small tool or no questions in the page');
+  }
   for (const href of p.links) {
     if (!href || /^(#|mailto:|tel:|javascript:|data:|whatsapp:)/i.test(href)) continue;
     let target;
@@ -167,6 +176,7 @@ while (frontier.length) { const next = []; for (const r of frontier) for (const 
 const enApps = indexable.filter(r => info[r].kind === 'app' && info[r].lang === 'en');
 const depthHist = {}; for (const r of enApps) { const d = depth[r] === undefined ? 'unreachable' : depth[r]; depthHist[d] = (depthHist[d] || 0) + 1; }
 const orphans = indexable.filter(r => depth[r] === undefined), orphan = orphans.length;
+for (const r of orphans) if (info[r].kind === 'quick' && info[r].lang === 'en') err(r, 'no page links here');
 const orphanKinds = {}; for (const r of orphans) { const k = info[r].kind + (info[r].lang === 'en' ? '' : ':other-language'); orphanKinds[k] = (orphanKinds[k] || 0) + 1; }
 
 /* ---------- home page weight ---------- */

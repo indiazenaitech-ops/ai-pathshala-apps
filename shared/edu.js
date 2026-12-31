@@ -279,7 +279,7 @@
   function ownPath(file, lang) {
     var f = file.replace(/(^|\/)index\.html$/, '$1').replace(LANG_DIR, ''), to = lang === 'en' ? '' : lang + '/';
     if (/^guides\//.test(f)) return 'guides/' + to + f.slice(7).replace(LANG_DIR, '');
-    return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free|charts|forms|letters|speeches|calendar-2027|vedic-maths|learn)\//.test(f) ? to + f : null;
+    return f === '' || /^(schools|business|about|contact|videos|course|login)\.html$|^(apps|free|charts|forms|letters|speeches|calendar-2027|vedic-maths|learn|quick)\//.test(f) ? to + f : null;
   }
   function pageHref(file, hash) {
     var lang = state.lang; if (FRAME && lang === 'en' && file === 'index.html') { file = WORLD.dir; if (!OWN) hash = ''; }
@@ -1251,6 +1251,7 @@
     if (OWN || WORLDPAGE || !(main.classList.contains('g-page') || document.body.classList.contains('hub-page'))) return;
     var list = main.querySelector('.let-grid, .ln-topics'), box = followBox(), at = null, n;
     if (list) { n = list.classList.contains('let-grid') ? getComputedStyle(list).gridTemplateColumns.split(' ').length : 1; at = list.children[n]; }
+    if (!at) at = main.querySelector('[data-follow]');        /* a page may say itself where: before this part */
     if (!at) { var kids = Array.prototype.slice.call(main.children), from = kids.findIndex(function (e) { return e.tagName === 'HEADER'; }); at = kids[kids.findIndex(function (e, i) { return i > from && /^(SECTION|DIV|UL|FIGURE)$/.test(e.tagName); }) + 1]; }
     if (!at || at.getBoundingClientRect().top < window.innerHeight) at = main.querySelector('.site-langs, .g-langs');
     if (at) at.parentNode.insertBefore(box, at); else main.appendChild(box);
@@ -1382,6 +1383,18 @@
     if (pane.now !== 'tool' && !(shell.top && shell.top.contains(e)) && !e.closest('.edu-tabs')) paneShow('tool'); viewReveal(e); return false;
   }
 
+  /* ---- a part of a tool by its address: apps/<tool>/#<name> opens that part, also when the page is open already.
+     var part = EDU.part({ stopwatch: 'stopwatch', ratio: 'col_ratio' }, function (what, name, again) { open it });   after EDU.init and after the tool has drawn itself
+     Without a function the values are data-edu-view keys. Without a known name in the address nothing happens and nothing is changed.
+     part.name = the name the page was opened with ('' = none). part.leave(what): the visitor goes to a part by hand; an address that names another one loses its name, so that a reload stays where the visitor is. */
+  function part(parts, open) {
+    function name() { var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) { } return Object.prototype.hasOwnProperty.call(parts, h) ? h : ''; }
+    function view(k) { viewShow(k, true); var e = $$('[data-edu-view]').filter(function (x) { return viewKey(x) === k && viewThere(x); })[0], r = e && e.getBoundingClientRect(); if (r && window.innerWidth >= 900 && (r.top < 0 || r.top > window.innerHeight / 2)) e.scrollIntoView({ block: 'start' }); }
+    function go(again) { var n = name(); if (!n) return ''; if (again && pane.now !== 'tool') paneShow('tool'); (open || view)(parts[n], n, !!again); return n; }
+    window.addEventListener('hashchange', function () { go(true); });
+    return { name: go(false), leave: function (what) { var n = name(); if (n && parts[n] !== what) try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch (e) { } } };
+  }
+
   /* EDU.init({ slug, title:'app_title', wide:false, home:false, onLang: fn, waKey: 'shell_wa_msg', sharePath: '' })
      waKey: string key of the header "Share on WhatsApp" message ({title} and {url} are filled in).
      Apps for work, marketing and everyday use pass waKey: 'shell_wa_tool' ("a free tool" instead of "a learning app"). */
@@ -1434,7 +1447,7 @@
     langInfo: langInfo,
     store: store, el: el, $: $, $$: $$, esc: esc,
     pane: { show: paneShow, reveal: paneReveal, get now() { return pane.now; }, view: function (k) { viewShow(k, true); }, get views() { return views.bar ? $$('button:not([hidden])', views.bar).map(function (b) { return b.getAttribute('data-view'); }) : []; } },
-    toast: toast, modal: modal,
+    part: part, toast: toast, modal: modal,
     download: download, downloadCanvas: downloadCanvas, pickFile: pickFile, readText: readText,
     copy: copy, share: share, pack: pack, unpack: unpack, csv: csv,
     fmt: fmt, randInt: randInt, shuffle: shuffle, pick: pick, clamp: clamp,

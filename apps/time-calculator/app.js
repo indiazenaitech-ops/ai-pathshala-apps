@@ -217,7 +217,8 @@
 
   function draw() { modes(); clocks(); list(); $('a-by').value = S.by; fill(); between(); convert(true); five(); }
   unfold(); draw(); EDU.onLang(draw);
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.edu-views [data-view]'); if (b && VIEWS.includes(b.dataset.view)) { S.view = b.dataset.view; keep(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.edu-views [data-view]'); if (b && VIEWS.includes(b.dataset.view)) { S.view = b.dataset.view; keep(); part.leave(S.view); } });
   if (S.view !== 'v_add' && EDU.pane && EDU.pane.view) EDU.pane.view(S.view);
+  const part = EDU.part({ add: 'v_add', between: 'v_two', decimal: 'v_conv' });        /* a part by its address */
   window.__appTest = { S, X, L, T, C, words, listWork, draw, put, view: (v) => EDU.pane.view(v) };
 })();

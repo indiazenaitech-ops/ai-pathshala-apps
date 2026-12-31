@@ -6,6 +6,122 @@ const KEPT = r => !!r && r.c !== 'IN' && /^[A-Z]{2}$/.test(r.c) && /^[A-Z]{3}$/.
 const EARS = ['en-US', 'en-GB', 'en-AU', 'en-CA', 'en-NZ', 'en-IE', 'en-ZA', 'en-PH', 'en-NG', 'en-KE', 'en-GH', 'en-TZ', 'en-SG'];
 /* one spelling for both kinds of English, so that "color" finds "colour" */
 const SPELL = [[/\b(?:blank|empty|printable) (resumes?|cv)\b/g, '$1'], [/\b(resumes?|cv)( template)? (?:to print|to fill in|printable)$/, '$1$2'], [/\bcolor/g, 'colour'], [/\bfavorite/g, 'favourite'], [/\bgray/g, 'grey'], [/\bcenter/g, 'centre'], [/\b(organ|summar|real|recogn|minim|maxim|random)iz/g, '$1is'], [/\banalyz/g, 'analys'], [/\bjewelry\b/g, 'jewellery'], [/\btheater\b/g, 'theatre'], [/\bflier/g, 'flyer']];
+/* what people abroad say when they want a tool, as in WAYS of ai/js/ways.js: "tool: a/b c/d -not with|..." */
+const SAY = `
+ai-around-us: speaker/alexa/siri/doorbell/vacuum/thermostat/gadget use/uses/using ai
+ai-project-cycle: machine_learning/ai/ml project template/plan/steps/canvas/idea
+attendance-calculator: absences/absence/absent/miss/skip how_many/can/allowed/percent -work/holiday
+attendance-register: sign_in/roll_call/register sheet/students/class/take -bubble
+bee-garden: minesweeper
+brain-puzzles: brain teaser/teasers/game/games/training
+bangle-sort: colour/water sort/sorting $gm/puzzle
+certificate-maker: employee/student/player/teacher/award month/year/week/certificate -report/card
+colouring-book: colour/colouring page/pages/online/in/sheet/sheets/book -palette/picker/code/hex/contrast/sort
+csv-join-merge: match/compare/combine/join/merge list/lists/spreadsheet/spreadsheets/sheets/csv/excel two/files/2/together/by
+data-cleaning-lab: duplicate row/rows/customer/customers/csv/spreadsheet remove/delete/clean/find|clean spreadsheet/csv/data/excel
+decision-tree-builder: yes_no question/questions tree/chart
+duty-roster: employee/staff/shift/work/team/rota/volunteer/volunteers schedule/rota/planner/roster/scheduler/schedule_maker -class/tournament/hours|rota
+emergency-card: medical/emergency/ice/in_case_of_emergency/allergy card/contacts/contact/id/info/bracelet -invoice
+emi-savings-calculator: mortgage/mortgages/amortization/amortisation/refinance/repayment/repayments|car/auto/student/home/house loan/payment/payments/finance -letter/photo
+grade-calculator: !cgpa/gpa/sgpa/grade_point|degree class/classification -attendance/project
+equation-solver: algebra solve*/calculator/equation/help/homework/problem
+find-the-spy: spyfall/undercover/imposter/impostor
+flowchart-maker: process/work_flow/workflow/org diagram/map/chart/steps
+four-baskets: group/groups/grouping words/word/four/4 puzzle/game/four -team|connections game/type/like/puzzle
+fraction-lab: half/third/quarter/fraction/1_/_2 plus/minus/add/fractions/simplify
+gift-draw: !white_elephant/kris_kringle/yankee_swap/gift_exchange/secret_santa|name_draw/draw_names
+grocery-list: supermarket/groceries/shopping/food list/trip/app -price/prices/stall/truck/menu
+gst-calculator: sales_tax/vat/tax calculator/add/remove/price/before/after/net/gross/including/excluding -income/invoice/mortgage/property
+habit-tracker: 30_day/21_day/75_day/100_day/30_days challenge/streak/tracker
+handwriting-practice-sheets: penmanship/cursive/tracing/letter_formation|name trace/tracing
+health-calculators: body_fat/bmi/calorie/calories/tdee/bmr/ideal_weight/healthy_weight/overweight -app_for_dog
+holiday-planner: pto/vacation/annual_leave/leave/days_off/time_off days/planner/plan/most/calendar/best/when -packing/pack/letter/email
+id-card-maker: badge/badges/lanyard name/staff/employee/event/conference/$mk/visitor/volunteer
+indian-board-games: nine_men/mancala/nine_mens|goats tigers
+invitation-card-maker: party/birthday/wedding/shower/housewarming/barbecue/bbq/anniversary invite/invites/invitation/invitations
+invoice-maker: invoice/invoices -reminder/overdue/letter|receipt template/$mk/blank/customer/sale/cash -rent/scan
+kitchen-measures: cooking/baking/recipe conversion/conversions/converter/convert/measurements/cups|cup/cups/tablespoon/tablespoons/teaspoon/teaspoons/stick grams/gram/ml/ounces/how_many/tablespoons
+land-area-converter: square_feet/square_footage/acre/acres/hectare/hectares/sq_ft room/how_many/calculate/calculator/house/lot/convert/to/garden/in
+ludo: parcheesi/parchisi/pachisi/sorry_game
+medicine-chart: medication/medications/medicine/pill/pills/tablets/meds schedule/list/reminder/tracker/take/chart/log/track
+memory-match: matching/match/concentration pair/pairs/card/cards/game -tile/csv/list
+name-picker: pick/choose/draw/select winner/student/name/person/someone/volunteer -gift/santa/two_teams|raffle
+name-place-animal-thing: scattergories|category/categories game/letter/letters|stop_the_bus
+neural-network-playground: perceptron/neural
+noise-meter: decibel/decibels/noise/loud class/classroom/meter/room/kids/how
+notice-circular-maker: memo/announcement/notice staff/$mk/write/parents/residents/letter/template/office/tenants/neighbours/neighbors/print -period
+omr-sheet-maker: scantron|bubble/answer sheet/sheets
+packing-list: pack/packing/bring/take trip/vacation/holiday/list/camping/beach/travel/suitcase/cruise/weekend/hospital -days
+party-games: heads_up|family/adult/adults/party/game game/games night/evening/dinner/family/party -office/team/sheet
+passport-photo-sheet: visa/passport/green_card/2x2 photo/photos/picture/pictures -renew/expire
+pdf-sign-fill: e_signature/esignature/e_sign/esign|signature/sign/initial document/contract/pdf/form/lease/agreement -$mk/sheet
+period-calendar: ovulation/ovulate/fertile/fertility/menstrual/menstruation|period next/track/tracker/late/due/calendar/cycle
+periodic-table: element/elements chemical/chemistry/symbol/atomic/table|atomic mass/number/weight
+pen-paper-games: connect_four/connect_4/four_in_a_row/noughts_and_crosses/dots_and_boxes
+plant-care: houseplant/houseplants/plant/plants water/watering/care/tracker/track/reminder/dying/fertilize
+projectile-motion: ball/cannon/cannonball/throw/thrown fly/far/launch/angle/land -game/room
+question-paper-maker: $mk test/exam/midterm/final_exam students/class/pupils/printable/paper/kids -typing/ab/study/schedule/ticket
+quiz-maker: quiz/trivia printable/$mk/create/sections/my/pub -ai/phishing/scam/drill/cyber*/security
+rangoli-blocks: woodoku/block_blast/blockudoku/tetris|block/blocks puzzle/fit/place/grid
+rangoli-maker: symmetrical/symmetry/symmetric/kaleidoscope/mandala
+ray-optics-lab: focal_length/refraction/convex/concave
+read-aloud: article/book/text/email/story/page/paragraph read to_me/aloud/out_loud/loud -handwriting/time/write|read aloud/out_loud/to_me/loud
+recommendation-lab: recommendation/recommendations/recommend work/works/movie/movies/system/netflix/engine/algorithm -letter
+renewal-reminder: passport/insurance/subscription/subscriptions/licence/license/warranty/lease/contract/membership expire/expires/expiry/renew/renews/renewal/ends/end/runs_out -photo/letter/sign
+rent-receipt-maker: rent receipt/receipts/paid/proof -split/letter
+application-letter-writer: recommendation/reference/resignation/cover/complaint/formal/thank_you/apology letter/email|letter write/draft/landlord/boss/school/teacher/bank -handwriting/alphabet/sound/cursive/tracing/pdf/word/game/category
+resume-builder: curriculum_vitae/resume/resumes/cv
+same-wave: wavelength|think_alike/same_wavelength/mind_reading
+sampling-lab: statistics/sampling simulator/simulation/distribution/demo
+savings-growth: retirement/savings/investment/investments/401k/ira/nest_egg/college_fund grow/growth/calculator/retirement/interest/future/how_much -loan|retirement savings/fund/plan/pot/saving|month/monthly/week year/years become/grow*/have
+score-sheet: scoreboard/scorekeeper/score_keeper/keep_score -cricket
+secret-words: codenames/one_word_clue
+sentiment-trainer: review/reviews/comment/comments/tweet/tweets positive/negative/happy/angry
+shopping-calculator: price/cost/cheaper ounce/pound/lb/unit/litre/liter/oz/sheet/per/pack/packs -invoice/label/labels/tag|sale/discount/percent_off/off price/calculator/coupon -tax
+smart-summarizer: shorten/shorter/condense/summarise/summary/tldr text/article/notes/email/paragraph/essay/this/of/long -url/link
+solitaire: klondike/patience
+split-bill: split airbnb/hotel/taxi/uber/cab/holiday/vacation/groceries/utilities/gas/petrol/house/apartment -pdf/video|who owes/owe money/me/us/whom/friend/friends -shop/customer/invoice|split check/tab/bill/rent/cheque/restaurant/dinner/expenses/cost/costs|tip/tips calculator/how_much/restaurant/leave/waiter
+statistics-calculator: average/mean/median of/numbers/these/list -grade/speed/mileage/weight/gpa
+stock-register: inventory/stock_list/stock_control -home/house/my_stuff|stock tracker/track/keep_track -market/share/price
+sur-taal-trainer: ear/pitch/singing/vocal training/train/trainer/practice/practise/test/exercise/exercises|metronome
+tailor-book: body/sewing/clothing/dress/clothes measurement/measurements
+talk-and-fix: defuse/bomb/keep_talking|describe/describes/explains/tells/instructions fix/fixes/repair/builds/draws/other -letter/email
+tambola-housie: bingo card/cards/caller/ticket/tickets/number/numbers/play/90/hall/online -team/office/meeting/human/icebreaker/people/ice/find_someone/zoom/call/remote
+team-bingo: bingo zoom/remote/call/team/office/meeting/human/icebreaker/people/ice/find_someone/coworkers
+team-race: buzzer/fastest/two_teams/team race/quiz/trivia/question/questions/answer -sheet
+team-survival: moon/sea/island/desert/desert_island/stranded/lost/shipwreck/plane_crash/survival exercise/activity/ranking/team/landing/teams -letter
+text-to-handwriting: handwriting/handwritten font/converter/generator/typed/typing/convert/look -practice/sheet/sheets
+thumbnail-maker: video/youtube cover/thumbnail/thumbnails -letter/lesson|!video/youtube cover image/picture/photo/maker/art
+time-calculator: hours/minutes/hours_and_minutes between/add/decimal/duration/from/calculator -work/worked/overtime/time_zone
+timetable-maker: week/weekly/class/school/college/lesson/kids schedule/timetable/planner -shift/employee/staff/work/meal/study/exam/tournament/lesson_plan/bin
+timezone-meeting-planner: best_time/what_time/good_time call/ring/phone/meet|time_difference/time_zone/time_zones/world_clock
+todo-list: checklist -wedding/packing/travel/baby|task/tasks/chore/chores/errands list/today/track/my
+trigonometry-lab: right_triangle/hypotenuse/sin/cos/unit_circle|triangle angle/angles/side/sides
+truth-dare: dare/dares/never_have_i_ever
+unit-converter: metric/imperial/fahrenheit/celsius
+vedic-maths: mental/head math/maths/multiply/calculate trick/tricks/fast/quick/quickly/shortcut/shortcuts/in_my|multiply/multiplication trick/tricks/in_my_head/fast -table/tables/worksheet/practice
+vehicle-log: mpg|business/work/car/tax miles/mileage track/log/record/deduction/tracker|mileage/fuel/gas_mileage log/track/tracker/calculator/book/record
+visiting-card-maker: business card/cards -game
+voice-to-text: dictation/dictate/transcribe/transcription -spelling/test
+wedding-planner: rsvp/rsvps|wedding guest/guests/budget/checklist/planner/list/plan/plus_one -invitation/invite
+whiteboard: draw/drawing/sketch/write/doodle call/board/online/meeting/screen/together -number/name/names/gift/colour/code/pdf/game/letter/code_for
+word-counter: reading/speaking time/how_long -zone/test|word/words/character/characters count/how_many/limit/counter/number_of -per_minute
+word-puzzle-maker: crossword/vocabulary/word $mk/create/generator/puzzle/for_class/printable crossword/puzzle/search -hidden/find/play
+work-hours: time_clock/timecard/time_card/timesheet/time_sheet/clock_in|overtime|hours worked/work track/this_week/log/my
+workplace-scam-drill: employee/employees/staff/office/workplace/company/security_awareness phishing/scam/cyber*/security/training/awareness -month/certificate_of/schedule
+math-practice: arithmetic/times_tables/multiplication/maths_facts/math_facts game/practice/drill/drills/fast/quick/quiz/games -sheet/worksheet/print/printable
+logic-gates: logic circuit/gate/gates/diagram
+sorting-visualizer: quicksort/mergesort/quick_sort/merge_sort/heap_sort/bubble_sort
+alphabet-explorer: letters/letter/alphabet sounds/sound/learn/toddler/toddlers/preschool/kids -write/tracing/game/category|phonics
+typing-tutor: words_per_minute/wpm
+guitar-chords: chord/chords
+mithai-match: match_3/match_three|candy/sweets/sweet match/matching/crush/swap/game
+team-activities: ice_breaker/icebreaker/icebreakers/ice_breakers question/questions/meeting/zoom/team/work
+probability-lab: chance/chances/odds/probability
+kmeans-clustering: group/cluster points/customers/labels
+printable-calendar-maker: calendar/calender/calander 2027/2028/printable/blank/monthly/month/year/yearly/$mk/template/print/photo/photos/wall/desk -period/prayer/ramadan/islamic/hijri
+electricity-bill-calculator: electric/electricity/energy/power bill/cost/usage/use/consumption/estimate/run/running/appliance/heater/kettle -car/ev
+`;
 
 export function make({ name, url, usual }) {
   const here = typeof window !== 'undefined';
@@ -40,6 +156,7 @@ export function make({ name, url, usual }) {
       return text.replace(new RegExp(esc(region().s.trim()) + '\\s?(' + one + ')', 'g'), (m, n) => plain(n) + ' ' + spoken()).replace(new RegExp('(^|[^\\d.,])(' + one + ')(?![\\d])', 'g'), (m, a, n) => a + plain(n));
     },
     same: {},
+    ways: '\n' + SAY,
     glyphs: ['A', 'b', '7', '&', 'G', '+', 'e', '?', 'R', '%', 'k', '3', 'S', '@', 'n', '='],
     thumb: id => '/shared/img/lessons/' + id + '.webp',
     /* where the assistant may lead besides the tools */

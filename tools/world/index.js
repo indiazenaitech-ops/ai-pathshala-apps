@@ -72,6 +72,7 @@ const DESC = {
   'snakes-ladders': 'Play Snakes and Ladders with 2 to 4 players or the computer, also on the old Moksha Patam values board. Free, offline, no ads.',
   'electricity-bill-calculator': 'See what any appliance costs to run: type your price per kWh and get the cost by the hour, day, month and year. Compare your whole home.',
   'gst-calculator': 'Add tax to a price or take it out, with your own rate and its name. Also a quick invoice and a selling price with your profit.',
+  'flashcards': 'Make flashcard decks and learn them with spaced repetition, a typing quiz and a match game. A deck of 30 countries and capitals is ready.',
   'holiday-planner': 'Find the best days to take off in 2027 and 2028: public holidays by country, long weekends, a year calendar and a calendar file.',
   'json-csv-converter': 'Format and check JSON and see where the mistake is, or turn JSON into CSV and CSV into JSON. Files stay on your device.',
   'land-area-converter': 'Square footage of rooms and land of any shape, in feet and inches, yards or meters. Acres, hectares and the price per square foot.',
@@ -120,13 +121,14 @@ const TITLES = require('./titles'), { TOPICS } = require('./topics'), HUBS = req
 /* questions on the start page with another answer there */
 const FAQ = { 1: ['Where do my files go?', 'Nowhere. The tools run in your browser, on your own device. Some fetch a free code library, a font or an AI model from the internet the first time; your files and texts are not sent.'],
   4: ['Who makes this?', 'The team of AI Pathshala, a free tool library from India in 12 languages. This is its edition for the rest of the world.'] };
-/* the same page on the world site, or null: the start page, the tools that are there, and the topic pages both sites have */
-const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^(apps|free)\/([a-z0-9-]+)\/$/.exec(p); return m && (m[1] === 'apps' ? !INDIA.has(m[2]) && !LESS.includes(m[2]) : HUBS.BY_ID[m[2]] && TOPICS.some(t => t.id === m[2])) ? URL + p : null; };
+/* the same page on the world site, or null: the start page, the tools that are there, the topic pages both sites have, and the pages for one question that are on both (tools/entries/) */
+const twin = p => { if (!OPEN) return null; if (p === '') return URL; const q = /^quick\/(?:([a-z0-9-]+)\/)?$/.exec(p), E = q && require('../entries'); if (q) return !q[1] || (E.BY_ID[q[1]] || {}).on === 'both' ? URL + p : null; const m = /^(apps|free)\/([a-z0-9-]+)\/$/.exec(p); return m && (m[1] === 'apps' ? !INDIA.has(m[2]) && !LESS.includes(m[2]) : HUBS.BY_ID[m[2]] && TOPICS.some(t => t.id === m[2])) ? URL + p : null; };
 /* the hreflang links of one of our pages: ours is the English page for India when the world site has the same page; that one is then the English page for everybody else */
 const alternates = (p, langs, url) => { const t = twin(p); return (t ? [['en', t], ['en-IN', url('en')], ...langs.filter(l => l !== 'en').map(l => [l, url(l)]), ['x-default', t]] : [...langs.map(l => [l, url(l)]), ['x-default', url('en')]]).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`); };
 /* search words abroad for tools whose own words (meta.json) are about India: used on the second site and on world/ instead of them */
 const TAGS = {
   'gst-calculator': 'vat calculator|sales tax calculator|add vat|remove vat|reverse sales tax|price before tax|price including tax|tax calculator|gst calculator australia new zealand canada|margin calculator|markup|selling price|quick invoice',
+  'flashcards': 'flashcards|flash cards|flashcard maker|spaced repetition|leitner|memory|revision|vocabulary|quiz|match game|study|exam prep|countries and capitals|capital cities|csv|quizlet|anki',
   'holiday-planner': 'pto planner|vacation planner|annual leave planner|public holidays 2027|bank holidays 2027|federal holidays 2027|statutory holidays 2027|long weekends 2027|days off|time off|paid leave|year calendar 2027',
   'savings-growth': 'compound interest calculator|savings calculator|interest calculator|investment calculator|monthly deposit|apy|daily compounding|inflation|savings growth|future value',
   'electricity-bill-calculator': 'electricity cost calculator|energy cost calculator|kwh calculator|watts to kwh|appliance running cost|electric bill calculator|power bill|ev charging cost|how much electricity does it use',

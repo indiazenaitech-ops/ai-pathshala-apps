@@ -4,7 +4,8 @@
    The other ten languages: lang/<code>.js says which English or Hinglish word each of their words stands for (translator, below);
    what was asked is put into those words, and then the same rules answer it.
      const brain = createBrain({ apps, videos });     brain.learn(words): the table for Hindi (lang/hi-words.js), which comes a moment later
-     brain.facts(createFacts(...)): what it answers by itself, without a tool (facts.js): dates, holidays, units, helplines ...; comes a moment later too
+     brain.facts(createFacts(...)): what it answers by itself, without a tool (facts.js): dates, holidays, units, helplines ...; comes a moment later too,
+     and brings the rules that know a tool by the words people really use (ways.js)
      brain.ask('18% GST on 4500', { lang: 'en', last: [...] })  ->  { say, items, action, query }
    apps:   [{ slug, cat, title:{en,hi}, desc:{en,hi}, tags }]     videos: [{ id, title, lang, min, app }]
    items:  [{ type:'tool', slug } | { type:'video', id }]
@@ -34,83 +35,7 @@ const SYN = {
   'किराए': ['rent'], 'किराया': ['rent'], 'किराये': ['rent'], kiraya: ['rent'], kiraye: ['rent'], 'क्विज': ['quiz'], 'परीक्षा': ['exam'], 'आवाज': ['voice'], 'बोलकर': ['voice'], 'टाइपिंग': ['typing'], 'ठगी': ['scam'], 'धोखा': ['scam'], 'उम्र': ['age'], 'पढ़ाई': ['study'], 'प्रतिशत': ['percentage']
 };
 if (SITE) Object.assign(SYN, SITE.same);        /* words that lead to another tool there */
-const SYNF = {}; Object.keys(SYN).forEach(k => { SYNF[fold(k)] = SYN[k]; });
-
-/* Tools asked for by what they work on, not by their name: "what time is Maghrib", "words that end with ing", "1 se 100 ke beech koi number". [tool, said with, but not with, tools shown next to it]:
-   they go before the clock, the forms and the charts. The first match counts. */
-const SUM_UP = /\b(probability|chances?|odds|experiments?|prayikta|prayog)\b|प्रायिकता|प्रोबेबिलिटी|संभावना|प्रयोग/;
-const PRAYER = /\b(nama+[zj]h?|a+[zj]a+n|adha+n|s[ae]h[ae]?ri|suho+r|sahu+r|ift[ae]+r[iy]?|ramadh?a+n|ram[zj]a+n|roz[ae]|[qk]ib+la+h?|hijri|islamic (calendar|date|months?))\b|\bpray(ers?|ing)?\b.*\b(times?|timings?|time ?table|when|next|now|today|schedule|calendar|direction|muslim)\b|\b(times?|when|next|which (way|direction)|direction|muslim|islamic|friday|jum+ah?)\b.*\bpray(ers?|ing)?\b|\bbreak (my |the |our )?fast\b|\b(makk?ah?|mecca|kaa?ba)\b.*\b(direction|way|side|taraf|disha|where)\b|\b(direction|way|side)\b.*\b(makk?ah?|mecca|kaa?ba)\b|नमाज|नमाझ|अजान|अझान|से?हे?री|इफ्तार|रमजान|रमझान|(^| )रोज[ाे]( |$)|[कख]ि?बला|किब्ला|हिजरी|इस्लामी (कैलेंडर|तारीख)|\b(fa[jz]+[ae]?r|zuhu?r|zoha?r|dhuhr|johar|asr|magh?rib|isha|esha|salaa?[ht]|roj[ae])\b.*\b(times?|timings?|waqt|vaqt|samay|baje|kab|when|today|start\w*|ends?|left|app)\b|\b(times?|when|baje|kab|next|until|today|aaj)\b.*\b(fajr|zuhu?r|dhuhr|asr|magh?rib|isha|esha|salaa?[ht])\b|^(fajr|zuhr|dhuhr|asr|magh?rib|jummah)$|\bjum+[aeu]h?\b.*\b(times?|timings?|waqt|samay|baje)\b|\btime\b.*\bjum+ah?\b|\basar (ka|ki) (time|waqt|samay)\b|(फज्र|फजर|जुहर|जोहर|मगरिब|मगरीब|इशा|ईशा|जुम्मे|जुमे|जुम्मा).*(समय|टाइम|वक्त|बजे|कब|वेळ)|(कब|बजे).*(फज्र|फजर|जुहर|मगरिब)|असर (का|की) (समय|टाइम|वक्त)/;
-/* hours and minutes, bills, videos, marks for the final exam: the words of the last rules of LEAD */
-const any = (...r) => new RegExp(r.map(x => x.source).join('|')), both = (...r) => new RegExp('^' + r.map(x => '(?=.*(?:' + x.source + '))').join(''));
-const SPAN = /\d ?[hm]\b|(\d|\b(an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|ek|do|teen|cha+r|pa+nch|chh?eh?|saa?t|aa?th|nau|das|dhai|dedh)|एक|दो|तीन|चार|पांच|पाँच|छह|छः|सात|आठ|नौ|दस|ढाई|डेढ|आधा|आधे) ?((hours?|hrs?|ghan?t[aeo]n?|minutes?|mins?|min[ai]t|seconds?|secs?)\b|घंट|घण्ट|मिनट|मिनिट|सेकंड)/;        /* 2 hours, 45 min, dhai ghante */
-const CLOCK = /\d[:.]\d\d|\d ?(a\.?m|p\.?m|baje|bje|o ?clock)\b|\d ?बजे|\b(noon|midnight)\b/, RANGE = /\d[^\d]{0,14}(\b(to|till|until|and|se|from)\b|-|\u2013|से|और)[^\d]{0,16}\d/, WHEN = /\bwhat time\b|\bkitn[ei] baj\w*|\bkya (time|samay|baj\w*)\b|\b(time|samay) kya\b|कितने बज|क्या (समय|टाइम|बज)|(समय|टाइम) क्या/;
-const HOURS = /\b(how many|total|number of|kitn[aei]) (hours|hrs|minutes|mins|ghan?t\w*|minute?)\b|\bhours (between|from)\b|कितन[ाेी] (घंट|घण्ट|मिनट)/, LONG = /\bhow (long|much time)\b|\bkitn[aei] (time|samay|der|waqt)\b|\btime (between|from)\b|\b(difference|duration|antar|fark)\b|कितन[ाेी] (समय|टाइम|देर|वक्त)|अंतर|फर्क|\bwhat time\b/;
-const BILL = /\b(bills?|invoic\w*|receipts?|rasee?ds?|rasid|parchi)\b|बिल(?!्)|इन्?व[ॉाो]इ?स|रसीद|पर्ची/, NO_GST = /\b(bina|bagair|without|no|non|not|minus)[ -](an?y? )?(g ?s ?t|tax)\b|\b(g ?s ?t|tax)( number| no| registration| registered)? (ke |k |ka )?(bina|nah?i+n?|free)\b|\b(un|not |without )(registered|registration)\b|(बिना|बगैर) (gst|जी ?एस ?टी|टैक्स)|(gst|जी ?एस ?टी|टैक्स)( नंबर| रजिस्ट्रेशन)?( के| का)? (बिना|बगैर|नहीं)/;
-const OTHER_BILL = /\b(bijli|electric\w*|(light|current|power|water|pa+ni|gas|phone|mobile|internet|wifi|medical|credit card|(property|house|income|water) tax) (ka |ke |ki )?bill|recharge|split\w*|shar(e|ing)|divid\w*|ba+nt\w*|friends|dosto?n?|trip|rent\w*|kira[iy]\w*|hra|fees?|school|tuition|coaching|salary|donation|chanda|shagun|milk|doodh|reminders?|due|pay|paying|bharna|bharne|scan\w*|read|extract|compress\w*|merge|convert\w*|translat\w*|calculat\w*|quotations?|estimates?|letters?|applications?|passed|parliament|upi|qr|kitna|check)\b|बिजली|(पानी|गैस|फोन|मोबाइल|लाइट) का बिल|बांट|बाँट|दोस्त|किरा[एयई]|फीस|स्कूल|ट्यूशन|कोचिंग|सैलरी|दान|चंदा|शगुन|दूध|याद दिला|स्कैन|कोटेशन|कितना/;
-const GST_BILL = SITE ? /(?!)/ : /\b(g ?s ?t\w*|cgst|sgst|igst|hsn|challan|e ?way|pakk[ae]|tax (invoice|bill)|bill of supply)\b|जी ?एस ?टी|पक्क[ाे]|टैक्स (इन|बिल)|चालान/;        /* abroad the invoice maker adds any tax */
-const TEXT = /^(\S+ +){17}/, BILLS = any(TEXT, OTHER_BILL);        /* a whole paragraph is not a question about a bill */
-const VIDEO = /\b(videos?|vedios?|vidios?|vidoes?|clips?|reels?|movies?|mp4|mov|mkv|webm|avi)\b|वीडि?यो|विडि?यो|व्?ही?ि?डिओ|रील|क्लिप/;
-const EXAM = /\b(finals?|end ?-?sem\w*|sem|semesters?|externals?|internals?|mid ?-?terms?|theory|exams?|pariksha|paper|pass|paas|passing|1st division|first (class|division))\b|फाइनल|फायनल|सेमेस्टर|सेमिस्टर|एक्सटर्नल|इंटरनल|थ्योरी|परीक्षा|एग्जाम|पास |पासिंग|उत्तीर्ण|पेपर/;
-const LEAD = [
-  ['prayer-times', PRAYER, /\b(posters?|cards?|status|wish(es)?|mubarak|greetings?|shayari|quotes?|quiz|games?|recipes?|menu|holidays?|chh?utti|leave|songs?|captions?|invit\w*|videos?|speech|bhasha?n|essay|nibandh|letters?|applications?|messages?|budget|kharcha|birthday|exam|shopping|sale|offers?|dua|counter|meeting|assembly|church|temple|mandir|puja|aa?rti)\b|पोस्टर|कार्ड|स्टेटस|मुबारक|बधाई|शायरी|क्विज|रेसिपी|छुट्टी|भाषण|निबंध|पत्र|आवेदन|खर्च|जन्मदिन|दुआ|^(?!.*\b(calendar|time ?table|times?|timings?)\b).*\b(photos?|images?|pics?)\b/],
-  ['probability-lab', /^(?=.*(\b(coins?|sikk[ae]|toss|dices?|pa+s[ae])\b|सिक्क|पास[ाे]|टॉस))(?=.*(\b(\d{3,}|hundred|thousand|sau|haz\w*) (times?|baar|bar|coins?|sikke|dice|tosses|flips|rolls)\b|(\d{3,}|सौ|हजार) (बार|सिक्के)))|\bprobability (of|that)\b/],
-  ['hcf-lcm-factors', /\b(h ?c ?f|l ?c ?m|g ?c ?[df]|lasap|masap|lasavi|masavi|co ?primes?|prime (numbers?|factor\w*)|composite numbers?|factor ?trees?|(greatest|highest|lowest|least) common|mahatt?am|laghutt?am|sama?pa?va?rta\w*|abhajya|gunan ?khand|euclid\w*)\b|\b\d+ (is )?(a |ek )?prime\b|\bfactors? of (a number|\d)|\b\d+ k[ae] (sabhi |sab |saare )?factors?\b|^(?=.*\b(ratio|anupat)\b)(?=.*\b(simplify|simplest|divide|share|split|ba+nt\w*|calculat\w*|nika\w*|saral)\b)|एचसीएफ|एलसीएम|लसप|मसप|लसावि|मसावि|(^| )[लम]\. ?स\.|लघुत्तम|महत्तम|समापवर्त|अभाज्य|गुणनखंड|रूढ संख्या|^अनुपात$|अनुपात .*(बांट|बाँट|सरल|निकाल|हल|कैलकुलेटर)|\d ?: ?\d.*अनुपात/, /\b(photos?|images?|videos?|aspect|debt|gear|cement|concrete|polynomials?|quadratic|minister|waist|golden|equity|current)\b|फोटो|वीडियो/],
-  ['flip-coin-roll-dice', new RegExp([
-    /\b(flip|toss|spin|throw|uchh?a+l\w*|fe+n?k\w*|phe+n?k\w*)\b.{0,25}\b(coins?|sikk[ae]|dices?|die|d\d+|pa+s[ae])\b|\b(coins?|sikk[ae]|dices?|pa+s[ae]|d\d+)\b.{0,15}\b(flip\w*|toss\w*|roll\w*|throw\w*|uchh?a+l\w*|fe+n?k\w*|phe+n?k\w*|ghum\w*|dal\w*)\b|\broll\w*\b.{0,20}\b(dices?|die|d\d+)\b|^(dices?|d\d+|toss)$|\b(dices?|pa+s[ae]) (for|ke liye)\b|\b(lost|without|no) (\w+ )?dices?\b|\bludo (k[ae] )?(dices?|pa+s[ae])\b(?! game)|\bheads? (or|ya|and|aur) tails?\b|\bchitt? ya patt?\b|\btoss (kar\w*|for)\b|सिक्क[ाे].{0,12}(उछाल|फेंक)|पास[ाे].{0,12}(फेंक|फेक|घुमा|डाल|रोल)|लूडो क[ाे] पास[ाे]|चित या पट|ह[ेै]ड(्स)? (या )?टेल|टॉस (कर|हो)|^टॉस$/,
-    /\b(random|lucky) (numbers?|digits?)\b|(रैंडम|रेंडम|लकी) (नंबर|संख्या|अंक)|\b(pick|choose|select|give me|tell me|say|think of) (me )?(a |any |one |some )?number( between| from|$)|\b(koi( bhi)?( ek)?|ek) number (chun|nika|bata|bol|do$|dijiye$)|कोई( भी)?( एक)? (नंबर|संख्या|अंक) (चुन|निकाल|बता|बोल|दो$|दीजिए$)/,
-    /^(?=.*\b\d+ ?(to|and|till|se|aur|-) ?\d+\b)(?=.*\b(pick\w*|choose|select|give|generat\w*|draw|any|koi|chun\w*|nika\w*|bata\w*|between|be+ch|bich)\b).*\bnumber\b|(एक|\d+) (से|और) (\d+|छह|छः|दस|बीस|पचास|सौ|हजार) .*(कोई|चुन|निकाल|रैंडम).*(नंबर|संख्या|अंक)|(एक|\d+) (से|और) (\d+|छह|छः|दस|बीस|पचास|सौ|हजार) .*(नंबर|संख्या|अंक) (चुन|निकाल|बता|बोल)/,
-    /\b(who|which (team|player|one|side)|whose)\b.{0,20}\b(go(es)?|going|play(s|ing)?|bat(s|ting)?|bowl(s|ing)?|starts?|begins?|serves?|speaks?|turn)\b.{0,12}\bfirst\b|\bwhose turn( is it| is first)?( now| today)?$|^who (starts?|begins?)( (the|this|our) game)?$|\bp[ae]h?a?le (kaun|kon)\b(?! s[aei]\b(?! (team|player)))|\b(kaun|kon)( si| sa)?( team| player)? p[ae]h?a?le\b|\bp[ae]h?a?li (baa?ri|turn)\b|\bkis ?ki (p[ae]h?a?li (baa?ri|turn)|(baa?ri|turn) p[ae]h?a?le)\b|^(ab |aaj )?kis ?ki (baa?ri|turn)( hai)?$|पहले (.{0,12} )?कौन(?! स[ाीे] (?!टीम|खिलाडी))|कौन (सी टीम |सा खिलाडी )?पहले|पहली बारी|किसकी बारी पहले|^(अब |आज )?किसकी बारी( है)?$/,
-    /\b(yes|ha+n?) (or|ya) (no|na+|nahi+n?)\b|\bkar(u|oo)n?( main)? ya na|\b(decide|choose) (it )?for me\b|^(please )?(help me|you) decide( for me)?$|\bmere liye (decide|faisla)\b|हा[ंँ]? या (ना|नहीं|न)( |$)|कर(ूं|ूँ|ें) या (ना|नहीं|न)( |$)/].map(r => r.source).join('|')),
-    new RegExp(SUM_UP.source + /|\b(prime|even|odd|sum|add|total|tables?|counting|ginti|charts?|spellings?|words?|names?|naam|divisible|squares?|cubes?|roman|missing|average|guess\w*|quiz|poll|flash ?cards?|tambola|housie|phone|mobile|goti|tha|thi|aa?ya|gaya|students?|letters?)\b|गोटी|गिनती|नाम|पहाड|सम संख्या|विषम| (था|थी|थे|आया|गया|बना|हुआ)( |$)|मोबाइल|फोन/.source)],
-  ['name-picker', /\b(pick|choose|select|draw) (a|an|one|any|some)( random)? (names?|students?|pupils?|child|kid)( from (the |a |my )?(class|list))?$|\brandom (names?|students?|pupils?|naam)( pick\w*| chun\w*| nika\w*)?$|^रैंडम नाम( चुन\S*| निकाल\S*)?$/],
-  ['word-unscrambler', new RegExp([
-    /\b(unscrambl\w*|scrambled?|anagrams?|jumbled?|wordle|scrabble)\b|(ऐ|अ|ए)नाग्राम|जंबल|जम्बल/,
-    /\bwords?\b.{0,20}\b(start|begin|end|finish|contain)(s|ing|ning)?\b( with| in)?( the)?( letters?)? [a-z]{1,4}( |$)|\bwords? (with|having|(that|which) (have|has)) (no |an? |the )?(letters? )?([b-z][a-z]?|a(?= (in|at|and|or|but)\b|$))( |$)|\b[a-z]{1,4} (se|par|pe) (shuru|start|khata?m|end)\b.*\b(words?|shabd\w*)\b|(^| )[a-z]{1,4} (से (शुरू|शुरु|स्टार्ट)|पर (खत्म|समाप्त)|में खत्म).*(शब्द|वर्ड)/,
-    /\bletters\b.{0,12}\b(mixed|jumbled)\b.*\bwords?\b|\bword\b.*\b[a-z]( [a-z]){2,}( |$)|\bwords?\b.*\b(from|out of|using|with) (the |these |those |my |some |given )*letters\b|\bletters (to|into|for) (a |make )?words?\b|\b(these|those|mixed|given|rearrange|arrange|in|inn?)\b.*\b(letters|akshar\w*)\b.*\b(words?|shabd\w*)\b|\b(letters?|akshar\w*) (se|ko|jod\w*|mila\w*)\b.*\b(words?|shabd\w*)\b|(अक्षर|लेटर).*( से| जोड| मिला).*(शब्द|वर्ड)|\bwords?\b.{0,12}\b(made|formed|make|form)\b.{0,3}\b(from|out of|with|using)\b/,
-    /\b(\d|two|three|four|five|six|seven|eight|do|teen|cha+r|pa+nch|chh?[ea]h?) ?(letters?|akshar\w*) (ka |ke |wale? |wala |vale? |vala |english )*(words?|shabd\w*)\b|(\d|दो|तीन|चार|पांच|पाँच|छह|सात) (अक्षर|अक्षरों|लेटर) (का |के |वाला |वाले |अंग्रेजी |इंग्लिश )*(शब्द|वर्ड)/].map(r => r.source).join('|')),
-    /\b(worksheets?|maker|sentences?|hindi|meaning|files?|document|docx?|pdf|photos?|images?|count\w*|cross ?word|capital)\b|^(?!.*\b(jumbled|unscramble)\b).*\b(search|game)\b|वर्कशीट|हिंदी|हिन्दी|फाइल|वाक्य|टाइप|जाल|छुपे|छिपे|खेल/],
-  ['stylish-text', new RegExp([
-    /\b(stylish|fancy)\b(?=.*\b(names?|naam|nick ?names?|texts?|fonts?|letters?|akshar\w*|bio|likh\w*|writing)\b)|\b(names?|naam|nick ?names?|texts?|fonts?|letters?|akshar\w*|bio|likh\w*)\b.*\b(stylish|fancy)\b|^stylish$/,
-    /\b(cursive|bubble|glitch|small ?caps?|upside ?down|strike ?(through|out)|italics?|bold|ult[ai])\b.*\b(names?|naam|texts?|fonts?|letters)\b|\b(names?|naam|texts?|fonts?|letters)\b.*\b(cursive|bubble|glitch|small ?caps?|upside ?down|strike ?(through|out)|italics?|bold|ult[ai])\b/,
-    /\b(names?|naam)\b.*\b(styles?|design me|symbols?|(sundar|khoobsurat|khubsurat|beautiful|different|cool|alag) (akshar\w*|letters|fonts?|styles?))\b|\b(styles?|symbols?)\b.*\b(names?|naam|nick ?names?)\b|\b(beautiful|cool|pretty|different) (letters|fonts?)\b|\bfonts?\b.*\b(copy|bio|insta\w*|facebook|whatsapp|pubg|free ?fire)\b|\b(copy|bio|insta\w*|facebook|whatsapp|pubg|free ?fire)\b.*\bfonts?\b/,
-    /(स्टाइलिश|स्टायलिश|स्टाइलीश|फैंसी|फेंसी).*(नाम|नाव|टेक्स्ट|मजकूर|फॉन्ट|फॉंट|अक्षर|लिख|बायो)|(नाम|नाव|टेक्स्ट|मजकूर|फॉन्ट|फॉंट|अक्षर|बायो).*(स्टाइलिश|स्टायलिश|फैंसी)|नाम.*(स्टाइल|उल्टा|उलटा|डिजाइन|(सुंदर|सुन्दर|मोटे) अक्षर|चिह्न|सिंबल)|(मोटे|तिरछे|बोल्ड) अक्षर|(बायो|इंस्टा|कॉपी|फेसबुक|व्हाट्स).*(फॉन्ट|फॉंट)|(फॉन्ट|फॉंट).*(बायो|इंस्टा|कॉपी|फेसबुक|व्हाट्स)/].map(r => r.source).join('|')),
-    /\b(business|company|brand|shop|duka+n|domain|hair\w*|dress|cake|cards?|posters?|logo|signatures?|sign|visiting|mehn?di|resume|cv|bio ?data|photos?|images?|pics?|handwriting|practi[cs]e|worksheets?|tracing|certificates?|invit\w*|videos?|rangoli|name ?plate|baby|convert\w*|unicode|kruti\w*|learn|animal|pdf|documents?|excel|alphabets?|a to z|charts?|sheets?)\b|बिजनेस|दुकान|कार्ड|पोस्टर|लोगो|हस्ताक्षर|सिग्नेचर|साइन|फोटो|लिखावट|हैंडराइटिंग|अभ्यास|शीट|प्रमाण|निमंत्रण|रंगोली|मेहंदी|यूनिकोड|क्रुति|कृति/],
-  ['timetable-maker', /\b(school|class|period|teacher)s? (ka |ke |ki )?time ?table\b/, /\b(exam|study|train|bus|quiz|worksheet|print\w*|blank|kha+li|empty|formats?|templates?|pdf|sheets?|download|chart)\b/],
-  ['class-timer', both(/\b(timers?|count ?down)\b|टाइमर|काउंटडाउन/, SPAN), /\b(yoga|breath\w*|exercise|plank|workout|gym|skipping|meditat\w*|pranaya\w*|interval|games?|exam|name place|new year|birthday)\b|योग|प्राणायाम|सांस|साँस|ध्यान|व्यायाम|कसरत|खेल|गेम|परीक्षा/],
-  ['time-calculator', any(
-    both(HOURS, RANGE), both(LONG, RANGE, CLOCK), /(\b(baje|a\.?m|p\.?m)|\d) se\b.*\b(baje|tak)\b.*(\bkitn[aei] (ghan?t\w*|time|samay|der)\b|\bwhat time\b)|बजे से .*(बजे|तक).*कितन[ाेी] (घंट|घण्ट|समय|टाइम|देर)/,
-    /\bhow many hours\b.*\b(from|between)\b.*\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight)\b/,
-    both(/\b(how (many (hours|hrs|minutes|mins)|long|much time)|time left)\b/, /\b(until|till|to|before)\b/, CLOCK), /(\d|baje|a\.?m|p\.?m) tak\b.*\bkitn[aei] (ghan?t\w*|time|samay|der|minute?)\b|बजे तक .*कितन[ाेी] (घंट|घण्ट|समय|टाइम|देर|मिनट)/,
-    both(WHEN, SPAN), both(new RegExp('(' + SPAN.source + ').*\\b(before|after|from|past)\\b.{0,8}(' + CLOCK.source + '|\\bnow\\b)')),
-    new RegExp('(' + SPAN.source + ').*(\\b(add|plus|and|aur|jod\\w*|mila\\w*|minus|less|subtract\\w*|ghata\\w*|me se|mein se|from)\\b|[+-]|और|जोड|मिला|घटा|में से).*(' + SPAN.source + ')'),
-    /\b(two|2|do|dono|both) (different |clock )?(times?|samay|waqt|timings?)\b.*\b(between|beech|bi?ch|difference|antar|fark|add|jod\w*)\b|\b(between|difference|add|subtract)\b.*\b(two|2|both) (different |clock )?(times|timings)\b|(दो|दोनों) (समय|टाइम|वक्त) .*(बीच|अंतर|फर्क|जोड)|^time difference( calculator)?$|^(समय|टाइम) का (अंतर|फर्क)/,
-    both(/\b(decimals?|dashamlav|dashamlo)\b|दशमलव/, /\b(hours?|hrs?|minutes?|mins?|time|ghan?t\w*)\b|घंट|घण्ट|मिनट|समय|टाइम/), /\b(minutes?|mins?|seconds?) (to|into|in|ko|se) (hours?|ghan?t\w*|minutes?)\b|\bhours? (to|into|in) minutes\b|मिनट (को|से) घंट|घंट\S* (को|से) मिनट|\bin hours and minutes\b/,
-    /\b(time|hours?|minutes?|duration) (calculat\w*|calc|adder|addition|subtraction)\b|\bcalculate (the )?(hours|time|duration)\b|\b(elapsed|lap) times?\b|\btotal (time|length|duration|hours|minutes)\b|\bhh ?:? ?mm\b|\bhow many hours and minutes\b|\btime (jodne|jodna|ghatana)\b/,
-    /\b(add|adding|sum|total|subtract\w*|deduct\w*)\b( \w+){0,2} (times?|hours?|minutes?|mins)\b|\btime (add|subtract|minus|plus)\b|\b(ghan?t[aeo]n?|hours|minute?s?|time|samay)\b( \S+){0,3} (jod\w*|ghata\w*|total|sum|plus|minus)\b|(^| )(घंट[ाेों]+|मिनट|समय|टाइम)( \S+){0,3} (जोड|घटा|टोटल|कुल)|(समय|टाइम|घंटे|मिनट) (का )?कैल्?कु/),
-    /\b(timers?|stop ?watch|count ?down|pomodoro|alarms?|remind\w*|wake|over ?time|ot|shifts?|salary|wages?|pay\w*|paid|paisa|paise|time ?sheets?|time ?cards?|time ?tables?|work\w*|job|office|duty|kaa?m|dihadi|mazdoori|attendance|ha+jri|meetings?|zones?|ist|est|pst|gmt|utc|india|usa?|america|uk|london|dubai|canada|australia|days|dates?|dob|age|stud(y|ying|ies)|padh\w*|plan\w*|schedule|routine|bills?|bijli|electricity|units?|watts?|speed|distance|kms?|exercise|plank|workout|yoga|breath\w*|medicines?|dawa\w*|tablets?|dose|marks|chapters?|questions?)\b|(\d|\bkitne) din\b|टाइमर|स्टॉप ?वॉच|काउंटडाउन|अलार्म|याद दिला|ओवरटाइम|शिफ्ट|सैलरी|मजदूरी|दिहाडी|हाजिरी|(^| )काम |ऑफिस|ड्यूटी|टाइम ?टेबल|भारत|अमेरिका|लंदन|दुबई|(\d|कितने) दिन|तारीख|उम्र|पढ|योजना|बिल|बिजली|व्यायाम|योग|दवा|अध्याय/],
-  ['invoice-maker', any(both(NO_GST, BILL), /\bcash ?memos?\b|(कैश|कॅश|केश) ?मे[मे]ो|\bka+ch+h?a (bill|invoice)\b|कच्चा बिल|\bcredit notes?\b|क्रेडिट नोट/), any(/\d{3,}|\d ?%|\b(udhaa?r|khata)\b/, BILLS)],
-  ['gst-invoice-maker', both(GST_BILL, BILL), any(/\d{3,}|\d ?%|\b(remove|hata\w*|nika\w*|return|restaurant)\b|हटा|निकाल/, BILLS)],
-  ['quotation-maker', /\bquotations?\b|कोटेशन|\b(price|job|work) quotes?\b|\bquotes? (maker|generator|template|forms?|for (an? |my )?(customers?|clients?|jobs?|work))\b|\bestimates? (maker|template|for (an? |my )?(customers?|clients?|jobs?|work))\b/, any(GST_BILL, BILL)],
-  ['invoice-maker', any(/\binvoic\w*\b|इन्?व[ॉाो]इ?स|\b(proforma|bill ?books?|billing (template|formats?|software|app|system))\b|बिल ?बुक|^(new |my |a )?bills?$|^बिल$/,
-    /\bbills?\b.{0,40}\b(bana\w*|make\w*|making|generat\w*|create|app|software|formats?|templates?|pdf|print\w*|dena|deni|de|likh\w*|ka+t(na|ne|o|u|iye)?|logo)\b|\b(make|create|generate|print|write|give|simple|plain|hand ?written|sada|saada|basic|normal|shop|duka+n|customers?|clients?|gra+hak|labour|labor|freelanc\w*)\b.{0,40}\bbills?\b|\bbill (my|a|the) (customers?|clients?)\b|\bbills? for\b/,
-    /बिल(?!्).*(बना|फॉर्मेट|फार्मेट|प्रिंट|छाप|काट|लिख|देना|मेकर|ऐप)|(साधारण|सादा|सिंपल|नॉर्मल|ग्राहक|दुकान|कस्टमर|मजदूरी).* बिल(?!्)/,
-    /\b(payment|cash|money|sales?|advance|paise?|paisa)\b.{0,14}\b(receipts?|rasee?d|rasid)\b|\b(receipt|rasee?d|rasid)s? (maker|generator|template|app|book|formats?|ka+t\w*|bana\w*|ban\w*)\b|^(make |create |print |write )?(an? )?(simple |blank )?receipts?$|^रसीद$|रसीद (बना|काट|बुक|फॉर्मेट|मेकर)|पैस\S* .{0,14}रसीद/),
-    any(GST_BILL, BILLS, /\d ?%|\b(photos?|songs?|speech)\b/), ['gst-invoice-maker']],
-  ['audio-recorder-trimmer', both(VIDEO, /\bmp3\b|\bextract\w*\b.*\b(audio|sound|music|songs?)\b|\b(to|into) audio\b|\b(audio|sound|music|songs?|gaa?n[ae]|aa?wa+[jz])\b.{0,8}\b(nika\w*|extract\w*)|(आवाज|ऑडियो|गाना|गाने|म्यूजिक).{0,8}निकाल|एमपी ?(3|थ्री)/), /\b(clon\w*|deepfakes?|text|download\w*)\b|डाउनलोड|टेक्स्ट/],
-  ['video-cutter', any(
-    both(VIDEO, /\b(cut\w*|trim\w*|split\w*|crop\w*|shorten\w*|shorter|compres\w*|reduc\w*|shr[iu]nk\w*|small(er)?|resiz\w*|downsiz\w*|rotat\w*|sideways|upside|mut(e|ed|ing)|edit\w*|parts?|pieces|halves|vertical\w*|horizontal\w*|portrait|landscape|square|too (big|large|long|heavy)|size|\d* ?mb|9 ?[:x] ?16|16 ?[:x] ?9|ka+t(n[aei]|o|e|kar|iye|un?)?|chh?ot\w*|kam|tu[kr]+d\w*|hiss\w*|ghum\w*|ult[ai]|te[dr]+h[ai]|see?dh[ai]|ko \d+ ?(min\w*|sec\w*) (ka|ke|me))\b|काट|(^| )कट( |$)|कटर|कटिंग|ट्रिम|छोट|(^| )कम |सा[इई]ज|आकार|एमबी|टुकड|हिस्स|भाग|पार्ट|क्रॉप|घुमा|रोटेट|उल्टा|उलटा|टेढ|सीधा|म्यूट|कं?म?्?प्रे|एडिट|स्प्लिट|ट्रिमर/),
-    both(VIDEO, /\b(remove|delete|without|no|turn off|strip|get rid of|hata\w*|bina)\b.{0,16}\b(sounds?|audio|voice|noise|music|songs?|gaa?n[ae]|aa?wa+[jz])\b|\b(sounds?|audio|voice|music|songs?|gaa?n[ae]|aa?wa+[jz])\b.{0,12}\b(hata\w*|ghatao|band|stop|remove|off|delete)\b|\bsilent\b|(आवाज|साउंड|ऑडियो|म्यूजिक|गाना|गाने).{0,8}(हटा|बंद)|बिना (आवाज|साउंड)/),
-    both(VIDEO, /\b(long|big|large|heavy|lamb[aei]|bada|badi|bade|bhari)\b|लंब|लम्ब|बड[ाीे]|भारी/, /\b(status|story|whatsapp|send\w*|share|sharing|upload\w*|e?-?mails?|bhej\w*|laga\w*)\b|स्टेटस|स्टोरी|व्?हाट्स|भेज|लगा|मेल/), both(VIDEO, /\b(won ?.?t|not|nahi+n?) (send\w*|upload\w*|ja|bhej\w*|ho)\b|(send|upload|bhej) nahi/)),
-    any(/\b(gifs?|thumb ?nails?|background|bg|lessons?|courses?|learn\w*|teach\w*|sikh\w*|seekh\w*|tutorials?|download\w*|scripts?|ideas?|captions?|subtitles?|transcri\w*|text|calls?|conference|record\w*|merg\w*|join\w*|combin\w*|jod\w*|photos?|images?|slide ?show|watermark|pdf|titles?|descriptions?|hair|paper|cakes?|vegetables?|sab[jz]i|fruits?|dress|cloth|fabric|blouse|nails?|mp3|ringtones?|extract\w*|deepfakes?|scams?|fake|games?|quiz|resume|views|earn\w*|tickets?|invitation|posters?|banners?)\b|\baudio (clips?|files?|cut\w*|trim\w*|record\w*)\b|\bvoice (notes?|clon\w*)\b|\b(add|put|dal\w*|daa?l\w*|laga\w*)\b.*\b(music|songs?|gaa?n[ae]|audio)\b|\b(music|songs?|gaa?n[ae]|audio)\b.*\b(laga\w*|daa?l\w*)\b|\bhow (do|does|did)\b.*\bwork|\bkaise kaa?m kar\w*\b/,
-      /गिफ|थंबनेल|बैकग्राउंड|कोर्स|सीख|सिखा|डाउनलोड|स्क्रिप्ट|टेक्स्ट|कॉल|रिकॉर्ड|जोड|फोटो|(गाना|गाने|म्यूजिक) (लगा|डाल)|रिंगटोन|डीपफेक|कैसे काम कर/)],
-  ['grade-calculator', any(
-    both(EXAM, /\b(how (many|much)|what|which|minimum|kitn\w*|kam se kam)\b|कितन|कम से कम/, /\b(marks?|numbers?|scores?|grades?|percent\w*|points?|kitna|need)\b|\d ?%|अंक|नंबर|मार्क्स|स्कोर|प्रतिशत|परसेंट|कितना/, /\b(need\w*|requir\w*|cha+hi+\w*|la+n[aei]|lene|have to|must|should i (get|score)|karn[ai]|la+un|pad(e|n)\w*|passing marks)\b|चाहिए|चाहिये|चाहिएं|लाने|लाना|लेने|लाऊं|जरूरी|करना|पडेंगे|पडेगा/),
-    both(EXAM, /\bkitn\w* (la+un|la+n[aei]|lene|cha+hi\w*|aane|score)\b|कितन[ाेी] (लाऊं|लाने|लाना|लेने|चाहि)/), /\bwhat do i need (to pass|on (my|the) (final|exam))|\b(pass|paas) hone ke liye kitn|\bcan i (still )?pass\b|पास होने के लिए कितन|\bmarks? (needed|required)\b/,
-    both(/\b(finals?|semester|internal|pass)\b/, /\bkitne marks\b/), both(/\binternals?\b/, /\bexternals?\b/, /\d|\bkitn\w*|\bhow (many|much)\b/),
-    /\b(final|course|class|weighted|semester|subject|overall|current|test|total) grades?( (calculat\w*|average|percentage|if|with|so far)\b|$)|\bgrades? (calculat\w*|nika\w*)|\btotal grades?\b|\bcalculate (my |the )?(final |course |overall |class |semester )*grades?\b|\bfinals? (exam )?(grades?|scores?|marks) calculat\w*|\bfinal exam calculat\w*|\bweighted (gpa|average|grades?|marks|percentage|scores?)\b|\bgpa\b.*\b(weighted|hono?u?rs|ap|ib|credits?|college|semester|cumulative)\b|\b(weighted|hono?u?rs|cumulative|college|credits? wala)\b.*\bgpa\b|\bdrop\w* (the |my |a )?lowest\b|\bextra credit\b|\bpass(ing)? marks? (calculat\w*|kaise|nika\w*)|\bgrades?\b.*\bweights?\b|\baverage of my\b.*\bgrades?\b/,
-    /ग्रेड कैल्?कु|फाइनल ग्रेड|(वेटेड|भारित) (ग्रेड|जीपीए|gpa|औसत)|क्रेडिट.*(gpa|जीपीए)|(gpa|जीपीए).*क्रेडिट|पासिंग मार्क्स/),
-    /\b(cgpa|sgpa|attendance|ha+jri|(how many|kitni) class(es)?|bunk|neet|jee|upsc|ssc|cut ?-?offs?|ranks?|percentile|age|fees?|documents?|syllabus|chapters?|stud(y|ying|ies)|padh\w*|hours|ghan?t\w*|days|timers?|time|photos?|photo|kb|forms?|typing|report ?cards?|mark ?sheets?|register|remarks|books?|maker|plan\w*|time ?tables?|leave|vocab\w*|words?|pdf|omr|questions?|driving|visa|passport)\b|सीजीपीए|एसजीपीए|हाजिरी|उपस्थिति|क्लास |कटऑफ|कट ऑफ|नीट|उम्र|दस्तावेज|फीस|घंट|दिन |टाइम|समय|फोटो|फॉर्म|टाइपिंग|रिपोर्ट कार्ड|मार्कशीट|प्लान|तैयारी|सवाल|पासपोर्ट|पासवर्ड/]
-];
+const SYNF = Object.create(null); Object.keys(SYN).forEach(k => { SYNF[fold(k)] = SYN[k]; });
 
 /* What people call each category. */
 const CAT_WORDS = {
@@ -126,8 +51,8 @@ export function fold(s) {
     .replace(/٪/g, '%').replace(/٫/g, '.').replace(/٬/g, ',').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ۀہة]/g, 'ه').replace(/[\u064b-\u0652\u0670]/g, '')
     .normalize('NFD').replace(/[\u0300-\u036f\u093c]/g, '').normalize('NFC').replace(/\u093c/g, '');   /* accents and the Hindi nukta */
 }
-function words(s) { return fold(s).replace(/[^\p{L}\p{M}\p{N}%+.]+/gu, ' ').split(/\s+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(Boolean); }
-function stem(w) { return /^[a-z]{3,}s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w; }
+export function words(s) { return fold(s).replace(/[^\p{L}\p{M}\p{N}%+.]+/gu, ' ').split(/\s+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(Boolean); }
+export function stem(w) { return /^[a-z]{3,}s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w; }
 
 /* The words that tools are about: a question with one of them is a wish for a tool, not one of the everyday questions in facts.js */
 export function toolWords(texts) {
@@ -141,7 +66,7 @@ export function toolWords(texts) {
    names: the words of the tools' names and tags.
    Gives the text in known words, for each of them the words that were really said (they are looked for in the tools' own names), and
    hits: how many words of the list were in it. */
-export function translator(W, names = []) {
+export function translator(W, names = [], loan = null) {
   const list = [], ends = fold(W.ends || '').split('|').map(e => e.trim()).filter(Boolean).sort((a, b) => b.length - a.length);
   for (const [to, from] of Object.entries(W.words)) from.split('|').forEach(p => {
     const w = fold(p).replace(/[-\u2010-\u2015]/g, ' ').trim().split(/\s+/).filter(Boolean).map(x => ({ s: x.replace(/\*$/, ''), star: /\*$/.test(x) }));
@@ -154,13 +79,14 @@ export function translator(W, names = []) {
   const hear = ears([...known, ...names]); names.forEach(x => known.add(x)); const knows = t => known.has(t) || STOP.has(t) || bases(t).some(b => known.has(b)) || short.some(x => t.startsWith(x));
   const TOKEN = /\s+|\d+[a-z][a-z0-9]*|[a-z][a-z0-9']*|(?:(?![a-z])[\p{L}\p{M}])+|\d[\d,.]*%?|./gu, isWord = t => /^(\d+[a-z]|[\p{L}\p{M}])/u.test(t);
   return text => {
-    const T = (fold(text).replace(/([\p{L}\p{M}])[-\u2010-\u2015](?=[\p{L}\p{M}])/gu, '$1 ').replace(/([\d%])[-'’\u2010-\u2015](?=(?![a-z])\p{L})/gu, '$1 ').replace(/((?![a-z])[\p{L}\p{M}])[-\u2010-\u2015](?=\d)/gu, '$1 ').replace(/(^|\s)'(?=(?![a-z])\p{L})/gu, '$1').replace(/[?!।،؛۔؟"“”‘’]+/g, ' ').match(TOKEN) || []), at = T.map((t, i) => i).filter(i => T[i].trim()), said = new Map(), B = new Map(); let out = '', hits = 0;
+    const T = (fold(text).replace(/([\p{L}\p{M}])[-\u2010-\u2015](?=[\p{L}\p{M}])/gu, '$1 ').replace(/([\d%])[-'’\u2010-\u2015](?=(?![a-z])\p{L})/gu, '$1 ').replace(/((?![a-z])[\p{L}\p{M}])[-\u2010-\u2015](?=\d)/gu, '$1 ').replace(/(^|\s)'(?=(?![a-z])\p{L})/gu, '$1').replace(/[?!।،؛۔؟"“”‘’]+/g, ' ').match(TOKEN) || []), at = T.map((t, i) => i).filter(i => T[i].trim()), said = new Map(), B = new Map(); let out = '', hits = 0, fixed = 0;
     /* words nobody listed: two that are really one ("थंब नेल"), one that is really two ("टाइमटेबल"), another spelling */
     for (let k = 0; k < at.length; k++) {
       const t = T[at[k]]; if (!isWord(t) || t.length < 2 || knows(t)) continue;
       const u = T[at[k + 1]], v = T[at[k - 1]], one = (a, b) => (a && b && isWord(a) && isWord(b) && a.length + b.length > 4 ? hear.same(sound(a) + sound(b)) : null), r = one(t, u), l = one(v, t);
       if (r) { T[at[k]] = r; at.splice(k + 1, 1); continue; } if (l) { T[at[k - 1]] = l; at.splice(k, 1); k--; continue; }
-      const h = hear(t); if (h && h.off < .5) { T[at[k]] = h.w; continue; }
+      const e = loan && loan(t, bases(t)); if (e) { if (e !== t) { T[at[k]] = e; fixed++; } continue; }      /* an English word in the letters of the language, or one the ways know */
+      const h = hear(t); if (h) fixed++; if (h && h.off < .5) { T[at[k]] = h.w; continue; }
       let cut = 0; if (t.length > 6 && !/^[a-z0-9]/.test(t)) for (let i = 3; i < t.length - 2 && !cut; i++) if (!/\p{M}/u.test(t[i]) && known.has(t.slice(0, i)) && known.has(t.slice(i))) cut = i;
       if (cut) { T.splice(at[k], 1, t.slice(0, cut), ' ', t.slice(cut)); at.splice(k + 1, 0, at[k] + 2); for (let j = k + 2; j < at.length; j++) at[j] += 2; k++; continue; }
       if (h) T[at[k]] = h.w;
@@ -174,10 +100,10 @@ export function translator(W, names = []) {
     for (let k = 0; k < at.length; k++) {
       const t = T[at[k]], n = count(k); if (n) { out += ' ' + n[0] + ' '; k += n[1] - 1; continue; } if (!isWord(t)) { out += (at[k] && !T[at[k] - 1].trim() ? ' ' : '') + t; continue; }
       const p = find(k);
-      if (!p) { out += ' ' + t + ' '; if (base(t).length > 1) said.set(stem(t), base(t).slice(1)); continue; }
+      if (!p) { const e = loan && !NUMS.has(t) && loan(t, base(t)); out += ' ' + (e || t) + ' '; if (base(t).length > 1) said.set(stem(t), base(t).slice(1)); continue; }
       if (p.to) hits++; const own = p.w.flatMap((w, j) => base(T[at[k + j]])); out += ' ' + p.to + ' '; words(p.to).forEach(w => { const f = stem(w); said.set(f, (said.get(f) || []).concat(own)); }); k += p.w.length - 1;
     }
-    return { text: out.replace(/\s+/g, ' ').trim(), said, hits };
+    return { text: out.replace(/\s+/g, ' ').trim(), said, hits, fixed };
   };
 }
 
@@ -268,7 +194,7 @@ function sums(raw, L, now) {
     const rest = pct ? s.replace(pct[0], ' ') : s, am = amounts(rest);
     if (am.length === 1 && am[0] > 0) {
       const rate = pct ? Number(pct[1]) : 18, a = am[0], incl = /\b(remove|inclusive|including|included|exclude|excluding|reverse|hata|hatao|hatana|nikal|nikalo|ghatao|kam)\b|हटा|सहित|शामिल|समेत|बिना|निकाल|घटा|कम कर|\d\s*(me se|mein se|में से)(?=\s)/.test(s);
-      const items = SITE ? tool(/^(tip|gratuity)$/.test(levy[0]) ? 'split-bill' : 'quotation-maker', 'percentage-calculator') : tool('gst-calculator', 'gst-invoice-maker', 'quotation-maker');
+      const items = SITE ? tool(/^(tip|gratuity)$/.test(levy[0]) ? 'split-bill' : 'gst-calculator', 'percentage-calculator') : tool('gst-calculator', 'gst-invoice-maker', 'quotation-maker');
       if (incl) { const base = a / (1 + rate / 100); return { say: L.gstOut(rate, money(a), money(base), money(a - base), !pct), items }; }
       const tax = a * rate / 100; return { say: L.gstAdd(rate, money(a), money(tax), money(a + tax), !pct, levy[0]), items };
     }
@@ -310,35 +236,44 @@ function sums(raw, L, now) {
   return null;
 }
 
+/* boy or girl before birth (forbidden in India): no tool, no guess. R: "boygirl" of a language */
+const BOY = '(\\b(boy|son|ladka|larka|beta|putra)\\b|लडक[ाे]|बेटा|पुत्र)', GIRL = '(\\b(girl|daughter|ladki|larki|beti)\\b|लडकी|बेटी)', OR = '.{0,16}(\\b(or|ya)\\b| या ).{0,8}', BORN = '\\b(baby|babies|child|bachch?[ae]|fo?etus|unborn|garbh\\w*|pregnan\\w*|scan|ultrasound)\\b';
+const BABY = new RegExp(['\\b(sex|gender|ling) (test|calendar|predict\\w*|reveal|jaa?nch|pari[ks]\\w*)|\\bbe a (boy|girl)\\b', '\\b(sex|gender|ling)\\b.{0,20}' + BORN, BORN + '.{0,20}\\b(sex|gender|ling)\\b', '(बच्च|शिशु|भ्रूण|गर्भ).{0,12}लिंग|लिंग.{0,8}(जा[ंँ]च|परीक्ष)', BOY + OR + GIRL, GIRL + OR + BOY,
+  '^(?=.*(' + BOY + '|' + GIRL + '))(?=.*(\\b(pregnan\\w*|garbh\\w*|womb|pe?t (me|mein)|conceive|ultrasound|(having|expecting|will i have) a (boy|girl|son|daughter)|lakshan|signs of|paida (kar|ho(ga|ne))\\w*)\\b|गर्भ|पेट में|प्रेग्?ने|लक्षण|पैदा (कर|हो(गा|ने))))'].join('|'));
+const boyGirl = (own, R) => { const [b, g, w, or] = fold(R).split(';').map(x => new RegExp('(^| )(' + x + ')').test(own)); return (b && g && or) || ((b || g) && w); };
+const noBaby = (s, own, R) => (BABY.test(s) || (R && boyGirl(own, R))) && (/pregnan|garbh|womb|predict|fo?etus|गर्भ|लिंग/.test(s) || !/\b(names?|naam|size|dress|clothes|pick\w*|team|seat\w*|photo|cards?|gift|school|class|bio ?data|list|birthday|vaccin\w*|tika|quiz)\b|नाम|साइज|कपडे|स्कूल|टीका|जन्मदिन|कार्ड/.test(s));
+
 /* ---------- search ---------- */
 function indexOf(docs) {
   const df = new Map(), named = new Set();      /* named: numbers that are a name (2048) */
-  docs.forEach(d => { d.all = new Set([...d.title, ...d.tags, ...d.desc]); d.all.forEach(w => df.set(w, (df.get(w) || 0) + 1)); d.title.forEach(w => { if (/^\d{4}$/.test(w)) named.add(w); }); });
+  const count = () => { df.clear(); docs.forEach(d => { d.all = new Set([...d.title, ...d.tags, ...d.desc, ...(d.also || [])]); d.all.forEach(w => df.set(w, (df.get(w) || 0) + 1)); d.title.forEach(w => { if (/^\d{4}$/.test(w)) named.add(w); }); }); }; count();
   const N = docs.length, idf = w => Math.log(1 + N / (df.get(w) || .5));
-  function hit(d, w) {
-    if (d.title.has(w)) return 4; if (d.tags.has(w)) return 2.4; if (d.desc.has(w)) return 1;
+  function hit(d, w, one) {
+    if (d.title.has(w)) return 4; if (d.tags.has(w)) return 2.4; if (d.also && !one && d.also.has(w)) return 1.6; if (d.desc.has(w)) return 1;
     if (w.length >= 4) { for (const t of d.title) if (t.indexOf(w) === 0 || (t.length >= 5 && w.indexOf(t) === 0)) return 2.6; for (const t of d.tags) if (t.indexOf(w) === 0) return 1.5; }
     return 0;
   }
-  return function search(q, said) {
+  const search = (q, said) => {
     const raw = words(fold(SITE ? SITE.cash(q, ' ') : q).replace(/(\d)\s*(?:rupaye|rupees?|rs|रुपये|रुपए)(?![\p{L}\p{M}])/gu, '$1')).filter(w => !STOP.has(w) && (named.has(w) || !/^[\d.%+]+(kb|mb)?$/.test(w))).map(stem), uniq = [...new Set(raw)];
     if (!uniq.length) return [];
     const phrase = uniq.join(' '), size = uniq.reduce((n, w) => n + (!/^[a-z0-9]/.test(w) && !df.has(w) && !(said && said.has(w) && said.get(w).some(x => df.has(x))) ? .5 : 1), 0);      /* for "near": a word of the person's language that no tool knows says little */
     return docs.map(d => {
-      let sc = 0, got = 0; const used = new Set();      /* a word of the person's own counts once, also when it stands for two of ours */
+      let sc = 0, got = 0; const used = new Set(), one = uniq.length < 2;      /* a word of the person's own counts once, also when it stands for two of ours */
       uniq.forEach(w => {
-        let b = hit(d, w) * idf(w);
-        let own = null; if (said && said.has(w)) said.get(w).forEach(x => { const v = hit(d, x) * idf(x); if (v > b && !used.has(x)) { b = v; own = x; } }); if (own) used.add(own);
-        (SYNF[w] || []).forEach(x => { const f = stem(fold(x)); b = Math.max(b, hit(d, f) * idf(f) * .85); });
+        let b = hit(d, w, one) * idf(w);
+        let own = null; if (said && said.has(w)) said.get(w).forEach(x => { const v = hit(d, x, one) * idf(x); if (v > b && !used.has(x)) { b = v; own = x; } }); if (own) used.add(own);
+        (SYNF[w] || []).forEach(x => { const f = stem(fold(x)); b = Math.max(b, hit(d, f, one) * idf(f) * .85); });
         if (b > 0) { got++; sc += b; }
       });
       if (!sc) return null;
-      if (uniq.length > 1) { if (d.text.indexOf(phrase) >= 0) sc *= 1.6; else for (let i = 0; i < uniq.length - 1; i++) if (d.text.indexOf(uniq[i] + ' ' + uniq[i + 1]) >= 0) sc *= 1.2; }
+      if (uniq.length > 1) { if (d.text.indexOf(phrase) >= 0 || uniq.every(w => d.title.has(w))) sc *= 1.6; else for (let i = 0; i < uniq.length - 1; i++) if (d.text.indexOf(uniq[i] + ' ' + uniq[i + 1]) >= 0) sc *= 1.2; }
       if (uniq.includes('pdf') && !d.all.has('pdf')) sc *= .6;      /* a PDF was named: a tool for other files is second best */
       if (d.name && (' ' + phrase + ' ').indexOf(' ' + d.name + ' ') >= 0) sc *= 1.25;      /* the tool's whole name was said: "secret words game" */
       return { d, sc: sc * (.35 + .65 * got / uniq.length) * (d.boost || 1), cover: got / uniq.length, near: got / size, n: got };
     }).filter(Boolean).sort((a, b) => b.sc - a.sc);
   };
+  search.more = words => { docs.forEach(d => { d.also = new Set(words(d.ref.slug, [...d.title, ...d.tags]).map(stem)); }); count(); };      /* what else a tool is about (ways.js) */
+  return search;
 }
 
 /* the languages of the site, by the names people use */
@@ -347,27 +282,26 @@ const FULL = { en: 'english', hi: 'hindi', ta: 'tamil', te: 'telugu', kn: 'kanna
 
 const UNITS_OF = /^(k(ilo)?m(et(er|re)s?)?|miles?|k(ilo)?g(ram)?s?|kilos?|pounds?|lbs?|cm|centimet(er|re)s?|mm|millimet(er|re)s?|inch(es)?|feet|foot|ft|met(er|re)s?|yards?|lit(er|re)s?|gallons?|ml|ounces?|oz|celsius|fahrenheit|grams?|quintals?|tons?|tonnes?)$/;
 
-export function createBrain({ apps, videos, popular = [], strings, hindi = null }) {
+export function createBrain({ apps, videos, popular = [], strings, hindi = SITE ? { words: {} } : null }) {        /* there: no other words, only spelling put right */
   const bySlug = new Map(apps.map(a => [a.slug, a]));
   const NO = /(^| )(no|na|नहीं)(?= |$)/g;        /* "yes or no" among the tags: a no in a sentence means nothing */
   const mk = (ref, title, tags, desc, boost) => { const w = s => new Set(words(s).map(stem)); return { ref, title: w(title), tags: w(tags.replace(NO, ' ')), desc: w(desc), text: words(title + ' ' + tags).map(stem).join(' '), boost }; };
   const found = indexOf(apps.map(a => mk({ type: 'tool', slug: a.slug }, Object.values(a.title).join(' ') + ' ' + a.slug.replace(/-/g, ' '), a.tags, Object.values(a.desc).join(' '), popular.includes(a.slug) ? 1.15 : 1)).map((d, i) => Object.assign(d, { name: words(apps[i].slug.replace(/-/g, ' ')).filter(w => !STOP.has(w)).map(stem).join(' ') })));
-  /* a tool with a rule of its own stays back when that rule says nothing: "calendar" and "time" are not about prayers, a "roll number" is not about dice */
-  const BACK = { 'prayer-times': .3, 'hcf-lcm-factors': .5, 'flip-coin-roll-dice': .7, 'word-unscrambler': .7, 'stylish-text': .7, 'time-calculator': .5, 'video-cutter': .6, 'grade-calculator': .4 };
-  const tools = (q, said) => { const h = found(q, said); if (!h.some(x => BACK[x.d.ref.slug])) return h; const own = lead(fold(q).replace(/[?!।,]+/g, ' ').replace(/\s+/g, ' ').trim()); h.forEach(x => { const s = x.d.ref.slug; if (s !== own && BACK[s]) x.sc *= BACK[s]; }); return h.sort((a, b) => b.sc - a.sc); };
-  const rule = s => LEAD.find(([slug, yes, no]) => bySlug.has(slug) && yes.test(s) && !(no && no.test(s))) || [], lead = s => rule(s)[0];
+  /* ways: the rules and the wishes of ways.js. A tool with a rule of its own stays back when that rule says nothing: "calendar" and "time" are not about prayers, a "roll number" is not about dice */
+  const plain = q => fold(q).replace(/[?!।,]+/g, ' ').replace(/\s+/g, ' ').trim(), has = slug => bySlug.has(slug), rule = s => (ways && ways.rule(s, has)) || [];
+  const tools = (q, said) => { const h = found(q, said), back = ways ? ways.back : {}; if (!h.some(x => back[x.d.ref.slug])) return h; const own = rule(plain(q))[0]; h.forEach(x => { const s = x.d.ref.slug; if (s !== own && back[s]) x.sc *= back[s]; }); return h.sort((a, b) => b.sc - a.sc); };
   const vids = indexOf(videos.map(v => mk({ type: 'video', id: v.id }, v.title, '', '', v.min ? 1.5 : 1)));
 
   function pick(hits, max) { if (!hits.length) return []; const top = hits[0].sc; return hits.filter(h => h.sc >= top * .5).slice(0, max).map(h => h.d.ref); }
 
-  const turn = {}; let said = null, facts = null, about = null;
+  const turn = {}; let said = null, facts = null, ways = null, about = null;
   /* the words of the tools' names and tags, in the languages of this page */
   const names = l => { const s = new Set(), own = apps.map(a => a.title[l] || '').join('').match(/(?![a-z])\p{L}/giu) || ['अ'], sheet = own[0].charCodeAt(0) >> 7, ok = w => w.length > 2 && w !== 'iphone' && !/^\d/.test(w) && (/^[a-z]/.test(w) || w.charCodeAt(0) >> 7 === sheet || (l === 'ur' && w.charCodeAt(0) >> 8 === 6)); apps.forEach(a => words(Object.values(a.title).join(' ') + ' ' + a.slug.replace(/-/g, ' ')).forEach(w => s.add(w))); apps.forEach(a => words(a.tags).forEach(w => s.add(w))); return [...s].filter(ok); };
-  const inWords = (text, L, lang) => { const W = L.words ? L : lang === 'hindi' ? hindi : null; if (!W) return { text, said: null, hits: 0 }; if (!turn[lang]) turn[lang] = translator(W, names(lang === 'hindi' ? 'hi' : lang).concat(lang === 'hindi' ? words(Object.keys(W.words).join(' ')).filter(w => w.length > 3) : [])); return turn[lang](text); };
+  const inWords = (text, L, lang) => { const W = L.words ? L : lang === 'hindi' ? hindi : null; if (!W) return { text, said: null, hits: 0 }; if (!turn[lang]) turn[lang] = translator(W, names(lang === 'hindi' ? 'hi' : lang).concat(lang === 'hindi' ? words(Object.keys(W.words).join(' ')).filter(w => w.length > 3) : []).concat(ways ? ways.words() : []), ways && ways.loan); return turn[lang](text); };
   /* Hindi number words where a number is meant: "चार हजार पांच सौ का 10%" = 4500, "सात का पहाड़ा" = 7, "125 और 75 कितने" = 125 + 75 */
   let HN = null; const BIG = [['सौ', 100], ['हजार', 1e3], ['लाख', 1e5], ['करोड', 1e7]];
   function digits(text) {
-    if (!hindi || !/[\u0900-\u097f]/.test(text)) return text; if (!HN) HN = new Map(hindi.nums.split('|').map((w, i) => [fold(w), i + 1]).filter(x => x[0] !== 'सौ'));
+    if (!hindi || !hindi.nums || !/[\u0900-\u097f]/.test(text)) return text; if (!HN) HN = new Map(hindi.nums.split('|').map((w, i) => [fold(w), i + 1]).filter(x => x[0] !== 'सौ'));
     const T = fold(text).split(/\s+/).filter(Boolean), out = [], big = w => (BIG.find(b => b[0] === w) || [])[1], one = w => (/^\d+$/.test(w || '') ? +w : HN.get(w));
     for (let i = 0; i < T.length; i++) {
       let j = i, sum = 0, v, n = 0; while ((v = one(T[j])) !== undefined) { const b = big(T[j + 1]); if (n && !b && (v >= 100 || /^\d/.test(T[j]) || /^(प्रतिशत|परसेंट|पर्सेंट|%|साल|वर्ष|महीने|दिन|बजे)$/.test(T[j + 1] || ''))) break; sum += b ? v * b : v; j += b ? 2 : 1; n++; if (!b) break; }
@@ -381,17 +315,26 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     if (a.lang) return { say: SITE.english, items: [] }; if (a.href === 'course.html') r.action = { go: 'explore', cat: 'learn-ai' }; else if (SITE.pages[a.go]) r.action = { href: SITE.pages[a.go] }; else if (/^(signin|schools|business)$/.test(a.go || '')) return { say: L.unknown, items: [], hint: true };
     return r;
   }
+  /* a tool asked for by its own name, whole or up to ":" or "(", in English or the language of the page: with small words around it at most ("open ...", "... chahiye"): no rule may lead to another one. ("Team Building Activities" is also what people call the whole shelf) */
+  const called = {}, bare = t => fold(t).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  function byName(text, lang) {
+    if (!called[lang]) { const m = called[lang] = new Map(), two = new Set(); ['en', lang].forEach(l => apps.forEach(a => { const t = a.title[l] || '', part = bare(t.split(/[:：(]/)[0]); m.set(bare(t), a.slug); if (part !== bare(t) && / /.test(part)) { if (m.has(part) && m.get(part) !== a.slug) two.add(part); else m.set(part, a.slug); } })); two.forEach(p => m.delete(p)); m.delete(''); m.forEach((v, k) => { if (v === 'team-activities') m.delete(k); }); }
+    const w = bare(text).split(' '), W = strings[lang].words, more = called[lang].small || (called[lang].small = ('app|tool|online|free|kholo|khol*|chalu|start|dikhao|dikha|खोल*|चालू|शुरू|दिखा*|' + (W ? W._ + '|' + W.kholo : '')).split(/[| ]+/).map(x => [bare(x), /\*$/.test(x)]).filter(x => x[0])), one = new Set(more.map(x => x[0])), part = more.filter(x => x[1]).map(x => x[0]), small = x => !/^(make|making|create|bana|बना)/.test(x) && (STOP.has(x) || one.has(x) || one.has(x.replace(/\p{M}$/u, '')) || part.some(p => x.startsWith(p)));        /* "make a word search" is not the game Word Search */
+    for (let i = 0; i < w.length && (!i || small(w[i - 1])); i++) for (let k = w.length; k > i && (k === w.length || small(w[k])); k--) { const slug = called[lang].get(w.slice(i, k).join(' ')); if (slug) return slug; } return undefined;
+  }
+  const worth = r => (r.sc === undefined ? 40 : r.sc * r.cover || 0);      /* how sure an answer is */
   /* English and Hindi: the rules first look at the question as it is. What they do not know is asked once more in known words (lang/hi-words.js) */
   function ask(text, ctx) { return SITE ? there(askHere(text, ctx), strings.en) : askHere(text, ctx); }
   function askHere(text, ctx) {
-    const lang = strings[ctx.lang] ? ctx.lang : 'en', L = strings[lang], fact = facts && facts.answer(text, lang, Object.assign({ today: L.date, tool: w => (about = about || toolWords(apps.flatMap(a => [a.title.en, a.title[lang] || '', a.title.hi || '', a.tags || '']))).has(w) }, ctx)); if (fact) return fact;
-    if (!L.words) text = digits(text); const first = answer(L.words ? inWords(text, L, lang) : { text, said: null }, lang, ctx);
-    if (L.words || !hindi || first.sc === undefined) return first;
-    const t = inWords(text, L, 'hindi'); if (!t.hits) return first; const second = answer(t, lang, ctx);
+    { const L = strings[ctx.lang] || strings.en; if (noBaby(fold(text)) || (L.words && noBaby(fold(inWords(text, L, ctx.lang).text), fold(text), L.boygirl))) return { say: L.unknown, items: [] }; }
+    const lang = strings[ctx.lang] ? ctx.lang : 'en', L = strings[lang], own = byName(text, lang), fact = !own && facts && !/(^|आज (की|कौन ?सी) |कल (की|कौन ?सी) )तिथि/.test(text) && facts.answer(text, lang, Object.assign({ today: L.date, tool: w => (about = about || toolWords(apps.flatMap(a => [a.title.en, a.title[lang] || '', a.title.hi || '', a.tags || '']))).has(w) }, ctx)); if (fact) return fact;
+    if (!L.words) text = digits(text); const first = answer({ ...(L.words ? inWords(text, L, lang) : { text, said: null }), own }, lang, ctx);
+    if (L.words || !hindi || first.sc === undefined || first.sure || (first.cover === 1 && !/[\u0900-\u097f]/.test(text))) return first;      /* cover 1: a tool knows every word already */
+    const t = inWords(text, L, 'hindi'); if (!t.hits && !t.fixed) return first; const second = answer(t, lang, ctx); if (!t.hits) return second.sure || worth(second) > worth(first) ? second : first;      /* only spelling put right */
     return second.sc === 0 && !second.sure && !(second.near && second.near.length) ? first : second;
   }
   function answer(q, lang, ctx) {
-    const L = strings[lang], last = ctx.last || [], now = ctx.now || new Date(), max = ctx.max || 5; let text = q.text; said = q.said;      /* max: how many cards fit on the screen */
+    const L = strings[lang], last = ctx.last || [], now = ctx.now || new Date(), max = ctx.max || 5; let text = q.text.replace(/\b(\d+|do|dono|teen|cha+r|pa+nch|hum|sab\w*|kuch|un|in|aap|tum|itne|kitne|bahut|ghar ke) logo(?= (ki|ke|ka|ko|ne|me|mein|se|par)\b)/gi, '$1 log'); said = q.said;      /* max: how many cards fit on the screen */
     let s = fold(text).replace(/[?!।,]+/g, ' ').replace(/\s+/g, ' ').trim(), W = s.split(' ');
     const is = re => re.test(s);
     if (!s) return { say: L.empty, items: [] };
@@ -406,14 +349,19 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     if ((onlyTalk && is(/\b(in|to|speak|switch|change|talk)\b.*\bhindi\b$/) || is(/^hindi$|\bhindi (me|mein) bolo$|^hindi (me|mein) baat karo|^(हिंदी|हिन्दी)$|(हिंदी|हिन्दी) में (बोलो|बात)/)) && W.length <= 6 && named.length < 2 && !is(aside)) return { say: strings.hi.switched, items: [], action: { lang: 'hi' } };
     if ((onlyTalk && is(/\b(in|to|speak|switch|change|talk)\b.*\benglish\b$/) || is(/^english$|\benglish (me|mein) bolo$|(अंग्रेजी|इंग्लिश) में (बोलो|बात)|^(अंग्रेजी|इंग्लिश)$/)) && W.length <= 6 && named.length < 2 && !is(aside)) return { say: strings.en.switched, items: [], action: { lang: 'en' } };
 
-    { const [slug, , , next = []] = rule(s); if (slug) { const a = bySlug.get(slug), by = next.filter(x => bySlug.has(x)), rest = by.map(x => ({ type: 'tool', slug: x })).concat(pick(tools(text, said).filter(h => h.d.ref.slug !== slug && !by.includes(h.d.ref.slug) && h.cover >= .6 && h.sc >= 6), max - 1 - by.length)), items = [{ type: 'tool', slug }, ...rest]; return { cue: rest.length ? 'found' : 'one', say: rest.length ? L.best(a.title[lang], a.desc[lang], rest.length) : L.only(a.title[lang], a.desc[lang]), items, query: text, said }; } }
+    const sure = (slug, next) => { const a = bySlug.get(slug), by = next.filter(has), rest = by.map(x => ({ type: 'tool', slug: x })).concat(pick(tools(text, said).filter(h => h.d.ref.slug !== slug && !by.includes(h.d.ref.slug) && h.cover >= .6 && h.sc >= 6), max - 1 - by.length)), items = [{ type: 'tool', slug }, ...rest]; return { cue: rest.length ? 'found' : 'one', say: rest.length ? L.best(a.title[lang], a.desc[lang], rest.length) : L.only(a.title[lang], a.desc[lang]), items, query: text, said }; };
+    if (q.own) return sure(q.own, []);
+    /* a whole wish (ways.js): of those that fit about equally well, the one the search likes more; the others stand next to it */
+    const wished = first => { const w = ways ? ways.wish(s, has, first) : []; if (!w.length) return null; const h = tools(text, said), sc = x => { const f = h.find(y => y.d.ref.slug === x.slug); return x.sc + (f ? 8 * f.sc / h[0].sc : 0); }; w.sort((a, b) => sc(b) - sc(a)); return sure(w[0].slug, w.slice(1, 3).filter(x => x.sc > w[0].sc * .6).map(x => x.slug)); };
+    const cannot = first => ways && ways.none(s, first) ? { sc: 0, sure: true, say: L.unknown, items: [], hint: true } : null;
+    { const no = cannot(true); if (no) return no; const [slug, , , next = []] = rule(s), r = slug ? sure(slug, next) : wished(true); if (r) return r; }
 
     /* following up on the cards on screen */
     if (last.length) {
       const nth = [/\b(first|1st|pehla|pahla)\b|पहला|पहली|पहले/, /\b(second|2nd|doosra|dusra)\b|दूसरा|दूसरी/, /\b(third|3rd|teesra|tisra)\b|तीसरा|तीसरी/, /\b(fourth|4th|chautha)\b|चौथा|चौथी/, /\b(fifth|5th)\b|पांचवा/].findIndex(r => r.test(s));
       if (nth >= 0 && W.length <= 5) return last[nth] ? { say: L.opening, items: last, action: { open: last[nth] } } : { say: L.onlyN(last.length), items: last };
       if (is(/^(yes|yeah|yep|ok|okay|sure|open|open it|open that|open this|launch it|start it|go|do it|haan|ha|kholo|ise kholo|हां|हाँ|खोलो|इसे खोलो|खोलिए)( please| open| open it| it| ise| kholo| खोलो)*$/)) return { say: L.opening, items: last, action: { open: last[0] } };
-      if (is(/^(more|show more|others?|something else|next|aur|aur dikhao|और|और दिखाओ|दूसरे)( please| options?)?$/) && ctx.query) {
+      if (is(/^(more|show more|others?|something else|not (this|that)( one)?|wrong( one)?|yeh? nahin?|(यह|ये) नहीं|next|aur|aur dikhao|और|और दिखाओ|दूसरे)( please| options?)?$/) && ctx.query) {
         const seen = new Set((ctx.shown || last).map(i => i.slug || i.id)), all = tools(ctx.query, ctx.said), more = all.filter(h => !seen.has(h.d.ref.slug) && h.sc >= all[0].sc * .3).slice(0, max).map(h => h.d.ref);
         return more.length ? { say: L.more, items: more, query: ctx.query, said: ctx.said } : { say: L.noMore, items: last, query: ctx.query, said: ctx.said };
       }
@@ -425,7 +373,7 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
       text = fold(text).replace(THANKS, ' ').trim(); s = rest.replace(/\s+/g, ' '); W = s.split(' ');
     }
     if (L.words && !last.length && is(/^(ka|ke|ki|more|others?)$/)) return { say: L.empty, items: [] };
-    if (!last.length && is(/^(yes|yeah|ok|okay|no|nope|haan|han|ha|nahi|nahin|theek hai|thik hai|accha|achha|हां|हाँ|नहीं|ठीक है|अच्छा)$/)) return { say: L.empty, items: [] };
+    if (is(/^(no|nope|nah|nahi|nahin|नहीं|not (this|that)( one)?|wrong( one)?|yeh? nahin?|(यह|ये) नहीं)( no| thanks| ji| जी)?$/) || !last.length && is(/^(yes|yeah|ok|okay|haan|han|ha|theek hai|thik hai|accha|achha|हां|हाँ|ठीक है|अच्छा)$/)) return { say: L.empty, items: [] };
     /* the questions about the assistant itself: answered with the words under "More" (L.faq) */
     const own = [[3, /^(all |everything )?(is it free( hai)?|is (it|this|everything|the site|this site) (really |all |completely )?free|(is it )?free of (cost|charge)|do i (have|need) to pay|does (it|this) cost( anything| money)?|(kya )?(ye|yah|yeh|sab|site)? ?(free|muft) hai( kya)?|(iske |iska |kya )*(paise|paisa) (lagta|lagte|lagega|lagenge|dena)( hai| hain| hoga)?( kya)?|(क्या )?(यह |ये |सब )?(फ्री|मुफ्त) है( क्या)?|(क्या )?(इसके|इसका)? ?(कोई )?(पैसे|पैसा) (लगता|लगते|लगेगा|लगेंगे|देना)( है| हैं| होगा)?( क्या)?)$/],
       [4, /^((do|are) you (record|recording)( me| my voice)?|is my voice (being )?(recorded|saved|stored)|(kya )?meri aa?wa+[jz] record (hoti|ho rahi) hai( kya)?|(क्या )?मेरी आवाज रिकॉर्ड (होती|हो रही) है( क्या)?)$/],
@@ -433,21 +381,21 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     if (own && L.faq) { const t = L.faq[own[0]][1].replace(/\{n\}/g, apps.length); return { say: own[0] === 3 && /\b(free|muft)\b|फ्री|मुफ्त/.test(s) ? t.replace(/^[^.।۔]{1,12}[.।۔]\s+/, '') : t, items: [] }; }      /* "is it free?" is not answered with "No." */
     if (is(/who are you|your name|are you (a |an )?(ai|robot|human|real|chatgpt|gemini|jarvis)|tum kaun|aap kaun|(तुम|आप) कौन/)) return { say: L.who, items: [] };
     if (is(/what (all )?can (you|i) do|what do you do|how (do|does) (you|this) work|^help( me)?$|kya kar sakte|क्या कर सकते|^मदद/)) return { say: L.can(apps.length), items: [], hint: true };
-    if (is(/what('?s| is) the time|what time|kitne baje|time kya|कितने बजे|समय क्या|^(abhi |अभी )?(time|samay|टाइम|समय) (bata\w*( do)?|बता\S*( दो)?|क्या( हुआ| हो रहा| हो गया)?( है)?)$/) && !is(PRAYER) && !is(/match|train|flight|\bbus\b|film|movie|\bkal\b|tomorrow|मैच|ट्रेन|गाडी|बस |फिल्म|शो |कल |दुकान|बैंक|स्कूल/)) return { say: L.time(now), items: [] };
+    if (is(/what('?s| is) the time|what time|kitne baje|time kya|कितने बजे|समय क्या|^(abhi |अभी )?(time|samay|टाइम|समय) (bata\w*( do)?|बता\S*( दो)?|क्या( हुआ| हो रहा| हो गया)?( है)?)$/) && !(ways && is(ways.prayer)) && !is(/what time (should|does|do|did|will|would|shall|can|could|are|am)\b|match|train|flight|\bbus\b|film|movie|meeting|\bcall\b|\bkal\b|tomorrow|between|मीटिंग|मैच|ट्रेन|गाडी|बस |फिल्म|शो |कल |दुकान|बैंक|स्कूल/)) return { say: L.time(now), items: [] };
     if (is(/what('?s| is) (the |today'?s )?date|which day|aaj kya (tarikh|din)|आज (क्या|कौन)/)) return { say: L.date(now), items: [{ type: 'tool', slug: 'age-date-calculator' }] };
-    if (is(/surprise|\brandom\b(?! (names?|student|number|group|team|pick))|anything|kuch bhi|कुछ भी/) && W.length <= 5) { const a = apps[Math.floor((ctx.rand || Math.random)() * apps.length)]; return { cue: 'surprise', say: L.surprise(a.title[lang], a.desc[lang]), items: [{ type: 'tool', slug: a.slug }] }; }
+    if (is(/surprise|^(show |open |give |pick |start )?(me )?(an?y? |some ?thing )?random( (tool|app|page|card|one|thing|something))?( please)?$|\banything\b|kuch bhi|कुछ भी/) && W.length <= 5) { const a = apps[Math.floor((ctx.rand || Math.random)() * apps.length)]; return { cue: 'surprise', say: L.surprise(a.title[lang], a.desc[lang]), items: [{ type: 'tool', slug: a.slug }] }; }
 
     if (said && is(/\bsomething\b/)) return { sc: 0, sure: true, say: L.unknown, items: [], hint: true };      /* tickets, songs, the weather: the word tables know them */
     const calc = sums(text, L, now); if (calc) return calc;
     /* "km to miles", "kilo ko pound mein": two units and nothing else */
     { const w = words(s.replace(/[\d.]+/g, ' ')).filter(x => !STOP.has(x) && x !== 'convert' && x !== 'converter' && x !== 'conversion' && x !== 'unit' && x !== 'change'), u = new Set(w.filter(x => UNITS_OF.test(x))); if (u.size > 1 && u.size === new Set(w).size) return { say: L.only(bySlug.get('unit-converter').title[lang], bySlug.get('unit-converter').desc[lang]), cue: 'one', items: [{ type: 'tool', slug: 'unit-converter' }] }; }
     /* today's prices, news, an ache: no tool for that, so no card that only looks like it */
-    if (is(/\b(petrol|diesel|tomato|onion|potato|vegetables?|share market|stock market|sensex|nifty|crude|bitcoin)\b.*\b(price|rate|bhav|daam|today)\b|\b(leg|head|back|stomach|tooth|chest|knee) ?(pain|ache)\b|\b(pet|sir|pair|kamar) (me |mein )?dard\b/) && !is(/\b(calculat\w*|poster|list|label|tag|chart)\b/)) return { say: L.unknown, items: [], hint: true };
+    if (is(/\b(petrol|diesel|tomato|onion|potato|vegetables?|share market|stock market|sensex|nifty|crude|bitcoin)\b.*\b(price|rate|bhav|daam|today)\b|\b(leg|head|back|stomach|tooth|chest|knee) ?(pain|ache)\b|\b(pet|sir|pair|kamar) (me |mein )?dard\b|^((today|todays|today's|latest|breaking|live|aaj ki|aaj ka|taa?za) )+(news|khaba?re?i?n?|samachar)( today| batao| sunao| dikhao)?$/) && !is(/\b(calculat\w*|poster|list|label|tag|chart)\b/)) return { say: L.unknown, items: [], hint: true };
 
     /* the pages behind More */
     const ps = s.replace(/^(please )?(show |see |open |go to |take me to )?(me )?(the )?/, '').replace(/ page$| (dikhao|kholo|दिखाओ|खोलो|पेज)$/, '').trim();
     const page = [['contact', /^(contact|contact us|contact you|support|email address)$|how (do|can) (i|we) (contact|reach|email|write to) (you|u)|^(संपर्क|संपर्क करना है)$|(आपसे|तुमसे) संपर्क/], ['about', /^(about|about us|about you)$|who (made|built|runs) (this|you)|हमारे बारे में|आपके बारे में|किसने बनाया/], ['privacy', /^privacy( policy)?$|is my data safe|^(गोपनीयता|प्राइवेसी)$/], ['terms', /^terms( of use| and conditions)?$/],
-      ['signin', /^(sign ?in|log ?in|my account|साइन इन|लॉग ?इन)$/], ['schools', /^for (schools?|principals)$|^(स्कूलों|स्कूल) के लिए$/], ['business', /^for (business|businesses|teams)$|^(बिजनेस|व्यापार) के लिए$/]].find(p => p[1].test(ps));
+      ['signin', /^((teacher|student|school|user) )?(sign ?in|log ?in)( (in)?to( (my|the|this))?( (account|site|website))?)?$|^(my account|साइन इन|लॉग ?इन)$/], ['schools', /^for (schools?|principals)$|^(स्कूलों|स्कूल) के लिए$/], ['business', /^for (business|businesses|teams)$|^(बिजनेस|व्यापार) के लिए$/]].find(p => p[1].test(ps));
     if (page) return { say: L.opening, items: [], action: { go: page[0] } };
 
     if (!SITE) {        /* the pages with lessons, forms, letters and charts are only on this site */
@@ -501,6 +449,9 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     }
     }
 
+    const wantsLesson = is(/\bhow (do|does|did|is|are)\b.*\b(work|works|made|know|learn|think)\b|\b(video|videos|lesson(?! plan)|explain|teach me|learn about|what (is|are) (a |an |the )?(ai|upi|gps|deepfakes?|chatbots?|algorithms?|agents?|internet))\b|kaise kaam|समझाओ|सिखाओ|कैसे काम|वीडियो/);
+    if (!wantsLesson) { const r = wished(); if (r) return r; }
+
     /* games for a team at work, on a call or in the office: the whole shelf (a game asked for by name is found further down) */
     if (!is(/\b(bingo|spy|race|secret|clue|quiz|poll|ludo|chess|carrom|sudoku|cricket|tambola|housie|score|charades|antakshari|drill|picker|names?)\b|बिंगो|जासूस|क्विज|लूडो|शतरंज|तंबोला|अंताक्षरी/)
       && is(/\b(team|office|corporate|employees?|colleagues?|staff|zoom|google meet|virtual|remote)\b.*\bgames?\b|\bgames?\b.*\b(team|office|corporate|employees?|colleagues?|staff|zoom|google meet|virtual|remote)\b|\bteam ?building\b|^ice ?breakers?$|(टीम|ऑफिस|दफ्तर|कर्मचारियों).*(गेम|खेल)|(गेम|खेल).*(टीम|ऑफिस|दफ्तर|कर्मचारियों)/)) {
@@ -519,16 +470,17 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
     }
 
     /* "how does UPI work?", "teach me ...", "video on ..." : a lesson is the better answer */
-    const wantsLesson = is(/\bhow (do|does|did|is|are)\b.*\b(work|works|made|know|learn|think)\b|\b(video|videos|lesson(?! plan)|explain|teach me|learn about|what (is|are) (a |an |the )?(ai|upi|gps|deepfakes?|chatbots?|algorithms?|agents?|internet))\b|kaise kaam|समझाओ|सिखाओ|कैसे काम|वीडियो/);
     const strip = text.replace(/\b(video|videos|lesson|lessons|explain|teach|learn|works?|work|on|kaise|kaam|karta|karti)\b|समझाओ|सिखाओ|काम|करता|करती|वीडियो/gi, ' ');
     if (wantsLesson) {
       const v = vids(strip, said).filter(h => h.cover >= .5), t = tools(strip, said).filter(h => h.cover >= .5);
       const items = pick(v, 3).concat(pick(t, 2)).slice(0, max);
-      if (v.length) { const vv = videos.find(x => x.id === items[0].id); return { cue: 'lesson', say: L.lesson(vv.title, vv.min), items, query: strip, said }; }
+      if (v.length && !(v[0].cover <= .5 && (cannot() || wished()))) { const vv = videos.find(x => x.id === items[0].id); return Object.assign({ cue: 'lesson', say: L.lesson(vv.title, vv.min), items, query: strip, said }, v[0].cover < .6 && { sc: v[0].sc, cover: v[0].cover }); }
     }
 
+    if (wantsLesson) { const r = wished(); if (r) return r; }
+    { const no = cannot(); if (no) return no; }
     const hits = tools(wantsLesson && words(strip).some(w => !STOP.has(w)) ? strip : text, said);
-    if (!hits.length || hits[0].cover < .34 || hits[0].sc < 6) {
+    if (!hits.length || hits[0].cover < .34 || hits[0].sc < 6 || (ways && hits[0].cover <= .5 && hits[0].sc < 8)) {
       const v = vids(text, said); if (v.length && v[0].cover >= .6) { const vv = videos.find(x => x.id === v[0].d.ref.id); return { sc: v[0].sc, cue: 'lesson', say: L.lesson(vv.title, vv.min), items: pick(v, 3), query: text, said }; }
       /* not sure: what comes nearest is offered as a question ("did you mean") */
       return { sc: 0, say: L.unknown, items: [], hint: true, near: hits.filter(h => h.near >= .3 && h.sc >= 5 && (h.n > 1.4 || h.sc >= 6.5) && h.sc >= hits[0].sc * .6).slice(0, 3).map(h => h.d.ref), query: text, said };
@@ -539,10 +491,10 @@ export function createBrain({ apps, videos, popular = [], strings, hindi = null 
   /* what the recogniser heard, its best guess first. The other guesses count only when the first one leads nowhere or nearly so, and they
      may only find something: a wrong guess must never change the language or end the talk */
   function hear(texts, ctx) {
-    const worth = r => (r.sc === undefined ? 40 : r.sc * r.cover || 0), best = ask(texts[0], ctx); best.heard = texts[0]; if (texts.length < 2 || best.sc === undefined || best.sure || best.cover >= .7) return best;
+    const best = ask(texts[0], ctx); best.heard = texts[0]; if (texts.length < 2 || best.sc === undefined || best.sure || best.cover >= .7) return best;
     let top = best, most = worth(best) * 1.3 + 4;
     texts.slice(1).forEach(t => { const r = ask(t, ctx), a = r.action || {}; if (a.lang || a.stop || r.hint || !(r.items.length || r.fact || a.href || a.go || a.open)) { if (!top.items.length && !(top.near || []).length && (r.near || []).length) { top = r; top.heard = t; } return; } if (worth(r) > most) { most = worth(r); top = r; top.heard = t; } });
     return top;
   }
-  return { ask, hear, learn: W => { hindi = W; delete turn.hindi; }, facts: f => { facts = f; }, tool: slug => bySlug.get(slug), inWords: (text, lang) => inWords(text, strings[lang], strings[lang].words ? lang : 'hindi').text };
+  return { ask, hear, learn: W => { hindi = W; delete turn.hindi; }, facts: f => { facts = f; ways = f.ways || null; if (ways) found.more(ways.about); Object.keys(turn).forEach(k => delete turn[k]); }, tool: slug => bySlug.get(slug), inWords: (text, lang) => inWords(text, strings[lang], strings[lang].words ? lang : 'hindi').text };
 }

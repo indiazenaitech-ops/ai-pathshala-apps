@@ -50,7 +50,7 @@ of this language stands for; the question is rewritten with them, in the order i
     },
     ends: 'টা|টি|গুলো|এর|র|কে|তে'
 
-- The key is what the rules look for (read brain.js: the regular expressions in `ask` and `sums`, SYN, CAT_WORDS, STOP; tool names, tags
+- The key is what the rules look for (read brain.js: the regular expressions in `ask` and `sums`, SYN, CAT_WORDS, STOP; ways.js: WAYS, ABOUT, NONE; tool names, tags
   and descriptions in `catalog/en.js` are searched too). Several keys may be the same idea; one phrase may stand under one key only.
 - Longest phrase wins. A word that is not in the list stays as it is and is still looked for in the tools' names in this language.
 - `ends`: endings that may be taken off a word before it is looked up (case endings, plurals, emphasis), at most two, one after another.
@@ -68,12 +68,16 @@ of this language stands for; the question is rewritten with them, in the order i
 - Names of the 12 languages: 'english', 'hindi', 'tamil', 'telugu', 'kannada', 'malayalam', 'marathi', 'bengali', 'gujarati', 'punjabi', 'odia', 'urdu'.
   "Speak in Hindi" must become 'hindi mein bolo'.
 
+- A key may be a short wish of several known words: 'who sits where exam': '...' finds the seating chart, because `ways.js` knows that wish. Better one such
+  line for a common wish than ten loose words.
+
 ## 3. The questions: `tools/tests/ai-questions/<code>.json`
 `{ "<intent>": ["way 1", "way 2", "way 3"], ... }` for every intent in `tools/tests/ai-intents.json` ("en" is the question in English, the rest is
 what has to happen). Write them FIRST, the way real people say or type them, different from each other (not the same words reordered), at
 least one spoken/colloquial. Then make the words fit the questions, never the questions the words.
 Plus `"_tools"`: at least 40 pairs `["question", "slug"]` for tools all over the catalog (3 or more from every category), the slug that has to come
 first; `"slug|slug"` when two are just as right.
+And `"_asks"`: the same pairs, a long list of how people ask who do not know the name of the tool. At most two in a hundred may be wrong (a new tool may take one over).
 
 ## Added on 25 December
 - `nums`: a number of two words ("ఇరవై ఐదు") is found too. A number in words counts before a unit (lakh, percent, years), after the percent word, and in a sum of two numbers ("fifteen plus five"). No phrases such as 'rs 21' are needed for that.

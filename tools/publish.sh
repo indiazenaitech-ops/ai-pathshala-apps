@@ -21,7 +21,7 @@ git add .gitignore .nojekyll README.md LICENSE AGENTS.md APPS.md index.html libr
 # site pages + SEO files + site tools (each only if present, so a missing file never stops a publish)
 for f in schools.html business.html about.html contact.html videos.html course.html login.html robots.txt sitemap.xml tools/verify_pages.js tools/chrome-path.js tools/build_lang_pages.js CLAUDE.md tools/inject_og.js tools/make_og.js tools/seo.js tools/seo-strings.json tools/app_dates.json tools/serve.js \
          tools/hubs.js tools/hub-strings.json tools/site_blocks.js tools/build_hubs.js tools/build_all.js tools/seo_audit.js tools/perf_home.js tools/tests/_hubs.check.js tools/tests/_lang_pages.check.js \
-         tools/build_ai.js tools/ai-page.html tools/ai-lines.mjs tools/ai-lang.md tools/make_og_ai.js tools/tests/_ai.check.js tools/tests/_ai_brain.check.mjs tools/tests/_ai_langs.check.js tools/tests/_ai_lang.check.mjs tools/tests/ai-intents.json; do
+         tools/build_ai.js tools/ai-page.html tools/ai-lines.mjs tools/ai-lang.md tools/make_og_ai.js tools/tests/_ai.check.js tools/tests/_ai_brain.check.mjs tools/tests/_ai_langs.check.js tools/tests/_ai_lang.check.mjs tools/tests/ai-intents.json tools/tests/ai-asks.json; do
   if [ -f "$f" ]; then git add "$f"; fi
 done
 # press kit / printable flyer (linked from schools.html via EDU_SITE.press in catalog.js)
@@ -38,7 +38,7 @@ for f in [0-9a-f]*.txt tools/indexnow.js; do
 done
 # Live Quiz: legal pages, short links, Firebase rules/tests (node_modules is gitignored), spec + e2e tests
 # + the topic pages (free/) and the per-language search files (catalog/)
-for d in ai tools/tests/ai-questions legal join teacher firebase go free charts forms letters speeches calendar-2027 vedic-maths learn catalog hi bn mr gu pa or ta te kn ml ur; do if [ -d "$d" ]; then git add "$d"; fi; done
+for d in ai tools/tests/ai-questions legal join teacher firebase go free charts forms letters speeches calendar-2027 vedic-maths quick learn catalog hi bn mr gu pa or ta te kn ml ur; do if [ -d "$d" ]; then git add "$d"; fi; done
 for f in LIVE_SPEC.md tools/tests/_live_e2e.js tools/tests/_cloud_mock.e2e.js tools/tests/_legal.check.js tools/tests/_signup.check.js; do if [ -f "$f" ]; then git add "$f"; fi; done
 for slug in $(cat tools/.publish_stage); do
   git add "apps/$slug"

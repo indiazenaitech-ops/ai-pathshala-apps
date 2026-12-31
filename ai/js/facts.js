@@ -11,6 +11,7 @@ import { fold, money } from './brain.js';
 import { sound } from './sound.js';
 import { isolate } from './strings.js';
 import { SITE } from './own.js';
+import { ways } from './ways.js';
 
 /* kind, how many of the first one of its kind it is */
 export const UNITS = { mm: ['len', .001], cm: ['len', .01], m: ['len', 1], km: ['len', 1e3], in: ['len', .0254], ft: ['len', .3048], yd: ['len', .9144], mi: ['len', 1609.344],
@@ -122,13 +123,14 @@ export function createFacts(langs) {
     if (!K.length || has('no')) return null;        /* GST, a loan: another sum */
     if (has('talkonly') && !loose && only('talkonly', 'open', 'help', 'mode', 'speed', 'people', 'stop', 'convert', 'next', 'num')) return { fact: true, say: '', items: [], action: { go: 'voice' } };
     /* the letters of an English word */
-    if (has('spell')) { if (N.length || T.some((t, i) => /^spellings?$/.test(t.src) && T[i + 1] && /^(bee|test|quiz|games?|check|checker|list|book|rules|practice|correction)$/.test(T[i + 1].src)) || (!T.some(t => t.k === '_' || t.k === 'which' || t.k === 'howmany') && T.some(t => /^(bee|test|quiz|game|games|check|checker|list|book|rules|practice|correction)$/.test(t.src)))) return null; const w = T.filter(t => /^[a-z]+$/.test(t.src || '') && (t.k === '?' || !['spell', '_', 'which', 'howmany'].includes(t.k))).map(t => t.src); if (w.length && w.length < 4 && !T.some(t => !/^[a-z]+$/.test(t.src || '') && !['spell', '_', 'which', 'howmany'].includes(t.k))) return done(w.map(x => x[0].toUpperCase() + x.slice(1) + ': ' + [...x.toUpperCase()].join(', ') + '.').join(' '), ['daily-english-words'], { spell: true }); return null; }
+    if (has('spell')) { if (N.length || T.some(t => /^(yaad|karn[ai]|sikh\w*|seekh\w*|improve|trace|weak|kamzor)$/.test(t.src)) || T.some((t, i) => /^spellings?$/.test(t.src) && T[i + 1] && /^(bee|test|quiz|games?|check|checker|list|book|rules|practice|correction)$/.test(T[i + 1].src)) || (!T.some(t => t.k === '_' || t.k === 'which' || t.k === 'howmany') && T.some(t => /^(bee|test|quiz|game|games|check|checker|list|book|rules|practice|correction)$/.test(t.src)))) return null; const w = T.filter(t => /^[a-z]+$/.test(t.src || '') && (t.k === '?' || !['spell', '_', 'which', 'howmany'].includes(t.k))).map(t => t.src); if (w.length && w.length < 4 && !T.some(t => !/^[a-z]+$/.test(t.src || '') && !['spell', '_', 'which', 'howmany'].includes(t.k))) return done(w.map(x => x[0].toUpperCase() + x.slice(1) + ': ' + [...x.toUpperCase()].join(', ') + '.').join(' '), ['daily-english-words'], { spell: true }); return null; }
     if (loose && (loose > 4 || loose >= known.length + 1 || !ctx.tool || odd.some(t => ctx.tool(t.src)) || T.some((t, i) => t.k === '?' && T[i + 1] && /^(rs|pct|year|month|week|day|people|dozen|u:)/.test(T[i + 1].k)))) return null;        /* an unknown word in front of a measure may be a number */
 
     /* helplines: the numbers and what they are for, word for word as in the Emergency Card */
     const line = kind('h:').map(t => t.k.slice(2)); const called = ns => { const one = ns.length === 1, say = ns.map(n => bare(D.help[n][0]) + ': ' + n + '.' + (one ? ' ' + D.help[n][1] : '')).join(' '); return done(say, ['emergency-card'], { speech: say.replace(/\b\d{3,5}\b/g, m => [...m].join(' ')) }); };
     const asked = has('num', 'line') || known.some(t => t.k === 'howmany' && /number/.test(t.src));
-    if (line.length && only('h:', 'num', 'line', 'now', 'open', 'people', 'help', 'fast', 'total', 'again', 'next', 'convert', 'thing', 'when', 'was', 'split', 'rs', 'off', 'today', ...(asked ? ['howmany', 'left'] : [])) && (asked || (talk && !loose)) && (!loose || has('line') || !line.some(x => x === '1098' || x === '181'))) return called([...new Set(line)].filter((x, k, a) => x !== '112' || a.length === 1));
+    const spot = /\b(recogni[sz]\w*|identif\w*|spot|avoid|pa?h?e?hcha*n\w*|tell if|real or fake)\b|पहचान|ओळख|চিনব|চেনা|ઓળખ|ਪਛਾਣ|ଚିହ୍ନ|கண்டறி|கண்டுபிடி|గుర్తి|ಗುರುತಿಸ|തിരിച്ചറിയ|پہچان/i.test(text);        /* "how do I spot a fraud call" is not a call for help */
+    if (line.length && !spot && only('h:', 'num', 'line', 'now', 'open', 'people', 'help', 'fast', 'total', 'again', 'next', 'convert', 'thing', 'when', 'was', 'split', 'rs', 'off', 'today', ...(asked ? ['howmany', 'left'] : [])) && (asked || (talk && !loose)) && (!loose || has('line') || !line.some(x => x === '1098' || x === '181'))) return called([...new Set(line)].filter((x, k, a) => x !== '112' || a.length === 1));
     if (talk && has('line') && !loose && only('num', 'line')) return called(['112']);
 
     /* the time somewhere else */
@@ -258,5 +260,5 @@ export function createFacts(langs) {
   }
   /* a day number in words: Tuesday, 5 January 2027; short: 5 January 2027 */
   function written(n, lang, short) { const F = langs[lang] || langs.en, b = back(n); return put(short ? F.say.short : F.say.date, { day: F.data.days[b.wd], d: b.d, month: F.data.months[b.m], y: b.y }); }
-  return { answer, command, consent, read, day, written, today: () => midnight(new Date()), parts: back, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say };
+  return { answer, command, consent, read, day, written, today: () => midnight(new Date()), parts: back, langs: Object.keys(langs), say: l => (langs[l] || langs.en).say, ways };
 }

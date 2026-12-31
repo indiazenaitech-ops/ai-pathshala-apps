@@ -30,7 +30,7 @@ async function start(o) {
   const shelves = SHELVES.map(c => [c, apps.filter(a => a.cat === c)]).filter(x => x[1].length);
 
   /* ---- the scripts ---- */
-  for (const f of ['main', 'brain', 'sound', 'strings', 'voice', 'scene', 'holo', 'facts', 'talk', 'clips', 'vapps', 'facts/en', 'vapps/games', 'vapps/keep']) put(`ai/js/${f}.js`, src(`ai/js/${f}.js`));
+  for (const f of ['main', 'brain', 'sound', 'strings', 'voice', 'scene', 'holo', 'facts', 'ways', 'talk', 'clips', 'vapps', 'facts/en', 'vapps/games', 'vapps/keep']) put(`ai/js/${f}.js`, src(`ai/js/${f}.js`));
   put('ai/js/package.json', read('ai/js/package.json')); put('ai/app.css', src('ai/app.css'));
   put('ai/js/own.js', read('tools/world/own.mjs').replace(/\s*$/, '\n') + `\nexport const SITE = make(${json({ name: W.NAME, url: W.URL, usual })});\n`);
   put('ai/js/vapps/files.js', swap('ai/js/vapps/files.js', read('ai/js/vapps/files.js'), [['PRODID:-//AI Pathshala//', `PRODID:-//${W.NAME}//`], ['@apnipathshala.ai', '@' + new URL(W.URL).host], ["lang + '-IN'", "(lang === 'en' ? 'en-US' : lang + '-IN')"]]));
