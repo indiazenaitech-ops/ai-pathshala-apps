@@ -6695,6 +6695,70 @@ window.EDU_CATALOG = [
   }
  },
  {
+  "slug": "pdf-to-excel",
+  "icon": "📗",
+  "category": "business",
+  "grades": "all",
+  "audience": [
+   "teacher",
+   "student"
+  ],
+  "needs": [
+   "internet"
+  ],
+  "tags": [
+   "pdf to excel",
+   "pdf to excel converter",
+   "convert pdf to excel",
+   "pdf to xls",
+   "pdf to xlsx",
+   "excel to pdf",
+   "excel to pdf converter",
+   "xlsx to pdf",
+   "bank statement pdf to excel",
+   "extract table from pdf",
+   "pdf to csv",
+   "pdf table to excel",
+   "pdf ko excel me kaise badle",
+   "pdf to excel kaise kare",
+   "excel ko pdf me kaise badle",
+   "bank statement excel me",
+   "पीडीएफ से एक्सेल",
+   "पीडीएफ को एक्सेल में बदलें",
+   "एक्सेल से पीडीएफ",
+   "बैंक स्टेटमेंट एक्सेल में"
+  ],
+  "added": "2027-01-01",
+  "title": {
+   "en": "PDF to Excel & Excel to PDF",
+   "hi": "PDF से एक्सेल, एक्सेल से PDF",
+   "bn": "PDF থেকে এক্সেল, এক্সেল থেকে PDF",
+   "mr": "PDF ते एक्सेल, एक्सेल ते PDF",
+   "gu": "PDF થી એક્સેલ, એક્સેલ થી PDF",
+   "pa": "PDF ਤੋਂ ਐਕਸਲ, ਐਕਸਲ ਤੋਂ PDF",
+   "or": "PDF ରୁ ଏକ୍ସେଲ୍, ଏକ୍ସେଲ୍‌ରୁ PDF",
+   "ta": "PDF → Excel, Excel → PDF மாற்றி",
+   "te": "PDF నుండి Excel, Excel నుండి PDF",
+   "kn": "PDF ಇಂದ Excel, Excel ಇಂದ PDF",
+   "ml": "PDF → Excel, Excel → PDF",
+   "ur": "PDF سے ایکسل، ایکسل سے PDF"
+  },
+  "desc": {
+   "en": "Turn PDF tables into an Excel file or CSV, and Excel sheets into PDF. For bank statements, price lists and marks. Files stay with you.",
+   "hi": "PDF की टेबल को एक्सेल या CSV में और एक्सेल शीट को PDF में बदलें। बैंक स्टेटमेंट, रेट लिस्ट, अंक सूची के लिए। फ़ाइलें आपके पास रहती हैं।",
+   "bn": "PDF-এর টেবিলকে এক্সেল বা CSV-তে আর এক্সেল শিটকে PDF-এ বদলান। ব্যাংক স্টেটমেন্ট, দামের তালিকা, নম্বরের তালিকার জন্য। ফাইল আপনার কাছেই থাকে।",
+   "mr": "PDF मधील टेबल एक्सेल किंवा CSV मध्ये आणि एक्सेल शीट PDF मध्ये बदला. बँक स्टेटमेंट, दरपत्रक, गुणयादीसाठी. फाइल तुमच्याकडेच राहते.",
+   "gu": "PDF ના ટેબલને એક્સેલ કે CSV માં અને એક્સેલ શીટને PDF માં બદલો. બેંક સ્ટેટમેન્ટ, ભાવપત્રક, ગુણયાદી માટે. ફાઇલ તમારી પાસે જ રહે છે.",
+   "pa": "PDF ਦੀ ਟੇਬਲ ਨੂੰ ਐਕਸਲ ਜਾਂ CSV ਵਿੱਚ ਅਤੇ ਐਕਸਲ ਸ਼ੀਟ ਨੂੰ PDF ਵਿੱਚ ਬਦਲੋ। ਬੈਂਕ ਸਟੇਟਮੈਂਟ, ਰੇਟ ਲਿਸਟ, ਅੰਕ ਸੂਚੀ ਲਈ। ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੇ ਕੋਲ ਰਹਿੰਦੀਆਂ ਹਨ।",
+   "or": "PDF ର ଟେବୁଲ୍‌କୁ ଏକ୍ସେଲ୍ ବା CSV ରେ ଓ ଏକ୍ସେଲ୍ ସିଟ୍‌କୁ PDF ରେ ବଦଳାନ୍ତୁ। ବ୍ୟାଙ୍କ ଷ୍ଟେଟମେଣ୍ଟ, ଦର ଓ ନମ୍ବର ତାଲିକା ପାଇଁ। ଫାଇଲ୍ ଆପଣଙ୍କ ପାଖରେ ରହେ।",
+   "ta": "PDF அட்டவணைகளை Excel அல்லது CSV ஆகவும், Excel தாளை PDF ஆகவும் மாற்றுங்கள். வங்கி அறிக்கை, விலைப்பட்டியலுக்கு. கோப்புகள் உங்களிடமே.",
+   "te": "PDF పట్టికలను Excel లేదా CSVగా, Excel షీట్‌లను PDFగా మార్చండి. బ్యాంక్ స్టేట్‌మెంట్, ధరల జాబితా కోసం. ఫైళ్లు మీ దగ్గరే ఉంటాయి.",
+   "kn": "PDF ಕೋಷ್ಟಕಗಳನ್ನು Excel ಅಥವಾ CSV ಆಗಿ, Excel ಶೀಟ್ ಅನ್ನು PDF ಆಗಿ ಬದಲಿಸಿ. ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್, ದರಪಟ್ಟಿಗೆ. ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಬಳಿಯೇ.",
+   "ml": "PDF പട്ടികകൾ Excel അല്ലെങ്കിൽ CSV ആക്കൂ, Excel ഷീറ്റ് PDF ആക്കൂ. ബാങ്ക് സ്റ്റേറ്റ്മെന്റ്, വിലവിവരത്തിന്. ഫയലുകൾ നിങ്ങളുടെ പക്കൽ തന്നെ.",
+   "ur": "PDF کی ٹیبل کو ایکسل یا CSV میں اور ایکسل شیٹ کو PDF میں بدلیں۔ بینک اسٹیٹمنٹ، ریٹ لسٹ، نمبروں کی فہرست کے لیے۔ فائلیں آپ کے پاس رہتی ہیں۔"
+  }
+ },
+ {
   "slug": "pdf-to-word",
   "icon": "📘",
   "category": "business",
@@ -9170,7 +9234,7 @@ window.EDU_CATALOG = [
    "ta": "படத்தை வெட்டித் திருத்து",
    "te": "ఫోటో కత్తిరించి ఎడిట్ చేయండి",
    "kn": "ಫೋಟೋ ಕತ್ತರಿಸಿ, ಎಡಿಟ್ ಮಾಡಿ",
-   "ml": "ഫോട്ടോ മുറിക്കാം, മാറ്റാം",
+   "ml": "ഫോട്ടോ ക്രോപ്പ് & എഡിറ്റ്",
    "ur": "تصویر کاٹیں اور ایڈٹ کریں"
   },
   "desc": {

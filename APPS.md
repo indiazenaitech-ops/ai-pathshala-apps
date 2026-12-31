@@ -1,4 +1,4 @@
-# App list (261)
+# App list (262)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -115,6 +115,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |
 | 📃 | [Offer & Experience Letter Maker](https://apnipathshala.ai/apps/hr-letter-maker/) | business | all | Offer, appointment, experience, relieving, salary, NOC and internship letters on your letterhead in 12 languages. Print or PDF. |
 | 📑 | [PDF Merge, Split & Organise](https://apnipathshala.ai/apps/pdf-merge-split/) | business | all | Merge PDFs and photos, split by page ranges, reorder, rotate, add page numbers or KYC watermarks. Files never leave your device. |
+| 📗 | [PDF to Excel & Excel to PDF](https://apnipathshala.ai/apps/pdf-to-excel/) | business | all | Turn PDF tables into an Excel file or CSV, and Excel sheets into PDF. For bank statements, price lists and marks. Files stay with you. |
 | 📘 | [PDF to Word Converter](https://apnipathshala.ai/apps/pdf-to-word/) | business | all | Turn a PDF into an editable Word file, or Word into PDF. Headings, lists, tables and pictures stay. Files never leave your device. |
 | 📍 | [Photo with Date & Place Stamp](https://apnipathshala.ai/apps/photo-date-stamp/) | business | all | Stamp date, time, GPS place, plus code and your own lines on up to 100 photos at once. Typed words are marked as typed. |
 | 📝 | [Quotation Maker](https://apnipathshala.ai/apps/quotation-maker/) | business | all | Make a quotation or estimate with items, discount, GST split, round-off and amount in words. A4 PDF, works offline, data stays with you. |
