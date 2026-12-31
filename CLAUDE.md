@@ -8,7 +8,8 @@ in 12 Indian languages, from the YouTube channel AI की पाठशाला
 hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CNAME`). Pushing to `main` = going live.
 
 ## Standing rules (from the owner)
-- **Strictly non-commercial.** No ads, sponsorships, paid plans, donation/UPI buttons, affiliate links or paid workshops.
+- **Nothing paid for now** (both sites; the owner, 31 Dec 2026). No ads, sponsorships, paid plans, donation/UPI buttons, affiliate links or paid workshops until the owner says so. It may come later, so texts say what is true
+  today ("free to use", "no ads") and never promise it for good (no "always free", "free forever", "non-commercial"). Before anything paid starts, the terms pages of both sites say so first. **What we promise for good:** personal details are never sold, and the sign-up list is never used for ads.
 - **For everyone, not only schools.** Schools are one audience among several; don't write school-only copy for the site.
 - **12 languages, always** (en hi bn mr gu pa or ta te kn ml ur; Urdu is right-to-left). Every visible string goes through
   the string tables; keys must match in all 12. Simple everyday language, Western digits.
