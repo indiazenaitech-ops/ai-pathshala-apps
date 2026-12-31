@@ -28,6 +28,7 @@ const DESC = {
   'equation-solver': 'Solve linear, pair of linear and quadratic equations with every step, graphs, word problems, practice and a printable worksheet.',
   'worksheet-generator': 'Printable maths worksheets with answer keys for ages 6 to 14: 19 topics, word problems, practice on screen with instant marks. US Letter or A4.',
   'statistics-calculator': 'Mean, median, mode, quartiles, variance and SD with step-by-step working, plus histograms and ogives.',
+  'number-to-words': 'Write any number or money amount in words, for a check, a contract or a form, and read or write Roman numerals with a chart and a quiz.',
   'unit-converter': 'Convert length, mass, temperature, area, speed, data and more, with the factor and every step.',
   'equation-balancer': 'Balance any chemical equation with steps and an atom table, then practise 15 common reactions.',
   'ray-optics-lab': 'Ray diagrams for concave and convex mirrors and lenses: drag the object, see the image, signs and formulas.',

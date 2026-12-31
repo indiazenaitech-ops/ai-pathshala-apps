@@ -42,6 +42,8 @@ module.exports = ({ pick, js }) => { const wait = ms => p => p.waitForTimeout(ms
   'trigonometry-lab': [['', ['#ws-print']]],
   'word-puzzle-maker': [['', ['#btn-print']]],
   'grade-calculator': [['', ['#f-print']]],
+  'number-to-words': [['chart', [js(() => { location.hash = 'roman'; }), js(() => document.getElementById('c-print').click())]]],
+  'fraction-calculator': [['sheet', ['#w-print']], ['mixed, hard', [pick('#w-kind', 'mix'), pick('#w-level', '2'), '#w-print']], ['working', ['#c-print']], ['decimal', ['#d-print']], ['order', ['#o-print']], ['simplify', ['#s-print']]],
   'invoice-maker': [['', [js(() => window.print())]]],
   'password-checker': [['worksheet', ['#quiz-print']], ['poster', ['#tab-tips', '#print-poster']]],
   'prayer-times': [['', ['#btn-print']]],

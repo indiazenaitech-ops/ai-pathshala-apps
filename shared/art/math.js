@@ -108,3 +108,18 @@ EDU_ART.add({
     g.text(Math.floor(t / 60), -.36, .545, .5, { hi: 1 }).text(('0' + t % 60).slice(-2), .24, .545, .5, { hi: 1 }).disc(-.12, .44, .04, { hi: 1, a: pulse }).disc(-.12, .63, .04, { hi: 1, a: pulse });
   }
 });
+EDU_ART.add({
+  'fraction-calculator': function (g) {
+    /* dividing by a fraction: the second fraction turns over (2 over 5 becomes 5 over 2) and the ÷ becomes a × */
+    var s = g.loop(7) * 7, go = g.ease((s - .7) / 1.3), back = g.ease((s - 5.4) / 1.2), u = go - back, a = (go + back) * Math.PI, turn = Math.sin(a), v = Math.abs(turn), dx = turn * (go > 0 && back > 0 ? -1 : 1) * .24, dy = Math.cos(a) * .37, cx = .58;
+    g.line(-.84, 0, -.36, 0, { w: .055 }).text('3', -.6, -.37, .52).text('4', -.6, .37, .52);
+    /* the sign: the two dots of the ÷ go, its bar turns into the × */
+    var q = u * Math.PI / 4, x = Math.cos(q) * .14, y = Math.sin(q) * .14;
+    g.line(-x, -y, x, y, { w: .05, hi: 1 }).line(-x, y, x, -y, { w: .05, hi: 1 });
+    if (u < 1) g.disc(0, -.15, .04 * (1 - u), { hi: 1 }).disc(0, .15, .04 * (1 - u), { hi: 1 });
+    /* the fraction that turns over: both numbers go round its line */
+    g.line(cx - .24, 0, cx + .24, 0, { w: .055, a: 1 - .6 * v }).text('2', cx + dx * .75, -dy, .52, { hi: 1 }).text('5', cx - dx * .75, dy, .52, { hi: 1 });
+    /* the way they go, bright while they turn */
+    g.arc(cx, 0, .78, -Math.PI * .64, -Math.PI * .36, { w: .035, a: .25 + .65 * v }).arc(cx, 0, .78, Math.PI * .36, Math.PI * .64, { w: .035, a: .25 + .65 * v });
+  }
+});
