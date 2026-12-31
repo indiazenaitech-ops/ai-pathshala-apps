@@ -148,8 +148,11 @@
     var A = S.a; A.T = window.TABLES.find(A.got.pages); S.k = 0; S.edit = false; S.line = 1; S.show = STEP;
     /* the address above a bank statement and other small blocks are listed, but not ticked */
     learn(); var big = A.T.some(function (T) { return T.rows.length > 7; }), seen = {};
-    A.T.forEach(function (T, i) { var y = A.Y[i], num = y.cols.some(function (c) { return c.kind === 'n'; }), key = JSON.stringify(T.rows.map(function (r) { return r.c; })); T.on = !(big && T.rows.length < 6 && !T.ruled && !num) && !(T.rows.length < 6 && seen[key]); seen[key] = 1; });
-    if (A.T.length && !A.T.some(function (T) { return T.on; })) A.T[0].on = true; var most = 0; A.T.forEach(function (T, i) { if (T.on && T.rows.length > most) { most = T.rows.length; } }); A.T.some(function (T, i) { if (T.on) { S.k = i; return true; } });
+    A.T.forEach(function (T, i) { var y = A.Y[i], num = y.cols.some(function (c) { return c.kind === 'n'; }), key = JSON.stringify(T.rows.map(function (r) { return r.c; })); T.on = !(big && T.rows.length < 6 && !T.ruled && !num) && !(T.rows.length < 6 && seen[key]);
+      /* the address block that stands on every page of a statement, at the same place with the same words: listed once */
+      var o = seen[key], a = T.parts[0]; T.twin = big && !T.on && !!o && o.page !== a.page && Math.abs(o.x0 - a.x0) < 3 && Math.abs(o.y0 - a.y0) < 3; if (!o) seen[key] = a; });
+    if (A.T.some(function (T) { return T.twin; })) { A.Y = A.Y.filter(function (y, i) { return !A.T[i].twin; }); A.T = A.T.filter(function (T) { return !T.twin; }); }
+    if (A.T.length && !A.T.some(function (T) { return T.on; })) A.T[0].on = true; var most = 0; A.T.forEach(function (T, i) { if (T.on && T.rows.length > most) { most = T.rows.length; } }); A.T.some(function (T, i) { if (T.on && T.rows.length * 2 >= most) { S.k = i; return true; } });      /* the address above an invoice is not what one came for */
     S.view = A.T.length ? 'table' : 'pdf'; S.page = A.T.length ? A.T[S.k].parts[0].page : 0; await make();
   }
   /* what the words mean: numbers, dates */
@@ -309,7 +312,7 @@
       for (var i = 0; i < book.sheets.length; i++) { if (S.stop) throw code('stopped'); var G = book.sheet(i, local()); B.grids.push(G); var full = G.rows.length > 0; B.use.push(full && !book.sheets[i].hidden); any = any || full; if (i % 3 === 2) await new Promise(function (r) { setTimeout(r, 0); }); }
       if (!B.use.some(Boolean) && any) B.use = B.grids.map(function (g) { return g.rows.length > 0; }); B.ruled = B.grids.map(function (g) { return g.lines || !g.rows.some(function (r) { return r.c.some(function (c) { return c && book.xfs[c.k].line; }); }); });
       if (job !== S.job) return; drop('b'); S.b = B; S.zoomB = false; await flow(job); end(); readyB(); scaleB(); $('#stageB').scrollTop = 0; done('#gradeB');
-    } catch (e) { end(); var c = e && (e.code || e.message); if (c === 'stopped') { if (S.b && !S.b.n) drop('b'); screen(); EDU.toast(t('stopped')); return; } if (!/^(oldxls|locked|notxlsx)$/.test(c)) { console.warn('[pdf-to-excel]', e && (e.stack || e.message)); } if (S.b && S.b.name === name) drop('b'); screen(); fail(errorKey(e)); }
+    } catch (e) { end(); var c = e && (e.code || e.message); if (c === 'stopped') { if (S.b && !S.b.n) drop('b'); screen(); EDU.toast(t('stopped')); return; } if (!/^(oldxls|locked|notxlsx)$/.test(c)) { console.warn('[pdf-to-excel]', e && (e.stack || e.message)); } if (B && S.b === B) drop('b'); screen(); fail(errorKey(e)); }
   }
   /* all chosen sheets -> pages of paper */
   async function flow(job, my) {

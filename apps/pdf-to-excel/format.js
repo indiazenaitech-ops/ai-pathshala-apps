@@ -64,8 +64,9 @@
   }
   function general(v, o) {
     var a = Math.abs(v), s; if (a === 0) return '0';
-    if (a >= 1e11 || a < 1e-9 || (a < 1e-4 && String(parseFloat(a.toPrecision(15))).replace(/e.*$|^0\.0*|\./g, '').length > 5)) { s = expo(a, 5, true); }
-    else { var int = a >= 1 ? String(Math.floor(a)).length : 1; s = fixed(a, Math.max(0, a >= 1 ? 10 - int : 9)); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (a < 1e-4 && /^0\.0{4,}/.test(s)) s = expo(a, 5, true); if (/^0(\.0*)?$/.test(s)) s = expo(a, 5, true); }
+    /* a small number is written out as long as it needs no more than 11 places: 0.000012345, but 1.23456E-05 */
+    if (a >= 99999999999.5 || a < 1e-4 && 2 - Math.floor(Math.log10(a) + 1e-9) - 1 + String(parseFloat(a.toPrecision(15))).replace(/e.*$|^0\.0*|\./g, '').length > 11) { s = expo(a, 5, true); }
+    else { var int = a >= 1 ? String(Math.floor(a)).length : 1; s = fixed(a, Math.max(0, a >= 1 ? 10 - int : 9)); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (/^0(\.0*)?$/.test(s)) s = expo(a, 5, true); }
     return (v < 0 ? '-' : '') + s.replace('.', o.dot);
   }
   function expo(a, dec, trim) { var p = a.toExponential(dec).split('e'), m = p[0]; if (trim && m.indexOf('.') >= 0) m = m.replace(/0+$/, '').replace(/\.$/, ''); var e = parseInt(p[1], 10); return m + 'E' + (e < 0 ? '-' : '+') + (Math.abs(e) < 10 ? '0' : '') + Math.abs(e); }

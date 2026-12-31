@@ -40,6 +40,10 @@
     if (old) why.push(['why_old', 0]);
     if (marks) why.push(['why_marks', 0]);
     if (scans) why.push(['why_scan', scans]);
+    /* Excel prints a column that did not fit on pages of its own: such a page is no table, but it must be said */
+    var used = new Set(), lone = 0; tables.forEach(function (T) { T.parts.forEach(function (q) { used.add(q.page); }); });
+    if (tables.length) P.forEach(function (p, i) { var l = used.has(i) || !p.lines ? [] : p.lines.filter(function (q) { return !q.edge; }); if (l.length > 3 && l.filter(function (q) { return q.ph.length === 1 && /[adn]/.test(window.VALUES.kind(window.LINES.join(q.ph[0].w))); }).length >= 0.7 * l.length) lone++; });
+    if (lone) why.push(['why_lone', lone]);
     if (ocr) why.push(['why_ocr', ocr]);
     if (P.some(function (p) { return p.legacy.kruti; }) && ctx.kruti) why.push(['why_kruti', 0]);
     return { level: tables.length ? 'good' : 'none', why: why };

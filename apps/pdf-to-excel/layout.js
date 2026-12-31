@@ -41,7 +41,7 @@
         var u = {}; for (var k in a) u[k] = a[k];
         var vis = set.filter(function (o) { return o.x1 > o.x0; });
         u.x0 = Math.min.apply(null, (vis.length ? vis : set).map(function (o) { return o.x0; })); u.x1 = Math.max.apply(null, set.map(function (o) { return o.x1; }));
-        u.s = a.mark.replace(/[\r\n\t\u00A0]/g, ' '); u.bad = 0; u.at = 1; raw.bad -= set.filter(function (o) { return o.bad; }).length;
+        u.s = a.mark.replace(/[\r\n\t\u00A0]/g, ' '); u.bad = 0; u.at = 1; u.low = L.isIndic(u.s) && set[set.length - 1].x1 - set[set.length - 1].x0 < 0.03 * u.sz; raw.bad -= set.filter(function (o) { return o.bad; }).length;
         out.push(u);
       } else if (a.mark) { a.s = '-'; a.at = 0; out.push(a); }
       else raw.bad -= set.filter(function (o) { return o.bad; }).length;
@@ -138,7 +138,7 @@
       /* words pushed apart to fill the line: many of them, all gaps alike, mostly letters. In a table the gaps differ */
       prose = norm.length > 4 && norm[norm.length - 1] < 1.45 * norm[0] && items.length > 4.2 * norm.length && items.filter(function (o) { return /\d/.test(o.s); }).length < 0.2 * items.length, cur = null; right = -1e9;
     items.forEach(function (o, i) {
-      var bare = i && (spaces || explicit) && L.isIndic(items[i - 1].s) && items[i - 1].x1 - items[i - 1].x0 < 0.03 * items[i - 1].sz;       /* a letter hung below: the way to the next one is written as a gap */
+      var bare = i && (spaces || explicit) && L.isIndic(items[i - 1].s) && (items[i - 1].low || items[i - 1].x1 - items[i - 1].x0 < 0.03 * items[i - 1].sz);       /* a letter hung below: the way to the next one is written as a gap */
       var complex = i && (L.isIndic(o.s) || L.arab(o.s)) && (L.isIndic(items[i - 1].s) || L.arab(items[i - 1].s)), gap = o.gap, s0 = Math.min(o.sz, i ? items[i - 1].sz : o.sz) || sz;
       if (o.va || (i && items[i - 1].va)) s0 = sz;
       var stuck = i && L.isIndic(items[i - 1].s) && L.hangs(o.s) && Math.min(gap, o.x0 - (items[i - 1].sx || right)) < 0.35 * s0;                       /* a vowel sign never stands alone */
@@ -277,7 +277,7 @@
     soft(raw, g);
     H = joinRules(raw.rules.filter(function (r) { return r.h; }), 1); V = joinRules(raw.rules.filter(function (r) { return !r.h && r.b - r.a > 4; }), 0);
     var sizes = {}, count = 0; g.forEach(function (o) { if (o.s !== ' ') { count++; var r = Math.round(o.sz); sizes[r] = (sizes[r] || 0) + 1; } });
-    var body = +Object.keys(sizes).sort(function (a, b) { return sizes[b] - sizes[a]; })[0] || 11, writes = raw.spaces > 0.015 * g.length;
+    var body = +Object.keys(sizes).sort(function (a, b) { return sizes[b] - sizes[a]; })[0] || 11, writes = ctx.word || raw.spaces > 0.015 * g.length;
     bands(list).forEach(function (b) { segs = segs.concat(segments(b, V, writes)); });
     /* lines under and through words are no lines of a table */
     H = H.filter(function (h) { return !segs.some(function (s) { var d = h.y - s.y; return !(d < -0.5 * s.sz || d > 0.32 * s.sz || h.w > 0.2 * s.sz || h.a < s.x0 - 2.5 || h.b > s.x1 + 2.5 || h.b - h.a < 0.3 * s.sz); }); });

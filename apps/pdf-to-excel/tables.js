@@ -48,6 +48,7 @@
       /* the first line of a head in two lines ("Closing" above "balance") */
       if (!up) for (i = p.lines.length - 2; i >= 0; i--) if (p.lines[i].edge === 1 && !p.lines[i + 1].edge && p.lines[i + 1].ph.length > 1 && p.lines[i + 1].y - p.lines[i].y < 1.7 * p.lines[i].sz && !paged(plain(p.lines[i]))) p.lines[i].edge = 0; }); p.lines.forEach(function (q) { if (q.edge === 2) q.edge = 0; }); });
     P.forEach(function (p) { p.lines.forEach(function (q) { if ((q.y > 0.88 * p.h || q.y < 0.1 * p.h) && q.ph.length < 3 && /^[-\u2013\s]*(page|p\.|pg\.?|seite|p\u00e1gina|\u092A\u0943\u0937\u094D\u0920|\u092A\u0947\u091C)?[\s:]*\d{1,4}(\s*(of|\/|von|de)\s*\d{1,4})?[-\u2013\s]*$/i.test(window.VALUES.ascii(plain(q))) && alone(p, q)) q.edge = 1; }); });
+    P.forEach(function (p) { [p.lines[0], last(p.lines)].forEach(function (q) { if (q && !q.edge && q.ph.length < 4 && n > 1 && /page\s*(no\.?)?\s*[:\-]?\s*\d{1,4}\s*(of|\/)\s*\d{1,4}\W*$/i.test(window.VALUES.ascii(plain(q))) && !q.ph.some(function (r) { return /[ad]/.test(K(L.join(r.w))); })) q.edge = 1; }); });
   }
   /* a number alone at the edge is a page number only when no line of text stands close to it */
   function alone(p, q) { return !p.lines.some(function (l) { return l !== q && Math.abs(l.y - q.y) < 1.75 * Math.max(l.sz, q.sz) && Math.abs(l.y - q.y) > 0.5; }); }
@@ -175,11 +176,32 @@
     var pitch = L.median(lines.slice(1).map(function (l, k) { return l.y - lines[k].y; }).filter(function (d) { return d > 0.8 * p.body; })) || 1.4 * p.body;
     function torn(i) {                              /* a big hole above line i, and no drawn lines that hold both together */
       var a = lines[i - 1], b = lines[i], d = b.y - a.y; if (b.torn) return true; if (d <= Math.max(3 * Math.max(a.sz, b.sz), 1.9 * pitch)) return false;
-      return d > 14 * p.body || !p.H.some(function (h) { return h.y > a.y - 1 && h.y < b.y0 + 1 && h.b - h.a > 0.6 * (Math.max(a.x1, b.x1) - Math.min(a.x0, b.x0)); });
+      function drawn(y0, y1) { return p.H.some(function (h) { return h.y > y0 && h.y < y1 && h.b - h.a > 0.6 * (Math.max(a.x1, b.x1) - Math.min(a.x0, b.x0)); }); }
+      if (d > 14 * p.body || !drawn(a.y - 1, b.y0 + 1)) return true;
+      /* the line between them may be the last one of the table: lines above, none below, and other columns */
+      return a.ph.some(function (q) { return /[ad]/.test(K(L.join(q.w))); }) && drawn(-1e9, a.y0 + 1) && !drawn(b.y - 1, b.y + 1.5 * d) && !alike(a, b);
     }
-    function alike(a, b) { var s = a.ph.length <= b.ph.length ? a : b, o = s === a ? b : a, k = 0; s.ph.forEach(function (q) { if (o.ph.some(function (r) { return Math.abs(r.x0 - q.x0) < 2 || Math.abs(r.x1 - q.x1) < 2 || Math.abs(r.x0 + r.x1 - q.x0 - q.x1) < 4; })) k++; }); return k >= 0.5 * s.ph.length && o.ph.length < 2.2 * s.ph.length; }
+    var alike = under;
     var start = 0;
-    for (i = 1; i <= n; i++) if (i === n || torn(i)) { block(start, i - 1); start = i; }
+    for (i = 1; i <= n; i++) if (i === n || torn(i)) { var hd = headAt(start, i - 1); if (hd) { lines[hd].torn = 1; block(start, hd - 1); } block(hd || start, i - 1); start = i; }
+    /* the address and the number of the account above the heads of the long table: where do the heads begin? */
+    function words(l) { return l.ph.length > 2 && !l.ph.some(function (q) { var t = L.join(q.w); return /[adn]/.test(K(t)) || /^\d/.test(t); }); }
+    function sums(l) { return l.ph.filter(function (q) { return /[ad]/.test(K(L.join(q.w))); }); }
+    function headAt(a, b) {
+      var seen = 0;
+      for (var i = a; i < Math.min(a + 15, b - 1); i++) {
+        if (!words(lines[i])) continue; var sc = score(lines.slice(i, Math.min(b + 1, i + 40))); if (!sc || sc.xs.length < 4) continue; var m = sc.xs.length - 1;
+        function full(l) { var c = lay(l, sc.xs), k = Object.keys(c); return k.length >= 0.75 * m && !k.some(function (q) { return c[q].span; }); }
+        if (!full(lines[i]) || lines.slice(i + 1, i + 9).filter(function (l) { return l.ph.some(function (q) { return /[adn]/.test(K(L.join(q.w))); }); }).length < 2) continue;
+        var t = i; while (t > a && lines[t].y - lines[t - 1].y <= 1.7 * Math.max(lines[t].sz, lines[t - 1].sz)) t--; if (t < a + 2) { seen = 1; continue; }
+        /* "Town | Pune | Statement | Page 1" looks like heads too: then the hole below it must be much bigger than the others, and no amount above */
+        if (seen) { var g = lines[t].y - lines[t - 1].y, q0 = lines.slice(a + 1, t).map(function (l, k) { return l.y - lines[a + k].y; }).concat(lines.slice(i + 2, i + 9).map(function (l, k) { return l.y - lines[i + 1 + k].y; })); if (g < 1.3 * Math.max.apply(null, q0) || lines.slice(a, t).some(function (l) { return sums(l).length; })) return 0; }
+        /* amounts and dates above that stand exactly over those below: the same table */
+        var low = []; lines.slice(i + 1, i + 9).forEach(function (l) { low = low.concat(sums(l)); });
+        return lines.slice(a, t).some(function (l) { var u = sums(l); return u.length && (full(l) || u.filter(function (q) { return low.some(function (w) { return Math.abs(w.x1 - q.x1) < 1.5 || Math.abs(w.x0 - q.x0) < 1.5; }); }).length > 1); }) ? 0 : t;
+      }
+      return 0;
+    }
     function block(a, b) {
       while (a <= b && lines[a].ph.length < 2) a++; while (b >= a && lines[b].ph.length < 2) b--; if (b - a < 1) return;
       /* places where a table may begin or end */
@@ -519,6 +541,10 @@
     var s = score(union); if (!s || s.xs.length - 1 < Math.max(T.xs.length - 1, R.k)) return false; if (s.cross > 0.12 * union.length + 1) return false;
     R.dx = d; T.xs = s.xs; return true;
   }
+  /* heads above numbers, with a hole above them: the small table with the sums below a statement */
+  function ends(R) { var l = R.lines; return l.length > 1 && l.length < 9 && !l[0].ph.some(function (q) { return /[adn]/.test(K(L.join(q.w))); }) && l[1].ph.some(function (q) { return /[ad]/.test(K(L.join(q.w))); }); }
+  /* the phrases of two lines stand under each other */
+  function under(a, b) { var s = a.ph.length <= b.ph.length ? a : b, o = s === a ? b : a, k = 0; s.ph.forEach(function (q) { if (o.ph.some(function (r) { return Math.abs(r.x0 - q.x0) < 2 || Math.abs(r.x1 - q.x1) < 2 || Math.abs(r.x0 + r.x1 - q.x0 - q.x1) < 4; })) k++; }); return k >= 0.5 * s.ph.length && o.ph.length < 2.2 * s.ph.length; }
   /* the same heads on the next page, but its columns were not all seen there: do the known columns fit its lines? */
   function known(T, reg, rest, p) {
     var A = T.parts[0], h = headKey(A), R = reg[0]; if (A.ruled || R && R.ruled || !h || /^[\d#]*$/.test(h) || R && headKey(R) === h && R.k === T.xs.length - 1 && reg.length === 1) return null;
@@ -527,13 +553,14 @@
     function cross(w) { return T.xs.some(function (v, i) { return i && i < T.xs.length - 1 && w.x0 - d < v - 1 && w.x1 - d > v + 1; }); }
     if (!R) { var at = rest.indexOf(b), z = at; while (z + 1 < rest.length && rest[z + 1].y - rest[z].y < 2.6 * rest[z].sz && !wrong(rest[z + 1]) && !rest[z + 1].ph.some(function (p) { return p.w.some(cross); })) z++; if (z === at) return null; reg.push({ page: p.i, lines: rest.slice(at, z + 1) }); }
     for (var m = reg.length; m > 0; m--) {
-      if (reg.slice(0, m).some(function (q) { return q.ruled; })) continue; var end = last(reg[m - 1].lines).y, n = 0, x = 0;
+      if (reg.slice(0, m).some(function (q, i) { return q.ruled || i && q.lines[0].ph.length > 2 && !under(q.lines[0], b) && ends(q); })) continue; var end = last(reg[m - 1].lines).y, n = 0, x = 0;
       var ls = rest.filter(function (l) { return l.y > b.y - 0.5 && l.y < end + 0.5; }); ls.forEach(function (l) { l.ph.forEach(function (p) { p.w.forEach(function (w) { n++; if (cross(w)) x++; }); }); });
       if (x > 0.02 * n || ls.some(wrong)) continue;
       reg.splice(0, m, { page: p.i, x0: T.xs[0] + d, x1: last(T.xs) + d, y0: ls[0].y0, y1: last(ls).y1, lines: ls, xs: T.xs.map(function (v) { return v + d; }), k: T.xs.length - 1, dx: d, known: 1 }); return reg[0];
     }
     return null;
   }
+  function mask(s) { return s.replace(/\d+/g, '#'); }
   function find(P) {
     var out = [], open = null, i;
     P.forEach(function (p, i) { p.i = i; p.ph.forEach(function (q) { q.in = q.edge = q.c0 = q.c1 = undefined; }); (p.turned || []).forEach(function (q) { q.in = undefined; }); p.lines = linesOf(p.ph); }); edges(P);
@@ -542,20 +569,28 @@
       var reg = ruled(p), rest = p.lines.map(function (l) { var ph = l.ph.filter(function (q) { return !q.in && !q.edge; }); return !ph.length ? null : ph.length === l.ph.length ? l : linesOf(ph)[0]; }).filter(Boolean), pools = [rest];
       /* text left of a drawn table is not read together with text far below it */
       rest.forEach(function (l, k) { if (k && reg.some(function (t) { return t.y0 > rest[k - 1].y - 2 && t.y1 < l.y + 2; })) l.torn = 1; });
+      /* what stood above the table on the page before stands here again: the table begins below it */
+      var said = open && open.at === p.i - 1 ? open.top : [], z0 = -1; rest.forEach(function (l, k) { if (k < 14 && k <= z0 + 2 && said.some(function (o) { return Math.abs(o.y - l.y) < 3 && o.s === mask(plain(l)); })) { z0 = k; l.said = 1; } }); if (z0 >= 0 && rest[z0 + 1]) rest[z0 + 1].torn = 1;
       pools.forEach(function (ls) { loose(p, ls).forEach(function (R) { apart(R).forEach(function (q) { reg.push(q); }); }); });
       reg.sort(function (a, b) { return Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.3 * Math.min(a.y1 - a.y0, b.y1 - b.y0) ? (p.rtl ? b.x0 - a.x0 : a.x0 - b.x0) : a.y0 - b.y0; });
       if (open && open.T && open.at === p.i - 1) known(open.T, reg, rest, p);
       reg.forEach(function (R) { R.dx = R.dx || 0; if (!R.ruled) R.cuts = cutsOf(p, R); });
       p.free = p.lines.filter(function (l) { return !l.edge && !l.ph.every(function (q) { return q.in; }) && !reg.some(function (R) { return !R.ruled && R.lines.some(function (q) { return Math.abs(q.y - l.y) < 0.5 && q.x1 > l.x0 && q.x0 < l.x1; }); }); });
+      /* the address of the customer above the table, on this page as on the last one, does not belong to the table that goes on; nor does anything else above a table with the same heads */
+      reg.forEach(function (R) { R.said = R.lines.length > 14 ? '' : mask((R.ruled ? R.bands.reduce(function (a, b) { return a.concat(b.lines); }, []) : R.lines).map(plain).join('|')); });
+      var skip = 0; if (open && open.T && open.at === p.i - 1) {
+        while (skip < 3 && skip < reg.length - 1 && /[^\s\d#|.,:]{3}/.test(reg[skip].said) && open.said.some(function (o) { return o.s === reg[skip].said && Math.abs(o.y - reg[skip].y0) < 3; })) skip++;
+        var h = headKey(open.T.parts[0]), at = h && !/^[\d#]*$/.test(h) ? reg.slice(0, 4).findIndex(function (R) { return !R.known && headKey(R) === h; }) : -1; if (at > skip && !reg.slice(0, at).some(function (R) { return R.known; })) skip = at;
+      }
       reg.forEach(function (R, k) {
-        var T = open && open.at === p.i - 1 && open.T, above = p.free.filter(function (l) { return l.y < R.y0; }).length;
+        var T = k >= skip && open && open.at === p.i - 1 && open.T, above = p.free.filter(function (l) { return l.y < R.y0 && !l.said; }).length;
         if (T && k < 4 && renamed(T, R, P)) { T = null; if (R.known) R.dx = 0; }
-        if (!k && T && (R.known || goesOn(T, R, open.below < 3 && above < 3))) { if (R.pre && R.pre.length) { R.lines = R.pre.concat(R.lines); R.y0 = R.lines[0].y0; } T.parts.push(R); return; }
+        if (k === skip && T && (R.known || goesOn(T, R, open.below < 3 && above < 3))) { if (R.pre && R.pre.length) { R.lines = R.pre.concat(R.lines); R.y0 = R.lines[0].y0; } T.parts.push(R); return; }
         /* several tables on the next page: one of them may still be the one with the same heads */
         if (k && T && k < 4 && last(T.parts).page === p.i - 1 && headKey(R) === headKey(T.parts[0]) && goesOn(T, R, false)) { T.parts.push(R); return; }
         out.push({ parts: [R], xs: R.xs.slice(), ruled: !!R.ruled, rtl: !!p.rtl });
       });
-      if (reg.length) { var z = last(reg), Z = out.filter(function (T) { return last(T.parts) === z; })[0]; open = { T: Z, at: p.i, below: p.free.filter(function (l) { return l.y > z.y1; }).length }; } else open = null;
+      if (reg.length) { var z = last(reg), Z = out.filter(function (T) { return last(T.parts) === z; })[0]; open = { T: Z, at: p.i, below: p.free.filter(function (l) { return l.y > z.y1; }).length, said: reg.map(function (R) { return { s: R.said, y: R.y0 }; }), top: p.lines.filter(function (l) { return l.y < Z.parts[Z.parts.length - 1].y0 && /[^\s\d.,:]{3}/.test(plain(l)); }).map(function (l) { return { s: mask(plain(l)), y: l.y }; }) }; } else open = null;
     });
     out.forEach(build); return out.filter(function (T) { return T.rows.length > 1 && T.cols.length > 1; });
   }
