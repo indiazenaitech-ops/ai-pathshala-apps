@@ -112,7 +112,16 @@ Four texts belong to listening: `ui.again` (say it again), `ui.speak_in` ("Speak
 - **Songs and videos from YouTube, Instagram, Spotify**: no tool, in every language (the lines with `ytmp3` and `!download` in `NONE`). The words needed for that are `youtube`, `instagram`, `spotify`, `download`, `gaana`.
 - **Sound off, a song into a video** (`off`, `video sound off`, `add song video`): "switch the sound of the video off" is the Video Cutter; putting a song into a video has no tool here. AVI, WMA and AMR files get
   the honest "no tool" too: neither the converter nor the cutter can read them (tried in Chrome on 31 December 2026).
-- **`ways.js` is nearly full** (60,500 bytes with gzip -9): a word and its plural with "s" need not both be listed (`stem()` makes them one), and no `(?<=` or `(?<!` in a rule (old iPhones). `^whole question^` goes before the
+- **`ways.js` is nearly full** (at most 62,000 bytes with gzip -9, about 61,990 now): a word and its plural with "s" need not both be listed (`stem()` makes them one), a word of `ABOUT` that stands in a way of the same tool
+  counts already and is not written again, and no `(?<=` or `(?<!` in a rule (old iPhones). `^whole question^` goes before the
   other rules only as `!^whole question^`.
 - **"Puzzle" alone** leads to the jigsaw with three other games next to it; a word in front (number, word, block, hidden) decides for another one.
+- **Fractions**: the word itself is the key `fraction`; with `plus`, `minus`, `guna`, `divide`, `simplify`, `mixed`, `decimal` or `steps` beside it the Fraction Calculator comes, with a word for learning, teaching or a picture
+  the Fraction Lab. Two fractions divided ("1/2 ÷ 3/4") go to the calculator and never get an answer of the assistant's own: read from left to right that is another number.
+- **Numbers in words** (`number-to-words`): `amount in words` for the whole phrase ("the amount in words", "on the cheque in letters"), `in words` for the ending alone, `roman numeral` (with number or digit) and `roman` (the bare word: it is also
+  "Roman Urdu"), `million`, `billion` (100 crore: where that number is also the word for Arabia, only in a phrase, "one arab", "how many arab"), `how many zero`, `cheque write` (the word for a bank cheque is also "check the mic": never alone). "Numbers 1 to 100 in words", number names and a chart are the printable chart (`charts/numbers-1-to-100/`).
+- **A photo cut, turned, written on** (`photo-editor`): `photo crop`, `photo rotate`, `photo write on`, `round`, `arrow`, `screenshot`, `black white`, `brightness`, `equal part`, `hide` and `number hide` (covering a number; a face goes on to `face blur`). A name or a logo on a photo stays `photo watermark`, a date `photo date add`, KB and centimetres
+  the resizers, pieces to put together again the jigsaw.
+- **PDF and Word** (`pdf-to-word`, both ways): `word file` or `word` beside `pdf`; give "Word" with the endings people add (from Word, into Word), it must not become `words`, and "word search" stays the puzzle. `pdf text change`: writing inside a PDF is to be changed. A scan or a photo of a page is text recognition (`image to text ocr`, `ocr image`). PDF to Excel is not
+  here: the nearest true help is the table of `image-to-text`; Excel or PowerPoint to PDF and PDF to PowerPoint get the honest "no tool".
 - In `"_asks"` the slug `"-"` means: nothing here fits, and no card may come.

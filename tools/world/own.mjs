@@ -28,7 +28,6 @@ equation-solver: algebra solve*/calculator/equation/help/homework/problem
 find-the-spy: spyfall/undercover/imposter/impostor
 flowchart-maker: process/work_flow/workflow/org diagram/map/chart/steps
 four-baskets: group/groups/grouping words/word/four/4 puzzle/game/four -team|connections game/type/like/puzzle
-fraction-lab: half/third/quarter/fraction/1_/_2 plus/minus/add/fractions/simplify
 gift-draw: !white_elephant/kris_kringle/yankee_swap/gift_exchange/secret_santa|name_draw/draw_names
 grocery-list: supermarket/groceries/shopping/food list/trip/app -price/prices/stall/truck/menu
 gst-calculator: sales_tax/vat/tax calculator/add/remove/price/before/after/net/gross/including/excluding -income/invoice/mortgage/property
@@ -39,6 +38,7 @@ holiday-planner: pto/vacation/annual_leave/leave/days_off/time_off days/planner/
 id-card-maker: badge/badges/lanyard name/staff/employee/event/conference/$mk/visitor/volunteer
 indian-board-games: nine_men/mancala/nine_mens|goats tigers
 invitation-card-maker: party/birthday/wedding/shower/housewarming/barbecue/bbq/anniversary invite/invites/invitation/invitations
+image-compressor: ^convert heic^|heic to/open/change/convert -pdf
 invoice-maker: invoice/invoices -reminder/overdue/letter|receipt template/$mk/blank/customer/sale/cash -rent/scan
 kitchen-measures: cooking/baking/recipe conversion/conversions/converter/convert/measurements/cups|cup/cups/tablespoon/tablespoons/teaspoon/teaspoons/stick grams/gram/ml/ounces/how_many/tablespoons
 land-area-converter: square_feet/square_footage/acre/acres/hectare/hectares/sq_ft room/how_many/calculate/calculator/house/lot/convert/to/garden/in
@@ -51,6 +51,7 @@ monthly-budget-planner: receipt/receipts/expenses add_up/adding_up/total/tally/s
 neural-network-playground: perceptron/neural
 noise-meter: decibel/decibels/noise/loud class/classroom/meter/room/kids/how
 notice-circular-maker: memo/announcement/notice staff/$mk/write/parents/residents/letter/template/office/tenants/neighbours/neighbors/print -period
+number-to-words: check/cheque write/writing/fill/written -grammar/split/spell/restaurant/list|super_bowl number/mean/roman|zero million/billion/trillion|number names -baby/list|1_to_100/1_to_20/1_to_10 words/names/spelling
 omr-sheet-maker: scantron|bubble/answer sheet/sheets
 packing-list: pack/packing/bring/take trip/vacation/holiday/list/camping/beach/travel/suitcase/cruise/weekend/hospital -days
 party-games: heads_up|family/adult/adults/party/game game/games night/evening/dinner/family/party -office/team/sheet
@@ -59,6 +60,7 @@ pdf-sign-fill: e_signature/esignature/e_sign/esign|signature/sign/initial docume
 period-calendar: ovulation/ovulate/fertile/fertility/menstrual/menstruation|period next/track/tracker/late/due/calendar/cycle
 periodic-table: element/elements chemical/chemistry/symbol/atomic/table|atomic mass/number/weight
 pen-paper-games: connect_four/connect_4/four_in_a_row/noughts_and_crosses/dots_and_boxes
+photo-editor: $ph/screenshot annotat*/markup/mark_up/crooked/tilted/tilt/circular|^cropper^|image_cropper/photo_cropper/image_editor/picture_editor
 plant-care: houseplant/houseplants/plant/plants water/watering/care/tracker/track/reminder/dying/fertilize
 projectile-motion: ball/cannon/cannonball/throw/thrown fly/far/launch/angle/land -game/room
 question-paper-maker: $mk test/exam/midterm/final_exam students/class/pupils/printable/paper/kids -typing/ab/study/schedule/ticket
