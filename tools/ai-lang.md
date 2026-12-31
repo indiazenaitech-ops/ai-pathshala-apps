@@ -106,3 +106,13 @@ Four texts belong to listening: `ui.again` (say it again), `ui.speak_in` ("Speak
 - **English words in Indian letters** (`LOANS` in `ways.js`, "sound:word"): write the sound as `sound.js` hears it, not as English spells it: it makes "ay", "ai" and "ei" one sound (e), "ph" is f. A word that is also
   a word of one of the languages may not stand there (kamara is a room, not a camera): put it into that language's file then.
 - **Boy or girl before birth**: no tool and no guess. `boygirl` in each language file: boys;girls;words that make it that question;or. "Will it be a girl" counts even without "or". Questions: `BABY` in `_ai_lang.check.mjs`.
+- **The sound of a video, MP3** (`mp3-converter`): the file names stand under `mp3` and `mp4`, written with a gap before the digit ("एमपी 3": a digit is split off before the table is read); "only" is `sirf`. In
+  many languages one verb means both "take out" and "take away". "Take the audio out of the video" is `extract audio` (the converter), "take the sound away" is `remove` (the Video Cutter): give the whole
+  phrase, not the verb alone, and ask both questions afterwards. A recording that is to become an MP3 is `recording mp3`; `record` alone leads to the recorder. A song is `gaana` where nobody plays songs here.
+- **Songs and videos from YouTube, Instagram, Spotify**: no tool, in every language (the lines with `ytmp3` and `!download` in `NONE`). The words needed for that are `youtube`, `instagram`, `spotify`, `download`, `gaana`.
+- **Sound off, a song into a video** (`off`, `video sound off`, `add song video`): "switch the sound of the video off" is the Video Cutter; putting a song into a video has no tool here. AVI, WMA and AMR files get
+  the honest "no tool" too: neither the converter nor the cutter can read them (tried in Chrome on 31 December 2026).
+- **`ways.js` is nearly full** (60,500 bytes with gzip -9): a word and its plural with "s" need not both be listed (`stem()` makes them one), and no `(?<=` or `(?<!` in a rule (old iPhones). `^whole question^` goes before the
+  other rules only as `!^whole question^`.
+- **"Puzzle" alone** leads to the jigsaw with three other games next to it; a word in front (number, word, block, hidden) decides for another one.
+- In `"_asks"` the slug `"-"` means: nothing here fits, and no card may come.

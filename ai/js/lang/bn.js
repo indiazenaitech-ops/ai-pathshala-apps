@@ -40,6 +40,10 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ছেলে( |$)|পুত্র;মেয়ে( |$)|কন্যা;গর্ভ|পেটে|লক্ষণ|(ছেলে|মেয়ে|সন্তান) (হবে|হওয়ার);(ছেলে|মেয়ে) ([^ ]+ )?(না|নাকি|বা|কি|অথবা) ([^ ]+ )?(ছেলে|মেয়ে)',
   words: {
+    off: 'অফ', 'add song video': 'ভিডিওতে গান যোগ*|ভিডিওতে গান দি*|ভিডিওতে গান লাগা*|ভিডিওতে গান বসা*',
+    'recording mp3': 'রেকর্ডিং* mp3|রেকর্ডিং* এমপিথ্রি|রেকর্ডিং* এমপি 3',
+    'extract audio': 'অডিও বের করা|অডিও বের করব|অডিও বের করতে|অডিও বের করো|গান বের করব|গান বের করতে|আওয়াজ বের করব|আওয়াজ বের করতে',
+    mp3: 'এমপি3|এমপি 3|এমপি থ্রি|এমপিথ্রি|এমপি তিন', mp4: 'এমপি4|এমপি 4|এমপি ফোর|এমপিফোর', sirf: 'শুধু|শুধুই|শুধুমাত্র', spotify: 'স্পটিফাই', jigsaw: 'জিগস|জিগসো|জিগ্স|জিগ স', download: 'ডাউনলোড*',
     /* four tools of 31 December: reasoning questions, microphone and camera test, references, date on a photo */
     'steal': 'চুরি', 'coding decoding': 'কোডিং ডিকোডিং|কোডিং-ডিকোডিং', 'blood relation': 'রক্তের সম্পর্ক*', 'direction sense': 'দিক নির্ণয়|দিকের অঙ্ক|দিকের প্রশ্ন', 'number series': 'সংখ্যা শ্রেণি|সংখ্যার শ্রেণি|নম্বর সিরিজ|সংখ্যার ধারা', 'mental ability question': 'মানসিক দক্ষতা*|মানসিক ক্ষমতা*',
     retire: 'অবসর নেব*|কবে অবসর|অবসর কবে|চাকরি থেকে অবসর', ratio: 'অনুপাত', 'odd one out question': 'বেমানান*', 'reasoning practice': 'রিজনিং অভ্যাস', 'microphone working': 'মাইক কাজ|মাইক চলছে|মাইক চলে', 'key broken': 'বোতাম খারাপ|বোতাম নষ্ট|বোতাম কাজ|বোতাম চলছে',
@@ -72,7 +76,7 @@ export default {
     'pick one student name': 'বাচ্চাদের মধ্যে একজনের নাম', 'meeting abroad time': 'লন্ডনের সঙ্গে মিটিং|বিদেশের সঙ্গে মিটিং', 'video of phone screen record': 'ফোনের স্ক্রিনের ভিডিও', 'one word hint team': 'এক শব্দের ইঙ্গিত',
     'ai right wrong debate': 'এআই ঠিক না ভুল', 'exam time left study plan': 'রোজ কতটা পড়ব|সিলেবাস শেষ', 'photo steal protect watermark': 'ছবি যেন কেউ চুরি না করে', 'trip plan pack': 'বেড়াতে যাব কী নেব|ব্যাগে কী নেব',
     'cook dinner decide week': 'সারা সপ্তাহের রান্না', 'tuition paid receipt fees': 'ফি পেয়েছি রসিদ', 'photo big upload small kb': 'ছবি বড় আপলোড হচ্ছে না', 'feelings write diary': 'মনের কথা লেখার জায়গা',
-    'model right wrong count': 'মডেল কতগুলো ঠিক বলল', weather: 'আবহাওয়া|বৃষ্টি হবে', 'play song': 'গান চালাও|গান শোনাও|গান শোনান|গান বাজাও', horoscope: 'রাশিফল', 'job wanted': 'চাকরি চাই|চাকরি দিন', 'order pizza': 'পিৎজা অর্ডার|পিজ্জা অর্ডার',
+    'model right wrong count': 'মডেল কতগুলো ঠিক বলল', weather: 'আবহাওয়া|বৃষ্টি হবে', 'play song': 'গান চালাও|গান শোনাও|গান শোনান|গান বাজাও|গান শুন*|গান শোন*|গান বাজা*|গান চালা*', horoscope: 'রাশিফল', 'job wanted': 'চাকরি চাই|চাকরি দিন', 'order pizza': 'পিৎজা অর্ডার|পিজ্জা অর্ডার',
     'square root': 'বর্গমূল', 'who sits where exam': 'কোথায় বসবে', 'spy party game': 'গুপ্তচর|গোয়েন্দা', 'ai at home': 'বাড়িতে এআই', 'height tower angle': 'গাছের উচ্চতা', 'question paper make': 'প্রশ্ন তৈরি পরীক্ষার',
     'digital signature': 'ডিজিটাল সই|ডিজিটাল স্বাক্ষর', 'habit daily done': 'রোজ করলাম কিনা|ব্যায়াম করলাম কিনা', 'two team quiz race': 'দুই দলের কুইজ', 'scan read qr code': 'কিউআর কোড পড়া', 'japa count': 'জপ গোনার|জপ গোনা',
     'save every month years': 'মাসে জমালে|প্রতি মাসে জমালে', 'addition subtraction worksheet': 'যোগ বিয়োগের পাতা', 'weekly menu cook': 'কী রান্না করব সারা সপ্তাহ', 'who invented': 'কে আবিষ্কার করেছিলেন|কে আবিষ্কার',
