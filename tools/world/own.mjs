@@ -15,6 +15,7 @@ attendance-register: sign_in/roll_call/register sheet/students/class/take -bubbl
 bee-garden: minesweeper
 brain-puzzles: brain teaser/teasers/game/games/training
 bangle-sort: colour/water sort/sorting $gm/puzzle
+call-break: card/spade/heart bid/trick/trump/partner/bots -magic/money/greeting/business/credit
 certificate-maker: employee/student/player/teacher/award month/year/week/certificate -report/card
 colouring-book: colour/colouring page/pages/online/in/sheet/sheets/book -palette/picker/code/hex/contrast/sort
 csv-join-merge: match/compare/combine/join/merge list/lists/spreadsheet/spreadsheets/sheets/csv/excel two/files/2/together/by
@@ -56,6 +57,8 @@ omr-sheet-maker: scantron|bubble/answer sheet/sheets
 packing-list: pack/packing/bring/take trip/vacation/holiday/list/camping/beach/travel/suitcase/cruise/weekend/hospital -days
 party-games: heads_up|family/adult/adults/party/game game/games night/evening/dinner/family/party -office/team/sheet
 passport-photo-sheet: visa/passport/green_card/2x2 photo/photos/picture/pictures -renew/expire
+online-notepad: ^memo^|memo myself/quick/to_self|memo_pad/text_pad/post_it/post_its/sticky/scratch_paper|blank document/doc/note -scan*
+pdf-to-excel: statement quickbooks/xero/sheets/ledger|statement/pdf transaction/transactions -page/pages
 pdf-sign-fill: e_signature/esignature/e_sign/esign|signature/sign/initial document/contract/pdf/form/lease/agreement -$mk/sheet
 period-calendar: ovulation/ovulate/fertile/fertility/menstrual/menstruation|period next/track/tracker/late/due/calendar/cycle
 periodic-table: element/elements chemical/chemistry/symbol/atomic/table|atomic mass/number/weight
@@ -72,7 +75,7 @@ read-aloud: article/book/text/email/story/page/paragraph read to_me/aloud/out_lo
 recommendation-lab: recommendation/recommendations/recommend work/works/movie/movies/system/netflix/engine/algorithm -letter
 renewal-reminder: passport/insurance/subscription/subscriptions/licence/license/warranty/lease/contract/membership expire/expires/expiry/renew/renews/renewal/ends/end/runs_out -photo/letter/sign
 rent-receipt-maker: rent receipt/receipts/paid/proof -split/letter
-application-letter-writer: recommendation/reference/resignation/cover/complaint/formal/thank_you/apology letter/email|letter write/draft/landlord/boss/school/teacher/bank -handwriting/alphabet/sound/cursive/tracing/pdf/word/game/category
+application-letter-writer: note landlord/neighbour/neighbor/teacher/boss|recommendation/reference/resignation/cover/complaint/formal/thank_you/apology letter/email|letter write/draft/landlord/boss/school/teacher/bank -handwriting/alphabet/sound/cursive/tracing/pdf/word/game/category
 resume-builder: curriculum_vitae/resume/resumes/cv
 same-wave: wavelength|think_alike/same_wavelength/mind_reading
 sampling-lab: statistics/sampling simulator/simulation/distribution/demo
