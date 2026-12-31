@@ -7,7 +7,7 @@
   /* Outside India (AGENTS.md "Outside India"; world.js): sizes instead of the Indian entrance exams, one point and no penalty, Letter or A4, a store of its own */
   var W = window.OMR_WORLD || null;
   if (W) st = (function (S) { return { get: function (k, d) { return S.get('w_' + k, d); }, set: function (k, v) { return S.set('w_' + k, v); } }; })(st);
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: W ? 'own' : true });
   var t = EDU.t, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
   function fmt(n, d) { return EDU.fmt(n, { maximumFractionDigits: d === undefined ? 2 : d }); }
 
@@ -29,17 +29,18 @@
     { id: 'oly50', key: 'pre_oly', n: 50, title: 't_oly', min: 60, pos: 1, neg: 0, digits: 6 }
   ];
 
-  if (W) {
-    PRESETS = W.presets;
-    var pageRule = document.head.appendChild(EDU.el('style')), paper = W.papers[st.get('paper', '')] ? st.get('paper', '') : W.paper;
-    setPaper(paper);
+  if (W) PRESETS = W.presets;
+  /* the paper (EDU.paper): the sheet is worked out for it; bubbles, columns and corner marks keep their size in mm */
+  var pageRule = null;
+  function setPaper() {
+    var p = EDU.paper(), root = document.documentElement.style;
+    if (!pageRule) { if (!p.letter) return; pageRule = document.head.appendChild(EDU.el('style')); }
+    G.W = p.w; G.H = p.h;
+    root.setProperty('--pw', p.w + 'mm'); root.setProperty('--ph', p.h + 'mm');
+    pageRule.textContent = EDU.paper.page('0', 'portrait');
   }
-  function setPaper(id) {
-    var p = W.papers[id], root = document.documentElement.style;
-    paper = id; G.W = p[0]; G.H = p[1];
-    root.setProperty('--pw', p[0] + 'mm'); root.setProperty('--ph', p[1] + 'mm');
-    pageRule.textContent = '@page { size: ' + p[2] + ' portrait; margin: 0; }';
-  }
+  setPaper();
+  EDU.paper.onChange(function () { setPaper(); renderMake(); renderPreview(); });
 
   function DEF() {
     if (W) return W.def();
@@ -341,7 +342,7 @@
     $('#f_digits').disabled = !cfg.f.roll;
     renderSecList();
     copiesNote();
-    if (W) setSeg('#segPaper', paper);
+    if (W) setSeg('#segPaper', EDU.paper().id);
   }
   function renderSecList() {
     var box = $('#secList'); box.innerHTML = '';
@@ -431,8 +432,8 @@
   $('#f_digits').addEventListener('input', function () { var v = parseInt(this.value, 10); if (v >= 2 && v <= 12) { cfg.f.digits = v; changed(); } });
 
   if (W) (function () {
-    var seg = EDU.el('div', { class: 'seg', role: 'group', 'aria-labelledby': 'lblPaper', id: 'segPaper' }, Object.keys(W.papers).map(function (id) {
-      return EDU.el('button', { type: 'button', class: 'no-i18n', 'data-v': id, text: W.papers[id][3], onclick: function () { setPaper(id); st.set('paper', id === W.paper ? '' : id); renderMake(); renderPreview(); } });
+    var seg = EDU.el('div', { class: 'seg', role: 'group', 'aria-labelledby': 'lblPaper', id: 'segPaper' }, [['letter', 'US Letter'], ['a4', 'A4']].map(function (p) {
+      return EDU.el('button', { type: 'button', class: 'no-i18n', 'data-v': p[0], text: p[1], onclick: function () { EDU.paper.set(p[0]); } });
     }));
     var box = $('#segCopies').parentNode; box.parentNode.insertBefore(EDU.el('div', { class: 'field' }, EDU.el('span', { id: 'lblPaper', i18n: 'w_paper' }), seg), box);
   })();

@@ -7,7 +7,7 @@
   var $ = function (id) { return document.getElementById(id); }, view = $('view'), fmt = function (n) { return EDU.fmt(n); };
   var COLS = ['name', 'place', 'animal', 'thing', 'food', 'fruit', 'flower', 'film', 'colour', 'sport', 'job', 'body', 'own1', 'own2'];
   var USUAL = { bn: ['name', 'place', 'flower', 'fruit'], mr: ['name', 'place', 'fruit', 'flower'] }, ROUNDS = [5, 8, 10, 15], SECS = [30, 60, 90, 120, 0], MIN = 2, MAX = 6, DRAW = 1500;
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'wa_game', paper: true });
 
   /* ================= what the person chose ================= */
   function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }

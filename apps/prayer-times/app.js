@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const R = window.PRAY, W = window.PLACES, store = EDU.store('prayer-times'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
-  EDU.init({ slug: 'prayer-times', title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: 'prayer-times', title: 'app_title', waKey: 'shell_wa_tool', paper: 'own' });
 
   /* ---------- places ---------- */
   const TOWNS = W.list.map((x, i) => ({ id: x[0], lat: x[1], lon: x[2], tz: W.zones[x[3]], cc: x[4], i })), BY = Object.create(null); TOWNS.forEach((x) => { BY[x.id] = x; });
@@ -105,7 +105,7 @@
     $('notes2').replaceChildren(...(q.isR ? [el('li', { class: 'muted', text: '* ' + t('row30') })] : []), ...remarks(q.days).concat(differ()).map((x) => el('li', { class: 'callout', text: x })));
     $('btn-wa2').hidden = !q.isR; if (q.isR) $('btn-wa2').href = EDU.waLink(['*' + (S.head || q.title + ' · ' + P.name) + '*'].concat(S.head ? [q.title + ' · ' + P.name] : [], S.sub || [], ['', t('col_date') + ' · ' + names[0] + ' (' + t('sehri') + ') · ' + t('iftar')], q.days.map((d) => d.i + (d.i === 30 ? '*' : '') + ') ' + day(d.n, SHORT) + ' · ' + clock(d.t[0]) + ' · ' + clock(d.t[4])), ['', '* ' + t('row30'), t('calc')]).join('\n'));
   }
-  const size = () => S.paper || (EDU.region && EDU.region.p ? 'letter' : 'a4');
+  const size = () => EDU.paper.pick(S.paper);
   function paper() {
     const q = period(), head = HEAD(q), key = q.isR ? [2, 6] : [], end = q.from + q.len - 1, span = q.isR ? day(q.from, { day: 'numeric', month: 'long', year: 'numeric' }) + ' – ' + day(end, { day: 'numeric', month: 'long', year: 'numeric' }) : hText(q.from) + ' – ' + hText(end);
     $('page-size').textContent = '@page { size: ' + (size() === 'letter' ? 'letter' : 'A4') + ' portrait; margin: 10mm; }';
@@ -199,7 +199,7 @@
   [['s-f', 'f'], ['s-i', 'i']].forEach((x) => { $(x[0]).oninput = () => { S.own[x[1]] = num($(x[0]).value, 5, 25, 18); save(); draw(); }; $(x[0]).onchange = () => { $(x[0]).value = S.own[x[1]]; }; });
   $('btn-reset').onclick = () => { const was = S; S = clean({ town: was.town, here: was.here, head: was.head, sub: was.sub, paper: was.paper }); store.set('s', S); undo = was; all(); $('btn-undo').hidden = false; }; $('btn-undo').onclick = () => { if (undo) { S = undo; undo = null; store.set('s', S); $('btn-undo').hidden = true; all(); $('btn-reset').focus({ preventScroll: true }); } };
   $('per').onchange = () => { per = $('per').value; month(); $('per').focus({ preventScroll: true }); }; $('f-prev').onclick = () => moon(1); $('f-next').onclick = () => moon(-1);
-  $('p-head').oninput = () => { S.head = str($('p-head').value, 60); save(); month(); }; $('p-sub').oninput = () => { S.sub = str($('p-sub').value, 90); save(); month(); }; $('p-size').onchange = () => { S.paper = $('p-size').value; save(); };
+  $('p-head').oninput = () => { S.head = str($('p-head').value, 60); save(); month(); }; $('p-sub').oninput = () => { S.sub = str($('p-sub').value, 90); save(); month(); }; $('p-size').onchange = () => { const v = $('p-size').value; EDU.paper.set(v); if (size() !== v) { S.paper = v; save(); } }; EDU.paper.onChange(() => { $('p-size').value = size(); });
   addEventListener('resize', () => { if (comp && !$('qib').getClientRects().length) return compassOff();      /* another tab: the compass rests */
     upright(comp && comp.a !== null ? comp.a : 0); }); addEventListener('beforeprint', paper); $('btn-print').onclick = () => { paper(); window.print(); }; $('btn-ics').onclick = () => { EDU.download(file(), ics(), 'text/calendar'); EDU.toast(t('ics_ok'), 5000); }; $('btn-comp').onclick = () => { if (comp) compassOff(); else compassOn(); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });

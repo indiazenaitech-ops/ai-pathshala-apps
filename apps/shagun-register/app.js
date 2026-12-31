@@ -13,7 +13,7 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   var MAX_AMT = 1000000000 * 10;  /* ₹10,00,00,000 */
   var MAX_WT = 1000000;           /* 10 kg */

@@ -10,10 +10,10 @@ module.exports = {
 <li>What you type, open, draw or record in a tool stays on your device. We have no server that receives it.</li>
 <li>No ads, no analytics, no visitor counter, no tracking, no cookies.</li></ul>
 <h2>What stays in your browser</h2>
-<p>The site keeps some things in the storage of your own browser, so that a tool works the way you left it: the country you chose, light or dark, the tools you marked, and the work you saved. We cannot see any of it. To remove it, use the Reset button of a tool, or clear the data of this site in your browser.</p>
+<p>The site keeps some things in the storage of your own browser, so that a tool works the way you left it: the country and the paper size you chose, light or dark, the tools you marked, and the work you saved. We cannot see any of it. To remove it, use the Reset button of a tool, or clear the data of this site in your browser.</p>
 <p>A copy of the pages you opened may also be kept there, so that they work without internet.</p>
 <h2>Camera, microphone and location</h2>
-<p>A few tools use the camera or the microphone, and so does the start page when you touch its microphone button. Your browser asks for your permission first. Pictures and sound are worked on inside your device. No tool asks where you are; the start page only looks at the time zone of your device's clock to suggest a country, and that stays on the device too.</p>
+<p>A few tools use the camera or the microphone, and so does the start page when you touch its microphone button. Your browser asks for your permission first. Pictures and sound are worked on inside your device. No tool asks where you are; the site only looks at the time zone of your device's clock to suggest a country and a paper size, and that stays on the device too.</p>
 <h2>Other services your browser talks to</h2>
 <p>Like every website, some companies must know your internet address (IP address) and the kind of browser you use, or they could not send you anything. We get none of this from them.</p>
 <ul><li><strong>GitHub Pages</strong> (GitHub, Inc., USA) stores this site and sends you its pages. GitHub keeps the IP addresses of visitors for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a></li>

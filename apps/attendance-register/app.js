@@ -12,7 +12,7 @@
   var NATIONAL = ['01-26', '08-15', '10-02'];
   var t = EDU.t, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
 
-  EDU.init({ slug: SLUG, title: 'app_title' });
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
 
   /* ---------------- dates (always local time, never toISOString) ---------------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }

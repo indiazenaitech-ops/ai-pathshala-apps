@@ -10,7 +10,7 @@
   var UNIT = { u: 'm/s', v: 'm/s', a: 'm/s²', t: 's', s: 'm' };
   var QN = D.stories.length + D.reads.length;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   /* ------------------------------------------------------------------ helpers */
   function clone(x) { return JSON.parse(JSON.stringify(x)); }

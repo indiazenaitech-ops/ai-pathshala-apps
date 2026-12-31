@@ -10,10 +10,9 @@
 
   /* abroad people look for a password generator: that part comes first there */
   if (EDU.abroad) $('#tabs').insertBefore($('#tab-make'), $('#tab-check'));
-  EDU.init({ slug: SLUG, title: 'app_title' });
-  /* outside India, in English: examples, quiz pairs and lessons without Indian names; Letter paper where people print on it */
+  EDU.init({ slug: SLUG, title: 'app_title', paper: true });
+  /* outside India, in English: examples, quiz pairs and lessons without Indian names */
   function world() { return EDU.abroad && EDU.lang === 'en' ? DATA.world : null; }
-  if (EDU.region && EDU.region.p) document.head.appendChild(el('style', { text: '@media print { @page { size: letter; margin: 12mm; } }' }));
 
   var EXAMPLES = ['india@123', 'Password@123', 'Rahul@2008', 'P@ssw0rd', 'qwerty123', '15081947', 'aaaaaa111',
     'tiger-mango-river-42', 'Kh9#mQ2v!xL7', 'otter-kettle-violin-meadow-sock-73'];

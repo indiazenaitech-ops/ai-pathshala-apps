@@ -6,7 +6,7 @@
   'use strict';
   var SLUG = 'timetable-maker';
   var store = EDU.store(SLUG);
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   var $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t;
   var ERASE = '__erase';

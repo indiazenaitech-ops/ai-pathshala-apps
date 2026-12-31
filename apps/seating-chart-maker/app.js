@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var SLUG = 'seating-chart-maker';
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
   var t = EDU.t, $ = EDU.$, el = EDU.el;
   var store = EDU.store(SLUG);
   var MAX_STUDENTS = 300, MAX_ROWS = 20, MAX_COLS = 14;
@@ -616,7 +616,7 @@
   function buildPrint(kind) {
     var pa = $('#printArea'), r = room(), g = geom(r), arr = getChart() || [];
     pa.textContent = '';
-    $('#pageSize').textContent = '@page { size: A4 ' + (kind === 'chart' ? 'landscape' : 'portrait') + '; margin: 10mm; }';
+    $('#pageSize').textContent = EDU.paper.page('10mm', kind === 'chart' ? 'landscape' : 'portrait');
     if (kind === 'chart') {
       pa.appendChild(head(t('chart_title')));
       pa.appendChild(el('div', { class: 'pr-board', text: t('board_label') }));

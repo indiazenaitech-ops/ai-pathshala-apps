@@ -7,7 +7,7 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   var CODES = EDU.LANGS.map(function (l) { return l.code; });
   function tl(key, lang, vars) {           // a string in a chosen language (the slip language)
@@ -263,7 +263,7 @@
     $$('[data-pfbase]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pfbase === pay.pfBase ? 'true' : 'false'); });
     $('#tds').value = pay.tds || 0; $('#adv').value = pay.adv || 0;
     $$('[data-tpl]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tpl === ui.tpl ? 'true' : 'false'); });
-    $$('[data-paper]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.paper === ui.paper ? 'true' : 'false'); });
+    $$('[data-paper]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.paper === ui.paper ? 'true' : 'false'); b.textContent = EDU.paper.text(b.dataset.paper); });
     $('#slipLang').value = ui.slipLang;
     renderXRows('#xEarn', pay.xe, true); renderXRows('#xDed', pay.xd, false);
     renderThumb();
@@ -396,7 +396,7 @@
 
   /* print, share, copy, reset */
   function printPages(html) {
-    $('#pageStyle').textContent = '@page { size: ' + ui.paper + '; margin: 12mm; }';
+    $('#pageStyle').textContent = '@page { size: ' + (ui.paper === 'A5' ? EDU.paper().half : EDU.paper()).css + '; margin: 12mm; }';
     $('#printRoot').innerHTML = '<div class="pages ' + ui.paper.toLowerCase() + '">' + html + '</div>';
     window.print();
   }

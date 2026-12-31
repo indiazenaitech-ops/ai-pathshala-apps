@@ -257,8 +257,9 @@
       #print-root .pt-grid > .pt-c:nth-child(9n) { border-right: 0; }
       #print-root .pt-grid > .pt-c:nth-child(-n+9) { border-top: 0; }
       #print-root .pt-c.e { background: #e3e3e3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      #print-root .sheet-12 .pt-c { height: 9.6mm; font-size: 13.5pt; }
+      #print-root .sheet-12 .pt-c { height: calc(9.6mm - (297mm - var(--paper-h)) / 17); font-size: 13.5pt; }
       #print-root .sheet-12 .pt-head { font-size: 7.5pt; padding: .4mm 1.5mm; }
+      :root[data-edu-paper="letter"] #print-root .sheet:not(.sheet-12) .pt-c { height: 9.8mm; }        /* six tickets on one Letter page */
       #print-root .rules { font-size: 11pt; line-height: 1.5; }
       #print-root .rules .r-head { border-bottom: .5mm solid #000; }
       #print-root .rules .r-party { font-size: 16pt; }

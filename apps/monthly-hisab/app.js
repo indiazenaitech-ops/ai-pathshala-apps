@@ -22,7 +22,7 @@
   var store = EDU.store(SLUG);
   var t = EDU.t, el = EDU.el, $ = EDU.$, $$ = EDU.$$;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   var MAX_RATE = 100000000;      /* ₹10,00,000 for one unit or one day */
   var MAX_AMT = 1000000000;      /* ₹1,00,00,000 */

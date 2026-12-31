@@ -109,7 +109,7 @@
 
   /* ---------------- init + shell ---------------- */
   load();
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
   var ui = {
     menuSel: $('#menuSel'), msg: $('#msg'), catList: $('#catList'), itemsStatus: $('#itemsStatus'), designList: $('#designList'), layoutSeg: $('#layoutSeg'), layoutHint: $('#layoutHint'),
     pvWrap: $('#pvWrap'), pvScale: $('#pvScale'), pvPages: $('#pvPages'), pageInfo: $('#pageInfo'), wa: $('#btnWa'), logoPrev: $('#logoPrev'), logoRm: $('#btnLogoRm'), pageSize: $('#page-size')
@@ -424,7 +424,8 @@
   function schedulePreview() { clearTimeout(pvTimer); pvTimer = setTimeout(renderPreview, 120); }
   function renderPreview() {
     var m = cur(), L = labels(), Q = qrSet(m);
-    ui.pageSize.textContent = '@page { size: ' + (m.layout === 'a5' ? 'A5' : 'A4') + ' portrait; margin: 0; }';
+    var P = EDU.paper(), H = m.layout === 'a5' ? P.half : P;
+    ui.pageSize.textContent = '@page { size: ' + H.css + (P.letter ? '' : ' portrait') + '; margin: 0; }';
     ui.wa.href = EDU.waLink(menuText(m) + '\n\n' + t('wa_text_foot'));
     msg('');
     if (m.layout === 'story') {
@@ -440,11 +441,24 @@
     ui.pvWrap.hidden = false; ui.pvPages.hidden = true;
     ui.pvScale.innerHTML = m.layout === 'tent' ? tentHtml(m, L, Q) : m.layout === 'poster' ? posterHtml(m, L, Q) : sheetHtml(m, L, Q);
     if (m.layout === 'poster' && posterInfo.trimmed) msg(t('qr_too_long', { n: EDU.fmt(posterInfo.trimmed) }), 'warning');
-    ui.pageInfo.textContent = m.layout === 'a5' ? 'A5 · 148×210 mm' : 'A4 · 210×297 mm';
+    ui.pageInfo.textContent = P.letter ? (m.layout === 'a5' ? '5.5 × 8.5 in' : 'US Letter · 8.5 × 11 in') : m.layout === 'a5' ? 'A5 · 148×210 mm' : 'A4 · 210×297 mm';
     fitPreview();
   }
+  /* the table tent on Letter, which is 9 mm lower on each side: a line that would be cut at the edge, and a heading with no line under it, are left out on both sides */
+  function wholeRows() {
+    ui.pvScale.querySelectorAll('.panel-t [style*="visibility"]').forEach(function (e) { e.style.visibility = ''; });
+    var side = ui.pvScale.querySelectorAll('.panel-t'), low = side[1].getBoundingClientRect().bottom + .5, rows = side[1].querySelectorAll('.m-cat-name, .m-th, .m-row'), same = side[0].querySelectorAll('.m-cat-name, .m-th, .m-row'), below = false;
+    for (var i = rows.length - 1; i >= 0; i--) { var row = rows[i].classList.contains('m-row'), cut = rows[i].getBoundingClientRect().bottom > low || (!row && (below || i === rows.length - 1)); if (cut) rows[i].style.visibility = same[i].style.visibility = 'hidden'; below = cut; }
+  }
+  /* two columns on Letter: when only the last few lines and the address would stand on a second page, everything is drawn a little smaller and stays on one page */
+  function onePage(sh) {
+    var k = 1, parts = Array.from(sh.children), size = function (z) { parts.forEach(function (e) { e.style.zoom = z === 1 ? '' : z; }); }, full = EDU.paper().h * 96 / 25.4 + 1;
+    size(1); while (sh.offsetHeight > full && k > .85) { k = Math.round(k * 100 - 2) / 100; size(k); }
+    var one = sh.offsetHeight <= full; sh.classList.toggle('one', one); if (!one) size(1);
+  }
   function fitPreview() {
-    var sh = $('#sheet1'); if (!sh || ui.pvWrap.hidden) return;
+    var sh = $('#sheet1'); if (!sh || ui.pvWrap.hidden || !sh.offsetHeight) return;
+    if (EDU.paper().letter) { if (sh.classList.contains('tent')) wholeRows(); else if (sh.querySelector('.cols-2')) onePage(sh); }
     var w = ui.pvWrap.clientWidth || 1, sw = sh.offsetWidth || 794, k = Math.min(1, w / sw);
     ui.pvScale.style.transformOrigin = isRtl() ? '100% 0' : '0 0';
     ui.pvScale.style.transform = 'scale(' + k + ')';

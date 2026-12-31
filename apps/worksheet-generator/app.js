@@ -6,7 +6,7 @@
   var G = window.WSGEN, t = EDU.t, esc = EDU.esc, $ = EDU.$, $$ = EDU.$$;
   var store = EDU.store(SLUG);
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   var COUNTS = [10, 15, 20, 25, 30, 35, 40, 45, 50];
   var V_TOPICS = ['add', 'sub', 'mul', 'div', 'dadd'];

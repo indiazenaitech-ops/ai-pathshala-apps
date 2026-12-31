@@ -13,7 +13,7 @@
 
   /* the four sections are parts of the page of their own: their names come from content.js */
   EDU.LANGS.forEach(function (l) { var s = window.APP_STRINGS[l.code], c = (C[l.code] || C.en).sec; if (s) for (var k in c) s['part_' + k] = c[k]; });
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   var W = 794, H = 1123;                     /* A4 at 96 dpi */
   var CM_MIN = 50, CM_MAX = 272;              /* a believable adult height; anything else is a typing slip */

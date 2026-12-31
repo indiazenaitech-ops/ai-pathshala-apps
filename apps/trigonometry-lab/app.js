@@ -9,7 +9,7 @@
   var TABS = ['circle', 'table', 'hd', 'problems', 'practice'], CASES = ['a', 'b', 'c', 'd', 'e'];
   var QN = 10, DRILL_N = 10, WS_N = 12;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   /* ------------------------------------------------------------------ helpers */
   function isRtl() { return document.documentElement.dir === 'rtl'; }

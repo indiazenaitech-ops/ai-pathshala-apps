@@ -6,7 +6,7 @@
   'use strict';
   var SLUG = 'invoice-maker';
   var $ = EDU.$, $$ = EDU.$$, t = EDU.t, el = EDU.el, esc = EDU.esc, store = EDU.store(SLUG);
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: 'own' });
   var ABROAD = EDU.abroad, REG = EDU.region || {}, MAX_LINES = 200, MAX_MINOR = 1e14, MAX_DOCS = 3000;
 
   /* ================================================================ small helpers */
@@ -134,7 +134,7 @@
   function normMe(x) {
     x = obj(x); var s = obj(x.set), due = obj(s.due), o = { biz: fields(x.biz, BIZ), logo: '', set: {} };
     if (typeof x.logo === 'string' && x.logo.length < 400000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(x.logo)) o.logo = x.logo;
-    o.set = { color: /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#1d4f5c', paper: s.paper === 'a4' || s.paper === 'letter' ? s.paper : ABROAD && REG.p ? 'letter' : 'a4', words: typeof s.words === 'boolean' ? s.words : !ABROAD, sign: typeof s.sign === 'boolean' ? s.sign : !ABROAD,
+    o.set = { color: /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#1d4f5c', paper: s.paper === 'letter' ? 'letter' : 'a4', words: typeof s.words === 'boolean' ? s.words : !ABROAD, sign: typeof s.sign === 'boolean' ? s.sign : !ABROAD,
       en: s.en === true, mode: s.mode === 'line' ? 'line' : 'total', incl: s.incl === true, taxes: normTaxes(s.taxes), cur: isCur(s.cur) ? s.cur : homeCur(), type: isType(s.type) && TYPES.indexOf(s.type) >= 0 ? s.type : HOME, due: {} };
     ['inv', 'bill', 'quote'].forEach(function (k) { o.set.due[k] = due[k] === '' || DUE.indexOf(due[k]) >= 0 ? due[k] : k === 'bill' ? '' : '30'; });
     return o;
@@ -354,7 +354,7 @@
   var measureEl = null;
   function sheetOpen(n, tight) {
     var L = docLang(), c = inkOn(S.me.set.color);
-    return '<div class="sheet' + (S.me.set.paper === 'letter' ? ' letter' : '') + (tight ? ' tight' : '') + '" lang="' + L + '" dir="' + (L === 'ur' ? 'rtl' : 'ltr') + '" style="--ac:' + S.me.set.color + ';--ai:' + c.on + ';--act:' + c.title + '"' + (n ? ' data-page="' + n + '"' : '') + '>';
+    return '<div class="sheet' + (pap() === 'letter' ? ' letter' : '') + (tight ? ' tight' : '') + '" lang="' + L + '" dir="' + (L === 'ur' ? 'rtl' : 'ltr') + '" style="--ac:' + S.me.set.color + ';--ai:' + c.on + ';--act:' + c.title + '"' + (n ? ' data-page="' + n + '"' : '') + '>';
   }
   function pageHtml(P, g, N) {
     var h = sheetOpen(g.n, P.tight) + P.wm + '<div class="pg-b">' + (g.first ? P.full : P.mini);
@@ -375,7 +375,7 @@
     P.slim = tab.getBoundingClientRect().width > tab.parentNode.clientWidth + 1; if (P.slim) tab.classList.add('slim');              // very long units and sums together: smaller letters in the table
     var full = H(M), cs = getComputedStyle(M), wide = tab.getBoundingClientRect().width;
     if (wide < 50) { measureEl.innerHTML = ''; return [pageHtml(P, one, 1)]; }          // could not be measured: one flowing page
-    var cap = (S.me.set.paper === 'letter' ? 96 * 11 : 96 * 297 / 25.4) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - H(M.querySelector('.pg-f')) - 20;
+    var cap = (pap() === 'letter' ? 96 * 11 : 96 * 297 / 25.4) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - H(M.querySelector('.pg-f')) - 20;
     var hf = H(M.querySelector('.x-full')), hm = H(M.querySelector('.x-mini')) + 10, hh = H(tab.tHead), rh = Array.prototype.map.call(tab.tBodies[0].rows, H), bh = Array.prototype.map.call(M.querySelectorAll('.x-b'), H);
     var col = '<colgroup>' + Array.prototype.map.call(tab.tHead.rows[0].cells, function (c) { return '<col style="width:' + (c.getBoundingClientRect().width / wide * 100).toFixed(3) + '%">'; }).join('') + '</colgroup>';
     measureEl.innerHTML = '';
@@ -652,7 +652,9 @@
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.altKey && low(e.key) === 's') { e.preventDefault(); if (saveDoc()) EDU.toast(t('saved_as', { no: S.draft.no })); } });
 
   var rule = el('style', { id: 'pageRule' }), oldTitle = ''; document.head.appendChild(rule);
-  function pageRule() { rule.textContent = '@page { size: ' + (S.me.set.paper === 'letter' ? '8.5in 11in' : 'A4') + '; margin: 12mm; }'; }
+  /* the paper: abroad one choice for all tools (EDU.paper), in India the one of this tool */
+  function pap() { return EDU.paper.pick(S.me.set.paper); }
+  function pageRule() { rule.textContent = '@page { size: ' + (pap() === 'letter' ? '8.5in 11in' : 'A4') + '; margin: 12mm; }'; }
   function buildPrint() {
     pageRule(); $('#printRoot').innerHTML = sheets(); var d = S.draft, name = (untouched(d) ? t('sample_mark') : [d.no.trim(), d.cust.name.trim()].filter(Boolean).join(' ')).replace(/[\/\\:*?"<>|\n]+/g, '-');
     if (!oldTitle) oldTitle = document.title; if (name) document.title = name;                                        // the browser offers it as the name of the PDF
@@ -725,13 +727,14 @@
     var s = S.me.set, b = $('#sw'), own = SW.indexOf(s.color) < 0; b.textContent = '';
     SW.forEach(function (c, i) { b.appendChild(el('button', { type: 'button', style: 'background:' + c, 'aria-pressed': String(c === s.color), 'aria-label': t('theme_label') + ' ' + (i + 1), 'data-c': c })); });
     b.appendChild(el('input', { type: 'color', id: 'ownCol', value: s.color, 'aria-label': t('own'), title: t('own'), class: own ? 'on' : '' }));
-    $('#paper').value = s.paper; $('#mode').value = S.draft.mode; $('#sign').checked = s.sign; $('#words').checked = s.words; $('#enLabels').checked = s.en;
+    $('#paper').value = pap(); $('#mode').value = S.draft.mode; $('#sign').checked = s.sign; $('#words').checked = s.words; $('#enLabels').checked = s.en;
     $('#enBox').hidden = EDU.lang === 'en'; $('#wordsBox').hidden = ABROAD && S.draft.cur !== 'INR'; $('#rndBox').hidden = !ABROAD && !S.draft.taxes.length;
   }
   function setDone(k) { if (before) before.S.me.set[k] = S.me.set[k]; store.set('me', S.me); settingsForm(); pageRule(); refresh(); }           // taking back something older leaves this setting alone
   $('#sw').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.me.set.color = b.dataset.c; setDone('color'); } });
   $('#sw').addEventListener('input', function (e) { if (e.target.id === 'ownCol') { S.me.set.color = e.target.value; if (before) before.S.me.set.color = e.target.value; store.set('me', S.me); $$('#sw button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); refresh(); } });
-  $('#paper').addEventListener('change', function () { S.me.set.paper = this.value === 'letter' ? 'letter' : 'a4'; setDone('paper'); });
+  $('#paper').addEventListener('change', function () { var v = this.value === 'letter' ? 'letter' : 'a4'; EDU.paper.set(v); if (pap() !== v) S.me.set.paper = v; setDone('paper'); });
+  EDU.paper.onChange(function () { if ($('#paper').value !== pap()) setDone('paper'); });        // chosen in another tool
   $('#mode').addEventListener('change', function () { S.draft.mode = S.me.set.mode = this.value === 'line' ? 'line' : 'total'; keep(); setDone('mode'); });
   $('#sign').addEventListener('change', function () { S.me.set.sign = this.checked; setDone('sign'); }); $('#words').addEventListener('change', function () { S.me.set.words = this.checked; setDone('words'); }); $('#enLabels').addEventListener('change', function () { S.me.set.en = this.checked; setDone('en'); });
   $('.mem').addEventListener('click', function (e) { var b = e.target.closest('button[data-kind]'); if (!b) return; var k = b.dataset.kind, x = S.names[k][+b.dataset.i]; if (x) undoable(t('deleted') + ': ' + (x.name || x.desc), function () { S.names[k].splice(+b.dataset.i, 1); }); });

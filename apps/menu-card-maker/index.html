@@ -65,9 +65,13 @@
     .help summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 
     /* ---------- the menu sheets (printed output; own colours, independent of the app theme) ---------- */
-    .sheet { box-sizing: border-box; width: 210mm; min-height: 297mm; background: var(--m-bg); color: var(--m-ink); font-family: var(--m-font, inherit);
+    .sheet { box-sizing: border-box; width: var(--paper-w); min-height: var(--paper-h); background: var(--m-bg); color: var(--m-ink); font-family: var(--m-font, inherit);
       padding: 14mm 14mm 12mm; position: relative; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(0,0,0,.25); line-height: 1.35; }
     .sheet.a5 { width: 148mm; min-height: 210mm; padding: 10mm 10mm 8mm; font-size: 12px; }
+    /* Letter is 18 mm shorter: a little less air, so that a menu needs the same number of pages */
+    :root[data-edu-paper="letter"] .sheet:not(.poster, .tent) { padding-block: 10mm 8mm; } :root[data-edu-paper="letter"] .sheet:not(.tent) .m-head { margin-bottom: 6mm; padding-bottom: 4mm; } :root[data-edu-paper="letter"] .sheet:not(.tent) .m-cat { margin-bottom: 4mm; }
+    :root[data-edu-paper="letter"] .sheet:not(.tent) .m-row { padding-block: 1.05mm; } :root[data-edu-paper="letter"] .m-foot { margin-top: 4mm; } :root[data-edu-paper="letter"] .m-th { break-after: avoid; }
+    :root[data-edu-paper="letter"] .sheet.a5 { width: 139.7mm; min-height: 215.9mm; }
     .sheet * { box-sizing: border-box; }
     .m-head { text-align: center; margin-bottom: 8mm; border-bottom: var(--m-rule, 2px solid var(--m-accent)); padding-bottom: 5mm; }
     .m-logo { width: 26mm; height: 26mm; object-fit: contain; display: block; margin: 0 auto 3mm; }
@@ -111,12 +115,12 @@
     .m-qr .num { display: block; font-weight: 400; font-size: 8.5px; color: var(--m-muted); word-break: break-all; }
     .m-empty { text-align: center; color: var(--m-muted); padding: 20mm 0; font-size: 14px; }
     /* tent card: A4 portrait, two A5-landscape panels, the top one upside down so both read upright when folded */
-    .sheet.tent { padding: 0; min-height: 297mm; height: 297mm; display: block; overflow: hidden; }
+    .sheet.tent { padding: 0; min-height: var(--paper-h); height: var(--paper-h); display: block; overflow: hidden; }
     .tent-fold { position: absolute; inset-inline: 0; top: 50%; border-top: 1px dashed var(--m-muted); z-index: 2; }
     .tent-fold::after { content: '✂'; position: absolute; inset-inline-end: 3mm; top: -3.2mm; font-size: 11px; color: var(--m-muted); background: var(--m-bg); padding: 0 1mm; }
-    .panel-t { position: absolute; inset-inline: 0; height: 148.5mm; padding: 10mm 12mm; display: flex; gap: 6mm; overflow: hidden; }
+    .panel-t { position: absolute; inset-inline: 0; height: calc(var(--paper-h) / 2); padding: 10mm 12mm; display: flex; gap: 6mm; overflow: hidden; }
     .panel-t.p1 { top: 0; transform: rotate(180deg); }
-    .panel-t.p2 { top: 148.5mm; }
+    .panel-t.p2 { top: calc(var(--paper-h) / 2); }
     .panel-t .m-head { margin-bottom: 3mm; padding-bottom: 2mm; }
     .panel-t .m-name { font-size: 22px; }
     .panel-t .t-main { flex: 1 1 auto; min-width: 0; }
@@ -129,6 +133,7 @@
     .panel-t .m-cat { margin-bottom: 2.5mm; }
     .panel-t .m-cat-name { font-size: 13px; margin-bottom: 1mm; }
     .panel-t .t-foot { font-size: 9.5px; color: var(--m-muted); margin-top: 2mm; }
+    :root[data-edu-paper="letter"] .panel-t { padding-block: 8mm; } :root[data-edu-paper="letter"] .panel-t .m-row { padding-block: .4mm; } :root[data-edu-paper="letter"] .panel-t .m-cat { margin-bottom: 2mm; } :root[data-edu-paper="letter"] .panel-t .m-head { padding-bottom: 1mm; }
     /* "Scan for menu" poster */
     .sheet.poster { justify-content: center; text-align: center; }
     .poster .po-title { font-family: var(--m-head-font, var(--m-font, inherit)); font-size: 44px; font-weight: 900; color: var(--m-accent); margin: 6mm 0 2mm; line-height: 1.1; }
@@ -140,6 +145,7 @@
     .poster .po-small .m-qr svg { width: 34mm; height: 34mm; }
     .poster .po-lines { margin-top: 8mm; font-size: 14px; color: var(--m-muted); }
     .poster .po-lines p { margin: 0 0 1.5mm; }
+    :root[data-edu-paper="letter"] .poster .po-qr { width: 110mm; height: 110mm; } :root[data-edu-paper="letter"] .poster .po-small, :root[data-edu-paper="letter"] .poster .po-lines { margin-top: 6mm; }
 
     /* ---------- the 6 designs ---------- */
     .d-classic { --m-bg: #fbf5e6; --m-ink: #2b2118; --m-accent: #7a1f1f; --m-muted: #6b5a4a; --m-head-font: Georgia, 'Noto Serif', serif; --m-rule: 3px double #7a1f1f; --m-cat-rule: 1px solid #7a1f1f; }
@@ -166,7 +172,7 @@
       .pv-pages { background: #fff; padding: 0; gap: 0; display: block; }
       .pv-pages canvas { max-width: 100%; max-height: 100vh; box-shadow: none; border-radius: 0; break-after: page; display: block; margin: 0 auto; }
       .m-row { break-inside: avoid; }
-      .m-body.cols-2 { column-fill: auto; }
+      .m-body.cols-2 { column-fill: auto; } .sheet.one .m-body.cols-2 { column-fill: balance; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 

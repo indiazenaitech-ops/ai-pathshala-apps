@@ -95,6 +95,51 @@
   } catch (e) { }
   var ONAPP = (/\/apps\/([^\/]+)\//.exec((window.location || {}).pathname || '') || [])[1], WORLDPAGE = !!window.EDU_WORLD;
   function onlyIndia(slug) { return (' ' + WORLD.india + ' ').indexOf(' ' + slug + ' ') >= 0; }
+  /* ---------------- the paper: A4 or Letter (31 Dec 2026) ----------------
+     In the United States, Canada, Mexico, the Philippines and some other countries printers hold Letter (216 x 279 mm: 6 mm wider and 18 mm shorter than A4). The country a person chose says which
+     one ("p": the flag L in tools/world/regions.js); at the address of the world version, as long as nothing is chosen, the clock of the device; what the person chose by hand (edu.paper, in the
+     More tab) comes first. In India nobody sees a choice and everything is A4, as before. How a tool takes part: "Paper" in AGENTS.md. Check: tools/tests/_paper.check.js. */
+  var PAPERS = { a4: { id: 'a4', letter: false, name: 'A4', css: 'A4', w: 210, h: 297, half: { name: 'A5', css: 'A5', w: 148, h: 210 } },
+    letter: { id: 'letter', letter: true, name: 'Letter', css: 'letter', w: 215.9, h: 279.4, half: { name: '5.5 × 8.5 in', css: '5.5in 8.5in', w: 139.7, h: 215.9 } } };        /* half: the page cut in two, A5 or half Letter */
+  /* America without the places that print on A4 (the check compares this with the table of countries) */
+  var A4AMERICA = /^America\/(Argentina|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|Araguaina|Bahia$|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_|Recife|Rio_Branco|Santarem|Sao_Paulo|Lima|Guayaquil|Montevideo|Asuncion|La_Paz|Guyana|Cayenne|Paramaribo|Aruba|Curacao|Kralendijk|Lower_Princes|Marigot|Martinique|Guadeloupe|St_(?!Johns|Thomas)|Miquelon|Godthab|Nuuk|Danmarkshavn|Scoresbysund|Thule|Anguilla|Antigua|Dominica|Grenada|Montserrat|Tortola|Havana|Port-au-Prince|Cayman|Grand_Turk)/;
+  var CLOCK = ''; try { CLOCK = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
+  function clockPaper(z) { return (/^(America|US|Canada|Mexico)\//.test(z) && !A4AMERICA.test(z)) || /^(Asia\/Manila|Pacific\/(Honolulu|Easter)|Chile\/.*)$/.test(z) ? 'letter' : 'a4'; }
+  var paperChosen = REGION.c !== 'IN'; if (OWN) try { paperChosen = !!window.localStorage.getItem('edu.region'); } catch (e) { paperChosen = false; }
+  var paperAsk = !!OWN || paperChosen || !atHome(), paperUsual = paperChosen ? (REGION.p ? 'letter' : 'a4') : OWN ? clockPaper(CLOCK) : 'a4', paperOn = '', paperFns = [], paperNow = PAPERS.a4;
+  function paperKept() { var id = ''; try { id = window.localStorage.getItem('edu.paper'); } catch (e) { } return PAPERS[id === 'a4' || id === 'letter' ? id : paperUsual]; }
+  if (paperAsk) paperNow = paperKept();
+  function paper() { return paperNow; }
+  /* n lines of this height (mm) fit on A4: how many on this paper? (portrait; landscape: Letter is 6 mm higher, so the same number) */
+  paper.rows = function (n, mm, land) { return !paperNow.letter || land ? n : Math.max(1, n - Math.ceil((PAPERS.a4.h - PAPERS.letter.h) / mm - .001)); };
+  /* the @page rule of this paper: EDU.paper.page('10mm'), EDU.paper.page('8mm', 'landscape') */
+  paper.page = function (margin, way) { return '@page { size: ' + paperNow.css + (way ? ' ' + way : '') + '; margin: ' + margin + '; }'; };
+  /* a text that names A4 or A5, on Letter: "an A4 page" is "a Letter page", A5 is 5.5 × 8.5 in (never where both are named) */
+  paper.text = function (s) {
+    if (!paperNow.letter || typeof s !== 'string' || !/\bA[45]\b/.test(s) || /\bLetter\b/.test(s)) return s; var half = document.documentElement.dir === 'rtl' ? '\u2066' + paperNow.half.name + '\u2069' : paperNow.half.name;
+    return s.replace(/\b([Aa])n A([45])\b/g, '$1 A$2').replace(/\bA4\b/g, 'Letter').replace(/\bA5\b/g, half);
+  };
+  paper.onChange = function (fn) { paperFns.push(fn); };
+  /* a tool with its own paper field: what stands in it at the start. Where people can choose the paper it is one choice for all tools; in India it stays the tool's own */
+  paper.pick = function (own) { return paperAsk ? paperNow.id : own === 'letter' ? 'letter' : 'a4'; };
+  /* the person chooses: kept for all tools, and the tool draws itself again (its onLang functions, then its onChange functions) */
+  paper.set = function (id) {
+    if (!paperAsk || !PAPERS[id]) return; if (id === paperUsual) lsDel('edu.paper'); else lsSet('edu.paper', id); paperTake(PAPERS[id]);
+  };
+  function paperTake(p) {
+    paperNow = p; paperWear(); apply(document); state.listeners.concat(paperFns).forEach(function (fn) { try { fn(state.lang); } catch (e) { console.error(e); } });
+    var s = document.getElementById('edu-paper-sel'); if (s) s.value = p.id;
+  }
+  /* chosen meanwhile in another tool: the page a person comes back to with the Back button, and a tool open in a second tab, follow */
+  function paperAgain() { if (paperKept() !== paperNow) paperTake(paperKept()); }
+  function paperWatch() { window.addEventListener('pageshow', function (e) { if (e.persisted) paperAgain(); }); window.addEventListener('storage', function (e) { if (e.key === 'edu.paper') paperAgain(); }); }
+  /* what the page's own style sheet says about A4 is said once more for Letter (a <style> with an id is the tool's: it writes its page itself, with EDU.paper); --paper-w and --paper-h (edu.css) follow data-edu-paper */
+  function paperWear() {
+    if (!paperOn) return; var on = paperNow.letter, st = document.getElementById('edu-paper-page'), out = '';
+    if (on) document.documentElement.setAttribute('data-edu-paper', 'letter'); else document.documentElement.removeAttribute('data-edu-paper');
+    if (on) Array.prototype.forEach.call(document.querySelectorAll('style'), function (s) { if (!s.id) s.textContent.replace(/@page\s*([\w:-]*)\s*\{[^}]*?\bsize:\s*A4\b\s*(portrait|landscape)?/gi, function (m, name, way) { out += '@page ' + (name ? name + ' ' : '') + '{ size: letter' + (way ? ' ' + way : '') + '; } '; }); });
+    if (!st) { if (!out) return; st = document.createElement('style'); st.id = 'edu-paper-page'; document.head.appendChild(st); } st.textContent = out;
+  }
   if (OWN && REGION.c === 'IN') REGION = OWN.usual;
   if (!OWN && !WORLDPAGE && (!ONAPP || onlyIndia(ONAPP))) REGION = { c: 'IN', n: 'India', cur: 'INR', s: '₹', d: 2, tag: 'en-IN', tel: '91', k: 0, p: 0 };
   /* FRAME: the page wears the name of the world version */
@@ -198,18 +243,18 @@
   Object.keys(COMMON_MORE).forEach(function (c) { if (COMMON[c]) Object.keys(COMMON_MORE[c]).forEach(function (k) { COMMON[c][k] = COMMON_MORE[c][k]; }); });
 
   var COMMON_REGION = {
-    en: { country: 'Country', region_h: 'Country and money', region_note: 'Amounts, numbers and dates follow the country you choose. The choice stays on this device.', region_ask: 'Show amounts in {cur} ({country})?' },
-    hi: { country: 'देश', region_h: 'देश और रुपये-पैसे', region_note: 'रकम, संख्या और तारीख आपके चुने हुए देश के हिसाब से दिखती हैं। यह चुनाव इसी डिवाइस पर रहता है।', region_ask: 'रकम {cur} ({country}) में दिखाएँ?' },
-    bn: { country: 'দেশ', region_h: 'দেশ ও টাকা', region_note: 'টাকার অঙ্ক, সংখ্যা আর তারিখ আপনার বেছে নেওয়া দেশ অনুযায়ী দেখায়। এই পছন্দ এই ডিভাইসেই থাকে।', region_ask: 'টাকার অঙ্ক {cur} ({country})-এ দেখাব?' },
-    mr: { country: 'देश', region_h: 'देश आणि पैसे', region_note: 'रक्कम, संख्या आणि तारखा तुम्ही निवडलेल्या देशाप्रमाणे दिसतात. ही निवड याच डिव्हाइसवर राहते.', region_ask: 'रक्कम {cur} ({country}) मध्ये दाखवायची का?' },
-    gu: { country: 'દેશ', region_h: 'દેશ અને પૈસા', region_note: 'રકમ, સંખ્યા અને તારીખ તમે પસંદ કરેલા દેશ પ્રમાણે દેખાય છે. આ પસંદગી આ ડિવાઇસ પર જ રહે છે.', region_ask: 'રકમ {cur} ({country}) માં બતાવું?' },
-    pa: { country: 'ਦੇਸ਼', region_h: 'ਦੇਸ਼ ਅਤੇ ਪੈਸੇ', region_note: 'ਰਕਮ, ਗਿਣਤੀ ਅਤੇ ਤਾਰੀਖ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਦੇਸ਼ ਮੁਤਾਬਕ ਦਿਸਦੀਆਂ ਹਨ। ਇਹ ਚੋਣ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ।', region_ask: 'ਰਕਮ {cur} ({country}) ਵਿੱਚ ਦਿਖਾਈਏ?' },
-    or: { country: 'ଦେଶ', region_h: 'ଦେଶ ଓ ଟଙ୍କା', region_note: 'ଟଙ୍କା ପରିମାଣ, ସଂଖ୍ୟା ଓ ତାରିଖ ଆପଣ ବାଛିଥିବା ଦେଶ ଅନୁସାରେ ଦେଖାଯାଏ। ଏହି ପସନ୍ଦ ଏହି ଡିଭାଇସରେ ରହେ।', region_ask: 'ଟଙ୍କା ପରିମାଣ {cur} ({country})ରେ ଦେଖାଇବୁ କି?' },
-    ta: { country: 'நாடு', region_h: 'நாடும் பணமும்', region_note: 'தொகை, எண்கள், தேதிகள் நீங்கள் தேர்ந்தெடுக்கும் நாட்டின்படி காட்டப்படும். இந்தத் தேர்வு இந்தச் சாதனத்திலேயே இருக்கும்.', region_ask: 'தொகையை {cur} ({country}) இல் காட்டவா?' },
-    te: { country: 'దేశం', region_h: 'దేశం, డబ్బు', region_note: 'మొత్తాలు, సంఖ్యలు, తేదీలు మీరు ఎంచుకున్న దేశం ప్రకారం కనిపిస్తాయి. ఈ ఎంపిక ఈ పరికరంలోనే ఉంటుంది.', region_ask: 'మొత్తాలను {cur} ({country})లో చూపించాలా?' },
-    kn: { country: 'ದೇಶ', region_h: 'ದೇಶ ಮತ್ತು ಹಣ', region_note: 'ಮೊತ್ತ, ಸಂಖ್ಯೆ ಮತ್ತು ದಿನಾಂಕಗಳು ನೀವು ಆರಿಸಿದ ದೇಶದಂತೆ ಕಾಣುತ್ತವೆ. ಈ ಆಯ್ಕೆ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.', region_ask: 'ಮೊತ್ತವನ್ನು {cur} ({country}) ನಲ್ಲಿ ತೋರಿಸಬೇಕೆ?' },
-    ml: { country: 'രാജ്യം', region_h: 'രാജ്യവും പണവും', region_note: 'തുകയും സംഖ്യയും തീയതിയും നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന രാജ്യത്തിന് അനുസരിച്ച് കാണിക്കും. ഈ തിരഞ്ഞെടുപ്പ് ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.', region_ask: 'തുക {cur} ({country}) ൽ കാണിക്കട്ടെ?' },
-    ur: { country: 'ملک', region_h: 'ملک اور رقم', region_note: 'رقم، اعداد اور تاریخ آپ کے چنے ہوئے ملک کے مطابق دکھتے ہیں۔ یہ انتخاب اسی ڈیوائس پر رہتا ہے۔', region_ask: 'رقم {cur} ({country}) میں دکھائیں؟' }
+    en: { edu_paper: 'Paper size', country: 'Country', region_h: 'Country and money', region_note: 'Amounts, numbers and dates follow the country you choose. The choice stays on this device.', region_ask: 'Show amounts in {cur} ({country})?' },
+    hi: { edu_paper: 'काग़ज़ का साइज़', country: 'देश', region_h: 'देश और रुपये-पैसे', region_note: 'रकम, संख्या और तारीख आपके चुने हुए देश के हिसाब से दिखती हैं। यह चुनाव इसी डिवाइस पर रहता है।', region_ask: 'रकम {cur} ({country}) में दिखाएँ?' },
+    bn: { edu_paper: 'কাগজের মাপ', country: 'দেশ', region_h: 'দেশ ও টাকা', region_note: 'টাকার অঙ্ক, সংখ্যা আর তারিখ আপনার বেছে নেওয়া দেশ অনুযায়ী দেখায়। এই পছন্দ এই ডিভাইসেই থাকে।', region_ask: 'টাকার অঙ্ক {cur} ({country})-এ দেখাব?' },
+    mr: { edu_paper: 'कागदाचा आकार', country: 'देश', region_h: 'देश आणि पैसे', region_note: 'रक्कम, संख्या आणि तारखा तुम्ही निवडलेल्या देशाप्रमाणे दिसतात. ही निवड याच डिव्हाइसवर राहते.', region_ask: 'रक्कम {cur} ({country}) मध्ये दाखवायची का?' },
+    gu: { edu_paper: 'કાગળનું માપ', country: 'દેશ', region_h: 'દેશ અને પૈસા', region_note: 'રકમ, સંખ્યા અને તારીખ તમે પસંદ કરેલા દેશ પ્રમાણે દેખાય છે. આ પસંદગી આ ડિવાઇસ પર જ રહે છે.', region_ask: 'રકમ {cur} ({country}) માં બતાવું?' },
+    pa: { edu_paper: 'ਕਾਗਜ਼ ਦਾ ਆਕਾਰ', country: 'ਦੇਸ਼', region_h: 'ਦੇਸ਼ ਅਤੇ ਪੈਸੇ', region_note: 'ਰਕਮ, ਗਿਣਤੀ ਅਤੇ ਤਾਰੀਖ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਦੇਸ਼ ਮੁਤਾਬਕ ਦਿਸਦੀਆਂ ਹਨ। ਇਹ ਚੋਣ ਇਸੇ ਡਿਵਾਈਸ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ।', region_ask: 'ਰਕਮ {cur} ({country}) ਵਿੱਚ ਦਿਖਾਈਏ?' },
+    or: { edu_paper: 'କାଗଜର ଆକାର', country: 'ଦେଶ', region_h: 'ଦେଶ ଓ ଟଙ୍କା', region_note: 'ଟଙ୍କା ପରିମାଣ, ସଂଖ୍ୟା ଓ ତାରିଖ ଆପଣ ବାଛିଥିବା ଦେଶ ଅନୁସାରେ ଦେଖାଯାଏ। ଏହି ପସନ୍ଦ ଏହି ଡିଭାଇସରେ ରହେ।', region_ask: 'ଟଙ୍କା ପରିମାଣ {cur} ({country})ରେ ଦେଖାଇବୁ କି?' },
+    ta: { edu_paper: 'தாள் அளவு', country: 'நாடு', region_h: 'நாடும் பணமும்', region_note: 'தொகை, எண்கள், தேதிகள் நீங்கள் தேர்ந்தெடுக்கும் நாட்டின்படி காட்டப்படும். இந்தத் தேர்வு இந்தச் சாதனத்திலேயே இருக்கும்.', region_ask: 'தொகையை {cur} ({country}) இல் காட்டவா?' },
+    te: { edu_paper: 'కాగితం పరిమాణం', country: 'దేశం', region_h: 'దేశం, డబ్బు', region_note: 'మొత్తాలు, సంఖ్యలు, తేదీలు మీరు ఎంచుకున్న దేశం ప్రకారం కనిపిస్తాయి. ఈ ఎంపిక ఈ పరికరంలోనే ఉంటుంది.', region_ask: 'మొత్తాలను {cur} ({country})లో చూపించాలా?' },
+    kn: { edu_paper: 'ಕಾಗದದ ಗಾತ್ರ', country: 'ದೇಶ', region_h: 'ದೇಶ ಮತ್ತು ಹಣ', region_note: 'ಮೊತ್ತ, ಸಂಖ್ಯೆ ಮತ್ತು ದಿನಾಂಕಗಳು ನೀವು ಆರಿಸಿದ ದೇಶದಂತೆ ಕಾಣುತ್ತವೆ. ಈ ಆಯ್ಕೆ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.', region_ask: 'ಮೊತ್ತವನ್ನು {cur} ({country}) ನಲ್ಲಿ ತೋರಿಸಬೇಕೆ?' },
+    ml: { edu_paper: 'പേപ്പറിന്റെ വലുപ്പം', country: 'രാജ്യം', region_h: 'രാജ്യവും പണവും', region_note: 'തുകയും സംഖ്യയും തീയതിയും നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന രാജ്യത്തിന് അനുസരിച്ച് കാണിക്കും. ഈ തിരഞ്ഞെടുപ്പ് ഈ ഉപകരണത്തിൽ തന്നെ ഇരിക്കും.', region_ask: 'തുക {cur} ({country}) ൽ കാണിക്കട്ടെ?' },
+    ur: { edu_paper: 'کاغذ کا سائز', country: 'ملک', region_h: 'ملک اور رقم', region_note: 'رقم، اعداد اور تاریخ آپ کے چنے ہوئے ملک کے مطابق دکھتے ہیں۔ یہ انتخاب اسی ڈیوائس پر رہتا ہے۔', region_ask: 'رقم {cur} ({country}) میں دکھائیں؟' }
   };
   /* only said at the world version's own address, which is English: nothing there goes online, and a visitor in India is offered our Indian site */
   if (OWN) { COMMON.en.footer_free = 'Free for everyone · No sign-up · No ads · Your files stay on your device'; COMMON.en.region_india = 'In India? Our Indian site has rupees, GST and UPI tools, and 12 languages. Open it?'; }
@@ -314,6 +359,7 @@
       }
     }
     if (ABROAD) { v = local(v); if (L === 'en' && typeof v === 'string') v = plainAbroad(v); }
+    if (paperOn && paperOn !== 'print' && paperNow.letter) v = paper.text(v);
     if (vars) v = String(v).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
     return v;
   }
@@ -1195,11 +1241,19 @@
      amounts. In India nobody sees either. shared/region.js (the table of countries) loads only when it is needed. */
   function atHome() { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return true; } }
   function regionTable() { return window.EDU_REGION ? Promise.resolve(window.EDU_REGION) : loadScript(ROOT + 'shared/region.js').then(function () { return window.EDU_REGION; }); }
+  /* the paper: a line in the More tab of a tool that prints full pages, for the same people */
+  function paperSelect(id) { var s = el('select', { id: id, class: 'no-i18n', autocomplete: 'off' }, el('option', { value: 'a4', text: 'A4' }), el('option', { value: 'letter', text: 'US Letter' })); s.value = paperNow.id; return s; }
+  function paperRow() {
+    if (!paperOn || paperOn === 'own' || !paperAsk) return; var foot = document.querySelector('.edu-related') || document.querySelector('.edu-foot'), s = paperSelect('edu-paper-sel'); if (!foot || !foot.parentNode) return;
+    s.addEventListener('change', function () { paper.set(s.value); });
+    foot.parentNode.insertBefore(el('p', { class: 'edu-region edu-paper no-print' }, el('label', null, el('span', { 'aria-hidden': 'true', text: '🖨 ' }), el('span', { 'data-i18n': 'edu_paper', text: t('edu_paper') }), ' ', s)), foot);
+  }
   function regionPick() {
     regionTable().then(function (R) {
       var sel = el('select', { id: 'edu-region-sel', class: 'no-i18n', 'aria-label': t('country') }), near = R.guess(); R.fill(sel, ABROAD ? REGION.c : near ? near.c : 'IN');
-      var m = modal([el('p', { class: 'mt0', text: t('region_note') }), el('label', { class: 'field' }, el('span', { text: t('country') }), sel),
-        el('p', { class: 'mb0' }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-ok', text: t('save'), onclick: function () { if (R.set(sel.value)) R.go(sel.value); } }))], { title: t('region_h') });
+      var pap = paperSelect('edu-region-paper'), usual = function () { return sel.value !== 'IN' && R.BY[sel.value].p ? 'letter' : 'a4'; }; pap.value = ABROAD || lsGet('edu.paper') ? paperNow.id : usual(); sel.addEventListener('change', function () { pap.value = usual(); });
+      var m = modal([el('p', { class: 'mt0', text: t('region_note') }), el('label', { class: 'field' }, el('span', { text: t('country') }), sel), el('label', { class: 'field', style: { marginTop: '12px' } }, el('span', { text: t('edu_paper') }), pap),
+        el('p', { class: 'mb0', style: { marginTop: '16px' } }, el('button', { type: 'button', class: 'btn btn-primary', id: 'edu-region-ok', text: t('save'), onclick: function () { if (!R.set(sel.value)) return; if (pap.value === usual()) lsDel('edu.paper'); else lsSet('edu.paper', pap.value); R.go(sel.value); } }))], { title: t('region_h') });
       sel.focus(); return m;
     }, function () { });
   }
@@ -1406,6 +1460,7 @@
     state.sharePath = opts.sharePath || '';
     state.titleKey = opts.title === undefined ? 'app_title' : opts.title;
     state.strings = opts.strings || window.APP_STRINGS || {};
+    if (opts.paper) { paperOn = opts.paper === 'own' || opts.paper === 'print' ? opts.paper : 'row'; paperWear(); if (paperAsk) paperWatch(); }        /* the tool prints full pages; 'own' = it has a paper field itself; 'print' = its texts keep "A4", which is the shape of a picture there */
     var seoMeta = document.querySelector('meta[name="edu-title-lang"]');
     if (seoMeta && seoMeta.getAttribute('content') === state.lang && document.title) { state.seoTitle = document.title; state.seoLang = state.lang; }
     applyLangAttrs();
@@ -1432,7 +1487,7 @@
     } catch (e) { }
     /* back from a full-page Google sign-in (popup was blocked): load the account code so the header shows the name */
     try { if (acctOnline() && window.sessionStorage.getItem('edu.acct.pending')) acctLoad().then(function (A) { if (A && A.sync) A.sync(); }, function () { }); } catch (e) { }
-    try { regionRow(); } catch (e) { }
+    try { regionRow(); paperRow(); } catch (e) { }
     try { musicInit(opts.music); } catch (e) { console.error(e); }
     window.EDU_READY = true;
     pageShow();
@@ -1440,7 +1495,7 @@
   }
 
   window.EDU = {
-    pageTitle: function () { return pageTitle(state.titleKey ? t(state.titleKey) : ''); }, WORLD: WORLD, region: REGION, abroad: ABROAD, local: local, curOf: curOf, sample: sample, dayText: dayText, mdy: ABROAD && REGION.tag === 'en-US', phoneAbroad: phoneAbroad, get cur() { usedMoney = true; return CUR; }, tag: REGION.tag, own: OWN,
+    pageTitle: function () { return pageTitle(state.titleKey ? t(state.titleKey) : ''); }, WORLD: WORLD, region: REGION, abroad: ABROAD, local: local, curOf: curOf, sample: sample, dayText: dayText, mdy: ABROAD && REGION.tag === 'en-US', phoneAbroad: phoneAbroad, get cur() { usedMoney = true; return CUR; }, tag: REGION.tag, own: OWN, paper: paper,
     LANGS: LANGS, COMMON: COMMON, ROOT: ROOT, ic3d: ic3d, YOUTUBE: YOUTUBE, SITE: SITE, shareUrl: shareUrl, pageHref: pageHref, waLink: waLink,
     init: init, t: t, has: has, apply: apply, setLang: setLang, onLang: onLang,
     get lang() { return state.lang; },

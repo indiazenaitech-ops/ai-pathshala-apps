@@ -12,7 +12,7 @@
   var SPEEDS = { slow: 1200, normal: 550, fast: 120, instant: 0 };
   var DRY_ROWS = 300;
 
-  EDU.init({ slug: SLUG, title: 'app_title', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', wide: true, paper: true });
 
   /* ------------------------------------------------------------------ state */
   var P = null;                                   /* the program {name, blocks, inputs} */

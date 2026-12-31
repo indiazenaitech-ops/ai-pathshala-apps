@@ -11,7 +11,7 @@
   var BLANK = '__________';
   var CODES = EDU.LANGS.map(function (l) { return l.code; });
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', wide: true });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', wide: true, paper: true });
 
   /* ---------------- letter types ----------------
      g: group in the picker · to: letter addressed to the person (else a certificate "to whom it may concern")

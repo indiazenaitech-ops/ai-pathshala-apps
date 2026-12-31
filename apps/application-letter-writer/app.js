@@ -10,7 +10,7 @@
   var store = EDU.store(SLUG);
   var BLANK = '__________';
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- letter types ----------------
      org: which kind of office the letter goes to (also picks the sample name and the field label)

@@ -9,7 +9,7 @@
   var store = EDU.store(SLUG);
   var MAX_LINES = 100, MAX_LINE_PAISE = 1e12, MAX_TOTAL_PAISE = 9.99e13;
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- numbers (same rules as gst-invoice-maker) ---------------- */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }

@@ -11,7 +11,7 @@
   var PRESETS = ['tuition', 'exam', 'transport', 'other'];
   var MODES = ['cash', 'upi', 'bank', 'cheque', 'card'];
 
-  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool', paper: true });
 
   /* ---------------- helpers ---------------- */
   function tl(key, lang, vars) {               // a string in the receipt language
