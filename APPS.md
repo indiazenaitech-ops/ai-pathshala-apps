@@ -1,4 +1,4 @@
-# App list (253)
+# App list (255)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -134,6 +134,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🎞️ | [GIF Maker](https://apnipathshala.ai/apps/gif-maker/) | marketing | all | Turn 2 to 50 photos or a short video clip into a moving GIF, with caption, speed and loop. Made on your device; nothing is uploaded. |
 | 🖼️ | [Image Compressor & Resizer](https://apnipathshala.ai/apps/image-compressor/) | marketing | all | Resize, compress and watermark 100 photos at once for Instagram, WhatsApp, YouTube, Amazon and websites. Photos never leave your device. |
 | 🔰 | [Logo Maker](https://apnipathshala.ai/apps/logo-maker/) | marketing | all | Simple logos for shops, clubs, events and YouTube channels: name, icon, layout, colours. Transparent PNG or SVG, made on your device. |
+| 🎧 | [MP3 Converter: Video to Audio](https://apnipathshala.ai/apps/mp3-converter/) | marketing | all | Turn videos and recordings into MP3, M4A or WAV, up to 50 files in a row. Nothing is uploaded: the files stay on your device. |
 | 💧 | [Photo Watermark](https://apnipathshala.ai/apps/photo-watermark/) | marketing | all | Add your name or logo to one or many photos at once: corner, centre or repeated. Saves JPGs at original size and removes GPS details. |
 | 📐 | [Social Post Resizer](https://apnipathshala.ai/apps/social-post-resizer/) | marketing | all | One photo or poster into every size: Instagram post, story, YouTube thumbnail, WhatsApp DP, Facebook cover and more. Drag, zoom, download. |
 | 🏷️ | [Sticker & Meme Maker](https://apnipathshala.ai/apps/sticker-meme-maker/) | marketing | all | Make a 512 × 512 WhatsApp-size sticker (PNG / WebP) or a bold-text meme from your own photo, in any language. Nothing is uploaded. |
@@ -230,6 +231,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | ✊ | [Hand Cricket](https://apnipathshala.ai/apps/hand-cricket/) | games | all | Hand cricket against the computer or a friend: toss, overs, wickets and a target. See how the computer learns your habits. Free, no ads. |
 | 🧩 | [Hidden Picture (Nonogram)](https://apnipathshala.ai/apps/picture-logic/) | games | all | Nonogram picture puzzles without ads: use the number clues to find hidden pictures and rangoli patterns. New daily puzzle, works offline. |
 | 🐅 | [Indian Board Games](https://apnipathshala.ai/apps/indian-board-games/) | games | all | Play Aadu Puli Attam (goats and tigers), Pallanguzhi and Navakankari with a friend or the computer, with rules and a little history. |
+| 🖼️ | [Jigsaw Puzzle from Your Photo](https://apnipathshala.ai/apps/jigsaw-puzzle/) | games | all | Make a jigsaw puzzle from your own photo or play one of 20 pictures. 6 to 200 pieces, a new picture each day, works offline. |
 | 🛒 | [Kirana Shelves](https://apnipathshala.ai/apps/kirana-shelves/) | games | all | Goods sorting puzzle in an Indian shop: put three alike on one shelf to sell them. 200 levels, daily puzzle, hints. No timer, no ads. |
 | 🪁 | [Kite Tangle](https://apnipathshala.ai/apps/kite-tangle/) | games | all | Ad-free kite puzzle: fly each kite off the board without touching another string. Endless levels, hints and a daily puzzle. |
 | 🎲 | [Ludo](https://apnipathshala.ai/apps/ludo/) | games | all | Classic Ludo for 2–4 players: pass-and-play with family or play the computer, with Indian house rules. No ads, works offline. |
