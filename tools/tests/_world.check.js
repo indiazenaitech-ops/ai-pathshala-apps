@@ -6,7 +6,8 @@ const PORT = Number(require('child_process').execFileSync(process.execPath, ['-e
 process.on('exit', () => sv.kill());
 const arg = n => { const i = process.argv.indexOf('--' + n); return i < 0 ? '' : process.argv[i + 1]; }, PART = n => !arg('part') || arg('part') === n, B = 'http://localhost:' + PORT + '/';
 const cat = {}; new Function('window', require('fs').readFileSync(path.join(R, 'catalog.js'), 'utf8'))(cat);
-const tools = cat.EDU_CATALOG.map(a => a.slug).filter(s => !W.INDIA.has(s) && (!arg('only') || arg('only').split(',').includes(s)));
+/* --only also takes a new tool that is not in the catalogue yet */
+const tools = [...new Set([...cat.EDU_CATALOG.map(a => a.slug), ...arg('only').split(',').filter(s => s && require('fs').existsSync(path.join(R, 'apps', s, 'index.html')))])].filter(s => !W.INDIA.has(s) && (!arg('only') || arg('only').split(',').includes(s)));
 const rec = c => { const r = BY[c]; return JSON.stringify({ c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p }); };
 /* words that may stay: a unit converter explains lakh and crore; languages, games and history are about India on purpose */
 const OK = { 'unit-converter': /lakh|crore|arab|\d,\d{2},\d{3}/i, 'indian-typing': /^₹$/ };
@@ -48,7 +49,7 @@ const OK = { 'unit-converter': /lakh|crore|arab|\d,\d{2},\d{3}/i, 'indian-typing
     say(await p.evaluate(() => EDU.cur) === '₹', 'and changes nothing before the answer'); await p.locator('#edu-region-ask button').nth(1).click(); await p.waitForTimeout(300); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(5000); say(!(await p.locator('#edu-region-ask').count()) && await p.evaluate(() => EDU.cur) === '₹', 'No: rupees stay, not asked again'); await x.close();
     x = await on(await ctx('', { tz: 'America/New_York' })); p = await open(x, 'apps/split-bill/'); await p.waitForTimeout(1500); await p.locator('#edu-region-ask button').first().click(); await p.waitForTimeout(1800); say(await p.evaluate(() => EDU.cur) === '$', 'Yes: dollars'); say(!p.errs.length, 'no page errors ' + p.errs.join(' | ')); await x.close();
     x = await on(await ctx('', { tz: 'Asia/Kolkata' })); p = await open(x, 'apps/split-bill/'); await p.waitForTimeout(5000); say(!(await p.locator('#edu-region-ask').count()) && !(await p.locator('#edu-region').count()) && await p.evaluate(() => document.querySelector('.edu-brand-txt').textContent) === 'AI Pathshala', 'India: no question, no button, our own name'); await x.close();
-    x = await ctx('US'); p = await open(x, 'apps/gst-calculator/'); say(await p.evaluate(() => EDU.cur) === '₹' && await p.evaluate(() => document.querySelector('.edu-brand-txt').textContent) === 'AI Pathshala', 'a tool only for India stays Indian for everybody'); p = await open(x, 'hi/apps/split-bill/'); say(await p.evaluate(() => EDU.cur) === '$' && /[\u0900-\u097f]/.test(await p.evaluate(() => document.body.textContent)), 'Hindi with dollars works too'); await x.close(); }
+    x = await ctx('US'); p = await open(x, 'apps/gst-invoice-maker/'); say(await p.evaluate(() => EDU.cur) === '₹' && await p.evaluate(() => document.querySelector('.edu-brand-txt').textContent) === 'AI Pathshala', 'a tool only for India stays Indian for everybody'); p = await open(x, 'hi/apps/split-bill/'); say(await p.evaluate(() => EDU.cur) === '$' && /[\u0900-\u097f]/.test(await p.evaluate(() => document.body.textContent)), 'Hindi with dollars works too'); await x.close(); }
 
   /* a few tools used the way somebody there uses them */
   if (PART('use')) { const box = async (p, sel, text) => { await p.click(sel); await p.press(sel, 'Control+A'); await p.keyboard.type(text); await p.waitForTimeout(250); return p.inputValue(sel); };

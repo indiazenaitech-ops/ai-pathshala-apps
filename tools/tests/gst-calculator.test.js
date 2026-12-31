@@ -187,6 +187,97 @@ module.exports = async function ({ page, lang, expect, t }) {
   expect(!errs.length, 'reload with broken saved data shows no errors: ' + errs.join('; '));
   expect(await page.$$eval('#bill-rows .bl-row', l => l.length) === 1, 'broken bill items are dropped');
 
+  /* ---- 6. outside India: one tax with the visitor's own name and rate, nothing Indian, and the Indian amounts stay as they are ---- */
+  const BY = require('../world/regions.js').BY;
+  await page.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('edu.gst-calculator.') === 0).forEach(k => localStorage.removeItem(k)));
+  await page.reload();
+  expect(await page.isVisible('#tab-gstin') && !(await page.$('.gc-wtax')) && !(await page.$('#w-kind')), 'India: GSTIN tab there, nothing of the version for abroad');
+  await page.click('#tab-calc');
+  expect(await page.isVisible('#supply') && await page.isVisible('#round-wrap') && await page.$$eval('#calc-rates [data-rate]', l => l.map(e => e.dataset.rate).join()) === '0,0.25,3,5,18,40,custom', 'India: slabs, state choice and rounding as before');
+  await page.fill('#amt', '1,234'); await page.press('#amt', 'Enter');
+  const india = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => k.indexOf('edu.gst-calculator.') === 0).sort().map(k => [k, localStorage[k]])));
+  const visit = async c => { await page.evaluate(r => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await page.waitForSelector('.gc-wtax', { state: 'attached' }); await page.click('#tab-calc'); };
+  const seen = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related').forEach(e => e.remove()); return c.textContent + [...document.querySelectorAll('#app input')].filter(e => !e.closest('[data-in]')).map(e => ' ' + e.value + ' ' + e.placeholder).join(''); });
+  const INDIAN = /GSTIN|[CSI]GST|HSN|MRP|₹|Rupee|lakh|crore|PAN\b/i;
+
+  await visit('GB');
+  expect((await page.textContent('.edu-title')).includes('VAT Calculator'), 'United Kingdom: called VAT Calculator');
+  expect(!(await page.isVisible('#tab-gstin')) && !(await page.isVisible('#supply')) && !(await page.isVisible('#cess-on')) && !(await page.isVisible('#round-wrap')), 'UK: no GSTIN, no states, no cess, no "nearest ₹1"');
+  expect(!INDIAN.test(await seen()) && !/\bGST\b/.test(await seen()), 'UK: nothing Indian on the page: ' + ((await seen()).match(INDIAN) || ''));
+  expect(await page.$$eval('#calc-rates [data-rate]', l => l.map(e => e.dataset.rate).join()) === '20,5,0' && (await page.textContent('#calc-rates .gc-wnote')).includes('gov.uk'), 'UK: 20, 5 and 0 with the source');
+  await page.fill('#amt', '£1,200');
+  await page.click('#mode [data-mode="remove"]');
+  expect(await paise('#res-big') === '100000' && await paise('#r-gst') === '20000' && (await page.textContent('#res-big')) === '£1,000.00', 'UK: 1,200 with VAT = 1,000 + 200');
+  await page.press('#amt', 'Enter');
+  await page.click('#mode [data-mode="add"]');
+  await page.fill('#amt', '9.99'); await page.click('#calc-rates [data-rate="5"]');
+  expect(await paise('#r-total') === '1049', 'UK: 9.99 + 5% = 10.49');
+  await page.selectOption('#w-round', '0.05');
+  expect(await paise('#r-total') === '1050' && await paise('#r-round') === '1', 'total rounded to 0.05');
+  await page.selectOption('#w-round', '');
+  await page.click('#hist-list button');
+  expect((await page.inputValue('#amt')) === '1,200' && (await page.inputValue('#calc-rates [data-w="rate"]')) === '20', 'a saved calculation comes back with its rate');
+  /* invoice: 3 × 33 + 2 × 20 + 10 = 149 + 20 % = 178.80; a line without tax; the rate of the calculator reaches the lines */
+  await page.click('#tab-bill');
+  expect(await page.$$eval('#bill-rows .bl-row', l => l.length) === 3 && !(await page.$('#bill-rows [data-f="hsn"]')) && await paise('#bill-grand') === '17880', 'UK: example invoice 178.80, got ' + await paise('#bill-grand'));
+  await page.fill('#bill-rows .bl-row:nth-child(3) [data-f="gst"]', '0');
+  expect(await paise('#bill-grand') === '17680' && await page.$$eval('#bill-sum-table tbody tr', l => l.length) === 2, 'delivery without tax: 176.80 and two rates');
+  await page.click('#w-bill-rates [data-rate="5"]');
+  expect(await page.$$eval('#bill-rows [data-f="gst"]', l => l.map(e => e.value).join()) === '5,5,0' && await paise('#bill-grand') === '15595', 'a new rate changes the lines that had the old one');
+  await page.click('#w-kind [data-kind="w_estimate"]');
+  await page.evaluate(() => { window.print = () => { window.__p = document.querySelector('#print-area').innerText || document.querySelector('#print-area').textContent; }; });
+  await page.fill('#b-sgstin', 'GB 123 4567 89'); await page.click('#bill-print');
+  const paper = await page.evaluate(() => window.__p);
+  expect(/^\s*Estimate/.test(paper) && paper.includes('Tax no.: GB 123 4567 89') && paper.includes('£155.95') && !INDIAN.test(paper), 'printed estimate: ' + paper.slice(0, 120));
+  /* price planner: 100 + 5 % = 105 → next price that ends in .99 = 105.99 */
+  await page.click('#tab-price');
+  await page.fill('#pq-amt', '100'); await page.selectOption('#pq-round', '99');
+  expect(await paise('#pq-quote') === '10599' && await paise('#pq-keep') === '10094', 'quote ends in .99');
+  expect(await paise('#sp-ex') === '2500' && await paise('#sp-in') === '2625', 'cost 20 + 25 % + 5 % = 26.25');
+
+  await visit('US');
+  expect((await page.textContent('.edu-title')).includes('Sales Tax Calculator') && await page.$$eval('#calc-rates [data-rate]', l => l.length) === 0 && /only an example/.test(await page.textContent('#calc-rates .gc-wnote')), 'United States: sales tax, no rate of ours, the example says so');
+  await page.fill('#calc-rates [data-w="rate"]', '8.25'); await page.fill('#amt', '49.99');
+  expect(await paise('#r-gst') === '412' && await paise('#r-total') === '5411' && (await page.textContent('#res-big')) === '$54.11', 'US: 49.99 + 8.25% = 54.11');
+  await page.reload(); await page.waitForSelector('.gc-wtax', { state: 'attached' });
+  expect((await page.inputValue('#calc-rates [data-w="rate"]')) === '8.25' && !/only an example/.test(await page.textContent('#calc-rates .gc-wnote')), 'US: the rate is remembered');
+  await page.fill('#calc-rates [data-w="name"]', 'City tax');
+  expect((await page.textContent('#mode [data-mode="add"]')) === 'Add city tax' && (await page.textContent('#r-gst th')) === 'City tax at 8.25%', 'an own name for the tax goes everywhere');
+  await visit('DE');
+  await page.fill('#amt', '19,99');
+  expect(await page.$$eval('#calc-rates [data-rate]', l => l.map(e => e.dataset.rate).join()) === '19,7' && await paise('#r-taxable') === '1999' && (await page.textContent('#res-big')) === '€23.79', 'Germany: 19 and 7, and 19,99 is nineteen euros ninety-nine');
+  /* a line with its own rate keeps it: when the general rate changes and comes back, while another is typed, and in the next country with the same money */
+  const lines = () => page.$$eval('#bill-rows [data-f="gst"]', l => l.map(e => e.value).join());
+  await page.click('#tab-bill');
+  expect(await lines() === '19,19,19', 'Germany: the example has 19 %');
+  await page.fill('#bill-rows .bl-row:nth-child(3) [data-f="gst"]', '7');
+  await page.click('#w-bill-rates [data-rate="7"]'); await page.click('#w-bill-rates [data-rate="19"]');
+  expect(await lines() === '19,19,7', 'to 7 and back to 19, the own rate stays: ' + await lines());
+  await page.fill('#w-bill-rates [data-w="rate"]', ''); await page.type('#w-bill-rates [data-w="rate"]', '7,5');
+  expect(await lines() === '7.5,7.5,7', 'typing 7,5 does not take the line with 7 along: ' + await lines());
+  await page.click('#bill-add'); expect(await lines() === '7.5,7.5,7,7', 'a new line has the rate of the line above');
+  /* a comma that comes in at once (autofill, not typed): the files and texts show the numbers that were calculated */
+  await page.fill('#bill-rows .bl-row:nth-child(1) [data-f="qty"]', '2,5'); await page.fill('#bill-rows .bl-row:nth-child(1) [data-f="gst"]', '8,25');
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.click('#bill-csv')]), csvText = require('fs').readFileSync(await csv.path(), 'utf8');
+  expect(/1 hour",2\.5,33\.00,8\.25,82\.50/.test(csvText), 'CSV: 2.5 × 33 at 8.25 % = 82.50: ' + csvText.split('\r\n')[5]);
+  await page.fill('#bill-rows .bl-row:nth-child(1) [data-f="gst"]', '7.5');        /* the general rate again: no longer its own */
+  await visit('FR'); await page.click('#tab-bill');
+  expect(await lines() === '20,20,7,7' && await page.$$eval('#w-bill-rates [data-rate]', l => l.map(e => e.dataset.rate).join()) === '20,5.5,10,2.1', 'France: the open lines have the French rate, 2.1 is offered: ' + await lines());
+  await visit('AT');
+  expect(await page.$$eval('#calc-rates [data-rate]', l => l.map(e => e.dataset.rate).join()) === '20,10,13,4.9' && (await page.textContent('#calc-rates .gc-wnote')).includes('usp.gv.at'), 'Austria: with the 4.9 % of July 2026 and its own source');
+  const rates = await page.evaluate(() => ['EE', 'IT', 'ES', 'GR', 'CY', 'LU'].map(c => c + ':' + window.GST_WORLD.of(c).rates.join(' ')).join('|'));
+  expect(rates === 'EE:24 9 13|IT:22 5 10 4|ES:21 10 4|GR:24 6 13 17 4|CY:19 5 9 3|LU:17 8 3', 'lowest rates are there too: ' + rates);
+  await visit('JP');
+  await page.fill('#amt', '1280');
+  expect((await page.textContent('#res-big')) === '¥1,408', 'Japan: whole yen, got ' + await page.textContent('#res-big'));
+  await visit('AU');
+  expect((await page.textContent('.edu-title')).includes('GST Calculator') && !INDIAN.test(await seen()), 'Australia: GST Calculator, nothing Indian');
+
+  /* back in India everything stands as it was left */
+  await page.evaluate(() => localStorage.removeItem('edu.region'));
+  await page.reload();
+  expect(await page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => k.indexOf('edu.gst-calculator.') === 0 && !/\.w[A-Zt]/.test(k)).sort().map(k => [k, localStorage[k]]))) === india, 'the amounts saved in India were not touched');
+
   /* back to a clean start for the after-test screenshot */
   await page.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('edu.gst-calculator.') === 0).forEach(k => localStorage.removeItem(k)));
   await page.evaluate(() => { history.replaceState(null, '', location.href.split('#')[0] + '#bill'); });

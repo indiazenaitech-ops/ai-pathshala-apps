@@ -139,4 +139,84 @@ module.exports = async function ({ page, lang, expect, t }) {
   await page.waitForTimeout(400);
   expect((await page.$$('#favs .fav')).length === 1, 'damaged favourites skipped, good one shown');
   expect((await preview()).includes(shared.task), 'prompt still renders with damaged storage');
+
+
+  // 12) India keeps its own lists: 11 templates, Class 1 to 12, six formats, twelve languages, nothing new in the saved draft.
+  const { BY } = require('../world/regions');
+  const visit = async (c) => {
+    const r = c && BY[c];
+    await page.evaluate((v) => {
+      Object.keys(localStorage).filter((k) => k.indexOf('edu.prompt-builder.') === 0).forEach((k) => localStorage.removeItem(k));
+      if (v) localStorage.setItem('edu.region', v); else localStorage.removeItem('edu.region');
+    }, r ? JSON.stringify({ c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p }) : '');
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(500);
+  };
+  const values = (sel) => page.$$eval(sel + ' option', (a) => a.map((o) => o.value).join(' '));
+  const tplIds = () => page.$$eval('.tpl', (a) => a.map((o) => o.getAttribute('data-tpl')).join(' '));
+  const indian = async (when) => {
+    expect((await tplIds()) === 'lesson5e mcq10 explain rubric parentletter story essayfb timetable debate summary interview', when + ': the 11 templates');
+    expect((await values('#f-aud')) === ' c1_5 c6_8 c9_10 c11_12 ug teachers parents general', when + ': the audiences');
+    expect((await values('#f-fmt')) === ' list table paragraph quiz steps letter', when + ': the formats');
+    expect((await values('#f-lang')) === 'en hi bn mr gu pa or ta te kn ml ur', when + ': the twelve languages');
+    expect((await page.inputValue('#f-task')) === C.templates.explain.task, when + ': the first template');
+    expect((await page.textContent('#chips')).includes(C.chips[1].label), when + ': the NCERT chip');
+    expect(!('out' in await page.evaluate(() => JSON.parse(localStorage.getItem('edu.prompt-builder.draft')))), when + ': the draft has no new field');
+  };
+  await visit(''); await indian('India');
+
+  // 13) Abroad, in English: other templates, readers and languages, and nothing Indian. In another language the page stays as it is.
+  await visit('US');
+  if (lang !== 'en') await indian('US in ' + lang);
+  else {
+    expect((await tplIds()) === 'email resume cover interview summary feedback notes post product ideas compare trip meals explain study quiz lesson code', 'US: 18 other templates');
+    expect((await page.inputValue('#f-lang')) === 'en-us', 'US: American spelling first');
+    expect((await page.inputValue('#f-task')).startsWith('Write an email'), 'US: starts with an email');
+    expect((await score()) === 85, 'US: a template with blanks scores 85, got ' + (await score()));
+    const all = [];
+    for (const id of (await tplIds()).split(' ')) { await page.click('.tpl[data-tpl="' + id + '"]'); const p = await preview(); expect((await score()) === 85, 'US ' + id + ': all six parts filled, blanks left, got ' + (await score())); all.push(p); }
+    const whole = all.join(' ') + ' ' + await page.evaluate(() => [...document.querySelectorAll('.edu-intro, #howto, #tpl-card, .pb-layout, #safety-card, #favs-card')].map((e) => e.textContent).join(' ') + [...document.querySelectorAll('main [placeholder]')].map((e) => e.placeholder).join(' '));
+    expect(!/undefined|NCERT|CBSE|India|Class \d|Aadhaar|₹|cricket/i.test(whole), 'US: nothing Indian: ' + ((/.{20}(undefined|NCERT|CBSE|India|Class \d|Aadhaar|₹|cricket).{20}/i.exec(whole) || [''])[0]));
+    expect(/Resume bullet points/.test(whole) && /\$800/.test(whole), 'US: resume, and a budget in dollars');
+    expect(/does not call an AI/.test(await page.textContent('#preview-note')), 'US: says that no AI is called');
+    // the answer language is only named: the prompt itself stays English
+    await page.click('.tpl[data-tpl="trip"]'); await page.selectOption('#f-lang', 'es');
+    pv = await preview();
+    expect(pv.includes('Write the whole answer in Spanish.') && pv.includes('Task: Plan a trip'), 'US: answer in Spanish, prompt in English');
+    expect((await page.getAttribute('#preview', 'dir')) === 'ltr', 'US: prompt box reads from the left');
+    await page.click('#btn-save');
+    expect((await page.textContent('#favs')).includes('Spanish'), 'US: the saved prompt names its language');
+    // private data: a card number, a phone number, an email address
+    for (const [x, key] of [['Card 4111 1111 1111 1111', 'pii_aadhaar'], ['SSN 078-05-1120', 'pii_aadhaar'], ['Call (212) 555-0123', 'pii_phone'], ['Ring 020 7946 0018', 'pii_phone'], ['Tel +49 30 901820', 'pii_phone'], ['mail emma@example.com', 'pii_email']]) {
+      await page.fill('#f-context', x); expect(await page.isVisible('#pii') && (await page.textContent('#pii')).includes(await page.evaluate((k) => EDU.t(k), key)), 'US: warns about ' + x);
+    }
+    await page.fill('#f-context', 'Order 1234 5678 9012 3456 from 2026-12-31, 1,250 pieces'); expect(await page.isHidden('#pii'), 'US: an order number, a date and an amount are no private data');
+    // a prompt shared from India opens without a gap
+    const from = await page.evaluate((o) => EDU.pack(o), { role: 'a teacher', task: 'Explain fractions with examples', context: 'A school class', aud: 'c11_12', fmt: 'list', tone: 'friendly', len: 'short', cons: '', ex: '', alang: 'hi' });
+    await page.goto(base + '#p=' + from); await page.waitForTimeout(400);
+    pv = await preview(); expect((await page.inputValue('#f-aud')) === 'c9_10' && (await page.inputValue('#f-lang')) === 'hi' && pv.includes('in Hindi.') && !pv.includes('undefined'), 'US: a prompt shared from India opens');
+    // Australian and French ways to write a phone number, a card right after a date; and no alarm without a reason
+    for (const [x, key] of [['Call 0412 345 678', 'pii_phone'], ['Call (02) 9876 5432', 'pii_phone'], ['Call 01 23 45 67 89', 'pii_phone'], ['valid 12/27 4111 1111 1111 1111', 'pii_aadhaar']]) {
+      await page.fill('#f-context', x); expect(await page.isVisible('#pii') && (await page.textContent('#pii')).includes(await page.evaluate((k) => EDU.t(k), key)), 'warns about ' + x);
+    }
+    // the chosen language of the answer stays after Clear
+    await visit('US'); await page.selectOption('#f-lang', 'es'); await page.click('#btn-reset'); await page.waitForTimeout(150);
+    expect((await page.inputValue('#f-lang')) === 'es' && (await page.inputValue('#f-task')) === '', 'US: Clear empties the form and keeps Spanish');
+    // a change of country: an untouched template and the first language follow, without a question
+    await visit('US'); await page.click('.tpl[data-tpl="trip"]'); await page.waitForTimeout(150); expect((await preview()).includes('$'), 'US: the trip counts in dollars');
+    await page.evaluate((v) => localStorage.setItem('edu.region', v), JSON.stringify(BY.DE)); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500);
+    pv = await preview(); expect(pv.includes('€') && !pv.includes('$') && (await page.inputValue('#f-lang')) === 'en-gb', 'US, then Germany: the trip counts in euros, got ' + (pv.match(/.{20}(€|\$).{10}/) || [''])[0]);
+    await visit('GB');
+    expect((await page.textContent('#tpls')).includes('CV bullet points') && (await page.inputValue('#f-lang')) === 'en-gb', 'UK: CV and British spelling');
+    await visit('DE');
+    expect((await values('#f-lang')).startsWith('en-gb en-us de '), 'Germany: German right after English');
+    // and in Hindi the page has its own lists again
+    await page.selectOption('#edu-lang', 'hi'); await page.waitForTimeout(200);
+    const HI = await page.evaluate(() => window.APP_CONTENT.hi);
+    expect((await values('#f-aud')).includes('c11_12') && (await page.inputValue('#f-task')) === HI.templates.explain.task, 'Germany, page in Hindi: the lists and the template of the page');
+    await page.selectOption('#edu-lang', 'en'); await page.waitForTimeout(200);
+    expect((await tplIds()).startsWith('email ') && !(await preview()).includes('undefined'), 'back in English: the lists for abroad');
+  }
+  await visit('');
+  await indian('India again');
 };

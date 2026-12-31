@@ -193,4 +193,67 @@ module.exports = async function ({ page, lang, expect, t, log }) {
   info = await page.textContent('#classInfo');
   expect(nums(info)[0] === 3, 'current class should still have 3 students after reload, got "' + info + '"');
   log('picks', w1.concat(w2).join(', '));
+
+  // 9) the three ready wheels: spun at once, nothing of the visitor's own lists changes
+  const before = await page.evaluate(() => localStorage.getItem('edu.name-picker.data'));
+  const press = async (w) => { await page.click('#wheels [data-wheel="' + w + '"]'); await page.waitForTimeout(150); };
+  const spin = async () => { await page.click('#spinBtn'); await page.waitForFunction(() => !document.querySelector('#spinBtn').disabled, null, { timeout: 15000 }); return (await page.textContent('#winner')).trim(); };
+  const chips = () => page.$$eval('#history .pchip', (a) => a.map((x) => x.querySelector('span').textContent));
+  await page.click('#tab-pick');
+  expect(await page.getAttribute('#wheels [data-wheel="mine"]', 'aria-pressed') === 'true' && await page.isHidden('#editWheel'), 'my own names are the first wheel');
+  await press('yesno');
+  for (let i = 0; i < 3; i++) { const w = await spin(); expect(w.includes(t('w_yes')) || w.includes(t('w_no')), 'yes or no: one of the two comes up, got ' + w); }
+  expect(await page.isHidden('#noRepeat') && await page.isHidden('#pickN'), 'yes or no has no other choices');
+  await press('numbers');
+  for (let i = 0; i < 3; i++) await spin();
+  expect((await chips()).every((x) => +x >= 1 && +x <= 10) && (await chips()).length === 3, '1 to 10: numbers from 1 to 10, got ' + (await chips()).join());
+  expect(!(await page.isChecked('#noRepeat')), '1 to 10: a number may come again');
+  await page.click('#restoreBtn'); await page.check('#noRepeat'); await page.fill('#pickN', '10'); await page.dispatchEvent('#pickN', 'change');
+  await spin(); expect(new Set(await chips()).size === 10, '1 to 10 without repeats: all ten numbers once, got ' + (await chips()).join());
+  await page.fill('#pickN', '1'); await page.dispatchEvent('#pickN', 'change');
+  await press('food');
+  const food = await page.evaluate((L) => window.APP_CONTENT[L].food, lang);
+  await spin(); expect(food.length === 10 && (await chips()).every((x) => food.includes(x)), 'what to eat: one of the ten dishes, got ' + (await chips()).join());
+  expect(await page.evaluate(() => localStorage.getItem('edu.name-picker.data')) === before, 'the ready wheels do not touch the saved lists');
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500);
+  expect(await page.getAttribute('#wheels [data-wheel="food"]', 'aria-pressed') === 'true', 'the wheel is still chosen after a reload');
+  await page.click('#editWheel'); await page.waitForTimeout(200);
+  expect(await page.isVisible('#panel-list') && await page.inputValue('#namesInput') === food.join('\n') && await page.inputValue('#className') === t('w_food'), 'Change this wheel makes a list of my own from it');
+  await page.click('#tab-pick'); expect(await page.getAttribute('#wheels [data-wheel="mine"]', 'aria-pressed') === 'true', 'and that list is then on the wheel');
+  await press('yesno'); await page.click('#tab-groups'); await page.click('#makeGroups');
+  expect((await page.$$eval('.gmembers li', (a) => a.map((x) => x.textContent))).sort().join() === food.slice().sort().join(), 'groups are always made from the list, not from a ready wheel');
+  await page.evaluate(() => { location.hash = '#numbers'; }); await page.waitForTimeout(300);
+  expect(await page.isVisible('#wheel') && await page.getAttribute('#wheels [data-wheel="numbers"]', 'aria-pressed') === 'true', '#numbers in the address opens that wheel');
+  await press('mine'); expect(!(await page.evaluate(() => location.hash)), 'and another wheel takes it out of the address again');
+
+  // a phone: with the row of wheels above it, the Spin button is still on the first screen, in long languages too
+  const size = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(500);
+  const at = await page.evaluate(() => { scrollTo(0, 0); const b = document.querySelector('#spinBtn').getBoundingClientRect(), k = document.querySelector('#wheel').getBoundingClientRect(); return [Math.round(b.top + b.height / 2), Math.round(k.width)]; });
+  expect(at[0] < 784 && at[1] >= 218, 'phone: the wheel and the Spin button are on one screen, middle of the button at ' + at.join(', wheel '));
+  await page.setViewportSize(size); await page.waitForTimeout(300);
+
+  // 10) abroad: lists and entries, no class, no pupils, no rivers of India; the wheel is ready
+  const { BY } = require('../world/regions');
+  const visit = async (c, hash) => {
+    const r = c && BY[c];
+    await page.evaluate((v) => {
+      Object.keys(localStorage).filter((k) => k.indexOf('edu.name-picker.') === 0).forEach((k) => localStorage.removeItem(k));
+      if (v) localStorage.setItem('edu.region', v); else localStorage.removeItem('edu.region');
+    }, r ? JSON.stringify({ c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p }) : '');
+    await page.evaluate((h) => { history.replaceState(null, '', location.pathname + location.search + h); }, hash || '');
+    await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500);
+  };
+  const seen = () => page.$$eval('#app .edu-intro, #app .topline, #app [role="tabpanel"], #app .help', (a) => a.map((x) => x.textContent + ' ' + [...x.querySelectorAll('[placeholder]')].map((y) => y.placeholder).join(' ')).join(' '));
+  if (lang === 'en') {
+    for (const c of ['US', 'GB', 'DE']) {
+      await visit(c);
+      const s = await seen(), bad = s.match(/student|absent|\bclass|roll number|teacher|India|Aarav|Dosa/i);
+      expect(!bad, c + ': no words of an Indian classroom, found ' + (bad && s.slice(Math.max(0, bad.index - 40), bad.index + 40)));
+      expect(/20 entries/.test(await page.textContent('#classInfo')) && await page.isVisible('#wheel'), c + ': the wheel with 20 sample names is ready');
+    }
+    await visit('US', '#food'); await spin();
+    expect((await chips()).every((x) => ['Pizza', 'Pasta', 'Tacos', 'Sushi', 'Salad', 'Soup', 'Burger', 'Curry', 'Sandwich', 'Noodles'].includes(x)), 'US: what to eat has dishes known there, got ' + (await chips()).join());
+  }
+  await visit('');
+  expect(nums(await page.textContent('#classInfo'))[0] === 20 && await page.isChecked('#noRepeat') && (await page.textContent('#tab-list')).includes(t('tab_list')), 'India is as before: the sample class with 20 names, no repeats');
 };

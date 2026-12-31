@@ -230,3 +230,22 @@ window.PW_DATA = {
     { id: 'p12', a: 'Mumbai@1234', b: 'Kh9#mQ2v!xL7', win: 'b' }
   ]
 };
+/* outside India (the world version, see shared/edu.js): names and places people use there are guessed early too; dates everybody knows */
+if (window.EDU && EDU.abroad) (function (D) {
+  D.names = D.names.concat(('james robert william david emma olivia noah liam sophia anna maria daniel jessica ashley jennifer lucas emily jack harry oliver mark andrew joshua matthew chris ' +
+    'christopher sarah laura julia lisa alex felix leon ben lena hannah marie sophie louis mohamed omar carlos juan luis ana sofia mateo ivan olga emmanuel patrick kevin brian ryan jason justin brandon ' +
+    'amanda melissa nicole stephanie rachel megan lauren chloe grace lucy ella mia isabella ava amelia henry leo theo hugo jonas paulo pedro miguel diego lucia elena clara nina petra klaus hans ' +
+    'giulia marco luca andrea francesco pierre jean claire camille yuki kenji mei wei chen aisha yusuf hassan ibrahim zainab kofi amara').split(' '));
+  D.places = D.places.concat(('london paris berlin newyork chicago texas boston toronto sydney melbourne madrid barcelona rome milan tokyo dublin manchester liverpool amsterdam vienna munich hamburg california ' +
+    'florida america england scotland ireland germany france spain italy canada australia brazil mexico japan china nigeria lagos kenya nairobi dubai singapore manila europe africa asia').split(' '));
+  D.famousDates = D.famousDates.concat(['04071776', '07041776', '14071789', '09111989', '20071969']);
+  D.en = D.en.filter(function (w) { return ['kabaddi', 'carrom', 'wicket', 'jackfruit'].indexOf(w) < 0; });
+  /* used when the page is in English: examples and quiz pairs without Indian names and dates (the same ids as above, the lessons stand in content.js) */
+  D.world = {
+    examples: ['password1', 'Password123!', 'Emma2008', 'P@ssw0rd', 'qwerty123', '12121990', 'aaaaaa111', 'tiger-mango-river-42', 'Kh9#mQ2v!xL7', 'otter-kettle-violin-meadow-sock-73'],
+    pairs: D.pairs.map(function (p) {
+      var x = { p1: ['password123', p.b], p2: [p.a, 'Emma2008'], p5: ['12121990', p.b], p7: ['Jessica@2024', 'jessica-kite-ladder-moon'], p8: [p.a, '2125550142'], p10: [p.a, 'MichaelJordan23'], p12: ['London@1234', p.b] }[p.id];
+      return x ? { id: p.id, a: x[0], b: x[1], win: p.win } : p;
+    })
+  };
+})(window.PW_DATA);

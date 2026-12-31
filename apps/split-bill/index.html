@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Split Bill &amp; Trip Expenses: Free online tool | AI Pathshala</title>
+  <title>Split Bill Calculator: Trip Expenses, Who Owes Whom (Free)</title>
   <meta name="description" content="Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
@@ -27,6 +27,27 @@
     .ic { flex: none; }
     .btn .ic { font-size: 1.05em; line-height: 1; }
     .msg:empty { display: none; }
+
+    /* ---------- tip calculator (only outside India, app.js puts it in) ---------- */
+    .tipc { margin-bottom: 16px; }
+    .tipc-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    @media (min-width: 760px) { .tipc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } }
+    .tipc-in { display: grid; gap: 14px; }
+    .tipc-in .nf input { font-size: 1.35rem; font-weight: 800; min-height: 52px; }
+    .tipc-in .nf input.long-sign { padding-inline-start: 56px; }
+    .pcts { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+    .pcts .chip { min-height: 40px; min-width: 48px; padding-inline: 10px; justify-content: center; }
+    .pcts .own { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .pcts .own input { width: 62px; padding-inline: 6px; min-height: 40px; text-align: center; }
+    .ppl { display: inline-flex; align-items: center; gap: 8px; }
+    .ppl .btn { width: 48px; min-height: 44px; padding: 0; font-size: 1.3rem; font-weight: 800; }
+    .ppl input { width: 76px; min-height: 44px; text-align: center; font-weight: 800; font-size: 1.15rem; }
+    .tipc-out { background: var(--surface-2); border-radius: var(--radius-sm); padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tipc-out .big { grid-column: 1 / -1; }
+    .tipc-out .big .stat-v { font-size: clamp(2.1rem, 9vw, 3.2rem); color: var(--primary); line-height: 1.1; }
+    .tipc-out .btn, .tipc-out .note { grid-column: 1 / -1; margin: 0; }
+    .tipc-out .note:empty { display: none; }
+    .tax-row .pcts { margin-top: 6px; }
 
     /* ---------- group bar ---------- */
     .grp { margin-bottom: 16px; }
@@ -192,14 +213,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/split-bill/">
-  <meta property="og:title" content="Split Bill &amp; Trip Expenses: Free online tool | AI Pathshala">
+  <meta property="og:title" content="Split Bill Calculator: Trip Expenses, Who Owes Whom (Free)">
   <meta property="og:description" content="Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Split Bill &amp; Trip Expenses: Free online tool | AI Pathshala">
+  <meta name="twitter:title" content="Split Bill Calculator: Trip Expenses, Who Owes Whom (Free)">
   <meta name="twitter:description" content="Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Split Bill & Trip Expenses","alternateName":"बिल बाँटें और ट्रिप का हिसाब","url":"https://apnipathshala.ai/apps/split-bill/","description":"Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>

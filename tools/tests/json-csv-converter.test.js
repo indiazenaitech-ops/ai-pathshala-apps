@@ -54,5 +54,42 @@ module.exports = async function ({ page, lang, expect, log }) {
   await page.waitForSelector('#json-error', { state: 'hidden' });
   await page.click('#btn-min');
   expect(await page.inputValue('#output') === '{"name":"Asha","age":12,"city":"Pune"}', 'minified output');
+
+  // 5) the part that checks and formats JSON has an address of its own: #json
+  const url = page.url().split('#')[0];
+  const mode = () => page.$eval('#mode-tabs button[aria-selected="true"]', (b) => b.dataset.mode);
+  await page.click('#mode-tabs button[data-mode="j2c"]');
+  await page.evaluate(() => { location.hash = '#json'; });
+  await page.waitForFunction(() => document.querySelector('#mode-tabs button[data-mode="fmt"]').getAttribute('aria-selected') === 'true', null, { timeout: 6000 });
+  await page.click('#mode-tabs button[data-mode="c2j"]');
+  expect(!page.url().includes('#json'), 'the address no longer says #json after another part was chosen');
+  await page.goto('about:blank');
+  await page.goto(url + '#json', { waitUntil: 'load' });
+  await page.waitForSelector('#opts-fmt:not([hidden])');
+  expect(await mode() === 'fmt', '#json opens the formatter');
+  const names = await page.evaluate(() => Object.keys(window.APP_STRINGS).map((l) => [l, window.APP_STRINGS[l].mode_fmt, window.APP_STRINGS[l].tip4.includes(window.APP_STRINGS[l].mode_fmt)]));
+  expect(names.length === 12 && names.every((n) => /JSON/.test(n[1]) && n[2]), 'the help quotes the name of that part in every language: ' + names.filter((n) => !n[2]).map((n) => n[0]).join());
+
+  // 6) the sample in India is the same as ever; abroad it is an order list of that country
+  const sample = async () => { await page.click('#mode-tabs button[data-mode="j2c"]'); await page.click('#load-sample'); return JSON.parse(await page.inputValue('#input')); };
+  const home = await sample();
+  expect(home.orders[0].customer.phone === '+91 98765 43210' && home.orders[0].customer.address.pin === '411001' && home.orders[0].items[0].price === 45 && home.orders[1].coupon === 'DIWALI10', 'the Indian sample is unchanged');
+  if (lang === 'en') {
+    const BY = require('../world/regions').BY;
+    for (const c of ['US', 'GB', 'DE', 'JP']) {
+      const r = BY[c];
+      await page.evaluate((x) => localStorage.setItem('edu.region', JSON.stringify(x)), { c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p });
+      await page.reload({ waitUntil: 'load' });
+      const o = await sample(), key = c === 'US' ? 'zip' : 'postcode', text = JSON.stringify(o);
+      expect(o.orders.length === 3 && o.orders[0].customer.address[key] && o.orders[0].customer.phone.startsWith('+' + r.tel + ' ') && !/upi|DIWALI|"pin"|Pune|Jaipur|Neha/.test(text), 'sample made for ' + c + ': ' + text.slice(0, 200));
+      expect((await heads()).includes('customer.address.' + key) && await rowCount() === 3, 'the table shows it in ' + c);
+      await page.click('#mode-tabs button[data-mode="c2j"]'); await page.click('#load-sample');
+      const people = JSON.parse(await page.inputValue('#output'));
+      expect(people.length === 6 && typeof people[0].address[key] === 'string' && !/Class 7|Chennai|pincode/.test(JSON.stringify(people)), 'contacts made for ' + c);
+      if (c === 'US') expect(people[0].address.zip === '02108', 'a ZIP code keeps its first 0');
+    }
+    await page.evaluate(() => localStorage.removeItem('edu.region'));
+    await page.reload({ waitUntil: 'load' });
+  }
   log('converter checks passed');
 };

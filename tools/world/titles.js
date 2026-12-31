@@ -31,7 +31,7 @@ module.exports = {
   'whiteboard': 'Online Whiteboard: Free, No Sign-up',
   'handwriting-practice-sheets': 'Handwriting Practice Sheets: Free Printable Name Tracing',
   'id-card-maker': 'ID Card Maker: Free Student and Staff Badges to Print',
-  'name-picker': 'Random Name Picker Wheel and Group Generator (Free)',
+  'name-picker': 'Spin the Wheel: Random Name Picker and Team Generator',
   'qr-code-maker': 'QR Code Generator: Free, No Sign-up',
   'question-paper-maker': 'Test Maker for Teachers: Print Exams with Answer Key',
   'quiz-maker': 'Quiz Maker: Free Multiple Choice Quizzes, No Sign-up',
@@ -88,7 +88,7 @@ module.exports = {
   'typing-tutor': 'Typing Practice: Learn Touch Typing, See Your Speed',
   /* safety */
   'face-blur': 'Blur Faces in Photos Online: Free, Nothing Uploaded',
-  'password-checker': 'Password Strength Checker: How Fast Can It Be Guessed?',
+  'password-checker': 'Password Generator and Password Strength Checker, Free',
   /* business */
   'barcode-label-maker': 'Barcode Label Maker: EAN-13 and Code 128 to Print (Free)',
   'image-to-text': 'Image to Text: Free OCR for Photos and Scanned PDFs',
@@ -150,7 +150,7 @@ module.exports = {
   'gift-draw': 'Secret Santa Generator: Free Name Draw, No Emails Needed',
   'shopping-calculator': 'Discount Calculator and Unit Price Comparison (Free)',
   'signature-maker': 'Signature Maker: Draw or Type, Transparent PNG (Free)',
-  'split-bill': 'Split Bills with Friends: Trip Expense Calculator (Free)',
+  'split-bill': 'Tip Calculator and Bill Splitter for Friends and Trips',
   'sur-taal-trainer': 'Tanpura Online with Swar Meter: Indian Singing Practice',
   'tailor-book': 'Tailor Measurement Book: Sizes, Orders, Delivery Dates',
   'tambola-housie': 'Bingo Tickets to Print and Number Caller 1 to 90 (Free)',
@@ -168,7 +168,7 @@ module.exports = {
   'chart-maker': 'Chart Maker: Free Bar, Line and Pie Charts, PNG or SVG',
   'csv-data-explorer': 'CSV Viewer Online: Open, Filter and Sort, No Upload',
   'csv-join-merge': 'Merge CSV Files Online: Join Like VLOOKUP, or Stack',
-  'json-csv-converter': 'JSON to CSV Converter, and CSV to JSON: Free, No Upload',
+  'json-csv-converter': 'JSON Formatter and JSON to CSV Converter: Free, No Upload',
   'pivot-table-maker': 'Pivot Table Maker Online: Summarize a CSV (Free)',
   'sampling-lab': 'Central Limit Theorem Simulator and Sampling Lab',
   /* games */
@@ -210,5 +210,20 @@ module.exports = {
   'team-activities': '36 Team Building Activities with Steps and Timer (Free)',
   'team-race': 'Team Race: Quick Brain Game for Video Calls (Free)',
   /* the one that has its own version there */
-  'resume-builder': 'Free Resume Maker and CV Builder: PDF, No Sign-up'
+  'resume-builder': 'Free Resume Maker and CV Builder: PDF, No Sign-up',
+  'stylish-text': 'Fancy Text Generator: 40 Fonts to Copy and Paste',
+  'prayer-times': 'Prayer Times Today, Printable Ramadan 2027 Timetable, Qibla',
+  'hcf-lcm-factors': 'GCF and LCM Calculator with Steps, Factor Tree and Ratios',
+  'flip-coin-roll-dice': 'Flip a Coin or Roll Dice: Heads or Tails, d20, Yes or No',
+  'word-unscrambler': 'Word Unscrambler and Anagram Solver: Words from Letters',
+  'electricity-bill-calculator': 'Electricity Cost Calculator: Appliance Running Costs',
+  'gst-calculator': 'VAT and Sales Tax Calculator: Add or Remove Tax',
+  'holiday-planner': 'PTO Planner 2027: Best Days to Take Off, Long Weekends',
+  'land-area-converter': 'Square Footage Calculator: Rooms, Acreage, Any Shape',
+  'omr-sheet-maker': 'Bubble Sheet Maker: Printable Answer Sheets, 5 to 300',
+  'prompt-builder': 'AI Prompt Generator: Free Prompt Builder, No Sign-up',
+  'rent-receipt-maker': 'Rent Receipt Template: Fill In, Print or Save as PDF',
+  'savings-growth': 'Compound Interest Calculator with Monthly Deposits (Free)',
+  'size-finder': 'Ring Size Chart, Shoe Size Chart and Online Ruler',
+  'visiting-card-maker': 'Business Card Maker: Free, Print at Home, QR Code',
 };

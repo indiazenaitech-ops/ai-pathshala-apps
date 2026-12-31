@@ -232,7 +232,7 @@ export function createFacts(langs) {
       if (has('half')) return sum(r(a) + ' ÷ 2', a / 2); if (has('quarter')) return sum(r(a) + ' ÷ 4', a / 4); if (has('double')) return sum(r(a) + ' × 2', a * 2); if (has('triple')) return sum(r(a) + ' × 3', a * 3);
     }
     const rnd = ctx.rand || Math.random, once = !N.some(x => x > 1);        /* "a thousand times" is for the probability lab */
-    if (once && only('coin', 'toss', 'cointoss', 'n', 'howmany', 'num') && (has('cointoss') || (has('coin') && has('toss')))) return done(S.coin[rnd() < .5 ? 0 : 1], ['probability-lab']); if (once && has('dice') && has('toss') && only('dice', 'toss', 'n', 'howmany', 'num')) return done(put(S.dice, { n: 1 + Math.floor(rnd() * 6) }), ['ludo', 'probability-lab']);
+    if (once && only('coin', 'toss', 'cointoss', 'n', 'howmany', 'num') && (has('cointoss') || (has('coin') && has('toss')))) return done(S.coin[rnd() < .5 ? 0 : 1], ['flip-coin-roll-dice', 'probability-lab']); if (once && has('dice') && has('toss') && only('dice', 'toss', 'n', 'howmany', 'num')) return done(put(S.dice, { n: 1 + Math.floor(rnd() * 6) }), ['flip-coin-roll-dice', 'ludo', 'probability-lab']);
     return null;
   }
   /* what a person says to the talk-only screen itself: nothing else may be in the sentence */

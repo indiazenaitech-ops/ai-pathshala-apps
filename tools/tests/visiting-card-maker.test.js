@@ -1,5 +1,5 @@
 /* Interaction test for Visiting Card Maker (run by tools/verify.js in en and hi). */
-module.exports = async function ({ page, expect, t }) {
+module.exports = async function ({ page, expect, t, lang }) {
   const settle = () => page.waitForTimeout(150);                 // input renders are debounced by 30 ms
   const payload = async () => (await page.textContent('#qrPayload')).trim();
   const frontText = () => page.textContent('#front .vc');
@@ -257,4 +257,75 @@ module.exports = async function ({ page, expect, t }) {
   expect(await fits('#front .vc'), 'Urdu card fits');
   await page.selectOption('#cLang', 'auto');
   await settle();
+
+  // 12. India keeps its own fields: GSTIN, UPI, two sizes, no paper choice, and nothing new is saved
+  const inShown = async () => page.evaluate(() => ['#fGstin', '#qr-upi', '#regField', '#paperField', '#size-90'].map((s) => { const e = document.querySelector(s); return e.hidden || getComputedStyle(e).display === 'none' || !!e.closest('[data-in]') && getComputedStyle(e.closest('[data-in]')).display === 'none' ? 0 : 1; }).join(''));
+  expect((await inShown()) === '11000', 'India: GSTIN and UPI, none of the fields for abroad: ' + await inShown());
+  const kept = await page.evaluate(() => { const s = EDU.store('visiting-card-maker').get('state'); return ['reg' in s.card, 'at' in s.card, 'paper' in s.print, s.card.size, [...document.querySelectorAll('#blLang option')].length, document.querySelector('#pageRule') === null].join(); });
+  expect(kept === 'false,false,false,89,12,true', 'India: saved data, languages and paper as before: ' + kept);
+
+  // 13. abroad: a business card with the size, paper, phone numbers and languages of the country
+  const BY = require('../world/regions').BY;
+  const go = async (c) => {
+    await page.evaluate((r) => { localStorage.setItem('edu.region', JSON.stringify(r)); EDU.store('visiting-card-maker').remove('state'); Storage.prototype.setItem = () => {}; }, { c: BY[c].c, n: BY[c].n, cur: BY[c].cur, s: BY[c].s, d: BY[c].d, tag: BY[c].tag, tel: BY[c].tel, k: BY[c].k, p: BY[c].p });
+    await page.goto('about:blank'); await page.goto(home); await page.waitForSelector('#front .vc', { timeout: 15000 }); await settle();
+  };
+  const home = page.url().split('#')[0];
+  const sheet = async () => { await page.evaluate(() => window.dispatchEvent(new Event('beforeprint'))); return page.$eval('#printRoot .pg', (pg) => { const S = [...pg.querySelectorAll('.slot')].map((e) => ['left', 'top', 'width', 'height'].map((k) => parseFloat(e.style[k]))); return { n: S.length, w: S[0][2], h: S[0][3], left: Math.min(...S.map((a) => a[0])), top: Math.min(...S.map((a) => a[1])), right: Math.max(...S.map((a) => a[0] + a[2])), bottom: Math.max(...S.map((a) => a[1] + a[3])) }; }); };
+  const pdfSize = async () => { await page.evaluate(() => window.dispatchEvent(new Event('beforeprint'))); const x = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1'); return [...x.matchAll(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/g)].map((a) => Math.round(a[1]) + 'x' + Math.round(a[2])).join(' '); };
+  const near = (a, b) => Math.abs(a - b) < 0.02;
+  if (lang === 'en') {
+    for (const [c, size, paper, pdf0, back, typed, wa] of [['US', '3.5 × 2 in', 'letter', '612x792', 'es', '(303) 555-0199', '13035550199'], ['GB', '85 × 55 mm', 'a4', '595x842', 'fr', '020 7946 0958', '442079460958'], ['DE', '85 × 55 mm', 'a4', '595x842', 'de', '030 23125 456', '493023125456'], ['AU', '90 × 55 mm', 'a4', '595x842', 'zh', '0491 570 006', '61491570006'], ['IT', '85 × 55 mm', 'a4', '595x842', 'it', '02 5550 1234', '390255501234'], ['JP', '91 × 55 mm', 'a4', '595x842', 'ja', '+81 3 5550 1234', '81355501234']]) {
+      await go(c);
+      const all = await page.evaluate(() => document.querySelector('#app').innerText + ' ' + document.querySelector('.edu-title, h1').textContent + [...document.querySelectorAll('#app input, #app textarea')].filter((e) => e.offsetParent).map((e) => e.value + e.placeholder).join(' '));
+      expect(!/visiting card|GSTIN|UPI|Designation|\+91|98765|Sharma|Noida|yourshop\.in|A4 sheet|Hindi/i.test(all) && /business card/i.test(await page.title()), c + ': nothing of the Indian card is left: ' + (/visiting card|GSTIN|UPI|Designation|\+91|98765|Sharma|Noida|yourshop\.in|A4 sheet|Hindi/i.exec(all) || [''])[0] + ' ' + await page.title());
+      expect((await inShown()) === '00111' && (await page.textContent('#sizeBadge')) === size && (await page.textContent('#segSize button')) === size && (await page.inputValue('#paperSel')) === paper, c + ': size ' + await page.textContent('#sizeBadge') + ', paper ' + await page.inputValue('#paperSel'));
+      expect((await frontText()).includes('Emma Baker') && await fits('#front .vc') && await fits('#back .vc'), c + ': the example card fits');
+      await page.fill('#fName', 'Daniel Fisher'); await settle();
+      expect((await page.inputValue('#fPhone')) === '' && (await page.inputValue('#fEmail')) === '', c + ': the example goes when you type');
+      await page.fill('#fPhone', typed); await page.fill('#fReg', 'Reg. No. 12 / 34-a'); await page.click('#qr-vcard'); await settle();
+      let q = await payload(); expect(q.includes(':+' + wa) && q.includes('NOTE:Reg. No. 12 / 34-a') && (await frontText()).includes('Reg. No. 12 / 34-a'), c + ': contact with the number as dialled from abroad, and the free line as typed: ' + q);
+      await page.click('#qr-wa'); await settle(); expect((await payload()) === 'https://wa.me/' + wa, c + ': WhatsApp link ' + await payload());
+      await page.click('#back-bilingual'); await settle(); expect((await page.inputValue('#blLang')) === back, c + ': second language ' + await page.inputValue('#blLang'));
+      let s = await sheet(); const P = paper === 'letter' ? [215.9, 279.4] : [210, 297];
+      expect(s.n === 10 && s.left >= 6 && s.top >= 5.9 && s.right <= P[0] - 6 && s.bottom <= P[1] - 5.9, c + ': ten cards inside the paper: ' + JSON.stringify(s));
+      const z = await pdfSize(); expect(z.split(' ').every((x) => x === pdf0) && z.split(' ').length === 2, c + ': two pages of the right paper: ' + z);
+      await page.check('#optBleed'); await settle(); s = await sheet(); expect(s.n === 8 && s.left >= 5 && s.top >= 5 && s.right <= P[0] - 5 && s.bottom <= P[1] - 5, c + ': eight cards with bleed: ' + JSON.stringify(s)); await page.uncheck('#optBleed');
+      if (c === 'US') {
+        s = await sheet(); expect(near(s.w, 88.9) && near(s.h, 50.8) && near(s.left, 19.05) && near(s.top, 12.7) && near(s.right, 215.9 - 19.05), 'US: 3.5 x 2 inch cards edge to edge, half an inch from the top: ' + JSON.stringify(s));
+        await page.click('#size-85'); s = await sheet(); expect(s.n === 8 && s.bottom < 279.4 - 10, 'US: the higher card, eight on a sheet'); await page.click('#size-89');
+        const [d] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.click('#btnPngFront')]); expect(d.suggestedFilename() === 'business-card-daniel-fisher-front.png', 'US: file name ' + d.suggestedFilename());
+        const buf = require('fs').readFileSync(await d.path()); expect(buf.readUInt32BE(16) === 1050 && buf.readUInt32BE(20) === 600, 'US: the picture is 1050 x 600, got ' + buf.readUInt32BE(16) + ' x ' + buf.readUInt32BE(20));
+        await page.selectOption('#paperSel', 'a4'); await settle(); expect(/^595x842/.test(await pdfSize()), 'US: A4 can be chosen'); await page.waitForTimeout(400); await page.reload(); await page.waitForSelector('#front .vc'); expect((await page.inputValue('#paperSel')) === 'a4' && (await page.inputValue('#fReg')) === 'Reg. No. 12 / 34-a', 'US: paper and free line are kept');
+        await page.click('#teamBox summary'); await page.fill('#teamCsv', 'Name,Job title,Phone\nSofia Miller,Accounts,303 555 0142'); await page.waitForTimeout(500); expect((await page.textContent('#teamBody')).includes('Accounts'), 'US: the column "Job title" is read');
+        await page.fill('#teamCsv', 'Full Name\tJob Title\tCell Phone\tEmail Address\nLucas Porter\tDriver\t303 555 0143\tlucas@example.com'); await page.waitForTimeout(500); const row = await page.$$eval('#teamBody td', (a) => a.slice(1, 6).map((x) => x.textContent).join('|')); expect(row === 'Lucas Porter|Driver|303 555 0143||lucas@example.com', 'US: pasted from Excel, with "Cell Phone" and "Email Address": ' + row);
+        const sp = await page.evaluate(() => document.querySelector('#app').textContent); expect(/Bold color/.test(sp) && !/colour/i.test(sp), 'US: American spelling');
+      }
+    }
+    // a Latin name on an Arabic card stands on the right, with the rest
+    await go('AE'); await page.click('#back-bilingual'); await settle(); const ar = await page.$eval('#back .vc', (n) => { const b = n.getBoundingClientRect(), e = [...n.querySelectorAll('[dir="auto"]')].find((x) => x.textContent === 'Emma Baker'), r = document.createRange(); r.selectNodeContents(e); return n.lang + ' ' + (r.getBoundingClientRect().left > b.left + b.width / 2 ? 'right' : 'left'); }); expect(ar === 'ar right', 'Arabic back side: the name stands ' + ar);
+    // every language offered: the caption under the QR is in it, right to left where people read so, and it fits
+    await go('GB'); await page.click('#back-bilingual');
+    const codes = await page.$$eval('#blLang option', (o) => o.map((x) => x.value)); expect(codes.length === 42 && new Set(codes).size === 42, 'languages for the card: ' + codes.length);
+    for (const l of codes.filter((x) => x !== 'en')) { await page.selectOption('#blLang', l); await settle(); const f = await page.$eval('#back .vc', (n) => [n.dir, (n.querySelector('.qrtxt') || {}).textContent || '', n.dataset.cut || '', n.lang]); expect(f[0] === (/^(ar|he|ur)$/.test(l) ? 'rtl' : 'ltr') && f[1] && f[1] !== 'Scan to save my contact' && !f[2] && f[3] === l, 'card in ' + l + ': ' + f.join(' | ')); }
+    /* a card that is a little too full gets a little smaller, not half the size (Chrome 159 keeps the old text size when only --fs changes) */
+    await go('US'); for (const [i, v] of [['#fName', 'Søren Müller-Østergård'], ['#fDesig', 'Head of Sales & Service'], ['#fBiz', 'Müller Söhne GmbH'], ['#fTag', 'Wiring · Lighting · Repairs'], ['#fPhone', '303-555-0188'], ['#fEmail', 's.mueller@example.com'], ['#fWeb', 'https://example.com/x'], ['#fAddr', '12 Long Street, Building B'], ['#fReg', '12 345']]) await page.fill(i, v);
+    await settle(); const fsz = await page.$eval('#front .vc', (n) => +n.dataset.fs); expect(fsz >= 0.85 && await fits('#front .vc'), 'a full card: text at ' + fsz + ' of its size');
+    /* another country in the middle: the untouched example, size and paper follow it; a person's own card stays */
+    const move = async (c) => { await page.waitForTimeout(400); await page.evaluate((r) => { localStorage.setItem('edu.region', JSON.stringify(r)); }, { c: BY[c].c, n: BY[c].n, cur: BY[c].cur, s: BY[c].s, d: BY[c].d, tag: BY[c].tag, tel: BY[c].tel, k: BY[c].k, p: BY[c].p }); await page.reload(); await page.waitForSelector('#front .vc'); await settle(); return [await page.textContent('#sizeBadge'), await page.inputValue('#paperSel'), await page.inputValue('#blLang'), await page.inputValue('#fPhone')].join('|'); };
+    await go('US'); await page.click('#optMarks'); await settle(); let mv = await move('DE'); expect(mv === '85 × 55 mm|a4|de|030 23125 123', 'Germany after the US, nothing typed: ' + mv);
+    await go('US'); await page.fill('#fName', 'Søren Müller-Weiß'); await page.fill('#fPhone', '+1 303 555 0199'); mv = await move('GB'); expect(mv === '3.5 × 2 in|a4|es|+1 303 555 0199' && (await frontText()).includes('Søren'), 'own card kept, paper of the new country: ' + mv);
+    { const [d] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.click('#btnPngFront')]); expect(d.suggestedFilename() === 'business-card-soren-muller-weiss-front.png', 'file name with accents: ' + d.suggestedFilename()); }
+    await go('NG'); await page.click('#back-bilingual'); await settle(); expect((await page.inputValue('#blLang')) === 'fr' && (await page.textContent('#swatches')) !== null && /Bold colour/.test(await page.evaluate(() => document.querySelector('#app').textContent)), 'Nigeria: French is offered first for the back, British spelling: ' + await page.inputValue('#blLang'));
+  } else {
+    await go('US'); await page.selectOption('#paperSel', 'letter'); await settle();
+    expect((await page.textContent('#btnPrint')).includes('Letter') && !(await page.textContent('#printInfo')).includes('A4') && (await inShown()) === '00111', 'another language with a country abroad: ' + (await page.textContent('#btnPrint')).trim());
+    /* its texts were written for India: what is only true there is hidden or cut */
+    const old = await page.evaluate(() => [...document.querySelectorAll('#app [data-i18n], [data-i18n^="tip_"]')].filter((e) => !e.closest('[hidden], [data-in]')).map((e) => e.dataset.i18n + ': ' + e.textContent).filter((s) => /UPI|GSTIN|89 ×|A4|^bleed_hint.*(10|8)|^wa_bad.*10/.test(s) && !/^paper/.test(s)));
+    expect(!old.length, 'no Indian card size, UPI or sheet count in another language: ' + old.join(' / '));
+    const ph = await page.getAttribute('#teamCsv', 'placeholder'); expect(ph.includes('(303) 555-0123') && !/91|98/.test(ph), 'the example list has a number of the country: ' + ph);
+    await page.click('#qr-wa'); await page.fill('#fPhone', '12'); await page.fill('#fWa', ''); await settle(); const bad = await page.evaluate(() => EDU.t('wa_bad')); expect(!/10/.test(bad) && /WhatsApp/.test(bad), 'no 10-digit rule abroad: ' + bad);
+  }
+  await page.evaluate(() => { localStorage.removeItem('edu.region'); EDU.store('visiting-card-maker').remove('state'); Storage.prototype.setItem = () => {}; });
+  await page.goto('about:blank'); await page.goto(home); await page.waitForSelector('#front .vc', { timeout: 15000 });
 };

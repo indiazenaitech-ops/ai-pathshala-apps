@@ -34,6 +34,18 @@ function titleOf(a) { const c = W.TITLES[a.slug]; if (!c) throw new Error('tools
 /* which page is meant for whom: ours for India (English) and the 11 languages, this one for English everywhere else. Our pages carry the same list (langLinks in build_lang_pages.js, inject_og.js) once OPEN is true. */
 const alternates = p => W.OPEN ? [`<link rel="alternate" hreflang="en" href="${W.URL + p}">`, `<link rel="alternate" hreflang="x-default" href="${W.URL + p}">`, `<link rel="alternate" hreflang="en-IN" href="${SITE + p}">`, ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE + l + '/' + p}">`)] : [];
 const share = (u, t, d) => [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(W.FULL)}">`, `<meta property="og:url" content="${u}">`, `<meta property="og:title" content="${esc(t)}">`, `<meta property="og:description" content="${esc(d)}">`, `<meta property="og:image" content="${W.URL}shared/img/og.png">`, `<meta name="twitter:card" content="summary_large_image">`];
+/* parts only for India (data-in) are never shown here: their words go, so that no search engine reads them; the elements stay, because the tool's script may look for them */
+function noIndia(h) {
+  const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i, ANY = () => /<(\/?)([a-z][\w-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi, re = ANY(); let out = '', from = 0, m;
+  while ((m = re.exec(h))) {
+    if (/^(script|style)$/i.test(m[2]) && !m[1]) { const e = h.indexOf('</' + m[2], re.lastIndex); if (e < 0) break; re.lastIndex = e; continue; }
+    if (m[1] || VOID.test(m[2]) || !/\sdata-in(?=[\s=]|$)/.test(m[3])) continue;
+    const in_ = ANY(); let depth = 1, k; in_.lastIndex = re.lastIndex; while (depth && (k = in_.exec(h))) if (!VOID.test(k[2]) && !/\/$/.test(k[3])) depth += k[1] ? -1 : 1;
+    if (depth) throw new Error('data-in: no end found: ' + m[0].slice(0, 120));
+    out += h.slice(from, re.lastIndex) + h.slice(re.lastIndex, k.index).split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|<[^>]*>)/i).map((x, i) => (i % 2 ? x : x.replace(/\S[^\n]*/g, ''))).join(''); from = re.lastIndex = k.index;
+  }
+  return out + h.slice(from);
+}
 function toolPage(a) {
   const e = E[a.slug], u = W.URL + 'apps/' + a.slug + '/', title = titleOf(a), desc = SEO.clip(descOf(a), 160), topics = TP.topicsOf(a, list), name = names[a.slug];
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: u, description: desc, image: W.URL + 'shared/img/og.png', applicationCategory: { business: 'BusinessApplication', marketing: 'BusinessApplication', data: 'BusinessApplication', everyday: 'UtilitiesApplication', games: 'GameApplication', team: 'GameApplication' }[a.category] || 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: W.NAME, url: W.URL } };
@@ -50,7 +62,7 @@ function toolPage(a) {
   const qa = [[`Is ${name} free?`, 'Yes. It is completely free to use, with no sign-up and no ads.'], ['Do I need to install anything?', 'No. It opens in the web browser on a phone, tablet or computer.'], ['Does it know my country?', 'Choose your country on the start page: money, numbers and dates then follow it, in every tool.']];
   const block = `  <section class="edu-about no-print" data-lang="en" aria-labelledby="edu-about-h">\n    <h2 id="edu-about-h">About ${esc(name)}</h2>\n    <p>${esc(descOf(a))}</p>\n    <div class="edu-about-faq">\n${qa.map(([q, x]) => `      <div><h3>${esc(q)}</h3><p>${esc(x)}</p></div>`).join('\n')}\n    </div>\n  </section>\n`
     + `  <nav class="edu-related no-print" data-lang="en" aria-labelledby="edu-rel-h">\n    <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>\n    <ul>\n${more}\n    </ul>\n    <p class="edu-related-hubs">${topics.slice(0, 4).map(t => `<a href="../../free/${t.id}/"><span aria-hidden="true">${TP.icon(t)}</span> ${esc(t.name)}</a>`).join(' ')}</p>\n    <a class="edu-related-all" href="../../free/all-tools/" data-i18n="rel_all">See all free tools</a>\n  </nav>\n`;
-  return h.replace(/(<\/main>[ \t]*\r?\n?)/i, m => m + block);
+  return noIndia(h).replace(/(<\/main>[ \t]*\r?\n?)/i, m => m + block);
 }
 const copy = (dir, to, skip) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { const r = dir + '/' + f.name; if (skip && skip(r)) continue; if (f.isDirectory()) copy(r, to + '/' + f.name, skip); else { const d = fs.readFileSync(path.join(ROOT, r)); put(to + '/' + f.name, TEXT.test(f.name) && /^apps\//.test(dir) ? own(d.toString('utf8')) : d); } } };
 for (const a of list) { copy('apps/' + a.slug, 'apps/' + a.slug, r => /\/(index\.html|meta\.json)$/.test(r)); put(`apps/${a.slug}/index.html`, toolPage(a)); }

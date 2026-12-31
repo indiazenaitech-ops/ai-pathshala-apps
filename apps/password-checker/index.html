@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Password Strength Lab: Free online tool | AI Pathshala</title>
+  <title>Password Strength Checker: How Strong Is My Password?</title>
   <meta name="description" content="A free classroom app: see how fast a password can be guessed, learn the patterns attackers try first, and make strong passphrases. Everything stays on your device.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
@@ -13,7 +13,11 @@
     .privacy .pi { font-size: 1.6rem; line-height: 1.2; flex: none; }
     .privacy p { margin: 0; }
     .privacy strong { display: block; color: var(--success); font-size: 1.02rem; }
-    @media (max-width: 560px) { #tabs button { padding: 8px 10px; } }
+    @media (max-width: 560px) {                                   /* five parts in two rows, so that the tool itself is on the first screen */
+      #tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding-bottom: 6px; margin-bottom: 12px; }
+      #tabs button { grid-column: span 2; padding: 6px 4px; min-height: 48px; font-size: .84rem; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; text-align: center; justify-content: center; }
+      #tabs button:nth-child(n+4) { grid-column: span 3; min-height: 40px; }
+    }
     .h-sec { font-size: 1.02rem; margin: 0 0 4px; }
     .lbl { font-weight: 700; font-size: .92rem; }
     .mono-pw { font-family: var(--mono); unicode-bidi: isolate; direction: ltr; overflow-wrap: anywhere; }
@@ -94,6 +98,18 @@
     .phrase .w:nth-of-type(6n+4) { color: var(--c4); } .phrase .w:nth-of-type(6n+5) { color: var(--c5); } .phrase .w:nth-of-type(6n) { color: var(--c7); }
     .phrase .num { color: var(--text); }
     .phrase .s { color: var(--muted); white-space: pre; }
+    .made { font-size: clamp(1.2rem, 3vw, 1.8rem); display: block; padding: 18px 14px; min-height: 0; word-break: break-all; user-select: all; }
+    .made.long { font-size: clamp(1.05rem, 2.2vw, 1.4rem); }
+    .made .d, .mk-list .d { color: var(--c1); } .made .y, .mk-list .y { color: var(--c5); }
+    .mk-n { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .mk-len { display: flex; align-items: center; gap: 10px; } .mk-len input { flex: 1 1 auto; min-width: 0; height: 40px; } .mk-len .btn { min-width: 44px; font-size: 1.2rem; }
+    .cap { display: inline-block; } .cap::first-letter { text-transform: uppercase; }
+    #mk-opts .check { min-height: 40px; margin: 0; align-items: center; } #mk-opts .opt-block { gap: 2px; }
+    .stack > .mk-list { margin-top: 14px; }
+    .mk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .mk-list li { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-radius: var(--radius-sm); padding: 6px 6px 6px 12px; direction: ltr; }
+    .mk-list code { flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-weight: 700; font-size: 1.05rem; word-break: break-all; background: none; padding: 0; user-select: all; }
+    .mk-list .btn { flex: none; min-height: 40px; }
     .opt-block { display: flex; flex-direction: column; gap: 6px; }
     .seg button { min-height: 40px; min-width: 44px; }
     .math { font-size: .95rem; }
@@ -227,14 +243,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/password-checker/">
-  <meta property="og:title" content="Password Strength Lab: Free online tool | AI Pathshala">
+  <meta property="og:title" content="Password Strength Checker: How Strong Is My Password?">
   <meta property="og:description" content="See how fast a password can be guessed, spot the patterns attackers try first, and make strong passphrases. All on your device. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Password Strength Lab: Free online tool | AI Pathshala">
+  <meta name="twitter:title" content="Password Strength Checker: How Strong Is My Password?">
   <meta name="twitter:description" content="See how fast a password can be guessed, spot the patterns attackers try first, and make strong passphrases. All on your device. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Strength Lab","alternateName":"पासवर्ड ताक़त लैब","url":"https://apnipathshala.ai/apps/password-checker/","description":"See how fast a password can be guessed, spot the patterns attackers try first, and make strong passphrases. All on your device.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
@@ -254,6 +270,7 @@
 
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" id="tab-check" data-panel="panel-check" aria-controls="panel-check" aria-selected="true">🔍 <span data-i18n="tab_check">Check a password</span></button>
+      <button type="button" role="tab" id="tab-make" data-panel="panel-make" aria-controls="panel-make" aria-selected="false">🔑 <span data-i18n="tab_make">Password generator</span></button>
       <button type="button" role="tab" id="tab-gen" data-panel="panel-gen" aria-controls="panel-gen" aria-selected="false">🎲 <span data-i18n="tab_gen">Passphrase maker</span></button>
       <button type="button" role="tab" id="tab-quiz" data-panel="panel-quiz" aria-controls="panel-quiz" aria-selected="false">🧠 <span data-i18n="tab_quiz">Quiz</span></button>
       <button type="button" role="tab" id="tab-tips" data-panel="panel-tips" aria-controls="panel-tips" aria-selected="false">🛡️ <span data-i18n="tab_tips">Safety tips</span></button>
@@ -273,6 +290,7 @@
           <p class="muted small mb0" data-i18n="examples">Or tap an example:</p>
           <div class="examples no-i18n" id="examples"></div>
           <div class="row">
+            <button type="button" class="btn btn-sm" id="to-make">🔑 <span data-i18n="mk_title">Make a strong password</span></button>
             <button type="button" class="btn btn-sm" id="fs">⛶ <span data-i18n="fullscreen"></span></button>
           </div>
         </div>
@@ -300,6 +318,48 @@
       </details>
     </section>
 
+    <!-- ===================== PASSWORD GENERATOR (also opened by #generate) ===================== -->
+    <section id="panel-make" role="tabpanel" aria-labelledby="tab-make" hidden>
+      <div class="gen-grid">
+        <div class="card stack">
+          <h2 data-i18n="mk_title">Make a strong password</h2>
+          <div id="made" class="phrase made no-i18n" role="status" aria-live="polite" data-i18n-aria-label="mk_aria" aria-label="Your new password"></div>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-lg" id="mk-new">🔄 <span data-i18n="mk_new">Another one</span></button>
+            <button type="button" class="btn btn-lg" id="mk-copy">📋 <span data-i18n="copy"></span></button>
+          </div>
+          <div id="mk-strength" class="stack"></div>
+          <div class="row">
+            <button type="button" class="btn" id="mk-five">🖐️ <span data-i18n="mk_five">Five at once</span></button>
+            <button type="button" class="btn" id="mk-test">🔍 <span data-i18n="gen_test">Check it</span></button>
+          </div>
+          <ol id="mk-list" class="mk-list no-i18n" hidden></ol>
+        </div>
+        <div class="card stack" id="mk-opts">
+          <div class="opt-block">
+            <label class="lbl" for="mk-len"><span data-i18n="mk_len">Length</span>: <b id="mk-len-n" class="mk-n"></b></label>
+            <div class="mk-len">
+              <button type="button" class="btn" id="mk-less" data-i18n-aria-label="mk_less" aria-label="Shorter">−</button>
+              <input type="range" id="mk-len" min="8" max="64" step="1" value="16">
+              <button type="button" class="btn" id="mk-more" data-i18n-aria-label="mk_more" aria-label="Longer">+</button>
+            </div>
+          </div>
+          <div class="opt-block" role="group" aria-labelledby="lbl-kinds">
+            <span class="lbl" id="lbl-kinds" data-i18n="mk_kinds">Characters in it</span>
+            <label class="check"><input type="checkbox" id="mk-up"> <span class="cap" data-i18n="type_upper">capitals A–Z</span></label>
+            <label class="check"><input type="checkbox" id="mk-lo"> <span class="cap" data-i18n="type_lower">small letters a–z</span></label>
+            <label class="check"><input type="checkbox" id="mk-dg"> <span class="cap" data-i18n="type_digit">digits 0–9</span></label>
+            <label class="check"><input type="checkbox" id="mk-sy"> <span><span class="cap" data-i18n="mk_signs">signs</span> <bdi class="mono" dir="ltr">! @ # $ %</bdi></span></label>
+          </div>
+          <div class="opt-block">
+            <label class="check"><input type="checkbox" id="mk-each"> <span data-i18n="mk_each">At least one of each chosen kind</span></label>
+            <label class="check"><input type="checkbox" id="mk-clear"> <span><span data-i18n="mk_clear">Leave out look-alikes</span> <bdi class="mono" dir="ltr">0 O o 1 l I</bdi></span></label>
+          </div>
+          <p class="callout small mb0" data-i18n="mk_note">Your browser’s secure random generator makes it on this device. It is not kept anywhere: copy it and save it in a password manager.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== GENERATOR ===================== -->
     <section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
       <div class="gen-grid">
@@ -319,7 +379,7 @@
             <span class="lbl" id="lbl-words" data-i18n="opt_words">Number of words</span>
             <div class="seg" role="group" aria-labelledby="lbl-words" id="seg-words"></div>
           </div>
-          <div class="opt-block">
+          <div class="opt-block" id="block-list">
             <span class="lbl" id="lbl-list" data-i18n="opt_list">Word list</span>
             <div class="seg" role="group" aria-labelledby="lbl-list" id="seg-list">
               <button type="button" data-v="en" id="list-en" data-i18n="list_en">English</button>
@@ -377,7 +437,7 @@
           <li class="rule"><span class="ri" aria-hidden="true">🔄</span><div><h3 data-i18n="tip8_t">Change it after a leak</h3><p data-i18n="tip8_d">If a website says its data leaked, or you told someone your password, change it at once, everywhere you used it.</p></div></li>
         </ol>
         <div class="helpline">
-          <span class="hl-big" dir="ltr">1930</span>
+          <span class="hl-big" dir="ltr" data-in>1930</span>
           <div><h3 data-i18n="help_title">Cyber fraud? Get help fast</h3><p data-i18n="help_text">Call 1930 (National Cyber Crime Helpline) or report at cybercrime.gov.in</p></div>
         </div>
         <div class="poster-foot"><span data-i18n="brand"></span> · <span data-i18n="app_title">Password Strength Lab</span></div>
@@ -391,6 +451,7 @@
       <ul>
         <li data-i18n="how1">Type any made-up password, or tap an example. Press Show to see the pieces an attacker would spot.</li>
         <li data-i18n="how2">Read “Problems found”, change the password, and watch the guessing time grow.</li>
+        <li data-i18n="how7">In Password generator, choose the length and press Copy. Use a new password for every account.</li>
         <li data-i18n="how3">In Passphrase maker, choose the number of words and press New passphrase. Then press Check it.</li>
         <li data-i18n="how4">Class activity: each group writes 3 made-up passwords on the board. The class ranks them from weakest to strongest, then checks them here on the smartboard.</li>
         <li data-i18n="how5">Play the Quiz in pairs, or print the worksheet for homework.</li>
@@ -415,7 +476,7 @@
       <li><a href="../fake-news-detective/"><span class="ic i3d" aria-hidden="true" data-emoji="🕵️"><img src="../../shared/img/app3d/fake-news-detective.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Fake News Detective</span></a></li>
       <li><a href="../workplace-scam-drill/"><span class="ic i3d" aria-hidden="true" data-emoji="🛡️"><img src="../../shared/img/app3d/workplace-scam-drill.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Workplace Scam &amp; Cyber Drill</span></a></li>
       <li><a href="../number-systems/"><span class="ic i3d" aria-hidden="true" data-emoji="🔢"><img src="../../shared/img/app3d/number-systems.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Number System Converter</span></a></li>
-      <li><a href="../gst-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/gst-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>GST Calculator &amp; GSTIN Checker</span></a></li>
+      <li><a href="../gst-calculator/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/gst-calculator.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="VAT &amp; Sales Tax Calculator">GST Calculator &amp; GSTIN Checker</span></a></li>
       <li><a href="../periodic-table/"><span class="ic i3d" aria-hidden="true" data-emoji="⚛️"><img src="../../shared/img/app3d/periodic-table.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Periodic Table Explorer</span></a></li>
     </ul>
     <p class="edu-related-hubs"><a href="../../free/online-safety/"><span aria-hidden="true">🛡️</span> Digital safety</a> <a href="../../letters/bank-application/"><span aria-hidden="true">🏦</span> Bank application</a></p>

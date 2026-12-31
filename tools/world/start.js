@@ -26,7 +26,7 @@ async function start(o) {
   const { put, read, own, list, names, descOf, usual, robots, alternates } = o, src = f => o.fonts(read(f)), bytes = f => fs.readFileSync(path.join(ROOT, f));
   const site = (await import(url('tools/world/own.mjs'))).make({ name: W.NAME, url: W.URL, usual }), { STR, SHELVES } = await import(url('ai/js/strings.js')), { HOLO } = await import(url('ai/js/holo.js')), S = site.patch(STR.en), ui = S.ui;
   const n = list.length, about = B.roundCount(n), fill = s => String(s).replace(/\{n\}/g, n).replace(/\{about\}/g, about);
-  const apps = list.map(a => ({ slug: a.slug, cat: a.category, title: names[a.slug], desc: descOf(a), icon: a.icon, tags: (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)).join(' ') })), have = new Set(apps.map(a => a.slug));
+  const apps = list.map(a => ({ slug: a.slug, cat: a.category, title: names[a.slug], desc: descOf(a), icon: a.icon, tags: W.tagsOf(a).join(' ') })), have = new Set(apps.map(a => a.slug));
   const shelves = SHELVES.map(c => [c, apps.filter(a => a.cat === c)]).filter(x => x[1].length);
 
   /* ---- the scripts ---- */

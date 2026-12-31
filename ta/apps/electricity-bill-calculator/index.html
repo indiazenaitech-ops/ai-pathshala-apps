@@ -9,7 +9,8 @@
   <meta name="description" content="சாதன யூனிட் தணிக்கை, 12 மாநிலங்களுக்கு அடுக்கு வாரியான கட்டண மதிப்பீடு, சேமிப்பு வழிகாட்டி, மீட்டர் மற்றும் சோலார் கணக்கு, 10-ஆம் வகுப்பு அறிவியல் மூலை.">
   <meta name="edu-title-lang" content="ta">
   <link rel="canonical" href="https://apnipathshala.ai/ta/apps/electricity-bill-calculator/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/electricity-bill-calculator/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/electricity-bill-calculator/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/electricity-bill-calculator/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -174,6 +175,12 @@
       #print-area .pa-small { font-size: 9pt; color: #444; }
       #print-area .pa-blank td { height: 22pt; }
     }
+    /* outside India (world.js) */
+    #w-app > * + * { margin-top: 16px; } #w-app .w-price { padding-block: 12px; } .w-price .field { flex: 0 1 220px; } .w-price .eb-note { flex: 1 1 200px; font-size: .92rem; padding-bottom: 10px; } .w-price .btn { margin-top: 4px; } #w-app .eb-tbl th { text-align: start; } #w-app .eb-tbl th.v { text-align: end; }
+    @media (max-width: 899px) { #h-res { order: -1; } } @media (max-width: 560px) { .w-price .eb-in-row { flex-wrap: nowrap; } .w-price .field { flex: 0 0 132px; } .w-price .eb-note { flex: 1 1 0; padding-bottom: 0; align-self: center; font-size: .86rem; } }
+    #w-app .field select { width: 100%; min-height: 44px; } #w-app .eb-tbl td { padding-block: 6px; }
+    .w-ap { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.1fr) 40px; }
+    @media (max-width: 760px) { .ap-row.w-ap { grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; grid-template-areas: "name name u u del" "w q h d d"; align-items: center; } .w-ap .ap-d { grid-area: d; } .w-ap .ap-u { align-self: center; padding: 0; } .w-ap .ap-f { align-self: end; } }
     #print-btn, #reset-btn { margin-top: 12px; }
     /* a phone: the answer first, small, and the list that changes it right below */
     @media (max-width: 899px) {
@@ -189,7 +196,7 @@
     <p class="edu-intro" data-i18n="intro">எந்த சாதனங்கள் அதிக மின்சாரம் சாப்பிடுகின்றன என்று கண்டறியுங்கள், மாதக் கட்டணத்தை அடுக்கு வாரியாக மதிப்பிடுங்கள், LED, BLDC மின்விசிறி அல்லது 24 °C-ல் AC எவ்வளவு சேமிக்கும் என்று பாருங்கள்.</p>
     <p class="eb-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span><span data-i18n="privacy">எல்லா கணக்கீடும் உங்கள் சாதனத்திலேயே நடக்கிறது. எதுவும் பதிவேற்றப்படவோ வேறெங்கும் சேமிக்கப்படவோ இல்லை.</span></p>
 
-    <nav class="eb-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
+    <nav class="eb-tabs no-print" data-in role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-audit" data-tab="audit" aria-controls="p-audit"><span class="ic" aria-hidden="true">🔌</span><span data-i18n="tab_audit">சாதனங்கள்</span></button>
       <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-controls="p-bill"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_bill">கட்டண மதிப்பீடு</span></button>
       <button type="button" role="tab" id="tab-save" data-tab="save" aria-controls="p-save"><span class="ic" aria-hidden="true">🌱</span><span data-i18n="tab_save">சேமிப்பு வழிகாட்டி</span></button>
@@ -198,7 +205,7 @@
     </nav>
 
     <!-- 1. Appliance audit -->
-    <section id="p-audit" role="tabpanel" aria-labelledby="tab-audit" class="eb-panel" hidden>
+    <section id="p-audit" data-in role="tabpanel" aria-labelledby="tab-audit" class="eb-panel" hidden>
       <div class="eb-two eb-audit">
         <div class="stack">
           <section class="card stack" data-edu-view="audit_title">
@@ -238,7 +245,7 @@
     </section>
 
     <!-- 2. Bill estimate -->
-    <section id="p-bill" role="tabpanel" aria-labelledby="tab-bill" class="eb-panel" hidden>
+    <section id="p-bill" data-in role="tabpanel" aria-labelledby="tab-bill" class="eb-panel" hidden>
       <div class="eb-two">
         <div class="stack">
           <section class="card stack">
@@ -292,7 +299,7 @@
     </section>
 
     <!-- 3. Savings coach -->
-    <section id="p-save" role="tabpanel" aria-labelledby="tab-save" class="eb-panel" hidden>
+    <section id="p-save" data-in role="tabpanel" aria-labelledby="tab-save" class="eb-panel" hidden>
       <div class="eb-two">
         <section class="card stack">
           <h2 class="mb0" data-i18n="save_title">இப்படிச் செய்தால்…</h2>
@@ -314,7 +321,7 @@
     </section>
 
     <!-- 4. Meter & solar -->
-    <section id="p-meter" role="tabpanel" aria-labelledby="tab-meter" class="eb-panel" hidden>
+    <section id="p-meter" data-in role="tabpanel" aria-labelledby="tab-meter" class="eb-panel" hidden>
       <div class="eb-two">
         <section class="card stack">
           <h2 class="mb0" data-i18n="meter_title">மீட்டர் அளவீடு</h2>
@@ -338,7 +345,7 @@
     </section>
 
     <!-- 5. Science corner -->
-    <section id="p-science" role="tabpanel" aria-labelledby="tab-science" class="eb-panel" hidden>
+    <section id="p-science" data-in role="tabpanel" aria-labelledby="tab-science" class="eb-panel" hidden>
       <section class="card">
         <h2 data-i18n="sci_title">அறிவியல் மூலை (10-ஆம் வகுப்பு, மின்சாரம்)</h2>
         <p class="eb-note" data-i18n="sci_hint">கட்டணத்தில் பயன்படும் அதே கணக்கு, NCERT எழுதும் விதத்தில்.</p>
@@ -379,7 +386,7 @@
     <details class="card no-print" data-edu-pane="how">
       <summary data-i18n="words_title">தெரிந்துகொள்ள வேண்டிய சொற்கள்</summary>
       <ul>
-        <li data-i18n="word_unit">யூனிட் (kWh): 1000 W சாதனம் ஒரு மணியில் பயன்படுத்தும் ஆற்றல். கட்டணம் யூனிட்டுகளை எண்ணுகிறது.</li><li data-i18n="word_watt">வாட் (W): சாதனம் எவ்வளவு வேகமாக ஆற்றலைப் பயன்படுத்துகிறது. 1 kW = 1000 W.</li><li data-i18n="word_slab">அடுக்கு: தனக்கென யூனிட் விலை கொண்ட யூனிட் வரம்பு, எ.கா. 0–100 க்கு ₹3.</li><li data-i18n="word_tele">டெலிஸ்கோபிக்: ஒவ்வொரு அடுக்கும் தனியாகக் கணக்கிட்டுக் கூட்டப்படும். நான்-டெலிஸ்கோபிக்: மொத்தத்தால் தீர்மானிக்கப்படும் ஒரே விலை எல்லா யூனிட்டுக்கும்.</li><li data-i18n="word_load">அனுமதிக்கப்பட்ட லோடு: உங்கள் இணைப்புக்கு அனுமதிக்கப்பட்ட kW; நிலைக் கட்டணம் பெரும்பாலும் இதன் ஒரு kW-க்கு.</li><li data-i18n="word_duty">மின்சார வரி: கட்டணங்களின் சதவீதமாகச் சேர்க்கப்படும் மாநில வரி; எரிபொருள் கூடுதல் கட்டணம் DISCOM-ன் மாறும் எரிபொருள் செலவுக்கு.</li>
+        <li data-i18n="word_unit">யூனிட் (kWh): 1000 W சாதனம் ஒரு மணியில் பயன்படுத்தும் ஆற்றல். கட்டணம் யூனிட்டுகளை எண்ணுகிறது.</li><li data-i18n="word_watt">வாட் (W): சாதனம் எவ்வளவு வேகமாக ஆற்றலைப் பயன்படுத்துகிறது. 1 kW = 1000 W.</li><li data-i18n="word_slab">அடுக்கு: தனக்கென யூனிட் விலை கொண்ட யூனிட் வரம்பு, எ.கா. 0–100 க்கு ₹3.</li><li data-i18n="word_tele" data-in>டெலிஸ்கோபிக்: ஒவ்வொரு அடுக்கும் தனியாகக் கணக்கிட்டுக் கூட்டப்படும். நான்-டெலிஸ்கோபிக்: மொத்தத்தால் தீர்மானிக்கப்படும் ஒரே விலை எல்லா யூனிட்டுக்கும்.</li><li data-i18n="word_load">அனுமதிக்கப்பட்ட லோடு: உங்கள் இணைப்புக்கு அனுமதிக்கப்பட்ட kW; நிலைக் கட்டணம் பெரும்பாலும் இதன் ஒரு kW-க்கு.</li><li data-i18n="word_duty">மின்சார வரி: கட்டணங்களின் சதவீதமாகச் சேர்க்கப்படும் மாநில வரி; எரிபொருள் கூடுதல் கட்டணம் DISCOM-ன் மாறும் எரிபொருள் செலவுக்கு.</li>
       </ul>
     </details>
     <p class="muted small no-print" data-i18n="disclaimer" data-edu-pane="how">மதிப்பீடு மட்டுமே, கட்டணம் அல்ல. விலைகள் தோராய மாதிரிகள் (அக்டோபர் 2026), அடிக்கடி மாறும்: எப்போதும் உங்கள் DISCOM கட்டணத்தைப் பாருங்கள்.</p>
@@ -416,6 +423,7 @@
   <script src="../../../apps/electricity-bill-calculator/../../shared/edu.js"></script>
   <script src="../../../apps/electricity-bill-calculator/strings.js"></script>
   <script src="../../../apps/electricity-bill-calculator/engine.js"></script>
+  <script src="../../../apps/electricity-bill-calculator/world.js"></script>
   <script src="../../../apps/electricity-bill-calculator/app.js"></script>
 </body>
 </html>

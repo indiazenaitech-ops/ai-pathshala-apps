@@ -1,5 +1,5 @@
 /* Interaction test for OMR Sheet Maker & Practice (run by tools/verify.js in en and hi). */
-module.exports = async function ({ page, expect, t }) {
+module.exports = async function ({ page, lang, expect, t }) {
   const settle = (ms) => page.waitForTimeout(ms || 300);            // preview re-render is debounced by 140 ms
   const pv = () => page.$eval('#preview', (e) => ({ q: +e.dataset.questions, b: +e.dataset.bubbles, p: +e.dataset.pages, secs: e.querySelectorAll('.q-sec').length }));
   await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
@@ -98,4 +98,62 @@ module.exports = async function ({ page, expect, t }) {
   const r3 = await page.$eval('#resultBody', (e) => ({ score: +e.dataset.score, c: +e.dataset.c, w: +e.dataset.w, b: +e.dataset.b }));
   expect(r3.c === 3 && r3.w === 1 && r3.b === 1 && r3.score === 11, 'typed paper answers: 3 right, 1 wrong, 1 blank = 11: ' + JSON.stringify(r3));
   expect((await page.getAttribute('#histTable', 'data-rows')) === '2', 'second result added to history');
+
+  // 9. outside India: sizes instead of the entrance exams, one point and no penalty, Letter where people print on it; India and its saved sheets stay as they are
+  const BY = require('../world/regions.js').BY, P = 'edu.omr-sheet-maker.';
+  const INDIAN = /OMR|NEET|JEE|SSC|CUET|Olympiad|coaching|Jaipur|roll n|invigilator|candidate|apnipathshala|mock/i;
+  await page.evaluate((p) => { for (const k of Object.keys(localStorage)) if (k.indexOf(p) === 0) localStorage.removeItem(k); }, P);
+  await page.reload();
+  await page.waitForSelector('#preview .omr-page', { timeout: 15000 });
+  const paper = () => page.evaluate(() => { const e = document.querySelector('#preview .omr-page'), c = getComputedStyle(e), mm = (v) => Math.round(parseFloat(v) / 96 * 254) / 10; const at = []; for (const s of document.styleSheets) { try { for (const r of s.cssRules) if (r.type === 6) at.push(r.cssText); } catch (x) {} } return { w: mm(c.width), h: mm(c.height), rule: at.pop() }; });
+  let pp = await paper();
+  expect(pp.w === 210 && pp.h === 297 && /A4/i.test(pp.rule), 'India: A4: ' + JSON.stringify(pp));
+  expect(await page.$$eval('#presets [data-preset]', (l) => l.map((b) => b.dataset.preset).join()) === 'neet180,neet200,jee75,jee90,ssc100,cuet50,ct20,ct25,ct50,oly50' && !(await page.$('#segPaper')) && !(await page.$('#f_score')), 'India: the same patterns and no paper to choose');
+  expect((await page.textContent('#preview .h-foot')).includes('apnipathshala.ai') && await page.isChecked('#f_sign'), 'India: the sheet as before');
+  await page.click('[data-preset="ssc100"]'); await settle();
+  const saved = () => page.evaluate((p) => JSON.stringify(Object.keys(localStorage).filter((k) => k.indexOf(p) === 0 && k.indexOf(p + 'w_') !== 0 && !/attempt/.test(k)).sort().map((k) => [k, localStorage[k]])), P);
+  const india = await saved();
+  const old = await page.evaluate((p) => ({ f: Object.keys(JSON.parse(localStorage[p + 'cfg']).f).join(), s: JSON.parse(localStorage[p + 'scheme']) }), P);
+  expect(old.f === 'name,roll,digits,cls,subj,date,tid,sign,instr' && old.s.pos === 2 && old.s.neg === 0.5, 'India: saved data as before: ' + JSON.stringify(old));
+
+  const visit = async (c) => { await page.evaluate((r) => localStorage.setItem('edu.region', JSON.stringify(r)), BY[c]); await page.reload(); await page.waitForSelector('#preview .omr-page', { timeout: 15000 }); await page.waitForSelector('#segPaper', { state: 'attached' }); };
+  const seen = () => page.evaluate(() => { const c = document.querySelector('#app').cloneNode(true); c.querySelectorAll('[data-in], .edu-about, .edu-related').forEach((e) => e.remove()); return c.textContent + [...document.querySelectorAll('#app input, #app textarea')].map((e) => ' ' + e.value + ' ' + e.placeholder).join(''); });
+  await visit('US');
+  expect((await page.textContent('.edu-title')).includes('Bubble Answer Sheet Maker'), 'US: its name');
+  pp = await paper();
+  expect(pp.w === 215.9 && pp.h === 279.4 && /letter/i.test(pp.rule) && await page.getAttribute('#segPaper [data-v="letter"]', 'aria-pressed') === 'true', 'US: Letter: ' + JSON.stringify(pp));
+  const us = await seen(); expect(!INDIAN.test(us), 'US: nothing of an Indian exam: ' + (us.match(INDIAN) || ''));
+  expect((await page.textContent('#preview')).includes('Student ID') && (await page.textContent('#preview')).includes('Score') && !(await page.isChecked('#f_sign')) && (await page.textContent('#preview .h-foot')).includes('Tools for Everyone'), 'US: Student ID and Score on the sheet, no signatures');
+  expect(await page.$$eval('#presets [data-preset]', (l) => l.map((b) => b.dataset.preset).join()) === 'w10,w20,w25,w50,w75,w100,w100s', 'the sizes');
+  await page.click('[data-preset="w100s"]'); await settle(); s = await pv();
+  expect(s.q === 100 && s.secs === 4 && s.p === 1, '100 questions in 4 sections on one Letter page: ' + JSON.stringify(s));
+  await page.click('[data-preset="w25"]'); await settle();
+  await page.click('#segCopies button[data-v="2"]'); await settle();
+  expect((await page.$$('#preview .omr-frame')).length === 2 && await page.$eval('#preview .cut', (e) => Math.abs(parseFloat(getComputedStyle(e).top) / 96 * 25.4 - 139.7) < 0.2), 'two sheets on one Letter page, the line in the middle');
+  const inside = await page.$$eval('#preview .omr-frame', (l) => l.every((f) => { const b = f.getBoundingClientRect(); return [...f.querySelectorAll('.ob, .rb')].every((x) => { const r = x.getBoundingClientRect(); return r.left >= b.left && r.right <= b.right && r.bottom <= b.bottom; }); }));
+  expect(inside, 'every circle lies on its half of the page');
+  await page.fill('#fCount', '300'); await page.dispatchEvent('#fCount', 'change'); await settle(); s = await pv();
+  expect(s.q === 300 && s.b === 1200, '300 questions still work: ' + JSON.stringify(s));
+  await page.click('#btnDemo'); await settle();
+  const put = async (q, o) => page.click(`#pr-r-${q} .pr-b[data-o="${o}"]`);
+  await put(0, 1); await put(1, 0); await put(2, 0);
+  await page.click('#btnSubmit'); await settle(); await page.click('#btnCheck'); await settle();
+  const r4 = await page.$eval('#resultBody', (e) => ({ score: +e.dataset.score, max: +e.dataset.max, w: +e.dataset.w }));
+  expect(r4.score === 2 && r4.max === 10 && r4.w === 1, 'US: one point each, nothing taken off: ' + JSON.stringify(r4));
+  expect(/^[A-Z][a-z]{2} \d{1,2}, \d{4}/.test((await page.textContent('#histBody td')).trim()), 'US: the date as people write it there: ' + await page.textContent('#histBody td'));
+  await page.click('#tab-make'); await page.click('#segPaper [data-v="a4"]'); await settle(); pp = await paper();
+  expect(pp.w === 210 && pp.h === 297 && /A4/i.test(pp.rule), 'A4 can be chosen');
+  await visit('US'); expect((await paper()).h === 297, 'the paper is remembered');
+  await page.click('#segPaper [data-v="letter"]'); await visit('GB');
+  expect((await paper()).h === 297, 'Letter picked in the US, where it is the usual paper: A4 again in the United Kingdom');
+  await page.evaluate((p) => localStorage.removeItem(p + 'w_paper'), P);
+
+  await visit('GB');
+  pp = await paper(); await page.click('#tab-check'); const gb = await seen(); await page.click('#tab-make');
+  expect(pp.w === 210 && pp.h === 297 && !INDIAN.test(gb) && !/\bPeriod\b|canceled|Practice on/.test(gb), 'United Kingdom: A4, nothing Indian: ' + JSON.stringify(pp) + (gb.match(INDIAN) || gb.match(/\bPeriod\b|canceled|Practice on/) || ''));
+  if (lang === 'en') expect(gb.includes('2. Practise on screen') && gb.includes('Marks for a right answer'), 'United Kingdom: practise and marks');
+
+  await page.evaluate(() => localStorage.removeItem('edu.region'));
+  await page.reload(); await page.waitForSelector('#preview .omr-page', { timeout: 15000 });
+  expect(await saved() === india && (await pv()).q === 100, 'back in India: the sheet saved there was not touched');
 };

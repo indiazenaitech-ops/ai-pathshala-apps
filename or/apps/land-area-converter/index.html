@@ -9,7 +9,8 @@
   <meta name="description" content="ରାଜ୍ୟ ଅନୁସାରେ ଡିସମିଲ, ଏକର, ହେକ୍ଟର, ବିଘା ଓ ବର୍ଗଫୁଟ, ବାହୁରୁ ପ୍ଲଟ କ୍ଷେତ୍ରଫଳ ଓ ଜମି ଦାମ।">
   <meta name="edu-title-lang" content="or">
   <link rel="canonical" href="https://apnipathshala.ai/or/apps/land-area-converter/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/land-area-converter/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/land-area-converter/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/land-area-converter/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/land-area-converter/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/land-area-converter/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/land-area-converter/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/land-area-converter/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/land-area-converter/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/land-area-converter/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/land-area-converter/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -131,11 +132,31 @@
     .la-cmp legend { font-weight: 800; padding-inline: 4px; }
     .la-win { font-weight: 800; color: var(--success); }
 
+    /* outside India: seven shapes, rooms with a name, extra for cutting */
+    :root[data-region] #shape { flex-wrap: wrap; gap: 8px; border: 0; background: none; overflow: visible; }
+    :root[data-region] #shape button { flex: 0 1 auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 7px 14px; }
+    :root[data-region] #shape button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); }
+    :root[data-region] #custom-row + .la-row { margin-top: 0; }
+    .la-room { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)) 40px; align-items: end; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .la-room .field:first-child { grid-column: 1 / -1; }
+    .la-room input { width: 100%; min-height: 42px; min-width: 0; }
+    .la-room .del { width: 40px; height: 42px; padding: 0; color: var(--danger); }
+    @media (min-width: 560px) { .la-room { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) 40px; } .la-room .field:first-child { grid-column: auto; } }
+    .la-extra { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .la-extra[hidden], .la-kv > div[hidden] { display: none; }
+    .la-extra label { flex: 1 1 auto; font-weight: 600; font-size: .92rem; }
+    .la-extra input { flex: 0 0 76px; width: 76px; min-height: 42px; }
+
     details.card summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
     details.card ul { margin: 10px 0 0; padding-inline-start: 22px; }
     details.card li + li { margin-top: 6px; }
     @media print {
       .la-tabs, .la-tools, details, .la-privacy, #reset-btn, .la-hist-card { display: none !important; }
+      :root[data-region] :is(#shape, #shape-lbl, #lenu, #lenu-lbl, #shape-hint, #add-room, .la-room .del, .la-extra, .la-tbl .fx, #pr-from-conv, #pr-from-plot) { display: none !important; }
+      :root[data-region] :is(.card:has(#plot-inputs), #plot-table tbody + tbody) { display: none; }        /* the drawing and the steps show every side: a plot fits on one sheet */
+      :root[data-region] .la-canvas { height: 200px; object-fit: contain; background: none; }        /* the drawing keeps its shape */
+      :root[data-region] .la-panel .card { padding: 8px 12px; }
+      :root[data-region] .la-tbl :is(th, td) { padding: 3px 8px; }
     }
     .la-two .edu-views { margin-bottom: 4px; }
     @media (max-width: 899px) { .la-two { gap: 0; } .la-two > .stack + .stack > :not(.edu-view-off) { margin-top: 12px; } .la-two > .stack > .edu-view-off + * { margin-top: 0; } }
@@ -159,15 +180,15 @@
       <div class="la-two">
         <div class="stack">
           <section class="card stack" data-edu-view="result">
-            <div class="field">
+            <div class="field" data-in>
               <label for="state" class="la-lbl" data-i18n="state_label">ଆପଣଙ୍କ ରାଜ୍ୟ / କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ</label>
               <select id="state"></select>
             </div>
-            <div class="field">
+            <div class="field" data-in>
               <span class="la-lbl" id="variant-lbl"></span>
               <div class="seg la-seg" id="variants" role="group" aria-labelledby="variant-lbl"></div>
             </div>
-            <div class="field" id="custom-row" hidden>
+            <div class="field" id="custom-row" data-in hidden>
               <label for="custom-f" class="la-lbl" id="custom-lbl"></label>
               <div class="la-row">
                 <div class="field"><input id="custom-f" class="la-in num" type="text" inputmode="decimal" autocomplete="off" data-i18n-placeholder="custom_ph"></div>
@@ -373,6 +394,7 @@
   <script src="../../../apps/land-area-converter/../../shared/edu.js"></script>
   <script src="../../../apps/land-area-converter/strings.js"></script>
   <script src="../../../apps/land-area-converter/data.js"></script>
+  <script src="../../../apps/land-area-converter/world.js"></script>
   <script src="../../../apps/land-area-converter/calc.js"></script>
   <script src="../../../apps/land-area-converter/app.js"></script>
 </body>

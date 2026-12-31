@@ -37,17 +37,17 @@
     .sec-row input { width: 100%; min-width: 0; }
     .sec-rng { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .pv { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; overflow: hidden; }
-    .pv-in { width: 210mm; }
+    .pv-in { width: var(--pw, 210mm); }
     .pv .omr-page { margin: 0 auto 5mm; box-shadow: 0 0.5mm 3mm rgba(0,0,0,.25); }
 
     /* ---------- the paper sheet (millimetres, always black on white) ---------- */
-    .omr-page { width: 210mm; height: 297mm; background: #fff; color: #000; position: relative; overflow: hidden; direction: ltr;
+    .omr-page { width: var(--pw, 210mm); height: var(--ph, 297mm); background: #fff; color: #000; position: relative; overflow: hidden; direction: ltr;
       font-family: var(--font); line-height: 1.15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .omr-page i { font-style: normal; }
-    .omr-frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 210mm; overflow: hidden; }
+    .omr-frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--pw, 210mm); overflow: hidden; }
     .cm { position: absolute; width: 3.5mm; height: 3.5mm; background: #000; }
     .cm.tl { top: 4mm; left: 4mm; } .cm.tr { top: 4mm; right: 4mm; } .cm.bl { bottom: 4mm; left: 4mm; } .cm.br { bottom: 4mm; right: 4mm; }
-    .cut { position: absolute; left: 0; right: 0; top: 148.5mm; border-top: 0.3mm dashed #555; height: 0; font-size: 4mm; line-height: 0; padding-inline-start: 12mm; color: #555; }
+    .cut { position: absolute; left: 0; right: 0; top: calc(var(--ph, 297mm) / 2); border-top: 0.3mm dashed #555; height: 0; font-size: 4mm; line-height: 0; padding-inline-start: 12mm; color: #555; }
     .h-school { height: 7mm; line-height: 7mm; font-size: 4.6mm; font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .h-title { height: 6.5mm; display: flex; align-items: center; justify-content: center; gap: 3mm; font-size: 3.6mm; font-weight: 700; white-space: nowrap; overflow: hidden; }
     .h-title span { overflow: hidden; text-overflow: ellipsis; }
@@ -189,7 +189,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/omr-sheet-maker/">
@@ -201,7 +202,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/omr-sheet-maker/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/omr-sheet-maker/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/omr-sheet-maker/","hi":"https://apnipathshala.ai/hi/apps/omr-sheet-maker/","bn":"https://apnipathshala.ai/bn/apps/omr-sheet-maker/","mr":"https://apnipathshala.ai/mr/apps/omr-sheet-maker/","gu":"https://apnipathshala.ai/gu/apps/omr-sheet-maker/","pa":"https://apnipathshala.ai/pa/apps/omr-sheet-maker/","or":"https://apnipathshala.ai/or/apps/omr-sheet-maker/","ta":"https://apnipathshala.ai/ta/apps/omr-sheet-maker/","te":"https://apnipathshala.ai/te/apps/omr-sheet-maker/","kn":"https://apnipathshala.ai/kn/apps/omr-sheet-maker/","ml":"https://apnipathshala.ai/ml/apps/omr-sheet-maker/","ur":"https://apnipathshala.ai/ur/apps/omr-sheet-maker/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -415,18 +416,19 @@
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>
       <li><a href="../question-paper-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📃"><img src="../../shared/img/app3d/question-paper-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Question Paper Maker</span></a></li>
-      <li><a href="../visiting-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📇"><img src="../../shared/img/app3d/visiting-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Visiting Card Maker</span></a></li>
+      <li><a href="../visiting-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📇"><img src="../../shared/img/app3d/visiting-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Business Card Maker">Visiting Card Maker</span></a></li>
       <li><a href="../id-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🪪"><img src="../../shared/img/app3d/id-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>ID Card Maker</span></a></li>
       <li><a href="../study-planner/"><span class="ic i3d" aria-hidden="true" data-emoji="📆"><img src="../../shared/img/app3d/study-planner.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Exam Study Planner</span></a></li>
       <li><a href="../menu-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🍽️"><img src="../../shared/img/app3d/menu-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Restaurant Menu Card Maker</span></a></li>
       <li><a href="../passport-photo-sheet/"><span class="ic i3d" aria-hidden="true" data-emoji="🪪"><img src="../../shared/img/app3d/passport-photo-sheet.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Passport Photo Sheet Maker</span></a></li>
     </ul>
-    <p class="edu-related-hubs"><a href="../../free/study-tools/"><span aria-hidden="true">📚</span> Study skills</a> <a href="../../free/quiz-exam-tools/"><span aria-hidden="true">✅</span> Quiz &amp; exams</a></p>
+    <p class="edu-related-hubs"><a href="../../free/study-tools/"><span aria-hidden="true">📚</span> Study skills</a> <a href="../../free/exam-forms/"><span aria-hidden="true">📋</span> Exam &amp; job forms</a> <a href="../../free/quiz-exam-tools/"><span aria-hidden="true">✅</span> Quiz &amp; exams</a> <a href="../../free/printables/"><span aria-hidden="true">🖨️</span> Free printables</a></p>
     <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
   </nav>
   <!-- related:end -->
   <script src="../../shared/edu.js"></script>
   <script src="strings.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

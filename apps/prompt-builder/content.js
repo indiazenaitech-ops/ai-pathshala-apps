@@ -1898,4 +1898,106 @@ window.APP_CONTENT.ur = {
     }
   }
 };
-
+/* Outside India, in English (app.js calls this once with EDU): other templates, readers, formats and answer languages. Words that Americans and Britons spell differently are left out,
+   and "resume" or "CV" follows the country. */
+window.APP_CONTENT_WORLD = function (EDU) {
+  var R = EDU.region, us = R.tag === 'en-US', cv = /^(US|CA|PH|AU|PR|BS|LR)$/.test(R.c) ? 'resume' : 'CV', CV = cv === 'CV' ? 'CV' : 'Resume';
+  var cur = R.s, money = cur + (/[A-Za-z.]$/.test(cur) ? ' ' : '') + EDU.sample(16000).toLocaleString('en-US');
+  /* the languages most people ask for; the country's own language stands right after English */
+  var L = { es: 'Spanish (Español)', fr: 'French (Français)', de: 'German (Deutsch)', pt: 'Portuguese (Português)', it: 'Italian (Italiano)', nl: 'Dutch (Nederlands)', pl: 'Polish (Polski)', tr: 'Turkish (Türkçe)', ru: 'Russian (Русский)', uk: 'Ukrainian (Українська)',
+    ar: 'Arabic (العربية)', zh: 'Chinese, simplified (简体中文)', zht: 'Chinese, traditional (繁體中文)', ja: 'Japanese (日本語)', ko: 'Korean (한국어)', id: 'Indonesian (Bahasa Indonesia)', ms: 'Malay (Bahasa Melayu)', fil: 'Filipino (Tagalog)', vi: 'Vietnamese (Tiếng Việt)', th: 'Thai (ไทย)',
+    sv: 'Swedish (Svenska)', no: 'Norwegian (Norsk)', da: 'Danish (Dansk)', fi: 'Finnish (Suomi)', el: 'Greek (Ελληνικά)', cs: 'Czech (Čeština)', ro: 'Romanian (Română)', hu: 'Hungarian (Magyar)', he: 'Hebrew (עברית)', sw: 'Swahili (Kiswahili)',
+    hi: 'Hindi (हिन्दी)', bn: 'Bengali (বাংলা)', ur: 'Urdu (اردو)', pa: 'Punjabi (ਪੰਜਾਬੀ)', gu: 'Gujarati (ગુજરાતી)', ta: 'Tamil (தமிழ்)', te: 'Telugu (తెలుగు)', mr: 'Marathi (मराठी)', ml: 'Malayalam (മലയാളം)', kn: 'Kannada (ಕನ್ನಡ)', or: 'Odia (ଓଡ଼ିଆ)', ne: 'Nepali (नेपाली)', si: 'Sinhala (සිංහල)' };
+  var HOME = { US: 'es', CA: 'fr', DE: 'de', AT: 'de', CH: 'de fr it', LU: 'fr de', FR: 'fr', BE: 'nl fr', NL: 'nl', IT: 'it', PT: 'pt', BR: 'pt', MZ: 'pt', PL: 'pl', TR: 'tr', RU: 'ru', KZ: 'ru', UA: 'uk', SE: 'sv', NO: 'no', DK: 'da', FI: 'fi sv', GR: 'el', CY: 'el', CZ: 'cs', RO: 'ro', MD: 'ro', HU: 'hu', IL: 'he ar',
+    AE: 'ar', SA: 'ar', QA: 'ar', KW: 'ar', OM: 'ar', BH: 'ar', JO: 'ar', LB: 'ar fr', EG: 'ar', MA: 'ar fr', TN: 'ar fr', DZ: 'ar fr', SN: 'fr', CI: 'fr', CM: 'fr', RW: 'fr', CN: 'zh', SG: 'zh ms ta', HK: 'zht', TW: 'zht', JP: 'ja', KR: 'ko', ID: 'id', MY: 'ms zh ta', BN: 'ms', PH: 'fil', VN: 'vi', TH: 'th',
+    KE: 'sw', TZ: 'sw', UG: 'sw', PK: 'ur pa', BD: 'bn', NP: 'ne', LK: 'si ta', ES: 'es', MX: 'es', AR: 'es', CL: 'es', CO: 'es', PE: 'es', EC: 'es', UY: 'es', PY: 'es', BO: 'es', VE: 'es', CR: 'es', PA: 'es', GT: 'es', DO: 'es', SV: 'es', HN: 'es', NI: 'es' };
+  var langs = [us ? ['en-us', 'English (American spelling)', 'English with American spelling'] : ['en-gb', 'English (British spelling)', 'English with British spelling'], us ? ['en-gb', 'English (British spelling)', 'English with British spelling'] : ['en-us', 'English (American spelling)', 'English with American spelling']];
+  (HOME[R.c] || '').split(' ').concat(Object.keys(L)).forEach(function (c) { if (L[c] && !langs.some(function (x) { return x[0] === c; })) langs.push([c, L[c], L[c].replace(/ \(.*/, '')]); });
+  return {
+    first: 'email',
+    own: langs[0][0],
+    langs: langs,
+    /* id, name in the list, words in the prompt */
+    aud: [['me', 'Just me', 'only me'], ['general', 'Everyone', 'general readers'], ['customers', 'Customers', 'customers'], ['colleagues', 'Colleagues', 'colleagues at work'], ['boss', 'A manager', 'a busy manager'], ['hiring', 'People who hire', 'recruiters and hiring managers'], ['beginners', 'Beginners', 'beginners who know nothing about this yet'], ['experts', 'Experts', 'people who know this field well'],
+      ['c1_5', 'Children, about 6 to 10', 'children, about 6 to 10 years old'], ['c6_8', 'Children, about 11 to 13', 'children, about 11 to 13 years old'], ['c9_10', 'Teenagers, about 14 to 17', 'teenagers, about 14 to 17 years old'], ['ug', 'College and university students', 'college and university students'], ['teachers', 'Teachers', 'teachers'], ['parents', 'Parents', 'parents']],
+    fmt: [['list', 'List of points', 'Format: Give the answer as a list of short, clear points.'], ['table', 'Table', 'Format: Give the answer as a table with clear column headings.'], ['steps', 'Step by step', 'Format: Explain step by step, using numbered steps with short headings.'], ['paragraph', 'Paragraphs', 'Format: Write in short, clear paragraphs.'],
+      ['email', 'Email', 'Format: Write it as an email with a subject line, a greeting, a short message and a sign-off.'], ['letter', 'Letter', 'Format: Write it as a letter with a greeting, two or three short paragraphs and a sign-off.'], ['post', 'Social media post', 'Format: Write it as a social media post: a strong first line, short lines after it, and at most 3 hashtags.'],
+      ['quiz', 'Quiz with answers', 'Format: Make it a quiz. Give each question four options (A to D), and put the answers with a one-line reason at the end.'], ['code', 'Code', 'Format: Give the code in one block that I can copy, then explain it in a few short points.']],
+    asm: {
+      role: 'You are {x}.', task: 'Task: {x}', context: 'Background: {x}', aud: 'Audience: {x}. Use words and examples that fit.',
+      tone: 'Tone: {x}.', tonev: { friendly: 'friendly and warm', formal: 'professional and polite', encouraging: 'encouraging and positive', simple: 'simple and clear', fun: 'fun and lively', neutral: 'neutral and balanced' },
+      len: { vshort: 'Length: very short, about 100 words.', short: 'Length: short, about 150 to 250 words.', medium: 'Length: medium, about 300 to 500 words.', long: 'Length: detailed and complete, but without filler.' },
+      lang: 'Language: Write the whole answer in {x}.', rules: 'Follow these rules:', example: 'Here is an example of the style I want:',
+      ask: 'If any important detail is missing, first ask me up to 3 short questions, then answer.', unsure: 'If you are not sure about a fact, say so clearly instead of guessing.'
+    },
+    chips: [
+      { label: 'Simple words', text: 'Use simple words, and explain any difficult word in brackets.' },
+      { label: 'To the point', text: 'Get to the point: no long introduction, and nothing said twice.' },
+      { label: 'Only my facts', text: 'Use only the facts I gave you. Do not add names, numbers or dates.' },
+      { label: 'Real examples', text: 'Give a real-life example for every main point.' },
+      { label: '3 versions', text: 'Give me 3 different versions to choose from.' },
+      { label: 'No buzzwords', text: 'Do not use buzzwords, empty phrases or exclamation marks.' },
+      { label: 'Sources', text: 'List sources I can check myself, and say which facts I should double-check.' },
+      { label: 'Next steps', text: 'End with the 3 most important next steps.' }
+    ],
+    list: [
+      { id: 'email', icon: '✉️', aud: 'colleagues', fmt: 'email', tone: 'formal', len: 'vshort' },
+      { id: 'resume', icon: '📄', aud: 'hiring', fmt: 'list', tone: 'formal', len: 'vshort' },
+      { id: 'cover', icon: '🖋️', aud: 'hiring', fmt: 'letter', tone: 'formal', len: 'short' },
+      { id: 'interview', icon: '💼', aud: 'me', fmt: 'paragraph', tone: 'encouraging', len: 'short' },
+      { id: 'summary', icon: '📝', aud: 'general', fmt: 'list', tone: 'simple', len: 'short' },
+      { id: 'feedback', icon: '🔎', aud: 'me', fmt: 'list', tone: 'encouraging', len: 'medium' },
+      { id: 'notes', icon: '🗒️', aud: 'colleagues', fmt: 'table', tone: 'neutral', len: 'short' },
+      { id: 'post', icon: '📣', aud: 'customers', fmt: 'post', tone: 'friendly', len: 'vshort' },
+      { id: 'product', icon: '🛍️', aud: 'customers', fmt: 'paragraph', tone: 'friendly', len: 'short' },
+      { id: 'ideas', icon: '🧠', aud: 'me', fmt: 'table', tone: 'fun', len: 'medium' },
+      { id: 'compare', icon: '⚖️', aud: 'me', fmt: 'table', tone: 'neutral', len: 'medium' },
+      { id: 'trip', icon: '🧳', aud: 'me', fmt: 'table', tone: 'friendly', len: 'long' },
+      { id: 'meals', icon: '🍲', aud: 'me', fmt: 'table', tone: 'simple', len: 'medium' },
+      { id: 'explain', icon: '💡', aud: 'beginners', fmt: 'paragraph', tone: 'simple', len: 'short' },
+      { id: 'study', icon: '🗓️', aud: 'me', fmt: 'table', tone: 'encouraging', len: 'medium' },
+      { id: 'quiz', icon: '❓', aud: 'c9_10', fmt: 'quiz', tone: 'simple', len: 'medium' },
+      { id: 'lesson', icon: '📘', aud: 'teachers', fmt: 'steps', tone: 'friendly', len: 'long' },
+      { id: 'code', icon: '💻', aud: 'beginners', fmt: 'code', tone: 'simple', len: 'medium' }
+    ],
+    templates: {
+      email: { title: 'Write an email', desc: 'Short, polite and clear about what you need', role: 'a clear and polite business writer', task: 'Write an email to [who, e.g. a client] about [what, e.g. moving our meeting to Thursday].',
+        context: 'What the reader already knows: [background]. What I want them to do: [one thing, and by when].', cons: 'Start with a short subject line.\nSay the main point in the first two sentences.\nAsk for one clear action.\nDo not invent names, dates or promises.', ex: '' },
+      resume: { title: CV + ' bullet points', desc: 'Turn what you did into strong lines', role: 'an experienced career coach who helps people write a strong ' + cv, task: 'Turn my notes below into 5 bullet points for the job of [job title] on my ' + cv + '.',
+        context: 'The job I am applying for: [job title, or paste the job ad]. My notes about what I did and what changed because of it: [your notes]', cons: 'Start every bullet with a strong verb.\nShow a result with a number where my notes give one.\nUse only facts from my notes. Ask me for a number if one is missing.\nKeep each bullet to one or two lines.',
+        ex: 'Cut the average reply time to customers from 2 days to 4 hours by sorting requests by topic.' },
+      cover: { title: 'Cover letter', desc: 'One page that fits the job ad', role: 'a career coach who writes short, honest cover letters', task: 'Write a cover letter for the job of [job title] at [company].',
+        context: 'The job ad: [paste it here]. About me: [your experience in a few lines]. Why I want this job: [your reason]', cons: 'Link two things from my experience to two things the job ad asks for.\nUse only facts I gave you.\nNo empty phrases such as “I am a hard worker”.\nEnd by saying that I would like to talk about the job.', ex: '' },
+      interview: { title: 'Interview practice', desc: 'A mock interview, one question at a time', role: 'a friendly interviewer for the job of [job title]', task: 'Help me prepare for a job interview. Ask me one question at a time, wait for my answer, then give me feedback.',
+        context: 'The job: [paste the job ad]. My experience: [a few lines]. What worries me most: [e.g. talking about a gap in my work history]', cons: 'Ask 8 questions in total, from easy to difficult.\nAfter each answer, tell me one strength and one thing to improve.\nAt the end, give a short summary and 3 tips.\nDo not ask for my real name, phone number or address.', ex: '' },
+      summary: { title: 'Summary of a text', desc: 'The key points of something long', role: 'a careful editor who finds the main points quickly', task: 'Write a summary of the text below.', context: 'I need it for [what, e.g. a meeting tomorrow]. The text: [paste it here]',
+        cons: 'Start with the main message in one sentence.\nThen give at most 7 key points.\nKeep important names, dates and numbers.\nDo not add anything that is not in the text.', ex: '' },
+      feedback: { title: 'Feedback on my text', desc: 'Kind, honest and easy to use', role: 'a kind and honest writing coach', task: 'Give me feedback on the text below. Do not rewrite it.', context: 'It is a [what, e.g. blog post, essay or speech] for [who will read it]. The text: [paste it here]',
+        cons: 'Start with 2 things that work well.\nThen give 3 specific ways to improve it, each with an example sentence.\nPoint out sentences that are hard to follow.\nList spelling and grammar mistakes separately.', ex: '' },
+      notes: { title: 'Meeting notes', desc: 'Decisions, tasks and dates in order', role: 'a careful assistant who writes clear meeting notes', task: 'Turn my rough notes below into clean meeting notes.', context: 'Meeting: [topic and date]. People who were there: [first names or roles]. My rough notes: [paste them here]',
+        cons: 'Put the decisions first.\nThen make a table of tasks: what, who, by when.\nWrite “not decided” where my notes do not say who or when.\nEnd with the open questions.', ex: '' },
+      post: { title: 'Social media post', desc: 'For a shop, a club or yourself', role: 'a social media writer for small businesses and clubs', task: 'Write a post for [Instagram, Facebook or LinkedIn] about [news, offer or event].', context: 'We are [who you are and where]. The post is for [who should see it]. What people should do next: [e.g. book a table, sign up, visit the page]',
+        cons: 'Make the first line interesting enough to stop scrolling.\nOne idea per post.\nAt most 3 hashtags and 2 emojis.\nDo not promise anything I did not write.', ex: '' },
+      product: { title: 'Product description', desc: 'For an online shop or a small ad', role: 'a writer for online shops who describes things honestly', task: 'Write a product description for [product].', context: 'What it is made of, size and weight: [details]. Who it is for: [e.g. new parents]. What people often ask before they buy: [questions]',
+        cons: 'Start with what the buyer gets out of it.\nThen list the 5 most important facts.\nUse only details I gave you.\nAdd a title of at most 60 characters.', ex: '' },
+      ideas: { title: 'Brainstorm ideas', desc: 'Many ideas first, then the good ones', role: 'a creative partner with practical ideas', task: 'Give me 12 ideas for [what, e.g. a birthday party for a 9-year-old].', context: 'What I already have or tried: [details]. My limits: [time, place, budget]',
+        cons: 'Mix safe, simple and unusual ideas.\nOne line per idea, with what it costs and how long it takes.\nMark your top 3 and say why.\nDo not repeat an idea in other words.', ex: '' },
+      compare: { title: 'Compare options', desc: 'Pros and cons before you decide', role: 'a neutral adviser who helps people decide', task: 'Compare [option A] and [option B] for me.', context: 'What I need it for: [use]. What matters most to me: [e.g. price, how long it lasts, easy to use]. My budget: [amount]',
+        cons: 'Give the same facts for each option, side by side.\nList 3 pros and 3 cons for each one.\nSay for whom each option is the better choice.\nMark prices and facts that may have changed, so I can check them.', ex: '' },
+      trip: { title: 'Trip plan', desc: 'Day by day, within your budget', role: 'an experienced travel planner', task: 'Plan a trip of [4] days to [place] for [2 people].', context: 'We travel in [month] by [car, train or plane]. Budget without travel: about [' + money + ']. We like [food, museums, nature]. We do not like [crowds, early mornings].',
+        cons: 'Give a plan for the morning, afternoon and evening of each day.\nKeep the places of one day close to each other.\nAdd one idea for a rainy day.\nMark opening hours and prices as “please check”.', ex: '' },
+      meals: { title: 'Weekly meal plan', desc: 'With one shopping list', role: 'a home cook who plans simple, tasty meals', task: 'Make a meal plan for [7 dinners] for [4 people].', context: 'We eat: [e.g. everything, vegetarian, no nuts]. Time to cook on a weekday: [30 minutes]. Already in the kitchen: [what you have]',
+        cons: 'Use what I already have first.\nUse the rest of one meal in another one.\nFinish with one shopping list, sorted by type of food.\nDo not repeat a main dish.', ex: '' },
+      explain: { title: 'Explain it simply', desc: 'A hard topic in plain words', role: 'a patient teacher who explains difficult ideas in simple words', task: 'Explain [topic, e.g. how a vaccine works] in simple words.', context: 'I am hearing about this for the first time. I want to understand it well enough to explain it to a friend.',
+        cons: 'Start with a one-line answer.\nGive one example from everyday life.\nExplain every technical word.\nEnd with one question that checks if I understood.', ex: 'Friction is the force that slows things down when two surfaces rub against each other. That is why a ball rolling on grass slowly stops.' },
+      study: { title: 'Study plan', desc: 'A realistic week before a test', role: 'a study coach who helps students make realistic plans', task: 'Make a study plan for my test in [subject] on [date].', context: 'Topics in the test: [list]. The topics I find hardest: [list]. Hours I can study: [e.g. 1 hour on school days, 2 hours on Saturday]',
+        cons: 'Start with the hardest topics.\nPlan short breaks, and one free day each week.\nInclude practice questions and not only reading.\nKeep the last day for going over everything once more.', ex: '' },
+      quiz: { title: 'Quiz with answers', desc: '10 questions on any topic', role: 'a careful writer of fair quiz questions', task: 'Write a quiz with 10 questions about [topic].', context: 'It is for [who, e.g. a class of 14-year-olds or a pub quiz]. They already know [what].',
+        cons: 'Mix the difficulty: 4 easy, 4 medium and 2 hard questions.\nEach question has exactly one correct answer.\nDo not use “all of the above” or “none of the above”.\nGive the answers with a one-line reason at the end.', ex: '' },
+      lesson: { title: 'Lesson plan', desc: 'With timing, activity and check', role: 'an experienced teacher who plans active lessons', task: 'Make a plan for a [45-minute] lesson on [topic].', context: 'Subject and age of the students: [subject, age]. Number of students: [25]. What we have in the room: [e.g. a screen, paper and pens]. What they already know: [what]',
+        cons: 'Show the time for each part.\nInclude one activity in pairs or small groups.\nGive an easier and a harder version of the main task.\nEnd with 3 quick questions that show what they learned.', ex: '' },
+      code: { title: 'Help with code', desc: 'Write it, fix it or explain it', role: 'a patient senior programmer', task: 'Help me with this [language, e.g. Python] code: [write it, find the mistake or explain it].', context: 'What it should do: [goal]. What happens now: [error message or wrong result]. The code: [paste it here, without passwords or keys]',
+        cons: 'Say in one sentence what the problem is.\nChange as little of my code as possible.\nExplain every change in one line.\nTell me how to test that it works.', ex: '' }
+    }
+  };
+};

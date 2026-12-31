@@ -433,3 +433,13 @@ window.APP_STRINGS = {
     how_h: "استعمال کا طریقہ اور مشورے"
   }
 };
+/* outside India (see AGENTS.md) */
+window.APP_WORLD = {
+  "app_title": "Compound Interest Calculator",
+  "intro": "See what savings become with a starting amount, monthly deposits and compound interest, year by year.",
+  "what_l": "Your savings plan",
+  "gain": "Interest",
+  "bad": "Enter an amount, a rate up to 50% and a time from 1 to 50 whole years.",
+  "tip5": "Before you start, ask how long the money is locked, what it costs to take it out early and how much tax is due on the interest.",
+  "desc": "See savings grow with a starting amount, monthly deposits and daily, monthly or yearly compounding. Compare up to three interest rates."
+};

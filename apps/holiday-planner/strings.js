@@ -493,3 +493,26 @@ window.APP_STRINGS = {
     how_h: "استعمال کا طریقہ اور مشورے"
   }
 };
+/* outside India (see AGENTS.md) */
+window.APP_WORLD = {
+  "app_title": "PTO & Annual Leave Planner",
+  "intro": "Choose your country and your leave days. The planner finds the days that turn public holidays into the longest breaks.",
+  "wk_label": "Weekend",
+  "lv_l": "Leave days you can take",
+  "best_h": "Best days to take off",
+  "free_h": "Long weekends without leave",
+  "none_f": "None with these holidays.",
+  "hol_h": "Your holidays",
+  "hol_n": "Tick the days that your employer gives.",
+  "res_h": "More days that some people get",
+  "add_h": "Add a day of your own",
+  "n_name": "Name of the day",
+  "n_date": "Date",
+  "bank": "Employers and regions differ. Check your own list before you book.",
+  "tip1": "First choose your country, then tick the holidays you really get.",
+  "tip3": "For many long weekends choose 4 days as the shortest break, for real trips 9 days or more.",
+  "tip4": "Add days of your own as well, such as a local holiday or a day your company closes.",
+  "k_hol": "Holiday",
+  "k_lv": "Leave day",
+  "desc": "Find the best days to take off in 2027 and 2028: public holidays by country, long weekends, a year calendar and a calendar file."
+};

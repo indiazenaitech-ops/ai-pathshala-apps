@@ -17,7 +17,7 @@ const FORMS = [
   { id: 'fresher-resume', icon: '👔', color: '--c5', word: 1, note: 'wnote2', app: 'resume-builder', more: ['passport-photo-sheet', 'pdf-compress-convert'], guide: 'resume-format-for-freshers' }
 ];
 const BY_ID = Object.fromEntries(FORMS.map(f => [f.id, f]));
-const ON_HUBS = ['for-teachers', 'for-office', 'for-shops', 'for-home', 'document-makers', 'teacher-tools', 'business-tools', 'all-tools'];
+const ON_HUBS = ['for-teachers', 'for-office', 'for-shops', 'for-home', 'printables', 'document-makers', 'teacher-tools', 'business-tools', 'all-tools'];
 const pathOf = (id, l) => (l === 'en' ? '' : l + '/') + 'forms/' + (id ? id + '/' : '');
 const at = f => IDS.indexOf(f.id), name = (f, l) => T[l].f[at(f)][0];
 const ofApp = slug => FORMS.filter(f => f.app === slug || f.more.includes(slug));

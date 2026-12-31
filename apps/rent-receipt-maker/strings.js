@@ -460,9 +460,68 @@
     wa_head: { en: 'Rent receipts {from} to {to}', hi: 'किराया रसीदें {from} से {to}', bn: 'ভাড়ার রসিদ {from} থেকে {to}', mr: 'भाडे पावत्या {from} ते {to}', gu: 'ભાડાની રસીદો {from} થી {to}', pa: 'ਕਿਰਾਇਆ ਰਸੀਦਾਂ {from} ਤੋਂ {to}', or: 'ଭଡ଼ା ରସିଦ {from} ରୁ {to}', ta: 'வாடகை ரசீதுகள் {from} முதல் {to} வரை', te: 'అద్దె రసీదులు {from} నుంచి {to}', kn: 'ಬಾಡಿಗೆ ರಸೀದಿಗಳು {from} ರಿಂದ {to}', ml: 'വാടക രസീതുകൾ {from} മുതൽ {to} വരെ', ur: 'کرایہ رسیدیں {from} سے {to}' }
   });
 
+  /* ---------------- outside India only: weeks, late fee, part payment, other ways to pay, paper ---------------- */
+  add({
+    x_intro: { en: 'Make rent receipts for a whole year in one go, for every month or every week: rent changes, late fees, part payments, balance and the amount in words. Print 3 on a page or save them as PDF.', hi: 'पूरे साल की किराया रसीदें एक साथ बनाएँ, हर महीने या हर हफ़्ते की: किराये में बदलाव, लेट फ़ीस, आंशिक भुगतान, बकाया और शब्दों में रकम। एक पेज पर 3 छापें या PDF सेव करें।', bn: 'সারা বছরের ভাড়ার রসিদ একসঙ্গে বানান, প্রতি মাসের বা প্রতি সপ্তাহের: ভাড়া বদল, লেট ফি, আংশিক পেমেন্ট, বাকি আর কথায় অঙ্ক। এক পাতায় 3টি ছাপুন বা PDF সেভ করুন।', mr: 'पूर्ण वर्षाच्या भाडे पावत्या एकदम बनवा, दर महिन्याच्या किंवा दर आठवड्याच्या: भाड्यातील बदल, उशीर शुल्क, आंशिक रक्कम, बाकी आणि अक्षरी रक्कम. एका पानावर 3 छापा किंवा PDF जतन करा.', gu: 'આખા વર્ષની ભાડાની રસીદો એકસાથે બનાવો, દર મહિનાની કે દર અઠવાડિયાની: ભાડામાં ફેરફાર, લેટ ફી, આંશિક ચુકવણી, બાકી અને શબ્દોમાં રકમ. એક પાના પર 3 છાપો અથવા PDF સાચવો.', pa: 'ਪੂਰੇ ਸਾਲ ਦੀਆਂ ਕਿਰਾਇਆ ਰਸੀਦਾਂ ਇੱਕੋ ਵਾਰ ਬਣਾਓ, ਹਰ ਮਹੀਨੇ ਜਾਂ ਹਰ ਹਫ਼ਤੇ ਦੀਆਂ: ਕਿਰਾਏ ਵਿੱਚ ਬਦਲਾਅ, ਲੇਟ ਫ਼ੀਸ, ਅੰਸ਼ਕ ਭੁਗਤਾਨ, ਬਕਾਇਆ ਅਤੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਰਕਮ। ਇੱਕ ਪੰਨੇ ਉੱਤੇ 3 ਛਾਪੋ ਜਾਂ PDF ਸੇਵ ਕਰੋ।', or: 'ସାରା ବର୍ଷର ଭଡ଼ା ରସିଦ ଏକାଥରକେ ତିଆରି କରନ୍ତୁ, ପ୍ରତି ମାସର କିମ୍ବା ପ୍ରତି ସପ୍ତାହର: ଭଡ଼ା ବଦଳ, ଲେଟ୍ ଫି, ଆଂଶିକ ପୈଠ, ବାକି ଏବଂ ଶବ୍ଦରେ ଟଙ୍କା। ଗୋଟିଏ ପୃଷ୍ଠାରେ 3ଟି ଛାପନ୍ତୁ କିମ୍ବା PDF ସେଭ୍ କରନ୍ତୁ।', ta: 'ஒரு வருட வாடகை ரசீதுகளை ஒரே நேரத்தில் உருவாக்குங்கள், மாதம் அல்லது வாரம் தோறும்: வாடகை மாற்றம், தாமதக் கட்டணம், பகுதித் தொகை, பாக்கி, எழுத்தில் தொகை. ஒரு பக்கத்தில் 3 அச்சிடுங்கள் அல்லது PDF ஆகச் சேமியுங்கள்.', te: 'ఏడాది మొత్తం అద్దె రసీదులు ఒకేసారి తయారు చేయండి, ప్రతి నెలకు లేదా ప్రతి వారానికి: అద్దె మార్పు, ఆలస్య రుసుము, పాక్షిక చెల్లింపు, బాకీ, అక్షరాలలో మొత్తం. ఒక పేజీలో 3 ముద్రించండి లేదా PDF గా సేవ్ చేయండి.', kn: 'ಇಡೀ ವರ್ಷದ ಬಾಡಿಗೆ ರಸೀದಿಗಳನ್ನು ಒಮ್ಮೆಗೇ ಮಾಡಿ, ಪ್ರತಿ ತಿಂಗಳು ಅಥವಾ ಪ್ರತಿ ವಾರಕ್ಕೆ: ಬಾಡಿಗೆ ಬದಲಾವಣೆ, ತಡ ಶುಲ್ಕ, ಭಾಗಶಃ ಪಾವತಿ, ಬಾಕಿ ಮತ್ತು ಅಕ್ಷರಗಳಲ್ಲಿ ಮೊತ್ತ. ಒಂದು ಪುಟದಲ್ಲಿ 3 ಮುದ್ರಿಸಿ ಅಥವಾ PDF ಉಳಿಸಿ.', ml: 'ഒരു വർഷത്തെ വാടക രസീതുകൾ ഒറ്റയടിക്ക് ഉണ്ടാക്കൂ, ഓരോ മാസത്തിനും അല്ലെങ്കിൽ ഓരോ ആഴ്ചയ്ക്കും: വാടക മാറ്റം, ലേറ്റ് ഫീസ്, ഭാഗിക തുക, ബാക്കി, അക്ഷരത്തിൽ തുക. ഒരു പേജിൽ 3 പ്രിന്റ് ചെയ്യൂ അല്ലെങ്കിൽ PDF ആയി സേവ് ചെയ്യൂ.', ur: 'پورے سال کی کرایہ رسیدیں ایک ساتھ بنائیں، ہر مہینے یا ہر ہفتے کی: کرائے میں تبدیلی، لیٹ فیس، جزوی ادائیگی، بقایا اور لفظوں میں رقم۔ ایک صفحے پر 3 چھاپیں یا PDF محفوظ کریں۔' },
+    x_every: { en: 'Rent is paid', hi: 'किराया कब दिया जाता है', bn: 'ভাড়া দেওয়া হয়', mr: 'भाडे कधी दिले जाते', gu: 'ભાડું ક્યારે અપાય છે', pa: 'ਕਿਰਾਇਆ ਕਦੋਂ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ', or: 'ଭଡ଼ା କେବେ ଦିଆଯାଏ', ta: 'வாடகை செலுத்துவது', te: 'అద్దె ఎప్పుడు చెల్లిస్తారు', kn: 'ಬಾಡಿಗೆ ಯಾವಾಗ ಕೊಡುತ್ತಾರೆ', ml: 'വാടക നൽകുന്നത്', ur: 'کرایہ کب دیا جاتا ہے' },
+    x_m: { en: 'Every month', hi: 'हर महीने', bn: 'প্রতি মাসে', mr: 'दर महिन्याला', gu: 'દર મહિને', pa: 'ਹਰ ਮਹੀਨੇ', or: 'ପ୍ରତି ମାସ', ta: 'மாதம் தோறும்', te: 'ప్రతి నెల', kn: 'ಪ್ರತಿ ತಿಂಗಳು', ml: 'എല്ലാ മാസവും', ur: 'ہر مہینے' },
+    x_w4: { en: 'Every 4 weeks', hi: 'हर 4 हफ़्ते', bn: 'প্রতি 4 সপ্তাহে', mr: 'दर 4 आठवड्यांनी', gu: 'દર 4 અઠવાડિયે', pa: 'ਹਰ 4 ਹਫ਼ਤੇ', or: 'ପ୍ରତି 4 ସପ୍ତାହ', ta: '4 வாரத்துக்கு ஒருமுறை', te: 'ప్రతి 4 వారాలు', kn: 'ಪ್ರತಿ 4 ವಾರ', ml: 'ഓരോ 4 ആഴ്ചയും', ur: 'ہر 4 ہفتے' },
+    x_w2: { en: 'Every 2 weeks', hi: 'हर 2 हफ़्ते', bn: 'প্রতি 2 সপ্তাহে', mr: 'दर 2 आठवड्यांनी', gu: 'દર 2 અઠવાડિયે', pa: 'ਹਰ 2 ਹਫ਼ਤੇ', or: 'ପ୍ରତି 2 ସପ୍ତାହ', ta: '2 வாரத்துக்கு ஒருமுறை', te: 'ప్రతి 2 వారాలు', kn: 'ಪ್ರತಿ 2 ವಾರ', ml: 'ഓരോ 2 ആഴ്ചയും', ur: 'ہر 2 ہفتے' },
+    x_w1: { en: 'Every week', hi: 'हर हफ़्ते', bn: 'প্রতি সপ্তাহে', mr: 'दर आठवड्याला', gu: 'દર અઠવાડિયે', pa: 'ਹਰ ਹਫ਼ਤੇ', or: 'ପ୍ରତି ସପ୍ତାହ', ta: 'வாரம் தோறும்', te: 'ప్రతి వారం', kn: 'ಪ್ರತಿ ವಾರ', ml: 'എല്ലാ ആഴ്ചയും', ur: 'ہر ہفتے' },
+    x_start: { en: 'First day of the first period', hi: 'पहली अवधि का पहला दिन', bn: 'প্রথম মেয়াদের প্রথম দিন', mr: 'पहिल्या कालावधीचा पहिला दिवस', gu: 'પહેલા સમયગાળાનો પહેલો દિવસ', pa: 'ਪਹਿਲੀ ਮਿਆਦ ਦਾ ਪਹਿਲਾ ਦਿਨ', or: 'ପ୍ରଥମ ଅବଧିର ପ୍ରଥମ ଦିନ', ta: 'முதல் காலத்தின் முதல் நாள்', te: 'మొదటి కాలం మొదటి రోజు', kn: 'ಮೊದಲ ಅವಧಿಯ ಮೊದಲ ದಿನ', ml: 'ആദ്യ കാലയളവിന്റെ ആദ്യ ദിവസം', ur: 'پہلی مدت کا پہلا دن' },
+    x_count: { en: 'Number of receipts', hi: 'रसीदों की गिनती', bn: 'রসিদের সংখ্যা', mr: 'पावत्यांची संख्या', gu: 'રસીદોની સંખ્યા', pa: 'ਰਸੀਦਾਂ ਦੀ ਗਿਣਤੀ', or: 'ରସିଦ ସଂଖ୍ୟା', ta: 'ரசீதுகளின் எண்ணிக்கை', te: 'రసీదుల సంఖ్య', kn: 'ರಸೀದಿಗಳ ಸಂಖ್ಯೆ', ml: 'രസീതുകളുടെ എണ്ണം', ur: 'رسیدوں کی تعداد' },
+    x_rent: { en: 'Rent for each period (₹)', hi: 'हर अवधि का किराया (₹)', bn: 'প্রতি মেয়াদের ভাড়া (₹)', mr: 'प्रत्येक कालावधीचे भाडे (₹)', gu: 'દરેક સમયગાળાનું ભાડું (₹)', pa: 'ਹਰ ਮਿਆਦ ਦਾ ਕਿਰਾਇਆ (₹)', or: 'ପ୍ରତି ଅବଧିର ଭଡ଼ା (₹)', ta: 'ஒவ்வொரு கால வாடகை (₹)', te: 'ప్రతి కాలానికి అద్దె (₹)', kn: 'ಪ್ರತಿ ಅವಧಿಯ ಬಾಡಿಗೆ (₹)', ml: 'ഓരോ കാലയളവിലെയും വാടക (₹)', ur: 'ہر مدت کا کرایہ (₹)' },
+    x_add: { en: 'Add a late fee or part payment', hi: 'लेट फ़ीस या आंशिक भुगतान जोड़ें', bn: 'লেট ফি বা আংশিক পেমেন্ট যোগ করুন', mr: 'उशीर शुल्क किंवा आंशिक रक्कम जोडा', gu: 'લેટ ફી કે આંશિક ચુકવણી ઉમેરો', pa: 'ਲੇਟ ਫ਼ੀਸ ਜਾਂ ਅੰਸ਼ਕ ਭੁਗਤਾਨ ਜੋੜੋ', or: 'ଲେଟ୍ ଫି କିମ୍ବା ଆଂଶିକ ପୈଠ ଯୋଡ଼ନ୍ତୁ', ta: 'தாமதக் கட்டணம் அல்லது பகுதித் தொகை சேர்க்கவும்', te: 'ఆలస్య రుసుము లేదా పాక్షిక చెల్లింపు చేర్చండి', kn: 'ತಡ ಶುಲ್ಕ ಅಥವಾ ಭಾಗಶಃ ಪಾವತಿ ಸೇರಿಸಿ', ml: 'ലേറ്റ് ഫീസോ ഭാഗിക തുകയോ ചേർക്കൂ', ur: 'لیٹ فیس یا جزوی ادائیگی شامل کریں' },
+    x_hint: { en: 'Leave the amount paid empty when everything was paid. Otherwise the receipt shows the balance.', hi: 'पूरा भुगतान हुआ हो तो दी गई रकम खाली छोड़ें। नहीं तो रसीद पर बकाया दिखेगा।', bn: 'সব টাকা দেওয়া হলে দেওয়া টাকার ঘর খালি রাখুন। না হলে রসিদে বাকি দেখা যাবে।', mr: 'पूर्ण रक्कम दिली असेल तर दिलेली रक्कम रिकामी ठेवा. नाहीतर पावतीवर बाकी दिसेल.', gu: 'બધું ચૂકવાયું હોય તો ચૂકવેલી રકમ ખાલી રાખો. નહીંતર રસીદ પર બાકી દેખાશે.', pa: 'ਪੂਰਾ ਭੁਗਤਾਨ ਹੋਇਆ ਹੋਵੇ ਤਾਂ ਦਿੱਤੀ ਰਕਮ ਖਾਲੀ ਛੱਡੋ। ਨਹੀਂ ਤਾਂ ਰਸੀਦ ਉੱਤੇ ਬਕਾਇਆ ਦਿਸੇਗਾ।', or: 'ସବୁ ଦିଆଯାଇଥିଲେ ଦିଆଯାଇଥିବା ଟଙ୍କା ଖାଲି ରଖନ୍ତୁ। ନହେଲେ ରସିଦରେ ବାକି ଦେଖାଯିବ।', ta: 'முழுவதும் செலுத்தியிருந்தால் செலுத்திய தொகையைக் காலியாக விடுங்கள். இல்லையெனில் ரசீதில் பாக்கி தெரியும்.', te: 'మొత్తం చెల్లిస్తే చెల్లించిన మొత్తాన్ని ఖాళీగా ఉంచండి. లేకపోతే రసీదులో బాకీ కనిపిస్తుంది.', kn: 'ಪೂರ್ತಿ ಕೊಟ್ಟಿದ್ದರೆ ಕೊಟ್ಟ ಮೊತ್ತವನ್ನು ಖಾಲಿ ಬಿಡಿ. ಇಲ್ಲದಿದ್ದರೆ ರಸೀದಿಯಲ್ಲಿ ಬಾಕಿ ಕಾಣುತ್ತದೆ.', ml: 'മുഴുവനും നൽകിയെങ്കിൽ നൽകിയ തുക ഒഴിച്ചിടൂ. അല്ലെങ്കിൽ രസീതിൽ ബാക്കി കാണിക്കും.', ur: 'پوری ادائیگی ہو چکی ہو تو دی گئی رقم خالی چھوڑیں۔ ورنہ رسید پر بقایا دکھے گا۔' },
+    x_for: { en: 'Receipt for', hi: 'किस अवधि की रसीद', bn: 'কোন রসিদ', mr: 'कोणती पावती', gu: 'કઈ રસીદ', pa: 'ਕਿਹੜੀ ਰਸੀਦ', or: 'କେଉଁ ରସିଦ', ta: 'எந்த ரசீது', te: 'ఏ రసీదు', kn: 'ಯಾವ ರಸೀದಿ', ml: 'ഏത് രസീത്', ur: 'کون سی رسید' },
+    x_late: { en: 'Late fee', hi: 'लेट फ़ीस', bn: 'লেট ফি', mr: 'उशीर शुल्क', gu: 'લેટ ફી', pa: 'ਲੇਟ ਫ਼ੀਸ', or: 'ଲେଟ୍ ଫି', ta: 'தாமதக் கட்டணம்', te: 'ఆలస్య రుసుము', kn: 'ತಡ ಶುಲ್ಕ', ml: 'ലേറ്റ് ഫീസ്', ur: 'لیٹ فیس' },
+    x_paid: { en: 'Amount paid', hi: 'दी गई रकम', bn: 'দেওয়া টাকা', mr: 'दिलेली रक्कम', gu: 'ચૂકવેલી રકમ', pa: 'ਦਿੱਤੀ ਰਕਮ', or: 'ଦିଆଯାଇଥିବା ଟଙ୍କା', ta: 'செலுத்திய தொகை', te: 'చెల్లించిన మొత్తం', kn: 'ಕೊಟ್ಟ ಮೊತ್ತ', ml: 'നൽകിയ തുക', ur: 'دی گئی رقم' },
+    x_rent1: { en: 'Rent', hi: 'किराया', bn: 'ভাড়া', mr: 'भाडे', gu: 'ભાડું', pa: 'ਕਿਰਾਇਆ', or: 'ଭଡ଼ା', ta: 'வாடகை', te: 'అద్దె', kn: 'ಬಾಡಿಗೆ', ml: 'വാടക', ur: 'کرایہ' },
+    x_bal: { en: 'Balance due', hi: 'बकाया', bn: 'বাকি', mr: 'बाकी', gu: 'બાકી', pa: 'ਬਕਾਇਆ', or: 'ବାକି', ta: 'பாக்கி', te: 'బాకీ', kn: 'ಬಾಕಿ', ml: 'ബാക്കി', ur: 'بقایا' },
+    x_credit: { en: 'Paid in advance', hi: 'ज़्यादा दिया (एडवांस)', bn: 'আগাম দেওয়া', mr: 'आगाऊ दिले', gu: 'આગોતરું ચૂકવેલું', pa: 'ਪੇਸ਼ਗੀ ਦਿੱਤਾ', or: 'ଅଗ୍ରିମ ଦିଆଯାଇଛି', ta: 'முன்பணம்', te: 'ముందుగా చెల్లించినది', kn: 'ಮುಂಗಡ ಕೊಟ್ಟದ್ದು', ml: 'മുൻകൂർ നൽകിയത്', ur: 'پیشگی دیا گیا' },
+    x_ref: { en: 'Payment reference (optional)', hi: 'भुगतान का रेफ़रेंस नंबर (वैकल्पिक)', bn: 'পেমেন্টের রেফারেন্স নম্বর (ঐচ্ছিক)', mr: 'पेमेंटचा संदर्भ क्रमांक (ऐच्छिक)', gu: 'ચુકવણીનો સંદર્ભ નંબર (વૈકલ્પિક)', pa: 'ਭੁਗਤਾਨ ਦਾ ਹਵਾਲਾ ਨੰਬਰ (ਵਿਕਲਪਿਕ)', or: 'ପୈଠର ସନ୍ଦର୍ଭ ନମ୍ବର (ଇଚ୍ଛାଧୀନ)', ta: 'பணம் செலுத்திய குறிப்பு எண் (விருப்பம்)', te: 'చెల్లింపు రిఫరెన్స్ నంబర్ (ఐచ్ఛికం)', kn: 'ಪಾವತಿಯ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ)', ml: 'പണമടച്ചതിന്റെ റഫറൻസ് നമ്പർ (ഐച്ഛികം)', ur: 'ادائیگی کا حوالہ نمبر (اختیاری)' },
+    mode_card: { en: 'Card', hi: 'कार्ड', bn: 'কার্ড', mr: 'कार्ड', gu: 'કાર્ડ', pa: 'ਕਾਰਡ', or: 'କାର୍ଡ', ta: 'அட்டை', te: 'కార్డు', kn: 'ಕಾರ್ಡ್', ml: 'കാർഡ്', ur: 'کارڈ' },
+    mode_app: { en: 'Payment app', hi: 'पेमेंट ऐप', bn: 'পেমেন্ট অ্যাপ', mr: 'पेमेंट ॲप', gu: 'પેમેન્ટ ઍપ', pa: 'ਪੇਮੈਂਟ ਐਪ', or: 'ପେମେଣ୍ଟ ଆପ୍', ta: 'பணச் செயலி', te: 'పేమెంట్ యాప్', kn: 'ಪಾವತಿ ಆ್ಯಪ್', ml: 'പേയ്മെന്റ് ആപ്പ്', ur: 'پیمنٹ ایپ' },
+    mode_mo: { en: 'Money order', hi: 'मनी ऑर्डर', bn: 'মানি অর্ডার', mr: 'मनी ऑर्डर', gu: 'મની ઓર્ડર', pa: 'ਮਨੀ ਆਰਡਰ', or: 'ମନି ଅର୍ଡର', ta: 'மணி ஆர்டர்', te: 'మనీ ఆర్డర్', kn: 'ಮನಿ ಆರ್ಡರ್', ml: 'മണി ഓർഡർ', ur: 'منی آرڈر' },
+    x_paper: { en: 'Paper size', hi: 'काग़ज़ का साइज़', bn: 'কাগজের মাপ', mr: 'कागदाचा आकार', gu: 'કાગળનું માપ', pa: 'ਕਾਗਜ਼ ਦਾ ਆਕਾਰ', or: 'କାଗଜର ଆକାର', ta: 'தாள் அளவு', te: 'కాగితం పరిమాణం', kn: 'ಕಾಗದದ ಗಾತ್ರ', ml: 'പേപ്പറിന്റെ വലുപ്പം', ur: 'کاغذ کا سائز' },
+    r_body_p: { en: 'Received from {tenant} the sum of {amt} ({words}) for the rent of {addr} for {month}.', hi: '{tenant} से {addr} के किराये ({month}) के {amt} ({words}) सधन्यवाद प्राप्त हुए।', bn: '{tenant}-এর কাছ থেকে {addr}-এর ভাড়া ({month}) বাবদ {amt} ({words}) ধন্যবাদের সঙ্গে পাওয়া গেল।', mr: '{tenant} यांच्याकडून {addr} चे भाडे ({month}) म्हणून {amt} ({words}) आभारासह मिळाले.', gu: '{tenant} પાસેથી {addr} ના ભાડા ({month}) પેટે {amt} ({words}) આભાર સાથે મળ્યા.', pa: '{tenant} ਤੋਂ {addr} ਦੇ ਕਿਰਾਏ ({month}) ਵਜੋਂ {amt} ({words}) ਧੰਨਵਾਦ ਸਹਿਤ ਪ੍ਰਾਪਤ ਹੋਏ।', or: '{tenant}ଙ୍କ ଠାରୁ {addr} ର ଭଡ଼ା ({month}) ବାବଦ {amt} ({words}) ଧନ୍ୟବାଦ ସହ ମିଳିଲା।', ta: '{tenant} அவர்களிடமிருந்து {addr} வாடகையாக ({month}) {amt} ({words}) நன்றியுடன் பெறப்பட்டது.', te: '{tenant} నుండి {addr} అద్దె ({month}) కింద {amt} ({words}) ధన్యవాదాలతో అందింది.', kn: '{tenant} ಅವರಿಂದ {addr} ಬಾಡಿಗೆ ({month}) ಬಾಬ್ತು {amt} ({words}) ಧನ್ಯವಾದಗಳೊಂದಿಗೆ ಸ್ವೀಕರಿಸಲಾಗಿದೆ.', ml: '{tenant} എന്നയാളിൽ നിന്ന് {addr} വാടകയായി ({month}) {amt} ({words}) നന്ദിയോടെ കൈപ്പറ്റി.', ur: '{tenant} سے {addr} کے کرایے ({month}) کے {amt} ({words}) شکریہ کے ساتھ وصول ہوئے۔' }
+  });
+
   /* ---- end of strings ---- */
   var out = {};
   LANGS.forEach(function (c) { out[c] = {}; });
   Object.keys(S).forEach(function (k) { LANGS.forEach(function (c) { out[c][k] = S[k][c]; }); });
   window.APP_STRINGS = out;
 })();
+/* outside India (see AGENTS.md): English texts that are different there; world.js puts in the example address of the country and "check" for the United States */
+window.APP_WORLD = {
+  "app_title": "Rent Receipt Maker",
+  "intro": "Make rent receipts for a whole year in one go, for every month or every week: rent changes, late fees, part payments, balance and the amount in words. Print 3 on a page or save them as PDF.",
+  "s_tenant": "Emma Baker",
+  "s_landlord": "Daniel Fisher",
+  "s_org": "Market Street Apartments",
+  "s_address": "Flat 4, 12 Market Street",
+  "address": "Address of the rented home",
+  "org": "Company or property manager on top (optional)",
+  "saved_sets": "Saved tenants",
+  "sec_period": "Period and rent",
+  "change_hint": "Did the rent go up or down? Add a change: every receipt from then on has the new rent.",
+  "rent_ph": "Amount",
+  "rent_zero": "Type a rent above 0 to make the receipts.",
+  "months_skipped": "Receipts left out because nothing was paid: {n}.",
+  "cheque_no": "Cheque number (first receipt)",
+  "cheque_series": "The next receipts use the next cheque numbers (+1 each)",
+  "rdate_last": "Last day of the month",
+  "per3": "3 per page",
+  "per1": "1 per page",
+  "sum_total": "Total received",
+  "copy_sum": "Copy as text",
+  "print_hint": "In the print dialog choose \"Save as PDF\" as the printer to get a PDF file. Choose the same paper size as here and scale 100%.",
+  "r_sign": "Signature of landlord or agent",
+  "r_title": "RENT RECEIPT",
+  "tip1": "Choose the first and the last month, type the rent once, and all receipts appear, numbered, dated and with the amount in words. Rent by the week? Choose \"Every week\", \"Every 2 weeks\" or \"Every 4 weeks\".",
+  "tip2": "Did the rent go up in, say, July? Use \"Add a rent change\", so the receipts and the total match what was really paid.",
+  "tip3": "A late fee, or only part of the rent? Add it for that month, and the receipt shows the rent, the fee, the amount paid and the balance.",
+  "tip4": "Landlords and property managers: save the details of each tenant, then pick a tenant from the list, print and sign. Cut along the dotted lines when 3 are on a page.",
+  "tip5": "What a rent receipt must say is not the same everywhere. Read your lease, or ask your local housing office, and add what is missing by hand."
+};

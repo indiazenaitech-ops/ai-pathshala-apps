@@ -93,7 +93,7 @@
 
   /* which tune: calm for thinking, play for a round with family or friends, brisk for quick hands; every other tool: calm. The place in the list gives each game its own key and pace */
   var MOOD = { calm: 'chess sudoku solitaire word-search picture-logic brain-puzzles tile-pairs memory-match four-baskets pen-paper-games indian-board-games rangoli-blocks rangoli-maker colouring-book',
-    play: 'ludo snakes-ladders chowka-bara carrom party-games raja-mantri truth-dare name-place-animal-thing hand-cricket team-race team-bingo team-activities same-wave secret-words find-the-spy team-survival talk-and-fix',
+    play: 'ludo snakes-ladders chowka-bara carrom party-games raja-mantri truth-dare name-place-animal-thing hand-cricket team-race team-bingo team-activities same-wave secret-words find-the-spy team-survival talk-and-fix flip-coin-roll-dice',
     brisk: 'fruit-merge bangle-sort bee-garden kirana-shelves kite-tangle mithai-match' };
   function choose(slug, abroad) { for (var k in MOOD) { var i = MOOD[k].split(' ').indexOf(slug); if (i >= 0) return { id: (abroad ? 'w-' : 'in-') + k, turn: i % 5 }; } return { id: (abroad ? 'w-' : 'in-') + 'calm', turn: 0 }; }
 

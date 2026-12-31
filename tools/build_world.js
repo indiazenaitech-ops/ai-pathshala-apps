@@ -13,7 +13,7 @@ if (bad.length) { console.error('world: ' + bad.join('; ')); process.exit(1); }
 function startPage(o) {
 const up = o.up, list = apps.filter(a => !(o.less || []).includes(a.slug));
 const n = B.roundCount(list.length) + '+', fill = s => s.replace(/\{name\}/g, W.NAME).replace(/\{full\}/g, W.FULL).replace(/\{n\}/g, n).replace(/\{c\}/g, LIST.length), T = JSON.parse(json(W.T), (k, v) => typeof v === 'string' && !/^(c_look|c_ok|c_guess|found)$/.test(k) ? fill(v) : v); if (o.faq) T.faq = T.faq.map((x, i) => o.faq[i] || x);
-const all = list.map(a => ({ a, name: world(a.slug).app_title || a.title.en, desc: W.DESC[a.slug] || a.desc.en, k: (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)).join(' ') }));
+const all = list.map(a => ({ a, name: world(a.slug).app_title || a.title.en, desc: W.DESC[a.slug] || a.desc.en, k: W.tagsOf(a).join(' ') }));
 const groups = W.CATS.map(c => ({ hub: H.HUBS.find(h => h.kind === 'cat' && h.cat === c), list: all.filter(x => x.a.category === c) })).filter(g => g.list.length);
 const url = o.url, title = T.title, desc = B.short(T.desc), img = o.img;
 const card = x => `<li><a class="hub-app art" data-cat="${x.a.category}" data-art="${x.a.slug}" data-k="${esc(x.k)}" href="${up}apps/${x.a.slug}/">${B.ic3d(x.a, up, 'ic')}<span class="tx"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;

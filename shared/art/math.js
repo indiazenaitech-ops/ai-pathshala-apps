@@ -78,3 +78,15 @@ EDU_ART.add({
     ['1', '5', '6'].forEach(function (d, i) { g.text(d, -.5 + i * .5, .66, .44, { hi: 1, a: f * (n > i ? 1 : n === i ? g.ease((s[1] - .4) * 3) : 0) }); });
   }
 });
+EDU_ART.add({
+  'hcf-lcm-factors': function (g) {
+    /* a factor tree that grows: 12 = 2 x 6, 6 = 2 x 3. The prime numbers at the ends are round and shine one after another */
+    var s = g.loop(8) * 8, out = 1 - g.ease((s - 7.2) / .7), one = g.ease((s - .5) / .7), two = g.ease((s - 1.4) / .7), top = 1;
+    var branch = function (x1, y1, x2, y2, u) { if (u > 0) g.line(x1, y1, g.mix(x1, x2, u), g.mix(y1, y2, u), { w: .045, a: .75 * out }); };
+    var prime = function (n, x, y, u, k) { if (u < .6) return; var a = g.ease((u - .6) / .4) * out, p = Math.max(0, Math.sin((s - 2.2 - k * .55) * 3.2)), on = s > 2.2 + k * .55 && s < 7.2 ? p : 0; g.disc(x, y, .2 + on * .035, { a: .12 * a }).ring(x, y, .2 + on * .035, { hi: 1, w: .045, a: a }).text(n, x, y, .27, { hi: 1, a: a }); };
+    branch(-.2, -.5, -.55, -.2, one); branch(-.08, -.5, .22, -.17, one); branch(.17, .17, -.1, .47, two); branch(.37, .17, .62, .47, two);
+    g.box(-.14, -.68, .62, .36, .1, { w: .045, fill: .12, a: top }).text('12', -.14, -.68, .3, { a: top });
+    if (one > .6) { var a = g.ease((one - .6) / .4) * out; g.box(.27, 0, .4, .34, .1, { w: .045, fill: .12, a: a }).text('6', .27, 0, .28, { a: a }); }
+    prime('2', -.68, 0, one, 0); prime('2', -.2, .68, two, 1); prime('3', .7, .68, two, 2);
+  }
+});

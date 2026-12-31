@@ -17,8 +17,12 @@
   };
 
   /* ---------------- samples ---------------- */
-  function C() { return (window.APP_CONTENT || {})[EDU.lang] || window.APP_CONTENT.en; }
+  /* abroad, in English: names, places, codes and prices as they look there (content.js, end) */
+  var W = EDU.abroad && window.APP_CONTENT_WORLD ? window.APP_CONTENT_WORLD(EDU) : null;
+  function abroad() { return W && EDU.lang === 'en' ? W : null; }
+  function C() { return abroad() || (window.APP_CONTENT || {})[EDU.lang] || window.APP_CONTENT.en; }
   function sampleJson() {
+    if (abroad()) return JSON.stringify(W.orders, null, 2);
     var c = C();
     var data = {
       status: 'ok', page: 1, total: 3,
@@ -36,8 +40,9 @@
   }
   function sampleCsv() {
     var c = C().contacts;
-    var phones = EDU.abroad ? ['05550100123', '5550100145', '+' + EDU.region.tel + ' 555 010 0178', '5550100179', '5550100190', '5550100199'] : ['09876543210', '9823012345', '+91 94440 12345', '9988776655', '9814012345', '9437012345'];
+    var phones = EDU.abroad ? [(EDU.region.tel === '1' ? '' : '0') + '5550100123', '5550100145', '+' + EDU.region.tel + ' 555 010 0178', '5550100179', '5550100190', '5550100199'] : ['09876543210', '9823012345', '+91 94440 12345', '9988776655', '9814012345', '9437012345'];
     var ages = ['34', '29', '41', '', '38', '45.5'], pins = ['600001', '682001', '226001', '440001', '143001', '751001'];
+    if (c.codes) pins = c.codes;
     var wa = ['true', 'false', 'TRUE', 'true', 'false', 'true'];
     var rows = [c.headers.slice()];
     for (var i = 0; i < 6; i++) rows.push([c.names[i], phones[i], ages[i], c.cities[i], pins[i], wa[i], i === 0 ? c.notes[0] : i === 3 ? c.notes[1] : '']);
@@ -270,6 +275,7 @@
     $('#mode-help').textContent = t('help_' + S.mode);
   }
   function switchMode(m, keepText) {
+    if (m !== 'fmt' && fromAddress()) try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch (e) { }
     S.mode = m; S.tab = null; S.path = undefined; S.page = 0; S.fmtMin = false;
     renderMode();
     if (!keepText) {
@@ -328,6 +334,9 @@
     if (r.kind === 'table') EDU.download(base + '.csv', EDU.csv.stringify([r.table.headers].concat(r.table.rows)), 'text/csv');
     else EDU.download(base + r.ext, r.text, r.ext === '.jsonl' ? 'application/x-ndjson' : 'application/json');
   });
+  /* apps/json-csv-converter/#json opens the part that checks and formats JSON */
+  function fromAddress() { return /^#json$/i.test(location.hash || ''); }
+  window.addEventListener('hashchange', function () { if (fromAddress() && S.mode !== 'fmt') switchMode('fmt'); });
   $('#reset').addEventListener('click', function () {
     if (!confirm(t('confirm_reset'))) return;
     store.remove('state');
@@ -342,6 +351,7 @@
   });
 
   /* ---------------- start ---------------- */
+  if (fromAddress()) S.mode = 'fmt';
   renderMode();
   if (S.inputs[S.mode]) { input.value = S.inputs[S.mode]; S.sample = false; }
   else { input.value = sampleFor(S.mode); S.sample = true; }

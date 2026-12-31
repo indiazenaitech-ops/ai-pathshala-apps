@@ -3,6 +3,7 @@
   'use strict';
   const H = window.HOLI, store = EDU.store('holiday-planner'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i);
   EDU.init({ slug: 'holiday-planner', title: 'app_title', waKey: 'shell_wa_tool' });
+  if (EDU.abroad) return window.HOLI_WORLD.start();        /* other countries' holidays: world.js */
   const str = (s, n) => String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n), int = (v, a, b, d) => { const n = Math.round(Number(v)); return v !== '' && v !== null && Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : d; };
   const s0 = store.get('s', null) || {}, ids = H.LIST.map((x) => x.id), S = { w: ['1', '2', '24'].includes(s0.w) ? s0.w : '2', leave: int(s0.leave, 0, 40, 5), min: [4, 5, 7, 9].includes(s0.min) ? s0.min : 4, on: Array.isArray(s0.on) ? ids.filter((i) => s0.on.includes(i)) : H.LIST.filter((x) => x.g).map((x) => x.id), own: (Array.isArray(s0.own) ? s0.own : []).filter((x) => x && str(x.name, 40) && H.num(x.d) >= 0).slice(0, 60).map((x) => ({ name: str(x.name, 40), d: x.d })) };
   const save = () => store.set('s', S), name = (i) => t('names').split('|')[i];

@@ -169,3 +169,12 @@ window.APP_CONTENT = {
     p12: 'شہر کا نام + 1234 بہت عام پیٹرن ہے۔ بارہ واقعی بے ترتیب حروف میں لاکھوں سال لگیں گے۔'
   } }
 };
+/* abroad, in English: the lessons that go with the pairs in data.js (PW_DATA.world) */
+window.APP_CONTENT_WORLD = {
+  lessons: {
+    p1: '“password123” is on every list of common passwords. Four random words are much harder to guess.',
+    p5: '12121990 is a date of birth. There are fewer than 40,000 days in a hundred years, so it is found at once. Eight random characters are much harder to guess.',
+    p8: 'A phone number has only digits, and many people know yours. Four random words are stronger.',
+    p12: 'A city name plus 1234 is a very common pattern. Twelve truly random characters would take far longer than a lifetime.'
+  }
+};

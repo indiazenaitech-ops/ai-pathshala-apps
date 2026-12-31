@@ -48,7 +48,7 @@ const DESC = {
   'home-materials': 'How much paint, tiles, bricks, cement and sand for your room, wall or slab, with cost and a shopping list.',
   'printable-calendar-maker': 'Print a month, a whole year on one page or 12 monthly pages on A4, with your own events, holidays and birthdays.',
   'private-diary': 'Daily diary with mood calendar and a real password lock. Stays on your device: no account, search, backup, print.',
-  'split-bill': 'Split trip, dinner and room expenses between friends: who paid, who owes, and the fewest payments to settle up.',
+  'split-bill': 'Work out the tip and what each person pays, split a restaurant bill dish by dish, or share the costs of a trip.',
   'four-baskets': 'Daily word game: sort 16 words into 4 groups of 4. A new puzzle every day and many levels. No ads, works offline.',
   'fruit-merge': 'Drop fruits, join two equal ones and grow from a berry to a watermelon. No ads, works offline.',
   'ludo': 'Classic Ludo for 2 to 4 players: pass-and-play with family or play the computer. No ads, works offline.',
@@ -69,7 +69,20 @@ const DESC = {
   'document-scanner': 'Phone photos of papers, notes and forms to a clean scanned PDF or JPG. Fixes tilt and shadows, no watermark, nothing uploaded.',
   'pdf-sign-fill': 'Sign, fill and stamp PDFs: drawn or typed signature, text, date, tick, stamp, form fields. Files never leave your device.',
   'stock-register': 'Stock list for small shops and stores: items, stock in and out, low-stock and expiry alerts, barcode scanner, reports, CSV and backup.',
-  'snakes-ladders': 'Play Snakes and Ladders with 2 to 4 players or the computer, also on the old Moksha Patam values board. Free, offline, no ads.'
+  'snakes-ladders': 'Play Snakes and Ladders with 2 to 4 players or the computer, also on the old Moksha Patam values board. Free, offline, no ads.',
+  'electricity-bill-calculator': 'See what any appliance costs to run: type your price per kWh and get the cost by the hour, day, month and year. Compare your whole home.',
+  'gst-calculator': 'Add tax to a price or take it out, with your own rate and its name. Also a quick invoice and a selling price with your profit.',
+  'holiday-planner': 'Find the best days to take off in 2027 and 2028: public holidays by country, long weekends, a year calendar and a calendar file.',
+  'json-csv-converter': 'Format and check JSON and see where the mistake is, or turn JSON into CSV and CSV into JSON. Files stay on your device.',
+  'land-area-converter': 'Square footage of rooms and land of any shape, in feet and inches, yards or meters. Acres, hectares and the price per square foot.',
+  'name-picker': 'Spin a wheel of names, yes or no, 1 to 10 or what to eat. Type your own entries, and make random teams from the same list.',
+  'omr-sheet-maker': 'Print bubble answer sheets with a student ID and your own sections, on Letter or A4. Print the key to check them, or practice on screen.',
+  'password-checker': 'Make strong random passwords or passphrases, and see how fast a password could be guessed. Nothing leaves your device.',
+  'prompt-builder': 'Write better prompts for any AI chat: emails, resumes, study plans, posts, code. Pick a template, fill in the form, copy.',
+  'rent-receipt-maker': 'Rent receipts for a whole year in one go, monthly or weekly, with late fees, part payments and the balance. Three on a page, or as PDF.',
+  'savings-growth': 'See savings grow with a starting amount, monthly deposits and daily, monthly or yearly compounding. Compare up to three interest rates.',
+  'size-finder': 'Ring and shoe sizes in US, UK and EU from a finger or a foot, on a screen set to real size, plus a chart to print and an online ruler.',
+  'visiting-card-maker': 'Design a business card with a logo and a QR code, front and back, and print ten on a Letter or A4 sheet or save it as a picture.',
 };
 /* the categories in the order of the start page */
 const CATS = ['everyday', 'business', 'games', 'team', 'study-skills', 'learn-ai', 'math', 'science', 'coding', 'data', 'languages', 'teacher-tools', 'marketing', 'digital-safety'];
@@ -102,4 +115,19 @@ const FAQ = { 1: ['Where do my files go?', 'Nowhere. The tools run in your brows
 const twin = p => { if (!OPEN) return null; if (p === '') return URL; const m = /^(apps|free)\/([a-z0-9-]+)\/$/.exec(p); return m && (m[1] === 'apps' ? !INDIA.has(m[2]) && !LESS.includes(m[2]) : HUBS.BY_ID[m[2]] && TOPICS.some(t => t.id === m[2])) ? URL + p : null; };
 /* the hreflang links of one of our pages: ours is the English page for India when the world site has the same page; that one is then the English page for everybody else */
 const alternates = (p, langs, url) => { const t = twin(p); return (t ? [['en', t], ['en-IN', url('en')], ...langs.filter(l => l !== 'en').map(l => [l, url(l)]), ['x-default', t]] : [...langs.map(l => [l, url(l)]), ['x-default', url('en')]]).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`); };
-module.exports = { twin, alternates, NAME, FULL, LINE, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, TOPICS, FAQ };
+/* search words abroad for tools whose own words (meta.json) are about India: used on the second site and on world/ instead of them */
+const TAGS = {
+  'gst-calculator': 'vat calculator|sales tax calculator|add vat|remove vat|reverse sales tax|price before tax|price including tax|tax calculator|gst calculator australia new zealand canada|margin calculator|markup|selling price|quick invoice',
+  'holiday-planner': 'pto planner|vacation planner|annual leave planner|public holidays 2027|bank holidays 2027|federal holidays 2027|statutory holidays 2027|long weekends 2027|days off|time off|paid leave|year calendar 2027',
+  'savings-growth': 'compound interest calculator|savings calculator|interest calculator|investment calculator|monthly deposit|apy|daily compounding|inflation|savings growth|future value',
+  'electricity-bill-calculator': 'electricity cost calculator|energy cost calculator|kwh calculator|watts to kwh|appliance running cost|electric bill calculator|power bill|ev charging cost|how much electricity does it use',
+  'land-area-converter': 'square footage calculator|acreage calculator|square feet calculator|sq ft to sq m|acres to hectares|lot size|room size|floor area|l-shape area|area converter|price per square foot',
+  'omr-sheet-maker': 'bubble sheet|bubble sheet maker|bubble answer sheet|answer sheet template|multiple choice answer sheet|test answer sheet|printable answer sheet|answer key|student id',
+  'rent-receipt-maker': 'rent receipt|rent receipt template|rental receipt|landlord receipt|tenant|proof of rent|late fee|security deposit receipt|printable rent receipt',
+  'size-finder': 'ring size|ring sizer|ring size chart|shoe size|shoe size chart|shoe size converter|us to eu shoe size|uk shoe size|online ruler|actual size ruler|bangle size',
+  'visiting-card-maker': 'business card|business card maker|business card template|printable business cards|qr code business card|vcard|contact card|avery 8371',
+  'prompt-builder': 'ai prompt generator|prompt generator|prompt builder|chatgpt prompts|gemini prompts|claude prompts|prompt template|email prompt|resume prompt|write a better prompt'
+};
+/* the search words of a tool outside India: its own list, or the English ones of meta.json */
+const tagsOf = a => (TAGS[a.slug] ? TAGS[a.slug].split('|') : (a.tags || []).filter(t => /^[\x20-\x7e]+$/.test(t)));
+module.exports = { TAGS, tagsOf, twin, alternates, NAME, FULL, LINE, DIR, INDIA, DESC, CATS, T, URL, OPEN, LESS, TITLES, TOPICS, FAQ };

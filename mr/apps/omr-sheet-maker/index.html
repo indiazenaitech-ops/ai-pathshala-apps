@@ -9,7 +9,8 @@
   <meta name="description" content="A4 OMR बबल शीट (5 ते 300 प्रश्न, NEET/JEE/SSC पॅटर्न) छापा, टायमरसह स्क्रीनवर सराव करा आणि निगेटिव्ह मार्किंगने गुण तपासा.">
   <meta name="edu-title-lang" content="mr">
   <link rel="canonical" href="https://apnipathshala.ai/mr/apps/omr-sheet-maker/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/omr-sheet-maker/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/omr-sheet-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/omr-sheet-maker/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/omr-sheet-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/omr-sheet-maker/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -66,17 +67,17 @@
     .sec-row input { width: 100%; min-width: 0; }
     .sec-rng { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .pv { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; overflow: hidden; }
-    .pv-in { width: 210mm; }
+    .pv-in { width: var(--pw, 210mm); }
     .pv .omr-page { margin: 0 auto 5mm; box-shadow: 0 0.5mm 3mm rgba(0,0,0,.25); }
 
     /* ---------- the paper sheet (millimetres, always black on white) ---------- */
-    .omr-page { width: 210mm; height: 297mm; background: #fff; color: #000; position: relative; overflow: hidden; direction: ltr;
+    .omr-page { width: var(--pw, 210mm); height: var(--ph, 297mm); background: #fff; color: #000; position: relative; overflow: hidden; direction: ltr;
       font-family: var(--font); line-height: 1.15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .omr-page i { font-style: normal; }
-    .omr-frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 210mm; overflow: hidden; }
+    .omr-frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--pw, 210mm); overflow: hidden; }
     .cm { position: absolute; width: 3.5mm; height: 3.5mm; background: #000; }
     .cm.tl { top: 4mm; left: 4mm; } .cm.tr { top: 4mm; right: 4mm; } .cm.bl { bottom: 4mm; left: 4mm; } .cm.br { bottom: 4mm; right: 4mm; }
-    .cut { position: absolute; left: 0; right: 0; top: 148.5mm; border-top: 0.3mm dashed #555; height: 0; font-size: 4mm; line-height: 0; padding-inline-start: 12mm; color: #555; }
+    .cut { position: absolute; left: 0; right: 0; top: calc(var(--ph, 297mm) / 2); border-top: 0.3mm dashed #555; height: 0; font-size: 4mm; line-height: 0; padding-inline-start: 12mm; color: #555; }
     .h-school { height: 7mm; line-height: 7mm; font-size: 4.6mm; font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .h-title { height: 6.5mm; display: flex; align-items: center; justify-content: center; gap: 3mm; font-size: 3.6mm; font-weight: 700; white-space: nowrap; overflow: hidden; }
     .h-title span { overflow: hidden; text-overflow: ellipsis; }
@@ -415,12 +416,13 @@
       <li><a href="../menu-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🍽️"><img src="../../../shared/img/app3d/menu-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>रेस्टॉरंट मेनू कार्ड मेकर</span></a></li>
       <li><a href="../passport-photo-sheet/"><span class="ic i3d" aria-hidden="true" data-emoji="🪪"><img src="../../../shared/img/app3d/passport-photo-sheet.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>पासपोर्ट फोटो शीट मेकर</span></a></li>
     </ul>
-    <p class="edu-related-hubs"><a href="../../free/study-tools/"><span aria-hidden="true">📚</span> अभ्यास कौशल्ये</a> <a href="../../free/quiz-exam-tools/"><span aria-hidden="true">✅</span> क्विझ आणि परीक्षा</a></p>
+    <p class="edu-related-hubs"><a href="../../free/study-tools/"><span aria-hidden="true">📚</span> अभ्यास कौशल्ये</a> <a href="../../free/exam-forms/"><span aria-hidden="true">📋</span> परीक्षा आणि नोकरी फॉर्म</a> <a href="../../free/quiz-exam-tools/"><span aria-hidden="true">✅</span> क्विझ आणि परीक्षा</a> <a href="../../free/printables/"><span aria-hidden="true">🖨️</span> प्रिंट करण्यासाठी</a></p>
     <a class="edu-related-all" href="../../" data-i18n="rel_all">सर्व मोफत टूल्स पाहा</a>
   </nav>
   <!-- related:end -->
   <script src="../../../apps/omr-sheet-maker/../../shared/edu.js"></script>
   <script src="../../../apps/omr-sheet-maker/strings.js"></script>
+  <script src="../../../apps/omr-sheet-maker/world.js"></script>
   <script src="../../../apps/omr-sheet-maker/app.js"></script>
 </body>
 </html>

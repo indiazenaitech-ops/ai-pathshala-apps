@@ -94,6 +94,7 @@
   function save() { store.set('state', st); }
 
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
+  if (EDU.abroad) return window.EBC_WORLD.start();        /* own price instead of state tariffs: world.js */
 
   /* ---------------- derived ---------------- */
   function auditRes() { return E.audit(st.items, st.days); }

@@ -26,3 +26,27 @@ window.APP_CONTENT = {
   ur: { names: ['نیہا کلکرنی', 'ارجن مہتا', 'سلمیٰ بیگم'], cities: ['پونے', 'جے پور', 'حیدرآباد'], items: ['چائے 250 گرام', 'کاپی', 'دودھ 1 لیٹر', 'اسکول بیگ', 'پنسل باکس', 'آم 1 کلو'],
     contacts: { headers: ['نام', 'فون', 'عمر', 'پتا.شہر', 'پتا.پن کوڈ', 'WhatsApp', 'نوٹ'], names: ['روی شنکر', 'پوجا نائر', 'عمران قریشی', 'لتا جوشی', 'گرپریت کور', 'انیتا داس'], cities: ['چنئی', 'کوچی', 'لکھنؤ', 'ناگپور', 'امرتسر', 'بھونیشور'], notes: ['شام 6 بجے کے بعد فون کریں', 'ساتویں جماعت کے طالب علم کے والدین'] } }
 };
+/* Outside India, in English (app.js calls this once with EDU): an order list and a contact list as they look in the visitor's country. Phone numbers are ones nobody has. */
+window.APP_CONTENT_WORLD = function (EDU) {
+  var R = {
+    US: [['Denver', '80202'], ['Austin', '78701'], ['Seattle', '98101'], ['Boston', '02108'], ['Chicago', '60601'], ['Portland', '97201'], 'zip'],
+    CA: [['Toronto', 'M5V 2T6'], ['Halifax', 'B3J 1S9'], ['Calgary', 'T2P 1J9'], ['Ottawa', 'K1P 1J1'], ['Vancouver', 'V6B 1A1'], ['Winnipeg', 'R3C 0A1'], 'postalcode'],
+    GB: [['Leeds', 'LS1'], ['Bristol', 'BS1'], ['Cardiff', 'CF10'], ['Edinburgh', 'EH1'], ['Norwich', 'NR1'], ['Belfast', 'BT1'], 'postcode'],
+    AU: [['Perth', '6000'], ['Hobart', '7000'], ['Darwin', '0800'], ['Adelaide', '5000'], ['Brisbane', '4000'], ['Canberra', '2600'], 'postcode'],
+    DE: [['Leipzig', '04109'], ['Bremen', '28195'], ['Hamburg', '20095'], ['Dresden', '01067'], ['Cologne', '50667'], ['Munich', '80331'], 'postcode'],
+    FR: [['Lyon', '69001'], ['Nantes', '44000'], ['Nice', '06000'], ['Lille', '59000'], ['Rennes', '35000'], ['Dijon', '21000'], 'postcode']
+  }, x = R[EDU.region.c] || [['Lisbon', '1100-148'], ['Toronto', 'M5V 2T6'], ['Nairobi', '00100'], ['Oslo', '0150'], ['Sydney', '2000'], ['Paris', '75001'], 'postcode'], code = x[6], tel = '+' + EDU.region.tel + ' 555 010 ', p = EDU.sample;
+  function place(i, bare) { var a = { city: x[i][0] }; if (!bare) a[code] = x[i][1]; return a; }
+  return {
+    orders: {
+      status: 'ok', page: 1, total: 3,
+      orders: [
+        { id: 5001, date: '2026-09-14', customer: { name: 'Emma Carter', phone: tel + '0123', address: place(0) }, items: [{ name: 'Tea, 20 bags', qty: 2, price: p(90) }, { name: 'Notebook', qty: 1, price: p(120) }], paid: true, coupon: null, tags: ['new', 'gift'] },
+        { id: 5002, date: '2026-09-15', customer: { name: 'Lucas Moreau', phone: tel + '0145', address: place(3) }, items: [{ name: 'Orange juice', qty: 5, price: p(70) }], paid: false, coupon: 'AUTUMN10', tags: [] },
+        { id: 5003, date: '2026-09-15', customer: { name: 'Amina Yusuf', phone: tel + '0178', address: place(2, true) }, items: [{ name: 'Backpack', qty: 1, price: p(900) }, { name: 'Pencils', qty: 3, price: p(30) }, { name: 'Lunch box', qty: 2, price: p(240) }], paid: true, coupon: null, tags: ['express'], 'delivery.slot': 'evening' }
+      ]
+    },
+    contacts: { headers: ['Name', 'Phone', 'Age', 'address.city', 'address.' + code, 'Newsletter', 'Notes'], names: ['Grace Miller', 'Noah Fischer', 'Imran Qureshi', 'Sofia Rossi', 'Daniel Kim', 'Chloe Martin'],
+      cities: [x[3][0], x[0][0], x[1][0], x[2][0], x[4][0], x[5][0]], codes: [x[3][1], x[0][1], x[1][1], x[2][1], x[4][1], x[5][1]], notes: ['Call after 6 pm', 'Likes to pay by card'] }
+  };
+};

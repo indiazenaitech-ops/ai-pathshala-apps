@@ -64,10 +64,16 @@ function related(app, apps, n) {
     return { a, score: Math.round(((a.category === app.category ? 3 : 0) + Math.min(shared, 12) + Math.min(named, 2) * 4) * 10), tie: hash(app.slug + '|' + a.slug) };
   }).sort((x, y) => y.score - x.score || x.tie - y.tie).slice(0, n || 6).map(x => x.a);
 }
+/* tools that have another name outside India (app_title in APP_WORLD, strings.js): the link carries it in data-w and shared/edu.js shows it to visitors abroad */
+const abroad = new Map();
+function nameAbroad(a) {
+  if (!abroad.has(a.slug)) { const w = {}; try { require('vm').runInNewContext(require('fs').readFileSync(require('path').join(__dirname, '..', 'apps', a.slug, 'strings.js'), 'utf8'), { window: w }, { timeout: 2000 }); } catch (e) { } abroad.set(a.slug, (w.APP_WORLD || {}).app_title); }
+  const n = abroad.get(a.slug); return typeof n === 'string' && n !== a.title.en ? n : '';
+}
 function relatedBlock(app, apps, lang) {
   const C = (DATA.common && (DATA.common[lang] || DATA.common.en)) || { rel_title: 'More free tools like this', rel_all: 'See all free tools' };
   const items = related(app, apps, 6).map(a =>
-    `      <li><a href="../${a.slug}/">${B.ic3d(a, lang === 'en' ? '../../' : '../../../', 'ic')}<span>${esc((a.title && a.title[lang]) || a.title.en)}</span></a></li>`);
+    `      <li><a href="../${a.slug}/">${B.ic3d(a, lang === 'en' ? '../../' : '../../../', 'ic')}<span${lang === 'en' && nameAbroad(a) ? ` data-w="${esc(nameAbroad(a))}"` : ''}>${esc((a.title && a.title[lang]) || a.title.en)}</span></a></li>`);
   if (!items.length) return '';
   /* the topic pages this tool is listed on: its category first, then the task pages (PDF tools, calculators ...) */
   const hubs = HUBS.hubsOf(app).map(h => `<a href="../../free/${h.id}/"><span aria-hidden="true">${h.icon}</span> ${esc(B.hubName(h, lang))}</a>`)

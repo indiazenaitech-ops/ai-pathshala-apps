@@ -9,7 +9,8 @@
   <meta name="description" content="ఉపకరణాల యూనిట్ ఆడిట్, 12 రాష్ట్రాలకు స్లాబ్ వారీ బిల్లు అంచనా, ఆదా కోచ్, మీటర్ మరియు సోలార్ లెక్క, 10వ తరగతి సైన్స్ మూల.">
   <meta name="edu-title-lang" content="te">
   <link rel="canonical" href="https://apnipathshala.ai/te/apps/electricity-bill-calculator/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/electricity-bill-calculator/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/electricity-bill-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/electricity-bill-calculator/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/electricity-bill-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/electricity-bill-calculator/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -174,6 +175,12 @@
       #print-area .pa-small { font-size: 9pt; color: #444; }
       #print-area .pa-blank td { height: 22pt; }
     }
+    /* outside India (world.js) */
+    #w-app > * + * { margin-top: 16px; } #w-app .w-price { padding-block: 12px; } .w-price .field { flex: 0 1 220px; } .w-price .eb-note { flex: 1 1 200px; font-size: .92rem; padding-bottom: 10px; } .w-price .btn { margin-top: 4px; } #w-app .eb-tbl th { text-align: start; } #w-app .eb-tbl th.v { text-align: end; }
+    @media (max-width: 899px) { #h-res { order: -1; } } @media (max-width: 560px) { .w-price .eb-in-row { flex-wrap: nowrap; } .w-price .field { flex: 0 0 132px; } .w-price .eb-note { flex: 1 1 0; padding-bottom: 0; align-self: center; font-size: .86rem; } }
+    #w-app .field select { width: 100%; min-height: 44px; } #w-app .eb-tbl td { padding-block: 6px; }
+    .w-ap { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.1fr) 40px; }
+    @media (max-width: 760px) { .ap-row.w-ap { grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; grid-template-areas: "name name u u del" "w q h d d"; align-items: center; } .w-ap .ap-d { grid-area: d; } .w-ap .ap-u { align-self: center; padding: 0; } .w-ap .ap-f { align-self: end; } }
     #print-btn, #reset-btn { margin-top: 12px; }
     /* a phone: the answer first, small, and the list that changes it right below */
     @media (max-width: 899px) {
@@ -189,7 +196,7 @@
     <p class="edu-intro" data-i18n="intro">ఏ ఉపకరణాలు ఎక్కువ కరెంటు తింటున్నాయో తెలుసుకోండి, నెల బిల్లును స్లాబ్‌ల వారీగా అంచనా వేయండి, LED, BLDC ఫ్యాన్ లేదా 24 °C వద్ద AC ఎంత ఆదా చేస్తుందో చూడండి.</p>
     <p class="eb-privacy no-print" data-edu-pane="how"><span aria-hidden="true">🔒</span><span data-i18n="privacy">లెక్కలన్నీ మీ పరికరంలోనే జరుగుతాయి. ఏదీ అప్‌లోడ్ కాదు, మరెక్కడా సేవ్ కాదు.</span></p>
 
-    <nav class="eb-tabs no-print" role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
+    <nav class="eb-tabs no-print" data-in role="tablist" id="tabs" data-i18n-aria-label="tabs_label">
       <button type="button" role="tab" id="tab-audit" data-tab="audit" aria-controls="p-audit"><span class="ic" aria-hidden="true">🔌</span><span data-i18n="tab_audit">ఉపకరణాలు</span></button>
       <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-controls="p-bill"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_bill">బిల్లు అంచనా</span></button>
       <button type="button" role="tab" id="tab-save" data-tab="save" aria-controls="p-save"><span class="ic" aria-hidden="true">🌱</span><span data-i18n="tab_save">ఆదా కోచ్</span></button>
@@ -198,7 +205,7 @@
     </nav>
 
     <!-- 1. Appliance audit -->
-    <section id="p-audit" role="tabpanel" aria-labelledby="tab-audit" class="eb-panel" hidden>
+    <section id="p-audit" data-in role="tabpanel" aria-labelledby="tab-audit" class="eb-panel" hidden>
       <div class="eb-two eb-audit">
         <div class="stack">
           <section class="card stack" data-edu-view="audit_title">
@@ -238,7 +245,7 @@
     </section>
 
     <!-- 2. Bill estimate -->
-    <section id="p-bill" role="tabpanel" aria-labelledby="tab-bill" class="eb-panel" hidden>
+    <section id="p-bill" data-in role="tabpanel" aria-labelledby="tab-bill" class="eb-panel" hidden>
       <div class="eb-two">
         <div class="stack">
           <section class="card stack">
@@ -292,7 +299,7 @@
     </section>
 
     <!-- 3. Savings coach -->
-    <section id="p-save" role="tabpanel" aria-labelledby="tab-save" class="eb-panel" hidden>
+    <section id="p-save" data-in role="tabpanel" aria-labelledby="tab-save" class="eb-panel" hidden>
       <div class="eb-two">
         <section class="card stack">
           <h2 class="mb0" data-i18n="save_title">ఇలా చేస్తే…</h2>
@@ -314,7 +321,7 @@
     </section>
 
     <!-- 4. Meter & solar -->
-    <section id="p-meter" role="tabpanel" aria-labelledby="tab-meter" class="eb-panel" hidden>
+    <section id="p-meter" data-in role="tabpanel" aria-labelledby="tab-meter" class="eb-panel" hidden>
       <div class="eb-two">
         <section class="card stack">
           <h2 class="mb0" data-i18n="meter_title">మీటర్ రీడింగ్</h2>
@@ -338,7 +345,7 @@
     </section>
 
     <!-- 5. Science corner -->
-    <section id="p-science" role="tabpanel" aria-labelledby="tab-science" class="eb-panel" hidden>
+    <section id="p-science" data-in role="tabpanel" aria-labelledby="tab-science" class="eb-panel" hidden>
       <section class="card">
         <h2 data-i18n="sci_title">సైన్స్ మూల (10వ తరగతి, విద్యుత్)</h2>
         <p class="eb-note" data-i18n="sci_hint">బిల్లులో వాడే అదే లెక్క, NCERT రాసినట్లు.</p>
@@ -379,7 +386,7 @@
     <details class="card no-print" data-edu-pane="how">
       <summary data-i18n="words_title">తెలుసుకోవాల్సిన పదాలు</summary>
       <ul>
-        <li data-i18n="word_unit">యూనిట్ (kWh): 1000 W ఉపకరణం ఒక గంటలో వాడే శక్తి. బిల్లు యూనిట్లను లెక్కిస్తుంది.</li><li data-i18n="word_watt">వాట్ (W): ఉపకరణం ఎంత వేగంగా శక్తి వాడుతుందో. 1 kW = 1000 W.</li><li data-i18n="word_slab">స్లాబ్: సొంత యూనిట్ రేటు ఉన్న యూనిట్ల శ్రేణి, ఉదా. 0–100 కు ₹3.</li><li data-i18n="word_tele">టెలిస్కోపిక్: ప్రతి స్లాబ్ విడిగా లెక్కించి కూడతారు. నాన్-టెలిస్కోపిక్: మొత్తాన్ని బట్టి ఒకే రేటు అన్ని యూనిట్లకు.</li><li data-i18n="word_load">మంజూరైన లోడ్: మీ కనెక్షన్‌కు ఆమోదించిన kW; ఫిక్స్‌డ్ ఛార్జీ తరచుగా దీని ఒక్కో kW కు.</li><li data-i18n="word_duty">విద్యుత్ సుంకం: ఛార్జీల శాతంగా కలిపే రాష్ట్ర పన్ను; ఇంధన సర్‌ఛార్జీ DISCOM మారుతున్న ఇంధన ఖర్చు కోసం.</li>
+        <li data-i18n="word_unit">యూనిట్ (kWh): 1000 W ఉపకరణం ఒక గంటలో వాడే శక్తి. బిల్లు యూనిట్లను లెక్కిస్తుంది.</li><li data-i18n="word_watt">వాట్ (W): ఉపకరణం ఎంత వేగంగా శక్తి వాడుతుందో. 1 kW = 1000 W.</li><li data-i18n="word_slab">స్లాబ్: సొంత యూనిట్ రేటు ఉన్న యూనిట్ల శ్రేణి, ఉదా. 0–100 కు ₹3.</li><li data-i18n="word_tele" data-in>టెలిస్కోపిక్: ప్రతి స్లాబ్ విడిగా లెక్కించి కూడతారు. నాన్-టెలిస్కోపిక్: మొత్తాన్ని బట్టి ఒకే రేటు అన్ని యూనిట్లకు.</li><li data-i18n="word_load">మంజూరైన లోడ్: మీ కనెక్షన్‌కు ఆమోదించిన kW; ఫిక్స్‌డ్ ఛార్జీ తరచుగా దీని ఒక్కో kW కు.</li><li data-i18n="word_duty">విద్యుత్ సుంకం: ఛార్జీల శాతంగా కలిపే రాష్ట్ర పన్ను; ఇంధన సర్‌ఛార్జీ DISCOM మారుతున్న ఇంధన ఖర్చు కోసం.</li>
       </ul>
     </details>
     <p class="muted small no-print" data-i18n="disclaimer" data-edu-pane="how">అంచనా మాత్రమే, బిల్లు కాదు. రేట్లు సుమారు నమూనాలు (అక్టోబర్ 2026), తరచుగా మారతాయి: ఎప్పుడూ మీ DISCOM బిల్లు చూడండి.</p>
@@ -416,6 +423,7 @@
   <script src="../../../apps/electricity-bill-calculator/../../shared/edu.js"></script>
   <script src="../../../apps/electricity-bill-calculator/strings.js"></script>
   <script src="../../../apps/electricity-bill-calculator/engine.js"></script>
+  <script src="../../../apps/electricity-bill-calculator/world.js"></script>
   <script src="../../../apps/electricity-bill-calculator/app.js"></script>
 </body>
 </html>

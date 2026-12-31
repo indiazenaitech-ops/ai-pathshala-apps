@@ -47,3 +47,16 @@ EDU_ART.add({
     var v = g.ease(u * 3 - .5), a = v * g.ease((1 - u) * 9); g.text(k[1], g.mix(kx, 0, v), g.mix(ky, -.5, v), g.mix(.2, .82, v), { hi: 1, a: a }); g.line(-.55, -.14, .55, -.14, { a: .4 });
   }
 });
+/* Word Unscrambler: four mixed-up letters fly one after the other into their places and make a word. */
+EDU_ART.add({
+  'word-unscrambler': function (g) {
+    var u = g.loop(8), L = 'STAR', FROM = [[.62, -.56, .3], [-.62, -.42, -.28], [.2, -.28, -.16], [-.22, -.58, .2]], i, back = g.ease((u - .88) / .12), all = g.ease((u - .56) * 9) * (1 - back);
+    for (i = 0; i < 4; i++) g.box(-.66 + i * .44, .46, .38, .46, .07, { a: .38, w: .03 });                       /* the four places */
+    for (i = 0; i < 4; i++) {
+      var k = g.ease((u - .06 - i * .11) / .13) * (1 - back), x = g.mix(FROM[i][0], -.66 + i * .44, k), y = g.mix(FROM[i][1] + .035 * Math.sin(g.t * 1.6 + i * 1.7) * (1 - k), .46, k) - .1 * Math.sin(k * Math.PI), on = k > .5;
+      g.at(x, y, FROM[i][2] * (1 - k), 1 + .06 * all, function () { g.box(0, 0, .38, .46, .07, { w: .045, fill: on ? .3 : .12, hi: on }).text(L[i], 0, .01, .34, { hi: on }); });
+    }
+    if (all > .02) for (i = 0; i < 5; i++) { var a = -2.6 + i * .52; g.line(Math.cos(a) * .3 * 2, .02 + Math.sin(a) * .16, Math.cos(a) * .3 * 2.35, .02 + Math.sin(a) * .34, { hi: 1, w: .035, a: all }); }
+    g.line(-.86, .84, g.mix(-.86, .86, all), .84, { hi: 1, w: .045, a: all });
+  }
+});

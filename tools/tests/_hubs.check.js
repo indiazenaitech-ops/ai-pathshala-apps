@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Check the navigation: the home page's tiles and search, and the topic pages (tools/build_hubs.js).
  *   node tools/tests/_hubs.check.js            every topic page in en, hi and ur + four of them in the other 9 languages
- *   node tools/tests/_hubs.check.js --all      every topic page in all 12 languages (336 pages, slower)
+ *   node tools/tests/_hubs.check.js --all      every topic page in all 12 languages (all topics x 12 pages, slower)
  * At phone width (390 px): the page loads with no errors, opens in its language (Urdu right to left), keeps its own
  * title, has a heading in the right script, does not scroll sideways, lists exactly the tools tools/hubs.js says, and
  * every link on it leads to a page that exists. Then: "search in this list", the language switch (opens that
@@ -13,6 +13,7 @@ const { chromium } = require('../node_modules/playwright-core');
 const ROOT = path.resolve(__dirname, '..', '..');
 const CHROME = require('../chrome-path')();
 const H = require('../hubs');
+const H8 = H.HUBS.filter(h => h.kind === 'task').length;
 const ALL = process.argv.includes('--all');
 const LANGS = ['en', 'hi', 'bn', 'mr', 'gu', 'pa', 'or', 'ta', 'te', 'kn', 'ml', 'ur'];
 const FULL = ['en', 'hi', 'ur'], SAMPLE = ['pdf-tools', 'for-students', 'typing-tools', 'all-tools'];
@@ -123,7 +124,7 @@ const exists = (base, href) => {
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, height: document.documentElement.scrollHeight, names: [...document.querySelectorAll('#browse .nt-tx b')].map(e => e.textContent.trim()) }));
     errs.forEach(e => errors.push(where + ': ' + e));
     check(s.lang === l, `${where}: language is ${s.lang}`);
-    check(s.who === 6 && s.tasks === 8 && s.cats === 14, `${where}: tiles ${s.who}/${s.tasks}/${s.cats}, expected 6/8/14`);
+    check(s.who === 6 && s.tasks === H8 && s.cats === 14, `${where}: tiles ${s.who}/${s.tasks}/${s.cats}, expected 6/${H8}/14`);
     check(s.cardsOnPage === 0, `${where}: ${s.cardsOnPage} tool cards on the page before any search (it should be navigation only)`);
     check(s.pop >= 6 && s.neu >= 4, `${where}: rows have ${s.pop} popular and ${s.neu} new tools`);
     check(s.sw <= s.cw + 1, `${where}: scrolls sideways at 390 px`);

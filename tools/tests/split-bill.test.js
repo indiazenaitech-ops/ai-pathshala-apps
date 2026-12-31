@@ -1,5 +1,5 @@
 /* Interaction test for Split Bill & Trip Expenses (run by tools/verify.js in en and hi). */
-module.exports = async function ({ page, expect, t }) {
+module.exports = async function ({ page, lang, expect, t }) {
   const settle = () => page.waitForTimeout(150);
   const nets = async () => page.$$eval('#balList .bal', els => els.map(e => ({ id: e.dataset.member, net: +e.dataset.net, name: e.querySelector('.bal-name').textContent })));
   const plan = async () => page.$$eval('#settleList .settle', els => els.map(e => ({ from: e.dataset.from, to: e.dataset.to, amt: +e.dataset.amt })));
@@ -108,4 +108,60 @@ module.exports = async function ({ page, expect, t }) {
   const after = await nets();
   expect(after.length === netsBefore.length + 1 && after[after.length - 1].net === 0, 'new member owes nothing for old bills');
   expect(after.slice(0, -1).every((x, i) => x.net === netsBefore[i]), 'old balances unchanged by a new member');
+
+
+  // 9. India has no tip calculator, no tip buttons, 5 % GST in a new bill, UPI and WhatsApp
+  const { BY } = require('../world/regions');
+  const visit = async (c) => {
+    const r = c && BY[c];
+    await page.evaluate((v) => {
+      Object.keys(localStorage).filter((k) => k.indexOf('edu.split-bill.') === 0).forEach((k) => localStorage.removeItem(k));
+      if (v) localStorage.setItem('edu.region', v); else localStorage.removeItem('edu.region');
+    }, r ? JSON.stringify({ c: r.c, n: r.n, cur: r.cur, s: r.s, d: r.d, tag: r.tag, tel: r.tel, k: r.k, p: r.p }) : '');
+    await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(600);
+  };
+  const txt = async (sel) => (await page.textContent(sel)).replace(/\s/g, '');
+  const openBill = async () => { await page.click('#btnAddExpense'); await page.click('#mode-items'); await settle(); };
+  await visit('');
+  expect(await page.$('#tipCard') === null, 'India: no tip calculator'); expect(await txt('#stTotal') === '₹11,149.50', 'India: the example adds up to ₹11,149.50');
+  await openBill(); expect(await page.inputValue('#exGst') === '5' && await page.inputValue('#exSc') === '0' && await page.$('#exTips') === null, 'India: 5 % GST, no tip buttons');
+  expect((await page.textContent('label[for="exSc"]')) === await page.evaluate((l) => window.APP_STRINGS[l].f_service, lang), 'India: service charge');
+  expect(await page.$$eval('#settleList a.btn-wa', (a) => a.length) > 0 && await page.$('.remind') === null && await page.isVisible('#memUpi'), 'India: WhatsApp reminders and UPI');
+
+  // 10. Abroad the tip calculator comes first: amount, tip, people, each pays
+  await visit('US');
+  expect(await page.$eval('main', (m) => { const c = m.querySelectorAll('.card'); return c[0].id; }) === 'tipCard', 'US: the tip calculator is the first card');
+  expect(await txt('#tpEach') === '$35.40' && await txt('#tpTip') === '$10.80' && await txt('#tpTotal') === '$70.80', 'US: $60, 18 %, 2 people is $35.40 each, got ' + await txt('#tpEach'));
+  expect(await page.$$eval('#tpChips .chip', (a) => a.map((x) => x.textContent).join(' ')) === '15% 18% 20% 25%', 'US: 15, 18, 20 and 25 %');
+  await page.fill('#tpBill', '84.50'); await page.click('#tpChips .chip[data-p="20"]'); await page.fill('#tpPeople', '1');
+  expect(await txt('#tpEach') === '$101.40' && await txt('#tpTip') === '$16.90' && await page.getAttribute('#tpChips .chip[data-p="20"]', 'aria-pressed') === 'true', 'US: one person, 20 % of $84.50 is $16.90');
+  await page.fill('#tpPeople', '3'); expect(await txt('#tpEach') === '$33.80', 'US: three people pay $33.80');
+  await page.check('#tpRound'); expect(await txt('#tpEach') === '$34' && await txt('#tpTotal') === '$102' && await txt('#tpTip') === '$17.50' && /20\.7/.test(await page.textContent('#tpNote')), 'US: rounded up to $34 each, the tip is then 20.7 %');
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500); expect(await txt('#tpEach') === '$34', 'US: the numbers are still there after a reload'); await page.uncheck('#tpRound');
+  await page.fill('#tpPct', '12.5'); expect(await txt('#tpTip') === '$10.56', 'US: a tip of your own, 12.5 % of $84.50 (cents rounded), got ' + await txt('#tpTip'));
+  await page.fill('#tpPct', '150'); expect((await page.textContent('#tpNote')).trim().length > 0 && await page.isDisabled('#tpCopy'), 'US: 150 % is refused with words');
+  await page.fill('#tpBill', ''); await page.fill('#tpPct', '18'); expect(await txt('#tpEach') === '$0', 'US: nothing typed is $0'); expect(await page.isDisabled('#tpCopy'), 'US: nothing to copy yet');
+  // each always covers the bill, and is never more than a cent per person too much
+  const off = await page.evaluate(() => { let w = ''; for (let i = 0; i < 4000 && !w; i++) { const b = Math.floor(Math.random() * 90000) + 1, p = Math.floor(Math.random() * 40), n = 1 + Math.floor(Math.random() * 12), r = SPLIT.tipCalc(b, p, n, false), u = SPLIT.tipCalc(b, p, n, true); if (r.total !== b + r.tip || r.each * n < r.total || r.each * n - r.total >= n || u.each % 100 || u.each * n !== b + u.tip || u.tip < r.tip) w = [b, p, n].join(); } return w; });
+  expect(!off, 'US: 4,000 random bills are covered to the cent: ' + off);
+  // the restaurant bill says tip, starts without tax, and has the same buttons
+  await openBill(); expect(await page.inputValue('#exGst') === '0', 'US: no tax until you type one'); await page.locator('#itemList .price').first().fill('50'); await page.click('#exTips .chip[data-p="20"]');
+  expect(await page.inputValue('#exSc') === '20' && /60/.test(await page.textContent('#billSum .tot')), 'US: 20 % tip on $50 makes $60');
+  if (lang === 'en') {
+    expect((await page.textContent('label[for="exSc"]')) === 'Tip %' && /Tip 20%/.test(await page.textContent('#billSum')), 'US: it is called a tip');
+    const all = await page.evaluate(() => [...document.querySelectorAll('#tipCard, .grp, .sb-layout, .help, .edu-intro, .privacy')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('[data-in]').forEach((x) => x.remove()); return c.textContent + [...c.querySelectorAll('[placeholder]')].map((x) => x.placeholder).join(' '); }).join(' '));
+    expect(!/service charge|UPI|GST|hisaab|paisa|hostel|₹|undefined/i.test(all), 'US: no word from India: ' + (/.{15}(service charge|UPI|GST|hisaab|paisa|hostel|₹|undefined).{15}/i.exec(all) || [''])[0]);
+  }
+  expect(await page.$$eval('.remind', (a) => a.length) > 0 && await page.isHidden('#btnWaSummary'), 'US: a reminder without WhatsApp');
+  await visit('GB'); expect(await page.$$eval('#tpChips .chip', (a) => a.map((x) => x.dataset.p).join(' ')) === '0 5 10 15 18 20 25' && await page.inputValue('#tpPct') === '10' && await txt('#tpEach') === '£33', 'UK: 10 % first, £33 each, got ' + await txt('#tpEach'));
+  expect(await page.$$eval('#settleList a.btn-wa', (a) => a.length) > 0, 'UK: WhatsApp reminders');
+  await visit('DE'); await page.click('#tpBill'); await page.keyboard.type('47,50'); expect(await page.inputValue('#tpBill') === '47.50' && await txt('#tpTip') === '€4.75', 'Germany: 47,50 typed with a comma is €47.50, got ' + await page.inputValue('#tpBill'));
+  await visit('JP'); expect(await page.inputValue('#tpPct') === '0' && await txt('#tpEach') === '¥2,400', 'Japan: no tip to start with, got ' + await txt('#tpEach')); await page.fill('#tpPeople', '7'); expect(!/\./.test(await txt('#tpEach')), 'Japan: whole yen, got ' + await txt('#tpEach'));
+  // a currency without small coins: every sum of a restaurant bill is whole, and the parts still add up
+  await openBill(); await page.locator('#itemList .price').first().fill('4703'); await page.fill('#exGst', '10'); await page.fill('#exSc', '0'); await settle();
+  const yen = await page.textContent('#billSum'); expect(!/\d\.\d/.test(yen) && /5,173/.test(yen), 'Japan: 4,703 yen and 10 % are 5,173 whole yen, got ' + yen.replace(/\s+/g, ' '));
+  // the first numbers of a country are not kept: after a change of country the calculator starts with those of the new one
+  await visit('US'); await page.evaluate((v) => localStorage.setItem('edu.region', v), JSON.stringify(BY.JP)); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500);
+  expect(await page.inputValue('#tpPct') === '0' && await txt('#tpEach') === '¥2,400', 'US, then Japan: nothing typed, so it starts as in Japan, got ' + await txt('#tpEach'));
+  await visit(''); expect(await page.$('#tipCard') === null && await txt('#stTotal') === '₹11,149.50', 'back in India: as before');
 };

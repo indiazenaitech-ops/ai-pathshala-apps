@@ -454,6 +454,37 @@
     var sep = o.sep === undefined ? '-' : o.sep;
     return { text: parts.join(sep), parts: parts, sep: sep, words: words, number: num };
   }
+  /* ---------------- password generator ----------------
+     Every character is drawn on its own with crypto.getRandomValues; numbers that would favour some characters are
+     thrown away (randBelow). When one of each kind is wanted, a password without it is thrown away as a whole and a
+     new one is made: so every password that fits the rule has exactly the same chance. */
+  var KINDS = { up: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lo: 'abcdefghijklmnopqrstuvwxyz', dg: '0123456789', sy: '!@#$%^&*()-_=+[]{};:,.?/' };
+  function pwSets(o) {
+    var out = ['up', 'lo', 'dg', 'sy'].filter(function (k) { return o[k]; }).map(function (k) { return o.clear ? KINDS[k].replace(/[0Oo1lI]/g, '') : KINDS[k]; });
+    return out.length ? out : [KINDS.lo];
+  }
+  function pwLen(o) { return Math.max(8, Math.min(64, o.len | 0 || 16)); }
+  function password(o) {
+    if (!(root.crypto && root.crypto.getRandomValues)) throw new Error('no secure random numbers');
+    var sets = pwSets(o), all = sets.join(''), n = pwLen(o), s, ok;
+    do {
+      s = '';
+      for (var i = 0; i < n; i++) s += all.charAt(randBelow(all.length));
+      ok = !o.each || sets.every(function (x) { return s.split('').some(function (c) { return x.indexOf(c) >= 0; }); });
+    } while (!ok);
+    return s;
+  }
+  /* bits = log2 of how many passwords fit the choices (inclusion and exclusion for "one of each kind") */
+  function pwBits(o) {
+    var sizes = pwSets(o).map(function (x) { return x.length; }), N = sizes.reduce(function (a, b) { return a + b; }, 0), n = pwLen(o), sum = 0;
+    if (!o.each) return n * Math.log2(N);
+    for (var m = 0; m < 1 << sizes.length; m++) {
+      var left = N, sign = 1;
+      sizes.forEach(function (x, i) { if (m >> i & 1) { left -= x; sign = -sign; } });
+      sum += sign * Math.pow(left / N, n);
+    }
+    return n * Math.log2(N) + Math.log2(sum);
+  }
   function genBits(o) {
     var N = listFor(o.list).length, count = o.count;
     var b = count * Math.log2(N);
@@ -464,7 +495,7 @@
   root.PWLAB = {
     analyze: function (pw) { return analyze(pw, 0); },
     level: level, timeParts: timeParts, guessParts: guessParts, secondsFor: secondsFor,
-    generate: generate, genBits: genBits, listSize: function (name) { return listFor(name).length; },
+    generate: generate, genBits: genBits, password: password, pwBits: pwBits, KINDS: KINDS, listSize: function (name) { return listFor(name).length; },
     RATE: RATE, LEVEL_SECS: LEVEL_SECS, POOL: POOL, classOf: classOf,
     sizes: { common: COMMON.length, en: EN.length, hi: HI.length, both: BOTH.length, names: NAMES.length, places: PLACES.length, extra: EXTRA.length }
   };

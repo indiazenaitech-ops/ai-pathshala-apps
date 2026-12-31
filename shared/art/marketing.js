@@ -114,3 +114,19 @@
     }
   });
 })();
+EDU_ART.add({
+  'stylish-text': function (g) {
+    var s = g.steps(4, 1.7), n = s[0], u = s[1], C = [[-.44, .1], [.44, .1], [-.44, .66], [.44, .66]], i, x, y, on, o, k;
+    g.box(0, -.6, 1.7, .5, .12, { w: .05, fill: .1 }).text('A', -.6, -.6, .4).line(-.36, -.76, -.36, -.44, { hi: 1, w: .045, a: .45 + .55 * g.wave(1.6) });
+    for (i = 0; i < 4; i++) {
+      x = C[i][0]; y = C[i][1]; on = i === n ? g.ease(u / .16) * g.ease((1 - u) / .16) : 0; o = { hi: on > .5 ? 1 : 0, w: .04 }; k = 1 + .06 * on;
+      g.box(x, y, .8, .48, .1, { w: .035 + .008 * on, a: .4 + .6 * on, hi: o.hi, fill: .05 + .05 * on });
+      g.at(x, y, 0, k, function () {
+        if (i === 0) g.ring(0, 0, .18, o).text('A', 0, 0, .24, o);
+        if (i === 1) g.box(0, 0, .35, .35, .05, { hi: o.hi, w: .04, fill: .4 - .4 * on }).text('A', 0, 0, .26, o);
+        if (i === 2) { g.text('A', 0, 0, .34, o); [-.25, .25].forEach(function (d) { g.curve(function (v) { var q = v * 6.2832; return [d + .0052 * 16 * Math.pow(Math.sin(q), 3), -.0052 * (13 * Math.cos(q) - 5 * Math.cos(2 * q) - 2 * Math.cos(3 * q) - Math.cos(4 * q))]; }, { hi: 1, w: .03, fill: .3 - .3 * on }); }); }
+        if (i === 3) g.at(0, 0, Math.PI, 1, function () { g.text('A', 0, 0, .34, o); }).line(-.2, .19, .2, .19, o);
+      });
+    }
+  }
+});

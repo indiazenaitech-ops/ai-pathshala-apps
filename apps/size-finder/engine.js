@@ -30,6 +30,18 @@
     r.us = half(Math.round((s - 36.5) / 2.55 * 2) / 2); r.uk = uk(s); r.eu = s; r.other = Math.round((s - 39.05) / 1.279); return r;
   }
 
+  /* outside India: the sizes step as they do there (half US sizes, half UK letters, whole mm; Italy, Spain and Switzerland write the mm round - 40), so nothing is pressed into the steps of another country */
+  const STEP = { us: [36.5, 1.275], uk: [40, 0.625], eu: [0, 1], it: [40, 1] };
+  const named = (s) => ({ us: half(Math.round((s - 36.5) / 1.275) / 2), uk: uk(s), eu: Math.round(s), it: Math.round(s) - 40 });
+  const ringRow = (k, sys) => { const s = STEP[sys][0] + k * STEP[sys][1]; return Object.assign(named(s), { k, s, d: s / Math.PI }); };
+  function ringIn(c, sys) {
+    if (!(c >= LIM.ring[0] - 0.05 && c <= LIM.ring[1] + 0.3)) return null;
+    const x = (c - STEP[sys][0]) / STEP[sys][1], r = sys === 'uk' ? { take: Math.round(x), btw: false } : near(x), o = ringRow(r.take, sys); return Object.assign(o, { c, d: c / Math.PI, n: o[sys], btw: r.btw, a: r.btw ? ringRow(r.lo, sys)[sys] : o[sys], b: r.btw ? ringRow(r.hi, sys)[sys] : o[sys] });      /* half a UK letter is finer than a thread can measure: the nearest one, no word about "between" */
+  }
+  function ringRows(sys) { const L = [], [a, q] = STEP[sys]; for (let k = Math.ceil((LIM.ring[0] - a) / q - 1e-6); a + k * q <= LIM.ring[1] + 0.3; k++) L.push(ringRow(k, sys)); return L; }
+  /* 53.9 mm -> "2 1/8" inches */
+  function frac(mm, by) { const n = Math.round(mm / IN * (by || 16)), w = Math.floor(n / (by || 16)); let a = n % (by || 16), b = by || 16; while (a && a % 2 === 0) { a /= 2; b /= 2; } return (w || !a ? w : '') + (w && a ? ' ' : '') + (a ? a + '/' + b : ''); }
+
   const bname = (k) => Math.floor(k / 8) + '.' + (k % 8) * 2, bmm = (k) => k * IN / 8;      /* k = eighths of an inch */
   function bangle(d) { if (!(d >= ON.bangle[0] - 0.1 && d <= 86)) return null; const r = near(d / IN * 8); r.d = d; r.k = r.take; r.n = bname(r.take); r.a = bname(r.lo); r.b = bname(r.hi); return r; }
 
@@ -59,5 +71,5 @@
     }).filter(Boolean).slice(0, 300);
   }
 
-  window.SIZES = { IN, CARD, COIN, MM, LIM, ON, WHO, half, parse, one, near, uk, ring, bangle, bname, bmm, shoe, cleanCal, findCal, guess, cleanPeople };
+  window.SIZES = { IN, CARD, COIN, MM, LIM, ON, WHO, half, parse, one, near, uk, ring, ringIn, ringRow, ringRows, STEP, frac, bangle, bname, bmm, shoe, cleanCal, findCal, guess, cleanPeople };
 })();

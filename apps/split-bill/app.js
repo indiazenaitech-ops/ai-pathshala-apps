@@ -46,7 +46,10 @@
     var neg = p < 0; p = Math.abs(p);
     return (neg ? '−' : '') + EDU.cur + (p % 100 === 0 ? NF0.format(p / 100) : NF2.format(p / 100));
   }
-  function rsNum(p) { return (Math.round(p) / 100).toFixed(2); }        /* "1598.50" for UPI am= and CSV */
+  /* abroad: yen, won and a few others have no smaller coin, so amounts are kept and shared in whole ones there. In India and everywhere else UNIT is 1 (a paisa, a cent). */
+  var UNIT = EDU.abroad && !EDU.region.d ? 100 : 1;
+  function whole(p) { return Math.round(p / UNIT) * UNIT; }
+  function rsNum(p) { return (Math.round(p) / 100).toFixed(UNIT > 1 && p % 100 === 0 ? 0 : 2); }        /* "1598.50" for UPI am= and CSV */
   function fmtN(v, d) { return new Intl.NumberFormat(EDU.tag, { maximumFractionDigits: d === undefined ? 2 : d }).format(v); }
   var ZEROS = [0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6, 0xD66, 0x660, 0x6F0];
   function toLatin(s) {
@@ -61,7 +64,7 @@
     s = toLatin(s).replace(/[\s,₹$€£¥₩₦₱₫฿₺₽₴₪৳₵₸₾]/g, '').replace(/^(rs\.?|inr)/i, '').replace(/\/[-=]$/, '').replace(/[٫]/g, '.');
     if (s === '') return null;
     if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
-    return Math.round(parseFloat(s) * 100);
+    return whole(Math.round(parseFloat(s) * 100));
   }
   function parseNum(s) {
     s = toLatin(s).replace(/[\s,%]/g, '').replace(/[٫]/g, '.');
@@ -77,6 +80,7 @@
     for (i = 0; i < n; i++) { w = weights[i] > 0 ? +weights[i] : 0; sumW += w; out.push(0); raw.push(0); }
     totalP = Math.round(totalP || 0);
     if (!(sumW > 0) || totalP <= 0) return out;
+    var u = totalP % UNIT === 0 ? UNIT : 1; totalP /= u;
     for (i = 0; i < n; i++) {
       w = weights[i] > 0 ? +weights[i] : 0;
       raw[i] = totalP * w / sumW;
@@ -87,7 +91,7 @@
     for (i = 0; i < n; i++) if (weights[i] > 0) order.push(i);
     order.sort(function (a, b) { return (raw[b] - out[b]) - (raw[a] - out[a]) || a - b; });
     for (i = 0; i < rem && order.length; i++) out[order[i % order.length]]++;
-    return out;
+    return u > 1 ? out.map(function (x) { return x * u; }) : out;
   }
   /* Fewest transfers from net balances (paise, sum = 0): exact pairs first, then greedy largest-with-largest. */
   function settlePlan(net) {
@@ -126,7 +130,7 @@
       who.forEach(function (id, i) { sub[id] += a[i]; });
       subTotal += lineP;
     });
-    var gstP = Math.round(subTotal * (gst > 0 ? gst : 0) / 100), scP = Math.round(subTotal * (sc > 0 ? sc : 0) / 100);
+    var gstP = whole(subTotal * (gst > 0 ? gst : 0) / 100), scP = whole(subTotal * (sc > 0 ? sc : 0) / 100);
     var order = memberIds.filter(function (id) { return sub[id] > 0; }), ws = order.map(function (id) { return sub[id]; });
     var ga = allocate(gstP, ws), sa = allocate(scP, ws), perTotal = {}, perGst = {}, perSc = {};
     order.forEach(function (id, i) { perGst[id] = ga[i]; perSc[id] = sa[i]; perTotal[id] = sub[id] + ga[i] + sa[i]; });
@@ -153,7 +157,7 @@
       expenses: [
         { id: uid(), kind: 'expense', titleKey: 'ex_e1', payer: m1, amountP: amt(6000), date: isoDaysAgo(3), mode: 'equal', parts: p, created: 1 },
         { id: uid(), kind: 'expense', titleKey: 'ex_e2', payer: m3, amountP: amt(1500), date: isoDaysAgo(2), mode: 'shares', parts: sh, created: 2 },
-        { id: uid(), kind: 'expense', titleKey: 'ex_e3', payer: m2, amountP: 124950, date: isoDaysAgo(2), mode: 'items', gst: 5, sc: 0, created: 3,
+        { id: uid(), kind: 'expense', titleKey: 'ex_e3', payer: m2, amountP: 124950, date: isoDaysAgo(2), mode: 'items', gst: EDU.abroad ? (US_TIP ? 8 : 0) : 5, sc: EDU.abroad ? TIP0 : 0, created: 3,
           items: [{ nameKey: 'ex_i1', priceP: amt(350), qty: 2, who: [m1, m3] }, { nameKey: 'ex_i2', priceP: amt(250), qty: 1, who: [m2] }, { nameKey: 'ex_i3', priceP: amt(80), qty: 3, who: [m1, m2, m3] }] },
         { id: uid(), kind: 'expense', titleKey: 'ex_e4', payer: m2, amountP: 2 * amt(1200), date: isoDaysAgo(1), mode: 'exact', parts: ex, created: 4 }
       ]
@@ -241,8 +245,70 @@
   }
 
   /* ================================================================ UI: shell */
+  /* Outside India the first thing on the page is a tip calculator for one bill: amount, tip, people, each pays. India sees nothing of it. It must stand in the page
+     before EDU.init, which makes the parts for phones. */
+  var RC = EDU.abroad ? EDU.region.c : 'IN', US_TIP = /^(US|CA)$/.test(RC);
+  var TIPS = US_TIP ? [15, 18, 20, 25] : [0, 5, 10, 15, 18, 20, 25], TIP0 = US_TIP ? 18 : /^(JP|KR|CN|TW)$/.test(RC) ? 0 : 10;
+  var NO_WA = /^(US|CA|JP|KR|CN|TW|TH|VN)$/.test(RC);        /* where most people write to each other in another way */
+  function tipCard() {
+    var field = function (id, key, node) { return el('div', { class: 'field' }, el('label', { for: id, 'data-i18n': key }), node); };
+    var stat = function (id, key, cls) { return el('div', { class: cls || '' }, el('div', { class: 'stat-l', 'data-i18n': key }), el('div', { class: 'stat-v num', id: id })); };
+    var step = function (id, sign, key) { return el('button', { type: 'button', class: 'btn', id: id, 'data-i18n-aria-label': key, text: sign }); };
+    var card = el('section', { class: 'card tipc no-print', id: 'tipCard', 'data-edu-view': 'h_tip', 'aria-labelledby': 'hTip' },
+      el('div', { class: 'card-head' }, el('h2', { id: 'hTip' }, el('span', { class: 'ic', 'aria-hidden': 'true', text: '💵' }), ' ', el('span', { 'data-i18n': 'h_tip' }))),
+      el('p', { class: 'small muted', style: { margin: '-6px 0 12px' }, 'data-i18n': 'tp_sub' }),
+      el('div', { class: 'tipc-grid' },
+        el('div', { class: 'tipc-in' },
+          field('tpBill', 'tp_bill', el('div', { class: 'nf' }, el('span', { class: 'nf-pfx', 'aria-hidden': 'true', text: EDU.cur.trim() }), el('input', { id: 'tpBill', type: 'text', class: 'no-i18n' + (EDU.cur.trim().length > 1 ? ' long-sign' : ''), dir: 'ltr', inputmode: 'decimal', autocomplete: 'off', placeholder: '0' }))),
+          field('tpPct', 'tp_pct', el('div', { class: 'pcts', id: 'tpChips' }, TIPS.map(function (p) { return el('button', { type: 'button', class: 'chip num', 'data-p': String(p), text: p + '%' }); }),
+            el('span', { class: 'own' }, el('input', { id: 'tpPct', type: 'text', class: 'no-i18n', dir: 'ltr', inputmode: 'decimal', autocomplete: 'off', maxlength: '6' }), '%'))),
+          field('tpPeople', 'tp_people', el('div', { class: 'ppl' }, step('tpLess', '−', 'tp_less'), el('input', { id: 'tpPeople', type: 'text', class: 'no-i18n', dir: 'ltr', inputmode: 'numeric', autocomplete: 'off', maxlength: '3' }), step('tpMore', '+', 'tp_more'))),
+          el('label', { class: 'check-big' }, el('input', { type: 'checkbox', id: 'tpRound' }), el('span', { 'data-i18n': 'tp_round' }))),
+        el('div', { class: 'tipc-out' }, el('div', { class: 'big', 'aria-live': 'polite' }, el('div', { class: 'stat-l', 'data-i18n': 'tp_each' }), el('div', { class: 'stat-v num', id: 'tpEach' })), stat('tpTip', 'tp_amount'), stat('tpTotal', 'tp_total'),
+          el('p', { class: 'small note', id: 'tpNote', role: 'status' }), el('button', { type: 'button', class: 'btn', id: 'tpCopy' }, el('span', { class: 'ic', 'aria-hidden': 'true', text: '⧉' }), ' ', el('span', { 'data-i18n': 'copy' })))));
+    var first = $('.grp'); first.parentNode.insertBefore(card, first);
+  }
+  if (EDU.abroad) tipCard();
   EDU.init({ slug: SLUG, title: 'app_title', waKey: 'shell_wa_tool' });
   load();
+
+  /* bill in hundredths -> { tip, total, each }: every amount in units people can pay (yen have no cents), what each pays covers the bill, and rounded up on wish */
+  function tipCalc(billP, pct, n, up) {
+    var unit = EDU.region.d ? 1 : 100, tip = Math.round(billP * pct / 100 / unit) * unit, total = billP + tip, each = Math.ceil(total / n / unit - 1e-9) * unit;
+    if (up && each > 0) {
+      var step = 100; if (EDU.sample(20) > 10) step = 100 * Math.max(1, Math.pow(10, Math.floor(Math.log(each / 100) / Math.LN10 + 1e-9) - 1));
+      each = Math.ceil(each / step - 1e-9) * step; total = each * n; tip = total - billP;
+    }
+    return { tip: tip, total: total, each: each };
+  }
+  window.SPLIT.tipCalc = tipCalc;
+  var renderTip = function () { };
+  if (EDU.abroad) (function () {
+    var bill = $('#tpBill'), pct = $('#tpPct'), ppl = $('#tpPeople'), up = $('#tpRound'), note = $('#tpNote'), s = store.get('tip', null), last = '';
+    s = s && typeof s === 'object' ? s : {};
+    var str = function (v, d) { return typeof v === 'string' && v.length <= 14 ? v : d; };
+    var bill0 = rsNum(EDU.sample(1200) * 100).replace(/\.00$/, '');
+    bill.value = str(s.bill, bill0); pct.value = str(s.pct, String(TIP0)); ppl.value = str(s.n, '2'); up.checked = s.up === true;
+    function people() { var n = Math.round(parseNum(ppl.value)); return n >= 1 && n <= 999 ? n : 1; }
+    renderTip = function () {
+      var b = parseMoney(bill.value), p = parseNum(pct.value), n = people(), bad = b !== null && !(b >= 0 && b <= MAX_AMOUNT_P) ? 'err_amount' : p !== null && !(p >= 0 && p <= 100) ? 'err_tax' : '';
+      var r = tipCalc(bad ? 0 : b || 0, bad ? 0 : p || 0, n, up.checked);
+      $('#tpEach').textContent = rs(r.each); $('#tpTip').textContent = rs(r.tip); $('#tpTotal').textContent = rs(r.total);
+      note.textContent = bad ? EDU.t(bad) : up.checked && b > 0 ? t('tp_real', { p: fmtN(r.tip / b * 100, 1) }) : '';
+      $$('#tpChips .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(p !== null && +c.getAttribute('data-p') === p)); });
+      $('#tpLess').disabled = n <= 1; $('#tpCopy').disabled = !!bad || !b;
+      last = [EDU.t('tp_bill') + ': ' + rs(b || 0), EDU.t('tp_amount') + ' ' + fmtN(b > 0 ? r.tip / b * 100 : 0, 1) + '%: ' + rs(r.tip), EDU.t('tp_total') + ': ' + rs(r.total), EDU.t('tp_people') + ': ' + n, EDU.t('tp_each') + ': ' + rs(r.each)].join('\n');
+    };
+    /* what is still the first value of this country is not kept, so that another country starts with its own */
+    function changed() { store.set('tip', { bill: bill.value === bill0 ? undefined : bill.value, pct: pct.value === String(TIP0) ? undefined : pct.value, n: ppl.value, up: up.checked }); renderTip(); }
+    [bill, pct, ppl].forEach(function (i) { i.addEventListener('input', changed); i.addEventListener('focus', function () { i.select(); }); });
+    ppl.addEventListener('blur', function () { if (ppl.value !== String(people())) { ppl.value = String(people()); changed(); } });
+    up.addEventListener('change', changed);
+    $$('#tpChips .chip').forEach(function (c) { c.addEventListener('click', function () { pct.value = c.getAttribute('data-p'); changed(); }); });
+    $('#tpLess').addEventListener('click', function () { ppl.value = String(Math.max(1, people() - 1)); changed(); });
+    $('#tpMore').addEventListener('click', function () { ppl.value = String(Math.min(999, people() + 1)); changed(); });
+    $('#tpCopy').addEventListener('click', function () { EDU.copy(plain(last)); });
+  })();
 
   var ui = {
     grpSel: $('#grpSel'), grpPanel: $('#grpPanel'), grpName: $('#grpName'), grpOk: $('#btnGrpOk'), exNote: $('#exNote'),
@@ -254,7 +320,8 @@
   };
   var grpMode = null;          /* 'new' | 'rename' */
   var memEdit = null;          /* member id being edited */
-  var form = { open: false, editId: null, mode: 'equal', parts: {}, items: [], gst: '5', sc: '0' };
+  var GST0 = EDU.abroad ? '0' : '5';        /* abroad the prices mostly include tax, or the visitor types the rate that stands on the bill */
+  var form = { open: false, editId: null, mode: 'equal', parts: {}, items: [], gst: GST0, sc: '0' };
   var openDetails = {};        /* expense id -> details expanded */
 
   function colorOf(g, id) {
@@ -396,7 +463,7 @@
       ui.exDate.value = e.date || '';
       fillPayer(g, e.payer);
     } else {
-      form.mode = 'equal'; form.parts = {}; form.items = []; form.gst = '5'; form.sc = '0';
+      form.mode = 'equal'; form.parts = {}; form.items = []; form.gst = GST0; form.sc = '0';
       ui.exTitle.value = ''; ui.exAmount.value = ''; ui.exDate.value = isoDaysAgo(0);
       fillPayer(g, g.members[0].id);
     }
@@ -580,12 +647,19 @@
     scI.addEventListener('input', function () { form.sc = scI.value; renderModeSeg(); updatePreview(); });
     var tax = el('div', { class: 'tax-row' },
       el('div', { class: 'field' }, el('label', { for: 'exGst', text: EDU.t('f_gst') }), gstI, el('span', { class: 'hint', id: 'gstHint', text: EDU.t('gst_hint') })),
-      el('div', { class: 'field' }, el('label', { for: 'exSc', text: EDU.t('f_service') }), scI));
+      el('div', { class: 'field' }, el('label', { for: 'exSc', text: EDU.t('f_service') }), scI, EDU.abroad ? tipChips(scI) : null));
     area.appendChild(head); area.appendChild(list);
     area.appendChild(el('div', { class: 'row' }, addBtn, el('span', { class: 'hint', text: EDU.t('items_unassigned_hint') })));
     area.appendChild(tax);
     area.appendChild(el('div', { class: 'bill-sum', id: 'billSum', 'aria-live': 'polite' }));
     updatePreview();
+  }
+  /* abroad: 15, 18, 20, 25 % at one tap */
+  function tipChips(input) {
+    var box = el('div', { class: 'pcts', id: 'exTips' }), show = function () { $$('.chip', box).forEach(function (c) { c.setAttribute('aria-pressed', String(+c.getAttribute('data-p') === (parseNum(input.value) || 0))); }); };
+    TIPS.forEach(function (p) { box.appendChild(el('button', { type: 'button', class: 'chip num', 'data-p': String(p), text: p + '%', onclick: function () { input.value = String(p); input.dispatchEvent(new Event('input')); } })); });
+    input.addEventListener('input', show); show();
+    return box;
   }
   function renderBillSummary(c) {
     var g = cur(), box = $('#billSum'); if (!box) return;
@@ -744,7 +818,8 @@
       var btns = el('div', { class: 'settle-btns' });
       var note = plain(t('upi_note', { group: gName(g) }));
       if (to.upi && !EDU.abroad) btns.appendChild(el('a', { class: 'btn btn-primary', href: upiLink(to, s.amt, note), text: '💳 ' + EDU.t('btn_upi_pay') }));
-      btns.appendChild(el('a', { class: 'btn btn-wa', href: EDU.waLink(waText(g, s)), target: '_blank', rel: 'noopener', text: '💬 ' + EDU.t('btn_whatsapp') }));
+      if (NO_WA) btns.appendChild(el('button', { type: 'button', class: 'btn btn-primary remind', text: '💬 ' + EDU.t('btn_remind'), onclick: function () { sendText(waText(g, s)); } }));
+      else btns.appendChild(el('a', { class: 'btn btn-wa', href: EDU.waLink(waText(g, s)), target: '_blank', rel: 'noopener', text: '💬 ' + EDU.t('btn_whatsapp') }));
       btns.appendChild(el('button', { type: 'button', class: 'btn', text: '✓ ' + EDU.t('btn_mark_paid'), onclick: function () { markPaid(s); } }));
       row.appendChild(btns);
       if (!to.upi && !EDU.abroad) row.appendChild(el('p', { class: 'settle-upi' }, tn('upi_need', { name: nameNode(mName(to)) }), document.createTextNode(' '), el('button', { type: 'button', text: EDU.t('btn_add_upi'), onclick: function () { startEditMember(to.id); ui.memUpi.focus(); } })));
@@ -783,6 +858,13 @@
     return L;
   }
   function refreshWa() { ui.wa.href = EDU.waLink(summaryLines(cur()).join('\n')); }
+  /* the phone's own list of apps to send with; on a computer the text is copied */
+  var CAN_SHARE = !!navigator.share && !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  function sendText(text) { if (CAN_SHARE) navigator.share({ text: text }).catch(function () { }); else EDU.copy(text); }
+  if (NO_WA) {
+    ui.wa.hidden = true;
+    if (CAN_SHARE) ui.wa.parentNode.insertBefore(el('button', { type: 'button', class: 'btn', id: 'btnShareSummary', onclick: function () { sendText(summaryLines(cur()).join('\n')); } }, el('span', { class: 'ic', 'aria-hidden': 'true', text: '💬' }), ' ', el('span', { 'data-i18n': 'share', text: EDU.t('share') })), ui.wa);
+  }
   $('#btnCopySummary').addEventListener('click', function () { EDU.copy(summaryLines(cur()).join('\n')); });
   $('#btnPrint').addEventListener('click', function () { window.print(); });
   $('#btnCsv').addEventListener('click', function () {
@@ -862,6 +944,7 @@
 
   /* ================================================================ render everything */
   function renderAll() {
+    renderTip();
     if (!cur()) state.current = state.groups[0].id;
     renderGroups();
     renderMembers();

@@ -24,7 +24,7 @@ const T = {
   ur: { name: 'کیلنڈر 2027', title: 'کیلنڈر 2027 چھٹیوں کے ساتھ: اردو میں مفت PDF', desc: 'کیلنڈر 2027 اردو میں، تمام سرکاری چھٹیوں اور تہواروں کے ساتھ: پورا سال ایک A4 صفحے پر اور 12 بڑے مہینے کے صفحے۔ مفت PDF، سائن اپ نہیں۔', intro: 'تمام 12 مہینے، سرکاری چھٹیوں اور تہواروں کے ساتھ۔ پورا سال ایک صفحے پر چھاپیں، یا ہر مہینے کا الگ صفحہ۔', year: 'پورا سال ایک صفحے پر', months: '12 مہینوں کے صفحے', hol: 'سرکاری چھٹیاں 2027' }
 };
 const LANGS = Object.keys(T), APPS = ['holiday-planner', 'printable-calendar-maker', 'festival-poster-maker', 'age-date-calculator'];
-const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'for-office', 'for-shops', 'everyday-tools', 'all-tools'];
+const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'for-office', 'for-shops', 'printables', 'planners', 'everyday-tools', 'all-tools'];
 const pathOf = l => (l === 'en' ? '' : l + '/') + DIR;
 
 /* everything one language needs: days Sunday first; months with weeks of days (0 = not in this month); holidays by day and as a list */

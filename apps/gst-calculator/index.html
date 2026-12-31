@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GST Calculator &amp; GSTIN Checker: Free online tool</title>
+  <title>GST Calculator: Add or Remove GST, GSTIN Checker (Free)</title>
   <meta name="description" content="Add or remove GST with the CGST/SGST/IGST split, make a quick bill, plan prices against MRP and check a GSTIN. Offline.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
@@ -168,6 +168,19 @@
     details.card ul { margin: 10px 0 0; padding-inline-start: 22px; }
     details.card li + li { margin-top: 6px; }
 
+    /* outside India (app.js, W): three tabs, one tax with a name and a rate, no HSN column */
+    :root[data-region] .gc-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gc-wtax { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 100%; }
+    .gc-wtax .field { flex: 1 1 120px; min-width: 0; }
+    .gc-wtax input, .gc-wround select { width: 100%; min-height: 42px; }
+    .gc-wtax [data-w="rate"] { font-weight: 700; }
+    .gc-wnote { flex: 1 1 100%; margin: 0; }
+    :root[data-region] :is(#pq-rate-lbl, #sp-rate-lbl) { display: none; }
+    :root[data-region] :is(.bl-head, .bl-row) { grid-template-columns: 26px minmax(0, 3fr) minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.3fr) 40px; }
+    @media (max-width: 760px) {
+      :root[data-region] .bl-row { grid-template-columns: repeat(3, minmax(0, 1fr)) 40px; grid-template-areas: "item item item del" "qty rate gst gst" "amt amt amt amt"; }
+    }
+
     /* print: only the generated #print-area */
     #print-area { display: none; }
     @media print {
@@ -197,7 +210,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/gst-calculator/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/gst-calculator/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/gst-calculator/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/gst-calculator/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/gst-calculator/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/gst-calculator/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/gst-calculator/">
@@ -209,19 +223,19 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/gst-calculator/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/gst-calculator/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/gst-calculator/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/gst-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/gst-calculator/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/gst-calculator/","hi":"https://apnipathshala.ai/hi/apps/gst-calculator/","bn":"https://apnipathshala.ai/bn/apps/gst-calculator/","mr":"https://apnipathshala.ai/mr/apps/gst-calculator/","gu":"https://apnipathshala.ai/gu/apps/gst-calculator/","pa":"https://apnipathshala.ai/pa/apps/gst-calculator/","or":"https://apnipathshala.ai/or/apps/gst-calculator/","ta":"https://apnipathshala.ai/ta/apps/gst-calculator/","te":"https://apnipathshala.ai/te/apps/gst-calculator/","kn":"https://apnipathshala.ai/kn/apps/gst-calculator/","ml":"https://apnipathshala.ai/ml/apps/gst-calculator/","ur":"https://apnipathshala.ai/ur/apps/gst-calculator/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/gst-calculator/">
-  <meta property="og:title" content="GST Calculator &amp; GSTIN Checker: Free online tool">
+  <meta property="og:title" content="GST Calculator: Add or Remove GST, GSTIN Checker (Free)">
   <meta property="og:description" content="Add or remove GST with the CGST/SGST/IGST split, make a quick bill, plan prices against MRP and check a GSTIN. Offline. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GST Calculator &amp; GSTIN Checker: Free online tool">
+  <meta name="twitter:title" content="GST Calculator: Add or Remove GST, GSTIN Checker (Free)">
   <meta name="twitter:description" content="Add or remove GST with the CGST/SGST/IGST split, make a quick bill, plan prices against MRP and check a GSTIN. Offline. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GST Calculator & GSTIN Checker","alternateName":"GST कैलकुलेटर और GSTIN जाँच","url":"https://apnipathshala.ai/apps/gst-calculator/","description":"Add or remove GST with the CGST/SGST/IGST split, make a quick bill, plan prices against MRP and check a GSTIN. Offline.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
@@ -238,7 +252,7 @@
       <button type="button" role="tab" id="tab-calc" data-tab="calc" aria-controls="p-calc"><span class="ic" aria-hidden="true">🧮</span><span data-i18n="tab_calc">GST calculator</span></button>
       <button type="button" role="tab" id="tab-bill" data-tab="bill" aria-controls="p-bill"><span class="ic" aria-hidden="true">🧾</span><span data-i18n="tab_bill">Quick bill</span></button>
       <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="p-price"><span class="ic" aria-hidden="true">🎯</span><span data-i18n="tab_price">Price planner</span></button>
-      <button type="button" role="tab" id="tab-gstin" data-tab="gstin" aria-controls="p-gstin"><span class="ic" aria-hidden="true">🔍</span><span data-i18n="tab_gstin">GSTIN checker</span></button>
+      <button type="button" role="tab" id="tab-gstin" data-in data-tab="gstin" aria-controls="p-gstin"><span class="ic" aria-hidden="true">🔍</span><span data-i18n="tab_gstin">GSTIN checker</span></button>
     </nav>
 
     <!-- 1. GST calculator -->
@@ -261,7 +275,7 @@
             <span class="gc-lbl" id="calc-rate-lbl" data-i18n="rate_label">GST rate</span>
             <div class="gc-rates" id="calc-rates" role="group" aria-labelledby="calc-rate-lbl"></div>
           </div>
-          <div class="field">
+          <div class="field" data-in>
             <span class="gc-lbl" id="supply-lbl" data-i18n="supply_label">Where is the buyer?</span>
             <div class="seg gc-seg" id="supply" role="group" aria-labelledby="supply-lbl">
               <button type="button" data-supply="intra" data-i18n="supply_intra">Same state: CGST + SGST</button>
@@ -269,13 +283,13 @@
             </div>
           </div>
           <div class="gc-opts">
-            <label class="check"><input type="checkbox" id="cess-on"><span data-i18n="cess_label">Add cess</span></label>
-            <div class="gc-cess" id="cess-box" hidden>
+            <label class="check" data-in><input type="checkbox" id="cess-on"><span data-i18n="cess_label">Add cess</span></label>
+            <div class="gc-cess" id="cess-box" data-in hidden>
               <label for="cess-rate" data-i18n="cess_rate_label">Cess rate (%)</label>
               <input id="cess-rate" class="gc-num" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
               <p class="muted tiny" data-i18n="cess_hint">GST compensation cess ended on 1 Feb 2026. Use this only for older bills or another cess.</p>
             </div>
-            <label class="check" id="round-wrap"><input type="checkbox" id="round-on"><span data-i18n="round_label">Round the total to the nearest ₹1</span></label>
+            <label class="check" id="round-wrap" data-in><input type="checkbox" id="round-on"><span data-i18n="round_label">Round the total to the nearest ₹1</span></label>
           </div>
         </div>
         <div class="card gc-result" id="calc-result" aria-live="polite"></div>
@@ -307,7 +321,7 @@
           <div class="field"><label for="b-no" data-i18n="bill_no">Bill no.</label><input id="b-no" type="text" autocomplete="off" data-bf="no"></div>
           <div class="field"><label for="b-date" data-i18n="bill_date">Date</label><input id="b-date" type="date" data-bf="date"></div>
         </div>
-        <div class="field">
+        <div class="field" data-in>
           <span class="gc-lbl" id="b-supply-lbl" data-i18n="supply_label">Where is the buyer?</span>
           <div class="seg gc-seg" id="b-supply" role="group" aria-labelledby="b-supply-lbl">
             <button type="button" data-supply="intra" data-i18n="supply_intra">Same state: CGST + SGST</button>
@@ -317,14 +331,14 @@
         </div>
         <div class="row">
           <label class="check"><input type="checkbox" id="b-incl"><span data-i18n="bill_incl">Rates include GST</span></label>
-          <label class="check"><input type="checkbox" id="b-round"><span data-i18n="round_label">Round the total to the nearest ₹1</span></label>
+          <label class="check" data-in><input type="checkbox" id="b-round"><span data-i18n="round_label">Round the total to the nearest ₹1</span></label>
         </div>
       </section>
 
       <section class="card">
         <h2 data-i18n="bill_items">Items</h2>
         <div class="bl-head" aria-hidden="true">
-          <span>#</span><span data-i18n="col_item">Item</span><span data-i18n="col_hsn">HSN/SAC</span><span data-i18n="col_qty">Qty</span>
+          <span>#</span><span data-i18n="col_item">Item</span><span data-i18n="col_hsn" data-in>HSN/SAC</span><span data-i18n="col_qty">Qty</span>
           <span data-i18n="col_rate">Rate (₹)</span><span data-i18n="col_gst">GST %</span><span class="v" data-i18n="col_amount">Amount (₹)</span><span></span>
         </div>
         <div class="bl-rows" id="bill-rows"></div>
@@ -386,7 +400,7 @@
     </section>
 
     <!-- 4. GSTIN checker -->
-    <section id="p-gstin" role="tabpanel" aria-labelledby="tab-gstin" class="gc-panel" hidden>
+    <section id="p-gstin" data-in role="tabpanel" aria-labelledby="tab-gstin" class="gc-panel" hidden>
       <section class="card">
         <div class="field">
           <label for="gstin" data-i18n="g_label">GSTIN to check</label>
@@ -423,7 +437,7 @@
       </section>
     </section>
 
-    <section class="card no-print" data-edu-pane="how">
+    <section class="card no-print" data-edu-pane="how" data-in>
       <h2 data-i18n="rates_title">GST rates after GST 2.0 (from 22 Sep 2025)</h2>
       <ul class="gc-rate-list">
         <li><b>0%</b><span data-i18n="rate_0">Nil or exempt: e.g. fresh fruit and vegetables, milk, individual health and life insurance.</span></li>
@@ -444,7 +458,7 @@
         <li data-i18n="how_2">Buyer in another state? Choose IGST. Inside your state, GST is split half-half into CGST and SGST (UTGST in some union territories).</li>
         <li data-i18n="how_3">Quick bill: add items with their own GST rates, then print, save as PDF or download a CSV for your accountant.</li>
         <li data-i18n="how_4">Price planner: find the price to quote so you keep what you want, or build a selling price from cost and margin and compare it with the MRP.</li>
-        <li data-i18n="how_5">New supplier? Check their GSTIN here, then confirm it on the GST portal before you pay or claim input tax credit.</li>
+        <li data-in data-i18n="how_5">New supplier? Check their GSTIN here, then confirm it on the GST portal before you pay or claim input tax credit.</li>
         <li data-i18n="how_6">Copy any result straight into WhatsApp or an email. Nothing is uploaded, and the last 20 calculations stay only on this device.</li>
       </ul>
     </details>
@@ -465,11 +479,11 @@
     <h2 id="edu-rel-h" data-i18n="rel_title">More free tools like this</h2>
     <ul>
       <li><a href="../gst-invoice-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🧾"><img src="../../shared/img/app3d/gst-invoice-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>GST Invoice &amp; Quotation Maker</span></a></li>
-      <li><a href="../barcode-label-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🏷️"><img src="../../shared/img/app3d/barcode-label-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Barcode &amp; MRP Label Maker</span></a></li>
+      <li><a href="../barcode-label-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="🏷️"><img src="../../shared/img/app3d/barcode-label-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Barcode &amp; Price Label Maker">Barcode &amp; MRP Label Maker</span></a></li>
       <li><a href="../quotation-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📝"><img src="../../shared/img/app3d/quotation-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Quotation Maker</span></a></li>
       <li><a href="../pdf-merge-split/"><span class="ic i3d" aria-hidden="true" data-emoji="📑"><img src="../../shared/img/app3d/pdf-merge-split.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>PDF Merge, Split &amp; Organise</span></a></li>
       <li><a href="../upi-qr-standee/"><span class="ic i3d" aria-hidden="true" data-emoji="💳"><img src="../../shared/img/app3d/upi-qr-standee.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>UPI QR &amp; Payment Standee</span></a></li>
-      <li><a href="../visiting-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📇"><img src="../../shared/img/app3d/visiting-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span>Visiting Card Maker</span></a></li>
+      <li><a href="../visiting-card-maker/"><span class="ic i3d" aria-hidden="true" data-emoji="📇"><img src="../../shared/img/app3d/visiting-card-maker.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span data-w="Business Card Maker">Visiting Card Maker</span></a></li>
     </ul>
     <p class="edu-related-hubs"><a href="../../free/business-tools/"><span aria-hidden="true">💼</span> Work &amp; business</a> <a href="../../free/calculators/"><span aria-hidden="true">🧮</span> Calculators</a></p>
     <a class="edu-related-all" href="../../" data-i18n="rel_all">See all free tools</a>
@@ -478,6 +492,7 @@
   <script src="../../shared/edu.js"></script>
   <script src="strings.js"></script>
   <script src="content.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -119,12 +119,6 @@
       g.at(0, .36, 0, f, function () { g.x.beginPath(); g.x.moveTo(-.04, -.8); g.x.bezierCurveTo(.1, -.55, .36, -.42, .33, -.14); g.x.bezierCurveTo(.3, .1, -.3, .1, -.33, -.14); g.x.bezierCurveTo(-.34, -.32, -.22, -.4, -.18, -.5); g.x.bezierCurveTo(-.12, -.42, -.1, -.42, -.07, -.4); g.x.bezierCurveTo(-.02, -.55, -.02, -.65, -.04, -.8); g.done({ hi: 1, w: .05, fill: .2 });
         g.x.beginPath(); g.x.moveTo(.02, -.3); g.x.bezierCurveTo(.22, -.08, .12, .02, 0, .02); g.x.bezierCurveTo(-.14, .02, -.18, -.1, .02, -.3); g.done({ w: .035, fill: .5 }); });
     },
-    'hand-cricket': function (g) {
-      var R = [[1, 4], [4, 2], [2, 2], [3, 1]], v = g.loop(9.6, .15) * 4, u = v % 1, e = g.ease((u - .3) / .12) * g.ease((.98 - u) / .1), bob = u < .3 ? .12 * Math.abs(Math.sin(u / .3 * PI * 2)) : 0, p = R[Math.floor(v)], out = p[0] === p[1] ? g.ease((u - .42) / .1) * g.ease((.98 - u) / .08) : 0;
-      [0, 1].forEach(function (k) { g.at(k ? .54 : -.54, -.14 - bob, 0, 1.16, function () { if (k) g.x.scale(-1, 1); g.line(-.15, .5, -.15, .84, .15, .84, .15, .5, { w: .045 }).box(0, .28, .56, .46, .15, { w: .045, fill: .12 });
-        for (var i = 0; i < 4; i++) { var up = i < p[k] ? e : 0, h = g.mix(.2, [.6, .68, .62, .5][i], up); over(g, 'box', [.205 - i * .137, .2 - h / 2, .125, h, .06], { w: .04, hi: up > .1, fill: .1 + .3 * up }); } g.line(.27, .36, .12, .27, -.06, .29, { w: .055 }); }); });
-      [-.1, 0, .1].forEach(function (x, i) { g.at(x, .83, (i - 1) * .3 * out, 1, function () { g.line(0, 0, 0, -.6, { w: .05, hi: out > .1 }); }); }); g.at(.03 * out, .2 - .5 * out, 1.4 * out, 1, function () { g.line(-.13, 0, .13, 0, { hi: 1, w: .05 }); });
-    },
     'health-calculators': function (g) {
       var u = g.loop(6), e = g.ease((u - .06) / .22) * g.ease((.97 - u) / .18), y = g.mix(-.86, -.66, e), a = -PI + PI * (.5 * e + .06 * e * Math.sin(g.t * 3) * (1 - g.ease((u - .3) / .2))), i;
       g.line(-.62, -.88, -.62, .5, { w: .045 }); for (i = 0; i < 8; i++) g.line(-.62, -.8 + i * .17, i % 2 ? -.52 : -.45, -.8 + i * .17, { w: .035, a: .7 }); g.line(-.62, y, .28, y, { hi: 1, w: .06 });
@@ -167,16 +161,6 @@
       var s = g.steps(8, 1.1), o = s[0] === 7 ? 1 - g.ease(s[1]) : 1, i, a = g.t * 2 * PI / 8.8 - 1;
       g.at(-.08, .1, -.16, 1, function () { g.box(0, 0, 1.24, 1.36, .12, { w: .05, fill: .07 }); for (i = 0; i < 6; i++) { var x = i % 2 ? .28 : -.28, y = -.42 + (i >> 1) * .42, k = i < s[0] ? 1 : i === s[0] ? g.ease(s[1] * 1.8) : 0; k *= o; g.box(x, y, .46, .28, .14, { w: .03, a: .45 }); if (k < 1) g.at(x, y, 0, 1 - k, function () { g.box(0, 0, .4, .22, .11, { w: .04, a: 1 - k }).box(-.1, 0, .2, .22, .1, { w: 0, fill: .6 * (1 - k) }); }); if (k > 0) g.trace([x - .1, y, x - .03, y + .07, x + .12, y - .09], k, { hi: 1, w: .055, a: o }); } });
       over(g, 'ring', [.55, -.52, .33], { hi: 1, w: .05, fill: .12 }); g.line(.55, -.52, .55 + .2 * Math.cos(a), -.52 + .2 * Math.sin(a), { hi: 1, w: .045 }).line(.55, -.52, .55 + .13 * Math.cos(-1.2), -.52 + .13 * Math.sin(-1.2), { hi: 1, w: .055 });
-    },
-    'mithai-match': function (g) {
-      var u = g.loop(7), sw = g.ease((u - .1) / .12), glow = g.ease((u - .24) / .07), pop = g.ease((u - .7) / .09), back = g.ease((u - .81) / .13), M = ['JLB', 'LBL', 'BJJ'], c = .59, D = {
-        L: function (o) { g.ring(0, 0, .19, o); [[0, 0], [.09, .05], [-.09, .04], [.03, -.1], [-.07, -.08], [.02, .11]].forEach(function (d) { g.disc(d[0], d[1], .02, { hi: o.hi }); }); },
-        B: function (o) { g.poly(0, -.22, .17, 0, 0, .22, -.17, 0, o).line(-.07, 0, .07, 0, { w: .03 }); },
-        J: function () { g.curve(function (v) { return [(.04 + .17 * v) * Math.cos(v * 15), (.04 + .17 * v) * Math.sin(v * 15)]; }, { w: .045 }, 44); } };
-      for (var i = 0; i < 9; i++) { var r = i / 3 | 0, q = i % 3, moves = q === 1 && r < 2, match = i === 1 || i === 3 || i === 5, on = r === 1 ? glow * (1 - pop) : 0, z = back > 0 ? back : match || i === 4 ? 1 - pop : 1, y = r + (moves && !back ? (r ? -sw : sw) : 0);
-        g.box((q - 1) * c, (r - 1) * c, .54, .54, .1, { w: .025, a: .4 + .4 * on, fill: .35 * on, hi: on > .02 }); if (i === 4 && !back) z = 1 - g.ease((u - .74) / .07); if (!match && i !== 4) z = 1;
-        if (z > .02) g.at((q - 1) * c, (y - 1) * c, 0, z * (1 + (match ? .07 * on2() : 0)), function () { D[M[r][q]]({ w: .045, hi: match && glow > .3 && !back, fill: .25 + (match && !back ? .3 * glow : 0) }); }); }
-      function on2() { return back ? 0 : glow * Math.sin(g.t * 5); }
     },
     'monthly-budget-planner': function (g) {
       var s = g.steps(7, 1.3), o = s[0] === 6 ? 1 - g.ease(s[1] * 1.1) : 1, i, j, x, n, add, X = [-.6, 0, .6], T = [0, 1, 2, 0, 1, 0], c = T[s[0]] || 0, f = s[1] / .72, I = [
@@ -446,5 +430,23 @@ EDU_ART.add({
     g.ring(0, -.4, .13, { w: .05, fill: .15 }).disc(0, -.56, .045); g.x.beginPath(); g.x.moveTo(-.2, -.18); g.x.quadraticCurveTo(0, -.24, .2, -.18); g.x.lineTo(.12, .3); g.x.lineTo(-.12, .3); g.x.closePath(); g.done({ w: .05, fill: .1 });
     g.line(-.2, -.18, -.36, .1, -.46, .34, { w: .055 }).line(.2, -.18, .36, .1, .46, .34, { w: .055 }).curve(function (v) { return [-.14 - .42 * Math.sin(v * 3.1416) + .42 * v, .32 + .2 * v]; }, { w: .06 }).curve(function (v) { return [.14 + .42 * Math.sin(v * 3.1416) - .42 * v, .32 + .2 * v]; }, { w: .06 });
     g.disc(0, 0, .045 + .045 * b, { hi: 1 });
+  }
+});
+/* Prayer Times & Ramadan Calendar: the sun travels over the horizon and under it; five marks on its way light up one after the other, and with each its line in the timetable below. */
+EDU_ART.add({
+  'prayer-times': function (g) {
+    var PI = Math.PI, u = g.loop(9), i, a, p, on, d, y0 = -.02, R = .68, sun, last = 0;
+    function pos(h) { a = h * PI; return [Math.sin(a) * R, y0 - Math.cos(a) * .68]; }
+    var marks = [-.63, .03, .28, .5, .68], now = -.74 + 1.58 * u, fade = Math.min(1, u * 9, (1 - u) * 9);
+    g.curve(function (v) { return pos(-.5 + v); }, { a: .55, w: .03 });
+    g.curve(function (v) { return pos(-.76 + v * .26); }, { a: .28, w: .025 }).curve(function (v) { return pos(.5 + v * .34); }, { a: .28, w: .025 });
+    g.line(-.9, y0, .9, y0, { w: .04 });
+    for (i = 0; i < 5; i++) {
+      p = pos(marks[i]); d = now - marks[i]; on = d > 0 ? fade : 0; if (d > 0) last = i;
+      g.ring(p[0], p[1], .06, { w: .035, a: 1 - on * .9 }); g.disc(p[0], p[1], .06 * g.ease(d * 14 + .2), { a: on, hi: 1 });
+      if (d > 0 && d < .16) g.ring(p[0], p[1], .07 + d * .9, { hi: 1, a: fade * (1 - d / .16), w: .03 });
+    }
+    sun = pos(now); g.disc(sun[0], sun[1], .105, { hi: 1, a: fade }); for (i = 0; i < 8; i++) { a = i / 8 * 2 * PI + g.t * .35; g.line(sun[0] + Math.cos(a) * .15, sun[1] + Math.sin(a) * .15, sun[0] + Math.cos(a) * .2, sun[1] + Math.sin(a) * .2, { hi: 1, a: fade * .9, w: .03 }); }
+    for (i = 0; i < 5; i++) { on = i === last ? fade : 0; g.box(-.72 + i * .36, .83, .28, .1, .05, { a: .35 + .65 * on, w: .025, hi: on > .5, fill: .15 + .75 * on }); }
   }
 });

@@ -72,15 +72,18 @@
     return { classes: classes, current: cur };
   })();
 
-  var DEFAULTS = { mode: 'wheel', pickN: 1, noRepeat: true, sound: true, groupBy: 'count', groupCount: 4, groupSize: 4, theme: 'num', tab: 'pick' };
+  /* Three wheels that are ready to spin (wheel: 'yesno' | 'numbers' | 'food'); 'mine' is the list the visitor chose. They are only for picking: groups and lists always use cls(). */
+  var READY = ['yesno', 'numbers', 'food'], readyCls = {};
+  var DEFAULTS = { wheel: 'mine', readyN: 1, readyNoRepeat: false, mode: 'wheel', pickN: 1, noRepeat: true, sound: true, groupBy: 'count', groupCount: 4, groupSize: 4, theme: 'num', tab: 'pick' };
   var settings = (function () {
     var s = store.get('settings', null), o = {};
     Object.keys(DEFAULTS).forEach(function (k) { o[k] = s && typeof s[k] === typeof DEFAULTS[k] ? s[k] : DEFAULTS[k]; });
+    if (READY.indexOf(o.wheel) < 0) o.wheel = 'mine';
     if (['wheel', 'cards'].indexOf(o.mode) < 0) o.mode = 'wheel';
     if (['count', 'size'].indexOf(o.groupBy) < 0) o.groupBy = 'count';
     if (['num', 'planets', 'rivers', 'birds'].indexOf(o.theme) < 0) o.theme = 'num';
     if (['pick', 'groups', 'list'].indexOf(o.tab) < 0) o.tab = 'pick';
-    o.pickN = clampInt(o.pickN, 1, MAX_PICK, 1);
+    o.pickN = clampInt(o.pickN, 1, MAX_PICK, 1); o.readyN = clampInt(o.readyN, 1, 10, 1);
     o.groupCount = clampInt(o.groupCount, 2, MAX_GROUP_VAL, 4);
     o.groupSize = clampInt(o.groupSize, 2, MAX_GROUP_VAL, 4);
     return o;
@@ -103,7 +106,22 @@
     data.current = data.classes[0].id;
     return data.classes[0];
   }
-  function namesOf(c) { return c.sample ? sampleNames() : c.names; }
+  function readyNames(w) {
+    if (w === 'yesno') return [t('w_yes'), t('w_no'), t('w_yes'), t('w_no'), t('w_yes'), t('w_no')];        // six parts, half of them yes
+    if (w === 'numbers') return range(10).map(function (i) { return String(i + 1); });
+    return (content().food || []).slice();
+  }
+  /* what the wheel and the cards pick from now */
+  function ready() { return settings.wheel !== 'mine'; }
+  function src() {
+    var w = settings.wheel;
+    if (w === 'mine') return cls();
+    if (!readyCls[w]) { readyCls[w] = blankClass(false, '', []); readyCls[w].ready = w; }
+    return readyCls[w];
+  }
+  function noRep() { return ready() ? settings.readyNoRepeat && settings.wheel !== 'yesno' : settings.noRepeat; }
+  function howMany() { return settings.wheel === 'yesno' ? 1 : ready() ? settings.readyN : settings.pickN; }
+  function namesOf(c) { return c.ready ? readyNames(c.ready) : c.sample ? sampleNames() : c.names; }
   function className(c) {
     if (c.name) return c.name;
     return c.sample ? t('sample_class') : t('new_class_name', { n: fmt(data.classes.indexOf(c) + 1) });
@@ -118,7 +136,7 @@
   }
   function pool(c) {
     var p = presentIdx(c);
-    if (!settings.noRepeat) return p;
+    if (!noRep()) return p;
     var done = {};
     c.picked.forEach(function (i) { done[i] = 1; });
     return p.filter(function (i) { return !done[i]; });
@@ -210,13 +228,14 @@
     return out;
   }
 
+  function part(i, n) { return settings.wheel === 'yesno' ? (i % 2 ? 4 : 3) : colorIndex(i, n); }     // yes is green, no is pink
   function drawWheel() {
     var W = canvas.width; if (!W) return;
     var cssW = canvas.getBoundingClientRect().width || W, k = W / cssW;
     var P = palette(), cx = W / 2, cy = W / 2, R = W / 2 - 2 * k, r = R - 7 * k;
     var pw = Math.max(10 * k, r * 0.05), ph = Math.max(20 * k, r * 0.1);       // pointer size
     var textEnd = Math.min(r - 12 * k, R - ph - 3 * k);                          // names stop before the pointer tip
-    var items = wheel.items, n = items.length, names = namesOf(cls());
+    var items = wheel.items, n = items.length, names = namesOf(src());
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, W);
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = P.border; ctx.fill();
@@ -234,7 +253,7 @@
       var key = fs + '|' + Math.round(maxW) + '|' + EDU.lang;
       for (var i = 0; i < n; i++) {
         var a0 = wheel.rot + i * seg, dim = hl.length && !hlSet[items[i]];
-        var col = dim ? fade(P.c[colorIndex(i, n)], P.border, 0.32) : P.c[colorIndex(i, n)];
+        var col = dim ? fade(P.c[part(i, n)], P.border, 0.32) : P.c[part(i, n)];
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a0 + seg); ctx.closePath();
         ctx.fillStyle = col; ctx.fill();
         if (n > 1) { ctx.lineWidth = Math.max(1, (n > 80 ? 0.6 : 1.8) * k); ctx.strokeStyle = P.surface; ctx.stroke(); }
@@ -244,7 +263,9 @@
           // ink is chosen for the colour actually drawn, so faded slices stay readable in both themes
           ctx.fillStyle = inkFor(col); ctx.globalAlpha = dim ? 0.8 : 1;
           ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-          ctx.fillText(fit(String(names[items[i]] || ''), maxW, key), textEnd, 0);
+          var label = String(names[items[i]] || '');
+          if (settings.wheel === 'numbers' && /^[69]$/.test(label)) label += '.';                   // a 6 upside down is a 9
+          ctx.fillText(fit(label, maxW, key), textEnd, 0);
           ctx.restore();
         }
       }
@@ -262,7 +283,7 @@
     ctx.beginPath(); ctx.moveTo(cx - pw, 2 * k); ctx.lineTo(cx + pw, 2 * k); ctx.lineTo(cx, ph); ctx.closePath();
     ctx.lineJoin = 'round'; ctx.lineWidth = 3 * k; ctx.strokeStyle = P.surface; ctx.stroke();
     ctx.fillStyle = P.accent; ctx.fill();
-    canvas.setAttribute('aria-label', t('wheel_aria', { n: fmt(n) }));
+    canvas.setAttribute('aria-label', t(ready() ? 'w_aria' : 'wheel_aria', { n: fmt(n) }));
   }
 
   /* The centre "Spin!" label stays on one line: long words (e.g. Malayalam) get a smaller font. */
@@ -277,6 +298,12 @@
   }
   function sizeCanvas() {
     var wrap = $('#wheelWrap');
+    /* phones: where the names of the wheels or of the parts need a second line, the wheel gives that height back, so that the Spin button stays on the first screen */
+    var top = $('.topline');
+    if (wrap.offsetParent && top.offsetParent && !document.fullscreenElement) {
+      var more = Math.max(0, Math.round(wrap.getBoundingClientRect().top - top.getBoundingClientRect().top) - 200);
+      wrap.style.setProperty('--more', more + 'px');
+    }
     if (wrap.hidden) return;
     var w = Math.round(wrap.clientWidth);
     if (!w) return;
@@ -287,7 +314,7 @@
   }
   function refreshWheel() {                     // show the current pool on the wheel (not during a spin)
     if (busy) return;
-    wheel.items = wheelPool(cls());
+    wheel.items = wheelPool(src());
     wheel.highlight = [];
     drawWheel();
   }
@@ -327,10 +354,10 @@
   }
   function renderCardsIdle() {
     if (busy) return;
-    var names = namesOf(cls());
+    var names = namesOf(src());
     if (lastPick.length) { buildCards(lastPick.length, lastPick.map(function (i) { return names[i] || ''; })); return; }
-    var avail = pool(cls()).length || presentIdx(cls()).length;
-    buildCards(Math.max(1, Math.min(settings.pickN, avail || 1)), null);
+    var avail = pool(src()).length || presentIdx(src()).length;
+    buildCards(Math.max(1, Math.min(howMany(), avail || 1)), null);
   }
   function flipCards(chosen, done) {
     var wrap = $('#cardsWrap'), red = reducedMotion();
@@ -340,7 +367,7 @@
     setTimeout(function () {
       clearInterval(iv);
       wrap.classList.remove('shuffling');
-      var cards = $$('.flip', wrap), gap = red ? 0 : 140, names = namesOf(cls());   // names in the current language
+      var cards = $$('.flip', wrap), gap = red ? 0 : 140, names = namesOf(src());   // names in the current language
       cards.forEach(function (cd, i) {
         $('.front', cd).textContent = names[chosen[i]] || '';
         setTimeout(function () { cd.classList.add('flipped'); tick(); }, gap * i);
@@ -352,8 +379,8 @@
   /* ---------------- picking ---------------- */
   function setBusy(b) {
     busy = b;
-    ['#spinBtn', '#hubBtn', '#classSel', '#restoreBtn'].forEach(function (s) { $(s).disabled = b; });
-    $$('#modeSeg button').forEach(function (x) { x.disabled = b; });
+    ['#spinBtn', '#hubBtn', '#classSel', '#restoreBtn', '#editWheel'].forEach(function (s) { $(s).disabled = b; });
+    $$('#modeSeg button, #wheels button').forEach(function (x) { x.disabled = b; });
     $('#pickCard').setAttribute('aria-busy', b ? 'true' : 'false');
   }
 
@@ -369,17 +396,17 @@
 
   function doPick() {
     if (busy) return;
-    var c = cls();
+    var c = src();
     if (!namesOf(c).length) { toast(t('empty_list')); return; }
     if (!presentIdx(c).length) { toast(t('no_present')); return; }
     var p = pool(c);
     if (!p.length) {                            // everyone had a turn → new round
       c.picked = []; save();
       p = pool(c);
-      toast(t('new_round'));
+      toast(t(ready() ? 'w_round' : 'new_round'));
       renderHistory();
     }
-    var k = Math.min(settings.pickN, p.length);
+    var k = Math.min(howMany(), p.length);
     var chosen = shuffle(p).slice(0, k);
     var tok = token;
     lastPick = [];
@@ -405,7 +432,7 @@
   function finish(chosen, tok) {
     setBusy(false);
     if (tok !== token) { refreshWheel(); renderPick(); return; }   // the list changed during the spin
-    var c = cls();
+    var c = src();
     c.picked = c.picked.concat(chosen);
     if (c.picked.length > MAX_HISTORY) c.picked = c.picked.slice(-MAX_HISTORY);
     lastPick = chosen;
@@ -444,32 +471,32 @@
 
   /* ---------------- rendering: picker ---------------- */
   function renderWinner() {
-    var w = $('#winner'), names = namesOf(cls()), cards = settings.mode === 'cards';
+    var w = $('#winner'), names = namesOf(src()), cards = settings.mode === 'cards';
     w.innerHTML = '';
     w.classList.toggle('multi', lastPick.length > 1);
     w.classList.toggle('many', lastPick.length > 3);
     w.classList.toggle('sr-only', cards && lastPick.length > 0);   // in card mode the cards themselves show the names
-    if (!lastPick.length) { w.appendChild(el('span', { class: 'winner-hint', text: t(cards ? 'cards_hint' : 'winner_hint') })); return; }
+    if (!lastPick.length) { w.appendChild(el('span', { class: 'winner-hint', text: t(ready() ? 'w_hint' : cards ? 'cards_hint' : 'winner_hint') })); return; }
     lastPick.forEach(function (i) { w.appendChild(el('span', { class: 'winner-name no-i18n', text: names[i] || '' })); });
   }
   function renderRemaining() {
-    var c = cls(), present = presentIdx(c).length, left = pool(c).length, bar = $('#remainBar');
-    if (settings.noRepeat) {
-      $('#remaining').textContent = t('remaining', { n: fmt(left), total: fmt(present) });
+    var c = src(), present = presentIdx(c).length, left = pool(c).length, bar = $('#remainBar');
+    if (noRep()) {
+      $('#remaining').textContent = t(ready() ? 'w_left' : 'remaining', { n: fmt(left), total: fmt(present) });
       bar.hidden = false;
       $('span', bar).style.width = (present ? Math.round(left / present * 100) : 0) + '%';
     } else {
-      $('#remaining').textContent = t('all_can_repeat');
+      $('#remaining').textContent = t(ready() ? 'w_again' : 'all_can_repeat');
       bar.hidden = true;
     }
-    var lbl = $('#restoreLbl'), key = settings.noRepeat ? 'restore' : 'clear_history';
+    var lbl = $('#restoreLbl'), key = noRep() ? (ready() ? 'w_back' : 'restore') : 'clear_history';
     lbl.setAttribute('data-i18n', key); lbl.textContent = t(key);
     $('#restoreBtn').disabled = busy || !c.picked.length;
   }
   function renderHistory() {
-    var c = cls(), names = namesOf(c), h = $('#history');
+    var c = src(), names = namesOf(c), h = $('#history');
     h.innerHTML = '';
-    if (!c.picked.length) { h.appendChild(el('p', { class: 'muted small mb0', text: t('none_yet') })); return; }
+    if (!c.picked.length) { h.appendChild(el('p', { class: 'muted small mb0', text: t(ready() ? 'w_none' : 'none_yet') })); return; }
     var start = Math.max(0, c.picked.length - 200);   // show the latest 200
     for (var k = start; k < c.picked.length; k++) {
       h.appendChild(el('span', { class: 'chip pchip' }, el('b', { text: fmt(k + 1) }), el('span', { class: 'no-i18n', text: names[c.picked[k]] || '?' })));
@@ -484,8 +511,14 @@
     var lbl = $('#spinLbl'), key = wheelMode ? 'spin' : 'pick_btn';
     lbl.setAttribute('data-i18n', key); lbl.textContent = t(key);
     $('#spinIc').textContent = wheelMode ? '🎡' : '🃏';
-    $('#pickN').value = settings.pickN;
-    $('#noRepeat').checked = settings.noRepeat;
+    $$('#wheels button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.wheel === settings.wheel ? 'true' : 'false'); });
+    $('#editWheel').hidden = !ready();
+    $('#pickN').max = ready() ? 10 : MAX_PICK;
+    $('#pickN').value = howMany();
+    $('#noRepeat').checked = noRep();
+    $('#pickNField').hidden = $('#noRepeat').parentNode.hidden = settings.wheel === 'yesno';
+    var nl = $('#noRepeatLbl'), nk = ready() ? 'w_norep' : 'no_repeat';
+    nl.setAttribute('data-i18n', nk); nl.textContent = t(nk);
     var sb = $('#soundBtn');
     sb.setAttribute('aria-pressed', settings.sound ? 'true' : 'false');
     $('.ic-on', sb).hidden = !settings.sound;
@@ -663,6 +696,7 @@
   }
   function afterListChange() {
     token++; lastPick = []; listDirty = false;
+    setWheel('mine');
     save();
     refreshWheel();
     renderAll();
@@ -793,7 +827,32 @@
   $('#classSel').addEventListener('change', function () {
     maybeAutosave();
     data.current = this.value; token++; lastPick = []; listDirty = false;
+    setWheel('mine');
     save(); refreshWheel(); renderAll();
+  });
+
+  /* the ready wheels: a button above the wheel, or the address (#yesno, #numbers, #food) */
+  function fromAddress() { var m = /^#(yesno|numbers|food)$/i.exec(location.hash || ''); return m ? m[1].toLowerCase() : ''; }
+  function setWheel(w) {
+    if (fromAddress() && fromAddress() !== w) try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch (e) { }
+    if (settings.wheel === w) return;
+    settings.wheel = w; saveSettings();
+  }
+  function chooseWheel(w) {
+    if (busy || settings.wheel === w) return;
+    setWheel(w); token++; lastPick = []; wheel.rot = 0;
+    refreshWheel(); renderPick();
+  }
+  $$('#wheels button').forEach(function (b) { b.addEventListener('click', function () { chooseWheel(b.dataset.wheel); }); });
+  window.addEventListener('hashchange', function () { var w = fromAddress(); if (w) { showTab('pick'); chooseWheel(w); } });
+  /* a ready wheel becomes a list of the visitor's own, to change as they like */
+  $('#editWheel').addEventListener('click', function () {
+    if (busy || !ready()) return;
+    var w = settings.wheel, c = blankClass(false, t({ yesno: 'w_yesno', numbers: 'w_ten', food: 'w_food' }[w]), w === 'yesno' ? [t('w_yes'), t('w_no')] : readyNames(w));
+    data.classes.push(c); data.current = c.id;
+    afterListChange();
+    showTab('list');
+    $('#namesInput').focus();
   });
 
   // picker
@@ -818,18 +877,20 @@
     });
   });
   function onPickN() {
-    settings.pickN = clampInt($('#pickN').value, 1, MAX_PICK, 1); saveSettings();
+    if (ready()) settings.readyN = clampInt($('#pickN').value, 1, 10, 1);
+    else settings.pickN = clampInt($('#pickN').value, 1, MAX_PICK, 1);
+    saveSettings();
     if (settings.mode === 'cards' && !lastPick.length) renderCardsIdle();
   }
   $('#pickN').addEventListener('input', onPickN);
-  $('#pickN').addEventListener('change', function () { onPickN(); $('#pickN').value = settings.pickN; });
+  $('#pickN').addEventListener('change', function () { onPickN(); $('#pickN').value = howMany(); });
   $('#noRepeat').addEventListener('change', function () {
-    settings.noRepeat = this.checked; saveSettings();
+    settings[ready() ? 'readyNoRepeat' : 'noRepeat'] = this.checked; saveSettings();
     refreshWheel(); renderRemaining();
     if (settings.mode === 'cards' && !lastPick.length) renderCardsIdle();
   });
   $('#restoreBtn').addEventListener('click', function () {
-    var c = cls(); c.picked = []; save();
+    var c = src(); c.picked = []; save();
     refreshWheel(); renderRemaining(); renderHistory();
     if (settings.mode === 'cards' && !lastPick.length) renderCardsIdle();
   });
@@ -940,7 +1001,10 @@
   });
 
   // keep the canvas sharp and sized
-  if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(sizeCanvas); }).observe($('#wheelWrap'));
+  if (window.ResizeObserver) (function () {
+    var ro = new ResizeObserver(function () { requestAnimationFrame(sizeCanvas); });
+    ['#wheelWrap', '#wheels', '.topline'].forEach(function (s) { ro.observe($(s)); });
+  })();
   else window.addEventListener('resize', sizeCanvas);
   if (document.fonts && document.fonts.addEventListener) {
     document.fonts.addEventListener('loadingdone', function () { fontFam = null; labelCache = {}; drawWheel(); fitHub(); });
@@ -950,7 +1014,8 @@
   window.addEventListener('beforeunload', maybeAutosave);
 
   /* ---------------- start ---------------- */
-  wheel.items = wheelPool(cls());
+  if (fromAddress()) { settings.wheel = fromAddress(); settings.tab = 'pick'; }
+  wheel.items = wheelPool(src());
   renderAll();
   showTab(settings.tab);
 })();

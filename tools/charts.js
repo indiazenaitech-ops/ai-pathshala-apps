@@ -31,7 +31,7 @@ for (const [id, icon, pic, color, tools] of [
 ]) CHARTS.push({ id, k: id, body: 'w', icon, pic, color, tools });
 const BY_ID = Object.fromEntries(CHARTS.map(c => [c.id, c]));
 /* where the charts are linked from: topic pages (tools/hubs.js ids) and tools */
-const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'maths-tools', 'language-learning', 'teacher-tools', 'study-tools', 'everyday-tools', 'all-tools'];
+const ON_HUBS = ['for-students', 'for-teachers', 'for-home', 'printables', 'maths-tools', 'language-learning', 'teacher-tools', 'study-tools', 'everyday-tools', 'all-tools'];
 const ofApp = slug => CHARTS.filter(c => c.tools.includes(slug));
 const pathOf = (id, l) => (l === 'en' ? '' : l + '/') + 'charts/' + (id ? id + '/' : '');
 const name = (c, l) => T[l][c.k][0];

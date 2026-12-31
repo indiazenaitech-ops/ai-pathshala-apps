@@ -4,6 +4,9 @@
   'use strict';
   var SLUG = 'omr-sheet-maker';
   var st = EDU.store(SLUG);
+  /* Outside India (AGENTS.md "Outside India"; world.js): sizes instead of the Indian entrance exams, one point and no penalty, Letter or A4, a store of its own */
+  var W = window.OMR_WORLD || null;
+  if (W) st = (function (S) { return { get: function (k, d) { return S.get('w_' + k, d); }, set: function (k, v) { return S.set('w_' + k, v); } }; })(st);
   EDU.init({ slug: SLUG, title: 'app_title', wide: true });
   var t = EDU.t, $ = EDU.$, $$ = EDU.$$, esc = EDU.esc;
   function fmt(n, d) { return EDU.fmt(n, { maximumFractionDigits: d === undefined ? 2 : d }); }
@@ -26,11 +29,24 @@
     { id: 'oly50', key: 'pre_oly', n: 50, title: 't_oly', min: 60, pos: 1, neg: 0, digits: 6 }
   ];
 
+  if (W) {
+    PRESETS = W.presets;
+    var pageRule = document.head.appendChild(EDU.el('style')), paper = W.papers[st.get('paper', '')] ? st.get('paper', '') : W.paper;
+    setPaper(paper);
+  }
+  function setPaper(id) {
+    var p = W.papers[id], root = document.documentElement.style;
+    paper = id; G.W = p[0]; G.H = p[1];
+    root.setProperty('--pw', p[0] + 'mm'); root.setProperty('--ph', p[1] + 'mm');
+    pageRule.textContent = '@page { size: ' + p[2] + ' portrait; margin: 0; }';
+  }
+
   function DEF() {
+    if (W) return W.def();
     return { v: 1, n: 50, opts: 4, lab: 'abc', start: 1, secOn: false, secs: [], school: '', title: '', titleKey: 'def_title', instr: '',
       f: { name: true, roll: true, digits: 6, cls: true, subj: false, date: true, tid: false, sign: true, instr: true }, copies: 1, minutes: 60, preset: '' };
   }
-  function DEFSCHEME() { return { same: true, pos: 4, neg: 1, per: [] }; }
+  function DEFSCHEME() { if (W) return { same: true, pos: 1, neg: 0, per: [] }; return { same: true, pos: 4, neg: 1, per: [] }; }
   function clampInt(v, lo, hi, d) { v = parseInt(v, 10); if (!isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
   function num(v, lo, hi, d) { v = parseFloat(String(v).replace(',', '.')); if (!isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
 
@@ -115,7 +131,7 @@
     var f = c.f, CW = G.W - 2 * G.mx;
     var top = (c.school.trim() ? 7 : 0) + 6.5;
     var roll = f.roll ? { w: f.digits * 4.8 + 4, h: 3.8 + 5.2 + 10 * 4.3 + 2 } : null;
-    var small = ['cls', 'subj', 'date', 'tid'].filter(function (k) { return f[k]; });
+    var small = ['cls', 'subj', 'date', 'tid', 'score'].filter(function (k) { return f[k]; });
     var rows = (f.name ? 1 : 0) + Math.ceil(small.length / 2) + (f.sign ? 1 : 0);
     var leftH = rows ? rows * 9.5 + (rows - 1) * 1.5 : 0;
     var infoH = Math.max(leftH, roll ? roll.h : 0);
@@ -200,7 +216,7 @@
       if (hd.rows) {
         h += '<div class="h-fields" style="width:' + hd.leftW + 'mm;grid-template-rows:repeat(' + hd.rows + ',9.5mm)">';
         if (f.name) h += '<div class="fb wide"><span>' + esc(t('lbl_name')) + '</span></div>';
-        var lk = { cls: 'lbl_cls', subj: 'lbl_subj', date: 'lbl_date', tid: 'lbl_tid' };
+        var lk = { cls: 'lbl_cls', subj: 'lbl_subj', date: 'lbl_date', tid: 'lbl_tid', score: 'w_score' };
         hd.small.forEach(function (k, i) {
           var lone = i === hd.small.length - 1 && hd.small.length % 2 === 1;
           h += '<div class="fb' + (lone ? ' wide' : '') + '"><span>' + esc(t(lk[k])) + '</span></div>';
@@ -248,7 +264,7 @@
       });
       h += '</div>';
     });
-    h += '</div></div><div class="h-foot"><span>' + esc(np > 1 ? t('page_of', { a: pi + 1, b: np }) : '') + '</span><span class="no-i18n">apnipathshala.ai</span></div></div>';
+    h += '</div></div><div class="h-foot"><span>' + esc(np > 1 ? t('page_of', { a: pi + 1, b: np }) : '') + '</span><span class="no-i18n">' + (W ? EDU.WORLD.name : 'apnipathshala.ai') + '</span></div></div>';
     return h;
   }
   function pagesHtml(c, key) {
@@ -325,6 +341,7 @@
     $('#f_digits').disabled = !cfg.f.roll;
     renderSecList();
     copiesNote();
+    if (W) setSeg('#segPaper', paper);
   }
   function renderSecList() {
     var box = $('#secList'); box.innerHTML = '';
@@ -406,11 +423,19 @@
   $('#fSchool').addEventListener('input', function () { cfg.school = this.value.slice(0, 160); changed(); });
   $('#fTitle').addEventListener('input', function () { cfg.title = this.value.slice(0, 160); cfg.titleKey = ''; changed(); });
   $('#fInstr').addEventListener('input', function () { cfg.instr = this.value.slice(0, 160); changed(); });
-  ['name', 'roll', 'cls', 'subj', 'date', 'tid', 'sign', 'instr'].forEach(function (k) {
+  if (W) $('#f_sign').parentNode.parentNode.insertBefore(EDU.el('label', { class: 'check' }, EDU.el('input', { type: 'checkbox', id: 'f_score' }), ' ', EDU.el('span', { i18n: 'w_score' })), $('#f_sign').parentNode);
+  ['name', 'roll', 'cls', 'subj', 'date', 'tid', 'sign', 'instr'].concat(W ? ['score'] : []).forEach(function (k) {
     $('#f_' + k).addEventListener('change', function () { cfg.f[k] = this.checked; $('#f_digits').disabled = !cfg.f.roll; changed(); });
   });
   $('#f_digits').addEventListener('change', function () { cfg.f.digits = clampInt(this.value, 2, 12, cfg.f.digits); this.value = cfg.f.digits; changed(); });
   $('#f_digits').addEventListener('input', function () { var v = parseInt(this.value, 10); if (v >= 2 && v <= 12) { cfg.f.digits = v; changed(); } });
+
+  if (W) (function () {
+    var seg = EDU.el('div', { class: 'seg', role: 'group', 'aria-labelledby': 'lblPaper', id: 'segPaper' }, Object.keys(W.papers).map(function (id) {
+      return EDU.el('button', { type: 'button', class: 'no-i18n', 'data-v': id, text: W.papers[id][3], onclick: function () { setPaper(id); st.set('paper', id === W.paper ? '' : id); renderMake(); renderPreview(); } });
+    }));
+    var box = $('#segCopies').parentNode; box.parentNode.insertBefore(EDU.el('div', { class: 'field' }, EDU.el('span', { id: 'lblPaper', i18n: 'w_paper' }), seg), box);
+  })();
 
   var pvTimer = null;
   function schedulePreview() { clearTimeout(pvTimer); pvTimer = setTimeout(renderPreview, 140); }
@@ -899,6 +924,7 @@
 
   function dstr(ms) {
     var d = new Date(ms), p = function (v) { return (v < 10 ? '0' : '') + v; };
+    if (W) return EDU.dayText(d.getFullYear(), d.getMonth() + 1, d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
     return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
   function renderHist() {
@@ -943,7 +969,7 @@
   $('#btnCsv').addEventListener('click', function () {
     var rows = [[t('csv_date'), t('csv_test'), t('csv_who'), t('r_correct'), t('r_wrong'), t('r_blank'), t('r_bonus'), t('score'), t('csv_max'), t('r_pct'), t('r_time')]];
     hist.forEach(function (e) { rows.push([dstr(e.at), e.title, e.who || '', e.c, e.w, e.b, e.x || 0, e.score, e.max, e.pct, e.ms ? fmtTime(e.ms) : '']); });
-    EDU.download('omr-scores.csv', EDU.csv.stringify(rows), 'text/csv');
+    EDU.download(W ? 'scores.csv' : 'omr-scores.csv', EDU.csv.stringify(rows), 'text/csv');
   });
   $('#btnClearHist').addEventListener('click', function () { if (!confirm(t('confirm_clear_hist'))) return; hist = []; saveHist(); renderHist(); });
 

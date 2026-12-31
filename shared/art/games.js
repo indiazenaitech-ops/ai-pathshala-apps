@@ -282,3 +282,40 @@ EDU_ART.add({
     }
   }
 });
+/* came over from "everyday" with the helpers they use */
+(function () {
+  var PI = Math.PI;
+  function over(g, kind, a, o) { var x = g.x, was = x.globalCompositeOperation; g[kind].apply(g, a.concat({ a: 0 })); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = o && o.wipe !== undefined ? o.wipe : 1; x.fill(); x.globalCompositeOperation = was; g[kind].apply(g, a.concat(o || {})); return g; }
+  EDU_ART.add({
+    'hand-cricket': function (g) {
+      var R = [[1, 4], [4, 2], [2, 2], [3, 1]], v = g.loop(9.6, .15) * 4, u = v % 1, e = g.ease((u - .3) / .12) * g.ease((.98 - u) / .1), bob = u < .3 ? .12 * Math.abs(Math.sin(u / .3 * PI * 2)) : 0, p = R[Math.floor(v)], out = p[0] === p[1] ? g.ease((u - .42) / .1) * g.ease((.98 - u) / .08) : 0;
+      [0, 1].forEach(function (k) { g.at(k ? .54 : -.54, -.14 - bob, 0, 1.16, function () { if (k) g.x.scale(-1, 1); g.line(-.15, .5, -.15, .84, .15, .84, .15, .5, { w: .045 }).box(0, .28, .56, .46, .15, { w: .045, fill: .12 });
+        for (var i = 0; i < 4; i++) { var up = i < p[k] ? e : 0, h = g.mix(.2, [.6, .68, .62, .5][i], up); over(g, 'box', [.205 - i * .137, .2 - h / 2, .125, h, .06], { w: .04, hi: up > .1, fill: .1 + .3 * up }); } g.line(.27, .36, .12, .27, -.06, .29, { w: .055 }); }); });
+      [-.1, 0, .1].forEach(function (x, i) { g.at(x, .83, (i - 1) * .3 * out, 1, function () { g.line(0, 0, 0, -.6, { w: .05, hi: out > .1 }); }); }); g.at(.03 * out, .2 - .5 * out, 1.4 * out, 1, function () { g.line(-.13, 0, .13, 0, { hi: 1, w: .05 }); });
+    }
+});
+})();
+EDU_ART.add({
+    'mithai-match': function (g) {
+      var u = g.loop(7), sw = g.ease((u - .1) / .12), glow = g.ease((u - .24) / .07), pop = g.ease((u - .7) / .09), back = g.ease((u - .81) / .13), M = ['JLB', 'LBL', 'BJJ'], c = .59, D = {
+        L: function (o) { g.ring(0, 0, .19, o); [[0, 0], [.09, .05], [-.09, .04], [.03, -.1], [-.07, -.08], [.02, .11]].forEach(function (d) { g.disc(d[0], d[1], .02, { hi: o.hi }); }); },
+        B: function (o) { g.poly(0, -.22, .17, 0, 0, .22, -.17, 0, o).line(-.07, 0, .07, 0, { w: .03 }); },
+        J: function () { g.curve(function (v) { return [(.04 + .17 * v) * Math.cos(v * 15), (.04 + .17 * v) * Math.sin(v * 15)]; }, { w: .045 }, 44); } };
+      for (var i = 0; i < 9; i++) { var r = i / 3 | 0, q = i % 3, moves = q === 1 && r < 2, match = i === 1 || i === 3 || i === 5, on = r === 1 ? glow * (1 - pop) : 0, z = back > 0 ? back : match || i === 4 ? 1 - pop : 1, y = r + (moves && !back ? (r ? -sw : sw) : 0);
+        g.box((q - 1) * c, (r - 1) * c, .54, .54, .1, { w: .025, a: .4 + .4 * on, fill: .35 * on, hi: on > .02 }); if (i === 4 && !back) z = 1 - g.ease((u - .74) / .07); if (!match && i !== 4) z = 1;
+        if (z > .02) g.at((q - 1) * c, (y - 1) * c, 0, z * (1 + (match ? .07 * on2() : 0)), function () { D[M[r][q]]({ w: .045, hi: match && glow > .3 && !back, fill: .25 + (match && !back ? .3 * glow : 0) }); }); }
+      function on2() { return back ? 0 : glow * Math.sin(g.t * 5); }
+    }
+});
+EDU_ART.add({
+  'flip-coin-roll-dice': function (g) {
+    /* a coin goes up, turns and comes down on the other side, while a die tips over and shows another face */
+    var s = g.steps(4, 2.2), n = s[0], u = Math.min(1, s[1] / .72), up = Math.sin(u * Math.PI), y = .02 - .36 * up, turn = Math.cos(u * Math.PI * 5), flat = Math.max(.07, Math.abs(turn)), head = (turn > 0) === (n % 2 === 0), r = .4, x = -.4, i;
+    g.oval(x, .6, .3 - .13 * up, .045, { a: .5 - .25 * up, w: .025 });
+    g.oval(x, y, r, r * flat, { hi: 1, w: .05, fill: .22 });
+    if (flat > .3) { g.oval(x, y, r * .74, r * .74 * flat, { w: .025, a: .6 }); if (head) g.oval(x, y - .1 * flat, .1, .1 * flat, { hi: 1, w: .035, fill: .5 }).curve(function (v) { return [x - .18 + .36 * v, y + (.19 - .15 * Math.sin(v * Math.PI)) * flat]; }, { hi: 1, w: .04 }); else for (i = 0; i < 5; i++) g.oval(x + .14 * Math.sin(i * 1.2566), y - .14 * Math.cos(i * 1.2566) * flat, .062, .062 * flat, { hi: 1, w: .03, fill: .5 }); }
+    var v = g.ease(Math.min(1, s[1] / .5)), faces = [5, 3, 6, 2], pips = { 2: [2, 6], 3: [2, 4, 6], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[faces[v < .5 ? (n + 3) % 4 : n]];
+    g.at(.47, .36 - .1 * Math.sin(v * Math.PI), v * Math.PI / 2, 1, function () { g.box(0, 0, .62, .62, .13, { w: .05, fill: .14 }); for (i = 0; i < pips.length; i++) g.disc(-.17 + (pips[i] % 3) * .17, -.17 + Math.floor(pips[i] / 3) * .17, .052, { hi: 1 }); });
+    g.line(.16, .82, .78, .82, { a: .35, w: .025 });
+  }
+});

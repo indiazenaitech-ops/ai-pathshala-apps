@@ -4,10 +4,17 @@
   const Z = window.SIZES, store = EDU.store('size-finder'), t = EDU.t, el = EDU.el, $ = (i) => document.getElementById(i), all = (q) => document.querySelectorAll(q);
   EDU.init({ slug: 'size-finder', title: 'app_title', waKey: 'shell_wa_tool' });
 
+  /* ---- outside India: sizes, coin and paper of the visitor's country (sizes: US, UK, EU, or the numbers of Italy, Spain and Switzerland; India comes last) ---- */
+  const X = EDU.abroad, C = EDU.region.c, among = (s) => (' ' + s + ' ').includes(' ' + C + ' '), INCH = X && among('US LR'), SYS = { us: 'US', uk: 'UK', eu: 'EU', it: among('IT ES CH') ? C : 'IT, ES' };
+  const HOME = among('IT ES CH') ? 'it' : among('GB IE AU NZ ZA') ? 'uk' : EDU.region.p ? 'us' : 'eu', LETTER = X && !!EDU.region.p;
+  /* a round coin nearly everybody there has, with the size its mint gives (looked up 31 Dec 2026); names only in English */
+  const COINS = { US: ['Quarter', '25¢', 24.26], CA: ['Quarter', '25¢', 23.88], GB: ['£2 coin', '£2', 28.4], AU: ['$1 coin', '$1', 25] }, COIN = !X ? ['', '', Z.COIN] : COINS[C] || (EDU.region.cur === 'EUR' ? ['1 euro coin', '€1', 23.25] : null), en = () => EDU.lang === 'en', meter = (s) => (EDU.mdy && en() ? s.replace(/etres\b/g, 'eters') : s), coinOk = () => !X || !!COIN && en();
+
   /* ---- what is kept ---- */
   const s0 = store.get('s', null), o = s0 && typeof s0 === 'object' ? s0 : {}, pick = (v, L, d) => (L.includes(v) ? v : d), str = (v) => (typeof v === 'string' ? v.slice(0, 12) : ''), num = (v, [a, b], d) => (typeof v === 'number' && v >= a && v <= b ? v : d);
-  const S = { m: pick(o.m, ['ring', 'bangle', 'shoe', 'ruler'], 'ring'), ringWay: pick(o.ringWay, ['tape', 'scr'], 'tape'), bangleWay: pick(o.bangleWay, ['tape', 'scr'], 'tape'), u: pick(o.u, ['cm', 'mm', 'inch'], 'cm'), who: pick(o.who, Z.WHO, 'women'), ring: str(o.ring), bangle: str(o.bangle), shoe: str(o.shoe),
+  const S = { m: pick(o.m, ['ring', 'bangle', 'shoe', 'ruler'], 'ring'), ringWay: pick(o.ringWay, ['tape', 'scr'], 'tape'), bangleWay: pick(o.bangleWay, ['tape', 'scr'], 'tape'), u: pick(o.u, ['cm', 'mm', 'inch'], INCH ? 'inch' : 'cm'), who: pick(o.who, Z.WHO, 'women'), ring: str(o.ring), bangle: str(o.bangle), shoe: str(o.shoe),
     ringD: num(o.ringD, Z.ON.ring, 16.6), bangleD: num(o.bangleD, Z.ON.bangle, 57.2), mark: num(o.mark, [0, 2000], 50), by: pick(o.by, ['card', 'coin'], 'card'), cal: Z.cleanCal(o.cal), people: Z.cleanPeople(o.people) };
+  if (X) S.sys = pick(o.sys, ['us', 'uk', 'eu', 'it'], ''); const sysOf = (shoe) => { const s = S.sys || HOME; return shoe && s === 'it' ? 'eu' : s; };
   const keep = () => store.set('s', S), iso = (x) => (EDU.lang === 'ur' ? '\u2066' + x + '\u2069' : String(x)), mm = (n) => iso(Z.one(n) + '\u00a0mm');
 
   /* ---- the screen: how many css pixels are one millimetre, and is that still true? ---- */
@@ -31,12 +38,13 @@
   const sizeDial = dial($('dial'), () => S[S.m + 'D'], (v) => { S[S.m + 'D'] = Math.round(v * 100) / 100; keep(); disc(); result(); });
 
   function shape() {
-    const card = S.by === 'card', b = $('cal-shape'), [L, H] = Z.CARD; b.className = card ? 'plate' : 'coin'; const w = (card ? (wide ? L : H) : Z.COIN) * trial, h = (card ? (wide ? H : L) : Z.COIN) * trial;
+    const card = S.by === 'card', b = $('cal-shape'), [L, H] = Z.CARD; b.className = card ? 'plate' : 'coin'; const w = (card ? (wide ? L : H) : COIN[2]) * trial, h = (card ? (wide ? H : L) : COIN[2]) * trial;
     b.style.width = w + 'px'; b.style.height = h + 'px'; b.classList.toggle('wide', card && wide); $('cal-stage').style.height = h + 24 + 'px';
   }
   function setting() {
+    if (X) { $('by').hidden = !coinOk(); if (!coinOk()) S.by = 'card'; else { $('by-coin').textContent = COIN[0]; root.style.setProperty('--coin', JSON.stringify(COIN[1])); } }
     const n = now(); if (!trial) { trial = Z.guess(S.cal, n, touch); } wide = $('cal-stage').clientWidth > Z.CARD[0] * trial * 1.15;
-    $('cal-new').hidden = S.cal.length > 0; $('cal-moved').hidden = !S.cal.length || again; $('cal-say').textContent = t(S.by === 'card' ? 'cal_card' : 'cal_coin'); $('cal-any').hidden = S.by !== 'card';
+    $('cal-new').hidden = S.cal.length > 0; $('cal-moved').hidden = !S.cal.length || again; $('cal-say').textContent = t(S.by === 'card' ? 'cal_card' : 'cal_coin'); $('cal-any').hidden = S.by !== 'card' || (X && !en());
     all('[data-by]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.by === S.by))); calDial(Math.max(1, trial * 0.55), Math.min(20, trial * 1.7), 0.01); shape();
   }
   $('cal-ok').onclick = () => { const n = now(), old = Z.findCal(S.cal, n); S.cal = Z.cleanCal(S.cal.filter((x) => x !== old).concat({ p: Math.round(trial * 1000) / 1000, d: n.d, a: n.a, b: n.b, w: n.w })); again = false; trial = 0; keep(); draw(); if (window.scrollY > 0) glide(0); };
@@ -49,6 +57,7 @@
   /* ---- a circle for the inside of a ring or bangle ---- */
   function disc() {
     const p = px(), d = S[S.m + 'D'], b = $('disc'); if (!p) return; b.style.width = b.style.height = d * p + 'px'; $('stage').style.height = S.m === 'ring' ? 29 * p + 'px' : d * p + 24 + 'px';
+    if (X) { const r = S.m === 'ring' ? Z.ringIn(d * Math.PI, sysOf()) : null; $('read').textContent = (r ? iso(SYS[sysOf()] + ' ' + r.n) + ' · ' : S.m === 'bangle' ? iso(Z.frac(d) + ' in') + ' · ' : '') + mm(d); return; }
     const r = S.m === 'ring' ? Z.ring(d * Math.PI) : Z.bangle(d); $('read').textContent = r ? iso(r.n) + ' · ' + mm(d) : mm(d);
   }
 
@@ -66,7 +75,7 @@
   function result() {
     const f = found(), ask = !onScreen() && S.m !== 'ruler', lim = S.m === 'shoe' ? Z.LIM[S.who] : Z.LIM[S.m]; $('out').hidden = !f; $('empty').hidden = !ask || !!f;
     if (ask && !f) { const typed = S[S.m].trim() !== '', k = Z.MM[S.u]; $('empty').textContent = typed ? t('bad_len', { a: iso(Z.one(lim[0] / k)), b: iso(Z.one(lim[1] / k)), u: S.u === 'inch' ? t('inch').toLowerCase() : S.u }) : t('empty'); $('empty').className = typed ? 'callout warning' : 'muted'; }
-    if (!f) return; $('sys').className = '';
+    if (!f) return; $('sys').className = ''; if (X) { abroad(f); return; }
     if (f.ring) {
       const r = Z.ring(f.ring); $('o-l').textContent = t('r_ring'); $('o-n').textContent = iso(r.n); cells([['US', r.us], ['UK', r.uk], ['EU', r.eu]]); say('o-mm', t('in_mm', { d: mm(r.d), c: mm(r.c) }));
       say('o-btw', r.btw && t('btw', { a: iso(r.lo), b: iso(r.hi) })); say('o-note', t('ring_tell', { c: mm(r.c) }) + (r.other !== r.n ? ' ' + t('ring_diff', { n: iso(r.other) }) : ''));
@@ -77,6 +86,29 @@
       const r = Z.shoe(f.shoe.L, f.shoe.who), kid = r.who === 'kids'; $('o-l').textContent = t(kid ? 'r_kid' : 'r_shoe'); $('o-n').textContent = iso(r.n); $('sys').replaceChildren(...[['EU', euro(r)], ['US', usa(r)]].map(([a, b]) => el('div', {}, el('dt', { text: a }), el('dd', { text: b }))));
       say('o-mm', ''); say('o-btw', kid && t('kid_note')); say('o-note', t('shoe_note'));
     }
+  }
+
+  /* the same three answers for a visitor from abroad: the country's own size is the big one */
+  function abroad(f) {
+    const big = (u, n) => { $('o-n').replaceChildren(el('small', { text: u }), ' ' + n); $('o-n').classList.toggle('long', String(n).length > 6); }, others = (r, L) => cells(L.filter((k) => k !== sysOf(f.shoe)).map((k) => [SYS[k], r[k]]));
+    if (f.ring) {
+      const r = Z.ringIn(f.ring, sysOf()); $('o-l').textContent = en() ? t('r_ring') : t('m_ring'); big(SYS[sysOf()], r.n); others(r, ['us', 'uk', 'eu', 'it']); say('o-mm', t('in_mm', { d: mm(r.d), c: mm(r.c) }));
+      say('o-btw', r.btw && t('btw', { a: iso(r.a), b: iso(r.b) })); say('o-note', t('ring_tell', { c: mm(r.c) }));
+    } else if (f.bangle) {
+      const r = Z.bangle(f.bangle), at = (k) => (INCH ? Z.frac(Z.bmm(k)) + ' in' : Z.one(Z.bmm(k)) + ' mm'), other = INCH ? Z.one(Z.bmm(r.k)) : Z.frac(Z.bmm(r.k)); $('o-l').textContent = t('r_bangle'); big(INCH ? 'in' : 'mm', INCH ? Z.frac(Z.bmm(r.k)) : Z.one(Z.bmm(r.k))); cells([[INCH ? 'mm' : 'in', other], [t('c_in'), r.n]]);
+      say('o-mm', t(S.bangleWay === 'scr' ? 'in_d' : 'in_h', { d: mm(r.d) })); say('o-btw', r.btw && t('btw_open', { a: iso(at(r.lo)), b: iso(at(r.hi)) })); say('o-note', t('b_means'));
+    } else {
+      const r = Z.shoe(f.shoe.L, f.shoe.who), kid = r.who === 'kids', all3 = { us: usa(r), uk: iso(r.n), eu: euro(r) }, m = sysOf(true); $('o-l').textContent = en() ? t(kid ? 'r_kid' : 'r_shoe') : t('m_shoe'); big(SYS[m], all3[m]);
+      cells(['us', 'uk', 'eu'].filter((k) => k !== m).map((k) => [SYS[k], all3[k]]).concat([['cm', Z.one(r.L / 10)]])); say('o-mm', ''); say('o-btw', kid && t('kid_note')); say('o-note', t('shoe_note'));
+    }
+  }
+  const systems = (r, s, L) => [s].concat(L.filter((k) => k !== s)).map((k) => SYS[k] + '\u00a0' + r[k]).join(', ');
+  function linesAbroad(p) {
+    const L = [], plain = (k, s) => t(k) + ': ' + s; let r;
+    if (p.ring) { r = Z.ringIn(p.ring, sysOf()); const s = systems(r, sysOf(), ['us', 'uk', 'eu']); L.push(['💍', en() ? t('t_ring', { n: s, c: mm(r.c), d: mm(r.d) }) : plain('m_ring', iso(s) + ' (' + mm(r.d) + ')')]); }
+    if (p.bangle) { r = Z.bangle(p.bangle); L.push(['⭕', en() ? t('t_bangle', { n: r.n, d: INCH ? Z.frac(Z.bmm(r.k)) + ' in, ' + mm(Z.bmm(r.k)) : mm(Z.bmm(r.k)) }) : plain('m_bangle', iso(r.n) + ' (' + mm(Z.bmm(r.k)) + ')')]); }
+    if (p.shoe) { r = Z.shoe(p.shoe.L, p.shoe.who); const s = systems({ us: usa(r), uk: r.n, eu: euro(r) }, sysOf(true), ['us', 'uk', 'eu']); L.push(['👟', plain('m_shoe', s) + ' (' + cm(r.L) + ')']); }
+    return L;
   }
 
   /* ---- the ruler ---- */
@@ -91,7 +123,7 @@
     $('ticks').innerHTML = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true"><path d="${P.join('')}"/>${N.join('')}${unit('cm')}</svg>`; const u = el('span', { class: 'inch', text: t('inch').toLowerCase() }); u.style.cssText = up ? `right:62px;top:4px` : `left:8px;bottom:56px`; $('ticks').append(u); mark();
   }
   function mark() {
-    const m = EDU.clamp(S.mark, 0, rul.max || 0), b = $('mark'); b.className = rul.up ? 'up' : 'flat'; b.style.transform = rul.up ? `translateY(${14 + m * rul.p}px)` : `translateX(${14 + m * rul.p}px)`; const s = iso(Z.one(Math.round(m) / 10) + ' cm') + ' · ' + iso((m / Z.IN).toFixed(1)) + ' ' + t('inch').toLowerCase();
+    const m = EDU.clamp(S.mark, 0, rul.max || 0), b = $('mark'); b.className = rul.up ? 'up' : 'flat'; b.style.transform = rul.up ? `translateY(${14 + m * rul.p}px)` : `translateX(${14 + m * rul.p}px)`; const s = INCH ? iso(Z.frac(m) + ' in') + ' · ' + iso(Z.one(Math.round(m) / 10) + ' cm') : iso(Z.one(Math.round(m) / 10) + ' cm') + ' · ' + iso((m / Z.IN).toFixed(1)) + ' ' + t('inch').toLowerCase();
     $('mark-t').textContent = s; b.setAttribute('aria-valuenow', Math.round(m)); b.setAttribute('aria-valuemax', Math.floor(rul.max || 0)); b.setAttribute('aria-valuetext', s);
   }
   (function () {
@@ -107,6 +139,7 @@
   $('btn-undo').onclick = () => { S.people = Z.cleanPeople(JSON.parse(back || '[]')); back = null; $('undo').hidden = true; keep(); family(); };
   const cm = (L) => iso(Z.one(L / 10) + '\u00a0cm'), whole = (s) => s.replace(/(UK|EU|US) /g, '$1\u00a0');      /* a number stays on the line of its unit */
   function lines(p) {
+    if (X) return linesAbroad(p);
     const L = []; if (p.ring) { const r = Z.ring(p.ring); L.push(['💍', t('t_ring', { n: iso(r.n), c: mm(r.c), d: mm(r.d) })]); } if (p.bangle) { const r = Z.bangle(p.bangle); L.push(['⭕', t('t_bangle', { n: iso(r.n), d: mm(Z.bmm(r.k)) })]); }
     if (p.shoe) { const r = Z.shoe(p.shoe.L, p.shoe.who); L.push(['👟', whole(t(r.who === 'kids' ? 't_kid' : 't_shoe', { n: iso(r.n), e: euro(r), u: usa(r), l: cm(r.L) }))]); } return L;
   }
@@ -125,6 +158,7 @@
 
   /* ---- all sizes in one table ---- */
   function chart() {
+    if (X) { chartAbroad(); return; }
     const d = $('chart'); d.hidden = S.m === 'ruler'; if (d.hidden || !d.open) return; const f = found(), H = [], R = []; let on = -1;      /* on: the row of the size that was found */
     if (S.m === 'ring') { H.push(t('c_in'), t('c_d'), t('c_c'), 'US', 'UK', 'EU'); if (f) on = Z.ring(f.ring).n - 1; for (let n = 1; n <= 32; n++) { const r = Z.ring(40 + n); R.push([n, Z.one(r.d), n + 40, r.us, r.uk, r.eu]); } }
     else if (S.m === 'bangle') { H.push(t('c_size'), t('inch'), t('c_d'), t('c_c')); if (f) on = Z.bangle(f.bangle).k - 9; for (let k = 9; k <= 26; k++) R.push([Z.bname(k), Math.floor(k / 8) + (k % 8 ? ' + ' + (k % 8) * 2 + '/16' : ''), Z.one(Z.bmm(k)), Math.round(Z.bmm(k) * Math.PI)]); }
@@ -134,10 +168,36 @@
     }
     $('chart-t').replaceChildren(el('thead', {}, el('tr', {}, ...H.map((h) => el('th', { scope: 'col', text: h })))), el('tbody', {}, ...R.map((r, j) => el('tr', { class: j === on ? 'on' : '' }, ...r.map((c, i) => el(i ? 'td' : 'th', i ? { text: iso(c) } : { scope: 'row', text: iso(c) }))))));
   }
+  function table(H, R, on) { $('chart-t').replaceChildren(el('thead', {}, el('tr', {}, ...H.map((h) => el('th', { scope: 'col', text: h })))), el('tbody', {}, ...R.map((r, j) => el('tr', { class: j === on ? 'on' : '' }, ...r.map((c, i) => el(i ? 'td' : 'th', i ? { text: iso(c) } : { scope: 'row', text: iso(c) })))))); }
+  function chartAbroad() {
+    const d = $('chart'); d.hidden = S.m === 'ruler'; if (d.hidden || !d.open) return; const f = found(), s = sysOf(S.m === 'shoe'), R = []; let on = -1;
+    if (S.m === 'ring') {
+      const L = Z.ringRows(s), K = [s].concat(['us', 'uk', 'eu', 'it'].filter((k) => k !== s)), last = K.filter((k) => k !== 'it' || s === 'it'), me = f && Z.ringIn(f.ring, s);
+      L.forEach((r) => { if (me && r.k === me.k) on = R.length; R.push(last.map((k) => r[k]).concat(Z.one(r.d), Z.one(r.s), s === 'it' ? [] : r.it)); }); table(last.map((k) => SYS[k]).concat(t('c_d'), t('c_c'), s === 'it' ? [] : 'IT, ES, ' + t('c_in')), R, on);
+    } else if (S.m === 'bangle') {
+      if (f) on = Z.bangle(f.bangle).k - 9; for (let k = 9; k <= 26; k++) { const r = [Z.one(Z.bmm(k)), Z.frac(Z.bmm(k))]; if (INCH) r.reverse(); R.push(r.concat(Math.round(Z.bmm(k) * Math.PI), Z.bname(k))); }
+      const H = [t('c_d'), t('inch')]; if (INCH) H.reverse(); table(H.concat(t('c_c'), t('c_in')), R, on);
+    } else {
+      const kid = S.who === 'kids', [a, b] = kid ? [3, 16] : S.who === 'men' ? [5, 13] : [2, 10], mine = f && Z.shoe(f.shoe.L, S.who).k, two = (x, y) => (y ? x + ', ' + y : x), K = [s].concat(['us', 'uk', 'eu'].filter((k) => k !== s));
+      for (let n = a; n <= b; n += 0.5) { const r = Z.shoe((n + (kid ? 10 : 23)) * Z.IN / 3, S.who); if (!r) continue; if (r.k === mine) on = R.length; const v = { us: two(r.us, r.us2), uk: r.n, eu: two(r.eu, r.eu2) }; R.push(K.map((k) => v[k]).concat(INCH ? [Z.frac(r.L), Z.one(r.L / 10)] : Z.one(r.L / 10))); }
+      table(K.map((k) => SYS[k]).concat(INCH ? t('foot') + ' (in)' : [], t('c_foot')), R, on);
+    }
+  }
   $('chart').addEventListener('toggle', chart);
 
   /* ---- the sheet for the printer: everything in real millimetres ---- */
+  /* abroad: Letter or A4, a strip with the sizes used there and a second one in mm (US sizes where mm are used), and a short chart */
+  function sheetAbroad() {
+    const W = 90, strip = (s) => { let o = `<path d="M0 5L5 .3H${W - 1}V9.700H5Z"/><text x="8" y="6.200">${s === 'eu' ? 'mm' : SYS[s]}</text>`; Z.ringRows(s).forEach((r) => { const whole = s === 'us' || s === 'uk' ? r.k % 2 === 0 : r[s] % 5 === 0, i = s === 'us' || s === 'uk' ? r.k / 2 : r[s] / 5; o += `<path d="M${r.s.toFixed(3)} .3v${whole ? 2.6 : 1.4}"/>`; if (whole && !(s === 'uk' && r.uk.length > 1)) o += `<text x="${r.s.toFixed(3)}" y="${i % 2 ? 5.400 : 8.600}" text-anchor="middle">${r[s]}</text>`; }); return `<svg viewBox="-.3 0 ${W} 10" width="${W}mm" height="10mm">${o}</svg>`; };
+    const s = sysOf(), two = s === 'eu' || s === 'it' ? 'us' : 'eu', far = LETTER ? 240 : 250, H = far + 8, inch = el('i', { text: t('inch').toLowerCase() }).innerHTML; $('strips').innerHTML = strip(s) + strip(two);
+    let r = `<path d="M.2 .2H26.800V${H - 0.2}H.2Z"/>`, i; for (i = 0; i <= far; i++) r += `<path d="M0 ${i + 4}h${i % 10 ? (i % 5 ? 3 : 4.500) : 7}"/>` + (i % 10 ? '' : `<text x="8" y="${i + 5.200}">${i / 10}</text>`); for (i = 0; i * Z.IN / 16 <= far; i++) r += `<path d="M27 ${i * Z.IN / 16 + 4}h-${i % 16 ? (i % 8 ? (i % 4 ? (i % 2 ? 1.600 : 2.500) : 3.200) : 4.500) : 6}"/>` + (i % 16 || !i ? '' : `<text x="20" y="${i * Z.IN / 16 + 5.200}" text-anchor="end">${i / 16}</text>`);
+    $('p-ruler').innerHTML = `<svg viewBox="0 0 27 ${H}" width="27mm" height="${H}mm">${r}<text class="s" x="12.500" y="5">cm</text><text class="s" transform="translate(17 15.500) rotate(90)" text-anchor="middle">${inch}</text></svg>`;
+    const K = [s].concat(['us', 'uk', 'eu'].filter((k) => k !== s)), P = Array.from({ length: 9 }, (_, j) => { const c = 36.5 + 2.55 * (4 + j); return Z.ringRow(Math.round((c - Z.STEP[s][0]) / Z.STEP[s][1]), s); }); $('p-chart').hidden = false; $('p-chart').replaceChildren(el('tbody', {}, ...K.map((k) => el('tr', {}, el('th', { text: SYS[k] }), ...P.map((r) => el('td', { text: String(r[k]) })))), el('tr', {}, el('th', { text: t('c_d') }), ...P.map((r) => el('td', { text: Z.one(r.s / Math.PI) })))));
+    $('p-line').style.setProperty('width', INCH ? '4in' : '100mm', 'important'); $('p-line-t').textContent = INCH ? '4 in' : '10 cm'; $('p-by').textContent = EDU.WORLD.name + ' · ' + EDU.shareUrl().replace(/^https?:\/\//, '').split('/')[0];
+    let c = $('p-css'); if (!c) { c = el('style', { id: 'p-css' }); document.head.append(c); } c.textContent = LETTER ? '@page { size: 8.5in 11in; margin: 10mm; } @media print { #sheet { height: 257mm; } #sheet #p-by { top: 247mm; } }' : '';
+  }
   function sheet() {
+    if (X) { sheetAbroad(); return; }
     const inch = el('i', { text: t('inch').toLowerCase() }).innerHTML, strip = () => { let s = '<path d="M0 5L5 .3H80V9.700H5Z"/>', n; for (n = 1; n <= 32; n++) s += `<path d="M${40 + n} .3v${n % 5 ? 2 : 4}"/>`; for (n = 5; n <= 30; n += 5) s += `<text x="${40 + n}" y="7.600" text-anchor="middle">${n}</text>`; return `<svg viewBox="-.3 0 81 10" width="81mm" height="10mm">${s}</svg>`; };
     let r = '<path d="M.2 .2H26.800V257.800H.2Z"/>', i; for (i = 0; i <= 250; i++) r += `<path d="M0 ${i + 4}h${i % 10 ? (i % 5 ? 3 : 4.500) : 7}"/>` + (i % 10 ? '' : `<text x="8" y="${i + 5.200}">${i / 10}</text>`); for (i = 0; i * Z.IN / 8 <= 250; i++) r += `<path d="M27 ${i * Z.IN / 8 + 4}h-${i % 8 ? (i % 4 ? 2.500 : 4) : 6}"/>` + (i % 8 || !i ? '' : `<text x="20" y="${i * Z.IN / 8 + 5.200}" text-anchor="end">${i / 8}</text>`);
     $('strips').innerHTML = strip() + strip(); $('p-ruler').innerHTML = `<svg viewBox="0 0 27 258" width="27mm" height="258mm">${r}<text class="s" x="12.500" y="5">cm</text><text class="s" transform="translate(17 15.500) rotate(90)" text-anchor="middle">${inch}</text></svg>`;
@@ -156,13 +216,15 @@
     all('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); $('ways').hidden = m === 'shoe' || m === 'ruler'; $('who').hidden = m !== 'shoe'; $('box').classList.toggle('ruling', m === 'ruler' && !set && !out);
     if (!$('ways').hidden) all('[data-w]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.w === S[m + 'Way'])); b.textContent = t(b.dataset.w === 'scr' ? (m === 'ring' ? 'w_ring' : 'w_bangle') : m === 'ring' ? 'w_strip' : 'w_hand'); });
     all('[data-who]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.who === S.who)));
+    if (X) { const f = $('f-sys'), K = m === 'shoe' ? ['us', 'uk', 'eu'] : ['us', 'uk', 'eu', 'it']; $('sys-row').hidden = m === 'bangle' || m === 'ruler' || (scr && (set || out)); f.replaceChildren(...K.map((k) => el('option', { value: k, text: SYS[k] }))); f.value = sysOf(m === 'shoe'); }
     $('pinch').hidden = !(scr && out); $('cal').hidden = !set; const talk = !scr; $('say').hidden = set || (scr && out); $('pic').hidden = !talk; if (talk) $('pic').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${PIC[m]}</svg>`;
-    $('say-t').textContent = t(m === 'ruler' ? 's_ruler' : m === 'shoe' ? 's_shoe' : scr ? (m === 'ring' ? 's_ringon' : 's_bangleon') : m === 'ring' ? 's_strip' : 's_hand');
+    $('say-t').textContent = meter(t(m === 'ruler' ? 's_ruler' : m === 'shoe' ? 's_shoe' : scr ? (m === 'ring' ? 's_ringon' : 's_bangleon') : m === 'ring' ? 's_strip' : 's_hand'));
     $('type').hidden = scr; if (!scr) { $('len-l').textContent = t(m === 'shoe' ? 'foot' : m === 'bangle' ? 'round' : 'len'); if ($('f-len').value !== S[m]) $('f-len').value = S[m]; units(); }
     const lay = scr && !set && !out, circle = lay && m !== 'ruler'; $('lay').hidden = !circle; $('ruler').hidden = !(lay && m === 'ruler'); $('set-row').hidden = !lay;
     if (set) setting(); else trial = 0; if (circle) { sizeDial(...Z.ON[m], 0.1); disc(); } if (lay && m === 'ruler') ruler(); result(); chart();
   }
-  function units() { const f = $('f-u'), k = { cm: 1, mm: 10, inch: 1 / 2.54 }[S.u], ex = { ring: 5.2, bangle: 18, shoe: S.who === 'kids' ? 16 : 24 }[S.m] * k; f.value = S.u; $('f-len').placeholder = Z.one(ex); }
+  function units() { const f = $('f-u'), k = { cm: 1, mm: 10, inch: 1 / 2.54 }[S.u], ex = { ring: 5.2, bangle: 18, shoe: S.who === 'kids' ? 16 : 24 }[S.m] * k; f.value = S.u; $('f-len').placeholder = INCH && S.u === 'inch' ? Z.frac(ex * Z.IN, 8) : Z.one(ex); }
+  if (X) { $('f-sys').onchange = () => { S.sys = $('f-sys').value; keep(); if (!$('lay').hidden) disc(); result(); chart(); family(); sheet(); }; const w = document.querySelector('[data-m="bangle"]'); w.parentNode.append(w); }
   all('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; again = false; $('undo').hidden = true; keep(); draw(); show(); }; });
   all('[data-w]').forEach((b) => { b.onclick = () => { S[S.m + 'Way'] = b.dataset.w; again = false; $('undo').hidden = true; keep(); draw(); show(); }; });
   all('[data-who]').forEach((b) => { b.onclick = () => { S.who = b.dataset.who; keep(); draw(); }; });
@@ -172,6 +234,6 @@
   let wait; const soon = () => { clearTimeout(wait); wait = setTimeout(look, 120); }; window.addEventListener('resize', soon); window.addEventListener('orientationchange', soon); if (window.visualViewport) visualViewport.addEventListener('resize', soon);
   window.addEventListener('focus', soon); window.addEventListener('pageshow', soon); if (window.screen && screen.addEventListener) screen.addEventListener('change', soon);      /* the window was moved to another screen */
   (function sharp() { if (!window.matchMedia) return; const q = matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)'); if (q.addEventListener) q.addEventListener('change', () => { soon(); sharp(); }, { once: true }); })();
-  function words() { $('f-u').replaceChildren(...['cm', 'mm', 'inch'].map((u) => el('option', { value: u, text: t(u) }))); if (!$('undo').hidden) { $('undo').hidden = true; back = null; } sheet(); draw(); family(); }
+  function words() { $('f-u').replaceChildren(...['cm', 'mm', 'inch'].map((u) => el('option', { value: u, text: meter(t(u)) }))); if (!$('undo').hidden) { $('undo').hidden = true; back = null; } sheet(); draw(); family(); }
   EDU.onLang(words); words(); window.__appTest = { s: () => S, px, now, look, found };
 })();

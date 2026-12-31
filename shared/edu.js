@@ -82,7 +82,7 @@
      Only the tools and the world page follow the choice; the tools in WORLD.india (their rules or rates exist only in India) and all other pages stay as they are.
      WORLD is the one place for the name of the world version and for this list (tools/world/index.js reads it here). */
   /* open: false = a preview: only who opens world/ and chooses a country sees anything of it. true = tools also ask visitors abroad (the bar, the button in the More tab). The owner decides when. */
-  var WORLD = { name: 'Tools for Everyone', dir: 'world/', open: false, india: 'ai-dictionary ai-ethics-dilemmas biodata-maker bonafide-certificate-maker byaj-calculator cash-counter cgpa-percentage-calculator data-cleaning-lab electricity-bill-calculator emergency-card fake-news-detective fee-receipt-maker festival-poster-maker form-photo-resizer gold-silver-calculator gst-calculator gst-invoice-maker holiday-planner hr-letter-maker krutidev-unicode land-area-converter lesson-plan-maker marks-report-card monthly-hisab omr-sheet-maker phishing-spotter prompt-builder recipe-finder rent-receipt-maker salary-slip-maker salary-tax-calculator savings-growth shagun-register size-finder udhaar-khata upi-qr-standee vaccine-dates visiting-card-maker weekly-menu whatsapp-business-kit workplace-scam-drill' };
+  var WORLD = { name: 'Tools for Everyone', dir: 'world/', open: false, india: 'ai-dictionary ai-ethics-dilemmas biodata-maker bonafide-certificate-maker byaj-calculator cash-counter cgpa-percentage-calculator data-cleaning-lab emergency-card fake-news-detective fee-receipt-maker festival-poster-maker form-photo-resizer gold-silver-calculator gst-invoice-maker hr-letter-maker krutidev-unicode lesson-plan-maker marks-report-card monthly-hisab phishing-spotter recipe-finder salary-slip-maker salary-tax-calculator shagun-register udhaar-khata upi-qr-standee vaccine-dates weekly-menu whatsapp-business-kit workplace-scam-drill' };
   /* OWN: the world version at an address of its own. tools/build_world_site.js writes that site from these same files and puts its address here; in this repository it is always null.
      There: English only, no sign-in, and amounts in US dollars until a person chooses a country. */
   var OWN = null;
@@ -1079,7 +1079,7 @@
     var relAll = document.querySelector('.edu-related-all');
     /* the home page is the assistant: open it at its list of all tools */
     if (relAll) relAll.href = homeHref + (location.protocol !== 'file:' && !(FRAME && state.lang === 'en') ? '#list' : '');
-    if (ABROAD) $$('.edu-related li').forEach(function (li) { var a = li.querySelector('a[href*="../"]'), m = a && /\.\.\/([^\/]+)\/(index\.html)?/.exec(a.getAttribute('href')); if (m && onlyIndia(m[1])) li.hidden = true; });
+    if (ABROAD) $$('.edu-related li').forEach(function (li) { var a = li.querySelector('a[href*="../"]'), m = a && /\.\.\/([^\/]+)\/(index\.html)?/.exec(a.getAttribute('href')); if (m && onlyIndia(m[1])) li.hidden = true; var w = li.querySelector('span[data-w]'); if (w) w.textContent = w.getAttribute('data-w'); });
     /* A page whose static <title> was written for search engines in this language (<meta name="edu-title-lang">)
        keeps it; in any other language the title is "<app title> · <brand>" as before. */
     document.title = pageTitle(titleText);

@@ -8,21 +8,28 @@
   var P = window.PWLAB, DATA = window.PW_DATA;
   var $ = EDU.$, $$ = EDU.$$, el = EDU.el, t = EDU.t;
 
+  /* abroad people look for a password generator: that part comes first there */
+  if (EDU.abroad) $('#tabs').insertBefore($('#tab-make'), $('#tab-check'));
   EDU.init({ slug: SLUG, title: 'app_title' });
+  /* outside India, in English: examples, quiz pairs and lessons without Indian names; Letter paper where people print on it */
+  function world() { return EDU.abroad && EDU.lang === 'en' ? DATA.world : null; }
+  if (EDU.region && EDU.region.p) document.head.appendChild(el('style', { text: '@media print { @page { size: letter; margin: 12mm; } }' }));
 
   var EXAMPLES = ['india@123', 'Password@123', 'Rahul@2008', 'P@ssw0rd', 'qwerty123', '15081947', 'aaaaaa111',
     'tiger-mango-river-42', 'Kh9#mQ2v!xL7', 'otter-kettle-violin-meadow-sock-73'];
   var TYPES = [['lower', 'type_lower', 26], ['upper', 'type_upper', 26], ['digit', 'type_digit', 10], ['symbol', 'type_symbol', 33], ['other', 'type_other', 100]];
 
   var state = {
-    tab: store.get('tab', 'check'),
+    tab: store.get('tab', EDU.abroad ? 'make' : 'check'),
     show: true,                       /* examples are shown openly; typing your own (or Clear) hides it again */
     gen: cleanGen(store.get('gen', null)),
+    make: cleanMake(store.get('make', null)),
+    made: '', five: null,             /* the passwords made here: only on the screen, never saved */
     phrase: null,
     quiz: null,
     best: (function (b) { return typeof b === 'number' && b >= 0 && b <= 8 ? b : null; })(store.get('best', null))
   };
-  if (['check', 'gen', 'quiz', 'tips'].indexOf(state.tab) < 0) state.tab = 'check';
+  if (['check', 'make', 'gen', 'quiz', 'tips'].indexOf(state.tab) < 0) state.tab = 'check';
 
   /* settings from an old or damaged save fall back to the defaults, one by one */
   function cleanGen(g) {
@@ -36,6 +43,14 @@
     };
   }
 
+  function cleanMake(m) {
+    m = m && typeof m === 'object' ? m : {};
+    var yes = function (k, d) { return m[k] === undefined ? d : !!m[k]; }, len = Math.round(+m.len);
+    var o = { len: len >= 8 && len <= 64 ? len : 16, up: yes('up', true), lo: yes('lo', true), dg: yes('dg', true), sy: yes('sy', true), each: yes('each', true), clear: yes('clear', false) };
+    if (!o.up && !o.lo && !o.dg && !o.sy) o.lo = true;
+    return o;
+  }
+
   /* ---------------- helpers ---------------- */
   function sup(n) { return String(n).replace(/[0-9-]/g, function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt('0123456789'.indexOf(d)) || '⁻'; }); }
   function fmtGuesses(bits) {
@@ -43,7 +58,12 @@
     return g.small !== undefined ? EDU.fmt(g.small) : g.mant + ' × 10' + sup(g.exp);
   }
   function fmtCount(x) { return fmtGuesses(Math.log2(Math.max(1, x))); }
-  function timeText(bits) { var tp = P.timeParts(bits); return t(tp.key, { n: EDU.fmt(tp.n || 0) }); }
+  function timeText(bits) {
+    var tp = P.timeParts(bits), n = EDU.fmt(tp.n || 0);
+    /* English abroad: 700,000 years and 1.7 million years instead of 7 and 17 lakh */
+    if (EDU.abroad && EDU.lang === 'en' && tp.key === 'time_lakh') n = tp.n < 10 ? EDU.fmt(tp.n * 1e5) : EDU.fmt(tp.n / 10) + ' million';
+    return t(tp.key, { n: n });
+  }
   function bitsText(b) { return EDU.fmt(Math.round(b)); }
   function mask(s) { return Array.from(s).map(function (c) { return c === ' ' ? ' ' : '•'; }).join(''); }
   function debounce(fn, ms) { var h; return function () { clearTimeout(h); h = setTimeout(fn, ms); }; }
@@ -57,6 +77,8 @@
       b.tabIndex = on ? 0 : -1;
       $('#' + b.getAttribute('data-panel')).hidden = !on;
     });
+    if (name !== 'make' && /^#generate$/i.test(location.hash)) try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch (e) { }
+    if (name === 'make' && !state.made) newPassword();
     if (name === 'gen' && !state.phrase) newPhrase();
     if (name === 'quiz' && !state.quiz) startQuiz();
   }
@@ -95,7 +117,7 @@
 
   function renderExamples() {
     var box = $('#examples'); box.innerHTML = '';
-    EXAMPLES.forEach(function (x, i) {
+    (world() ? world().examples : EXAMPLES).forEach(function (x, i) {
       box.appendChild(el('button', { type: 'button', class: 'chip', id: 'ex-' + i, dir: 'ltr', text: x, onclick: function () { setPassword(x, true); } }));
     });
   }
@@ -241,6 +263,60 @@
     }
   }
 
+  /* ================= PASSWORD GENERATOR ================= */
+  var KIND_IDS = ['up', 'lo', 'dg', 'sy'];
+  function marked(s) {                                    /* digits and signs in their own colour, easier to read and to type over */
+    return s.split(/([0-9]+|[^0-9A-Za-z]+)/).filter(Boolean).map(function (x) { return el('span', { class: /[0-9]/.test(x) ? 'd' : /[A-Za-z]/.test(x) ? '' : 'y', text: x }); });
+  }
+  function newPassword() {
+    state.made = P.password(state.make);
+    if (state.five) state.five = five();
+    renderMade();
+  }
+  function five() { return [0, 0, 0, 0, 0].map(function () { return P.password(state.make); }); }
+  function renderMade() {
+    var o = state.make, box = $('#made'), list = $('#mk-list');
+    $('#mk-len').value = o.len; $('#mk-len-n').textContent = EDU.fmt(o.len);
+    $('#mk-less').disabled = o.len <= 8; $('#mk-more').disabled = o.len >= 64;
+    KIND_IDS.concat('each', 'clear').forEach(function (k) { $('#mk-' + k).checked = o[k]; });
+    box.innerHTML = ''; list.innerHTML = ''; list.hidden = !state.five;
+    if (!state.made) return;
+    box.classList.toggle('long', o.len > 32);
+    marked(state.made).forEach(function (x) { box.appendChild(x); });
+    (state.five || []).forEach(function (s, i) {
+      list.appendChild(el('li', {}, el('code', {}, marked(s)), el('button', { type: 'button', class: 'btn btn-sm', 'aria-label': t('mk_copy_n', { n: EDU.fmt(i + 1) }), onclick: function () { EDU.copy(s); } }, '📋')));
+    });
+    var bits = P.pwBits(o), lvl = P.level(bits), st = $('#mk-strength');
+    st.innerHTML = ''; st.className = 'stack lv' + lvl;
+    st.appendChild(el('div', { class: 'meter', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (i) { return el('span', { class: i <= lvl ? 'on' : '' }); })));
+    st.appendChild(el('div', { class: 'level-row' },
+      el('span', { class: 'level-label', id: 'mk-level', dataset: { level: String(lvl) }, text: t('level' + lvl) }),
+      el('span', { class: 'badge', id: 'mk-bits', dataset: { bits: bits.toFixed(2) }, text: t('compare_bits', { n: bitsText(bits) }) })));
+    st.appendChild(el('p', { class: 'small muted mb0', id: 'mk-time', text: t('time_label') + ' ' }, el('b', { text: timeText(bits) })));
+  }
+  function setMake(k, v) { state.make[k] = v; store.set('make', state.make); newPassword(); }
+  function setLen(v) { v = Math.max(8, Math.min(64, Math.round(+v) || 16)); if (v !== state.make.len) setMake('len', v); }
+  $('#mk-len').addEventListener('input', function () { setLen(this.value); });
+  $('#mk-less').addEventListener('click', function () { setLen(state.make.len - 1); });
+  $('#mk-more').addEventListener('click', function () { setLen(state.make.len + 1); });
+  KIND_IDS.forEach(function (k) {
+    $('#mk-' + k).addEventListener('change', function () {
+      if (!this.checked && KIND_IDS.every(function (x) { return x === k || !state.make[x]; })) { this.checked = true; EDU.toast(t('mk_last')); return; }
+      setMake(k, this.checked);
+    });
+  });
+  ['each', 'clear'].forEach(function (k) { $('#mk-' + k).addEventListener('change', function () { setMake(k, this.checked); }); });
+  $('#mk-new').addEventListener('click', newPassword);
+  $('#mk-copy').addEventListener('click', function () { if (state.made) EDU.copy(state.made); });
+  $('#mk-five').addEventListener('click', function () { state.five = five(); renderMade(); $('#mk-list').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  $('#mk-test').addEventListener('click', function () {
+    if (!state.made) return;
+    showTab('check'); setPassword(state.made, true);
+    $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#to-make').addEventListener('click', function () { showTab('make'); $('#tab-make').focus(); });
+  window.addEventListener('hashchange', function () { if (/^#generate$/i.test(location.hash)) showTab('make'); });
+
   /* ================= GENERATOR ================= */
   var segWords = $('#seg-words');
   [4, 5, 6, 7, 8].forEach(function (n) { segWords.appendChild(el('button', { type: 'button', id: 'w-' + n, dataset: { v: String(n) }, text: EDU.fmt(n) })); });
@@ -263,7 +339,8 @@
   $('#opt-num').addEventListener('change', function () { state.gen.number = this.checked; saveGen(); newPhrase(); });
   $('#opt-caps').addEventListener('change', function () { state.gen.caps = this.checked; saveGen(); newPhrase(); });
 
-  function newPhrase() { state.phrase = P.generate(state.gen); renderPhrase(); }
+  function gen() { return world() ? Object.assign({}, state.gen, { list: 'en' }) : state.gen; }       /* abroad there is only the English word list */
+  function newPhrase() { state.phrase = P.generate(gen()); renderPhrase(); }
   function renderPhrase() {
     var ph = state.phrase, box = $('#phrase');
     box.innerHTML = '';
@@ -276,7 +353,7 @@
     renderGenStrength();
   }
   function renderGenStrength() {
-    var g = state.gen, bits = P.genBits(g), lvl = P.level(bits), N = P.listSize(g.list);
+    var g = gen(), bits = P.genBits(g), lvl = P.level(bits), N = P.listSize(g.list);
     var box = $('#gen-strength'); box.innerHTML = '';
     box.className = 'stack lv' + lvl;
     box.appendChild(el('div', { class: 'meter', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (i) { return el('span', { class: i <= lvl ? 'on' : '' }); })));
@@ -304,9 +381,10 @@
   /* ================= QUIZ ================= */
   var QN = 8;
   function lesson(id) {
-    var C = window.APP_CONTENT || {}, L = C[EDU.lang] || C.en || {};
-    return (L.lessons && L.lessons[id]) || (C.en && C.en.lessons && C.en.lessons[id]) || '';
+    var C = window.APP_CONTENT || {}, L = C[EDU.lang] || C.en || {}, X = world() && (window.APP_CONTENT_WORLD || {}).lessons;
+    return (X && X[id]) || (L.lessons && L.lessons[id]) || (C.en && C.en.lessons && C.en.lessons[id]) || '';
   }
+  function allPairs() { return world() ? world().pairs : DATA.pairs; }
   function makePair(p, swap) {
     var a = swap ? p.b : p.a, b = swap ? p.a : p.b;
     var ba = P.analyze(a).bits, bb = P.analyze(b).bits;
@@ -320,7 +398,7 @@
   function loadQuiz() {
     var sv = store.get('quiz', null), byId = {};
     if (!sv || !Array.isArray(sv.ids) || !sv.ids.length || sv.ids.length > DATA.pairs.length) return null;
-    DATA.pairs.forEach(function (p) { byId[p.id] = p; });
+    allPairs().forEach(function (p) { byId[p.id] = p; });
     var pairs = [];
     for (var k = 0; k < sv.ids.length; k++) {
       var id = String(sv.ids[k]), sw = id.slice(-1) === '~', p = byId[sw ? id.slice(0, -1) : id];
@@ -332,7 +410,7 @@
     return { pairs: pairs, i: i, score: Math.max(0, Math.min(i + 1, sv.score | 0)), picked: sv.picked === 'a' || sv.picked === 'b' ? sv.picked : null, done: !!sv.done };
   }
   function startQuiz() {
-    var pairs = EDU.shuffle(DATA.pairs).slice(0, QN).map(function (p) { return makePair(p, Math.random() < 0.5); });
+    var pairs = EDU.shuffle(allPairs()).slice(0, QN).map(function (p) { return makePair(p, Math.random() < 0.5); });
     state.quiz = { pairs: pairs, i: 0, score: 0, picked: null, done: false };
     saveQuiz();
     renderQuiz();
@@ -426,7 +504,7 @@
     var tbl = el('table', { class: 'ws-table ws-q' },
       el('thead', {}, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'A' }), el('th', { text: 'B' }), el('th', { text: t('ws_why') }))));
     var tb = el('tbody'), key = el('tbody');
-    DATA.pairs.forEach(function (p, i) {
+    allPairs().forEach(function (p, i) {
       tb.appendChild(el('tr', {}, el('td', { text: EDU.fmt(i + 1) }),
         el('td', {}, el('span', { class: 'ws-box' }), el('span', { class: 'pw', text: p.a })),
         el('td', {}, el('span', { class: 'ws-box' }), el('span', { class: 'pw', text: p.b })),
@@ -447,7 +525,8 @@
   /* Reset: forget the best score, the quiz in progress and the passphrase settings (nothing else is ever saved) */
   $('#reset').addEventListener('click', function () {
     if (!window.confirm(t('confirm_reset'))) return;
-    ['best', 'quiz', 'gen'].forEach(function (k) { store.remove(k); });
+    ['best', 'quiz', 'gen', 'make'].forEach(function (k) { store.remove(k); });
+    state.make = cleanMake(null); state.made = ''; state.five = null; renderMade();
     state.best = null;
     state.gen = cleanGen(null);
     syncOpts();
@@ -461,15 +540,20 @@
     renderScale();
     renderResult();
     syncOpts();
+    $('#block-list').hidden = !!world();
+    renderMade();
     if (state.phrase) renderPhrase();
     renderQuiz();
   }
-  EDU.onLang(renderAll);
+  EDU.onLang(function () {
+    if (EDU.abroad) { renderExamples(); state.quiz = loadQuiz() || state.quiz; }
+    renderAll();
+  });
 
   renderExamples();
   state.quiz = loadQuiz();
-  pw.value = demo = 'Rahul@2008';
+  pw.value = demo = world() ? 'Emma2008' : 'Rahul@2008';
   setShow(true);
-  showTab(state.tab);
+  showTab(/^#generate$/i.test(location.hash) ? 'make' : state.tab);
   renderAll();
 })();

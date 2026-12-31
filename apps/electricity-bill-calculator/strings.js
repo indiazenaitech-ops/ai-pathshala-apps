@@ -937,3 +937,24 @@ window.APP_STRINGS = {
     ap_toaster: 'ٹوسٹر', ap_ricecooker: 'رائس ککر', ap_vacuum: 'ویکیوم کلینر', ap_inverter: 'انورٹر چارجنگ'
   }
 };
+/* outside India (see AGENTS.md) */
+window.APP_WORLD = {
+  "app_title": "Electricity Cost Calculator",
+  "intro": "Type your price per kWh and see what a heater, dryer, air conditioner, computer or electric car costs to run by the hour, month and year.",
+  "tab_audit": "One appliance",
+  "audit_title": "My home",
+  "save_title": "Spend less",
+  "meter_title": "Meter reading",
+  "print_audit": "Print my home",
+  "tip1": "Take the price per kWh from your electricity bill. You can type 0.24 or 24¢.",
+  "tip2": "The watts stand on the label of the appliance. A refrigerator or air conditioner switches itself on and off: count only the hours it really runs.",
+  "tip3": "Compare the total with your real bill. If the two are far apart, look at the hours first, then for something that is always on.",
+  "tip4": "If your price changes after a certain use or by the hour of the day, use the second price in the settings or type the price of that hour.",
+  "tip5": "10 watts that are always on use about 88 kWh in a year.",
+  "word_unit": "kWh (kilowatt-hour): what an appliance of 1,000 watts uses in one hour. Your bill counts kWh.",
+  "word_slab": "Second price: some bills charge more, or less, for every kWh above a certain amount a month.",
+  "word_load": "Fixed or standing charge: an amount you pay also when you use nothing, by the day or by the month. Some bills call it a customer charge.",
+  "word_duty": "Tax: some bills add it at the end, others show prices that already include it.",
+  "disclaimer": "An estimate, not a bill. Watts are typical values, and only your own bill shows what you pay.",
+  "desc": "See what any appliance costs to run: type your price per kWh and get the cost by the hour, day, month and year. Compare your whole home."
+};

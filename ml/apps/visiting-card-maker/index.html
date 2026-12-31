@@ -9,7 +9,8 @@
   <meta name="description" content="QR, ലോഗോ, 10 ഡിസൈനുകളോടെ വിസിറ്റിംഗ് കാർഡ് ഉണ്ടാക്കൂ, ഒരു A4 ഷീറ്റിൽ ക്രോപ്പ് മാർക്കോടെ 10 കാർഡ് പ്രിന്റ് ചെയ്യൂ, അല്ലെങ്കിൽ PNG WhatsApp-ൽ പങ്കുവെക്കൂ.">
   <meta name="edu-title-lang" content="ml">
   <link rel="canonical" href="https://apnipathshala.ai/ml/apps/visiting-card-maker/">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/visiting-card-maker/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/visiting-card-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/visiting-card-maker/">
@@ -21,7 +22,7 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/visiting-card-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/visiting-card-maker/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/visiting-card-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/visiting-card-maker/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
@@ -158,6 +159,8 @@
       --c: #0b4f5c; --fs: 1; --lk: 1; --qk: 1; --logo: 15cqw; --qr: 19cqw; --ink: #1a1a1a; --soft: #555; --pad: 5cqw; --tint: color-mix(in srgb, var(--c) 12%, #fff); }
     .vc.s89 { aspect-ratio: 89 / 51; }
     .vc.s85 { aspect-ratio: 85 / 55; }
+    .vc.s90 { aspect-ratio: 90 / 55; }
+    .vc.side [dir="auto"] { text-align: -webkit-match-parent; text-align: match-parent; }   /* abroad: a Latin name on an Arabic card stays on the side of the others */
     .vc * { box-sizing: border-box; min-width: 0; }
     .vc[lang="ur"] { line-height: 1.6; }
     .vc[lang="ur"] .vc-name { font-size: calc(6cqw * var(--fs)); }
@@ -383,7 +386,8 @@
           </div>
           <div class="two">
             <div class="field"><label for="fWeb"><span data-i18n="f_web">വെബ്‌സൈറ്റ്</span> <span class="opt">· <span data-i18n="optional">ഓപ്ഷണൽ</span></span></label><input id="fWeb" type="text" dir="ltr" autocomplete="off" maxlength="80" spellcheck="false" placeholder="www.yourshop.in"></div>
-            <div class="field"><label for="fGstin"><span data-i18n="f_gstin">GSTIN</span> <span class="opt">· <span data-i18n="optional">ഓപ്ഷണൽ</span></span></label><input id="fGstin" type="text" dir="ltr" autocomplete="off" maxlength="15" spellcheck="false" style="text-transform:uppercase"></div>
+            <div class="field" data-in><label for="fGstin"><span data-i18n="f_gstin">GSTIN</span> <span class="opt">· <span data-i18n="optional">ഓപ്ഷണൽ</span></span></label><input id="fGstin" type="text" dir="ltr" autocomplete="off" maxlength="15" spellcheck="false" style="text-transform:uppercase"></div>
+            <div class="field" id="regField" hidden><label for="fReg"><span data-i18n="f_reg">രജിസ്ട്രേഷൻ അല്ലെങ്കിൽ നികുതി നമ്പർ</span> <span class="opt">· <span data-i18n="optional">ഓപ്ഷണൽ</span></span></label><input id="fReg" type="text" dir="ltr" autocomplete="off" maxlength="40" spellcheck="false"></div>
           </div>
           <div class="field"><label for="fAddr" data-i18n="f_addr">വിലാസം</label><textarea id="fAddr" rows="2" dir="auto" maxlength="200"></textarea></div>
           <div class="two">
@@ -391,7 +395,7 @@
             <div class="field"><label for="fFb"><span data-i18n="f_fb">Facebook</span> <span class="opt">· <span data-i18n="optional">ഓപ്ഷണൽ</span></span></label><input id="fFb" type="text" dir="ltr" autocomplete="off" maxlength="40" spellcheck="false"></div>
           </div>
           <div class="msgs" aria-live="polite">
-            <div class="callout warning small" id="gstinWarn" data-i18n="gstin_bad" hidden>ഇത് ശരിയായ GSTIN ആയി തോന്നുന്നില്ല (15 അക്ഷരം, ഉദാ. 09ABCDE1234F1Z5). പ്രിന്റ് ചെയ്യും മുൻപ് പരിശോധിക്കൂ.</div>
+            <div class="callout warning small" id="gstinWarn" data-in data-i18n="gstin_bad" hidden>ഇത് ശരിയായ GSTIN ആയി തോന്നുന്നില്ല (15 അക്ഷരം, ഉദാ. 09ABCDE1234F1Z5). പ്രിന്റ് ചെയ്യും മുൻപ് പരിശോധിക്കൂ.</div>
             <div class="callout warning small" id="fitWarn" hidden></div>
           </div>
         </section>
@@ -421,7 +425,7 @@
             <div class="field">
               <div class="lbl" id="qrLbl" data-i18n="f_qr">QR കോഡ്</div>
               <div class="seg wrap" id="segQr" role="group" aria-labelledby="qrLbl">
-                <button type="button" id="qr-none" data-v="none" data-i18n="qr_none">ഇല്ല</button><button type="button" id="qr-vcard" data-v="vcard" data-i18n="qr_vcard">എന്റെ നമ്പർ സേവ് ചെയ്യൂ</button><button type="button" id="qr-upi" data-v="upi" data-i18n="qr_upi">UPI പേയ്‌മെന്റ്</button><button type="button" id="qr-wa" data-v="wa" data-i18n="qr_wa">WhatsApp ചാറ്റ്</button>
+                <button type="button" id="qr-none" data-v="none" data-i18n="qr_none">ഇല്ല</button><button type="button" id="qr-vcard" data-v="vcard" data-i18n="qr_vcard">എന്റെ നമ്പർ സേവ് ചെയ്യൂ</button><button type="button" id="qr-upi" data-v="upi" data-in data-i18n="qr_upi">UPI പേയ്‌മെന്റ്</button><button type="button" id="qr-wa" data-v="wa" data-i18n="qr_wa">WhatsApp ചാറ്റ്</button>
               </div>
             </div>
             <div class="field" id="qrSideField">
@@ -431,7 +435,7 @@
               </div>
             </div>
           </div>
-          <div class="field" id="upiField" hidden><label for="fUpi" data-i18n="f_upi">UPI ID</label><input id="fUpi" type="text" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="yourname@bank"></div>
+          <div class="field" id="upiField" data-in hidden><label for="fUpi" data-i18n="f_upi">UPI ID</label><input id="fUpi" type="text" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="yourname@bank"></div>
           <div class="msgs" aria-live="polite"><div class="callout warning small" id="qrWarn" hidden></div></div>
         </section>
 
@@ -506,7 +510,7 @@
             <div class="field">
               <div class="lbl" id="sizeLbl" data-i18n="f_size">കാർഡ് വലുപ്പം</div>
               <div class="seg" id="segSize" role="group" aria-labelledby="sizeLbl">
-                <button type="button" id="size-89" data-v="89" class="no-i18n">89 × 51 mm</button><button type="button" id="size-85" data-v="85" class="no-i18n">85 × 55 mm</button>
+                <button type="button" id="size-89" data-v="89" class="no-i18n">89 × 51 mm</button><button type="button" id="size-85" data-v="85" class="no-i18n">85 × 55 mm</button><button type="button" id="size-90" data-v="90" class="no-i18n" hidden>90 × 55 mm</button>
               </div>
               <span class="hint" data-i18n="size_hint">89 × 51 mm (3.5 × 2 ഇഞ്ച്) ഇന്ത്യയിലെ സാധാരണ വലുപ്പം. 85 × 55 mm ക്രെഡിറ്റ് കാർഡ് വലുപ്പം.</span>
             </div>
@@ -527,6 +531,7 @@
 
         <section class="card stack" id="printCard" data-edu-pane="settings" aria-labelledby="hPrint">
           <h2 id="hPrint" data-i18n="h_print">പ്രിന്റ് സെറ്റിംഗ്സ്</h2>
+          <div class="field" id="paperField" hidden><label for="paperSel" data-i18n="f_paper">പേപ്പറിന്റെ വലുപ്പം</label><select id="paperSel" class="no-i18n"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
           <div class="chkrow">
             <label class="check"><input type="checkbox" id="optBacks"> <span data-i18n="f_backs">പിൻവശങ്ങളും പ്രിന്റ് ചെയ്യൂ (പേജ് 2)</span></label>
             <label class="check"><input type="checkbox" id="optMarks"> <span data-i18n="f_marks">മുറിക്കാനുള്ള ക്രോപ്പ് മാർക്ക്</span></label>
@@ -585,6 +590,7 @@
   <script src="../../../apps/visiting-card-maker/../../shared/edu.js"></script>
   <script src="../../../apps/visiting-card-maker/strings.js"></script>
   <script src="../../../apps/visiting-card-maker/qr.js"></script>
+  <script src="../../../apps/visiting-card-maker/world.js"></script>
   <script src="../../../apps/visiting-card-maker/app.js"></script>
 </body>
 </html>

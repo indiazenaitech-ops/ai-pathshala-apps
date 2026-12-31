@@ -15,7 +15,13 @@
   var SIZES = { '89': [89, 51], '85': [85, 55] };            // mm: Indian standard 3.5 x 2 in, and the 85 x 55 card
   var BLEED = 3, MAX_SAVED = 12, MAX_TEAM = 300, PX_MM = 96 / 25.4, QUIET = 2, DPI = 300;
   var VPA_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
+  /* outside India (EDU.abroad): a business card, with the card size, the paper and the languages of the country (world.js); no GSTIN and no UPI, one free line for a registration or tax number */
+  var X = EDU.abroad, W = X ? window.CARD_WORLD(EDU) : null, SIZE_NAMES = {};
+  if (X) { SIZES = { '89': [88.9, 50.8], '85': [85, 55], '90': [W.third, 55] }; SIZE_NAMES = { '89': '3.5 × 2 in', '85': '85 × 55 mm', '90': W.third + ' × 55 mm' }; if (W.letter) BLEED = 3.175; }
+  var PAPERS = { a4: [210, 297, 'A4 portrait'], letter: [215.9, 279.4, '8.5in 11in'] };
+  function paper() { return PAPERS[X ? state.print.paper : 'a4']; }
   var SAMPLE = { phone: '+91 98765 43210', email: 'priya.sharma@example.com', gstin: '09ABCPS1234K1ZK', insta: '@sharma.electricals' };
+  if (X) SAMPLE = { phone: W.phone, wa: /^(US|CA)$/.test(EDU.region.c) ? '' : W.phone, email: 'emma@example.com', gstin: '', insta: '@baker.electrical' };
   var SAMPLE_KEYS = ['name', 'desig', 'biz', 'tag', 'addr'];
   var CSV_HEAD = ['Name', 'Designation', 'Phone', 'Phone 2', 'WhatsApp', 'Email'];
   var CSV_ALIAS = {
@@ -26,6 +32,7 @@
     wa: ['whatsapp', 'whats app', 'wa', 'whatsapp no', 'whatsapp number', 'व्हाट्सऐप', 'व्हाट्सएप', 'واٹس ایپ'],
     email: ['email', 'e-mail', 'mail', 'email id', 'ईमेल', 'ইমেইল', 'ઇમેઇલ', 'ਈਮੇਲ', 'மின்னஞ்சல்', 'ఇమెయిల్', 'ಇಮೇಲ್', 'ഇമെയിൽ', 'ای میل']
   };
+  if (X) CSV_ALIAS.phone.push('phone number', 'telephone', 'telephone number', 'cell', 'cell phone', 'cell number', 'cellphone', 'mobile phone', 'work phone') && CSV_ALIAS.email.push('email address', 'e mail', 'work email');
   var ICONS = {
     tel: '<path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/>',
     mail: '<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>',
@@ -41,11 +48,10 @@
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function str(v, max) { return typeof v === 'string' ? v.slice(0, max || 200) : ''; }
   function isLogo(v) { return typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(v) && v.length < 400000; }
-  function langOk(c) { return EDU.LANGS.some(function (l) { return l.code === c; }); }
+  function langOk(c) { return X && Object.prototype.hasOwnProperty.call(W.langs, c) || EDU.LANGS.some(function (l) { return l.code === c; }); }
   function normCard(raw) {
     raw = raw && typeof raw === 'object' ? raw : {};
-    var bl = raw.bl && typeof raw.bl === 'object' ? raw.bl : {};
-    return {
+    var bl = raw.bl && typeof raw.bl === 'object' ? raw.bl : {}, card = {
       id: typeof raw.id === 'string' && raw.id ? raw.id : uid(),
       sample: !!raw.sample,
       name: str(raw.name, 80), desig: str(raw.desig, 80), biz: str(raw.biz, 90), tag: str(raw.tag, 120),
@@ -54,18 +60,20 @@
       logo: isLogo(raw.logo) ? raw.logo : '', chip: raw.chip !== false,
       tpl: TEMPLATES.indexOf(raw.tpl) >= 0 ? raw.tpl : 'classic',
       color: EDU.clamp(Math.round(+raw.color) || 0, 0, COLORS.length - 1),
-      size: raw.size === '85' ? '85' : '89',
+      size: X ? (/^(89|85|90)$/.test(raw.size) ? raw.size : W.size) : raw.size === '85' ? '85' : '89',
       clang: langOk(raw.clang) ? raw.clang : 'auto',
       back: ['brand', 'bilingual', 'none'].indexOf(raw.back) >= 0 ? raw.back : 'brand',
-      bl: { lang: langOk(bl.lang) ? bl.lang : (EDU.lang === 'en' ? 'hi' : 'en'), sample: bl.sample !== false,
+      bl: { lang: langOk(bl.lang) ? bl.lang : (EDU.lang === 'en' ? (X ? W.back : 'hi') : 'en'), sample: bl.sample !== false,
         name: str(bl.name, 80), desig: str(bl.desig, 80), biz: str(bl.biz, 90), tag: str(bl.tag, 120), addr: str(bl.addr, 200) },
       qr: ['none', 'vcard', 'upi', 'wa'].indexOf(raw.qr) >= 0 ? raw.qr : 'vcard',
       qrSide: raw.qrSide === 'front' ? 'front' : 'back',
       upi: str(raw.upi, 100)
     };
+    if (X) { card.reg = str(raw.reg, 40); card.at = EDU.region.c; if (card.qr === 'upi') card.qr = 'vcard'; }
+    return card;
   }
   function sampleCard() {
-    return normCard({ sample: true, tpl: 'shop', phone: SAMPLE.phone, wa: SAMPLE.phone, email: SAMPLE.email, gstin: SAMPLE.gstin, insta: SAMPLE.insta });
+    return normCard({ sample: true, tpl: 'shop', phone: SAMPLE.phone, wa: SAMPLE.wa || (X ? '' : SAMPLE.phone), email: SAMPLE.email, gstin: SAMPLE.gstin, insta: SAMPLE.insta });
   }
   function normRow(r) {
     r = r && typeof r === 'object' ? r : {};
@@ -76,12 +84,15 @@
     if (typeof s !== 'object' || Array.isArray(s)) s = {};
     var pr = s.print && typeof s.print === 'object' ? s.print : {};
     var obj = function (x) { return x && typeof x === 'object'; };
+    var card = s.card ? normCard(s.card) : sampleCard(), print = { backs: pr.backs !== false, marks: pr.marks !== false, bleed: !!pr.bleed };
+    if (card.sample && s.card && (str(s.card.at, 2) || 'IN') !== EDU.region.c) { card.phone = SAMPLE.phone; card.wa = X ? SAMPLE.wa : SAMPLE.phone; card.email = SAMPLE.email; card.gstin = SAMPLE.gstin; card.insta = SAMPLE.insta; if (X) { card.size = W.size; if (EDU.lang === 'en' && card.bl.sample) card.bl.lang = W.back; } }      // the example of the country the visitor is in now
+    if (X) print.paper = /^(a4|letter)$/.test(pr.paper) && (!s.card || str(s.card.at, 2) === EDU.region.c) ? pr.paper : W.letter ? 'letter' : 'a4';
     return {
-      card: s.card ? normCard(s.card) : sampleCard(),
+      card: card,
       saved: (Array.isArray(s.saved) ? s.saved : []).filter(obj).map(normCard).slice(0, MAX_SAVED),
       team: (Array.isArray(s.team) ? s.team : []).filter(obj).map(normRow).slice(0, MAX_TEAM),
       teamText: str(s.teamText, 40000),
-      print: { backs: pr.backs !== false, marks: pr.marks !== false, bleed: !!pr.bleed }
+      print: print
     };
   }
   var state = loadState();
@@ -108,16 +119,24 @@
   function clean(s) { return String(s == null ? '' : s).replace(/[ \t]+/g, ' ').trim(); }
   function oneLine(s) { return clean(s).replace(/\s*\n\s*/g, ', '); }
   function latCls(text) { return /[^\x00-\x7F]/.test(text || '') ? '' : ' lat'; }
-  function ts(key, L) { var S = window.APP_STRINGS || {}; return (S[L] && S[L][key]) || (S.en && S.en[key]) || key; }
+  var IN_LANG = { c_scan_vcard: 1, c_scan_wa: 2, sample_desig: 3, sample_tag: 4 };
+  function langInfo(L) { return X && W.langs[L] ? { code: L, font: '', native: W.langs[L][0], dir: L === 'ar' || L === 'he' ? 'rtl' : 'ltr' } : EDU.langInfo(L); }
+  function ts(key, L) {
+    var S = window.APP_STRINGS || {};
+    if (X && key === 'sample_addr') return W.addr;
+    if (X && W.langs[L] && IN_LANG[key]) return W.langs[L][IN_LANG[key]];
+    if (X && (L === 'en' || !S[L])) return (window.APP_WORLD || {})[key] || S.en[key] || key;
+    return (S[L] && S[L][key]) || (S.en && S.en[key]) || key;
+  }
   function cardLang(c) { return c.clang === 'auto' ? EDU.lang : c.clang; }
   function sampleText(L) { var o = {}; SAMPLE_KEYS.forEach(function (k) { o[k] = ts('sample_' + k, L); }); return o; }
   function fontStackFor(L) {
-    var f = EDU.langInfo(L).font;
+    var f = langInfo(L).font;
     return (f ? '"' + f + '", ' : '') + '"Noto Sans", system-ui, "Segoe UI", "Nirmala UI", Roboto, sans-serif';
   }
   var fontLinks = {};
   function ensureFont(L) {                         // the shell loads only the page language's font
-    var f = EDU.langInfo(L).font;
+    var f = langInfo(L).font;
     if (!f || fontLinks[f]) return;
     fontLinks[f] = 1;
     if (location.protocol === 'file:' && !navigator.onLine) return;
@@ -127,6 +146,7 @@
   /* Indian mobile number -> international digits for wa.me (10 digits = +91) */
   function waNumber(raw) {
     raw = String(raw || '').trim();
+    if (X) return W.phoneIntl(asciiDigits(raw));
     var d = digits(raw);
     if (d.length === 10 && /^[6-9]/.test(d)) return '91' + d;
     if (d.length === 11 && d.charAt(0) === '0') return '91' + d.slice(1);
@@ -134,7 +154,7 @@
     if (raw.charAt(0) === '+' && d.length >= 8 && d.length <= 15) return d;
     return '';
   }
-  function telVal(raw) { raw = String(raw || '').trim(); var d = raw.replace(/[^\d+]/g, '').replace(/(.)\+/g, '$1'); return digits(d).length >= 6 ? d : ''; }
+  function telVal(raw) { raw = String(raw || '').trim(); if (X && W.phoneIntl(asciiDigits(raw))) return '+' + W.phoneIntl(asciiDigits(raw)); var d = raw.replace(/[^\d+]/g, '').replace(/(.)\+/g, '$1'); return digits(d).length >= 6 ? d : ''; }
   function withScheme(u) { return /^[a-z][a-z0-9+.-]*:\/\//i.test(u) ? u : 'https://' + u; }
   /* GSTIN: 2-digit state, PAN, entity number, Z, check character (mod-36 checksum) */
   var B36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -161,7 +181,8 @@
     if (clean(c.web)) L.push('URL:' + withScheme(clean(c.web)));
     if (clean(c.addr)) L.push('ADR;TYPE=WORK:;;' + vEsc(oneLine(c.addr)) + ';;;;');
     var notes = [];
-    if (clean(c.gstin)) notes.push('GSTIN ' + clean(c.gstin).toUpperCase());
+    if (!X && clean(c.gstin)) notes.push('GSTIN ' + clean(c.gstin).toUpperCase());
+    if (X && clean(c.reg)) notes.push(clean(c.reg));
     if (clean(c.insta)) notes.push('Instagram ' + clean(c.insta));
     if (clean(c.fb)) notes.push('Facebook ' + clean(c.fb));
     if (notes.length) L.push('NOTE:' + vEsc(notes.join('\n')));
@@ -207,9 +228,9 @@
   function faceData(c, side) {
     var L = cardLang(c), src = c;
     if (side === 'back' && c.back === 'bilingual') { L = c.bl.lang; src = c.bl; }
-    return { L: L, dir: EDU.langInfo(L).dir, name: clean(src.name), desig: clean(src.desig), biz: clean(src.biz), tag: clean(src.tag), addr: clean(src.addr),
+    return { L: L, dir: langInfo(L).dir, reg: X ? clean(c.reg) : '', name: clean(src.name), desig: clean(src.desig), biz: clean(src.biz), tag: clean(src.tag), addr: clean(src.addr),
       phone: clean(c.phone), phone2: clean(c.phone2), wa: clean(c.wa), email: clean(c.email), web: clean(c.web),
-      gstin: clean(c.gstin).toUpperCase(), insta: clean(c.insta), fb: clean(c.fb) };
+      gstin: X ? '' : clean(c.gstin).toUpperCase(), insta: clean(c.insta), fb: clean(c.fb) };
   }
   function textEl(cls, text) { return text ? el('div', { class: cls + latCls(text), text: text, dir: 'auto' }) : null; }
   function line(ic, text, cls, extraHtml, native) {
@@ -226,7 +247,7 @@
     var d = faceData(c, side), isBack = side === 'back', brand = isBack && c.back === 'brand';
     var qrSide = c.back === 'none' ? 'front' : c.qrSide, qr = qi.q && qrSide === side ? qi : null;
     var dark = brand ? DARK_BACK[c.tpl] : DARK_FRONT[c.tpl];   // a bilingual back uses the front layout (white card), so only the brand back is dark
-    var node = el('div', { class: 'vc s' + c.size + ' tpl-' + c.tpl + (brand ? ' bk' : '') + (c.chip ? ' chip' : '') + (qr ? ' has-qr' : '') + (dark ? ' on-dark' : ''),
+    var node = el('div', { class: 'vc s' + c.size + ' tpl-' + c.tpl + (brand ? ' bk' : '') + (c.chip ? ' chip' : '') + (qr ? ' has-qr' : '') + (dark ? ' on-dark' : '') + (X && d.dir === 'rtl' ? ' side' : ''),
       lang: d.L, dir: d.dir, style: { '--c': COLORS[c.color], '--cfont': fontStackFor(d.L) } });
     var logo = c.logo ? el('div', { class: 'vc-logo' }, el('img', { src: c.logo, alt: '' })) : null;
     var head = el('div', { class: 'vc-head' }, textEl('vc-biz', d.biz), textEl('vc-tag', d.tag));
@@ -246,6 +267,7 @@
     if (d.addr) info.appendChild(line('pin', oneLine(d.addr), 'addr', '', true));
     var foot = [];
     if (d.gstin) foot.push(el('span', { class: 'ltr' }, el('b', { text: ts('c_gstin', d.L) + ' ' }), d.gstin));
+    if (d.reg) foot.push(el('span', { class: 'ltr', text: d.reg }));
     if (d.insta) foot.push(el('span', { class: 'ltr', html: icon('insta', 'ic') + esc(d.insta) }));
     if (d.fb) foot.push(el('span', { class: 'ltr', html: icon('fb', 'ic') + esc(d.fb) }));
     if (foot.length) info.appendChild(el('div', { class: 'vc-foot' }, foot));
@@ -266,11 +288,13 @@
   }
   function shrinkLoop(node, fs) {
     function over() { return node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1; }
-    node.style.setProperty('--fs', String(fs));
+    /* Chrome 159 keeps the old size of calc(5cqw * var(--fs)) when only --fs changes, so every card that was a little too full went down to half size: taking the node out of the page for a moment helps. */
+    function put() { node.style.setProperty('--fs', String(fs)); if (node.isConnected) { node.style.display = 'none'; void node.offsetWidth; node.style.display = ''; } }
+    put();
     while (over() && fs > FS_MIN) {
       if (fs <= FS_TIGHT && !node.classList.contains('tight')) { node.classList.add('tight'); continue; }
       fs = Math.round((fs - 0.05) * 100) / 100;
-      node.style.setProperty('--fs', String(fs));
+      put();
     }
     node.classList.toggle('cut', over());
     node.dataset.fs = fs;
@@ -314,7 +338,7 @@
     syncSample();
     var c = activeCard(), qi = qrInfo(c);
     cur = c; curQr = qi;
-    var W = SIZES[c.size][0], H = SIZES[c.size][1], pw = W * PX_MM, ph = H * PX_MM;
+    var w = SIZES[c.size][0], h = SIZES[c.size][1], pw = w * PX_MM, ph = h * PX_MM;
     var front = makeFace(c, 'front', qi), fsF = fitFace(front, pw, ph);
     if (c.sample) { front.classList.add('sample-mark'); front.dataset.sample = t('sample_mark'); }
     front.setAttribute('role', 'img');
@@ -350,7 +374,7 @@
     $('#btnTeamMe').hidden = teamIdx < 0;
     var g = clean(state.card.gstin);
     $('#gstinWarn').hidden = !g || gstinOk(g);
-    $('#sizeBadge').textContent = W + ' × ' + H + ' mm';
+    $('#sizeBadge').textContent = X ? SIZE_NAMES[c.size] : w + ' × ' + h + ' mm';
     syncSegs();
     printInfo();
   }
@@ -360,14 +384,21 @@
   /* ---------------- print: A4 sheets, 2 x 5 cards (2 x 4 with bleed), crop marks, backs mirrored for duplex ---------------- */
   function layout(size, bleed) {
     var W = SIZES[size][0], H = SIZES[size][1], b = bleed ? BLEED : 0, bw = W + 2 * b, bh = H + 2 * b;
-    var cols = 2, rows = bleed ? 4 : 5, g = bleed ? 5 : (size === '89' ? 5 : 2.5);
+    var P = paper(), cols = 2, rows = bleed ? 4 : 5, g = bleed ? 5 : (size === '89' ? 5 : 2.5);
+    if (P === PAPERS.letter && !bleed) { if (size === '89') g = 0; else { rows = 4; g = 5; } }      // Letter: ten 3.5 x 2 in cards edge to edge, as on ready-cut sheets; the higher cards 2 x 4
     var gw = cols * bw + (cols - 1) * g, gh = rows * bh + (rows - 1) * g;
-    return { W: W, H: H, b: b, bw: bw, bh: bh, cols: cols, rows: rows, g: g, ox: (210 - gw) / 2, oy: (297 - gh) / 2, per: cols * rows };
+    return { W: W, H: H, b: b, bw: bw, bh: bh, cols: cols, rows: rows, g: g, ox: (P[0] - gw) / 2, oy: (P[1] - gh) / 2, per: cols * rows };
   }
   function cropMarks(x, y, Lo) {                   // x, y = trim corner in mm; marks start outside the bleed
     var W = Lo.W, H = Lo.H, gap = Lo.b + 0.5, mk = Math.min(3, Lo.g + 2 * Lo.b - 0.6), d = '';
     function h(x1, x2, yy) { d += 'M' + x1.toFixed(2) + ' ' + yy.toFixed(2) + 'H' + x2.toFixed(2); }
     function v(xx, y1, y2) { d += 'M' + xx.toFixed(2) + ' ' + y1.toFixed(2) + 'V' + y2.toFixed(2); }
+    if (!Lo.g && !Lo.b) {                          // cards that touch: marks only round the whole block
+      var L = Lo.ox, T = Lo.oy, R = L + Lo.cols * W, B = T + Lo.rows * H;
+      [y, y + H].forEach(function (yy) { h(L - gap - 3, L - gap, yy); h(R + gap, R + gap + 3, yy); });
+      [x, x + W].forEach(function (xx) { v(xx, T - gap - 3, T - gap); v(xx, B + gap, B + gap + 3); });
+      return d;
+    }
     [y, y + H].forEach(function (yy) { h(x - gap - mk, x - gap, yy); h(x + W + gap, x + W + gap + mk, yy); });
     [x, x + W].forEach(function (xx) { v(xx, y - gap - mk, y - gap); v(xx, y + H + gap, y + H + gap + mk); });
     return d;
@@ -381,7 +412,7 @@
       if (x[side]) pg.appendChild(el('div', { class: 'slot', style: { left: xmm + 'mm', top: ymm + 'mm', width: Lo.bw + 'mm', height: Lo.bh + 'mm' } }, x[side]));
       d += cropMarks(xmm + Lo.b, ymm + Lo.b, Lo);
     });
-    if (state.print.marks) pg.insertAdjacentHTML('beforeend', '<svg class="marks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" aria-hidden="true"><path d="' + d + '" stroke="#000" stroke-width=".2" fill="none"/></svg>');
+    if (state.print.marks) pg.insertAdjacentHTML('beforeend', '<svg class="marks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + paper()[0] + ' ' + paper()[1] + '" aria-hidden="true"><path d="' + d + '" stroke="#000" stroke-width=".2" fill="none"/></svg>');
     return pg;
   }
   function buildPrint(cards) {
@@ -404,10 +435,18 @@
   }
   function sheetCopies() { var c = activeCard(), Lo = layout(c.size, state.print.bleed), out = []; for (var i = 0; i < Lo.per; i++) out.push(c); return out; }
   function teamCards() { return state.team.map(teamCard); }
+  /* the texts of the other languages name A4: right for them, unless Letter was chosen */
+  function sheetWords(s) { return X && EDU.lang !== 'en' && state.print.paper === 'letter' ? s.replace(/A4/g, 'Letter') : s; }
+  function paperRule() {
+    var P = paper(), n = $('#pageRule'); if (!n) { n = el('style', { id: 'pageRule' }); document.head.appendChild(n); }
+    n.textContent = P === PAPERS.a4 ? '' : '@page { size: ' + P[2] + '; margin: 0; } .pg, .pg .marks { width: ' + P[0] + 'mm; height: ' + P[1] + 'mm; }';
+    $('#btnPrint span:last-child').textContent = sheetWords(t('btn_print')); ['intro', 'print_tip', 'tip_4'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.textContent = sheetWords(t(k)); }); });
+    ['size_hint', 'tip_2'].forEach(function (k) { $$('[data-i18n="' + k + '"]').forEach(function (e) { e.hidden = EDU.lang !== 'en'; }); });      // India's usual size and the UPI QR: only the English texts have a version for abroad
+  }
   var printMode = 'single', printBuilt = false;
   function printInfo() {
     var c = activeCard(), Lo = layout(c.size, state.print.bleed), pages = c.back !== 'none' && state.print.backs ? 2 : 1;
-    $('#printInfo').textContent = t('print_info', { n: EDU.fmt(Lo.per), p: EDU.fmt(pages) });
+    $('#printInfo').textContent = sheetWords(t('print_info', { n: EDU.fmt(Lo.per), p: EDU.fmt(pages) }));
     var n = state.team.length, tp = Math.ceil(n / Lo.per) * pages;
     $('#teamCount').textContent = n ? t('team_count', { n: EDU.fmt(n), p: EDU.fmt(tp) }) : '';
     $('#btnTeamPrint').disabled = !n;
@@ -429,7 +468,7 @@
   function blobToDataUrl(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result)); }; r.onerror = rej; r.readAsDataURL(b); }); }
   /* best effort: embed the card language's web font so the PNG matches the screen; falls back to the system font offline */
   function fontCss(L) {
-    var f = EDU.langInfo(L).font;
+    var f = langInfo(L).font;
     if (!f || !window.fetch || !navigator.onLine) return Promise.resolve('');
     if (fontCache[f] !== undefined) return Promise.resolve(fontCache[f]);
     var cssUrl = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + ':wght@400;600;700&display=swap';
@@ -482,14 +521,22 @@
     }).catch(function () { EDU.toast(t('png_fail'), 6000); }).then(function () { btn.disabled = false; });
   }
   function fileName(c, side) {
-    var base = String(c.name || c.biz || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-    return 'visiting-card-' + (base ? base + '-' : '') + side + '.png';      // a Hindi or Tamil name has no Latin letters: visiting-card-front.png
+    var name = String(c.name || c.biz || '').toLowerCase();
+    if (X) name = name.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[øœæßłđı]/g, function (l) { return { 'ø': 'o', 'œ': 'oe', 'æ': 'ae', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ı': 'i' }[l]; });      // Søren Müller: soren-muller
+    var base = name.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    return (X ? 'business-card-' : 'visiting-card-') + (base ? base + '-' : '') + side + '.png';      // a Hindi or Tamil name has no Latin letters: visiting-card-front.png
   }
   $('#btnPngFront').addEventListener('click', function () { exportPng('front'); });
   $('#btnPngBack').addEventListener('click', function () { exportPng('back'); });
 
   /* ---------------- inputs ---------------- */
   var FIELDS = { fName: 'name', fDesig: 'desig', fBiz: 'biz', fTag: 'tag', fPhone: 'phone', fPhone2: 'phone2', fWa: 'wa', fEmail: 'email', fWeb: 'web', fAddr: 'addr', fGstin: 'gstin', fInsta: 'insta', fFb: 'fb', fUpi: 'upi' };
+  if (X) {
+    FIELDS.fReg = 'reg'; $('#regField').hidden = $('#paperField').hidden = $('#size-90').hidden = false;
+    $('#size-89').textContent = SIZE_NAMES['89']; $('#size-90').textContent = SIZE_NAMES['90']; [W.size, '89', '85', '90'].forEach(function (k, i, L) { if (L.indexOf(k) === i) $('#segSize').appendChild($('#size-' + k)); });
+    $('#fPhone').placeholder = W.phone; $('#fWeb').placeholder = 'www.example.com'; $('#fReg').placeholder = W.reg;
+    $('#paperSel').addEventListener('change', function () { state.print.paper = this.value; paperRule(); saveSoon(); render(); });
+  }
   var BL_FIELDS = { bName: 'name', bDesig: 'desig', bBiz: 'biz', bTag: 'tag', bAddr: 'addr' };
   function syncInputs() {
     var c = state.card;
@@ -504,6 +551,7 @@
     $('#optBacks').checked = state.print.backs;
     $('#optMarks').checked = state.print.marks;
     $('#optBleed').checked = state.print.bleed;
+    if (X) { $('#paperSel').value = state.print.paper; paperRule(); }
     $('#teamCsv').value = state.teamText;
   }
   function syncSegs() {
@@ -548,7 +596,7 @@
   });
   /* a bilingual card needs two different languages: when the front is changed to the back's language, the back flips
    * to the page language (a Hindi page: English front -> Hindi back), or to Hindi / English */
-  function otherLang(L) { return EDU.lang !== L ? EDU.lang : (L === 'hi' ? 'en' : 'hi'); }
+  function otherLang(L) { if (X && EDU.lang === 'en') return L !== 'en' ? 'en' : W.back; return EDU.lang !== L ? EDU.lang : (L === 'hi' ? 'en' : 'hi'); }
   $('#cLang').addEventListener('change', function () {
     state.card.clang = this.value;
     if (state.card.bl.lang === cardLang(state.card)) { state.card.bl.lang = otherLang(cardLang(state.card)); $('#blLang').value = state.card.bl.lang; ensureFont(state.card.bl.lang); }
@@ -578,10 +626,11 @@
   function buildLangSelects() {
     var sel = $('#cLang'); sel.innerHTML = '';
     sel.appendChild(el('option', { value: 'auto', text: t('clang_auto') }));
-    EDU.LANGS.forEach(function (l) { sel.appendChild(el('option', { value: l.code, text: l.native })); });
+    var list = !X ? EDU.LANGS : EDU.LANGS.slice(0, 1).concat(Object.keys(W.langs).map(function (k) { return { code: k, native: W.langs[k][0] }; }), EDU.LANGS.slice(1));
+    list.forEach(function (l) { sel.appendChild(el('option', { value: l.code, text: l.native })); });
     sel.value = state.card.clang;
     var bl = $('#blLang'); bl.innerHTML = '';
-    EDU.LANGS.forEach(function (l) { bl.appendChild(el('option', { value: l.code, text: l.native })); });
+    list.forEach(function (l) { bl.appendChild(el('option', { value: l.code, text: l.native })); });
     bl.value = state.card.bl.lang;
   }
 
@@ -649,7 +698,7 @@
   /* a new card for another person in the same business: keeps the design, logo and business details */
   $('#btnNew').addEventListener('click', function () {
     var c = state.card, n = normCard(Object.assign({}, c, { id: uid(), sample: false, name: '', desig: '', phone: '', phone2: '', wa: '', email: '' }));
-    if (c.sample) { n.biz = ''; n.tag = ''; n.addr = ''; n.gstin = ''; n.insta = ''; n.fb = ''; n.web = ''; }
+    if (c.sample) { if (X) n.reg = ''; n.biz = ''; n.tag = ''; n.addr = ''; n.gstin = ''; n.insta = ''; n.fb = ''; n.web = ''; }
     n.bl = Object.assign({}, c.bl, { sample: false, name: '', desig: '' });
     if (c.sample || c.bl.sample) { n.bl.biz = ''; n.bl.tag = ''; n.bl.addr = ''; }
     state.card = n; teamIdx = -1;
@@ -725,6 +774,7 @@
       ['Anil Mehta', 'Sales Manager', '+91 98200 11223', '', '9820011223', 'anil.mehta@example.com'],
       ['Sunita Rao', 'Accounts', '+91 99000 44556', '080 2345 6789', '', 'sunita.rao@example.com'],
       ['Imran Khan', 'Service Engineer', '+91 97000 77889', '', '9700077889', '']];
+    if (X) rows = [['Name', 'Job title', 'Phone', 'Phone 2', 'WhatsApp', 'Email'], ['Daniel Fisher', 'Sales Manager', W.phone, '', '', 'daniel@example.com'], ['Sofia Miller', 'Accounts', W.phone, '', '', 'sofia@example.com'], ['Lucas Porter', 'Service Engineer', W.phone, '', W.phone, '']];
     EDU.download('team-cards-sample.csv', EDU.csv.stringify(rows), 'text/csv;charset=utf-8');
   });
   $('#btnTeamClear').addEventListener('click', function () { $('#teamCsv').value = ''; readTeam('', false); });

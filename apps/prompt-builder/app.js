@@ -40,9 +40,19 @@
   };
 
   /* ---------------- data helpers ---------------- */
-  function C(lang) { var all = window.APP_CONTENT || {}; return all[lang] || all.en; }
-  function tplMeta(id) { for (var i = 0; i < TPL.length; i++) if (TPL[i].id === id) return TPL[i]; return null; }
+  /* Outside India, in English: other templates, readers, formats and answer languages (content.js, end). The prompt itself is then always written in English
+     and only names the language of the answer (S.out). */
+  var W = EDU.abroad && window.APP_CONTENT_WORLD ? window.APP_CONTENT_WORLD(EDU) : null;
+  function world() { return !!W && EDU.lang === 'en'; }
+  if (W) { W.asm.audv = {}; W.asm.fmt = {}; W.aud.forEach(function (a) { W.asm.audv[a[0]] = a[2]; }); W.fmt.forEach(function (a) { W.asm.fmt[a[0]] = a[2]; }); }
+  function pickList(a, more) { more.forEach(function (x) { if (a.indexOf(x[0]) < 0) a = a.concat(x[0]); }); return a; }
+  var AUD_OK = W ? pickList(AUD, W.aud) : AUD, FMT_OK = W ? pickList(FMT, W.fmt) : FMT;
+  function C(lang) { var all = window.APP_CONTENT || {}; return lang === 'en' && world() ? W : all[lang] || all.en; }
+  function tpls() { return world() ? W.list : TPL; }
+  function tplMeta(id) { var a = W ? tpls().concat(W.list, TPL) : TPL; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
   function langName(code) { return t('lang_' + code); }
+  function outOf(code) { if (W) for (var i = 0; i < W.langs.length; i++) if (W.langs[i][0] === code) return W.langs[i]; return null; }
+  function answerName(s) { var o = world() && outOf(s.out || (s.alang === 'en' ? W.own : s.alang)); return o ? o[1] : langName(s.alang); }
 
   function blank(alang, manual) {
     return { role: '', task: '', context: '', cons: '', ex: '', aud: '', fmt: '', tone: '', len: '',
@@ -52,15 +62,31 @@
     var s = blank();
     if (!o || typeof o !== 'object') return s;
     TEXT.forEach(function (k) { if (typeof o[k] === 'string') s[k] = o[k].slice(0, 8000); });
-    if (AUD.indexOf(o.aud) >= 0) s.aud = o.aud;
-    if (FMT.indexOf(o.fmt) >= 0) s.fmt = o.fmt;
+    if (AUD_OK.indexOf(o.aud) >= 0) s.aud = o.aud;
+    if (FMT_OK.indexOf(o.fmt) >= 0) s.fmt = o.fmt;
     if (TONE.indexOf(o.tone) >= 0) s.tone = o.tone;
     if (LEN.indexOf(o.len) >= 0) s.len = o.len;
     s.ask = !!o.ask; s.unsure = !!o.unsure;
     if (CODES.indexOf(o.alang) >= 0) s.alang = o.alang;
     s.manual = !!o.manual;
     if (o.tpl && tplMeta(o.tpl.id) && CODES.indexOf(o.tpl.lang) >= 0) s.tpl = { id: o.tpl.id, lang: o.tpl.lang };
+    if (W && s.tpl && typeof o.tpl.sig === 'string') s.tpl.sig = o.tpl.sig;
+    if (W && outOf(o.out)) s.out = o.out;
     return s;
+  }
+  /* abroad only: what is in the form must exist in the list that is on the page now (the country or the page language can have changed).
+     S.out is there only when somebody chose another answer language than the first one: English in the spelling of the country follows the country. */
+  function fit() {
+    if (!W) return;
+    if (world()) {
+      if (S.alang !== 'en') { if (!S.out && outOf(S.alang)) S.out = S.alang; S.alang = 'en'; }
+      if (!outOf(S.out) || S.out === W.own) delete S.out;
+      if (S.aud === 'c11_12') S.aud = 'c9_10';
+    } else delete S.out;
+    var A = C(S.alang).asm;
+    if (S.aud && !A.audv[S.aud]) S.aud = '';
+    if (S.fmt && !A.fmt[S.fmt]) S.fmt = '';
+    if (S.tpl && !C(EDU.lang).templates[S.tpl.id]) S.tpl = null;
   }
   function copyState(s) { return JSON.parse(JSON.stringify(s)); }
 
@@ -70,12 +96,19 @@
     TEXT.forEach(function (k) { S[k] = tx[k] || ''; });
     if (!keepSettings) { S.aud = m.aud; S.fmt = m.fmt; S.tone = m.tone; S.len = m.len; S.ask = false; S.unsure = true; }
     S.tpl = { id: id, lang: lang };
+    if (W) S.tpl.sig = sig();
+  }
+  /* abroad: a template can hold an amount or a word of the country ("$800", "resume"). The mark says that the text is still the one we wrote, also after a change of country. */
+  function sig() {
+    var x = TEXT.map(function (k) { return S[k]; }).join('\n'), h = 5381;
+    for (var i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0;
+    return x.length + '.' + h.toString(36);
   }
   /* True when the form still holds an untouched template (so it can be re-localised). */
   function isPristine() {
     if (!S.tpl) return false;
-    var tx = C(S.tpl.lang).templates[S.tpl.id];
-    return !!tx && TEXT.every(function (k) { return S[k] === (tx[k] || ''); });
+    var same = function (c) { var tx = c && c.templates[S.tpl.id]; return !!tx && TEXT.every(function (k) { return S[k] === (tx[k] || ''); }); };
+    return same(C(S.tpl.lang)) || (!!W && S.tpl.lang === 'en' && (same(W) || same(window.APP_CONTENT.en) || S.tpl.sig === sig()));
   }
   function hasText() { return TEXT.some(function (k) { return S[k].trim() !== ''; }); }
 
@@ -111,11 +144,11 @@
     if (task) paras.push(fill(A.task, task));
     if (ctx) paras.push(fill(A.context, ctx));
     p = [];
-    if (s.aud) p.push(fill(A.aud, A.audv[s.aud]));
-    if (s.fmt) p.push(A.fmt[s.fmt]);
+    if (s.aud && A.audv[s.aud]) p.push(fill(A.aud, A.audv[s.aud]));
+    if (s.fmt && A.fmt[s.fmt]) p.push(A.fmt[s.fmt]);
     if (s.tone) p.push(fill(A.tone, A.tonev[s.tone]));
     if (s.len) p.push(A.len[s.len]);
-    p.push(A.lang);
+    p.push(A === (W && W.asm) ? fill(A.lang, (outOf(s.out) || W.langs[0])[2]) : A.lang);
     paras.push(p.join('\n'));
     if (cons.length) paras.push(A.rules + '\n' + cons.map(function (c) { return '- ' + c; }).join('\n'));
     if (ex) paras.push(A.example + '\n"""\n' + ex + '\n"""');
@@ -147,8 +180,23 @@
     var level = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
     return { st: st, score: score, taskShort: taskShort, br: br, level: level };
   }
+  /* abroad: a card number (13 to 19 digits that pass the check every card number passes), a US social security number, and phone numbers the way they are written there */
+  function cardLike(txt) {
+    /* the second search finds the usual groups of four also when other digits stand right before them ("12/27 4111 1111 …") */
+    return (txt.match(/\d(?:[ -]?\d){12,18}(?!\d)/g) || []).concat(txt.match(/(?:^|\D)\d{4}([ -])\d{4}\1\d{4}\1\d{4}(?!\d)/g) || []).some(function (m) {
+      var d = m.replace(/\D/g, ''), sum = 0;
+      for (var i = 0; i < d.length; i++) { var n = +d.charAt(d.length - 1 - i); if (i % 2) { n *= 2; if (n > 9) n -= 9; } sum += n; }
+      return sum % 10 === 0 && !/^0+$/.test(d);
+    }) || /(^|\D)\d{3}-\d{2}-\d{4}(?!\d)/.test(txt);
+  }
+  var PHONE_ABROAD = /(^|[^\d+])(?:\+\d{1,3}(?:[ .\/-]?\(?\d{1,4}\)?){2,5}|\(\d{3}\) ?\d{3}[ .-]?\d{4}|\d{3}[ .-]\d{3}[ .-]\d{4}|0\d{2,4}[ .\/-]?\d{3,4}[ .-]?\d{3,4}|0\d \d{3,4}[ -]\d{4}|0\d(?:[ .]\d{2}){4}|\(\d{2,5}\) ?\d{3,5}[ .-]?\d{3,4})(?!\d)/;
   function personalData(s) {
     var txt = TEXT.map(function (k) { return s[k]; }).join('\n'), found = [];
+    if (W) {
+      if (cardLike(txt)) found.push('pii_aadhaar'); else if (PHONE_ABROAD.test(txt)) found.push('pii_phone');
+      if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(txt)) found.push('pii_email');
+      return found;
+    }
     if (/(^|\D)[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)/.test(txt)) found.push('pii_aadhaar');
     if (/(^|\D)(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)/.test(txt)) found.push('pii_phone');
     if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(txt)) found.push('pii_email');
@@ -179,7 +227,7 @@
     TEXT.forEach(function (k) { if (F[k].value !== S[k]) F[k].value = S[k]; autosize(F[k]); });
     F.aud.value = S.aud; F.fmt.value = S.fmt; F.tone.value = S.tone; F.len.value = S.len;
     F.ask.checked = S.ask; F.unsure.checked = S.unsure;
-    F.lang.value = S.alang;
+    F.lang.value = world() ? S.out || W.own : S.alang;
   }
   function readForm() {
     TEXT.forEach(function (k) { S[k] = F[k].value; });
@@ -189,6 +237,11 @@
 
   function renderLangSelect() {
     F.lang.innerHTML = '';
+    if (world()) {
+      W.langs.forEach(function (l) { F.lang.appendChild(el('option', { value: l[0], text: l[1] })); });
+      F.lang.value = S.out || W.own;
+      return;
+    }
     EDU.LANGS.forEach(function (l) {
       var local = langName(l.code);
       var same = local === l.native || l.code === EDU.lang;
@@ -197,10 +250,25 @@
     F.lang.value = S.alang;
   }
 
+  /* abroad: the lists of readers and formats are other ones; back in another language they are the ones of the page again */
+  var listsOf = 'page';
+  function renderLists() {
+    var want = world() ? 'world' : 'page';
+    if (want === listsOf) return;
+    listsOf = want;
+    [['aud', AUD], ['fmt', FMT]].forEach(function (x) {
+      var k = x[0];
+      F[k].innerHTML = '';
+      F[k].appendChild(el('option', { value: '', 'data-i18n': 'opt_none', text: t('opt_none') }));
+      if (want === 'world') W[k].forEach(function (o) { F[k].appendChild(el('option', { value: o[0], text: o[1] })); });
+      else x[1].forEach(function (id) { F[k].appendChild(el('option', { value: id, 'data-i18n': k + '_' + id, text: t(k + '_' + id) })); });
+    });
+  }
+
   function renderTemplates() {
     var box = $('#tpls'), cur = EDU.lang, pristine = isPristine();
     box.innerHTML = '';
-    TPL.forEach(function (m) {
+    tpls().forEach(function (m) {
       var tx = C(cur).templates[m.id];
       box.appendChild(el('button', {
         type: 'button', class: 'tpl', 'data-tpl': m.id, title: tx.desc,
@@ -233,8 +301,8 @@
     pv.innerHTML = escHtml(text).replace(/\[[^\[\]\n]{1,80}\]/g, function (m) { return '<mark>' + m + '</mark>'; });
     pv.hidden = !text;
     $('#preview-empty').hidden = !!text;
-    $('#preview-note').textContent = t('preview_note', { lang: langName(S.alang) });
-    $('#lang-badge').textContent = langName(S.alang);
+    $('#preview-note').textContent = t('preview_note', { lang: answerName(S) });
+    $('#lang-badge').textContent = answerName(S);
     var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
     $('#counts').textContent = text ? t('counts', { c: EDU.fmt(text.length), w: EDU.fmt(words) }) : '';
     $('#btn-copy').disabled = !text;
@@ -293,7 +361,7 @@
       box.appendChild(el('article', { class: 'card flat fav', 'data-id': f.id },
         el('div', { class: 'row spread nowrap' },
           el('span', { class: 'fav-name no-i18n', dir: 'auto', text: f.name || t('untitled') }),
-          el('span', { class: 'badge primary', text: langName(f.s.alang) })),
+          el('span', { class: 'badge primary', text: answerName(f.s) })),
         el('span', { class: 'tiny muted', text: dateStr(f.at) }),
         el('p', { class: 'small fav-snip no-i18n', dir: EDU.langInfo(f.s.alang).dir, lang: f.s.alang, text: text }),
         el('div', { class: 'row' },
@@ -311,6 +379,8 @@
     save();
   }
   function renderAll() {
+    fit();
+    renderLists();
     renderLangSelect();
     renderTemplates();
     renderChips();
@@ -329,6 +399,7 @@
     if (window.innerWidth < 980) { try { $('#builder').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }
   }
   function changeAnswerLang(code, manual) {
+    if (world()) { if (outOf(code)) S.out = code; if (S.out === W.own) delete S.out; update(); return; }
     if (CODES.indexOf(code) < 0 || code === S.alang) { if (manual) S.manual = true; return; }
     var pristine = isPristine();
     S.alang = code;
@@ -359,7 +430,9 @@
   }
   function resetForm() {
     if (hasText() && !confirm(t('confirm_clear'))) return;
+    var out = S.out;
     S = blank(S.alang, S.manual);
+    if (out) S.out = out;   /* abroad: like the answer language here, the one that was chosen stays */
     fillForm();
     update();
     try { F.task.focus(); } catch (e) { }
@@ -397,6 +470,7 @@
     if (hasText() && !isPristine() && !confirm(t('confirm_load'))) return;
     S = normalize(copyState(f.s));
     S.manual = true;
+    fit();
     fillForm();
     update();
     EDU.toast(t('fav_loaded'));
@@ -417,7 +491,7 @@
   function shareLink() {
     readForm();
     if (!currentText()) { EDU.toast(t('nothing_to_copy')); return; }
-    var s = copyState(S); delete s.manual;
+    var s = copyState(S); delete s.manual; if (s.tpl) delete s.tpl.sig;
     EDU.share(shareBase() + '#p=' + EDU.pack(s), t('app_title'));
   }
   /* A prompt packed into the address (#p=…) by "Share link". */
@@ -477,11 +551,12 @@
      their words are in the old language, so switching the scaffold would give a mixed-language prompt
      ("आप a maths teacher हैं।"); the answer language then stays until they change it themselves. */
   function followPageLang(code) {
-    if (S.manual || S.alang === code || CODES.indexOf(code) < 0) return;
+    if (S.manual || (S.alang === code && !W) || CODES.indexOf(code) < 0) return;
     var pristine = isPristine();
     if (!pristine && hasText()) return;
     S.alang = code;
-    if (pristine) loadTemplate(S.tpl.id, code, true);
+    if (pristine && W && !C(code).templates[S.tpl.id]) loadTemplate(world() ? W.first : 'explain', code, false);
+    else if (pristine) loadTemplate(S.tpl.id, code, true);
   }
   EDU.onLang(function (code) {
     followPageLang(code);
@@ -519,7 +594,7 @@
       followPageLang(EDU.lang);
     } else {
       S = blank(EDU.lang, false);
-      loadTemplate('explain', EDU.lang, false);
+      loadTemplate(world() ? W.first : 'explain', EDU.lang, false);
     }
     if (fromLink) {
       dropHash();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rent Receipt Maker (HRA): Free online tool | AI Pathshala</title>
+  <title>Rent Receipt Generator for HRA: Full Year PDF (Free)</title>
   <meta name="description" content="Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator.">
   <link rel="icon" href="../../shared/img/icon-32.png">
   <link rel="stylesheet" href="../../shared/edu.css">
@@ -38,7 +38,10 @@
     .mono-in { font-family: var(--mono); letter-spacing: .03em; text-transform: uppercase; direction: ltr; }
     .warn-txt { color: var(--warning); font-size: .84rem; font-weight: 600; margin: 4px 0 0; }
     .chg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px; gap: 8px; align-items: end; }
-    .chg .del { min-height: 40px; padding: 0; }
+    .chg .del, .xtr .del { min-height: 40px; padding: 0; }
+    .xtr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px; gap: 8px; align-items: end; }
+    .xtr .wide { grid-column: span 2; }
+    .seg.many { flex-wrap: wrap; } .seg.many button { flex: 1 1 30%; } #weekField .seg.many button { flex-basis: 45%; }
     .set-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
     .check-wrap { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 500; min-height: 40px; }
     .check-wrap input { flex: none; margin-top: 3px; }
@@ -90,6 +93,7 @@
     .rc-body .nm { font-weight: 700; }
     .rc-row { display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: .95em; }
     .rc-row span b { font-weight: 700; }
+    .rc-sum { border-block: 1px solid var(--line); padding: 1mm 0; }
     .rc-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 5mm; }
     .rc-amt { border: 1.4px solid #15191b; padding: 1.5mm 4mm; font-weight: 800; font-size: 1.2em; }
     .rc-right { display: flex; align-items: flex-end; gap: 5mm; }
@@ -129,7 +133,8 @@
   <link rel="canonical" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="edu-title-lang" content="en">
-  <link rel="alternate" hreflang="en" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
+  <link rel="alternate" hreflang="en" href="https://toolsforeveryone.ai/apps/rent-receipt-maker/">
+  <link rel="alternate" hreflang="en-IN" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="hi" href="https://apnipathshala.ai/hi/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="bn" href="https://apnipathshala.ai/bn/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="mr" href="https://apnipathshala.ai/mr/apps/rent-receipt-maker/">
@@ -141,19 +146,19 @@
   <link rel="alternate" hreflang="kn" href="https://apnipathshala.ai/kn/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="ml" href="https://apnipathshala.ai/ml/apps/rent-receipt-maker/">
   <link rel="alternate" hreflang="ur" href="https://apnipathshala.ai/ur/apps/rent-receipt-maker/">
-  <link rel="alternate" hreflang="x-default" href="https://apnipathshala.ai/apps/rent-receipt-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://toolsforeveryone.ai/apps/rent-receipt-maker/">
   <script>window.EDU_LANG_URLS = {"en":"https://apnipathshala.ai/apps/rent-receipt-maker/","hi":"https://apnipathshala.ai/hi/apps/rent-receipt-maker/","bn":"https://apnipathshala.ai/bn/apps/rent-receipt-maker/","mr":"https://apnipathshala.ai/mr/apps/rent-receipt-maker/","gu":"https://apnipathshala.ai/gu/apps/rent-receipt-maker/","pa":"https://apnipathshala.ai/pa/apps/rent-receipt-maker/","or":"https://apnipathshala.ai/or/apps/rent-receipt-maker/","ta":"https://apnipathshala.ai/ta/apps/rent-receipt-maker/","te":"https://apnipathshala.ai/te/apps/rent-receipt-maker/","kn":"https://apnipathshala.ai/kn/apps/rent-receipt-maker/","ml":"https://apnipathshala.ai/ml/apps/rent-receipt-maker/","ur":"https://apnipathshala.ai/ur/apps/rent-receipt-maker/"};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Pathshala">
   <meta property="og:url" content="https://apnipathshala.ai/apps/rent-receipt-maker/">
-  <meta property="og:title" content="Rent Receipt Maker (HRA): Free online tool | AI Pathshala">
+  <meta property="og:title" content="Rent Receipt Generator for HRA: Full Year PDF (Free)">
   <meta property="og:description" content="Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator. Free, no sign-up, no ads, 12 Indian languages.">
   <meta property="og:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rent Receipt Maker (HRA): Free online tool | AI Pathshala">
+  <meta name="twitter:title" content="Rent Receipt Generator for HRA: Full Year PDF (Free)">
   <meta name="twitter:description" content="Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator. Free, no sign-up, no ads, 12 Indian languages.">
   <meta name="twitter:image" content="https://apnipathshala.ai/shared/img/og-everyone-en.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rent Receipt Maker (HRA)","alternateName":"किराया रसीद मेकर (HRA)","url":"https://apnipathshala.ai/apps/rent-receipt-maker/","description":"Monthly rent receipts for HRA in one go: rent changes, landlord PAN, words, revenue stamp, 3 per A4 page, plus an HRA exemption calculator.","image":"https://apnipathshala.ai/shared/img/og-everyone-en.png","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["en","hi","bn","mr","gu","pa","or","ta","te","kn","ml","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"AI Pathshala","url":"https://apnipathshala.ai/"}}</script>
@@ -168,7 +173,7 @@
 
     <div id="sampleBanner" class="callout accent no-print" hidden><span data-i18n="sample_banner">These are sample details. Type your own names, address and rent below.</span></div>
 
-    <div class="rr-tabs no-print" role="tablist" id="tabs">
+    <div class="rr-tabs no-print" role="tablist" id="tabs" data-in>
       <button type="button" role="tab" id="tab-rec" data-tab="rec" aria-controls="p-rec"><span aria-hidden="true">🧾</span><span data-i18n="tab_rec">Rent receipts</span></button>
       <button type="button" role="tab" id="tab-hra" data-tab="hra" aria-controls="p-hra"><span aria-hidden="true">🧮</span><span data-i18n="tab_hra">HRA calculator</span></button>
     </div>
@@ -186,8 +191,8 @@
               </div>
               <label class="f"><span class="lbl" data-i18n="tenant">Tenant name (pays the rent)</span><input type="text" id="tenant" data-k="tenant" maxlength="90" autocomplete="off" dir="auto" data-i18n-placeholder="s_tenant"></label>
               <label class="f"><span class="lbl" data-i18n="landlord">Landlord name (gets the rent)</span><input type="text" id="landlord" data-k="landlord" maxlength="90" autocomplete="off" dir="auto" data-i18n-placeholder="s_landlord"></label>
-              <label class="f"><span class="lbl" data-i18n="pan">Landlord PAN (optional)</span><input type="text" id="pan" data-k="pan" maxlength="12" autocomplete="off" class="mono-in no-i18n" placeholder="ABCDE1234F" spellcheck="false"></label>
-              <p class="warn-txt" id="panBad" role="status" hidden data-i18n="pan_bad">This does not look like a PAN. A PAN has 5 letters, 4 digits and 1 letter, like ABCDE1234F. It will be printed as you typed it.</p>
+              <label class="f" data-in><span class="lbl" data-i18n="pan">Landlord PAN (optional)</span><input type="text" id="pan" data-k="pan" maxlength="12" autocomplete="off" class="mono-in no-i18n" placeholder="ABCDE1234F" spellcheck="false"></label>
+              <p class="warn-txt" id="panBad" role="status" data-in hidden data-i18n="pan_bad">This does not look like a PAN. A PAN has 5 letters, 4 digits and 1 letter, like ABCDE1234F. It will be printed as you typed it.</p>
               <label class="f"><span class="lbl" data-i18n="address">Address of the rented house</span><textarea id="address" data-k="address" rows="2" maxlength="260" dir="auto" data-i18n-placeholder="s_address"></textarea></label>
               <label class="f"><span class="lbl" data-i18n="org">Company / PG name on top (optional)</span><input type="text" id="org" data-k="org" maxlength="90" autocomplete="off" dir="auto" data-i18n-placeholder="s_org"></label>
               <div class="row">
@@ -198,15 +203,31 @@
 
             <div class="grp" data-edu-view="sec_period">
               <h2 data-i18n="sec_period">Months and rent</h2>
-              <label class="f"><span class="lbl" data-i18n="tax_year">Tax year</span><select id="ty"></select></label>
-              <div class="two">
+              <label class="f" data-in><span class="lbl" data-i18n="tax_year">Tax year</span><select id="ty"></select></label>
+              <div class="f" id="weekField" hidden>
+                <span class="lbl" id="evLbl" data-i18n="x_every">Rent is paid</span>
+                <div class="seg full many" role="group" aria-labelledby="evLbl">
+                  <button type="button" data-every="m" data-i18n="x_m">Every month</button>
+                  <button type="button" data-every="w4" data-i18n="x_w4">Every 4 weeks</button>
+                  <button type="button" data-every="w2" data-i18n="x_w2">Every 2 weeks</button>
+                  <button type="button" data-every="w1" data-i18n="x_w1">Every week</button>
+                </div>
+              </div>
+              <div class="two" id="weekRow" hidden>
+                <label class="f"><span class="lbl" data-i18n="x_start">First day of the first period</span><input type="date" id="start" min="2000-01-01" max="2099-12-31"></label>
+                <label class="f"><span class="lbl" data-i18n="x_count">Number of receipts</span><input type="number" id="count" min="1" max="60" step="1" inputmode="numeric" class="num-in"></label>
+              </div>
+              <div class="two" id="monthRow">
                 <label class="f"><span class="lbl" data-i18n="from_month">From month</span><select id="fromM"></select></label>
                 <label class="f"><span class="lbl" data-i18n="to_month">To month</span><select id="toM"></select></label>
               </div>
-              <label class="f"><span class="lbl" data-i18n="rent">Monthly rent (₹)</span><input type="text" id="rent" inputmode="numeric" autocomplete="off" class="num-in" data-i18n-placeholder="rent_ph"></label>
+              <label class="f"><span class="lbl" id="rentLbl" data-i18n="rent">Monthly rent (₹)</span><input type="text" id="rent" inputmode="numeric" autocomplete="off" class="num-in" data-i18n-placeholder="rent_ph"></label>
               <div id="changes" class="stack"></div>
               <button type="button" class="btn btn-sm" id="addChange">＋ <span data-i18n="add_change">Add a rent change</span></button>
               <span class="hint" data-i18n="change_hint">Rent went up (or down) during the year? Add a change: every month from that month gets the new rent.</span>
+              <div id="extras" class="stack"></div>
+              <button type="button" class="btn btn-sm" id="addExtra" hidden>＋ <span data-i18n="x_add">Add a late fee or part payment</span></button>
+              <span class="hint" id="extraHint" data-i18n="x_hint" hidden>Leave the amount paid empty when everything was paid. Otherwise the receipt shows the balance.</span>
             </div>
 
             <div class="grp" data-edu-view="sec_pay">
@@ -214,12 +235,16 @@
               <div class="f">
                 <span class="lbl" id="modeLbl" data-i18n="mode">Rent paid by</span>
                 <div class="seg full" role="group" aria-labelledby="modeLbl" id="modeSeg">
-                  <button type="button" data-mode="upi" data-i18n="mode_upi">UPI</button>
+                  <button type="button" data-mode="upi" data-i18n="mode_upi" data-in>UPI</button>
                   <button type="button" data-mode="bank" data-i18n="mode_bank">Bank transfer</button>
                   <button type="button" data-mode="cheque" data-i18n="mode_cheque">Cheque</button>
                   <button type="button" data-mode="cash" data-i18n="mode_cash">Cash</button>
+                  <button type="button" data-mode="card" data-i18n="mode_card" hidden>Card</button>
+                  <button type="button" data-mode="app" data-i18n="mode_app" hidden>Payment app</button>
+                  <button type="button" data-mode="mo" data-i18n="mode_mo" hidden>Money order</button>
                 </div>
               </div>
+              <label class="f" id="refBox" hidden><span class="lbl" data-i18n="x_ref">Payment reference (optional)</span><input type="text" id="ref" data-k="ref" maxlength="40" autocomplete="off" dir="auto"></label>
               <div id="chequeBox" class="stack" hidden>
                 <div class="two">
                   <label class="f"><span class="lbl" data-i18n="cheque_no">Cheque number (first month)</span><input type="text" id="chqNo" data-k="chqNo" maxlength="12" inputmode="numeric" autocomplete="off" class="num-in no-i18n" placeholder="000451"></label>
@@ -227,7 +252,7 @@
                 </div>
                 <label class="check-wrap"><input type="checkbox" id="chqSeries"> <span data-i18n="cheque_series">Next months use the next cheque numbers (+1 each month)</span></label>
               </div>
-              <div class="f">
+              <div class="f" id="rdField">
                 <span class="lbl" id="rdLbl" data-i18n="rdate">Receipt date</span>
                 <div class="seg full" role="group" aria-labelledby="rdLbl">
                   <button type="button" data-rd="last" data-i18n="rdate_last">Last day of the month</button>
@@ -242,7 +267,7 @@
                 <label class="f"><span class="lbl" data-i18n="num_prefix">Receipt number starts with</span><input type="text" id="prefix" data-k="prefix" maxlength="16" autocomplete="off" class="no-i18n" dir="ltr"></label>
                 <label class="f"><span class="lbl" data-i18n="num_start">First number</span><input type="number" id="startNo" min="1" max="99999" step="1" inputmode="numeric" class="num-in"></label>
               </div>
-              <div class="f">
+              <div class="f" data-in>
                 <span class="lbl" id="stLbl" data-i18n="stamp">Revenue stamp box</span>
                 <div class="seg full" role="group" aria-labelledby="stLbl">
                   <button type="button" data-stamp="auto" id="stampAutoBtn"></button>
@@ -259,19 +284,21 @@
                     <button type="button" data-layout="1" data-i18n="per1">1 per A4 page</button>
                   </div>
                 </div>
+                <label class="f" id="paperField" hidden><span class="lbl" data-i18n="x_paper">Paper size</span><select id="paper" class="no-i18n"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
                 <label class="f"><span class="lbl" data-i18n="rlang">Receipt language</span><select id="rlang"><option value="page" data-i18n="rlang_page">This page’s language</option><option value="en" data-i18n="rlang_en">English</option></select></label>
               </div>
-              <span class="hint" data-i18n="rlang_hint">Amounts in words are always in English, as most employers ask.</span>
+              <span class="hint" data-in data-i18n="rlang_hint">Amounts in words are always in English, as most employers ask.</span>
             </div>
           </section>
 
           <section class="card sum-card stack" aria-live="polite" id="sumCard">
             <p class="cnt" id="sumCount"></p>
             <div><span class="muted" data-i18n="sum_total">Total rent</span><div class="big" id="sumTotal"></div></div>
+            <p class="cnt" id="sumOwed" hidden></p>
             <div class="w no-i18n" id="sumWords"></div>
             <div class="callout danger small" id="rentZero" hidden data-i18n="rent_zero">Type a monthly rent above ₹0 to make the receipts.</div>
             <p class="small muted mb0" id="skipped" hidden></p>
-            <div class="callout small" id="panNote"></div>
+            <div class="callout small" id="panNote" data-in></div>
             <div class="actions no-print">
               <button type="button" class="btn btn-primary" id="printBtn"><span aria-hidden="true">🖨️</span> <span data-i18n="print_btn">Print / Save as PDF</span></button>
               <button type="button" class="btn" id="copyBtn"><span aria-hidden="true">📋</span> <span data-i18n="copy_sum">Copy WhatsApp summary</span></button>
@@ -289,7 +316,7 @@
     </section>
 
     <!-- ================= HRA CALCULATOR ================= -->
-    <section id="p-hra" role="tabpanel" aria-labelledby="tab-hra" hidden>
+    <section id="p-hra" data-in role="tabpanel" aria-labelledby="tab-hra" hidden>
       <div class="hra-grid">
         <section class="card form stack">
           <h2 data-i18n="tab_hra">HRA calculator</h2>
@@ -312,7 +339,7 @@
     </section>
 
     <!-- ================= RULES ================= -->
-    <section class="card rules no-print" data-edu-pane="how" id="rules">
+    <section class="card rules no-print" data-in data-edu-pane="how" id="rules">
       <h2 id="rulesTitle"></h2>
       <ul>
         <li data-i18n="rule_regime">HRA is tax-free only in the old regime. In the new (default) regime the whole HRA is taxed, so receipts help only if you choose the old regime.</li>
@@ -362,6 +389,7 @@
   <script src="strings.js"></script>
   <script src="data.js"></script>
   <script src="words.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
