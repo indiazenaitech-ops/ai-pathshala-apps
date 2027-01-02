@@ -21,7 +21,7 @@ const WORD = 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 function page(p, l) {
   const S = T[l], t = p && X.texts(p, l), id = p ? p.id : '', L = B.langLinks('letters/' + (id ? id + '/' : ''));
   const url = L.url(l), up = (l === 'en' ? '../' : '../../') + (p ? '../' : ''), root = up + (l === 'en' ? '' : l + '/'), home = SITE + (l === 'en' ? '' : l + '/');
-  const title = p ? t.title : S.it, desc = p ? t.intro + ' ' + S.how.split(/[,;،]/)[0].replace(/\s*\(____\)/, '').trim() + (/[।۔.]$/.test(S.how) ? S.how.slice(-1) : '.') : S.ii, letters = p ? X.lettersOf(p, l) : [];
+  const title = p ? t.title : S.it, desc = p ? t.intro + ' ' + S.how.split(/[,;،]/)[0].replace(/[।۔.]\s*$/, '').replace(/\s*\(____\)/, '').trim() + (/[।۔.]$/.test(S.how) ? S.how.slice(-1) : '.') : S.ii, letters = p ? X.lettersOf(p, l) : [];
   const file = (x, ext) => `letters/files/${x.id}-${l}.${ext}`, og = SITE + file(p || X.PAGES[0], 'jpg'), guide = `guides/${l === 'en' ? '' : l + '/'}${LEAVE_DIR}`;
   const ld = P.ld({ l, url, title, desc, type: p ? 'WebPage' : 'CollectionPage', crumbs: [[brandOf[l], home], [S.crumb, home + 'letters/']].concat(p ? [[t.name, url]] : []),
     more: p ? { associatedMedia: [['pdf', 'application/pdf', 'PDF'], ['docx', WORD, 'Word']].map(([x, type, n]) => ({ '@type': 'MediaObject', name: `${t.name} (${n})`, contentUrl: SITE + file(p, x), encodingFormat: type })),

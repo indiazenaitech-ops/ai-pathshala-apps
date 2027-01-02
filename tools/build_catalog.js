@@ -218,7 +218,7 @@ for (const l of OTHER) {
 { const X = require('./letters'), files = ['tools/letters.js', 'tools/leave/', 'tools/letter-strings.js', 'letters/files/', 'apps/application-letter-writer/content.js'];
   for (const l of LANGS) for (const id of ['', ...X.IDS]) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', ...files); }
 /* ready speeches (tools/build_speeches.js) */
-{ const X = require('./speeches'); for (const l of LANGS) for (const id of X.IDS) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', 'tools/speeches.js', 'tools/speech-strings.js', 'tools/speech-farewell-strings.js', 'speeches/files/'); }
+{ const X = require('./speeches'); for (const l of LANGS) for (const id of X.IDS) if (fs.existsSync(path.join(ROOT, X.pathOf(id, l), 'index.html'))) add(X.pathOf(id, l), l === 'en' ? '0.9' : '0.8', 'tools/speeches.js', 'tools/speech-strings.js', 'tools/speech-farewell-strings.js', 'tools/speech-sankranti-strings.js', 'tools/speech-sankranti-b.js', 'tools/speech-sankranti-c.js', 'speeches/files/'); }
 /* the calendar (tools/build_calendar.js) */
 { const K = require('./calendar'), files = ['tools/calendar.js', K.DIR + 'files/']; for (const l of LANGS) if (fs.existsSync(path.join(ROOT, K.pathOf(l), 'index.html'))) add(K.pathOf(l), '0.9', ...files);
   const F = require('./festivals'); for (const l of LANGS) if (fs.existsSync(path.join(ROOT, F.pathOf(l), 'index.html'))) add(F.pathOf(l), '0.9', 'tools/festivals.js', 'tools/festivals/', 'tools/calendar.js'); }

@@ -16,7 +16,7 @@ module.exports = {
     row: 'Where we count days off in a row, Saturday and Sunday are taken as days off.',
     N: { sank: 'Makar Sankranti', pong: 'Pongal', bas: 'Basant Panchami (Saraswati Puja)', fitr: 'Eid (Eid-ul-Fitr)', hdah: 'Holika Dahan (Dol Yatra)', ugadi: 'Ugadi and Gudi Padwa', vais: 'Baisakhi and Vishu', bihu: 'Bengali New Year and Bohag Bihu', zuha: 'Bakrid (Eid-ul-Zuha)', milad: 'Milad-un-Nabi (Eid-e-Milad)', rakh: 'Raksha Bandhan (Rakhi)', sap: 'Durga Puja', nark: 'Naraka Chaturdashi (Chhoti Diwali)', diw: 'Diwali (Deepavali)' },
     say: {
-      sank: 'Magh Bihu is on the same day. Pongal is one day later ({pong}).',
+      sank: 'Magh Bihu is on the same day. Pongal is one day later ({pong}). The sun enters Makara only after 9 pm that day, so most panchangs, Andhra Pradesh, Telangana and Karnataka celebrate one day later ({pong}).',
       pong: 'Makar Sankranti is one day earlier ({sank}). In 2027, Guru Gobind Singh Jayanti is on the same day as Pongal.',
       rep: 'One of the three national holidays. Take leave on {rep-1} as well and you have four days off in a row.',
       bas: 'The day is also called Sri Panchami.',
@@ -65,7 +65,7 @@ module.exports = {
     row: 'लगातार छुट्टियों की गिनती में शनिवार और रविवार को छुट्टी माना गया है।',
     N: { sank: 'मकर संक्रांति', pong: 'पोंगल', bas: 'बसंत पंचमी (सरस्वती पूजा)', fitr: 'ईद (ईद-उल-फ़ित्र)', ugadi: 'उगादि और गुड़ी पड़वा', vais: 'बैसाखी और विशु', bihu: 'बंगाली नववर्ष और बोहाग बिहू', zuha: 'बकरीद (ईद-उल-अज़हा)', milad: 'मिलाद-उन-नबी (ईद-ए-मिलाद)', rakh: 'रक्षाबंधन (राखी)', sap: 'दुर्गा पूजा', nark: 'नरक चतुर्दशी (छोटी दिवाली)', diw: 'दिवाली (दीपावली)' },
     say: {
-      sank: 'माघ बिहू भी इसी दिन है। पोंगल एक दिन बाद ({pong}) है।',
+      sank: 'माघ बिहू भी इसी दिन है। पोंगल एक दिन बाद ({pong}) है। सूर्य इस दिन रात 9 बजे के बाद मकर राशि में जाता है, इसलिए ज़्यादातर पंचांग, आंध्र प्रदेश, तेलंगाना और कर्नाटक संक्रांति एक दिन बाद ({pong}) मानते हैं।',
       pong: 'मकर संक्रांति एक दिन पहले ({sank}) है। 2027 में गुरु गोबिंद सिंह जयंती भी पोंगल के दिन ही है।',
       rep: 'तीन राष्ट्रीय छुट्टियों में से एक। {rep-1} को भी छुट्टी ले लें, तो लगातार चार दिन की छुट्टी हो जाती है।',
       bas: 'इस दिन को श्री पंचमी भी कहते हैं।',
@@ -114,7 +114,7 @@ module.exports = {
     row: 'একটানা ছুটির হিসাবে শনিবার ও রবিবারকে ছুটি ধরা হয়েছে।',
     N: { sank: 'মকর সংক্রান্তি', pong: 'পোঙ্গল', bas: 'সরস্বতী পূজা (বসন্ত পঞ্চমী)', fitr: 'ঈদ (ঈদ-উল-ফিতর)', hdah: 'দোলযাত্রা (হোলিকা দহন)', ugadi: 'উগাদি ও গুড়ি পাড়ওয়া', vais: 'বৈশাখী ও বিষু', bihu: 'পয়লা বৈশাখ (বাংলা নববর্ষ)', zuha: 'বকরিদ (ঈদ-উল-আজহা)', milad: 'মিলাদ-উন-নবী (ঈদ-এ-মিলাদ)', rakh: 'রাখি বন্ধন', sap: 'দুর্গাপূজা', duss: 'দশেরা (বিজয়া দশমী)', nark: 'নরক চতুর্দশী (ছোট দিওয়ালি)', diw: 'দীপাবলি (দিওয়ালি)' },
     say: {
-      sank: 'মাঘ বিহুও এই দিনেই। পোঙ্গল এক দিন পরে ({pong})।',
+      sank: 'মাঘ বিহুও এই দিনেই। পোঙ্গল এক দিন পরে ({pong})। সূর্য এই দিন রাত 9টার পরে মকর রাশিতে যায়, তাই অনেক পঞ্জিকা, অন্ধ্রপ্রদেশ, তেলেঙ্গানা ও কর্ণাটকে দিনটি এক দিন পরে ({pong})।',
       pong: 'মকর সংক্রান্তি এক দিন আগে ({sank})। 2027 সালে গুরু গোবিন্দ সিং জয়ন্তীও পোঙ্গলের দিনেই।',
       rep: 'তিনটি জাতীয় ছুটির একটি। {rep-1} তারিখেও ছুটি নিলে একটানা চার দিন ছুটি হয়।',
       bas: 'এই দিনটিকে শ্রীপঞ্চমীও বলা হয়।',
@@ -163,7 +163,7 @@ module.exports = {
     row: 'सलग सुट्ट्या मोजताना शनिवार आणि रविवार सुट्टीचे दिवस धरले आहेत.',
     N: { sank: 'मकर संक्रांती', pong: 'पोंगल', bas: 'वसंत पंचमी (सरस्वती पूजा)', fitr: 'ईद (ईद-उल-फित्र)', ugadi: 'गुढी पाडवा (उगादी)', vais: 'बैसाखी आणि विशू', bihu: 'बंगाली नववर्ष आणि बोहाग बिहू', zuha: 'बकरी ईद (ईद-उल-अजहा)', milad: 'मिलाद-उन-नबी (ईद-ए-मिलाद)', rakh: 'रक्षाबंधन (राखी)', sap: 'दुर्गा पूजा', nark: 'नरक चतुर्दशी (छोटी दिवाळी)', diw: 'दिवाळी (दीपावली)' },
     say: {
-      sank: 'माघ बिहूही याच दिवशी आहे. पोंगल एक दिवसानंतर ({pong}) आहे.',
+      sank: 'माघ बिहूही याच दिवशी आहे. पोंगल एक दिवसानंतर ({pong}) आहे. सूर्य या दिवशी रात्री 9 नंतर मकर राशीत जातो, म्हणून बहुतेक पंचांगांत आणि आंध्र प्रदेश, तेलंगणा, कर्नाटकात संक्रांती एक दिवसानंतर ({pong}) आहे.',
       pong: 'मकर संक्रांती एक दिवस आधी ({sank}) आहे. 2027 मध्ये गुरु गोविंद सिंग जयंतीही पोंगलच्याच दिवशी आहे.',
       rep: 'तीन राष्ट्रीय सुट्ट्यांपैकी एक. {rep-1} या दिवशीही रजा घेतली, तर सलग चार दिवस सुट्टी मिळते.',
       bas: 'या दिवसाला श्री पंचमी असेही म्हणतात.',

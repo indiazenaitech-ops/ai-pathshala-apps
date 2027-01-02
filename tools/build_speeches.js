@@ -17,9 +17,20 @@ function page(p, l) {
     hasPart: all.map(x => ({ '@type': 'CreativeWork', name: x.title, url: `${url}#letter-${x.n}`, inLanguage: l })) } });
   const act = `<p class="ch-act no-print"><a class="btn btn-primary" href="${up + file('pdf')}" download><span aria-hidden="true">⬇</span> ${esc(F.T[l].dl)}</a> <a class="btn" href="${up + file('docx')}" download><span aria-hidden="true">📝</span> ${esc(F.T[l].xl.replace('Excel', 'Word'))}</a></p>`;
   const card = (href, icon, color, name, sub) => `<li><a class="hub-app" href="${href}" style="--cat: var(${color})"><span class="ic" aria-hidden="true">${icon}</span><span class="tx"><b>${esc(name)}</b><span>${esc(sub)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
-  const body = `<section class="let-sec" id="letters" aria-label="${esc(t.crumb)}">
+  const tips = `<section class="let-tips no-print" aria-labelledby="let-tips-h">
+      <h2 class="hub-h" id="let-tips-h">${esc(t.th)}</h2>
+      <ul>${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </section>`;
+  const wishes = t.w ? `
+    <section class="let-wishes no-print" aria-labelledby="wishes">
+      <h2 class="hub-h" id="wishes">${esc(t.wh)}</h2>
+      <ul class="let-grid">${t.w.map(x => `
+        <li class="let-card"><div class="let-paper" lang="${l}">${esc(x)}</div><p class="let-btns"><button type="button" class="btn btn-primary" data-let="copy">${esc(COMMON[l].copy)}</button> <a class="btn" href="https://wa.me/?text=${encodeURIComponent(x)}" target="_blank" rel="noopener">WhatsApp</a></p></li>`).join('')}
+      </ul>
+    </section>` : '';
+  const body = `${p.facts ? tips + '\n    ' : ''}<section class="let-sec" id="letters" aria-label="${esc(t.crumb)}">
       <p class="ch-note no-print">${esc(t.how)}</p>
-      <ol class="let-toc no-print">${all.map(x => `<li><a href="#letter-${x.n}">${esc(x.title)}</a></li>`).join('')}</ol>
+      <ol class="let-toc no-print">${all.map(x => `<li><a href="#letter-${x.n}">${esc(x.title)}</a></li>`).join('')}${t.w ? `<li><a href="#wishes">${esc(t.wh)}</a></li>` : ''}</ol>
       <div class="let-grid">${all.map(x => `
         <article class="let-card" id="letter-${x.n}">
           <h2>${esc(x.title)}</h2>
@@ -27,11 +38,7 @@ function page(p, l) {
           <p class="let-btns no-print"><button type="button" class="btn btn-primary" data-let="copy">${esc(COMMON[l].copy)}</button> <button type="button" class="btn" data-let="print">${esc(LET.S[l].btn_print)}</button></p>
         </article>`).join('')}
       </div>
-    </section>
-    <section class="let-tips no-print" aria-labelledby="let-tips-h">
-      <h2 class="hub-h" id="let-tips-h">${esc(t.th)}</h2>
-      <ul>${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    </section>
+    </section>${wishes}${p.facts ? '' : '\n    ' + tips}
     <section class="ch-tools no-print" aria-labelledby="ch-tools-h">
       <h2 class="hub-h" id="ch-tools-h">${esc(COMMON[l].library)}</h2>
       ${P.toolCards(p.more.map(s => bySlug[s]), l, up, a => `../../apps/${a.slug}/`)}
