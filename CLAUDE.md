@@ -184,6 +184,7 @@ hosted on GitHub Pages from the `main` branch of this repo (custom domain in `CN
   files `node tools/letters_pdf.js --set speeches`. A new speech (15 August, Teachers' Day ...) = texts + one entry in `PAGES` and `TX`. Check: `tools/tests/_letters.check.js`.
   `speeches/makar-sankranti-speech/` (2 Jan 2027; texts `tools/speech-sankranti-*.js`): wishes, 10 lines, speech and essay, Pongal in Tamil, Lohri in Punjabi, Uttarayan in Gujarati. Its dates (14 or 15 January) are written in the texts: check them every year.
   `speeches/basant-panchami-speech/` (2 Jan 2027; `tools/speech-saraswati-strings.js`): 10 lines, speech, a school's invitation to Saraswati Puja, wishes.
+  `shivaji-jayanti-speech`, `maha-shivratri-speech`, `holi-speech` (2 Jan 2027; `tools/speech-shivaji-`, `-shivratri-`, `-holi-strings.js`): the same pattern. Holi 2027: 22 March in most panchangs, 23 March in the government list; page and festival dates say both.
 - **Calendar 2027** (24 Dec): `calendar-2027/` in 12 languages: months and holidays as text, the year on one A4 page and 12 month sheets as
   PDF. Holidays and their names are those of `apps/holiday-planner` (DoPT list): correct them there. Data and texts `tools/calendar.js`, page
   `tools/build_calendar.js` (part of `build_all.js`), files `node tools/calendar_pdf.js`. For 2028: when the government order is out (about July
