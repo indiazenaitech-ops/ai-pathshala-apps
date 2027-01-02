@@ -53,6 +53,7 @@ module.exports = ({ pick, js }) => { const wait = ms => p => p.waitForTimeout(ms
   'rent-receipt-maker': [['', ['#printBtn']]],
   'resume-builder': [['', ['#printBtn']]],
   'size-finder': [['', ['#btn-print']]],
+  'letterhead-maker': [['', [pick('#name', 'Asha Clinic'), '#printBtn']], ['three sheets, a band', [pick('#name', 'Asha Clinic'), pick('#addr', '14 Lake Road'), '#designs [data-id="band"]', pick('#letter', 'A line of the letter.\n'.repeat(110)), '#printBtn']]],
   'visiting-card-maker': [['', ['#btnPrint']]],
   'barcode-label-maker': [['small labels', ['#btnPrint'], { same: false }], ['big labels', ['#preset-a4_24', '#btnPrint'], { same: false }], ['roll', ['#preset-roll', '#btnPrint'], { size: [[289.1, 70.9], [289.1, 70.9]] }]],
   /* only for India, for people who use them from a country with Letter paper */

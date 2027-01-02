@@ -108,6 +108,7 @@ truth-dare: dare/dares/never_have_i_ever
 unit-converter: metric/imperial/fahrenheit/celsius
 vedic-maths: mental/head math/maths/multiply/calculate trick/tricks/fast/quick/quickly/shortcut/shortcuts/in_my|multiply/multiplication trick/tricks/in_my_head/fast -table/tables/worksheet/practice
 vehicle-log: mpg|business/work/car/tax miles/mileage track/log/record/deduction/tracker|mileage/fuel/gas_mileage log/track/tracker/calculator/book/record
+letterhead-maker: letterhead/letterheads/headed_paper/headed_notepaper|company/business stationery|letter template logo
 visiting-card-maker: business card/cards -game
 voice-to-text: dictation/dictate/transcribe/transcription -spelling/test
 wedding-planner: rsvp/rsvps|wedding guest/guests/budget/checklist/planner/list/plan/plus_one -invitation/invite

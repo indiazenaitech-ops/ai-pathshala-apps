@@ -257,4 +257,5 @@ module.exports = {
   'online-notepad': 'Online Notepad: Write Notes Online, Autosave, No Login',
   'pdf-to-excel': 'PDF to Excel Converter: Free, XLSX or CSV, No Upload',
   'swp-retirement-income': 'Retirement Withdrawal Calculator: How Long Will Money Last?',
+  'letterhead-maker': 'Free Letterhead Maker: Letterhead Template in Word and PDF',
 };

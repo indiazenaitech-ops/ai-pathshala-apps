@@ -244,6 +244,7 @@ invoice-maker: receipt/rasid payment/money/cash/paid received/$mk/for/simple -tu
 krutidev-unicode: kruti*/kritidev/krithidev
 live-poll: live/audience/instant/online poll/vote/voting/survey|mentimeter/slido|poll/vote/voting meeting/class/student/people/everyone/all/opinion/$tm -election_result
 notice-circular-maker: notice/circular/suchna -period/week/job/work/employer/quit/resign*/leaving/last_working/legal/rent/board_exam
+letterhead-maker: letterhead/letterheads/headpaper/letterpad/letterpads -offer/experience/relieving/certificate/notice/circular/salary|letter head/pad/pads/heads -offer/experience/certificate/notice|headed/company/business/clinic/doctor/dukan paper/stationery/stationary headed/letter -question/exam/graph
 hr-letter-maker: offer/experience/relieving/appointment/joining/internship letter/certificate $mk/employee/job/format/staff/company/for -apply/application/accept|reference/recommendation letter employee/staff/worker/ex_employee/maid/driver
 pdf-merge-split: pdf merge/join/combine/split/separate/jod*/mila*/alag/pages/rotate/ek -compress/$ph/convert/text/watermark/sign/fill/question/ask -to_pdf|pdf together/one/ek/mila*/jod* -compress/photo/jpg/image/kb/mb
 photo-date-stamp: $ph/camera date/dinank/tarikh/tareekh/tareek/timestamp/time/samay/gps/location/latitude/longitude/coordinate/jagah/geo*/address/place -remove/hata*/mita*/delete/erase add/put/on/par/pe/upar/stamp/print/write/likh*/dal*/daal*/lag*/with/aana/dikh*/show/chahiye/want/need/that/automatic/and -size/calendar/collage/birth/passport/$off/invitation/card/poster/find/sort/blur/background/video|$ph location/gps/geotag -$off/size/find/where/blur/background/video/invitation/card/passport|gps/geo_tag/geotag*/geo_tagged/geotagged/timestamp/time_stamp/date_stamp/latitude $ph/camera/app -$off|gps_map camera|$ph taken/khinchi/kheechi when/prove/proof/date -find/where
@@ -506,6 +507,7 @@ image-to-text:written book
 invoice-maker:client work shop small service
 live-poll:hand phone choose result
 notice-circular-maker:everyone board inform
+letterhead-maker:stationery headed clinic brand
 hr-letter-maker:join appoint
 pdf-merge-split:several file order put
 photo-date-stamp:site engineer map

@@ -1,4 +1,4 @@
-# App list (263)
+# App list (264)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -110,6 +110,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 📝 | [Image to Text (OCR)](https://apnipathshala.ai/apps/image-to-text/) | business | all | Turn photos, screenshots and scanned PDFs into editable text in 12 Indian languages. Runs on your device: nothing is uploaded. |
 | 💼 | [Invoice & Bill Maker](https://apnipathshala.ai/apps/invoice-maker/) | business | all | Make an invoice, bill, cash memo, receipt or quote with your logo and save it as a PDF. The list shows what is paid and what is open. |
 | 🔤 | [Kruti Dev - Unicode Converter](https://apnipathshala.ai/apps/krutidev-unicode/) | business | all | Convert Kruti Dev 010 typing to Unicode Hindi and back, for Hindi, Marathi and Sanskrit. Your text never leaves your device. |
+| 🖋️ | [Letterhead Maker](https://apnipathshala.ai/apps/letterhead-maker/) | business | all | Make a letterhead with your name, address and logo. Ten designs, as a Word file with the head on every page, as PDF or as a picture. |
 | 📊 | [Live Poll & Voting](https://apnipathshala.ai/apps/live-poll/) | business | all | Run a live poll on the big screen. People vote on phones with a code or QR, no account. Live bar chart, CSV. Free. |
 | 💻 | [Mic, Camera & Keyboard Test](https://apnipathshala.ai/apps/mic-camera-test/) | business | all | One button shows whether microphone, camera and speaker work, and what to do if they do not. Also tests keyboard and screen. |
 | 📌 | [Notice & Circular Maker](https://apnipathshala.ai/apps/notice-circular-maker/) | business | all | Make a clean notice or circular for a school, society or office: ready formats in 12 languages, A4 print, PDF and a picture for WhatsApp. |

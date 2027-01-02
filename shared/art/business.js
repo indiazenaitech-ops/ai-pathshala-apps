@@ -226,3 +226,17 @@ EDU_ART.add({ 'pdf-to-excel': function (g) {
   var s = g.ease(Math.max(0, Math.min(1, (u - .66) / .08))), b = .5 + .5 * Math.sin(Math.max(0, u - .66) * 38);
   if (s > 0) { g.box(X[2], .765, .5, .17, .03, { hi: 1, w: .045, fill: .25 * b, a: s * keep }); g.line(X[2] - .15 * s, .765, X[2] + .15 * s, .765, { hi: 1, w: .075, a: s * keep }); }
 } });
+EDU_ART.add({
+  'letterhead-maker': function (g) {
+    /* three sheets one behind the other: the round logo and the name are written on the first one, and at once stand on the two behind it as well; then the letter itself is written below */
+    var s = g.loop(8) * 8, out = 1 - g.ease((s - 7.2) / .7), logo = g.ease((s - .2) / .6), name = g.ease((s - .7) / .8), k, i;
+    for (k = 2; k >= 0; k--) {
+      var x = -.14 + k * .14, y = .15 - k * .14, on = k ? g.ease((s - 1.5 - k * .35) / .5) : 1, a = k ? .45 : 1;
+      g.box(x, y, 1.12, 1.42, .05, { w: .045, fill: k ? .03 : .08, a: a });
+      if (logo > 0 && on > 0) g.disc(x - .36, y - .5, .1 * (k ? on : logo), { hi: 1, a: out * (k ? .75 : 1) });
+      if (name > 0 && on > 0) { var L = x - .18, W = .58 * (k ? on : name); g.line(L, y - .54, L + W, y - .54, { hi: 1, w: .075, a: out * (k ? .75 : 1) }); if (!k) g.line(L, y - .42, L + W * .7, y - .42, { hi: 1, w: .035, a: out }); }
+      if (!k) g.line(x - .46, y - .3, x - .46 + .92 * name, y - .3, { w: .035, a: out });
+    }
+    for (i = 0; i < 4; i++) { var u = g.ease((s - 3 - i * .7) / .7); if (u > 0) g.line(-.62, .04 + i * .18, -.62 + [.92, .84, .92, .5][i] * u, .04 + i * .18, { w: .04, a: .6 * out }); }
+  }
+});
