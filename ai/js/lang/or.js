@@ -40,6 +40,7 @@ export default {
   /* boy; girl; womb, will be born, signs; boy OR girl: a question about the sex of a baby gets no tool and no guess (noBaby in brain.js) */
   boygirl: 'ପୁଅ( |$);ଝିଅ( |$);ଗର୍ଭ|ପେଟରେ|ଲକ୍ଷଣ|(ପୁଅ|ଝିଅ) (ହେବ|ହେବାର);(ପୁଅ|ଝିଅ) ([^ ]+ )?(ନା|କି|କିମ୍ବା) ([^ ]+ )?(ପୁଅ|ଝିଅ)',
   words: {
+    'saal chalega': 'ବର୍ଷ ଚାଲିବ|ବର୍ଷ ଯିବ',
     'taash game': 'ତାସ ଖେଳ*', taash: 'ତାସ|ତାସର', rummy: 'ରମି|ରମ୍ମି', 'teen patti': 'ତିନି ପତି|ତିନି ପତ୍ତି|ତିନ ପତ୍ତି|ତୀନ ପତ୍ତି', statement: 'ଷ୍ଟେଟମେଣ୍ଟ|ଷ୍ଟେଟମେଣ୍ଟ୍', poker: 'ପୋକର', 'call break': 'କଲବ୍ରେକ|କଲ ବ୍ରେକ|କଲ୍ ବ୍ରେକ|କଲ ବ୍ରିଜ', four: 'ଚାରି ଜଣ|ଚାରି ଜଣଙ୍କ|ଚାରିଜଣ|ଚାରି ଜଣିଆ', 'type save': 'ଟାଇପ କରି ସେଭ', 'save number': 'ଫୋନ ନମ୍ବର ସେଭ', notepad: 'ନୋଟପ୍ୟାଡ|ନୋଟପ୍ୟାଡ୍|ନୋଟ ପ୍ୟାଡ', 'note write': 'ନୋଟ ଲେଖ*|ନୋଟ୍ସ ଲେଖ*|ନୂଆ ନୋଟ|ନୋଟ ସେଭ*|ନୋଟ ରଖ*', 'notepad write save': 'କିଛି ଲେଖି ରଖ*|କିଛି ଲେଖି ସେଭ|କିଛି ଲେଖି|ନମ୍ବର ଲେଖି ରଖ*|ଫୋନ ନମ୍ବର ଲେଖି ରଖ*|ଭାବନା ଲେଖ*',
     /* sums with fractions, amounts in words, a photo cut and written on, PDF and Word */
     million: 'ମିଲିୟନ|ମିଲିଅନ', billion: 'ବିଲିୟନ|ବିଲିଅନ', 'how many zero': 'କେତୋଟି ଶୂନ|କେତେ ଶୂନ', 'roman numeral': 'ରୋମାନ ସଂଖ୍ୟା|ରୋମାନ ଅଙ୍କ', roman: 'ରୋମାନ', amount: 'ଟଙ୍କା ପରିମାଣ|ଟଙ୍କାର ପରିମାଣ',

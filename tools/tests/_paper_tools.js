@@ -43,6 +43,7 @@ module.exports = ({ pick, js }) => { const wait = ms => p => p.waitForTimeout(ms
   'word-puzzle-maker': [['', ['#btn-print']]],
   'grade-calculator': [['', ['#f-print']]],
   'pdf-to-excel': [['upright', ['#mB', '#sampleB', wait(2500), '#wUp', wait(600), '#print']], ['sideways', ['#mB', '#sampleB', wait(2500), '#wSide', wait(600), '#print'], { land: true }]],
+  'swp-retirement-income': [['', ['#btn-print']]],
   'online-notepad': [['', [pick('#text', 'Shopping\nRice\nTea'), '#b-more', '#b-print']]],
   'number-to-words': [['chart', [js(() => { location.hash = 'roman'; }), js(() => document.getElementById('c-print').click())]]],
   'fraction-calculator': [['sheet', ['#w-print']], ['mixed, hard', [pick('#w-kind', 'mix'), pick('#w-level', '2'), '#w-print']], ['working', ['#c-print']], ['decimal', ['#d-print']], ['order', ['#o-print']], ['simplify', ['#s-print']]],

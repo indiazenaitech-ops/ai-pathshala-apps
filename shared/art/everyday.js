@@ -521,3 +521,19 @@ EDU_ART.add({
     g.line(X + .08, Y - .11, X + .08, Y + .11, { hi: 1, w: .05, a: out * (.35 + .65 * g.wave(1.2)) });
   }
 });
+EDU_ART.add({
+  'swp-retirement-income': function (g) {
+    /* a jar of savings: one coin after the other leaves it through the tap at the bottom, the level goes down, and each coin lights one more year of the row below; then the jar is full again */
+    var N = 6, s = g.loop(9) * 9, u = Math.max(0, Math.min(N, (s - .5) / 1.15)), i = Math.min(N - 1, Math.floor(u)), f = u >= N ? 1 : u - i, back = g.ease((s - 8) / .9), gone = (i + g.ease(f / .5)) * (1 - back), level = g.mix(-.5, .2, gone / N), k;
+    /* the jar with its lid, and what is in it */
+    g.path([-.62, -.68, -.62, -.6, -.74, -.46, -.74, .16, -.62, .3, .3, .3, .42, .16, .42, -.46, .3, -.6, .3, -.68], true).done({ w: .05, fill: .07 }); g.line(-.7, -.76, .38, -.76, { w: .075 });
+    g.clip(-.16, .24 - (.24 - level) / 2, 1.08, Math.max(0, .24 - level), function (q) { q.path([-.7, -1, .38, -1, .38, .14, .28, .26, -.6, .26, -.7, .14], true).done({ a: .34, fill: 1, w: .001 }); });
+    if (level < .19) g.line(-.68, level, .36, level, { hi: 1, w: .035, a: .9 });
+    /* the tap */
+    g.line(.42, .06, .66, .06, .66, .2, { w: .06 }).line(.54, -.06, .54, .04, { w: .045 }).line(.46, -.07, .62, -.07, { w: .045 });
+    /* the years */
+    for (k = 0; k < N; k++) { var x = -.76 + k * .304, on = (k < i || (k === i && f > .92) || u >= N ? 1 : 0) * (1 - back); g.ring(x, .74, .1, { w: .04, a: .5 }); if (on > 0) g.disc(x, .74, .075, { hi: 1, a: on }); }
+    /* the coin on its way */
+    if (u > 0 && u < N && f < .92) { var v = f / .92, to = -.76 + i * .304, y = v < .3 ? g.mix(.26, .5, g.ease(v / .3)) : .5 + .24 * g.ease((v - .3) / .7), cx = v < .3 ? .66 : g.mix(.66, to, g.ease((v - .3) / .7)); g.disc(cx, y, .075, { hi: 1 }); g.ring(cx, y, .1, { hi: 1, w: .025, a: .8 }); }
+  }
+});

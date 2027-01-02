@@ -328,7 +328,8 @@ shagun-register: shagun/lifafa/lifafe/vyavhar/neota/nyota/chandla/moi/aaher/ahar
 shopping-calculator: discount/offer/sale/chhoot/chhut which/kaun*/cheaper/compare/sasta/saste/sasti/price/calculator/after/kitna/percent/kam/off/better/worth/actual/calculate/percentage -poster/letter/job/banner/quotation|cheaper/sasta/saste/better pack/packet/per_kg/size/which/kaun*/brand|buy_1_get_1/buy_2_get_1/mrp_after
 signature-maker: signature/sign/dastkhat/hastakshar/dastakhat $mk/$ph/stylish/draw/png/name/online/transparent/digital/my/own/new -form/size/kb/resize/pdf/document/exam/upload/compress*/cm/language/board/zodiac/up/in/agreement|^signature$
 split-bill: !$bill/hisab split*/divide*/share/sharing/baant*/bant*/batna/bat/vibhaj*|friend/roommate/dost*/flatmate/room_mate/yaar/group $bill/hisab/paisa/paise/owe/pay/paid -gift/letter/quiz/shop|splitwise|how_much/kitna/kitne each/everyone/everybody/per_person/of_us/har_ek/sabko/sab_ko pay/owe/dena/dega/denge -tax/salary/hour/work_hour/month/vote
-savings-growth: retirement/pension plan/planning/corpus/fund/money/paisa/calculator -card/party/invitation/speech/letter/form|!sukanya/ssy/samriddhi|daughter/girl/girl_child/beti/ladki/bachchi/bitiya saving/bachat/invest*/bachana/bachaye/save/fund -photo/water/video|ppf/rd/sip/fd better/vs/or/ya/compare/achha/kaun*/which/best/comparison ppf/rd/sip/fd|ppf|month/monthly/mahin* year/saal worth/save/saving/invest*|will_i_have/will_i_get/will_it_be save/saving/invest/deposit -exam/marks/file/photo/work
+swp-retirement-income: swp/systematic_withdrawal/cagr/lumpsum/lump_sum/lumpsump|retirement/pension/retire calculator/income/withdraw*/nikal*/kitna/how_much/need -card/party/letter/form/speech/status|money/paisa/paise/saving/savings/bachat/corpus last/chal*/khatam/run_out year/years/saal/long/how_long/when/kab -chalu/app/photo|withdraw*/nikal* month/monthly/mahin* saving/savings/bachat/year/saal/income|monthly income saving/savings/bachat/retirement
+savings-growth: retirement/pension plan/planning/corpus/fund/money/paisa -card/party/invitation/speech/letter/form|!sukanya/ssy/samriddhi|daughter/girl/girl_child/beti/ladki/bachchi/bitiya saving/bachat/invest*/bachana/bachaye/save/fund -photo/water/video|ppf/rd/sip/fd better/vs/or/ya/compare/achha/kaun*/which/best/comparison ppf/rd/sip/fd|ppf|month/monthly/mahin* year/saal worth/save/saving/invest*|will_i_have/will_i_get/will_it_be save/saving/invest/deposit -exam/marks/file/photo/work
 sur-taal-trainer: tanpura/metronome/sargam/riyaz/tabla/raga/harmonium/swar/sur_taal/taal|sa_re_ga_ma/sa_re_ga/singing/sur practice/riyaz/learn/ma/scale -video|tuner/tanpura/shruti -guitar_chord
 tailor-book: tailor/silai/darzi/boutique/blouse/stitching/tailoring/kurti/suit measurement/naap/nap/hisab/book/register/order/customer/maap/size/list/record -design/video/machine_price
 tambola-housie: tambola/housie/housey/tombola/hausi|bingo number/ticket/90/number_caller/caller/number_called
@@ -587,6 +588,7 @@ shagun-register:money cash relative much
 shopping-calculator:cheap save final
 signature-maker:scribble finger document
 split-bill:ate dinner
+swp-retirement-income:withdrawal withdraw last income retire pension
 savings-growth:later grow rate child future
 sur-taal-trainer:sing tune song voice raag singer
 tailor-book:measure stitch length

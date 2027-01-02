@@ -256,4 +256,5 @@ module.exports = {
   'call-break': 'Spades and Hearts Card Games Against the Computer, No Ads',
   'online-notepad': 'Online Notepad: Write Notes Online, Autosave, No Login',
   'pdf-to-excel': 'PDF to Excel Converter: Free, XLSX or CSV, No Upload',
+  'swp-retirement-income': 'Retirement Withdrawal Calculator: How Long Will Money Last?',
 };

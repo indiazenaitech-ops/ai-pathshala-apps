@@ -1,4 +1,4 @@
-# App list (262)
+# App list (263)
 
 Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools.html · Offline ZIP: https://github.com/indiazenaitech-ops/ai-pathshala-apps/archive/refs/heads/main.zip
 
@@ -203,6 +203,7 @@ Live: https://apnipathshala.ai/ · For schools: https://apnipathshala.ai/schools
 | 🧾 | [Split Bill & Trip Expenses](https://apnipathshala.ai/apps/split-bill/) | everyday | all | Split trip, dinner and room expenses between friends: who paid, who owes, the fewest UPI payments to settle up, and a WhatsApp summary. |
 | 📈 | [Sukanya & Savings Comparison](https://apnipathshala.ai/apps/savings-growth/) | everyday | all | Compare the same monthly savings in RD, PPF and SIP side by side, and see Sukanya Samriddhi year by year. In 12 languages. |
 | 🎵 | [Sur & Taal Trainer](https://apnipathshala.ai/apps/sur-taal-trainer/) | everyday | all | Tanpura drone, live swar meter for your voice, sargam alankars with a score, tabla-style taal metronome and tuner. Nothing is recorded. |
+| 🪺 | [SWP & Retirement Calculator](https://apnipathshala.ai/apps/swp-retirement-income/) | everyday | all | How many years your savings last when you take money out every month, what you can take, what you need, and lump sum and CAGR. |
 | 🧵 | [Tailor Measurement Book](https://apnipathshala.ai/apps/tailor-book/) | everyday | all | Free measurement book for tailors and boutiques: sizes, orders, delivery dates and balance. Stays on your device. |
 | 🎟️ | [Tambola Tickets & Caller](https://apnipathshala.ai/apps/tambola-housie/) | everyday | all | Print valid Tambola (Housie) tickets, call numbers 1–90 aloud on a big screen and check every claim. Free, offline. |
 | ✍️ | [Text to Handwriting](https://apnipathshala.ai/apps/text-to-handwriting/) | everyday | all | Type or paste text and get it as handwriting on a notebook page. Download as a picture or print it. Works offline. |

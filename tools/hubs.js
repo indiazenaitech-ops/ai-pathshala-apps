@@ -56,7 +56,7 @@ const HUBS = [
   { id: 'calculators', kind: 'task', icon: '🧮', color: '--c7',
     pick: ['percentage-calculator', 'age-date-calculator', 'emi-savings-calculator', 'gst-calculator', 'salary-tax-calculator', 'cgpa-percentage-calculator', 'attendance-calculator', 'electricity-bill-calculator',
       'gold-silver-calculator', 'health-calculators', 'land-area-converter', 'shopping-calculator', 'unit-converter', 'size-finder', 'scientific-calculator', 'statistics-calculator', 'split-bill', 'cash-counter',
-      'monthly-budget-planner', 'byaj-calculator', 'savings-growth', 'home-materials', 'kitchen-measures', 'work-hours', 'vehicle-log', 'mensuration-lab', 'number-systems', 'ab-test-calculator', 'hcf-lcm-factors', 'grade-calculator', 'time-calculator', 'due-date-calculator', 'number-to-words', 'fraction-calculator'],
+      'monthly-budget-planner', 'byaj-calculator', 'savings-growth', 'home-materials', 'kitchen-measures', 'work-hours', 'vehicle-log', 'mensuration-lab', 'number-systems', 'ab-test-calculator', 'hcf-lcm-factors', 'grade-calculator', 'time-calculator', 'due-date-calculator', 'number-to-words', 'fraction-calculator', 'swp-retirement-income'],
     more: ['maths-tools', 'planners', 'business-tools', 'for-home'] },
   /* "planners" and "printables" have a partner page on the world site (tools/world/topics.js): same id = the same topic for search engines */
   { id: 'planners', kind: 'task', icon: '🗓️', color: '--c3',

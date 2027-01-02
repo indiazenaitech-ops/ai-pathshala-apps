@@ -79,7 +79,8 @@ application-letter-writer: note landlord/neighbour/neighbor/teacher/boss|recomme
 resume-builder: curriculum_vitae/resume/resumes/cv
 same-wave: wavelength|think_alike/same_wavelength/mind_reading
 sampling-lab: statistics/sampling simulator/simulation/distribution/demo
-savings-growth: retirement/savings/investment/investments/401k/ira/nest_egg/college_fund grow/growth/calculator/retirement/interest/future/how_much -loan|retirement savings/fund/plan/pot/saving|month/monthly/week year/years become/grow*/have
+swp-retirement-income: 401k/ira/nest_egg/pension/pot/savings/saving/money last/withdraw*/withdrawal/drawdown/run_out/outlive -photo|retirement/retire calculator/withdraw*/withdrawal/income/drawdown/how_much/need|4%/4_percent rule
+savings-growth: savings/investment/investments/401k/ira/nest_egg/college_fund grow/growth/calculator/interest/future/how_much -loan/last/withdraw*/withdrawal/retirement|retirement grow/growth/interest/future|retirement savings/fund/plan/pot/saving|month/monthly/week year/years become/grow*/have
 score-sheet: scoreboard/scorekeeper/score_keeper/keep_score -cricket
 secret-words: codenames/one_word_clue
 sentiment-trainer: review/reviews/comment/comments/tweet/tweets positive/negative/happy/angry
